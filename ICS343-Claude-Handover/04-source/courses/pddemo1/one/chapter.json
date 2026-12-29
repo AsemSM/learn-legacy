@@ -1,0 +1,22 @@
+{
+ "id": "one",
+ "num": 6,
+ "short": "Diagram to tables",
+ "title": "Logical design: from diagram to tables",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Logical design: from diagram to tables",
+  "numbers": "none",
+  "calcTopics": ""
+ }
+}

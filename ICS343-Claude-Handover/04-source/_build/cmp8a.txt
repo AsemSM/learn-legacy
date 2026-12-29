@@ -1,0 +1,281 @@
+
+### start: Why is one row so expensive?
+OLD
+The tables from Chapter 7 are clean, and every fact is written once. Now a passenger asks for flight 803, and the database has to find that one row among millions. The row lies on a disk, and a disk is slow in a way that is hard to imagine.
+Main memory answers in about 0.1 microseconds, a magnetic disk in up to 10,000. Stretch both until the memory needs one second. The disk then needs more than a day. A program can do almost anything with a row once it is in memory. The waiting happens before it gets there.
+This is why the rest of the course cares about one number, how often the database must go to the disk. The order of the rows, the shape of the table and the indexes beside it are all ways to go there less often.
+KEY 
+NEW
+A passenger asks for flight 803, and the database has to find that one row among millions on a slow disk.
+Main memory answers in about 0.1 microseconds, a magnetic disk in up to 10,000. If memory needed one second, the disk would need more than a day. So nearly all the waiting happens before the row gets into memory.
+This is why the rest of the course cares about how often the database must go to the disk. The order of the rows, the shape of the table and the indexes beside it are all ways to go there less.
+KEY 
+
+### media: Why not keep everything in fast memory?
+OLD
+Main memory is the fastest place for data, so the obvious wish is to keep the whole database there. Two things stand against it. Memory costs more than 1 dollar for a gigabyte, while a disk costs about 2 cents. And main memory is volatile, which means it loses everything when the power goes. A booking must survive a power cut.
+That leaves two storage media, both non-volatile. Flash memory, also called a solid-state drive, is the middle choice in speed, cost and capacity. Magnetic disk is the slowest and the cheapest, so the largest amounts of data end up there. One detail belongs only to flash: its writes are much slower than its reads.
+Speed itself has two parts. Access time is the wait for the first byte, and transfer rate is how fast the rest follows. On a disk the first byte takes 5,000 to 10,000 microseconds, while flash needs 20 to 100. For a single row nearly all the time is that first wait. For a gigabyte the transfer rate matters: about 1 second from flash, and 5 to 20 from a disk.
+So data lives on disk or flash, and it visits main memory only while a program works on it.
+KEY Main memory: fast, costly, volatile. Flash: in between, slow writes. Magnetic disk: slow, cheap, large.
+NEW
+Main memory is the fastest place for data, but it costs more than 1 dollar for a gigabyte, while a disk costs about 2 cents. It is also volatile, which means it loses everything when the power goes. So data lives on disk or flash, which are non-volatile, and visits main memory only while a program works on it.
+Flash memory, also called a solid-state drive, is in the middle in speed, cost and capacity. Magnetic disk is the slowest and cheapest, so it holds the largest amounts.
+Speed has two parts. Access time is the wait for the first byte, 5,000 to 10,000 microseconds on a disk and 20 to 100 on flash. It is nearly all the time for a single row. The transfer rate is how fast the rest follows, and it matters for a gigabyte: about 1 second from flash, 5 to 20 from a disk.
+KEY One weakness belongs only to flash: its writes are much slower than its reads.
+
+### blocks: You ask for one row and receive a whole block
+OLD
+If the wait for the first byte is the expensive part, it would be wasteful to wait and then take only 100 bytes. So the database always moves a larger piece of a fixed size, called a block. All blocks of a database have the same size, which the administrator can choose, usually between 2 and 64 kilobytes.
+The devices have pieces of their own. A magnetic disk is divided into sectors of 512 bytes, or 4 kilobytes on newer disks. Flash memory is divided into pages of 2 to 16 kilobytes. A controller inside the device translates between them and blocks, so the database never sees a sector or a page.
+In the figure a query needs two flash pages of 2 kilobytes, and the block size is 8 kilobytes. How much travels? One whole block, because nothing smaller can.
+How large should a block be? A booking system reads a few rows for each query, and a large block would mostly carry rows nobody asked for, so small blocks suit it. A yearly report reads very many rows, and with large blocks it needs fewer trips.
+KEY Sectors belong to disks, pages to flash, blocks to the database. Only whole blocks reach main memory.
+NEW
+Waiting for the first byte is the slow part of reading a disk, so the database never takes only one row of 100 bytes. It always moves a piece of a fixed size, called a block. All blocks of a database have the same size, which the administrator can choose, usually 2 to 64 kilobytes.
+The devices have their own pieces. A magnetic disk has sectors of 512 bytes, or 4 kilobytes on newer disks, and flash has pages of 2 to 16 kilobytes. A controller inside the device translates between them and blocks, so the database never sees them.
+Small blocks suit a booking system, which reads a few rows for each query, because a large block would mostly carry rows nobody asked for. Large blocks suit a yearly report, which reads very many rows and then needs fewer trips.
+KEY Sectors belong to disks, pages to flash, blocks to the database. Only whole blocks reach main memory.
+
+### row-storage: How many rows fit in a block?
+OLD
+A trip to the disk brings one block, so a query gets faster when each block carries more of the rows it needs. The simplest arrangement stores each row in one piece and never cuts it between two blocks. This is row-oriented storage, and most relational databases use it.
+The figure fills a block of 4 kilobytes, which is 4,096 bytes, with rows of 30 bytes. 136 of them fit, and 16 bytes at the end stay empty. Nothing is wrong there: the next row needs 30 bytes, and a row is never cut. For the same reason the empty part is always smaller than one row.
+Smaller than one row can still be a lot. Take a table of books whose rows hold a piece of the text, 1.5 kilobytes each. Only two fit, and a whole kilobyte stays empty, a quarter of the block. Each trip brings two rows instead of 136.
+So row-oriented storage works best when rows are small compared with the block. Then a block carries many rows and wastes little. If the rows must be large, the administrator can choose a larger block. But sometimes only one column makes the row large, and then there is a better way.
+KEY A block holds whole rows only, and the rest stays empty. Shorter rows mean more rows for each trip.
+NEW
+A trip to the disk brings one block, so a query gets faster when each block carries more of the rows it needs. Row-oriented storage, which most relational databases use, stores each row in one piece and never cuts it between two blocks.
+In a block of 4 kilobytes, which is 4,096 bytes, 136 rows of 30 bytes fit. The last 16 bytes stay empty, because the next row needs 30. So the empty part is always smaller than one row. With rows of 1.5 kilobytes only two fit, and a quarter of the block stays empty.
+So this storage works best when rows are small compared with the block. If they must be large, the administrator can choose a larger block. If only one column makes them large, there is a better way.
+KEY Shorter rows mean more rows for each trip.
+
+### large-column: Move the one large column out
+OLD
+Why were those rows 1.5 kilobytes long? Each holds a title, an author and the beginning of the text, and the text takes nearly all the space. A search for all titles would carry the text along for nothing.
+The usual answer is to store the large column somewhere else and leave a link in the row. Title, author and link together take 36 bytes, so 113 rows fit in the same block instead of two, and only 28 bytes stay empty. A query about titles now reads far fewer blocks.
+A query that needs the text pays for this, since it must follow the link and read a second place.
+The separate place can be files managed by the operating system, or a special storage area that the database itself manages. A photograph of 4 megabytes may be in either of the two.
+KEY A very large column is stored elsewhere, in files or in a database area, and the row keeps a link.
+NEW
+Suppose each row of a book table holds a title, an author and a piece of the text, 1.5 kilobytes in all. A search for titles would carry the text along for nothing.
+So the large column is stored somewhere else, and the row keeps a link to it. A row now takes 36 bytes, so 113 rows fit in a block of 4 kilobytes instead of two. But a query that needs the text must follow the link and read a second place.
+KEY The separate place can be files managed by the operating system, or a special storage area managed by the database. A photograph of 4 megabytes may be in either.
+
+### column-storage: What if a query needs two columns of a million rows?
+OLD
+A table stores the name, income and postal code of 1,000,000 people. A name takes 20 bytes, an income 8 and a postal code 5, so a row has 33 bytes. A report wants the average income for each postal code. With row-oriented storage every block it reads is partly filled with names, which it throws away. The report reads 8,065 blocks.
+Turn the arrangement round and let each block hold values of one column only. This is column-oriented storage, also called columnar storage. The report now reads 1,954 income blocks and 1,222 postal code blocks, together 3,176, and the names are never touched. If it wanted only the average of all incomes, the postal codes would stay on the disk as well. An income takes just 8 bytes, so one block brings 512 of them, and a column that the query does not mention costs nothing.
+There is a second gain. All values in a block have the same type, and such data compresses well, so even more values fit.
+Now ask for everything about one person. The three values lie in three different blocks, where row-oriented storage needs one. That is why column-oriented storage is good for analytic applications, which read a few columns of many rows, and poor for most transactional ones, which read and write whole rows.
+Be careful with the word. “Column-oriented” sometimes means a kind of NoSQL database instead, the wide column database.
+KEY Few columns, many rows: store columns together. Whole rows, few at a time: store rows together.
+NEW
+A table stores the name, income and postal code of 1,000,000 people, and a report wants the average income for each postal code. If each row lies in one piece, every block also carries names, which the report throws away. It reads 8,065 blocks.
+In column-oriented storage, also called columnar storage, each block holds values of one column only. The report now reads 1,954 income blocks and 1,222 postal code blocks, together 3,176, because a column that the query does not mention costs nothing. The values in a block also have the same type, so they compress well and even more fit.
+But everything about one person now lies in three blocks instead of one. So column-oriented storage is good for analytic applications, which read a few columns of many rows, and poor for most transactional ones, which read and write whole rows.
+Be careful: “column-oriented” sometimes means a kind of NoSQL database instead, the wide column database.
+KEY Few columns of many rows: column-oriented. Whole rows: row-oriented.
+
+### heap: A heap puts a new row in the first free space
+OLD
+We stay with rows stored in one piece. A new flight arrives. Which block should it go to? The scheme that answers this is called the table structure, and there are four: heap, sorted, hash and cluster. Each makes some queries cheap and others expensive.
+A heap table keeps no order at all. The database remembers one address, the next free space, writes the new row there and moves on. If no free space is left, it adds a new block at the end.
+Deleted rows leave holes, and the database wants to use them again. So the free spaces form a list, each pointing to the next, and at first the list holds only the empty end of the table. Press flight 552 in the figure to delete it, and then 1107. Each new hole goes to the front of the list and points to the space that was first before. So the next insert goes into the space of 1107, the row deleted last.
+No other structure takes in rows as easily, and loading a million rows at once is where a heap is at its best. The price comes when you ask for flights 500 to 600, because they can lie in any block.
+KEY Heap: no order, very fast inserts and bulk loads. The last deleted space is the first to be used again.
+NEW
+The table structure decides which block a new row goes to. There are four: heap, sorted, hash and cluster, and each makes some queries cheap and others expensive.
+A heap table keeps no order. The database remembers one address, the next free space, and writes the new row there. If no space is free, it adds a block at the end.
+The free spaces form a list, each pointing to the next, and at first it holds only the empty end of the table. When a row is deleted, its space goes to the front of the list. Delete flight 552 in the figure, and then 1107: the next insert goes into the space of 1107, the row deleted last.
+So no other structure takes in rows as easily, above all in large loads. But a range such as flights 500 to 600 is expensive, because they can lie in any block.
+KEY Heap: fast inserts and bulk loads, slow ranges.
+
+### sorted: A sorted table keeps neighbours together
+OLD
+To read flights 500 to 600 cheaply, they should lie side by side. In a sorted table the order of the rows on the disk follows a sort column, usually the primary key, although another column or a group of columns can be used. (With a group, the second column is in order only among rows that share the first.) Each block holds one range of values.
+This helps every query that wants rows in that order: a range in the WHERE clause, an ORDER BY on the sort column, and a join on it.
+But where does a new row go? It has one correct place, and usually another row is already there. Moving all later rows down by one would be very slow. So the database writes the row into free space and repairs the order with links: each row points to the next one. Insert the new flight in the figure, and see that two links change and no row moves.
+So a sorted table is the opposite of a heap. It is good at reading and pays when a row is inserted, or when its sort value is updated and it needs a new place. Many databases are read far more than they are changed, and that is why sorted tables are so common.
+KEY Sorted: best for ranges, ORDER BY and joins on the sort column. Inserts are slower, but links avoid moving rows.
+NEW
+In a sorted table the order of the rows on the disk follows a sort column, usually the primary key, although another column or a group of columns is possible. (With a group, the second column is in order only among rows that share the first.) Each block holds one range of values, so flights 500 to 600 lie side by side.
+But a new row has one correct place, and moving all later rows down would be very slow. So the database writes the row into free space and repairs the order with links, where each row points to the next. Insert the new flight in the figure: two links change and no row moves.
+Even so, a sorted table pays for each insert, and for an update of the sort value, because the row needs a new place. It is still very common, since many databases are read far more than they are changed.
+KEY Sorted: best for ranges, ORDER BY and joins on the sort column. Inserts are slower.
+
+### split: When the right block is already full
+OLD
+The links of the last slide need some free space in the right block. What if there is none? A heap would simply add a block at the end. A sorted table cannot do that, because the new row belongs in the middle.
+So the block splits. The database takes a new block, moves half of the rows into it and then inserts the row into the half where it belongs. The order is kept, and both blocks now have room.
+Suppose 100 rows fit in a block. After the split, 101 rows share two blocks with 200 places, so each block is about half empty. That space is not lost, since the next inserts in this range will use it.
+This also answers a practical question. You must load a million employees, and afterwards run many joins on EmployeeNumber. Loading into a sorted table in no particular order would cause splits again and again. It is better to load into a heap first and restructure it into a sorted table when the loading is done.
+KEY A full block of a sorted table splits, and half its rows move. Load many rows into a heap first, then sort.
+NEW
+In a sorted table a new row belongs in one block, and that block may be full. Adding a block at the end, as a heap does, would break the order.
+So the block splits: half of its rows move to a new block, and the new row goes into the half where it belongs. If 100 rows fit in a block, 101 rows now share 200 places, so each block is about half empty. Later inserts in this range will use that space.
+Loading a million employees in no particular order into a sorted table would cause splits again and again. So if you need it sorted, for example for many joins on EmployeeNumber, load into a heap first and restructure it into a sorted table afterwards.
+KEY A full block of a sorted table splits, and half its rows move.
+
+### hash: Compute the place instead of searching for it
+OLD
+In a sorted table the database still has to look for the block. If a query names one exact flight, could it go straight there?
+A hash table does this by calculation. It has a fixed number of buckets, each starting with one block. A hash function turns the hash key, usually the primary key, into a bucket number. The simplest function is modulo: divide the key by the number of buckets and keep the remainder. With 10 buckets the remainder is the last digit, so flight 1107 goes to bucket 7. The number 7 means nothing by itself. What counts is that the same key always leads to the same bucket.
+To find flight 1107 later, the database repeats the calculation and reads that bucket. Nothing else is searched. For the same reason a single row is quickly inserted or deleted.
+The calculation also scatters neighbours on purpose. Flights 1107 and 1108 land in different buckets, so the rows spread evenly. A range such as 1100 to 1200 is then spread over all of them, and a hash table is slow for ranges, as a heap is.
+KEY Hash: the function turns a key into a bucket number, always the same one. Best for one row by its key, poor for ranges.
+NEW
+A sorted table has to be searched for the right block, but a hash table calculates the place. It has a fixed number of buckets, each starting with one block. A hash function turns the hash key, usually the primary key, into a bucket number. The simplest is modulo: divide the key by the number of buckets and keep the remainder. With 10 buckets, flight 1107 goes to bucket 7.
+Because the same key always leads to the same bucket, the database can repeat the calculation later and read only that bucket. So one row is quickly found, inserted or deleted.
+The function scatters neighbours on purpose, so that the rows spread evenly. A range such as 1100 to 1200 is then spread over all buckets, and a hash table is slow for ranges, as a heap is.
+KEY Hash: one row by its key, not ranges.
+
+### deep: A bucket can grow into a long chain
+OLD
+What happens when a bucket is full? A sorted table would split the block, but a row cannot move to another bucket here, because the calculation always leads to the same one. So the database links a new block to the bucket and puts the new row there. Nothing is moved. The bucket is now a chain of blocks.
+How bad can this get? Take blocks of 8 kilobytes, rows of 200 bytes and 13 buckets. One block holds 40 rows. If the keys spread perfectly, all buckets fill at the same speed, and 520 rows fit before any chain begins.
+In the worst case every key gives the same remainder. A million rows then land in one bucket, in a chain of 25,000 blocks, while the other 12 buckets stay empty. To find one row, the database may have to read the whole chain, and nothing is left of the direct way. So a hash table is only as fast as its function is fair.
+Even with a fair spread, a table that keeps growing with a fixed number of buckets gets longer and longer chains, called deep buckets. A dynamic hash function avoids this. It adds buckets as the table grows, which changes the calculation, and spreads the rows again over all of them.
+KEY A full bucket gets a linked block and no rows move. A dynamic hash function adds buckets, so chains stay short.
+NEW
+When a bucket of a hash table is full, no row can move to another bucket, because the calculation would still lead to the old one. So the database links a new block to the bucket and puts the new row there. Nothing is moved. The bucket becomes a chain of blocks.
+Take 13 buckets, blocks of 8 kilobytes and rows of 200 bytes, so 40 rows fit in a block. If the keys spread perfectly, 520 rows fit before any chain begins. In the worst case every key gives the same remainder, and a million rows form one chain of 25,000 blocks that may be read for a single row. So a hash table is only as fast as its function is fair.
+Even a fair function gives long chains, called deep buckets, when the table grows and the number of buckets is fixed. A dynamic hash function avoids this: it adds buckets as the table grows, and spreads the rows again over all of them.
+KEY A full block splits in a sorted table, but a full bucket gets a linked block.
+
+### cluster: Two tables in the same blocks
+OLD
+So far each block held rows of one table. But suppose a query always reads an airline together with its flights. The two tables lie in different places, and the join goes back and forth between them.
+A table cluster mixes the rows of two or more tables. After the row of Lufthansa come the flights of Lufthansa, then the next airline and its flights. The column that brings them together is the cluster key. It must exist in every table of the cluster, and it is usually the primary key of one table and the matching foreign key of the other. Here it is AirlineName.
+A join on AirlineName now finds the matching rows already side by side. Almost everything else gets worse. Reading only the airlines means passing over all the flights between them. A join on another column gains nothing. And if a flight changes its airline, its row may have to move to another block.
+One good query and many bad ones is a poor bargain, so clusters are not commonly used.
+KEY Cluster: rows of several tables interleaved by a shared key. Best for a join on that key, poor for most other queries.
+NEW
+If a query always reads an airline together with its flights, the join goes back and forth between two tables. A table cluster mixes the rows of two or more tables in the same blocks: after the row of Lufthansa come its flights, then the next airline.
+The column that brings them together is the cluster key, here AirlineName. It must exist in every table of the cluster, and is usually the primary key of one and the matching foreign key of the other.
+A join on the cluster key is very fast, but almost everything else gets worse. Reading only the airlines means passing over all the flights, a join on another column gains nothing, and a flight that changes its airline may have to move to another block. So clusters are not commonly used.
+KEY Cluster: best for one join, poor for most other queries.
+
+### choose: Which structure would you give this table?
+OLD
+You can now choose, and the queries decide, not the data. Ask what the table is mostly used for.
+Rows arrive in large loads. A heap, since each row goes to the next free space. A hash table is also good at inserts, but it is good at them one by one, when each row must be found again by its key.
+Someone asks for one row by its key. A hash table computes the bucket. A sorted table also finds the row, but it has to search.
+Someone asks for a range, or for rows in order. Only the sorted table keeps neighbours together. This is where hash and sorted tables are easiest to confuse: WHERE FlightNumber = 803 suits both, and WHERE FlightNumber BETWEEN 800 AND 900 suits only the sorted one.
+Two tables are always joined on the same column. Two tables sorted on that column do this well, because the matching rows come in the same order in both, and a cluster does it best, as long as they are rarely read alone.
+KEY Bulk load: heap. One key value: hash. Range or order: sorted. One fixed join: cluster.
+NEW
+The queries decide which structure fits, not the data.
+Rows arrive in large loads. A heap, since each row goes to the next free space. A hash table is good at inserts one by one, when each row must be found again by its key.
+Someone asks for one row by its key. A hash table computes the bucket, while a sorted table has to search.
+Someone asks for a range, or for rows in order. Only a sorted table keeps neighbours together. So WHERE FlightNumber = 803 suits both hash and sorted, but WHERE FlightNumber BETWEEN 800 AND 900 suits only sorted.
+Two tables are always joined on the same column. Two tables sorted on it do this well, because matching rows come in the same order. A cluster does it best, if the tables are rarely read alone.
+KEY Bulk load: heap. One key value: hash. Range or order: sorted. One fixed join: cluster.
+
+### index: A small sorted list beside the table
+OLD
+A table can be sorted in one way only. Flight is sorted by flight number, but passengers search by departure airport, and for them the rows are in no useful order. We cannot sort the table a second time. We can sort a small copy of one column.
+A single-level index is a file with the values of a column in sorted order. Beside each value stands a pointer to the block where its row lies, and the two together are called an entry. To find the flights from HKG, look up HKG in the index and follow the pointer to flight 1107.
+Two flights leave from ORD. A column that is not unique can be indexed in two ways: ORD appears twice with one pointer each, or once with two pointers. The second way is more compact, because the value is written once.
+Two sentences sound alike here. A sorted index is not the same as an index on a sorted table. The index is sorted in both cases, but the table may be a heap. If queries always name two columns, an index can also cover both, and then each entry holds one value from each of them.
+KEY An index holds the values of a column, sorted, each with a pointer. The table itself can be in any order.
+NEW
+A table can be sorted in one way only. Flight is sorted by flight number, but passengers search by departure airport, so we sort a small copy of that column.
+A single-level index is a file with the values of a column in sorted order. Each value has a pointer to the block where its row lies, and the two together are called an entry. To find the flights from HKG, look up HKG in the index and follow the pointer to flight 1107.
+A value that repeats, like ORD, can appear twice with one pointer each, or once with two pointers, which is more compact. An index can also cover two columns that queries always name together, and then each entry holds a value from both.
+KEY A sorted index is not the same as an index on a sorted table. The index is always sorted, but the table may be a heap.
+
+### dense-sparse: Must every row have an entry?
+OLD
+An index saves time because it is small, so let us make it smaller. Suppose the table is sorted on the airport and the index has one entry for each block, holding the first airport in it. LAX is not in this index. Can you still find it? The entries say that one block starts at FRA and the next at ORD. LAX comes between them, so it must be in the FRA block, if there is such a flight at all. Only reading the block tells you.
+An index with one entry for each block is called sparse. One with an entry for each row is called dense. The trick worked only because the table was sorted on the same column. If the rows were in another order, LAX could be anywhere, and the index would have to be dense.
+The two other names describe the column. A primary index, or clustering index, is on the sort column of the table. A secondary index, or nonclustering index, is on any other column. So a primary index is usually sparse, and a secondary index is always dense. A table has at most one primary index, because it has one order. A heap or a hash table has none, so all its indexes are secondary.
+The size difference is large, because a dense index lists rows and a sparse one lists blocks, and each block holds many rows. With entries of 10 bytes and blocks of 4,000, the dense index on 10 million rows takes 25,000 blocks. The table itself lies in 250,000 blocks, so the sparse index has only 250,000 entries, and they take 625. That is why most large tables get a primary index.
+KEY Primary means on the sort column, so it can be sparse. Secondary means on another column, so it must be dense.
+NEW
+Suppose the table is sorted on the airport, and the index has one entry for each block, holding the first airport in it. One block starts at FRA and the next at ORD. LAX is not in the index, but it comes between them, so it must be in the FRA block, if it exists at all. Only reading the block tells you.
+Such an index is called sparse. One with an entry for each row is dense. If the table were in another order, LAX could be anywhere, and the index would have to be dense.
+A primary index, or clustering index, is on the sort column of the table. A secondary index, or nonclustering index, is on any other column. So a primary index is usually sparse, and a secondary index is always dense. A table has one order, so it has at most one primary index. A heap or a hash table has none, so all its indexes are secondary.
+Sparse is much smaller, because each block holds many rows. For 10 million rows in 250,000 blocks, with entries of 10 bytes and blocks of 4,000, the dense index takes 25,000 blocks and the sparse one 625. That is why most large tables get a primary index.
+KEY Primary: on the sort column, so it can be sparse. Secondary: on another column, so it must be dense.
+
+### names: Four names that sound almost the same
+OLD
+This chapter has several terms that an exam can swap for one another, so it is worth taking them one by one with the same Flight table.
+The primary key is FlightNumber. It is a column, and it says which row is meant. A primary index is a file, and it is called primary because it is on the column the table is sorted by. Usually that is the primary key, and then the two go together. But sort Flight by airport, and the primary index is on DepartureAirport, while the primary key is still FlightNumber. An index on FlightNumber would then be secondary.
+“Clustering index” is simply another name for a primary index. A cluster key is something else: the shared column that mixes the rows of two tables in a table cluster. It is not an index at all.
+A hash key chooses the bucket in a hash table, and a sort column decides the order in a sorted table. A cluster key resembles a sort column, because both decide where rows lie.
+Some database systems use “primary index” only for a unique sort column and “clustering index” for one that is not unique. In this course they mean the same.
+KEY A primary index follows the sort column, not the primary key. A cluster key is not a clustering index.
+NEW
+The primary key of Flight is FlightNumber, the column that says which row is meant. A primary index is a file, an index on the column the table is sorted by. Usually that is the primary key. But if Flight is sorted by airport, the primary index is on DepartureAirport, and an index on FlightNumber is secondary, although FlightNumber is still the primary key.
+“Clustering index” is another name for a primary index. A cluster key is not an index at all, but the shared column that mixes the rows of two tables in a table cluster. It resembles a sort column, which decides the order in a sorted table, because both decide where rows lie. A hash key chooses the bucket in a hash table.
+Some database systems use “primary index” only for a unique sort column and “clustering index” for one that is not unique. In this course they mean the same.
+KEY A primary index follows the sort column, not the primary key.
+
+### index-change: Every index must be kept up to date
+OLD
+An index is a copy of a column, and a copy must follow the original. That is what you pay for the faster search.
+Insert a flight from PIT. The table gets a row, and the dense index needs a new entry in its sorted place. If that index block is full, it splits, just like a block of a sorted table: half of the entries move to a new block, and PIT finds room. So even an insert into a heap, which is fast in itself, becomes slower with each index on it. A primary index can do the opposite. An insert into a sorted table must first find its block, and the primary index finds it quickly. So “indexes always slow inserts” is too strong.
+Delete a flight, and its entry must go too. Removing it would mean moving all later entries, so the database only marks the entry as deleted, and cleans the index from time to time.
+An update depends on the column. If the column has no index, the index is not touched. If it has one, the old entry is deleted and a new one is inserted at another place, and that insert can split a block as well.
+A sparse index has less work. Its entries stand for blocks, so it changes only when a table block splits or two of them merge.
+KEY Secondary indexes slow every insert. An update of an indexed column is a delete and an insert in the index.
+NEW
+An index is a copy of a column, so it must change when the table changes. Insert a flight from PIT, and the dense index needs a new entry in its sorted place. If that index block is full, it splits, and half of the entries move to a new block. So even an insert into a heap becomes slower with each index on it.
+But “indexes always slow inserts” is too strong. An insert into a sorted table must first find its block, and the primary index, the one on the sort column, finds it quickly.
+When a flight is deleted, removing its entry would mean moving all later entries. So the database only marks the entry as deleted, and cleans the index from time to time.
+An update touches the index only if the column is indexed. Then the old entry is deleted and a new one inserted elsewhere, which can also split a block.
+A sparse index has less work. Its entries stand for blocks, so it changes only when a table block splits or two of them merge.
+KEY Secondary indexes slow every insert.
+
+### scan-or-index: The database does not always use the index
+OLD
+You have built an index on DepartureAirport. Will every query use it? The database decides for each query, and it has two ways to work. A table scan reads the blocks of the table directly. An index scan reads the index blocks one after another, and then the table blocks that the matching entries point to.
+The choice depends on the hit ratio, the percentage of rows that the query selects. SELECT without WHERE takes every row, so the hit ratio is 100 percent. The index would lead to every block anyway, and reading it would be extra work, so the database scans the table. WHERE DepartureAirport = 'HKG' selects one row of twelve. The hit ratio is low, and the index is used. There is no fixed limit between low and high. The database estimates which way reads fewer blocks.
+Now WHERE FlightNumber = 803. Only one row matches, but there is no index on FlightNumber, so it must be a table scan. It can still end early: the table is sorted by flight number, 803 is found in the second block, and since the number is unique, the rest is not read.
+So a low hit ratio alone is not enough. The WHERE clause must also name an indexed column. Hit ratio has two other names, filter factor and selectivity. A “high” value means that many rows are kept.
+KEY Index scan: low hit ratio and an indexed column in WHERE. Otherwise a table scan.
+NEW
+Even when an index exists, the database decides for each query whether to use it. A table scan reads the table blocks directly. An index scan reads the index blocks one after another, and then the table blocks that the matching entries point to.
+The choice depends on the hit ratio, also called filter factor or selectivity: the percentage of rows that the query selects. Without WHERE it is 100 percent. The index would lead to every block anyway, so the table is scanned. WHERE DepartureAirport = 'HKG' selects one row of twelve, a low hit ratio, so the index is used. No fixed limit separates low from high. The database estimates which way reads fewer blocks.
+The WHERE clause must also name an indexed column. WHERE FlightNumber = 803 matches one row, but there is no index on FlightNumber, so it is a table scan. It can still end early, in the second block, because the table is sorted by this number and the number is unique.
+KEY Index scan: low hit ratio and an indexed column in WHERE. Otherwise a table scan. A “high” selectivity means many rows are kept.
+
+### count-scan: Why is reading the index faster than reading the table?
+OLD
+An index scan also reads a file from the beginning towards the end. Why should that be quicker than reading the table? Because an index entry is much shorter than a row. It holds one value and one pointer, while a row holds every column. So a block carries many more entries than rows, and the whole index lies in fewer blocks.
+The figure shows this for 10 million rows. A row takes 100 bytes and an entry 10. (In this part the book counts a kilobyte as 1,000 bytes, so a block of 4 kilobytes has 4,000.) The table is 1 gigabyte in 250,000 blocks, and the dense index is 0.1 gigabytes in 25,000 blocks. A disk that transfers 0.1 gigabytes in a second needs 10 seconds for the table and 1 second for the index.
+Ask what would change this result. A faster disk shortens both scans equally, so the index stays ten times faster. Longer rows make the table larger and leave the index as it is, so the index helps even more. The advantage comes from the difference between the two lengths and from nothing else.
+After the index come the table blocks with the matching rows. For one row that is a single block, so it hardly counts. How much of the index is read depends on luck. The wanted value may be in the first index block, and then one index block and one table block are enough. It may also be in the last, and then the whole index and one table block are read. With 200 index blocks these are 2 and 201 blocks. Without the index, a table of 2,000 blocks can take all 2,000.
+KEY Entries are shorter than rows, so an index lies in fewer blocks. Worst case for one row: all index blocks and one table block.
+NEW
+An index scan is faster than a table scan because an index entry is much shorter than a row. It holds one value and one pointer, while a row holds every column. So more entries fit in a block, and the index lies in fewer blocks.
+Take 10 million rows of 100 bytes, and entries of 10. (Here the book counts a kilobyte as 1,000 bytes, so a block of 4 kilobytes has 4,000.) The table is 1 gigabyte in 250,000 blocks, the dense index 0.1 gigabytes in 25,000. At 0.1 gigabytes in a second, a disk needs 10 seconds for the table and 1 second for the index.
+A faster disk shortens both scans equally, so the index stays ten times faster. Longer rows make only the table larger, so the index helps even more.
+To find one row, the scan reads the index until it meets the value, and then one table block. With 200 index blocks that is 2 blocks at best, and at worst the whole index and one table block, 201. Without the index, a table of 2,000 blocks can take all 2,000.
+KEY The index is faster only because entries are shorter than rows.
+
+### binary: Open the index in the middle
+OLD
+One second is still long when thousands of people are waiting, and an index scan makes no use of the best thing about an index: it is sorted. Nobody reads a dictionary from the first page to find one word.
+A binary search opens the middle block. In the figure we look for DUB in nine blocks, numbered 0 to 8. Block 4 begins with ORD, and DUB comes before it, so blocks 4 to 8 are out. The middle of what is left is block 1, which begins with BWI. DUB comes later, so the search moves to block 2, and there it is. Three blocks were read, and one table block follows.
+Each read removes half of what is left, and the formula in the book says nothing more than that. log₂ N is the number of times you can halve N blocks until one remains. It is rounded up, since a step that has begun is still a read. For the 25,000 index blocks of the last slide it is 15, and instead of one second the search takes about 0.0006 seconds. This is the worst case, because with luck the value is already in the first block that is opened.
+Why is N the number of index blocks, and not of rows or entries? Because the disk brings whole blocks, and the search throws away whole blocks. A dense index on 100 million rows, with entries of 20 bytes and blocks of 8,000 bytes, lies in 250,000 blocks, so the book writes log₂ 250,000, which is 18. The 100 million never enter the logarithm.
+KEY Binary search needs a sorted index. log₂ counts the halvings, and what is halved is the index blocks.
+NEW
+An index is sorted, so it need not be read from the beginning. A binary search opens the middle block. In the figure we look for DUB in blocks 0 to 8. Block 4 begins with ORD, and DUB comes before it, so blocks 4 to 8 are out. The middle of the rest is block 1, which begins with BWI. DUB comes later, so the search moves to block 2 and finds it. That is three index blocks, and one table block follows.
+Each read removes half of what is left, and log₂ N is the number of times you can halve N blocks until one remains, rounded up. For 25,000 index blocks it is 15, about 0.0006 seconds instead of one second for reading the whole index. This is the worst case, because with luck the first block already holds the value.
+N counts index blocks, not rows or entries, because the disk brings whole blocks and the search throws away whole blocks. A dense index on 100 million rows, with entries of 20 bytes and blocks of 8,000, lies in 250,000 blocks, so the book writes log₂ 250,000, which is 18.
+KEY Binary search needs a sorted index.
+
+### halve: What fifteen reads still cost
+OLD
+Follow the 25,000 blocks as they shrink: 12,500, then 6,250, and so on, until one is left after 15 steps. If the table doubles, only one more read is needed. If it becomes a thousand times larger, ten more are enough.
+This is a very good result, and it is where single-level indexes end. But look at what each read achieves. It brings a block with 400 entries into memory, and the search uses it for one yes or no question: before or after?
+A block with 400 entries could divide the rest into 400 parts instead of two. That needs an index on top of the index, and Chapter 8B starts with that idea. The 15 reads will become 3.
+KEY Doubling the index adds one read. A binary search gets only one yes or no from each block.
+NEW
+A binary search halves an index of 25,000 blocks until one is left, which takes 15 steps. If the table doubles, only one more read is needed.
+But each read brings a block with 400 entries, and the search uses it for one yes or no question: before or after? The entries could divide the rest into 400 parts instead of two. That needs an index on top of the index, and Chapter 8B starts with that idea. The 15 reads will become 3.
+KEY Even a table a thousand times larger needs only ten more reads.

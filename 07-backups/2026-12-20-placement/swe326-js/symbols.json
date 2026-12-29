@@ -1,0 +1,18 @@
+{"_doc": "Symbols tools/prose_audit.py checks: each must first appear next to the running example (a gloss or concrete values), and every formal definition using them must be followed on the same slide by the definition worked on the example.",
+ "symbols": [
+  {"sym": "TR", "re": "\\bTR\\b", "plain": "the test requirements"},
+  {"sym": "P", "re": "(?<![\\w(])P(?![\\w(])", "plain": "the set of predicates"},
+  {"sym": "p", "re": "(?<![\\w(])p(?![\\w(])", "plain": "a predicate"},
+  {"sym": "C", "re": "(?<![\\w(])C(?=\\s|,|\\.|$)", "plain": "the set of clauses"},
+  {"sym": "C_p", "re": "\\bC_p\\b", "plain": "the clauses of p"},
+  {"sym": "c_i", "re": "\\bc_[ij]\\b", "plain": "a clause"},
+  {"sym": "p_c", "re": "\\bp_[a-z]\\b|\\bp_\\{?c", "plain": "the determination condition"},
+  {"sym": "G", "re": "(?<![\\w(])G(?![\\w(])", "plain": "the graph"},
+  {"sym": "N0", "re": "\\bN_?0\\b", "plain": "the initial nodes"},
+  {"sym": "Nf", "re": "\\bN_?f\\b", "plain": "the final nodes"},
+  {"sym": "E", "re": "(?<![\\w(])E\\s*=", "plain": "the edges"},
+  {"sym": "def(n)", "re": "\\bdef\\(", "plain": "variables defined at n"},
+  {"sym": "use(n)", "re": "\\buse\\(", "plain": "variables used at n"},
+  {"sym": "du(...)", "re": "\\bdu\\(", "plain": "the set of du-paths"},
+  {"sym": "S", "re": "(?<![\\w(])S\\s*=", "plain": "a set of du-paths"}
+ ]}

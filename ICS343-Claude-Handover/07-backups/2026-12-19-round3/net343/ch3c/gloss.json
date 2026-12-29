@@ -1,0 +1,206 @@
+{
+ "terms": {
+  "collision": {
+   "name": "collision",
+   "def": "Two signals on the shared channel at the same time. Both frames are destroyed.",
+   "home": "ch3c:shared-room"
+  },
+  "multiple access": {
+   "name": "multiple-access protocol",
+   "def": "Rules that decide who may send on a shared channel, and when.",
+   "home": "ch3c:shared-room"
+  },
+  "random access": {
+   "name": "random access",
+   "def": "Each station decides alone when to send. Frames can collide.",
+   "home": "ch3c:shared-room"
+  },
+  "controlled access": {
+   "name": "controlled access",
+   "def": "A station sends only after it got permission, so nothing collides.",
+   "home": "ch3c:shared-room"
+  },
+  "channelization": {
+   "name": "channelization",
+   "def": "The channel is split by frequency, time or code, and each station has its own part.",
+   "home": "ch3c:shared-room"
+  },
+  "pure ALOHA": {
+   "name": "pure ALOHA",
+   "def": "Send a frame as soon as you have one. No ACK in time: send it again after a random wait.",
+   "home": "ch3c:pure-aloha"
+  },
+  "backoff": {
+   "name": "backoff time",
+   "def": "The random time a station waits after a failure before it tries again.",
+   "home": "ch3c:backoff"
+  },
+  "T_p": {
+   "name": "T_p, propagation time",
+   "def": "The time a signal needs from one end of the network to the other.",
+   "home": "ch3c:backoff"
+  },
+  "T_fr": {
+   "name": "T_fr, frame time",
+   "def": "The time a station needs to send one frame: length divided by rate.",
+   "home": "ch3c:danger-time"
+  },
+  "T_B": {
+   "name": "T_B, backoff time",
+   "def": "How long a station waits after a failure: R times T_p or T_fr.",
+   "home": "ch3c:backoff"
+  },
+  "K": {
+   "name": "K, number of failures",
+   "def": "How many attempts for this frame have failed.",
+   "home": "ch3c:backoff"
+  },
+  "R": {
+   "name": "R, random number",
+   "def": "A random whole number from 0 to 2^K - 1. It decides how long to wait.",
+   "home": "ch3c:backoff"
+  },
+  "vulnerable time": {
+   "name": "vulnerable time",
+   "def": "The time during which the start of another frame would destroy ours.",
+   "home": "ch3c:danger-time"
+  },
+  "slotted ALOHA": {
+   "name": "slotted ALOHA",
+   "def": "ALOHA in which a frame may start only at the beginning of a slot.",
+   "home": "ch3c:slotted"
+  },
+  "G": {
+   "name": "G, the load",
+   "def": "Average number of frames that all stations together start in one frame time.",
+   "home": "ch3c:load"
+  },
+  "S": {
+   "name": "S, the throughput",
+   "def": "Average number of frames that get through in one frame time.",
+   "home": "ch3c:load"
+  },
+  "CSMA": {
+   "name": "carrier sense multiple access (CSMA)",
+   "def": "Listen first, and send only when the channel is quiet.",
+   "home": "ch3c:listen-first"
+  },
+  "persistence": {
+   "name": "persistence method",
+   "def": "The rule for what a CSMA station does when it finds the channel busy or quiet.",
+   "home": "ch3c:patience"
+  },
+  "p-persistent": {
+   "name": "p-persistent",
+   "def": "In each quiet slot, send with probability p, otherwise wait for the next slot.",
+   "home": "ch3c:p-persistent"
+  },
+  "p": {
+   "name": "p, probability",
+   "def": "The chance that a p-persistent station sends in a quiet slot.",
+   "home": "ch3c:p-persistent"
+  },
+  "CSMA/CD": {
+   "name": "CSMA with collision detection (CSMA/CD)",
+   "def": "Listen while sending, and stop as soon as another signal is heard.",
+   "home": "ch3c:detect"
+  },
+  "jamming signal": {
+   "name": "jamming signal",
+   "def": "A short signal after a collision, so that every station notices it.",
+   "home": "ch3c:detect"
+  },
+  "energy level": {
+   "name": "energy level",
+   "def": "How strong the signal on the channel is: zero, normal, or double at a collision.",
+   "home": "ch3c:energy"
+  },
+  "CSMA/CA": {
+   "name": "CSMA with collision avoidance (CSMA/CA)",
+   "def": "The method of wireless LANs: wait, ask with RTS, get CTS, then send, and expect an ACK.",
+   "home": "ch3c:avoid"
+  },
+  "reservation": {
+   "name": "reservation",
+   "def": "Each round starts with a row of minislots in which stations mark that they want to send.",
+   "home": "ch3c:reservation"
+  },
+  "minislot": {
+   "name": "minislot",
+   "def": "The small slot of one station in a reservation frame.",
+   "home": "ch3c:reservation"
+  },
+  "polling": {
+   "name": "polling",
+   "def": "One primary station asks the others in turn whether they have data.",
+   "home": "ch3c:polling"
+  },
+  "select (SEL)": {
+   "name": "select (SEL) frame",
+   "def": "The primary announces that it has data for a station and asks whether it is ready.",
+   "home": "ch3c:polling"
+  },
+  "token": {
+   "name": "token",
+   "def": "A small frame that goes around. Holding it is the right to send.",
+   "home": "ch3c:token"
+  },
+  "token passing": {
+   "name": "token passing",
+   "def": "Stations in a ring pass a token on; only its holder may send.",
+   "home": "ch3c:token"
+  },
+  "FDMA": {
+   "name": "FDMA, frequency-division multiple access",
+   "def": "Each station has its own band of frequencies, all the time.",
+   "home": "ch3c:own-channel"
+  },
+  "TDMA": {
+   "name": "TDMA, time-division multiple access",
+   "def": "Each station has the whole band in its own time slot.",
+   "home": "ch3c:own-channel"
+  },
+  "guard band": {
+   "name": "guard band",
+   "def": "An empty strip of frequencies between two bands, so that they do not disturb each other.",
+   "home": "ch3c:own-channel"
+  },
+  "CDMA": {
+   "name": "CDMA, code-division multiple access",
+   "def": "All stations send at the same time over the whole band, each with its own code.",
+   "home": "ch3c:chips"
+  },
+  "chip": {
+   "name": "chip",
+   "def": "One number of a code, +1 or −1. Every bit is sent as a whole row of chips.",
+   "home": "ch3c:chips"
+  },
+  "orthogonal": {
+   "name": "orthogonal codes",
+   "def": "Two codes whose place-by-place products add up to 0.",
+   "home": "ch3c:chips"
+  },
+  "c_1": {
+   "name": "c, the code of a station",
+   "def": "The row of chips that belongs to one station; the small number says which.",
+   "home": "ch3c:chips",
+   "match": "^c_\\d$"
+  },
+  "Walsh table": {
+   "name": "Walsh table",
+   "def": "A square table of +1 and −1. Each row is the code of one station.",
+   "home": "ch3c:walsh"
+  },
+  "W_4": {
+   "name": "W, a Walsh table",
+   "def": "The small number says how many rows and columns it has.",
+   "home": "ch3c:walsh",
+   "match": "^W_\\d$"
+  },
+  "d": {
+   "name": "d, the number sent for a bit",
+   "def": "+1 for bit 1, −1 for bit 0, 0 for silence.",
+   "home": "ch3c:cdma-send"
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "ch7",
+ "num": 7,
+ "short": "IP addresses",
+ "title": "Data transfer and IPv4 addresses",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js",
+  "bank.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE",
+  "ops": "OPS"
+ },
+ "tutor": {
+  "focus": "Chapter 7: how the network layer moves packets (datagram and virtual circuit), delays, throughput and loss, IPv4 addresses, blocks, masks, subnetting with equal and unequal sizes, and aggregation. The final asks these as multiple choice and as short paper tables, one mark per blank.",
+  "numbers": "Every computed value comes from the calc tool (ops ch7.*). Sizes are counted in addresses; add 2 only when the question says usable hosts. Show the steps: round up, prefix, mask byte, step, first, last.",
+  "calcTopics": "address blocks, VLSM, delays"
+ }
+}

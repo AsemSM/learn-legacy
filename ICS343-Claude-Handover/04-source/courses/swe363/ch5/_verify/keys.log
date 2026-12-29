@@ -1,0 +1,60 @@
+check-jsx | "<ol><li>Bananas</li><li>Corn</li></ol>"
+check-events () => greetClick()
+  [alert] "undefined, Jose!"
+W5-N11 | "<a href=\"{url}\">Videos</a>"
+W5-N12 onClick={helloClick}
+  (no click yet)
+  helloClick ran
+W5-N12 onClick={() => helloClick()}
+  (no click yet)
+  helloClick ran
+W5-N12 onClick={helloClick()}
+  helloClick ran
+  clicking
+W5-N12 onclick={helloClick}
+[console.error] Invalid event handler property `%s`. Did you mean `%s`? onclick onClick
+W5-N12 onClick="helloClick()"
+[console.error] Expected `%s` listener to be a function, instead got a value of `%s` type. onClick string
+PAGEERROR Expected `onClick` listener to be a function, instead got a value of `string` type.
+W5-N13/check-conditional | {"days":"1"} "<p>1 days remain.</p>"
+W5-N13/check-conditional | {"days":1} "<p>One day remains.</p>"
+W5-N13/check-conditional | {"days":"0"} "<p>0 days remain.</p>"
+W5-N13/check-conditional | {"days":0} "<p>No days remaining!</p>"
+W5-N13/check-conditional | {"days":false} "<p> days remain.</p>"
+W5-N13/check-conditional | {} "<p> days remain.</p>"
+W5-N15 | "<div><p>Hi!</p><button>Say Hey</button></div>"
+  logged 0
+W5-N16 plain | "<p>1</p><button>+</button>"
+  logged 0
+W5-N16 updater | "<p>3</p><button>+</button>"
+W5-N17/W1 | no spread "<p>, PG, 1982</p><button>x</button>"
+W5-N17/W1 | spread last "<p>Inception, PG-13, 2010</p><button>x</button>"
+W5-N17/W1 | title Tron "<p>Tron, PG-13, 2010</p><button>x</button>"
+W5-N17/W1 | spread first "<p>Inception, PG, 1982</p><button>x</button>"
+W5-N17/W1 | check-state Captain Marvel "<p>Captain Marvel, , </p><button>x</button>"
+W5-N17/W1 | W1 model "<p>Titanic, PG-13, 2010</p><button>x</button>"
+W5-N18 | {"balance":0} "<h1>Account Information</h1>"
+W5-N18 | {} "<h1>Account Information</h1>"
+W5-N18 | {"balance":10.55} "<h1>Account Information</h1><p>You owe $10.55.</p>"
+W5-N18 | {"balance":"0"} "<h1>Account Information</h1>"
+W5-N18 | {"balance":-5} "<h1>Account Information</h1>"
+W5-N19 | "<div>0</div>"
+W5-N20 first | {}
+W5-N20 typed | {"username":"snoopy"}
+  [alert] "Username: snoopy\nEmail: undefined"
+[console.error] You provided a `value` prop to a form field without an `onChange` handler. This will render a read-only field. If the field should be mutable use `defaultValue`. Otherwise, set either `onChange` or `readOnly`.
+W5-N21 value after typing | ""
+W5-N22 / check-effect order
+  render 0
+  effect runs
+  fetch resolved
+  json done
+  setForecast
+  render 82
+  screen | "<p>Day 1 high is 82.</p>"
+W5-N24 fetches: start | 1 after typing 1 after submit 10001 2 after same zip again 2
+W5-N24 submit 90210 after 10001 (a change) | 3
+W5-N24 submit 90210 again | 3
+W5-N24 submit empty | 4
+W5-N25 screen | "<h1>Five Day Weather Forecast For </h1><form><input id=\"zip\" type=\"number\"><button type=\"submit\">Submit</button></form><p>Invalid ZIP code.</p><ol></ol>"
+W5-W2 no array: fetches in 300 ms (capped at 51) | 51

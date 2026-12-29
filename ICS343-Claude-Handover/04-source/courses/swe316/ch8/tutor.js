@@ -1,0 +1,15 @@
+/* SWE 316 Chapter 8: tutor data (docs/BRIEF-NEW-CHAPTER.md section 5.5). */
+var WIDGET_NOTE={
+ ch8_journey:'Static flow figure of the ID Generator class activity: new Employee() and new Task() both call IDGenerator.getInstance(); the first call creates the one object, later calls return it; IDs 1001 then 1002.',
+ ch8_twogen:'Static two-panel figure from the activity sheet: left, Class A and Class B each own an IDGenerator so 1001 and 1002 repeat; right, one shared generator gives Employee 1001, Task 1002, Employee 1003, Task 1004.',
+ ch8_uml:'Slide 6 Singleton class diagram (Singleton, -instance : Singleton static, -Singleton(), +Instance() : Singleton static, self-association marked static and 1, Client uses it); one select renames the members to slide 8 (MyClass, singletonOfMyClass, getSingletonOfMyClass), slide 10 (m_instance, getInstance) or the activity (IDGenerator).',
+ ch8_code3:'Step player over the slide 8 code: 1 private static MyClass singletonOfMyClass = new MyClass(); 2 private MyClass() constructor; 3 public static getSingletonOfMyClass() returning the field. Opens on all three.',
+ ch8_lazy:'Step player tracing the slide 10 lazy Singleton: start m_instance null; first call creates object 1 and prints Singleton(): Initializing Instance; second call skips the if and returns object 1.',
+ ch8_idgen:'Step player over the ID Generator activity solution: nextID starts at 1000 and getNextID returns ++nextID, so Employee 1001, Task 1002, Employee 1003, Task 1004 from one shared instance.',
+ ch8_gui:'Mock of slide 11: two buttons (Show Singleton Frame, Show the same Singleton Frame) both call SingletonFrame.getInstance(); the frame title keeps Timestamp:1298957399388 and objects created stays 1 while the call count rises.',
+ ch8_jvm:'Centerpiece, Be the JVM table from slide 13 and the Threads handout answer: T1 enters, T2 enters, T1 checks null, T2 checks null, T1 creates object 1 and returns it, T2 creates object 2 and returns it; m_instance column null, null, null, null, object 1, object 1, object 2, object 2.',
+ ch8_sync:'Step player for slide 14 synchronized getInstance: T1 enters holding the lock, T2 waits, T1 creates object 1 and leaves, T2 enters, finds object 1 and returns it; one object.',
+ ch8_dcl:'Step player for slide 17 double locking: both threads pass the first null check, T1 locks Singleton.class, checks again and creates object 1, T2 then locks, sees object 1 and creates nothing; later calls skip the lock.'
+};
+var OPDOC={};
+var SCOPE='Singleton pattern (Lecture 08): motivation and examples, intent and applicability, structure, participants and collaborations, consequences, sample code (private static field, private constructor, public static access method), why static, lazy instantiation, the GUI SingletonFrame example, threads and how two threads create two objects (Be the JVM), synchronized getInstance and its performance cost, early instantiation, double locking, uses (logger, configuration, serial port, factories), and the ID Generator class activity.';

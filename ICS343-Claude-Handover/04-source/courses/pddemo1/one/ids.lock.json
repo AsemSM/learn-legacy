@@ -1,0 +1,55 @@
+{
+ "chapter": "one",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|Chapter 6|Logical design: from diagram to tables|",
+   "s": 0,
+   "t": "Chapter 6",
+   "h": "Logical design: from diagram to tables",
+   "q": ""
+  },
+  {
+   "id": "foreign-key",
+   "fp": "1|Relationships|A foreign key is a column that names a row in another table|",
+   "s": 1,
+   "t": "Relationships",
+   "h": "A foreign key is a column that names a row in another table",
+   "q": ""
+  },
+  {
+   "id": "why-not-other-side",
+   "fp": "1|Relationships|Why the other side cannot hold the key|",
+   "s": 1,
+   "t": "Relationships",
+   "h": "Why the other side cannot hold the key",
+   "q": ""
+  },
+  {
+   "id": "check-fk",
+   "fp": "1|Check, foreign key||Each employee works in one department and a department has many employees. Which table gets the foreign key?",
+   "s": 1,
+   "t": "Check, foreign key",
+   "h": "",
+   "q": "Each employee works in one department and a department has many employees. Which table gets the foreign key?"
+  },
+  {
+   "id": "weak",
+   "fp": "2|Weak entities|A weak entity borrows part of its key|",
+   "s": 2,
+   "t": "Weak entities",
+   "h": "A weak entity borrows part of its key",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "2|Finish||",
+   "s": 2,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": []
+}

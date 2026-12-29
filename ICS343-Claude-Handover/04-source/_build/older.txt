@@ -1,0 +1,5 @@
+system net-code (Error codes: parity, CRC, checksum and Hamming code): kinds none; files systems/net-code/engine.js, systems/net-code/figure
+built C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\_build\chk-net343.html 4715 KB
+built C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\_build\chk-swe363.html 2026 KB
+built C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\_build\chk-swe326.html 2516 KB
+built C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\_build\chk-swe316.html 1696 KB

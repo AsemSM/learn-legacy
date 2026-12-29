@@ -1,0 +1,102 @@
+{
+ "kinds": {},
+ "symbols": [],
+ "synonyms": {},
+ "terms": {
+  "transaction failure": {
+   "name": "transaction failure",
+   "def": "One transaction has to be rolled back. The database keeps running.",
+   "home": "ch9b:failures"
+  },
+  "system failure": {
+   "name": "system failure",
+   "def": "Main memory is lost. The disk normally survives.",
+   "home": "ch9b:failures"
+  },
+  "storage media failure": {
+   "name": "storage media failure",
+   "def": "The database is damaged or cannot be reached.",
+   "home": "ch9b:failures"
+  },
+  "recovery log": {
+   "name": "recovery log",
+   "def": "A file with a record of every database operation, in order.",
+   "home": "ch9b:log"
+  },
+  "update record": {
+   "name": "update record",
+   "def": "A log line with the transaction, the data, the original value and the new value.",
+   "home": "ch9b:log"
+  },
+  "compensation record": {
+   "name": "compensation record",
+   "def": "A log line saying that a rollback restored the original value. Also called undo record.",
+   "home": "ch9b:log"
+  },
+  "transaction record": {
+   "name": "transaction record",
+   "def": "A log line with start, commit or rollback of a transaction.",
+   "home": "ch9b:log"
+  },
+  "checkpoint": {
+   "name": "checkpoint",
+   "def": "A moment when all of main memory is saved to storage.",
+   "home": "ch9b:log"
+  },
+  "checkpoint record": {
+   "name": "checkpoint record",
+   "def": "A log line that marks a checkpoint and lists the active transactions.",
+   "home": "ch9b:log"
+  },
+  "redo phase": {
+   "name": "redo phase",
+   "def": "Reading the log forward from the last checkpoint and repeating the changes.",
+   "home": "ch9b:redo"
+  },
+  "undo phase": {
+   "name": "undo phase",
+   "def": "Reading the log backwards and rolling back transactions that never ended.",
+   "home": "ch9b:redo"
+  },
+  "availability": {
+   "name": "availability",
+   "def": "The percentage of time a system works from the point of view of its users.",
+   "home": "ch9b:backups"
+  },
+  "cold backup": {
+   "name": "cold backup",
+   "def": "A copy of the database made from time to time while processing is paused.",
+   "home": "ch9b:backups"
+  },
+  "hot backup": {
+   "name": "hot backup",
+   "def": "A second database that follows the first through its log records.",
+   "home": "ch9b:backups"
+  },
+  "session": {
+   "name": "session",
+   "def": "The time from connecting to the server until disconnecting.",
+   "home": "ch9b:set-level"
+  },
+  "autocommit": {
+   "name": "autocommit",
+   "def": "A system variable. When ON, each lone statement is a transaction of its own.",
+   "home": "ch9b:set-level"
+  },
+  "savepoint": {
+   "name": "savepoint",
+   "def": "A named point inside a transaction to which it can return.",
+   "home": "ch9b:savepoint"
+  },
+  "dirty block": {
+   "name": "dirty block",
+   "def": "A block that was changed in main memory and is not on storage yet.",
+   "home": "ch9b:savepoint"
+  },
+  "fuzzy checkpoint": {
+   "name": "fuzzy checkpoint",
+   "def": "A checkpoint during which processing continues.",
+   "home": "ch9b:savepoint"
+  }
+ }
+}

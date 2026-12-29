@@ -1,0 +1,576 @@
+{
+ "module": "2",
+ "checks": [
+  {
+   "id": "m2-c4",
+   "a": 1,
+   "why": "The corrupted bits are positions 4, 6 and 7. Burst length runs from the first to the last corrupted bit: 7 − 4 + 1 = <b>4</b>.",
+   "whyNot": {
+    "0": "3 is how many bits changed. Length counts the whole span, including bit 5, which survived.",
+    "2": "Count again: positions 4 to 7 is four bits, not five.",
+    "3": "That is the size of the data unit, not the burst."
+   },
+   "hint": "Find the first and the last corrupted bit."
+  },
+  {
+   "id": "m2-c10",
+   "a": 1,
+   "why": "101 is a valid codeword, so the checker extracts <b>10</b>. It has no way to know whether 10 was really sent; that is exactly how undetected errors happen.",
+   "whyNot": {
+    "0": "The receiver only discards invalid codewords. 101 is in the table.",
+    "2": "01 encodes as 011, not 101.",
+    "3": "Detection only discards. Nothing on this slide asks for retransmission, and here nothing even looks wrong."
+   },
+   "hint": "Is 101 in the table?"
+  },
+  {
+   "id": "m2-c16",
+   "a": 1,
+   "why": "For a linear code, d<sub>min</sub> is the fewest 1s in a non-zero codeword: 0111 and 1011 have three, but <b>1100 has two</b>. Check: d(0111, 1011) = 2.",
+   "whyNot": {
+    "0": "No two codewords differ in only one bit.",
+    "2": "3 is the most common weight here, but d<sub>min</sub> is the <b>smallest</b>.",
+    "3": "4 is the word length. d(0000, 1100) is only 2."
+   },
+   "hint": "Count the 1s in each non-zero codeword and take the smallest."
+  },
+  {
+   "id": "m2-c20",
+   "a": 2,
+   "why": "Two flips keep the count of 1s even, so the syndrome is 0 and the codeword is accepted. Since data bits changed, the extracted dataword is <b>wrong</b>.",
+   "whyNot": {
+    "0": "Two flips leave the count even. Only an odd number of flips makes the syndrome 1.",
+    "1": "The data bits changed, so the dataword can't be the correct one.",
+    "3": "Simple parity never corrects anything; it can only say yes or no."
+   },
+   "hint": "Does flipping two bits change whether the count of 1s is even?"
+  },
+  {
+   "id": "m2-c25",
+   "a": 3,
+   "why": "Four errors at rectangle corners put two flips in each affected row and two in each affected column, so every parity still checks out.",
+   "whyNot": {
+    "0": "A single error always fails one row and one column, even in the parity bits.",
+    "1": "The row passes, but the two columns each fail.",
+    "2": "The slides: 1, 2 or 3 errors are always detected."
+   },
+   "hint": "Which pattern puts an even number of flips in every row and column?"
+  },
+  {
+   "id": "m2-c31",
+   "a": 1,
+   "why": "The decision only looks at the <b>leftmost bit</b>. It is 0, so the divisor does not go in: quotient bit 0, XOR with <b>0000</b>.",
+   "whyNot": {
+    "0": "It's not about the whole window being zero. Only the leftmost bit decides.",
+    "2": "The quotient bit here is 0, and you still use 0000.",
+    "3": "You stop only when there is no bit left to bring down. The remainder is one bit shorter than the divisor."
+   },
+   "hint": "Which single bit decides?"
+  },
+  {
+   "id": "m2-c34",
+   "a": 1,
+   "why": "The valid part divides exactly, so what remains is the error itself: 0000001 ÷ 1011 leaves <b>001</b>. Non-zero, so it is discarded.",
+   "whyNot": {
+    "0": "000 would mean the change went unnoticed, but one flipped bit always shows with this divisor.",
+    "2": "110 is the sender's remainder for 1001, not the receiver's syndrome.",
+    "3": "Only the last bit changed, and the valid codeword divides exactly, so only that one bit is left over in the remainder."
+   },
+   "hint": "Mod-2 division is linear: the syndrome only depends on which bits flipped."
+  },
+  {
+   "id": "m2-c40",
+   "a": 1,
+   "why": "7 bits means degree r = 6, and L = 7 = r + 1, so the probability is 1 − (½)<sup>r−1</sup> = 1 − (½)<sup>5</sup> ≈ 0.969.",
+   "whyNot": {
+    "0": "All bursts are detected only up to L = r = 6.",
+    "2": "That is the L > r + 1 case.",
+    "3": "r is the degree (6), not the number of bits (7)."
+   },
+   "hint": "First find r: it is one less than the number of bits."
+  },
+  {
+   "id": "m2-c46",
+   "a": 0,
+   "why": "5 + 9 + 14 = 28 = 11100. Wrap: 1 + 1100 = 1101 (13). Complement: <b>0010 = 2</b>.",
+   "whyNot": {
+    "1": "That complements 28 mod 16 = 12. You dropped the carry instead of wrapping it.",
+    "2": "12 is the sum with the carry thrown away.",
+    "3": "13 is the wrapped sum. The checksum is its complement."
+   },
+   "hint": "Wrap, then complement."
+  },
+  {
+   "id": "m2-c49",
+   "a": 1,
+   "why": "Correct: 5 = 2t + 1 gives <b>t = 2</b>. (Used purely for detection, it would catch up to 4.)",
+   "whyNot": {
+    "0": "Detect s needs d<sub>min</sub> = s + 1, so it detects up to 4, not 5.",
+    "2": "4 is the detection limit. Correction needs twice the room.",
+    "3": "Correcting 3 would need d<sub>min</sub> = 7."
+   },
+   "hint": "Solve 2t + 1 = 5."
+  },
+  {
+   "id": "m2-c57",
+   "a": 2,
+   "why": "Syndrome P4 P2 P1 = 110 = <b>6</b>. Position 6 is checked by r<sub>4</sub> and r<sub>2</sub> only.",
+   "whyNot": {
+    "0": "That reads the syndrome backwards (011). P4 is the most significant bit.",
+    "1": "5 = 101 would need P4 and P1 to fail.",
+    "3": "Several checks failing is normal for one error. The combination names the position."
+   },
+   "hint": "Write the syndrome as P4 P2 P1 and read it in binary."
+  },
+  {
+   "id": "m2-c59",
+   "a": 2,
+   "why": "In CRC, each bit's position changes its weight in the division, so a reordering changes the syndrome. The other three only count or add, and order doesn't affect counts or sums.",
+   "whyNot": {
+    "0": "Addition is commutative, so the sum and the checksum stay the same (B6).",
+    "1": "Swapping doesn't change how many 1s there are.",
+    "3": "The rows swap together with their parity bits, and every column still has the same bits in it."
+   },
+   "hint": "Which method cares about where a bit is?"
+  }
+ ],
+ "book": [
+  {
+   "id": "Q3-5",
+   "a": 0,
+   "why": "Single-bit: exactly one bit changes. Burst: two or more bits change, and its <b>length</b> is measured from the first corrupted bit to the last, even if some bits in between are fine. Bursts are the more likely kind, because noise lasts longer than one bit.",
+   "whyNot": {
+    "1": "Either kind can flip a bit in either direction. The difference is how many bits change.",
+    "2": "Bits inside the burst can survive. They still count toward the length.",
+    "3": "The opposite: bits hit = rate × noise time, so faster links get bigger bursts."
+   }
+  },
+  {
+   "id": "Q3-6",
+   "parts": [
+    {
+     "label": "In a linear block code, the ______ of any two valid codewords is another valid codeword.",
+     "sel": [
+      "XOR (exclusive-OR)",
+      "AND",
+      "rotation",
+      "arithmetic sum"
+     ],
+     "a": 0
+    }
+   ],
+   "why": "A <b>linear block code</b> is one in which the exclusive-OR (addition modulo 2) of any two valid codewords creates another valid codeword. \"Any rotation is a codeword\" is the extra property of a <b>cyclic</b> code."
+  },
+  {
+   "id": "Q3-7",
+   "parts": [
+    {
+     "label": "k",
+     "num": 20,
+     "ph": "bits"
+    },
+    {
+     "label": "n",
+     "num": 25,
+     "ph": "bits"
+    },
+    {
+     "label": "r",
+     "num": 5,
+     "ph": "bits"
+    },
+    {
+     "label": "Redundant bits per dataword",
+     "num": 5,
+     "ph": "bits"
+    }
+   ],
+   "why": "k = dataword size = 20, n = codeword size = 25, r = n − k = <b>5</b>. The redundant bits added to each dataword are exactly r = 5."
+  },
+  {
+   "id": "Q3-8",
+   "parts": [
+    {
+     "label": "a. Valid codewords",
+     "num": 256
+    },
+    {
+     "label": "b. Invalid codewords",
+     "num": 768
+    }
+   ],
+   "why": "k = 8, n = 10. Valid = 2<sup>k</sup> = <b>256</b>. Invalid = 2<sup>n</sup> − 2<sup>k</sup> = 1024 − 256 = <b>768</b>."
+  },
+  {
+   "id": "Q3-9",
+   "a": 0,
+   "why": "d<sub>min</sub> is the smallest Hamming distance between all possible pairs of valid codewords. It sets what the code can do: detect up to d<sub>min</sub> − 1 errors, correct up to (d<sub>min</sub> − 1)/2.",
+   "whyNot": {
+    "1": "r is a size, not a distance. C(5, 4) and C(3, 2) both have r = 1 and d<sub>min</sub> = 2, but that is a coincidence.",
+    "2": "The weight shortcut works only for <b>linear</b> codes and only over <b>non-zero</b> codewords. The all-zero word has weight 0.",
+    "3": "That is the number of errors in one transmission, not a property of the code."
+   }
+  },
+  {
+   "id": "Q3-10",
+   "answers": [
+    "3"
+   ],
+   "num": 3,
+   "why": "To detect s errors, d<sub>min</sub> = s + 1 = 2 + 1 = <b>3</b>.",
+   "hints": [
+    {
+     "match": "^5$",
+     "msg": "5 = 2t + 1 is for <b>correcting</b> 2 errors."
+    },
+    {
+     "match": "^2$",
+     "msg": "With d<sub>min</sub> = 2, two flips could land on another valid codeword."
+    }
+   ]
+  },
+  {
+   "id": "Q3-11",
+   "parts": [
+    {
+     "label": "Dataword (k)",
+     "num": 4,
+     "ph": "bits"
+    },
+    {
+     "label": "Codeword (n)",
+     "num": 7,
+     "ph": "bits"
+    }
+   ],
+   "why": "n = 2<sup>3</sup> − 1 = <b>7</b>, k = 7 − 3 = <b>4</b>. This is Hamming(7, 4)."
+  },
+  {
+   "id": "Q3-12",
+   "parts": [
+    {
+     "label": "0s appended",
+     "num": 3
+    },
+    {
+     "label": "Remainder size",
+     "num": 3,
+     "ph": "bits"
+    },
+    {
+     "label": "Divisor size",
+     "num": 4,
+     "ph": "bits"
+    }
+   ],
+   "why": "n − k = 8 − 5 = <b>3</b> redundant bits, so 3 zeros are appended and the remainder has 3 bits. The divisor is one bit longer than the remainder: <b>4</b> bits."
+  },
+  {
+   "id": "Q3-13",
+   "a": 0,
+   "why": "A generator catches every single-bit error if it has at least two terms and its rightmost bit (the x<sup>0</sup> coefficient) is 1. <b>101</b> = x<sup>2</sup> + 1 qualifies.",
+   "whyNot": {
+    "1": "100 ends in 0, so a single error x<sup>i</sup> can be a multiple of it.",
+    "2": "1 has only one bit. Every pattern is divisible by 1, so the syndrome is always 0."
+   }
+  },
+  {
+   "id": "Q3-14",
+   "a": [
+    0,
+    1
+   ],
+   "why": "A generator catches every odd number of errors if it is divisible by x + 1 (binary 11), which happens exactly when it has an <b>even number of terms</b>. 10111 and 101101 have four 1s each; 111 has three."
+  },
+  {
+   "id": "Q3-15",
+   "parts": [
+    {
+     "label": "a. 5",
+     "num": 1,
+     "ph": "probability"
+    },
+    {
+     "label": "b. 7",
+     "num": 0.96875,
+     "tol": 0.001,
+     "ph": "probability"
+    },
+    {
+     "label": "c. 10",
+     "num": 0.984375,
+     "tol": 0.001,
+     "ph": "probability"
+    }
+   ],
+   "why": "7 bits → degree <b>r = 6</b>. (a) L = 5 ≤ r: always detected, probability <b>1</b>. (b) L = 7 = r + 1: 1 − (½)<sup>5</sup> = <b>0.96875</b>. (c) L = 10 &gt; r + 1: 1 − (½)<sup>6</sup> = <b>0.984375</b>."
+  },
+  {
+   "id": "Q3-16",
+   "a": 0,
+   "why": "The checksum is a sum, and a + b = b + a. Swapped items give the same sum, so the receiver's complement is still 0 and it accepts. CRC does not have this weakness.",
+   "whyNot": {
+    "1": "Wrapped one's-complement addition gives the same result in any order.",
+    "2": "Different items still add up to the same total in either order.",
+    "3": "Complementing a sum that didn't change changes nothing."
+   }
+  },
+  {
+   "id": "Q3-17",
+   "st": [
+    {
+     "t": "The checksum can be all 0s.",
+     "a": true,
+     "why": "The checksum is the complement of the wrapped sum, so it is 0 whenever the wrapped sum is all 1s."
+    },
+    {
+     "t": "This happens when the wrapped sum of the data is all 1s (0xFFFF for 16 bits).",
+     "a": true,
+     "why": "For example the single item 0xFFFF, or 0x1234 + 0xEDCB = 0xFFFF."
+    },
+    {
+     "t": "The checksum is 0 only when all the data items are 0.",
+     "a": false,
+     "why": "All-zero data gives a sum of 0 and a checksum of all 1s (0xFFFF), the opposite."
+    }
+   ],
+   "why": "Yes. The checksum is all 0s exactly when the wrapped sum is all 1s, for example data 0x1234 and 0xEDCB."
+  },
+  {
+   "id": "P3-3",
+   "parts": [
+    {
+     "label": "a. 1500 bps",
+     "num": 3,
+     "ph": "bits"
+    },
+    {
+     "label": "b. 12 kbps",
+     "num": 24,
+     "ph": "bits"
+    },
+    {
+     "label": "c. 100 kbps",
+     "num": 200,
+     "ph": "bits"
+    },
+    {
+     "label": "d. 100 Mbps",
+     "num": 200000,
+     "ph": "bits"
+    }
+   ],
+   "why": "bits = rate × 0.002 s: 1500 × 0.002 = <b>3</b>, 12,000 × 0.002 = <b>24</b>, 100,000 × 0.002 = <b>200</b>, 100,000,000 × 0.002 = <b>200,000</b>. Same noise, far more damage at high speed."
+  },
+  {
+   "id": "P3-4",
+   "parts": [
+    {
+     "label": "a. 10001 ⊕ 10001",
+     "ans": [
+      "00000"
+     ],
+     "norm": "bin",
+     "ph": "5 bits"
+    },
+    {
+     "label": "b. 11100 ⊕ 00000",
+     "ans": [
+      "11100"
+     ],
+     "norm": "bin",
+     "ph": "5 bits"
+    },
+    {
+     "label": "c. 10011 ⊕ 11111",
+     "ans": [
+      "01100"
+     ],
+     "norm": "bin",
+     "ph": "5 bits"
+    },
+    {
+     "label": "XOR with all 1s…",
+     "sel": [
+      "complements (flips) every bit",
+      "leaves the word unchanged",
+      "gives all 0s"
+     ],
+     "a": 0
+    }
+   ],
+   "why": "(a) A word XOR itself is all 0s, so d(x, x) = 0. (b) XOR with all 0s leaves the word unchanged. (c) XOR with all 1s <b>complements</b> the word: 10011 → 01100."
+  },
+  {
+   "id": "P3-5",
+   "a": 0,
+   "why": "Linear means the XOR of <b>every</b> pair of codewords is a codeword. One pair that fails is enough: 01011 ⊕ 10111 = <b>11100</b> is not in the set. (01011 ⊕ 11111 = 10100 also works.)",
+   "whyNot": {
+    "1": "That pair passes the test. Passing cases can't prove anything is broken.",
+    "2": "Also passes: any word XOR itself is 00000, which is in the set.",
+    "3": "4 = 2<sup>2</sup> is a power of 2, and the count alone never proves linearity either way."
+   }
+  },
+  {
+   "id": "P3-6",
+   "parts": [
+    {
+     "label": "a. d(10000, 00000)",
+     "num": 1
+    },
+    {
+     "label": "b. d(10101, 10000)",
+     "num": 2
+    },
+    {
+     "label": "c. d(00000, 11111)",
+     "num": 5
+    },
+    {
+     "label": "d. d(00000, 00000)",
+     "num": 0
+    }
+   ],
+   "why": "XOR and count the 1s: 10000 → <b>1</b>, 00101 → <b>2</b>, 11111 → <b>5</b>, 00000 → <b>0</b>."
+  },
+  {
+   "id": "P3-7",
+   "parts": [
+    {
+     "label": "a. 0101100 rotated left",
+     "ans": [
+      "1011000"
+     ],
+     "norm": "bin",
+     "ph": "7 bits"
+    },
+    {
+     "label": "Is it a codeword?",
+     "sel": [
+      "Yes (dataword 1011)",
+      "No"
+     ],
+     "a": 0
+    },
+    {
+     "label": "b. 0010110 ⊕ 1111111",
+     "ans": [
+      "1101001"
+     ],
+     "norm": "bin",
+     "ph": "7 bits"
+    },
+    {
+     "label": "Is it a codeword?",
+     "sel": [
+      "Yes (dataword 1101)",
+      "No"
+     ],
+     "a": 0
+    }
+   ],
+   "why": "(a) Rotating left gives <b>1011000</b>, the codeword for 1011, so the cyclic test passes (rotating right gives 0010110, also a codeword). (b) 0010110 ⊕ 1111111 = <b>1101001</b>, the codeword for 1101, so the linear test passes. Two passing tests support, but do not prove, that the code is cyclic and linear."
+  },
+  {
+   "id": "P3-8",
+   "parts": [
+    {
+     "label": "a. Does it detect every single error?",
+     "sel": [
+      "Yes: more than one term and the rightmost bit is 1",
+      "No: it has too many 0s",
+      "Only in the data part"
+     ],
+     "a": 0
+    },
+    {
+     "label": "b. Does it detect every burst of size 6?",
+     "sel": [
+      "Yes: 6 ≤ r = 8",
+      "No: only bursts of 9 or more",
+      "Only with probability 1 − (½)⁸"
+     ],
+     "a": 0
+    },
+    {
+     "label": "c. P(detect a burst of size 9)",
+     "num": 0.9921875,
+     "tol": 0.0005,
+     "ph": "probability"
+    },
+    {
+     "label": "d. P(detect a burst of size 15)",
+     "num": 0.99609375,
+     "tol": 0.0005,
+     "ph": "probability"
+    }
+   ],
+   "why": "r = 8. (a) Yes, it has more than one term and the x<sup>0</sup> coefficient is 1. (b) Yes, every burst of length ≤ 8 is caught. (c) 9 = r + 1: 1 − (½)<sup>7</sup> ≈ <b>0.992</b>. (d) 15 &gt; r + 1: 1 − (½)<sup>8</sup> ≈ <b>0.996</b>."
+  },
+  {
+   "id": "P3-9",
+   "parts": [
+    {
+     "label": "a. 1001011",
+     "ans": [
+      "0"
+     ],
+     "norm": "bin"
+    },
+    {
+     "label": "b. 0001100",
+     "ans": [
+      "0"
+     ],
+     "norm": "bin"
+    },
+    {
+     "label": "c. 1000000",
+     "ans": [
+      "1"
+     ],
+     "norm": "bin"
+    },
+    {
+     "label": "d. 1110111",
+     "ans": [
+      "0"
+     ],
+     "norm": "bin"
+    }
+   ],
+   "why": "Count the 1s: four, two, one, six. Only (c) is odd, so only (c) gets parity bit <b>1</b>."
+  },
+  {
+   "id": "P3-10",
+   "parts": [
+    {
+     "label": "Dividend (after appending 0s)",
+     "ans": [
+      "1010011110000"
+     ],
+     "norm": "bin",
+     "ph": "13 bits"
+    },
+    {
+     "label": "Remainder",
+     "ans": [
+      "0101"
+     ],
+     "norm": "bin",
+     "ph": "4 bits"
+    },
+    {
+     "label": "Codeword",
+     "ans": [
+      "1010011110101"
+     ],
+     "norm": "bin",
+     "ph": "13 bits"
+    }
+   ],
+   "why": "The divisor has 5 bits, so append <b>four</b> 0s: 1010011110000. Divide mod 2 by 10111 (quotient 100110111, discarded) and the remainder is <b>0101</b>. Codeword = 101001111 | 0101 = <b>1010011110101</b>. Dividing the codeword by 10111 leaves 0000.",
+   "note": "The full step-by-step division is in the \"CRC division machine\" slide: choose the B4 preset."
+  }
+ ]
+}

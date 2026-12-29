@@ -1,0 +1,191 @@
+{
+ "chapter": "review",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 363 · Exam-eve review|Chapters 4 to 8 on one screen per topic|",
+   "s": 0,
+   "t": "SWE 363 · Exam-eve review",
+   "h": "Chapters 4 to 8 on one screen per topic",
+   "q": ""
+  },
+  {
+   "id": "booklet",
+   "fp": "1|The booklet|Fifteen minutes with an app you have never seen|",
+   "s": 1,
+   "t": "The booklet",
+   "h": "Fifteen minutes with an app you have never seen",
+   "q": ""
+  },
+  {
+   "id": "js-convert",
+   "fp": "2|JavaScript|Conversions, equality and truthy values|",
+   "s": 2,
+   "t": "JavaScript",
+   "h": "Conversions, equality and truthy values",
+   "q": ""
+  },
+  {
+   "id": "js-arrays",
+   "fp": "2|JavaScript|Arrays and objects: changed in place, or new|",
+   "s": 2,
+   "t": "JavaScript",
+   "h": "Arrays and objects: changed in place, or new",
+   "q": ""
+  },
+  {
+   "id": "js-functions",
+   "fp": "2|JavaScript|Functions, strings, dates and errors|",
+   "s": 2,
+   "t": "JavaScript",
+   "h": "Functions, strings, dates and errors",
+   "q": ""
+  },
+  {
+   "id": "json-fetch",
+   "fp": "3|React|JSON and fetch: what counts as failure|",
+   "s": 3,
+   "t": "React",
+   "h": "JSON and fetch: what counts as failure",
+   "q": ""
+  },
+  {
+   "id": "react-jsx",
+   "fp": "3|React|JSX, props and events|",
+   "s": 3,
+   "t": "React",
+   "h": "JSX, props and events",
+   "q": ""
+  },
+  {
+   "id": "react-state",
+   "fp": "3|React|State and effects|",
+   "s": 3,
+   "t": "React",
+   "h": "State and effects",
+   "q": ""
+  },
+  {
+   "id": "react-forms",
+   "fp": "3|React|Forms and controlled inputs|",
+   "s": 3,
+   "t": "React",
+   "h": "Forms and controlled inputs",
+   "q": ""
+  },
+  {
+   "id": "modules-npm",
+   "fp": "4|Node and Express|Node, npm and modules|",
+   "s": 4,
+   "t": "Node and Express",
+   "h": "Node, npm and modules",
+   "q": ""
+  },
+  {
+   "id": "express-routes",
+   "fp": "4|Node and Express|Routes and where request data lives|",
+   "s": 4,
+   "t": "Node and Express",
+   "h": "Routes and where request data lives",
+   "q": ""
+  },
+  {
+   "id": "express-middleware",
+   "fp": "4|Node and Express|Middleware order and next()|",
+   "s": 4,
+   "t": "Node and Express",
+   "h": "Middleware order and next()",
+   "q": ""
+  },
+  {
+   "id": "mongo-shell",
+   "fp": "5|MongoDB and REST|MongoDB: queries, updates and what they report|",
+   "s": 5,
+   "t": "MongoDB and REST",
+   "h": "MongoDB: queries, updates and what they report",
+   "q": ""
+  },
+  {
+   "id": "mongoose",
+   "fp": "5|MongoDB and REST|Mongoose: what each call gives back|",
+   "s": 5,
+   "t": "MongoDB and REST",
+   "h": "Mongoose: what each call gives back",
+   "q": ""
+  },
+  {
+   "id": "rest-status",
+   "fp": "5|MongoDB and REST|REST verbs and the status codes this course uses|",
+   "s": 5,
+   "t": "MongoDB and REST",
+   "h": "REST verbs and the status codes this course uses",
+   "q": ""
+  },
+  {
+   "id": "auth-jwt",
+   "fp": "6|Auth and MERN|Tokens: JWT, headers and localStorage|",
+   "s": 6,
+   "t": "Auth and MERN",
+   "h": "Tokens: JWT, headers and localStorage",
+   "q": ""
+  },
+  {
+   "id": "auth-hash",
+   "fp": "6|Auth and MERN|Passwords: hashes, salt and bcrypt|",
+   "s": 6,
+   "t": "Auth and MERN",
+   "h": "Passwords: hashes, salt and bcrypt",
+   "q": ""
+  },
+  {
+   "id": "mern-fails",
+   "fp": "6|Auth and MERN|The MERN app when something fails|",
+   "s": 6,
+   "t": "Auth and MERN",
+   "h": "The MERN app when something fails",
+   "q": ""
+  },
+  {
+   "id": "book-vs-code",
+   "fp": "7|Textbook and code|Where the textbook and running code disagree|",
+   "s": 7,
+   "t": "Textbook and code",
+   "h": "Where the textbook and running code disagree",
+   "q": ""
+  },
+  {
+   "id": "check-fetch",
+   "fp": "8|Check · Mixed review|A 404 on the client|<pre class=\"code\">try {\n   const response = await fetch(\"/api/songs/\" + id);\n   console.log(\"ok:\", response.ok);\n} catch (err) {\n   console.log(\"caught\");\n}</pre><p>The server answers 404. What is printed?</p>",
+   "s": 8,
+   "t": "Check · Mixed review",
+   "h": "A 404 on the client",
+   "q": "<pre class=\"code\">try {\n   const response = await fetch(\"/api/songs/\" + id);\n   console.log(\"ok:\", response.ok);\n} catch (err) {\n   console.log(\"caught\");\n}</pre><p>The server answers 404. What is printed?</p>"
+  },
+  {
+   "id": "check-find",
+   "fp": "8|Check · Mixed review|No document matches|<pre class=\"code\">const list = await Student.find({ name: \"Zoe\" });</pre><p>No student is named Zoe. What is <code>list</code>?</p>",
+   "s": 8,
+   "t": "Check · Mixed review",
+   "h": "No document matches",
+   "q": "<pre class=\"code\">const list = await Student.find({ name: \"Zoe\" });</pre><p>No student is named Zoe. What is <code>list</code>?</p>"
+  },
+  {
+   "id": "check-header",
+   "fp": "8|Check · Mixed review|Reading a header|<p>The client sends the header <code>X-Auth: eyJ0eXAi...</code> with a good token. On the server, what is <code>req.headers[\"X-Auth\"]</code>?</p>",
+   "s": 8,
+   "t": "Check · Mixed review",
+   "h": "Reading a header",
+   "q": "<p>The client sends the header <code>X-Auth: eyJ0eXAi...</code> with a good token. On the server, what is <code>req.headers[\"X-Auth\"]</code>?</p>"
+  },
+  {
+   "id": "finish",
+   "fp": "8|Finish||",
+   "s": 8,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": []
+}

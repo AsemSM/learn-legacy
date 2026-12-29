@@ -1,0 +1,23 @@
+{
+ "id": "ch13",
+ "num": 13,
+ "short": "Security",
+ "title": "Network security",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE",
+  "ops": "OPS"
+ },
+ "tutor": {
+  "focus": "Chapter 13: network security: attacks, classical ciphers by hand, DES and AES, RSA and fast powers, hash, MAC and signature, nonce, KDC, Diffie-Hellman, certificates, IPSec, SSL/TLS, PGP and S/MIME, firewalls. The final asks definitions and short scenarios (multiple choice) and short written parts.",
+  "numbers": "every computed value must come from the calc tool (ops ch13.*) when it is available. Never do arithmetic in your head.",
+  "calcTopics": "additive, autokey, transpose, rsa, power, dh"
+ }
+}

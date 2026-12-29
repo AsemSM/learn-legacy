@@ -1,0 +1,14 @@
+{
+ "id": "rev",
+ "num": "1, 9, 10",
+ "short": "Midterm",
+ "title": "Midterm revision",
+ "files": ["content.js", "widgets.js", "tutor.js", "questions.js", "bank.js"],
+ "exports": {"notes": "WIDGET_NOTE", "opdoc": "OPDOC", "scope": "SCOPE"},
+ "tutor": {
+  "focus": "Midterm revision (chapters 1, 10 and 9): one web request from a browser to a server. Topologies and packet switching, the five layers and encapsulation, DNS, UDP, ports and sockets, the TCP handshake, HTTP messages and connections, sliding windows, Go-Back-N, Selective Repeat, TCP acknowledgments, flow and congestion control, cookies and caching, e-mail and Base64, FTP and SSH. Asked as multiple choice and short written parts with one mark per blank.",
+  "numbers": "TCP acknowledgment number = next byte expected; SYN and FIN use one number each. Go-Back-N: ACK n = everything before n arrived; Selective Repeat: ACK n = packet n arrived. cwnd counts in MSS. Show each step.",
+  "calcTopics": ""
+ },
+ "exam": "Not on the final"
+}

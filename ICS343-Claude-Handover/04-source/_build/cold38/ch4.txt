@@ -1,0 +1,271 @@
+## start | Ethernet: one frame, from 10 Mbps to 10 Gbps
+In the 1980s the computers of an office shared one long cable at 10 Mbps. Today the same office runs a thousand times faster, through switches and fiber.
+Yet a frame built for that first cable would still be understood today.
+This chapter follows one network as it gets faster. First the original design: how a bit looks on the cable, what a frame carries, and how it names its receiver. Then the speed goes up by ten, three times in a row, and each time something breaks.
+By the end you can read an Ethernet frame from its raw bytes, and say what each generation had to give up.
+[figure] 
+[remember] Same frame, same addresses, faster every time. The question is what broke on the way.
+
+## one-cable | One cable past every desk
+A local area network (LAN) connects the computers of one building or one campus. The first popular kind was simple: one long cable ran past every desk, and each computer, called a station, tapped into it.
+This was Ethernet, designed in the 1970s by Robert Metcalfe and David Boggs. It ran at 10 Mbps.
+In the figure B sends to D. The signal does not travel to D alone: it runs both ways along the cable and reaches every station. What one station sends, all of them hear.
+Whose turn it is to speak is already settled, by CSMA/CD. But this was one way to build a LAN among several, and for a while nobody knew which would win.
+[figure] Start One shared cable The frame Addresses From a cable to a switch Ten times faster | A hears it too B sends C hears it too D its frame E hears it too the signal from B runs both ways along one shared cable
+[remember] On a shared cable every station hears every frame, so a frame must say where it starts and whom it is for.
+
+## rivals | Why this LAN outlived the others
+Ethernet had competitors. They were built on other shapes, or topologies. A single cable shared by all is a bus.
+Token Ring joined the stations in a ring and let a station send only while it held a small frame called the token. Token Bus passed the same token along a bus. FDDI, a ring of optical fiber, reached 100 Mbps when Ethernet was still at 10.
+They are almost gone today. Ethernet stayed because it could be upgraded without throwing away what was already installed: each new version kept the frame and the addresses of the old one.
+Its shape did change. Most LANs today are a star, with every station on its own cable to a device in the middle. The frame survived the cable it was designed for.
+[figure] bus ring center star
+[remember] Bus, ring and star are shapes of a LAN. Ethernet began as a bus and is a star today, with the same frame.
+
+## ieee802 | Where Ethernet sits in the layers
+Cards from different makers had to understand each other. So in 1985 the IEEE, an engineering society, started a project for common LAN rules: Project 802.
+A LAN only moves frames across one network. So the standard fills only the two lowest layers, physical and data link.
+It splits the data-link layer into two sublayers. Logical link control (LLC) is similar to the data-link control you know: the jobs that are the same for every LAN. Media access control (MAC) holds what differs: who may send, and the format of the frame. CSMA/CD and the Ethernet frame live in the MAC sublayer.
+All of this is done by the network interface card (NIC), the hardware that joins a station to the cable. Two of its jobs come next: to send bits in a form the others can read, and to say whom each frame is for.
+[figure] The layers you know What IEEE 802 fills in Network and above not part of the standard Data link LLC logical link control, the same for every LAN MAC media access control: whose turn, and the frame Physical Physical one version per kind of cable and rate
+[remember] IEEE 802 covers the physical and data-link layers only, and splits data link into LLC and MAC.
+
+## manchester | Giving every bit its own tick
+A bit travels as a voltage, high or low. The obvious plan is one level for a whole bit. Then five equal bits in a row are one long flat line, and a receiver whose clock is slightly off counts four, or six.
+Ethernet's answer is Manchester encoding: the signal changes in the middle of every bit. A 0 goes from high to low. A 1 goes from low to high.
+The arrows in the figure mark those changes. The receiver sets its clock by them, so the code is called self-synchronizing.
+Token Ring used a variant, differential Manchester. It also changes in the middle of every bit, but the value is read at the start of the bit: a change there means 0, no change means 1.
+The price is speed: one bit now needs two signal levels, one after the other. At 10 Mbps the cable can take it. Keep this price in mind.
+[figure] 1 0 1 0 0 1 1 1 Manchester + 0 − Differential Manchester starts high + 0 −
+[remember] Manchester: 0 falls, 1 rises, in the middle of the bit. The clock comes free, the signal rate doubles.
+
+## practice-s1 | Practice questions
+7 questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## frame | What one frame carries
+The receiver can tell the bits apart now. What do they say? The line is quiet, then bits arrive. The receiver must wake up, find the first byte, and learn whom the frame is for. The fields come in that order.
+The preamble is 7 bytes of alternating 10101010: an alarm, and a rhythm to set the clock by. The start frame delimiter (SFD) breaks the rhythm with 10101011. Its last two bits, 11, say: the frame starts now. The physical layer adds both, so they do not count as part of the frame.
+Then the frame itself: destination address first, then source address. The type says which protocol the data belongs to, such as IP or ARP. Last comes a 4-byte CRC, computed over everything before it. That makes 18 bytes around the data.
+[figure] Start One shared cable The frame Addresses From a cable to a switch Ten times faster | physical layer, sent first Preamble 7 bytes SFD 1 bytes the frame: 64 to 1518 bytes Destination address 6 bytes Source address 6 bytes Type 2 bytes Data and padding 46 to 1500 bytes CRC 4 bytes
+[remember] Preamble 7 and SFD 1 outside the frame; inside it 6 + 6 + 2 + data + 4 bytes.
+
+## frame-size | When the data is too short or too long
+An upper layer hands the card 30 bytes to send. Around them go the 18 bytes of addresses, type and CRC. That would make a frame of 48 bytes, and Ethernet does not allow it: a frame has at least 64 bytes.
+So the data field must hold at least 46 bytes, since 64 − 18 = 46. The card fills the gap with zeros, called padding: here 46 − 30 = 16 bytes.
+The receiver hands data and padding upward together. Ethernet cannot tell them apart, so the upper protocol must know its own length.
+There is an upper limit too: 1500 bytes of data, so the longest frame has 1500 + 18 = 1518 bytes. Memory was expensive then, and receivers wanted small buffers. Also, a station with a huge frame would keep everyone else off the cable. Longer data is cut up: 4000 bytes need three frames, with 1500, 1500 and 1000.
+[figure] 30 bytes of data 46 bytes of data 1500 bytes of data physical layer, sent first Preamble 7 bytes SFD 1 bytes the frame: 64 bytes Destination address 6 bytes Source address 6 bytes Type 2 bytes Data 30 bytes Padding 16 bytes CRC 4 bytes 46 − 30 = 16 bytes of padding. Frame: 46 + 18 = 64 bytes.
+[remember] Data 46 to 1500 bytes, frame 64 to 1518 bytes. Below 46 the card pads with zeros. The maximum keeps buffers small and turns fair.
+
+## why-limits | Why a frame needs 64 bytes
+The minimum of 64 bytes was not chosen at random. It comes from the rule you know from CSMA/CD. A station notices a collision only while it is still sending. Once its last bit is out, it stops checking. So how long can the news of a collision take?
+Take the worst case on the largest 10 Mbps network, and step through the moments in the figure. On that network the signal of A needs at most 25.6 μs to reach D. That is a limit set by the standard: the time in the cable plus the delay in the equipment on the way. Just before it arrives, D starts to send, and the two signals collide. The garbled signal needs another 25.6 μs to run back. A hears of it after 51.2 μs.
+10 Mbps is 10 bits in every microsecond. So in 51.2 μs a card sends 51.2 × 10 = 512 bits, which is 64 bytes. The 64-byte frame is only now finished, so A notices. A 32-byte frame was over after 25.6 μs. Its sender believes that all went well, and the frame is lost.
+The minimum is a time, written as a number of bits. It will matter again when the bits go faster.
+The same reasoning gives the minimum frame for any cable. Take 1,000 m at 10 Mbps. The signal needs 1,000 / (2 × 10⁸) s = 5 µs one way, so 10 µs there and back. In 10 µs a 10 Mbps card sends 10 × 10 = 100 bits, so a frame must be at least 100 bits long on that cable. In general: the time there and back, times the bits that leave in one second.
+[figure] 13 μs 25.6 μs 38 μs 51.2 μs A frame of 64 bytes A D 512 of 512 bits sent A was sending until now, so it notices the collision. A frame of 32 bytes A D 256 of 256 bits sent A finished long ago. It notices nothing.
+[remember] A sender must still be sending when the news of a collision returns: 51.2 μs at 10 Mbps, which is 512 bits or 64 bytes.
+
+## best-effort | A damaged frame simply disappears
+At the end of every frame stands the CRC. Noise flips one bit on the way. The receiver runs the CRC over the frame it got, and the result is not zero. What happens next is surprising: nothing. The receiver throws the frame away and tells nobody.
+Ethernet works this way on purpose. It is connectionless: a card sends a frame whenever it has one, without arranging anything first, and each frame stands alone. And it is unreliable: no acknowledgment, no resending.
+IP works in the same style: it sends and promises nothing. Finding the loss and sending the data again is left to a higher layer that needs it, such as TCP.
+The CRC tells the receiver that a frame is broken, never which bit, so there is nothing to repair here either. The check is 32 bits long, which is why it is called CRC-32.
+[figure] Arrives as sent One bit flipped Destination address 4A 30 10 21 10 1A Source address 02 00 00 00 00 0A Type 08 00 Data and padding 49 65 6C 6C 6F ... 48 became 49: one bit CRC 17 4E F3 CE computed by the sender The check is not zero: with 49 the CRC would have to be 84 D5 3A B1. The receiver drops the frame and tells nobody.
+[remember] Ethernet checks every frame and drops bad ones in silence. Recovery belongs to the layers above.
+
+## practice-s2 | Practice questions
+3 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## mac | An address that lives in the card
+The frame begins with whom it is for. The name used there comes from the NIC: each card provides its station with a link-layer address of 6 bytes, 48 bits. It is also called the MAC address or the physical address.
+Nobody writes 48 bits by hand. Each byte becomes two hexadecimal digits, and colons separate the bytes:
+4A:30:10:21:10:1A
+The figure opens up the first byte. The digit 4 stands for 0100 and the digit A for 1010, so 4A is 01001010.
+Now the answer to the open question: every station hears the frame, and each card compares the destination with its own address. The card that matches keeps the frame, and the others drop it.
+[figure] Start One shared cable The frame Addresses From a cable to a switch Ten times faster | 4A 30 10 21 10 1A the first byte, opened up 4 0100 half a byte A 1010 half a byte 6 bytes × 8 bits = 48 bits = 12 hex digits
+[remember] A link-layer (MAC) address: 48 bits in the card, written as 6 pairs of hex digits.
+
+## line-order | The order the bits leave the card
+Exams like one detail about these addresses: the order of the bits on the cable. If you look at the bits on the cable, you will not find the address as it is written. The bytes leave from left to right, as you would expect. But inside each byte the last bit goes first.
+Follow 47 in the figure. Written in binary it is 01000111. On the cable the same byte is 11100010, read backwards. The next byte, 20, is 00100000 and travels as 00000100.
+So never reverse the whole address. Reverse the eight bits of each byte, and keep the bytes in their places. Practice has this with new addresses.
+The order has a use. The very first bit on the cable is the last bit of byte 1, and that bit happens to be the most useful one in the whole address. The next page shows why.
+[figure] Written In binary On the cable, first bit left 47 01000111 11100010 20 00100000 00000100 1B 00011011 11011000 2E 00101110 01110100 08 00001000 00010000 EE 11101110 01110111 The top line is sent first, then the next. The marked bit is the very first on the cable.
+[remember] Bytes left to right, bits of each byte right to left: 47 is sent as 11100010.
+
+## three-types | One station, a group, or everyone
+Some frames are meant for one station, some for several. The destination address says which, in a single bit: the last bit of the first byte.
+If it is 0, the address is unicast: one station. If it is 1, it is multicast: every station that joined that group. When all 48 bits are 1, it is broadcast: everyone on the LAN.
+There is a quick way to see it. The last bit of the first byte is also the last bit of the second hex digit, and a number ending in a 1 bit is odd. Second digit even: unicast. Odd: multicast. All F: broadcast.
+In the figure, 4A has the second digit A, which is 10, even. 47 has 7, odd. Only the first byte matters.
+A source address is always unicast, because a frame comes from one station.
+The address in a card is the source address of every frame it sends, and a source is always one station. So the address in a card is always unicast: its second hex digit is even. An address such as A3:... is multicast and cannot belong to a card; A2:... can.
+[figure] 4A 30 10 21 10 1A 0 1 0 0 1 0 1 0 Unicast. Only the station whose card has this address. 47 20 1B 2E 08 EE 0 1 0 0 0 1 1 1 Multicast. Every station that joined this group. FF FF FF FF FF FF 1 1 1 1 1 1 1 1 Broadcast. Every station on the LAN.
+[remember] Look at the second hex digit: even is unicast, odd is multicast, FF:FF:FF:FF:FF:FF is broadcast.
+
+## read-hex | Reading a frame from raw bytes
+Start from the dump
+To find a fault in a network, you look at the frames themselves. A capture tool shows a frame as bare bytes in hexadecimal, with no names on them. You cut them into fields by counting. Preamble and SFD are not shown, because the card has already used them. So the first 6 bytes are the destination: FF FF FF FF FF FF. Every bit is 1, a broadcast.
+The next six
+Bytes 7 to 12 are the source: 02 00 00 00 00 0A, written 02:00:00:00:00:0A. The second digit 2 is even, so it is unicast, as a source must be.
+Two bytes of type
+Bytes 13 and 14 are 08 06. The type is a number from a fixed list. Two are worth knowing: 08 00 is IP and 08 06 is ARP, a protocol we meet in a moment.
+Then the data
+Everything after byte 14 is data, up to the last 4 bytes. This data field has 46 bytes: the ARP message is 28 bytes long, and 18 bytes of padding follow.
+And the check
+The last 4 bytes are the CRC. Six, six, two, then data, with four at the end: count bytes, never digits. Two hex digits are one byte. Practice has a new frame for you each time.
+[figure] what the tool shows 1 to 8 FF FF FF FF FF FF 02 00 9 to 16 00 00 00 0A 08 06 00 01 17 to 24 08 00 06 04 00 01 02 00 36 more bytes of data 61 to 64 22 57 81 6D the same bytes, cut into fields Destination address FF FF FF FF FF FF 6 bytes, broadcast Source address 02 00 00 00 00 0A Type 08 06 2 bytes, ARP Data and padding 00 01 08 00 06 04 ... 46 bytes CRC 22 57 81 6D 4 bytes, no error
+[remember] In a dump: bytes 1 to 6 destination, 7 to 12 source, 13 and 14 type, the last 4 CRC.
+
+## two-addresses | Why IP addresses are not enough
+Alice sends a packet to Bob, two routers away. The packet already carries two IP addresses: N1 for Alice and N8 for Bob. Why would a frame need addresses of its own?
+Because the packet says where the journey ends, and never where it goes next. On link 1 the frame must reach R1 first. No field of the packet names this router.
+So each link gets a fresh frame with link-layer addresses for this hop only. Follow it link by link in the figure. Link 1: to L2, from L1. Link 2: to L5, from L4. Link 3: to L8, from L7. Inside all three sits the same packet, from N1 to N8.
+The IP addresses stay the same all the way; the link-layer addresses change on every link.
+One trap when reading: a frame writes the destination first, a packet writes the source first.
+Because a frame never leaves its link, a link-layer address only has to be unique on that link. Two cards on two different links with the same address cause no problem; the routers between them replace the addresses anyway.
+[figure] Link 1 Link 2 Link 3 Alice R1 R2 Bob L1​ L2​ L4​ L5​ L7​ L8​ N1​ N8​ Link 1: Alice to R1 L2​ L1​ N1​ N8​ Data Link 2: R1 to R2 L5​ L4​ N1​ N8​ Data Link 3: R2 to Bob L8​ L7​ N1​ N8​ Data to, from from, to
+[remember] IP addresses name the two ends. Link-layer addresses name the two ends of one link.
+
+## practice-s3 | Practice questions
+5 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## names10 | Four cables, named by one rule
+The frame and its addresses are complete, and they never changed again. The cable under them did. The first one, 10Base5, was thick coaxial cable, one copper wire inside a metal shield, up to 500 m per segment. The name is a small code: 10 is the rate in Mbps, Base says the bits go on the wire as a digital signal (baseband), and 5 is the length in hundreds of meters.
+10Base2 came next: thinner, about 2 hundred meters (185 exactly). Both are a bus.
+Then the shape changed. In 10Base-T each station has its own twisted pair (T), two thin copper wires twisted around each other, to a hub, a box that repeats every signal on all its other cables. It is the cheapest, but reaches only 100 m. Two buildings 1.5 km apart need 10Base-F, with fiber (F), a thread of glass that carries light, good for 2000 m.
+A letter after Base names the cable, a number gives the length.
+[figure] Start One shared cable The frame Addresses From a cable to a switch Ten times faster | 10Base5 thick coax, bus 500 m 10Base2 thin coax, bus, no hub needed 185 m 10Base-T twisted pair, star, cheapest 100 m 10Base-F fiber, star, between buildings 2 km 10 m 100 m 1 km
+[remember] 10Base5: 500 m thick coax. 10Base2: 185 m thin coax. 10Base-T: 100 m twisted pair. 10Base-F: 2000 m fiber.
+
+## efficiency | How much of 10 Mbps is really used
+One frame at a time
+On a shared cable only one frame should travel at a time, and stations lose time to collisions and waiting. How much is left depends on the length of the cable. Take 2500 m of cable alone, with a signal at 2 × 108 m/s. A bit needs 2500 / (2 × 108) = 12.5 μs from end to end.
+Time to send a frame
+A frame of 512 bits at 10 Mbps takes 512 / 10 = 51.2 μs to send.
+How full is the cable?
+While the signal crosses the cable, the sender cannot know about a collision. So what matters is how long this time is compared with the frame. Divide the first by the second: a = 12.5 / 51.2 = 0.244. This number a says how many frames fit on the cable at once. Here it is about a quarter of one.
+The formula
+Measurements on standard Ethernet give this rule for the useful share of the time:Efficiency = 1 / (1 + 6.4 × a)
+With a = 0.244 that gives 1 / (1 + 1.56) = 1 / 2.56 = 0.39. Only 39% of the 10 Mbps carries frames.
+Longer frames help
+The longest frame has 1518 bytes, 1518 × 8 = 12,144 bits. Sending it takes 1214.4 μs, so a = 12.5 / 1214.4 = 0.01. The efficiency is 1 / (1 + 0.064) = 94%. Long frames and short cables waste less.
+[figure] 512 bits 12,144 bits Propagation delay 2500 / (2 × 108) 12.5 μs Transmission delay 512 / 10 51.2 μs a 12.5 / 51.2 0.244 Efficiency 1 / (1 + 6.4 × a) 39% Share of the 10 Mbps that carries frames
+[remember] a = propagation delay / transmission delay. Efficiency = 1 / (1 + 6.4 a): 39% for 512-bit frames on 2500 m.
+
+## noise-frames | How many frames does one burst of noise destroy?
+A burst of noise ruins every frame that is on the line while it lasts, even if it hits only part of a frame. So compare two times: how long the burst lasts, and how long one frame takes.
+Frames of 1,500 bytes are 12,000 bits. At 10 Mbps one frame takes 12,000 / 10,000,000 s = 1.2 ms. A burst of 3 ms lasts 3 / 1.2 = 2.5 frame times, so it damages at least 3 frames, the number such questions expect. If it starts in the middle of a frame, it can even touch a fourth.
+At 100 Mbps the same frame takes only 0.12 ms, and the same burst covers 25 frames. The faster the link, the more frames one burst of noise destroys.
+[figure] 
+[remember] Frames hit = burst time divided by frame time, rounded up. A faster link loses more frames to the same noise.
+
+## bridge | Cut the cable in two with a bridge
+Twelve stations share one 10 Mbps cable. Any two of them can collide, so all twelve form one collision domain. If they take equal turns, each gets 10 / 12 = 0.83 Mbps.
+A bridge divides the cable into separate segments. It passes a frame to another segment only when the receiver is there. Two stations talking inside one segment no longer disturb the others.
+With one bridge and two segments, there are two collision domains of six stations. Each segment has the full 10 Mbps for itself, so a station gets 10 / 6 = 1.67 Mbps. With four segments of three, it gets 10 / 3 = 3.33 Mbps.
+Nothing became faster. Fewer stations share each cable. The gain is twofold: fewer collisions, and more bandwidth for each station.
+[figure] No bridge Two segments Four segments Bridge 2 collision domains of 6 stations. Each station: 10 / 6 = 1.67 Mbps.
+[remember] A bridge splits the collision domain. Bandwidth per station = 10 Mbps / stations in its segment.
+
+## switch-domains | Cut it until every station is alone
+If four segments are better than two, why stop there? Give every station a segment of its own. The box in the middle then needs one port per station, and it gets a new name: a switch. A layer 2 switch is a bridge with many ports, built to handle frames faster.
+Now each cable is a collision domain with one station and one switch port in it. The station no longer competes with other stations.
+It looks like the star with a hub, but the difference is inside the box. A hub repeats every signal on every cable, so all its stations still share one collision domain. A switch takes in the whole frame, looks at the destination address, and sends it out where it belongs.
+A hub is a shared cable folded into a box; a switch ends the sharing.
+[figure] Hub Switch Switch A B C D 4 collision domains. Each cable is on its own.
+[remember] Hub: all stations in one collision domain. Switch: one collision domain per port.
+
+## full-duplex | Separate roads in and out
+One kind of collision is left. A station and its switch port share one cable, so both could start sending at the same moment.
+The fix is a pair of links: one to transmit, one to receive. Both sides may send at the same time and never meet. This is full duplex. A link where only one side can send at a time is half duplex.
+Two things follow. The capacity of a station's connection doubles, from 10 to 20 Mbps: 10 out and 10 in. And since nothing can collide, the stations no longer need CSMA/CD at all. No listening before sending, no collision detection.
+Remember what CSMA/CD was holding in place: the 64-byte minimum, and a limit on how long the network may be. Full duplex quietly removes the reason for both.
+[figure] Half duplex Full duplex transmit, 10 Mbps receive, 10 Mbps Station Switch Both directions at once: 10 + 10 = 20 Mbps. Nothing can collide, so CSMA/CD is switched off.
+[remember] Full duplex: one link each way, 10 becomes 20 Mbps, no collisions, no CSMA/CD.
+
+## practice-s4 | Practice questions
+One key question from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## ten-times | The same frame, ten times faster
+By the 1990s rivals ran at 100 Mbps. Ethernet followed, with the same addresses, the same frame and the same minimum of 512 bits. The result is Fast Ethernet.
+Then the old rule bites: a sender must still be sending when the news of a collision returns. But at 100 Mbps, 100 bits leave in every microsecond, so 512 bits last only 512 / 100 = 5.12 μs. Look at the middle cable. The last bit is out, and the signal is only a fifth of the way, because the whole way takes up to 25.6 μs. Any news will come too late. Signals cannot travel faster, so the network must be ten times shorter: 250 m instead of 2500 m.
+Fast Ethernet came with two ways out. Keep the hub and CSMA/CD, and accept 250 m. Or use a full-duplex switch, where nothing collides and the limit is gone.
+Old cards still fit new ports: with autonegotiation two devices agree on the best rate both have.
+[figure] Start One shared cable The frame Addresses From a cable to a switch Ten times faster | Half of the bits sent Last bit sent 10 Mbps, 2500 m: after 51.2 μs A D 512 of 512 bits sent A was sending until now, so it notices the collision. 100 Mbps, 2500 m: after 5.12 μs A D 512 of 512 bits sent A has finished. The signal is only a fifth of the way. 100 Mbps, 250 m: after 5.12 μs A D 512 of 512 bits sent A was sending until
+[remember] Same 512 bits, ten times faster: 51.2 μs becomes 5.12 μs, so 2500 m becomes 250 m.
+
+## which-speed | Which Ethernet does this job need?
+Questions often describe a workload, not a rate. Then turn the work into bits, divide by the time allowed, and compare the result with 10, 100 and 1,000 Mbps.
+A server must send a file of 10 megabytes in one second. 10 megabytes are 10,000,000 bytes, so 80,000,000 bits. In one second that is 80 Mbps. 10 Mbps is too slow and 100 Mbps is enough, so Fast Ethernet is the slowest kind that does the job.
+Watch the B: megabytes count bytes, and Mbps counts bits. Forgetting the factor 8 is the most common mistake here.
+[figure] 
+[remember] Work in bits divided by the time allowed is the rate you need. Then take the slowest Ethernet that reaches it.
+
+## fast-signal | The price of Manchester comes due
+Manchester is too expensive
+Length was one problem, the signal another. Manchester needs two signal levels for every bit. At 100 Mbps that is 200 million levels per second, 200 Mbaud. Twisted pair cannot carry that.
+One level per bit loses the clock
+So use only one level per bit, and change it only for a 1. But the receiver sets its clock by the changes. A long row of zeros has no change, and the receiver no longer knows where one bit ends and the next begins.
+So avoid long rows of zeros
+Before sending, replace every 4 bits by 5 bits from a fixed list. Every entry in the list has enough 1s. For example, 0000 is sent as 11110. This is 4B/5B.
+The price is one extra bit for every four: 100 × 5/4 = 125 Mbps. That is far less than double.
+Then send one level per bit
+On copper, 100Base-TX uses MLT-3: a 0 stays, and each 1 moves the signal one step along high, middle, low, middle. On fiber, 100Base-FX uses NRZ-I: a 0 stays, and each 1 switches between two levels.
+Count the levels
+Take 8 bits. Manchester sends 8 × 2 = 16 levels. With 4B/5B they become 10 bits, so 10 levels. The same 8 bits now take 10 levels instead of 16.
+Older telephone cable (Category 3) got 100Base-T4: four pairs share the work, up to 100 m, with another code, 8B/6T.
+[figure] Copper Fiber 8 bits of data, 80 ns at 100 Mbps 0 0 0 0 1 1 1 0 Manchester: 16 levels 4B/5B: 10 bits in the same 80 ns 1 1 1 1 0 1 1 1 0 0 MLT-3: 10 levels 100Base-TX: two pairs of Category 5 UTP or shielded pair, 100 m.
+[remember] 100 Mbps in Manchester needs 200 Mbaud. 4B/5B needs only 125 Mbps, then MLT-3 (copper) or NRZ-I (fiber).
+
+## gigabit-mac | At 1 Gbps the network fits in one room
+Ten times faster again: Gigabit Ethernet, 1000 Mbps, standard 802.3z. Run the same race. A 512-bit frame now lasts 0.512 μs, and the network may be 25 m long. That is one room.
+One repair was to make the frame last longer. With carrier extension a short frame is stretched with extra bits to 512 bytes, 8 times the old minimum. The length grows 8 times as well, to 200 m.
+But then a 64-byte frame drags 448 useless bytes behind it. So frame bursting lets a station send several frames together, with the filling only between them, and the others see one long frame.
+Both are clever, and both are rare today. Almost every gigabit network uses full-duplex switches instead. Nothing collides, so only the fading of the signal in the cable limits the length. This time the MAC sublayer itself had changed.
+[figure] 10 Mbps, Standard Ethernet 512 bits last 51.2 μs network up to 2500 m 100 Mbps, Fast Ethernet 512 bits last 5.12 μs network up to 250 m 1 Gbps, Gigabit Ethernet 512 bits last 0.512 μs network up to 25 m 1 Gbps with carrier extension 4,096 bits last 4.096 μs network up to 200 m
+[remember] Half duplex at 1 Gbps: 25 m, or 200 m with carrier extension. Full duplex: no collisions, the cable decides.
+
+## gigabit-cables | Which cable reaches that far?
+With collisions out of the way, a cable may be as long as its signal survives. So one question decides: which cable has the shortest reach that still covers the distance? A company has four distances. Press them in the figure.
+20 m inside one rack: 1000Base-CX, shielded copper, up to 25 m. Then 90 m to the desks, with Category 5 twisted pair already in the walls: 1000Base-T, up to 100 m over all four pairs. It was designed for such buildings.
+400 m across the yard is too far for copper, so fiber takes over. Short-wave light, 1000Base-SX, reaches 550 m. The other site is 3 km away. That takes long-wave light, 1000Base-LX, up to 5000 m.
+And the signal? Manchester would need 2 Gbaud here, so it is out. CX, SX and LX use the idea of 4B/5B again: 10 bits for every 8 (8B/10B), then one level per bit, high or low. That simple code is called NRZ. Twisted pair cannot change that fast, so it splits the work over its four pairs and uses five levels instead of two: 4D-PAM5.
+[figure] 20 m 90 m 400 m 3 km 1000Base-CX shielded copper 25 m 1000Base-T four pairs, Category 5 100 m 1000Base-SX fiber, short wave the shortest that reaches it 550 m 1000Base-LX fiber, long wave 5 km 10 m 100 m 1 km
+[remember] CX 25 m, T 100 m (four pairs), SX 550 m (short wave), LX 5000 m (long wave).
+
+## what-survived | What was given up, and what never changed
+Put the four generations side by side and ask of each line: did this depend on the shared cable?
+The time of a 512-bit frame shrinks by ten at each step, because it is simply bits divided by rate. The length with CSMA/CD shrinks with it, from 2500 m to 25 m, until there is nothing left worth sharing. The code on the wire changes as soon as the cable cannot take two levels per bit.
+Now look at the last two lines. The 48-bit address and the 64 to 1518 byte frame are the same in every column. The parts tied to the shared cable had to go. The parts that only describe a frame could stay.
+That is also why the old minimum survives at 10 Gbps, where nothing collides: changing it would break the one thing every Ethernet has in common.
+[figure]  Standard Fast Gigabit 10 Gigabit Rate 10 Mbps 100 Mbps 1 Gbps 10 Gbps 512-bit frame lasts 51.2 μs 5.12 μs 0.512 μs 0.0512 μs Length with CSMA/CD 2500 m 250 m 25 m not used Code on the wire Manchester 4B/5B, then MLT-3 or NRZ-I 8B/10B, then NRZ 64B/66B Address 48 bits 48 bits 48 bits 48 bits Frame 64 to 1518 64 to 1518 64 to 1518 64 to 1518
+[remember] Gone: the shared cable, CSMA/CD, Manchester. Kept: the 48-bit address and the 64 to 1518 byte frame.
+
+## topologies | Stars joined into larger LANs
+What does a LAN look like after all this? Two stations need only one cable between them. Three or more are joined in a star, with a switch at the center.
+A building has more than one room, and a switch has only so many ports. So stars are joined: two stars by a cable between their switches, or many stars under a higher switch, a hierarchy of stars.
+Every link in these drawings is a private, full-duplex link between two devices. The shared cable of the first page is nowhere to be seen, and still a frame from that time would cross this network and arrive.
+One thing was left unexplained. A switch sends a frame only where its receiver is. Nobody told the switch where anybody is. How does it know? That is the next chapter.
+[figure] point-to-point Switch star Switch Switch two stars Switch Switch Switch hierarchy of stars
+[remember] Point-to-point, star, two stars, hierarchy of stars: today's LAN is made of switches.
+
+## practice-s5 | Practice questions
+2 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## finish | 
+
+[figure] 
+[remember] 
+

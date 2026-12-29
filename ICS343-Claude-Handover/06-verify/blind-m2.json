@@ -1,0 +1,603 @@
+{
+ "module": "2",
+ "checks": [
+  {
+   "id": "m2-c4",
+   "topic": "Check · burst length",
+   "q": "Sent <span class=\"mono\">0000000000</span>, received <span class=\"mono\">0001011000</span>. What is the length of the burst error?",
+   "options": [
+    "3",
+    "4",
+    "5",
+    "10"
+   ]
+  },
+  {
+   "id": "m2-c10",
+   "topic": "Check · block code",
+   "q": "Using the C(3, 2) code (00→000, 01→011, 10→101, 11→110), the receiver gets <b>101</b>. What does it do?",
+   "options": [
+    "Discards it, because a bit may have flipped",
+    "Extracts 10",
+    "Extracts 01",
+    "Asks the sender to retransmit"
+   ]
+  },
+  {
+   "id": "m2-c16",
+   "topic": "Check · d<sub>min</sub>",
+   "q": "A linear code has the codewords <span class=\"mono\">0000, 0111, 1011, 1100</span>. What is d<sub>min</sub>?",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ]
+  },
+  {
+   "id": "m2-c20",
+   "topic": "Check · parity",
+   "q": "A C(5, 4) even-parity codeword suffers <b>two</b> bit errors, both in the data part. What happens at the receiver?",
+   "options": [
+    "Syndrome 1, discarded",
+    "Syndrome 0, the correct dataword is accepted",
+    "Syndrome 0, a wrong dataword is accepted",
+    "Syndrome 1, the parity bit is corrected"
+   ]
+  },
+  {
+   "id": "m2-c25",
+   "topic": "Check · 2D parity",
+   "q": "Which error pattern can two-dimensional parity <b>miss</b>?",
+   "options": [
+    "A single error in the parity column",
+    "Two errors in the same row",
+    "Three errors anywhere",
+    "Four errors at the corners of a rectangle"
+   ]
+  },
+  {
+   "id": "m2-c31",
+   "topic": "Check · mod-2 division",
+   "q": "In CRC division, the current window is <span class=\"mono\">0110</span> and the divisor is <span class=\"mono\">1011</span>. What do you XOR the window with?",
+   "options": [
+    "1011, because the window is not zero",
+    "0000, because its leftmost bit is 0",
+    "1011, then shift the quotient left",
+    "Nothing: stop, 0110 is the remainder"
+   ]
+  },
+  {
+   "id": "m2-c34",
+   "topic": "Check · syndrome",
+   "q": "Divisor <span class=\"mono\">1011</span>. The codeword 1001110 is sent, and the <b>last</b> bit flips, so 1001111 arrives. What is the syndrome?",
+   "options": [
+    "000",
+    "001",
+    "110",
+    "111"
+   ]
+  },
+  {
+   "id": "m2-c40",
+   "topic": "Check · burst probability",
+   "q": "The generator is <span class=\"mono\">1100101</span>. With what probability is a burst of length <b>7</b> detected?",
+   "options": [
+    "1",
+    "1 − (½)<sup>5</sup>",
+    "1 − (½)<sup>6</sup>",
+    "1 − (½)<sup>7</sup>"
+   ]
+  },
+  {
+   "id": "m2-c46",
+   "topic": "Check · checksum",
+   "q": "4-bit traditional checksum. The data is <b>5, 9, 14</b>. What checksum is sent?",
+   "options": [
+    "2",
+    "3",
+    "12",
+    "13"
+   ]
+  },
+  {
+   "id": "m2-c49",
+   "topic": "Check · correction",
+   "q": "A code has <b>d<sub>min</sub> = 5</b>. What is it guaranteed to do?",
+   "options": [
+    "Detect up to 5 errors",
+    "Correct up to 2 errors",
+    "Correct up to 4 errors",
+    "Correct up to 3 errors"
+   ]
+  },
+  {
+   "id": "m2-c57",
+   "topic": "Check · Hamming syndrome",
+   "q": "A Hamming receiver finds that <b>P4 and P2 fail</b> and <b>P1 passes</b>. Which position does it flip?",
+   "options": [
+    "3",
+    "5",
+    "6",
+    "None, two checks failed so it is uncorrectable"
+   ]
+  },
+  {
+   "id": "m2-c59",
+   "topic": "Check · pick the method",
+   "q": "Two 16-bit words swap places during transmission. Which method can detect it?",
+   "options": [
+    "The traditional checksum",
+    "A single parity bit over the whole frame",
+    "CRC",
+    "2D parity with one word per row"
+   ]
+  }
+ ],
+ "book": [
+  {
+   "id": "Q3-5",
+   "sec": 2,
+   "kind": "mcq",
+   "form": "Converted: multiple choice",
+   "src": "ours",
+   "orig": "How does a single-bit error differ from a burst error?",
+   "prompt": "<p>How does a <b>single-bit error</b> differ from a <b>burst error</b>?</p>",
+   "o": [
+    "In a single-bit error only one bit of the data unit changes; in a burst error two or more bits change, and the burst length runs from the first to the last corrupted bit",
+    "A single-bit error flips a 0 to 1, while a burst error flips 1s to 0s",
+    "A burst error always corrupts every bit between the first and last corrupted bit",
+    "A single-bit error is more likely than a burst error on fast links"
+   ]
+  },
+  {
+   "id": "Q3-6",
+   "sec": 2,
+   "kind": "fill",
+   "form": "Converted: complete the sentence",
+   "src": "ours",
+   "orig": "What is the definition of a linear block code?",
+   "prompt": "<p>Complete the definition.</p>",
+   "parts": [
+    {
+     "label": "In a linear block code, the ______ of any two valid codewords is another valid codeword.",
+     "sel": [
+      "XOR (exclusive-OR)",
+      "AND",
+      "rotation",
+      "arithmetic sum"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q3-7",
+   "sec": 2,
+   "kind": "fill",
+   "form": "Converted: compute",
+   "src": "ours",
+   "orig": "In a block code, a dataword is 20 bits and the corresponding codeword is 25 bits. What are the values of k, r, and n according to the definitions in the text? How many redundant bits are added to each dataword?",
+   "prompt": "<p>A dataword is <b>20 bits</b> and its codeword is <b>25 bits</b>. Find k, r and n, and the redundant bits added to each dataword.</p>",
+   "parts": [
+    {
+     "label": "k",
+     "num": 20,
+     "ph": "bits"
+    },
+    {
+     "label": "n",
+     "num": 25,
+     "ph": "bits"
+    },
+    {
+     "label": "r",
+     "num": 5,
+     "ph": "bits"
+    },
+    {
+     "label": "Redundant bits per dataword",
+     "num": 5,
+     "ph": "bits"
+    }
+   ]
+  },
+  {
+   "id": "Q3-8",
+   "sec": 2,
+   "kind": "fill",
+   "form": "Original: compute",
+   "src": "ours",
+   "prompt": "<p>We add <b>two</b> redundant bits to each <b>8-bit</b> dataword. Find the number of valid and invalid codewords.</p>",
+   "parts": [
+    {
+     "label": "a. Valid codewords",
+     "num": 256
+    },
+    {
+     "label": "b. Invalid codewords",
+     "num": 768
+    }
+   ]
+  },
+  {
+   "id": "Q3-9",
+   "sec": 2,
+   "kind": "mcq",
+   "form": "Converted: multiple choice",
+   "src": "ours",
+   "orig": "What is the minimum Hamming distance?",
+   "prompt": "<p>What is the <b>minimum Hamming distance</b> of a code?</p>",
+   "o": [
+    "The smallest Hamming distance between any two valid codewords of the code",
+    "The number of redundant bits r",
+    "The smallest number of 1s in any codeword, including all-zeros",
+    "The distance between a sent codeword and the received word"
+   ]
+  },
+  {
+   "id": "Q3-10",
+   "sec": 2,
+   "imp": 1,
+   "kind": "type",
+   "form": "Original: compute",
+   "src": "ours",
+   "prompt": "<p>If we want to be able to <b>detect 2-bit errors</b>, what should the minimum Hamming distance be?</p>",
+   "norm": "num"
+  },
+  {
+   "id": "Q3-11",
+   "sec": 2,
+   "kind": "fill",
+   "form": "Original: compute",
+   "src": "ours",
+   "prompt": "<p>The Hamming code has d<sub>min</sub> = 3, with n = 2<sup>r</sup> − 1 and k = n − r. Find the number of bits in the dataword and in the codeword if <b>r = 3</b>.</p>",
+   "parts": [
+    {
+     "label": "Dataword (k)",
+     "num": 4,
+     "ph": "bits"
+    },
+    {
+     "label": "Codeword (n)",
+     "num": 7,
+     "ph": "bits"
+    }
+   ]
+  },
+  {
+   "id": "Q3-12",
+   "sec": 2,
+   "imp": 1,
+   "kind": "fill",
+   "form": "Original: compute",
+   "src": "ours",
+   "prompt": "<p>In CRC, the dataword is <b>5 bits</b> and the codeword is <b>8 bits</b>. How many 0s are added to the dataword to make the dividend? What is the size of the remainder? Of the divisor?</p>",
+   "parts": [
+    {
+     "label": "0s appended",
+     "num": 3
+    },
+    {
+     "label": "Remainder size",
+     "num": 3,
+     "ph": "bits"
+    },
+    {
+     "label": "Divisor size",
+     "num": 4,
+     "ph": "bits"
+    }
+   ]
+  },
+  {
+   "id": "Q3-13",
+   "sec": 2,
+   "imp": 1,
+   "kind": "mcq",
+   "form": "Original: multiple choice",
+   "src": "ours",
+   "prompt": "<p>In CRC, which generator (divisor) guarantees the detection of a <b>single-bit error</b>?</p>",
+   "o": [
+    "101",
+    "100",
+    "1"
+   ]
+  },
+  {
+   "id": "Q3-14",
+   "sec": 2,
+   "imp": 1,
+   "kind": "multi",
+   "form": "Original: choose all that apply",
+   "src": "ours",
+   "prompt": "<p>In CRC, which generators guarantee the detection of an <b>odd number of errors</b>? Pick all that apply.</p>",
+   "o": [
+    "10111",
+    "101101",
+    "111"
+   ]
+  },
+  {
+   "id": "Q3-15",
+   "sec": 2,
+   "imp": 1,
+   "kind": "fill",
+   "form": "Original: compute",
+   "src": "ours",
+   "prompt": "<p>The CRC generator is <b>1100101</b>. What is the probability of detecting a burst error of length…</p>",
+   "parts": [
+    {
+     "label": "a. 5",
+     "num": 1,
+     "ph": "probability"
+    },
+    {
+     "label": "b. 7",
+     "num": 0.96875,
+     "ph": "probability"
+    },
+    {
+     "label": "c. 10",
+     "num": 0.984375,
+     "ph": "probability"
+    }
+   ]
+  },
+  {
+   "id": "Q3-16",
+   "sec": 2,
+   "imp": 1,
+   "kind": "mcq",
+   "form": "Converted: multiple choice",
+   "src": "ours",
+   "orig": "Assume we are sending data items of 16-bit length. If two data items are swapped during transmission, can the traditional checksum detect this error? Explain.",
+   "prompt": "<p>16-bit data items are sent with the traditional checksum. Two data items are <b>swapped</b> during transmission. Can the checksum detect this?</p>",
+   "o": [
+    "No: addition is commutative, so the sum and the checksum are unchanged",
+    "Yes: the wrap-around of carries depends on the order of the items",
+    "Only if the two items differ",
+    "Yes: the receiver complements the sum, which exposes the order"
+   ]
+  },
+  {
+   "id": "Q3-17",
+   "sec": 2,
+   "kind": "tf",
+   "form": "Converted: true or false",
+   "src": "ours",
+   "orig": "Can the value of a traditional checksum be all 0s (in binary)? Defend your answer.",
+   "prompt": "<p>Can a traditional checksum be all 0s? True or false.</p>"
+  },
+  {
+   "id": "P3-3",
+   "sec": 2,
+   "imp": 1,
+   "kind": "fill",
+   "form": "Original: compute",
+   "src": "ours",
+   "prompt": "<p>What is the maximum effect (bits corrupted) of a <b>2-ms</b> burst of noise on data sent at…</p>",
+   "parts": [
+    {
+     "label": "a. 1500 bps",
+     "num": 3,
+     "ph": "bits"
+    },
+    {
+     "label": "b. 12 kbps",
+     "num": 24,
+     "ph": "bits"
+    },
+    {
+     "label": "c. 100 kbps",
+     "num": 200,
+     "ph": "bits"
+    },
+    {
+     "label": "d. 100 Mbps",
+     "num": 200000,
+     "ph": "bits"
+    }
+   ]
+  },
+  {
+   "id": "P3-4",
+   "sec": 2,
+   "kind": "fill",
+   "form": "Original: compute and interpret",
+   "src": "ours",
+   "prompt": "<p>Apply XOR to each pair, then pick the interpretation.</p>",
+   "parts": [
+    {
+     "label": "a. 10001 ⊕ 10001",
+     "norm": "bin",
+     "ph": "5 bits"
+    },
+    {
+     "label": "b. 11100 ⊕ 00000",
+     "norm": "bin",
+     "ph": "5 bits"
+    },
+    {
+     "label": "c. 10011 ⊕ 11111",
+     "norm": "bin",
+     "ph": "5 bits"
+    },
+    {
+     "label": "XOR with all 1s…",
+     "sel": [
+      "complements (flips) every bit",
+      "leaves the word unchanged",
+      "gives all 0s"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P3-5",
+   "sec": 2,
+   "kind": "mcq",
+   "form": "Converted: multiple choice",
+   "src": "ours",
+   "orig": "Prove that the code represented by the following codewords is not linear. You need to find only one case that violates the linearity. {(00000), (01011), (10111), (11111)}",
+   "prompt": "<p>Which single fact proves that the code <span class=\"mono\">{00000, 01011, 10111, 11111}</span> is <b>not linear</b>?</p>",
+   "o": [
+    "01011 ⊕ 10111 = 11100, which is not a codeword",
+    "00000 ⊕ 01011 = 01011, which is a codeword",
+    "11111 ⊕ 11111 = 00000, which is a codeword",
+    "It has 4 codewords, which is not a power of 2"
+   ]
+  },
+  {
+   "id": "P3-6",
+   "sec": 2,
+   "imp": 1,
+   "kind": "fill",
+   "form": "Original: compute",
+   "src": "ours",
+   "prompt": "<p>Find each Hamming distance.</p>",
+   "parts": [
+    {
+     "label": "a. d(10000, 00000)",
+     "num": 1
+    },
+    {
+     "label": "b. d(10101, 10000)",
+     "num": 2
+    },
+    {
+     "label": "c. d(00000, 11111)",
+     "num": 5
+    },
+    {
+     "label": "d. d(00000, 00000)",
+     "num": 0
+    }
+   ]
+  },
+  {
+   "id": "P3-7",
+   "sec": 2,
+   "kind": "fill",
+   "form": "Original: compute",
+   "src": "ours",
+   "prompt": "<p>Table 3.3 is the C(7, 4) CRC code with divisor 1011 (the code in the \"Cyclic codes\" slide).</p><p>a. Rotate codeword <b>0101100</b> one place left. b. XOR <b>0010110</b> with <b>1111111</b>. Give each result and say whether it is in the table.</p>",
+   "parts": [
+    {
+     "label": "a. 0101100 rotated left",
+     "norm": "bin",
+     "ph": "7 bits"
+    },
+    {
+     "label": "Is it a codeword?",
+     "sel": [
+      "Yes (dataword 1011)",
+      "No"
+     ]
+    },
+    {
+     "label": "b. 0010110 ⊕ 1111111",
+     "norm": "bin",
+     "ph": "7 bits"
+    },
+    {
+     "label": "Is it a codeword?",
+     "sel": [
+      "Yes (dataword 1101)",
+      "No"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P3-8",
+   "sec": 2,
+   "imp": 1,
+   "kind": "fill",
+   "form": "Original: compute and defend",
+   "src": "ours",
+   "prompt": "<p>CRC-8 from Table 3.4 is <b>100000111</b>.</p>",
+   "parts": [
+    {
+     "label": "a. Does it detect every single error?",
+     "sel": [
+      "Yes: more than one term and the rightmost bit is 1",
+      "No: it has too many 0s",
+      "Only in the data part"
+     ]
+    },
+    {
+     "label": "b. Does it detect every burst of size 6?",
+     "sel": [
+      "Yes: 6 ≤ r = 8",
+      "No: only bursts of 9 or more",
+      "Only with probability 1 − (½)⁸"
+     ]
+    },
+    {
+     "label": "c. P(detect a burst of size 9)",
+     "num": 0.9921875,
+     "ph": "probability"
+    },
+    {
+     "label": "d. P(detect a burst of size 15)",
+     "num": 0.99609375,
+     "ph": "probability"
+    }
+   ]
+  },
+  {
+   "id": "P3-9",
+   "sec": 2,
+   "imp": 1,
+   "kind": "fill",
+   "form": "Original: compute",
+   "src": "ours",
+   "prompt": "<p>Assuming <b>even parity</b>, find the parity bit for each data unit.</p>",
+   "parts": [
+    {
+     "label": "a. 1001011",
+     "norm": "bin"
+    },
+    {
+     "label": "b. 0001100",
+     "norm": "bin"
+    },
+    {
+     "label": "c. 1000000",
+     "norm": "bin"
+    },
+    {
+     "label": "d. 1110111",
+     "norm": "bin"
+    }
+   ]
+  },
+  {
+   "id": "P3-10",
+   "sec": 2,
+   "imp": 1,
+   "kind": "fill",
+   "form": "Converted: compute (show the division in the CRC machine)",
+   "src": "ours",
+   "orig": "Given the dataword 101001111 and the divisor 10111, show the generation of the CRC codeword at the sender site (using binary division).",
+   "prompt": "<p>Dataword <b class=\"mono\">101001111</b>, divisor <b class=\"mono\">10111</b>. Generate the CRC codeword at the sender by binary division.</p>",
+   "parts": [
+    {
+     "label": "Dividend (after appending 0s)",
+     "norm": "bin",
+     "ph": "13 bits"
+    },
+    {
+     "label": "Remainder",
+     "norm": "bin",
+     "ph": "4 bits"
+    },
+    {
+     "label": "Codeword",
+     "norm": "bin",
+     "ph": "13 bits"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,190 @@
+{
+ "errors": [],
+ "overflow": [],
+ "tasks": {
+  "exam-desk-light": {
+   "resumed_after_reload": true,
+   "score": [
+    5,
+    10
+   ],
+   "expected_right": 5,
+   "clicks_for_10_questions": 34,
+   "sure_wrong_listed": 1
+  },
+  "formula-desk-light": {
+   "items_answered": 13,
+   "kinds": {
+    "Complete it": 4,
+    "Which formula?": 3,
+    "Use it": 4,
+    "What does it mean?": 2
+   },
+   "miss_came_back": true,
+   "clicks": 27
+  },
+  "ladder-desk-light": {
+   "slide_example_steps": [
+    "1001000",
+    "0010",
+    "0100",
+    "0011",
+    "0110",
+    "110",
+    "1001110"
+   ],
+   "slip_hint": [
+    "XOR column by column: equal bits give 0, different bits give 1.",
+    "You have not appended the zeros yet."
+   ],
+   "reached_done": true,
+   "clicks": 39
+  },
+  "exam-desk-dark": {
+   "resumed_after_reload": true,
+   "score": [
+    5,
+    10
+   ],
+   "expected_right": 5,
+   "clicks_for_10_questions": 34,
+   "sure_wrong_listed": 1
+  },
+  "formula-desk-dark": {
+   "items_answered": 13,
+   "kinds": {
+    "Which formula?": 2,
+    "Use it": 3,
+    "Complete it": 4,
+    "What does it mean?": 4
+   },
+   "miss_came_back": true,
+   "clicks": 27
+  },
+  "ladder-desk-dark": {
+   "slide_example_steps": [
+    "1001000",
+    "0010",
+    "0100",
+    "0011",
+    "0110",
+    "110",
+    "1001110"
+   ],
+   "slip_hint": [
+    "XOR column by column: equal bits give 0, different bits give 1.",
+    "You have not appended the zeros yet."
+   ],
+   "reached_done": true,
+   "clicks": 40
+  },
+  "exam-phone-light": {
+   "resumed_after_reload": true,
+   "score": [
+    5,
+    10
+   ],
+   "expected_right": 5,
+   "clicks_for_10_questions": 34,
+   "sure_wrong_listed": 1
+  },
+  "formula-phone-light": {
+   "items_answered": 13,
+   "kinds": {
+    "Which formula?": 3,
+    "What does it mean?": 2,
+    "Complete it": 6,
+    "Use it": 2
+   },
+   "miss_came_back": true,
+   "clicks": 27
+  },
+  "ladder-phone-light": {
+   "slide_example_steps": [
+    "1001000",
+    "0010",
+    "0100",
+    "0011",
+    "0110",
+    "110",
+    "1001110"
+   ],
+   "slip_hint": [
+    "XOR column by column: equal bits give 0, different bits give 1.",
+    "You have not appended the zeros yet."
+   ],
+   "reached_done": true,
+   "clicks": 38
+  },
+  "exam-phone-dark": {
+   "resumed_after_reload": true,
+   "score": [
+    5,
+    10
+   ],
+   "expected_right": 5,
+   "clicks_for_10_questions": 34,
+   "sure_wrong_listed": 1
+  },
+  "formula-phone-dark": {
+   "items_answered": 13,
+   "kinds": {
+    "What does it mean?": 4,
+    "Complete it": 3,
+    "Which formula?": 3,
+    "Use it": 3
+   },
+   "miss_came_back": true,
+   "clicks": 27
+  },
+  "ladder-phone-dark": {
+   "slide_example_steps": [
+    "1001000",
+    "0010",
+    "0100",
+    "0011",
+    "0110",
+    "110",
+    "1001110"
+   ],
+   "slip_hint": [
+    "XOR column by column: equal bits give 0, different bits give 1.",
+    "You have not appended the zeros yet."
+   ],
+   "reached_done": true,
+   "clicks": 38
+  }
+ },
+ "checks": {
+  "exam_grader": {
+   "items": 135,
+   "bad": [],
+   "sections_in_30": 20
+  },
+  "formula_math": {
+   "generated": 840,
+   "bad": [],
+   "slide_eff_pct": 39,
+   "slide_fmin_bits": 512,
+   "pS_half": 0.184,
+   "sS_one": 0.368
+  },
+  "ladder_math": {
+   "slide_1001_1011": [
+    "110",
+    "1001110"
+   ],
+   "book_P3_10": [
+    "0101",
+    "1010011110101"
+   ],
+   "eff_slide": [
+    12.5,
+    51.2,
+    0.2441,
+    39
+   ],
+   "random_crc_receiver_fail": 0
+  }
+ }
+}

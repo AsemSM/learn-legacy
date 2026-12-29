@@ -1,0 +1,121 @@
+{
+ "id": "net343",
+ "code": "ICS 343",
+ "title": "Fundamentals of Computer Networks",
+ "school": "KFUPM",
+ "chapters": [
+  "ch7",
+  "ch8",
+  "ch3a",
+  "ch3b",
+  "ch3c",
+  "ch4",
+  "ch6",
+  "ch2",
+  "ch13",
+  "rev",
+  "eve"
+ ],
+ "dirs": {
+  "ch7": "ch7",
+  "ch8": "ch8",
+  "ch3a": "ch3a",
+  "ch3b": "ch3b",
+  "ch3c": "ch3c",
+  "ch4": "ch4",
+  "ch6": "ch6",
+  "ch2": "ch2",
+  "ch13": "ch13",
+  "eve": "eve",
+  "rev": "rev"
+ },
+ "tutor": "tutor.md",
+ "synonyms": "synonyms.json",
+ "systems": [
+  "test-practice",
+  "ui-palette",
+  "reading",
+  "net-stp",
+  "net-practice",
+  "net-code",
+  "net-addr",
+  "net-line",
+  "net-time",
+  "net-small",
+  "net-switch",
+  "net-route",
+  "net-math"
+ ],
+ "search": "An interactive course on Computer Networks (ICS 343, KFUPM): IPv4 addresses and subnetting, routing with Dijkstra, distance vector and BGP, framing, CRC, checksum and Hamming code, sharing a channel with ALOHA, CSMA/CD and CDMA, Ethernet and ARP, switches, spanning tree and VLANs, signals, line coding and multiplexing, and network security, with worked paper problems, practice questions and a built-in AI tutor.",
+ "layout": "wide",
+ "look": "desk",
+ "public": true,
+ "qb": {
+  "word": "Book",
+  "guessMark": true,
+  "booklets": true,
+  "mocks": true,
+  "mockLine": "Papers with 52 multiple-choice questions and 35 written blanks, against the clock and marked only at the end. Two are fixed, and the third is a new paper every time. The real format of the final is not known, so all are modelled on the <span>midterm</span>.",
+  "title": "Practice questions",
+  "setWord": "the problem set",
+  "words": {
+   "past": "Past exam",
+   "practice": "Practice quiz",
+   "new": "Generated"
+  },
+  "srcNotes": {
+   "sol": "Checked against the published answer.",
+   "ours": "Worked out here and checked with the course's network engines.",
+   "book": "Checked against the textbook section."
+  },
+  "offFinal": ["rev"],
+  "freshMock": {
+   "mcq": {
+    "ch7": 8,
+    "ch8": 8,
+    "ch3a": 3,
+    "ch3b": 7,
+    "ch3c": 6,
+    "ch4": 5,
+    "ch6": 4,
+    "ch2": 6,
+    "ch13": 5
+   },
+   "blanks": 35,
+   "marks": 1.25,
+   "minutes": 120
+  }
+ },
+ "home": {
+  "open": "home",
+  "look": "aglass",
+  "lead": "Addresses, routing, error codes, shared links, Ethernet, signals and security, each taught through the problems you solve on paper.",
+  "next": true,
+  "practice": {
+   "title": "Practice",
+   "row": "By chapter",
+   "sub": "Multiple choice and short written parts for each chapter",
+   "booklets": {
+    "row": "Problem sets",
+    "sub": "Worked on paper, checked step by step"
+   },
+   "mocks": {
+    "row": "Mock finals",
+    "sub": "Two timed papers, and one that is new every time"
+   }
+  }
+ },
+ "glossary": "glossary.json",
+ "notation": [
+  "ch2",
+  "ch3b",
+  "ch4",
+  "ch7",
+  "ch8",
+  "ch13",
+  "ch3a",
+  "ch6",
+  "rev",
+  "ch3c"
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "id": "ch9b",
+ "num": "9B",
+ "short": "Recovery and SQL",
+ "title": "Recovery and transactions in SQL",
+ "files": ["content.js", "widgets.js", "tutor.js", "questions.js"],
+ "exports": {"notes": "WIDGET_NOTE", "opdoc": "OPDOC", "scope": "SCOPE"},
+ "tutor": {
+  "focus": "Chapter 9B: Recovery and transactions in SQL. The student is learning it from these slides for a quiz (multiple choice and short answers).",
+  "numbers": "every computed value must come from the calc tool (ops ch9b.*) when it is available. Never do arithmetic in your head.",
+  "calcTopics": ""
+ }
+}

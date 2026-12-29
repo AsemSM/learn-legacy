@@ -1,0 +1,356 @@
+ERR widgets.js document.head.appendChild is not a function
+##### ch12 CHECKS (11)
+
+[check-problem] Why is LineBorderButton poor design?
+Q: Why is a subclass per component and border (LineBorderButton, EtchedBorderPanel, ...) a poor design?
+  0) Class explosion, the border is fixed at compile time, and drawing code is duplicated
+  1) It violates the Singleton rule of one border per program
+  2) Subclasses cannot override paintBorder()
+  3) It is fine; it is the Strategy pattern
+ANS: 0
+WHY: M components × N borders, no change at run-time, the same drawing code copied.
+WHYNOT: {"1":"Singleton is unrelated; there are many border objects.","2":"They can override it; the problem is how many classes you need.","3":"Strategy uses composition (HAS-A a Border), not a subclass per border."}
+
+[check-delegate] Complete paintBorder()
+Q: protected void paintBorder(Graphics g) {
+    if (border != null) {
+        ____
+    }
+}
+Which line fills the blank in JComponent?
+  0) border.paintBorder(this, g, 0, 0,
+getWidth(), getHeight());
+  1) switch (borderType) { ... }
+  2) paintLineBorder(g);
+  3) border = new LineBorder(
+Color.BLUE, 2);
+ANS: 0
+WHY: delegate to the current strategy and pass this plus the area.
+WHYNOT: {"1":"That is the first attempt the pattern removes.","2":"JComponent has no drawing code left.","3":"The client picks the border through setBorder(); the context does not create it."}
+
+[check-change] Which classes changed?
+Q: Adding DashedBorder in the Strategy design required changing which existing classes?
+  0) None; one new class plus the client code that uses it
+  1) JComponent and the Border interface
+  2) Every concrete border
+  3) JComponent only
+ANS: 0
+WHY: changes to JComponent or any existing border: none.
+WHYNOT: {"1":"DashedBorder implements the same interface; nothing in it changes.","2":"Strategies don't know about each other.","3":"JComponent only knows Border, never a concrete class."}
+
+[check-intent] Which pattern?
+Q: When a class has a method that can be invoked in several ways, we can use the following pattern:
+  0) Decorator
+  1) Strategy
+  2) Law of Demeter
+  3) None of the above
+ANS: 1
+WHY: Each way of doing the job becomes its own class behind one interface, and the context uses one.
+WHYNOT: {"0":"Decorator adds behaviour on top of an object; it doesn't choose between algorithms.","2":"Law of Demeter is a principle about whom to talk to, not a pattern.","3":"Strategy fits."}
+
+[check-liability] Which one is a liability?
+Q: Which of these is a liability of the Strategy pattern?
+  0) Clients must know how the strategies differ to pick one
+  1) It eliminates conditional statements
+  2) Behaviour can change at run-time
+  3) It is an alternative to subclassing
+ANS: 0
+WHY: to pick LineBorder or EtchedBorder, the client must know how they differ.
+WHYNOT: {"1":"A benefit: no switch on a border type.","2":"A benefit: setBorder(...) at any time.","3":"A benefit: no class explosion."}
+
+[check-factory] How do they work together?
+Q: How do the Strategy and Factory patterns work together?
+  0) Strategy creates factory objects for object creation
+  1) Factory ensures a single instance of strategy objects
+  2) Factory creates strategy objects for dynamic algorithm selection
+  3) Strategy provides a way to access elements of a collection
+ANS: 2
+WHY: The factory decides which concrete strategy object to create; the context uses it.
+WHYNOT: {"0":"Backwards: the factory creates the strategies.","1":"That describes Singleton.","3":"That describes Iterator."}
+
+[check-backref] A back reference?
+Q: True or false: [Strategy Pattern] The Concrete Strategy class should have a back reference to the context class.
+  0) False
+  1) True
+ANS: 0
+WHY: A strategy is just an interchangeable algorithm; the context holds it and passes whatever data it needs (as parameters, or this for one call). The back reference that lets a class call setState() belongs to State.
+WHYNOT: {"1":"That describes State, where each state holds the machine so it can call setState()."}
+
+[check-vs] Who picks the next one?
+Q: True or False: in the Strategy pattern, a ConcreteStrategy usually decides which strategy the context uses next.
+  0) True
+  1) False
+ANS: 1
+WHY: False, that describes State. In Strategy the client chooses, and strategies don't know each other.
+WHYNOT: {"0":"A border never calls setBorder(); only the client does."}
+
+[check-mixed-a] Which pattern fits the payment processor?
+Q: You are required to implement a payment processor: OrderProcessor with processOrder(paymentType : String) uses a PaymentProcessor with processMadaPayment(...) and processVisaPayment(...). Which design pattern can you use to make your implementation more maintainable?
+  0) Decorator
+  1) Strategy
+  2) Singleton
+  3) Factory method
+ANS: 1
+WHY: Each payment type becomes its own class implementing PaymentStrategy; OrderProcessor holds one and calls it.
+WHYNOT: {"0":"Decorator adds responsibilities on top; nothing here is wrapped.","2":"One instance is not the problem.","3":"Creating objects is not the problem; choosing the algorithm is."}
+
+[check-mixed-b] One swapped word
+Q: Which statement about the border design is true?
+  0) The client creates the concrete border and passes it to setBorder().
+  1) JComponent must know every concrete border class.
+  2) A border can only be chosen at compile time.
+  3) Each concrete border keeps a reference to JComponent so it can call setBorder().
+ANS: 0
+WHY: the client creates a concrete strategy and hands it to the context.
+WHYNOT: {"1":"JComponent knows only the Border interface.","2":"setBorder() swaps it at run-time.","3":"Strategies need no back reference; the component arrives as the parameter c."}
+
+[check-practice-1f] True or false
+Q: [Strategy Pattern] The Strategy pattern replaces conditional statements that select an algorithm with composition.
+  0) True
+  1) False
+ANS: 0
+WHY: Each algorithm becomes its own class; the context holds one and delegates to it.
+WHYNOT: {"1":"The if/else chain is replaced by an object the context holds."}
+
+##### ch12 QUESTIONS (22)
+
+[SW12-S1a] tf src=Old quiz (Quizzes, Terms 231 to 251, in swe316-past-questions.md), question S1 (a) ansFrom=ours
+Q: Mark the statement as true or false.
+  0) [Strategy Pattern] The Concrete Strategy class should have a back reference to the context class. => false | A strategy is just an interchangeable algorithm; the context holds it and calls it, passing whatever data it needs. It doesn't need to know the context. That is the key contrast with State, where each state does hold the context so it can call setState(). (My reading: the photographed copy left this one unmarked.)
+  +imp: 1
+  +keyWhy: Past quiz S1
+  +why: Same class diagram, different intent: only State needs the back reference.
+
+[SW12-S1b] mcq src=Old quiz (Quizzes, Terms 231 to 251, in swe316-past-questions.md), question S1 (b) ansFrom=ours
+Q: When a class has a method that can be invoked in several ways, we can use the following pattern:
+  0) Decorator
+  1) Strategy
+  2) Law of Demeter
+  3) None of the above
+  +imp: 1
+  +keyWhy: Past quiz S1
+  +a: 1
+  +whyNot: {"0":"Decorator adds behaviour on top of an object; it doesn't choose between algorithms.","2":"A design principle, not a pattern for choosing algorithms.","3":"Strategy fits."}
+  +why: Strategy: each way of doing the job becomes its own class behind one interface, and the context picks one.
+
+[SW12-S1c] mcq src=Old quiz (Quizzes, Terms 231 to 251, in swe316-past-questions.md), question S1 (c) ansFrom=ours
+Q: How do the Strategy and Factory patterns work together?
+  0) Strategy creates factory objects for object creation
+  1) Factory ensures a single instance of strategy objects
+  2) Factory creates strategy objects for dynamic algorithm selection
+  3) Strategy provides a way to access elements of a collection
+  +imp: 1
+  +keyWhy: Past quiz S1
+  +a: 2
+  +whyNot: {"0":"Backwards: the factory creates the strategies.","1":"B describes Singleton.","3":"D describes Iterator."}
+  +why: The factory decides which concrete strategy object to create (for example from a setting or user choice), and the context uses it.
+
+[SW12-S2a] mcq src=Old final (Final, Term 241, in swe316-past-questions.md), question S2 (a) ansFrom=ours
+Q: You are required to implement a payment processor. A possible implementation would be as shown in the diagram below. Which design pattern can you use to make your implementation more maintainable?
+OrderProcessor                      PaymentProcessor
+  orderAmount                         processMadaPayment(amount, paymentInfo)
+  paymentInfo           <>------->    processVisaPayment(amount, paymentInfo)
+  paymentProcessor
+  processOrder(paymentType : String) : boolean
+  0) Decorator
+  1) Strategy
+  2) Singleton
+  3) Factory method
+  4) None of the above
+  +imp: 1
+  +keyWhy: Final, Term 241
+  +a: 1
+  +whyNot: {"0":"Nothing is wrapped to add responsibilities.","2":"The number of instances is not the problem.","3":"Creating objects is not the problem; choosing the payment algorithm is.","4":"Strategy fits."}
+  +why: Strategy. Each payment type (Mada, Visa, and any new one) becomes its own class implementing a PaymentStrategy interface with pay(amount, info). OrderProcessor holds one and calls it, so a new payment type is a new class, not a new method plus another branch on the paymentType string (that's the OCP and control-coupling problem in this design).
+
+[SW12-S2b] mcq src=Old final (Final, Term 241, in swe316-past-questions.md), question S2 (b) ansFrom=ours
+Q: You are developing an application that lets the user choose from different ways to encrypt data. Because encryption involves interfacing with several classes, you want to simplify access to the encryption process. Which would be the best way to proceed?
+  0) Use strategy with singleton
+  1) Use strategy with observer
+  2) Use façade with strategy
+  3) Use façade with observer
+  4) Use façade with singleton
+  +imp: 1
+  +keyWhy: Final, Term 241
+  +a: 2
+  +whyNot: {"0":"Nothing needs a single instance.","1":"Nothing needs to be notified of changes.","3":"Façade is right, but the choice of encryption algorithm is Strategy, not Observer.","4":"Singleton does not give a choice of algorithms."}
+  +why: Two needs, two patterns: "choose from different ways to encrypt" is Strategy (one class per algorithm), and "simplify access to several classes" is Façade (one simple entry point in front of them).
+
+[CA12-WPN1] written src=Ch12 slides (Lecture-12 - Strategy Design Pattern.pptx), slides 19 and 20 ansFrom=ours
+Q: You are building a game where the main character (you) can attack other characters (computer). Various weapons can be used: knife, pistol, machine gun, or none. How can you apply the strategy pattern in this game? Name the roles and write the context's attack method.
+  +act: Choosing a Weapon
+  +label: Weapon
+  +slideId: weapon-activity
+  +hint: What is the Context? the Strategy? When does the strategy change?
+  +model: Context = Character with private Weapon weapon;, setWeapon(Weapon w) and attack(target) { weapon.useOn(target); }. Strategy = interface Weapon with useOn(target). ConcreteStrategies = Knife, Pistol, MachineGun, NoWeapon. The strategy changes at run-time when the player picks up a weapon (setWeapon(...)).
+  +points: ["Character is the Context, holding a Weapon","Weapon interface with useOn(target)","Knife, Pistol, MachineGun, NoWeapon implement it","attack(target) delegates: weapon.useOn(target)","NoWeapon avoids if (weapon == null)"]
+  +why: Slide 20: "none" is just another strategy.
+
+[SW12-N1] fill src=Written for this deck from Ch12 slides (Lecture-12 - Strategy Design Pattern.pptx), slide 14 ansFrom=ours
+Q: Map the Swing border classes onto the Strategy roles.
+  +parts: [{"label":"JComponent","sel":["Context","Strategy","ConcreteStrategy","Client"],"a":0},{"label":"Border","sel":["Context","Strategy","ConcreteStrategy","Client"],"a":1},{"label":"TitledBorder","sel":["Context","Strategy","ConcreteStrategy","Client"],"a":2},{"label":"The code that calls ok.setBorder(new LineBorder(Color.BLUE, 2))","sel":["Context","Strategy","ConcreteStrategy","Client"],"a":3}]
+  +why: Slide 14 role table; slide 10: the client creates a concrete strategy and hands it to the context.
+
+[SW12-N2] tf src=Written for this deck from Ch12 slides (Lecture-12 - Strategy Design Pattern.pptx), slides 13, 17 and 21 ansFrom=ours
+Q: Mark each statement as true or false.
+  0) Strategy lets the algorithm vary independently from clients that use it. => true | Slide 13, the intent.
+  1) Strategy is an alternative to composition: it uses inheritance (IS-A) instead. => false | Swapped: Strategy is an alternative to subclassing, composition (HAS-A) instead of inheritance (IS-A).
+  2) In Strategy, the client never needs to know the concrete strategies. => false | Liability on slide 17: clients must know the strategies to pick one. The context is the one that knows only the interface.
+  3) Strategy is also known as Policy. => true | Slide 13.
+  4) A strategy usually changes all the time, as the object moves through its life cycle. => false | That describes State. A strategy changes rarely, usually set once at configuration (slide 21).
+  +why: Watch the over-general words and the State/Strategy swaps.
+
+[SW12-N3] written src=Written for this deck from Ch12 slides (Lecture-12 - Strategy Design Pattern.pptx), slide 9 ansFrom=ours
+Q: public abstract class JComponent extends Container {
+    ____                                   // (a) the current strategy
+    public void setBorder(Border border) {
+        ____                                   // (b)
+        revalidate();
+        repaint();
+    }
+    protected void paintBorder(Graphics g) {
+        if (border != null) {
+            ____                               // (c)
+        }
+    }
+}
+Fill in (a), (b) and (c).
+  +imp: 1
+  +keyWhy: Slide example (JComponent)
+  +model: (a) private Border border;
+(b) this.border = border;
+(c) border.paintBorder(this, g, 0, 0, getWidth(), getHeight());
+  +points: ["Field typed by the interface Border, not LineBorder","setBorder stores the new strategy (swap at run-time)","paintBorder delegates and passes this plus the area"]
+  +why: Slide 9, lines 2, 5 and 13.
+
+[SW12-N4] written src=Written for this deck from Ch12 slides (Lecture-12 - Strategy Design Pattern.pptx), slides 8 and 12 ansFrom=ours
+Q: Given the Border interface (paintBorder(Component c, Graphics g, int x, int y, int width, int height), getBorderInsets(Component c), isBorderOpaque()), write the skeleton of a new class EmptyBorder that draws nothing and takes no space. Which existing classes must change to use it?
+  +model: public class EmptyBorder implements Border {
+    public void paintBorder(Component c, Graphics g,
+            int x, int y, int width, int height) { }   // draws nothing
+    public Insets getBorderInsets(Component c) { return new Insets(0, 0, 0, 0); }
+    public boolean isBorderOpaque() { return false; }
+}
+No existing class changes; the client just calls ok.setBorder(new EmptyBorder());
+  +points: ["implements Border","implements all three methods","paintBorder body empty","No change to JComponent or other borders"]
+  +why: Slide 12 (one new class) and slide 17 (communication overhead: EmptyBorder ignores the data it is passed).
+
+[SW12-N5] written src=Written for this deck from Ch12 slides (Lecture-12 - Strategy Design Pattern.pptx), slides 8 and 9 ansFrom=ours
+Q: public abstract class JComponent extends Container {
+    private LineBorder border;
+    public void setBorder(LineBorder border) { this.border = border; }
+    protected void paintBorder(Graphics g) {
+        if (border instanceof LineBorder)
+            paintLineBorder(g);
+    }
+}
+This "Strategy" design has two mistakes. Find and fix them.
+  +model: 1. The field and parameter are typed by a concrete strategy: use the interface, private Border border; and setBorder(Border border) (program to an interface), or no other border can be passed.
+2. The context draws the border itself after a type check: delegate instead, border.paintBorder(this, g, 0, 0, getWidth(), getHeight());
+  +points: ["Type the field and setter by Border, not LineBorder","Replace the type check and drawing with delegation to border.paintBorder(this, g, ...)"]
+  +why: Slide 6: program to an interface; slide 9: paintBorder() just delegates.
+
+[SW12-N6] mcq src=Written for this deck from Ch12 slides (Lecture-12 - Strategy Design Pattern.pptx), slides 4 and 12 ansFrom=ours
+Q: In the first attempt (a switch (borderType) inside JComponent), what does adding DashedBorder require?
+  0) A new constant, a new case in every switch on the border type, and a new drawing method inside JComponent
+  1) Only one new class DashedBorder
+  2) One new subclass per component
+  3) None of the above
+  +a: 0
+  +whyNot: {"1":"That is the Strategy version.","2":"That is the subclassing attempt.","3":"A is right."}
+  +why: Slide 4: lines 3, 11, 15 and 17; slide 12 compares the two.
+
+[SW12-N7] mcq src=Written for this deck from Ch12 slides (Lecture-12 - Strategy Design Pattern.pptx), slide 6 ansFrom=ours
+Q: Which design principles does the border redesign apply?
+  0) Encapsulate what varies
+  1) Favor composition over inheritance
+  2) Program to an interface
+  3) All of the above
+  +a: 3
+  +whyNot: {"0":"True, but not the only one.","1":"True, but not the only one.","2":"True, but not the only one."}
+  +why: Slide 6: all three. What varies is how a border is drawn; a component HAS-A border; it knows only Border.
+
+[SW12-N8] fill src=Written for this deck from Ch12 slides (Lecture-12 - Strategy Design Pattern.pptx), slide 17 ansFrom=ours
+Q: Mark each consequence of Strategy as a benefit or a liability.
+  +parts: [{"label":"Eliminates conditional statements","sel":["Benefit","Liability"],"a":0},{"label":"Clients must know the strategies","sel":["Benefit","Liability"],"a":1},{"label":"Behaviour can change at run-time","sel":["Benefit","Liability"],"a":0},{"label":"Communication overhead","sel":["Benefit","Liability"],"a":1},{"label":"An alternative to subclassing","sel":["Benefit","Liability"],"a":0},{"label":"More objects","sel":["Benefit","Liability"],"a":1}]
+  +why: Slide 17.
+
+[SW12-N9] written src=Written for this deck from Ch12 slides (Lecture-12 - Strategy Design Pattern.pptx), slide 21 ansFrom=ours
+Q: State and Strategy have the same class diagram. Give two differences.
+  +imp: 1
+  +keyWhy: Past quiz S1 (a) and slide 21
+  +model: (1) Who picks the concrete object: in Strategy the client chooses (e.g. setBorder(...)); in State the states or context switch automatically as actions happen. (2) Do concrete classes know each other: strategies are independent and need no back reference; a state names its successor and holds the context to call setState(). Also: a strategy changes rarely (set at configuration), a state changes all the time; the client knows the concrete strategies but not the concrete states.
+  +points: ["Client picks the strategy; states switch themselves","Strategies independent; states know successors","No back reference in Strategy; State holds the context","Strategy set rarely; state changes all the time"]
+  +why: Slide 21 table.
+
+[SW12-N10] written src=Written for this deck from Ch12 slides (Lecture-12 - Strategy Design Pattern.pptx), slides 15 and 22 ansFrom=ours
+Q: Name two ways a Context can give its Strategy the data it needs.
+  +model: Pass the data as parameters of the strategy's method (x, y, width, height), or pass the context itself (this) so the strategy can call back for what it needs. Swing does both: border.paintBorder(this, g, 0, 0, getWidth(), getHeight()).
+  +points: ["As parameters","Pass the context itself (this) so the strategy can call back"]
+  +why: Slide 22 self-check 4.
+
+[SW12-N11] mcq src=Written for this deck from Ch12 slides (Lecture-12 - Strategy Design Pattern.pptx), slide 18 ansFrom=ours
+Q: Which of these is not an example of Strategy from the lecture?
+  0) A Container delegating layout to its LayoutManager
+  1) names.sort(...) with a Comparator
+  2) A JComponent delegating painting to its Border
+  3) A gumball machine moving from NoQuarterState to HasQuarterState
+  +a: 3
+  +whyNot: {"0":"Slide 18: layout managers are strategies.","1":"Slide 18: the comparator is the interchangeable comparison algorithm.","2":"The main example of the lecture."}
+  +why: The gumball machine is the State example (Lecture 11).
+
+[SW12-N12] mcq src=Written for this deck from Ch12 slides (Lecture-12 - Strategy Design Pattern.pptx), slide 16 ansFrom=ours
+Q: Use the Strategy pattern when:
+  0) Many related classes differ only in their behaviour
+  1) You need different variants of an algorithm
+  2) A class picks its behaviour with many conditionals
+  3) All of the above
+  +a: 3
+  +whyNot: {"0":"Listed, but so are the others.","1":"Listed, but so are the others.","2":"Listed, but so are the others."}
+  +why: Slide 16 lists all three, plus: an algorithm uses data that clients shouldn't know about.
+
+[SW12-N13] order src=Written for this deck from Ch12 slides (Lecture-12 - Strategy Design Pattern.pptx), appendix slides A1 to A4 ansFrom=ours
+Q: Put the output of MainApp.Main() from the C# appendix in order.
+  +items: ["Called ConcreteStrategyA.AlgorithmInterface()","Called ConcreteStrategyB.AlgorithmInterface()","Called ConcreteStrategyC.AlgorithmInterface()"]
+  +why: Main creates a Context with A, then B, then C, and calls ContextInterface() each time.
+
+[SW12-PF1f] tf src=Practice final exam (Term 251), question 1 (f) ansFrom=sol
+Q: Classify the following statement as True or False.
+  0) [Strategy Pattern] The Strategy pattern replaces conditional statements that select an algorithm with composition. => true | Each algorithm becomes its own class, and the context holds one and delegates to it.
+  +why: Practice final, Q1 (f).
+
+[SW12-PF8a] written src=Practice final exam (Term 251), question 8 (a) ansFrom=sol
+Q: A navigation app builds routes as follows:
+1 class Navigator {
+2     public void buildRoute(String from, String to, String mode) {
+3         if (mode.equals("car")) {
+4             // find the fastest roads
+5         } else if (mode.equals("walk")) {
+6             // find walking paths
+7         } else if (mode.equals("bus")) {
+8             // find bus lines
+9         }
+10     }
+11 }
+(a) Draw the class diagram after applying the Strategy pattern. Label the Context, Strategy, and Concrete Strategy classes. [3 marks]
+  +model: Context: Navigator, holds a RouteStrategy and has setStrategy() and buildRoute(). Strategy: interface RouteStrategy with buildRoute(from, to). Concrete strategies: CarStrategy, WalkStrategy, BusStrategy, each implementing RouteStrategy. Navigator has a composition/association arrow to RouteStrategy; the three concrete classes have realization arrows (dashed, hollow triangle) to it.
+  +points: ["Context = Navigator","Strategy = RouteStrategy interface","Concrete strategies = CarStrategy, WalkStrategy, BusStrategy","Association from Navigator, realization arrows from the three classes"]
+  +why: Practice final, Q8 (a).
+
+[SW12-PF8b] written src=Practice final exam (Term 251), question 8 (b) ansFrom=sol
+Q: Same Navigator as the previous question. (b) Write the Navigator (context) class of your design, and a few lines of client code that plan a car route and then switch to walking at runtime. [3 marks]
+  +model: class Navigator {
+    private RouteStrategy strategy;
+    public Navigator(RouteStrategy strategy) { this.strategy = strategy; }
+    public void setStrategy(RouteStrategy strategy) { this.strategy = strategy; }
+    public void buildRoute(String from, String to) {
+        strategy.buildRoute(from, to);      // delegation, no if-else
+    }
+}
+// client
+Navigator nav = new Navigator(new CarStrategy());
+nav.buildRoute("Home", "KFUPM");
+nav.setStrategy(new WalkStrategy());        // switch at runtime
+nav.buildRoute("Home", "KFUPM");
+  +points: ["Context holds a RouteStrategy field","setStrategy switches at runtime","buildRoute delegates with no if-else","Client: car route, setStrategy(walk), route again"]
+  +why: Practice final, Q8 (b).

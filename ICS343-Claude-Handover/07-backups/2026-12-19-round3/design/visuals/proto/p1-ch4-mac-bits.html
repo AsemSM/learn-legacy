@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototype 1 · Ch4 · How an address goes on the wire</title>
+<script>(function(){var m=/theme=(light|dark)/.exec(location.search);if(m)document.documentElement.setAttribute('data-theme',m[1])})()</script>
+<style>/* Teaching-figure language (see ../../VISUAL-LANGUAGE.md).
+   Figures get their own tokens (--fig-*), separate from the app's UI tokens,
+   so a figure never borrows button, chip or card styling. */
+:root{
+  --fig-ink:#1d2127;      /* structure: cables, devices, axes */
+  --fig-ink2:#5c6470;     /* secondary lines, axis labels, leader lines */
+  --fig-hair:#c7ccd4;     /* hairlines, ghost states */
+  --fig-paper:#ffffff;    /* knockout behind labels that cross lines */
+  --fig-a:#2d6593;        /* signal A / data in flight */
+  --fig-a-fill:rgba(45,101,147,.15);
+  --fig-b:#9c6a06;        /* signal B */
+  --fig-b-fill:rgba(156,106,6,.15);
+  --fig-hit:#c0391f;      /* collision, loss, flood */
+  --fig-hit-fill:rgba(192,57,31,.16);
+  --fig-ok:#2b7149;       /* delivered, forwarded */
+  --fig-mark:rgba(240,184,60,.5);  /* the one thing just learned (marker) */
+  --fig-domain:#b83d72;   /* collision / broadcast domain (professor's pink) */
+  --fig-domain-fill:rgba(184,61,114,.07);
+  --fig-f-label:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+  --fig-f-note:"Literata",Georgia,"Times New Roman",serif;
+}
+:root[data-theme=dark]{
+  --fig-ink:#e4e7eb;--fig-ink2:#a5adb9;--fig-hair:#3b4048;--fig-paper:#141518;
+  --fig-a:#8fbbe3;--fig-a-fill:rgba(143,187,227,.17);
+  --fig-b:#e2b24e;--fig-b-fill:rgba(226,178,78,.16);
+  --fig-hit:#f08068;--fig-hit-fill:rgba(240,128,104,.18);
+  --fig-ok:#7cc39a;--fig-mark:rgba(226,178,78,.34);
+  --fig-domain:#e88cb4;--fig-domain-fill:rgba(232,140,180,.08);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --fig-ink:#e4e7eb;--fig-ink2:#a5adb9;--fig-hair:#3b4048;--fig-paper:#141518;
+  --fig-a:#8fbbe3;--fig-a-fill:rgba(143,187,227,.17);
+  --fig-b:#e2b24e;--fig-b-fill:rgba(226,178,78,.16);
+  --fig-hit:#f08068;--fig-hit-fill:rgba(240,128,104,.18);
+  --fig-ok:#7cc39a;--fig-mark:rgba(226,178,78,.34);
+  --fig-domain:#e88cb4;--fig-domain-fill:rgba(232,140,180,.08);
+}}
+
+/* The figure: no card, no border, no shadow. Space separates it from the text. */
+.fig{margin:28px 0 8px;color:var(--fig-ink)}
+.fig svg{display:block;width:100%;height:auto;max-width:var(--fig-max,560px);margin:0 auto;overflow:visible;touch-action:pan-y}
+.fig svg text{font-family:var(--fig-f-label);fill:var(--fig-ink);font-size:15px;font-variant-numeric:tabular-nums}
+.fig .t-s{font-size:13.5px;fill:var(--fig-ink2)}
+.fig .t-b{font-weight:700}
+.fig .t-big{font-size:20px;font-weight:600}
+/* annotation voice: italic serif, never inside a box */
+.fig .note{font-family:var(--fig-f-note);font-style:italic;font-size:15px;fill:var(--fig-ink)}
+.fig .ko{paint-order:stroke;stroke:var(--fig-paper);stroke-width:5px;stroke-linejoin:round}
+.fig .ink{stroke:var(--fig-ink);stroke-width:1.5;fill:none}
+.fig .hair{stroke:var(--fig-hair);stroke-width:1;fill:none}
+.fig .lead{stroke:var(--fig-ink2);stroke-width:1;fill:none}
+.fig .dev{fill:var(--fig-paper);stroke:var(--fig-ink);stroke-width:1.5}
+.fig .cell{fill:none;stroke:var(--fig-ink2);stroke-width:1}
+
+/* Phones: the figure scales down, so labels scale up in user units to stay near 12 px on screen. */
+@media (max-width:520px){.fig svg text{font-size:18px}.fig .t-s{font-size:16.5px}.fig .note{font-size:17px}}
+
+/* Caption: the takeaway sentence, then its source in the professor's deck. */
+.fig figcaption{max-width:var(--fig-max,560px);margin:14px auto 0;font:400 16px/1.5 var(--fig-f-note);color:var(--fig-ink)}
+.fig figcaption .src{display:block;margin-top:4px;font:400 13px/1.4 var(--fig-f-label);color:var(--fig-ink2)}
+.fig .replay{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:0;min-height:44px;border:0;background:none;color:var(--fig-ink2);font:600 14px var(--fig-f-label);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--fig-hair)}
+.fig .replay:hover{color:var(--fig-ink)}
+.fig .replay svg{width:15px;height:15px;display:inline;margin:0}
+.fig :focus-visible{outline:2px solid var(--fig-a);outline-offset:3px;border-radius:2px}
+.fig .grab{cursor:grab}.fig .grab:active{cursor:grabbing}
+.fig ol.beats{max-width:var(--fig-max,560px);margin:12px auto 0;padding-left:22px;font:400 15.5px/1.5 var(--fig-f-note)}
+.fig ol.beats li{opacity:.42;transition:opacity .35s ease-out}
+.fig ol.beats li.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.fig ol.beats li{transition:none}}
+/* avoid-ai-design-ignore: SD2 (dark ground #141518 is the app's approved dark mode; red is the professor's collision colour, a data role, not an accent) */
+/* Comparison page shell: mimics the lesson column so the figure is judged in place. */
+:root{--bg:#fff;--ink:#16191d;--muted:#5d6570;--line:#e3e6ea;color-scheme:light}
+:root[data-theme=dark]{--bg:#141518;--ink:#e6e8eb;--muted:#9aa3ae;--line:#2a2d33;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141518;--ink:#e6e8eb;--muted:#9aa3ae;--line:#2a2d33;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 "Literata",Georgia,serif}
+::selection{background:var(--fig-mark)}
+.page{max-width:1280px;margin:0 auto;padding:28px 20px 60px}
+.meta{font:400 14px/1.5 "Source Sans 3","Segoe UI",system-ui,sans-serif;color:var(--muted);max-width:70ch;margin:0 0 26px}
+.meta b{color:var(--ink)}
+.cmp{display:grid;grid-template-columns:1fr;gap:40px}
+@media (min-width:1100px){.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.side{min-width:0}
+.side h2{font:600 13px/1 "Source Sans 3","Segoe UI",system-ui,sans-serif;color:var(--muted);margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.now img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.slide{max-width:700px}
+.slide h1{font:700 clamp(28px,4vw,40px)/1.15 "Literata",Georgia,serif;margin:0 0 14px;letter-spacing:-.01em}
+.slide p{margin:0 0 12px;max-width:36em}
+.slide table{border-collapse:collapse;font:400 14px/1.4 "Source Sans 3","Segoe UI",system-ui,sans-serif;margin:18px auto 0;font-variant-numeric:tabular-nums}
+.slide th,.slide td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+.slide th:first-child,.slide td:first-child{text-align:left}
+.slide .tbl{overflow-x:auto;max-width:100%}
+.slide td.col,.slide th.col{background:var(--fig-mark)}
+</style></head>
+<body><div class="page">
+<p class="meta"><b>Prototype 1, Chapter 4, slide "Flip a bit, watch the wire".</b> Kind: an annotated static figure replaces an interactive. Now: 17 controls (address input, 2 presets, 6 byte buttons, 8 bit buttons), two tables and a 150-word readout; about 65 s before the idea lands. Proposed: no controls, one figure built on the professor's table (Ch4 slide 8, address 47:20:1B:2E:08:EE); about 10 s.</p>
+<div class="cmp">
+<section class="side"><h2>Proposed</h2>
+<div class="slide">
+<h1>How an address goes on the wire</h1>
+<p>The address is sent byte by byte, in the order you write it. Inside each byte the bits go out backwards, the last bit you wrote leaves first.</p>
+<figure class="fig" style="--fig-max:520px">
+<svg viewBox="0 0 440 372" role="img" aria-labelledby="p1t p1d">
+<title id="p1t">Address 47:20:1B:2E:08:EE on the wire</title>
+<desc id="p1d">The six bytes leave in written order. Byte 47, written 01000111, goes on the wire as 11100010: the bits inside the byte are reversed. The first bit out is 1, which marks the address as multicast.</desc>
+<!-- byte order arrow -->
+<text x="40" y="14" class="t-s">bytes leave in the order written</text>
+<path class="lead" d="M40 24H404"/><path d="M398 19.5l7 4.5-7 4.5" fill="none" stroke="var(--fig-ink2)" stroke-width="1"/>
+<!-- the six bytes -->
+<g font-size="19">
+<text x="71" y="56" text-anchor="middle" class="t-big" style="fill:var(--fig-a)">47</text>
+<text x="133" y="56" text-anchor="middle" class="t-big">20</text>
+<text x="195" y="56" text-anchor="middle" class="t-big">1B</text>
+<text x="257" y="56" text-anchor="middle" class="t-big">2E</text>
+<text x="319" y="56" text-anchor="middle" class="t-big">08</text>
+<text x="381" y="56" text-anchor="middle" class="t-big">EE</text>
+</g>
+<path d="M57 64H85" stroke="var(--fig-a)" stroke-width="2.5"/>
+<!-- magnifier from byte 47 -->
+<path d="M57 66L40 92M85 66L400 92" class="hair" stroke-dasharray="3 3"/>
+<text x="40" y="104" class="t-s">byte 1, 47, as you write it</text>
+<g id="written"></g>
+<!-- crossing lines are drawn by the small script below -->
+<g id="cross"></g>
+<rect id="lblbg" x="132" y="180" width="176" height="24" fill="var(--fig-paper)"/><text x="220" y="197" text-anchor="middle" class="note">reversed inside the byte</text>
+<g id="wire"></g>
+<text x="400" y="290" text-anchor="end" class="t-s">on the wire, in time order</text>
+<path class="lead" d="M40 300H404"/><path d="M398 295.5l7 4.5-7 4.5" fill="none" stroke="var(--fig-ink2)" stroke-width="1"/>
+<text x="406" y="318" text-anchor="end" class="t-s">time</text>
+<text x="40" y="290" class="t-s" style="fill:var(--fig-a);font-weight:600">first bit out</text>
+<!-- link to the next slide: the first bit is the multicast bit -->
+<path class="lead" d="M62 318V334H80"/><circle cx="62" cy="318" r="2" fill="var(--fig-ink2)"/>
+<text x="86" y="338" class="note">This first bit is the multicast bit.</text>
+<text x="86" y="358" class="note">It is 1 here, so the address is multicast.</text>
+</svg>
+<figcaption>Byte order stays. Bit order inside every byte flips.<span class="src">Built on Ch4 slide 8, "Transmission of Address Bits", same address and values.</span></figcaption>
+</figure>
+<div class="tbl"><table aria-label="The slide's table, all six bytes">
+<tr><th>Hexadecimal</th><th class="col">47</th><th>20</th><th>1B</th><th>2E</th><th>08</th><th>EE</th></tr>
+<tr><td>Binary</td><td class="col">01000111</td><td>00100000</td><td>00011011</td><td>00101110</td><td>00001000</td><td>11101110</td></tr>
+<tr><td>Transmitted</td><td class="col">11100010</td><td>00000100</td><td>11011000</td><td>01110100</td><td>00010000</td><td>01110111</td></tr>
+</table></div>
+</div></section>
+<section class="side now"><h2>Now</h2><img src="../audit/ch4-248-mac-1180.png" alt="Current slide: Flip a bit, watch the wire, with 17 controls"></section>
+</div></div>
+<script>/* Shared helpers for teaching figures.
+   Rule: the figure is complete on load. Motion only runs when the student asks ("Play it"). */
+var FIG={
+  NS:'http://www.w3.org/2000/svg',
+  MOTION:!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),
+  el:function(tag,attrs,parent){var e=document.createElementNS(FIG.NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e},
+  text:function(parent,x,y,str,cls,anchor){var t=FIG.el('text',{x:x,y:y},parent);if(cls)t.setAttribute('class',cls);if(anchor)t.setAttribute('text-anchor',anchor);t.textContent=str;return t},
+  /* pointer position in SVG units */
+  pt:function(svg,ev){var p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())},
+  /* a "Play it" link with a drawn replay icon (no glyphs) */
+  playButton:function(label){var b=document.createElement('button');b.type='button';b.className='replay';
+    b.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4.4 1.8v3.1H1.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span>';
+    b.querySelector('span').textContent=label;return b},
+  /* run a timeline of {at:seconds, fn} plus a continuous tick(t); returns stop() */
+  run:function(total,tick,done){var t0=null,raf;function f(ts){if(t0===null)t0=ts;var t=Math.min((ts-t0)/1000,total);tick(t);if(t<total)raf=requestAnimationFrame(f);else if(done)done()}
+    raf=requestAnimationFrame(f);return function(){cancelAnimationFrame(raf)}},
+  easeOut:function(x){return 1-Math.pow(1-x,3)}
+};
+
+(function(){var svg=document.querySelector('svg'),W=document.getElementById('written'),X=document.getElementById('cross'),R=document.getElementById('wire');
+var bits='01000111',x0=40,w=45;
+for(var i=0;i<8;i++){
+  FIG.el('rect',{x:x0+w*i,y:110,width:w,height:36,class:'cell'},W);
+  FIG.text(W,x0+w*i+w/2,134,bits[i],i===7?'t-b':'','middle').setAttribute('font-size','17');
+  var j=7-i,first=(i===7);
+  FIG.el('path',{d:'M'+(x0+w*i+w/2)+' 150 C '+(x0+w*i+w/2)+' 190, '+(x0+w*j+w/2)+' 194, '+(x0+w*j+w/2)+' 232',
+    fill:'none',stroke:first?'var(--fig-a)':'var(--fig-hair)','stroke-width':first?2.5:1.2},X);
+  FIG.el('rect',{x:x0+w*i,y:236,width:w,height:36,class:'cell',style:i===0?'fill:var(--fig-a-fill);stroke:var(--fig-a);stroke-width:1.5':''},R);
+  FIG.text(R,x0+w*i+w/2,260,bits[7-i],i===0?'t-b':'','middle').setAttribute('font-size','17');
+}
+X.parentNode.insertBefore(X,document.getElementById('lblbg'));
+})();
+</script></body></html>

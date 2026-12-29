@@ -1,0 +1,407 @@
+/* ICS 343 Chapter 8: Routing (8.1 to 8.3). Plan and coverage: STORY.md. Every number comes from systems/net-route.
+   Slide ids are stable; never rename one after the chapter ships. Helpers: ch8_N node, ch8_v value, ch8_s symbol, ch8_f formula,
+   ch8_P path, ch8_tm term, ch8_lk linked words, ch8_disp a line of its own. */
+var LESSON={name:'Routing',
+  sections:['Start','The best route','Distance vector','When a link fails','Link state','Path vector','RIP and OSPF','BGP'],
+  keyPoints:[
+   'A least-cost tree holds the cheapest route from one router to every other. The forwarding table keeps only the first step of each branch.',
+   'Distance vector: send your costs to your neighbors. New cost = link to the neighbor + what the neighbor claims, and keep the smallest total.',
+   'On paper, every round uses only the vectors of the round before. Stop after a round in which nothing changes.',
+   'Bad news travels slowly: routers keep trusting old claims that came from themselves. Split horizon stays silent toward the source; poisoned reverse tells it infinity. Both cure two routers, not three.',
+   'Link state: send your own links to everyone, build the same map, run Dijkstra. Each step adds the cheapest node outside the tree, then updates its neighbors.',
+   'Path vector: send the whole path. A router drops a path that already contains it, and can refuse a path it does not like.',
+   'RIP is distance vector counted in hops (16 means unreachable). OSPF is link state with a cost per network and areas. BGP is path vector between autonomous systems.'],
+  reading:'Data Communications and Networking, 6th edition: sections 8.1 to 8.3'};
+
+function ch8_n(k,h,ln,t,v){return '<span class="nt" data-k="'+k+'"'+(t?' data-t="'+t+'"':'')+(v?' data-v="'+v+'"':'')+(ln?' data-ln="'+ln+'"':'')+'>'+h+'</span>'}
+function ch8_N(n,ln){return ch8_n('node',n,ln||'node:'+n)}
+function ch8_v(h,ln){return ch8_n('val',h,ln)}
+function ch8_s(h,t,ln,v){return ch8_n('sym',h,ln,t,v)}
+function ch8_f(h,ln){return ch8_n('pred',h,ln)}
+function ch8_P(s,ln){var a=s.split('');return ch8_n('path',a.join(' → '),ln||a.map(function(x,i){return i?'edge:'+[a[i-1],x].sort().join(','):'node:'+x}).join(' '))}
+function ch8_Q(s,ln){return ch8_n('path',s,ln)}
+function ch8_D(x,y,ln){return ch8_s('D<sub>'+x+y+'</sub>','D_xy',ln)}
+function ch8_c(x,y,ln){return ch8_s('c<sub>'+x+y+'</sub>','c_xy',ln)}
+function ch8_tm(h,t,v){return '<span class="tm" data-t="'+(t||h)+'"'+(v?' data-v="'+v+'"':'')+'>'+h+'</span>'}
+function ch8_lk(h,ln){return '<span class="lk" data-ln="'+ln+'">'+h+'</span>'}
+function ch8_disp(h){return '<p class="nt-disp">'+h+'</p>'}
+function ch8_ps(){return [].slice.call(arguments).map(function(p){return /^<(p|ol|ul|div)/.test(p)?p:'<p>'+p+'</p>'}).join('')}
+function ch8_beats(list){return '<ol class="beats">'+list.map(function(b){return '<li class="beat"'+(b.show?' data-show="'+b.show+'"':'')+(b.press!=null?' data-press="'+b.press+'"':'')+'><p class="bt">'+b.t+'</p><div class="bb">'+(/^<p/.test(b.p)?b.p:'<p>'+b.p+'</p>')+'</div></li>'}).join('')+'</ol>'}
+/* a figure as a string, for a check's question (empty when an export tool runs this file without the page) */
+function ch8_pic(o){try{return K.use('net-route').html(o)}catch(e){return ''}}
+function ch8_h(id){return '<div id="ch8-'+id+'"></div>'}
+var ch8_=['A','B','C','D','E','F','G','R','S','X'].reduce(function(o,n){o[n]=ch8_N(n);return o},{}),ch8_INF=ch8_s('∞','∞');
+
+S.push(
+/* ===================== 0 Start ===================== */
+{id:'start',s:0,t:'ICS 343 · Chapter 8',h:'Routing: how a router finds a way it cannot see',hero:true,
+ idea:ch8_ps('Switch on a router. It can see the cables plugged into it, and nothing else. A minute later it can send a packet toward any network in the Internet, by a good way.',
+  '<b>How does a router that sees only its own links find the best way across a network it has never seen?</b>',
+  'There are three answers. Tell your neighbors what you can reach. Tell everybody what you are connected to. Or tell your neighbors the whole path, so they can refuse it.',
+  'Each answer became a protocol that runs today: RIP, OSPF and BGP. You will work the first two by hand, in the tables you fill on paper.'),
+ b:ch8_h('start'),after:'ch8_start',
+ key:'Three ways to learn a route: costs from neighbors, a full map, or whole paths.'},
+
+/* ===================== 1 The best route ===================== */
+{id:'hop-by-hop',s:1,t:'The best route',h:'Every router answers one question: which neighbor next?',
+ idea:ch8_ps('A package from Dhahran to Riyadh is not carried by someone who knows the whole road. At each junction, somebody reads the address and picks the next road.',
+  'Packets move the same way. A laptop hands its packet to its default router, the router of its own network. That router looks up the destination in its '+ch8_tm('forwarding table')+', a list that gives, for each destination, the neighbor to send to next. The neighbor does the same.',
+  'In the figure, the laptop is in '+ch8_.A+'’s network and the server in '+ch8_.F+'’s. '+ch8_lk('Three routers look up the same destination','row:A row:B row:E')+', and each knows only the next step.',
+  '<b>Only routers need forwarding tables; the two hosts do not.</b> Filling these tables is called '+ch8_tm('routing')+'. Here it is always unicast: one sender, one destination.'),
+ b:ch8_h('hop'),after:'ch8_hop',
+ key:'A forwarding table answers one question: for this destination, which neighbor comes next?'},
+
+{id:'weighted-graph',s:1,t:'The best route',h:'Give every link a cost, and “best” becomes a sum',
+ idea:ch8_ps('Which way from '+ch8_.A+' to '+ch8_.E+' is best? Draw the network as a '+ch8_tm('weighted graph')+'. Each circle (a node) is a router. Each line (an edge) is the network joining two routers. The number on it is its '+ch8_tm('cost')+', chosen by the people who run it: a slow or expensive link gets a larger number.',
+  'Now the question is arithmetic. Add the costs along each route:',
+  ch8_disp(ch8_P('ABE')+' costs '+ch8_v('2 + 4 = 6')+'<br>'+ch8_P('ADE')+' costs '+ch8_v('3 + 5 = 8')),
+  '<b>The best route is the one with the smallest total cost.</b> It need not have the fewest links. From '+ch8_.B+' to '+ch8_.G+', the two-link route through '+ch8_.C+' costs '+ch8_v('8')+', and the three-link route through '+ch8_.E+' and '+ch8_.F+' costs '+ch8_v('7')+'.'),
+ b:ch8_h('wg'),after:'ch8_wg',
+ key:'Routers are nodes, the networks between them are edges with costs. Best means least total cost.'},
+
+{id:'least-cost-tree',s:1,t:'The best route',h:'One tree holds every best route of a router',
+ idea:ch8_ps('Seven routers, and each needs a best route to the other six: '+ch8_v('7 × 6 = 42')+' routes. For '+ch8_s('N','N routers')+' routers it is '+ch8_f('N × (N − 1)')+'. Must we store them all?',
+  'Look at '+ch8_.A+'’s six routes together: '+ch8_lk('the ways to E, F and G all begin with','edge:A,B edge:B,E edge:E,F edge:F,G')+' '+ch8_P('ABE')+''+', so they can share those links. Drawn once, the six routes make a tree: the '+ch8_tm('least-cost tree')+' of '+ch8_.A+'. '+ch8_.A+' is its root, every router is on it, and the path from the root to any router is the cheapest one.',
+  '<b>So seven routers need only seven trees, one per root.</b>',
+  'Pick another root. '+ch8_.F+'’s tree looks different, yet '+ch8_.F+' to '+ch8_.A+' still costs '+ch8_v('8')+': a link costs the same both ways, so the best route back is the best route reversed.'),
+ b:ch8_h('tree'),after:'ch8_tree',
+ key:''+ch8_s('N','N routers')+' routers need '+ch8_s('N','N routers')+' least-cost trees. The cost from X to Y equals the cost from Y to X.'},
+
+{id:'tree-to-table',s:1,t:'The best route',h:'The forwarding table keeps the first step of each branch',
+ idea:ch8_ps('The tree tells '+ch8_.A+' everything, but the packet leaves '+ch8_.A+' only once. What does '+ch8_.A+' need to write down?',
+  'Read the branch to '+ch8_.F+': '+ch8_P('ABEF')+', cost '+ch8_v('8')+'. '+ch8_.A+' writes '+ch8_lk('F, cost 8, next hop B','row:F')+'. The '+ch8_tm('next hop')+' is the first router after the root. The rest of the branch is not '+ch8_.A+'’s problem, because '+ch8_.B+' has a table of its own.',
+  'Will '+ch8_.B+' agree? Yes. If '+ch8_P('ABEF')+' is the cheapest way from '+ch8_.A+', then '+ch8_P('BEF')+' must be the cheapest way from '+ch8_.B+'. Otherwise '+ch8_.A+' could have used the better one.',
+  '<b>Every destination on the same branch has the same next hop.</b> Four of '+ch8_.A+'’s six destinations hang below '+ch8_.B+', plus '+ch8_.B+' itself. Only '+ch8_lk('D','row:D')+' goes by '+ch8_.D+'.'),
+ b:ch8_h('table'),after:'ch8_table',
+ key:'Follow the branch from the root to the destination. The first router on it is the next hop.'},
+
+{id:'check-next-hop',s:1,t:'Check · Next hop',h:'What does D write for G?',
+ q:'<p>In the network below, which line for destination '+ch8_N('G')+' belongs in router '+ch8_N('D')+'’s forwarding table?</p>'+ch8_pic({G:'G7',max:380}),
+ o:['Next hop A, cost 12','Next hop E, cost 8','Next hop F, cost 8','Next hop E, cost 5'],a:1,
+ why:'D → E → F → G costs 5 + 2 + 1 = 8. The way through A costs at least 3 + 2 + 4 + 2 + 1 = 12. The first router on the cheaper route is E.',
+ miss:{0:{why:'That compares first links only: D to A costs 3 and D to E costs 5. The whole route decides, and through A it costs 12.',tag:'first-link-only'},2:{why:'That is the last router before G. A forwarding table holds the first router after D.',tag:'last-hop'},3:{why:'That is the cost of the first link. The cost column holds the total to the destination.',tag:'link-not-total'}},
+ whyNot:{0:'The whole route through A costs 12, more than 8.',2:'F is the last router before G, not the first after D.',3:'5 is only the first link.'},
+ hint:'Add up the whole route, then look at its first step.',src:'Same network as Ch8 Part 1, slide 6; written for this deck'},
+
+/* ===================== 2 Distance vector ===================== */
+{id:'distance-vector',s:2,t:'Distance vector',h:'At power-on, a router knows only its own links',
+ idea:ch8_ps('We drew those trees by looking at the whole network. No router can do that. So start from what each one really has.',
+  'When '+ch8_.A+' is switched on, it finds '+ch8_.B+' at cost '+ch8_v('2')+' and '+ch8_.D+' at cost '+ch8_v('3')+'. For every other router it writes '+ch8_INF+', infinity, meaning “no route known”. Its costs, in a fixed order, form its '+ch8_tm('distance vector')+': one number for each destination. In the table, the top line names the router and each column is its vector: '+ch8_.A+'’s reads '+ch8_v('0, 2, ∞, 3, ∞, ∞, ∞','col:A')+'.',
+  'It is '+ch8_.A+'’s tree written as a list, with most of the tree still missing. <b>Every router holds one column, and no column is complete.</b>',
+  'But read '+ch8_lk('the row “to C”','row:C')+'. '+ch8_.A+' cannot reach '+ch8_.C+', while its neighbor '+ch8_.B+' can, for '+ch8_v('5')+'. They should talk.'),
+ b:ch8_h('boot'),after:'ch8_boot',
+ key:'A distance vector lists one router’s cost to every destination. At boot: 0 for itself, link costs for neighbors, '+ch8_INF+' for the rest.'},
+
+{id:'bellman-ford',s:2,t:'Distance vector',h:'What a neighbor’s claim is worth to you',
+ idea:ch8_ps(ch8_.B+' wants the cost to '+ch8_.F+'. Its three neighbors each claim a cost: '+ch8_.A+' says '+ch8_v('8')+', '+ch8_.C+' says '+ch8_v('4')+', '+ch8_.E+' says '+ch8_v('2')+'. To use a claim, '+ch8_.B+' must first get to that neighbor, so it adds its own link:',
+  ch8_disp(ch8_f('min(2 + 8, 5 + 4, 4 + 2) = min(10, 9, 6) = 6','col:total')),
+  ch8_.B+' records cost '+ch8_v('6')+' and next hop '+ch8_.E+'. Write '+ch8_c('B','E')+' for the link cost '+ch8_v('4')+', and '+ch8_D('E','F')+' for '+ch8_.E+'’s claim '+ch8_v('2')+'. The same line for any router '+ch8_s('x','router x')+' and destination '+ch8_s('y','router y')+', with neighbors a, b and c, is the '+ch8_tm('Bellman-Ford equation')+':',
+  ch8_disp(ch8_f('D<sub>xy</sub> = min( c<sub>xa</sub> + D<sub>ay</sub>, c<sub>xb</sub> + D<sub>by</sub>, c<sub>xc</sub> + D<sub>cy</sub> )')),
+  '<b>Add the link, then take the smallest total.</b> The smallest claim alone decides nothing.'),
+ b:ch8_h('bf'),after:'ch8_bf',
+ key:'New cost = link to the neighbor + the neighbor’s claim. The neighbor with the smallest total becomes the next hop.'},
+
+{id:'dv-update',s:2,t:'Distance vector',h:'B hears from A, then from E',
+ idea:ch8_beats([
+  {t:'Before any message',press:'A’s vector arrives',show:'col:OldB',p:ch8_.B+' starts with its boot vector, the column '+ch8_lk('Old B','col:OldB')+'. It knows '+ch8_.A+', '+ch8_.C+' and '+ch8_.E+'.'},
+  {t:'A’s vector arrives',press:'A’s vector arrives',show:'col:2+A',p:ch8_.A+' sends its whole vector. The link to '+ch8_.A+' costs '+ch8_v('2')+', so '+ch8_.B+' adds '+ch8_v('2')+' to every entry. '+ch8_INF+' plus 2 is still '+ch8_INF+'.'},
+  {t:'Keep the smaller, line by line',press:'A’s vector arrives',show:'row:D col:NewB',p:'In each row '+ch8_.B+' compares its old cost with the new total and keeps the smaller. Only '+ch8_lk('D','row:D')+' improves, from '+ch8_INF+' to '+ch8_v('5')+'. For itself '+ch8_.B+' keeps '+ch8_v('0')+'.'},
+  {t:'Then E’s vector arrives',press:'E’s vector arrives',show:'row:F',p:'This link costs '+ch8_v('4')+', so '+ch8_.B+' adds '+ch8_v('4')+'. '+ch8_lk('F','row:F')+' goes from '+ch8_INF+' to '+ch8_v('4 + 2 = 6')+'. '+ch8_.D+' stays at '+ch8_v('5')+', because '+ch8_v('4 + 5 = 9')+' is worse.'},
+  {t:'Pass it on',press:'E’s vector arrives',show:'col:NewB',p:'<b>'+ch8_.B+'’s vector changed, so '+ch8_.B+' sends it to all its neighbors.</b> A vector that did not change is not news. '+ch8_.G+' is still '+ch8_INF+', because '+ch8_.C+', who knows a way, has not sent its vector yet.'}]),
+ b:ch8_h('upd'),after:'ch8_upd',
+ key:'For each destination: new = the smaller of the old cost and (link + neighbor’s cost). If anything changed, tell every neighbor.'},
+
+{id:'dv-rounds',s:2,t:'Distance vector',h:'Repeat until no vector changes',
+ idea:ch8_ps('Let all seven routers do this at once. Real routers never wait for each other: each one sends when it has news. That is called asynchronous, and it makes a messy story on paper.',
+  'So on paper we work in '+ch8_tm('rounds')+'. In each round every router sends its vector, and <b>everyone calculates only with the vectors of the round before.</b> Nothing found during a round may be used until the next one.',
+  'Follow '+ch8_lk('A’s cost to G','cell:G,A')+' through the buttons. After round 1 it is '+ch8_INF+', but '+ch8_.B+' now has '+ch8_v('8')+'. So in round 2 '+ch8_.A+' gets '+ch8_v('2 + 8 = 10')+'. Meanwhile '+ch8_.B+' improves to '+ch8_v('7')+', and in round 3 '+ch8_.A+' gets '+ch8_v('2 + 7 = 9')+'. Each round lets news travel one link further, and '+ch8_.A+'’s cheapest way to '+ch8_.G+' has four links.',
+  'In round 4 nothing would change. The vectors have '+ch8_tm('converged')+': they are the costs of the seven least-cost trees.'),
+ b:ch8_h('rounds'),after:'ch8_rounds',
+ key:'In round k, use only the vectors of round k − 1. A round with no change means you are done.'},
+
+{id:'check-dv-update',s:2,t:'Check · One update',h:'E hears from F',
+ q:'<p>'+ch8_N('E')+' still has its boot vector when '+ch8_N('F')+'’s boot vector arrives. The link between them costs '+ch8_v('2')+'. What changes at E?</p>'+'<table class="plain ch8-qt"><tr><th>To</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr><tr><td>E’s vector</td><td>∞</td><td>4</td><td>∞</td><td>5</td><td>0</td><td>2</td><td>∞</td></tr><tr><td>F’s vector</td><td>∞</td><td>∞</td><td>4</td><td>∞</td><td>2</td><td>0</td><td>1</td></tr></table>',
+ o:['C becomes 4 and G becomes 1','Only G changes, to 3, as E has no link to C','C becomes 6 and G becomes 3','C becomes 6, G becomes 3 and F becomes 4'],a:2,
+ why:'E adds 2 to each of F’s entries. C: min(∞, 2 + 4) = 6. G: min(∞, 2 + 1) = 3. B stays 4, D stays 5 and F stays 2.',
+ miss:{0:{why:'Those are F’s own costs. E must first reach F, so it adds the link cost 2 to each.',tag:'forgot-link'},1:{why:'E needs no link to C. It learns about C from F, and 2 + 4 beats ∞.',tag:'neighbor-only'},3:{why:'That adds the link twice for F. F’s cost to itself is 0, so the total is 2 + 0 = 2, what E already has.',tag:'self-entry'}},
+ whyNot:{0:'The link cost 2 was not added.',1:'F can reach C, so E now can too.',3:'F’s entry for itself is 0, and 2 + 0 = 2.'},
+ hint:'Add the link to every entry F sends, then compare row by row.',src:'Same network as Ch8 Part 1, slide 17; written for this deck'},
+
+/* ===================== 3 When a link fails ===================== */
+{id:'link-fails',s:3,t:'When a link fails',h:'A link dies, and the old numbers live on',
+ idea:ch8_beats([
+  {t:'Everything is stable',press:'0',show:'row:0',p:'A new network, with one question: what does it cost to reach '+ch8_.C+'? Each cell in the table gives a cost and a next hop. '+ch8_.S+' and '+ch8_.R+' both go through '+ch8_.A+', whose link to '+ch8_.C+' costs '+ch8_v('2')+'.'},
+  {t:'Round 1: A loses its link',press:'1',show:'row:1 node:A',p:'The link '+ch8_Q('A – C','edge:A,C')+' fails. '+ch8_.A+' adds each link to last round’s claim: through '+ch8_.S+' '+ch8_v('3 + 5 = 8')+', through '+ch8_.R+' '+ch8_v('2 + 4 = 6')+', through '+ch8_.B+' '+ch8_v('5 + 4 = 9')+'. It takes '+ch8_v('6')+', through '+ch8_.R+'. But '+ch8_.R+'’s '+ch8_v('4')+' went through '+ch8_.A+' itself.'},
+  {t:'Round 2: a loop',press:'2',show:'row:2',p:'Now '+ch8_.S+' and '+ch8_.R+' hear '+ch8_.A+'’s '+ch8_v('6')+' and recalculate: '+ch8_v('8')+' and '+ch8_v('7')+'. Until this round, '+ch8_.A+' sent packets to '+ch8_.R+' and '+ch8_.R+' sent them back.'},
+  {t:'Round 3: A corrects',press:'3',show:'row:3',p:ch8_.A+' hears '+ch8_.R+'’s '+ch8_v('7')+' and gets '+ch8_v('9')+'. '+ch8_.S+' still uses '+ch8_.A+'’s old '+ch8_v('6')+' and gets '+ch8_v('9')+' too.'},
+  {t:'Round 4: stable again',press:'4',show:'row:4',p:ch8_.S+' reaches its true cost, '+ch8_v('11')+'. <b>One broken link, four rounds of wrong numbers, each computed correctly from old claims.</b>'}]),
+ b:ch8_h('fail'),after:'ch8_fail',
+ key:'After a failure, recompute every cost from the neighbors’ last claims. A claim may still depend on the dead link.'},
+
+{id:'count-to-infinity',s:3,t:'When a link fails',h:'When there is no other way, the count never stops',
+ idea:ch8_ps('In that network a second way to '+ch8_N('C','')+' existed, so the costs stopped at the right numbers. Take it away. Here '+ch8_.X+' hangs on '+ch8_.A+', and '+ch8_.B+' reaches '+ch8_.X+' through '+ch8_.A+' at cost '+ch8_v('2')+'.',
+  'The link to '+ch8_.X+' fails. If '+ch8_.A+' speaks first, all is well: '+ch8_.B+' learns that '+ch8_.X+' is gone. Suppose instead '+ch8_lk('B’s message arrives first','row:2')+': “I reach '+ch8_.X+' at '+ch8_v('2')+'.” '+ch8_.A+' cannot know this is its own old news. It records '+ch8_v('3')+', through '+ch8_.B+'.',
+  ch8_.A+' tells '+ch8_.B+' “3”. '+ch8_.B+'’s next hop is '+ch8_.A+', so it must accept: '+ch8_v('4')+'. Then '+ch8_v('5')+', '+ch8_v('6')+' and so on. Meanwhile a packet for '+ch8_.X+' bounces between them.',
+  '<b>This is '+ch8_tm('count to infinity')+', the two-node loop.</b> RIP ends it by calling '+ch8_v('16')+' infinity. A cost that drops never does this: a smaller number wins at once.'),
+ b:ch8_h('cti'),after:'ch8_cti',
+ key:'Good news spreads fast, bad news slowly: A and B keep raising the cost because each trusts what it told the other.'},
+
+{id:'split-horizon',s:3,t:'When a link fails',h:'Do not tell A what A told you',
+ idea:ch8_ps('The trouble began when '+ch8_.B+' offered '+ch8_.A+' a route that runs through '+ch8_.A+'. '+ch8_.B+' could have known: its own table says the next hop to '+ch8_.X+' is '+ch8_.A+'.',
+  ch8_lk(ch8_tm('Split horizon'),'row:Splithorizon')+' says: if your next hop for a destination is '+ch8_.A+', leave that destination out when you send to '+ch8_.A+'. '+ch8_.A+' keeps '+ch8_INF+', tells '+ch8_.B+', and it is over.',
+  'One weakness is left. '+ch8_.A+' hears silence about '+ch8_.X+', and silence could also mean that '+ch8_.B+'’s news is merely late.',
+  'So '+ch8_lk(ch8_tm('poisoned reverse'),'row:Poisonedreverse')+' says it aloud: send the destination, but with cost '+ch8_INF+'. <b>It means “do not use me for '+ch8_.X+'; what I know about it came from you.”</b> To its other neighbors, '+ch8_.B+' still sends the real cost.'),
+ b:ch8_h('sh'),after:'ch8_sh',
+ key:'Split horizon leaves the route out; poisoned reverse sends it as '+ch8_INF+'. Both apply only toward the next hop of that route.'},
+
+{id:'three-routers',s:3,t:'When a link fails',h:'With three routers, the old news goes around',
+ idea:ch8_ps('Both rules watch one neighbor: the one the route came from. Add a third router, '+ch8_.C+', linked to '+ch8_.A+' and '+ch8_.B+'. Before the failure, '+ch8_.B+' and '+ch8_.C+' both reach '+ch8_.X+' through '+ch8_.A+' at cost '+ch8_v('2')+'.',
+  ch8_.X+' is cut off. '+ch8_.A+'’s '+ch8_INF+' reaches '+ch8_.B+', but the message to '+ch8_.C+' is delayed. Follow the table, where every router obeys poisoned reverse.',
+  ch8_lk(ch8_.C+' tells '+ch8_.B+' “2”','row:2')+'. It is allowed to: '+ch8_.C+'’s next hop is '+ch8_.A+', not '+ch8_.B+'. '+ch8_.B+' records '+ch8_v('3')+' and tells '+ch8_.A+'. '+ch8_.A+' records '+ch8_v('4')+' and tells '+ch8_.C+'. The old news has gone round the triangle, and the count begins again.',
+  '<b>No router broke a rule. The loop is simply longer than the rule can see.</b> So stability is guaranteed for two nodes, but not for three.'),
+ b:ch8_h('tri'),after:'ch8_tri',
+ key:'Split horizon with poisoned reverse prevents a two-node loop. A loop of three routers can still happen.'},
+
+{id:'check-poison',s:3,t:'Check · Poisoned reverse',h:'What may R say about C?',
+ q:'<p>The network below is stable, and every router uses poisoned reverse. '+ch8_N('R')+' reaches '+ch8_N('C')+' at cost '+ch8_v('4')+' through '+ch8_N('A')+'. What does R send about C?</p>'+ch8_pic({G:'GH',max:360}),
+ o:['∞ to A, and 4 to S and B','∞ to every neighbor, so that no loop can start','Nothing to A, and 4 to S and B','4 to A, and ∞ to S and B'],a:0,
+ why:'R’s next hop for C is A, so only A gets ∞. S and B are not on R’s way to C, so they get the real cost and may use it.',
+ miss:{1:{why:'Then nobody could ever use R to reach C. Poison goes only to the next hop of that route.',tag:'poison-all'},2:{why:'That is split horizon: the route is left out. Poisoned reverse sends it, with cost ∞.',tag:'split-vs-poison'},3:{why:'That is turned around. The warning goes to the router the route came from, and that is A.',tag:'poison-reversed'}},
+ whyNot:{1:'Only the next hop of the route gets ∞.',2:'That is split horizon.',3:'The warning goes to A, the source of the route.'},
+ hint:'Who told R about C?',src:'Network of homework 3, question 2; written for this deck'},
+
+{id:'check-first-round',s:3,t:'Check · After a failure',h:'What does B record first?',
+ q:'<p>The network below is stable: A reaches C at cost 5 through B, B at cost 2, and D at cost 4. Then the link between '+ch8_N('B')+' and '+ch8_N('C')+' fails. In round 1 of plain distance vector, what does B record for C?</p>'+ch8_pic({G:'G4',max:300}),
+ o:['9, through D','∞, as its only link to C is gone','5, through A','8, through A'],a:3,
+ why:'B uses last round’s claims: through A it is 3 + 5 = 8, through D it is 5 + 4 = 9. The smaller is 8, although A’s 5 itself went through B.',
+ miss:{0:{why:'9 is the true cost, and B reaches it later. In round 1 A’s old claim of 5 gives a smaller total, and B cannot know it is stale.',tag:'true-not-claimed'},1:{why:'B still has two neighbors that claimed a route to C last round, so it compares their totals.',tag:'gave-up'},2:{why:'That copies A’s claim. B must add its own link to A, which costs 3.',tag:'forgot-link'}},
+ whyNot:{0:'A’s stale claim still gives a smaller total.',1:'Its neighbors A and D still claim routes.',2:'The link to A was not added.'},
+ hint:'Two neighbors are left. What did each claim in the round before?',src:'Network of book problem P8-8; written for this deck'},
+
+/* ===================== 4 Link state ===================== */
+{id:'link-state',s:4,t:'Link state',h:'Send your own links to everyone, not your guesses to your neighbors',
+ idea:ch8_ps('Distance vector spreads conclusions: “I can reach '+ch8_N('X','')+' at 2”. A wrong conclusion keeps travelling. What if a router sent only what it can check for itself?',
+  'A router can check its own links. So each one writes a '+ch8_tm('link-state packet (LSP)','LSP')+': its neighbors and the cost of each link. '+ch8_lk('D’s packet','row:D')+' says “'+ch8_.A+' 3, '+ch8_.E+' 5”, and nothing more.',
+  'The packet must reach every router, so it is '+ch8_tm('flooding','flooding')+': each router that receives a new one sends it on through every link except the one it came by. The number beside each router says how many links '+ch8_.D+'’s packet had crossed to get there.',
+  'Copies also meet copies. Each LSP carries a sequence number, so a router keeps the newer and drops a repeat or an older one. <b>Flooding therefore stops by itself.</b>'),
+ b:ch8_h('flood'),after:'ch8_flood',
+ key:'Distance vector tells the neighbors about everyone. Link state tells everyone about the neighbors.'},
+
+{id:'lsdb',s:4,t:'Link state',h:'Seven packets make one map',
+ idea:ch8_ps('When the seven packets have arrived, a router fits them together into a map of the whole network. It is stored as a table with one row and one column per router: the '+ch8_tm('link-state database (LSDB)','LSDB')+'.',
+  'Each cell is the cost of a link. '+ch8_lk('Row D, column E','cell:D,E')+' holds '+ch8_v('5')+', and so does '+ch8_lk('row E, column D','cell:E,D')+', since it is the same link. The diagonal is '+ch8_v('0')+'. '+ch8_INF+' means there is no such link, or that it has failed.',
+  'Note what the table is not. '+ch8_.A+' and '+ch8_.C+' show '+ch8_s('∞','∞','cell:A,C')+', although a route between them exists. This is a map of links, not a list of routes.',
+  '<b>Every router ends with the same database.</b> If one packet were missing, its routes could be wrong, so a router waits for the full map.'),
+ b:ch8_h('lsdb'),after:'ch8_lsdb',
+ key:'The LSDB is the network as a matrix of link costs. All routers hold the same copy.'},
+
+{id:'dijkstra',s:4,t:'Link state',h:'Dijkstra: grow the tree from the cheapest node',
+ idea:ch8_beats([
+  {t:'Step 0: start from the root',press:'0',show:'row:0',p:'With the map in hand, '+ch8_.A+' grows its own tree by '+ch8_tm('Dijkstra’s algorithm')+'. '+ch8_s('D(y)','D(y)')+' is the best cost to '+ch8_s('y','router y')+' found so far. '+ch8_lk('Row 0','row:0')+' holds '+ch8_.A+'’s own links. The small letter is the router just before: '+ch8_v('2 A','cell:0,B')+' means “cost 2, coming from '+ch8_.A+'”.'},
+  {t:'Step 1: add the smallest',press:'1',show:'row:1',p:'Choose the smallest cost outside the tree, the ringed one: '+ch8_.B+' at '+ch8_v('2')+'. It joins for good. Then try the links of '+ch8_.B+': '+ch8_.C+' becomes '+ch8_v('2 + 5 = 7')+' and '+ch8_.E+' becomes '+ch8_v('2 + 4 = 6')+'.'},
+  {t:'Step 2: no improvement is fine',press:'2',show:'row:2',p:'Next is '+ch8_.D+' at '+ch8_v('3')+'. Through '+ch8_.D+', '+ch8_.E+' would cost '+ch8_v('3 + 5 = 8')+', worse than '+ch8_v('6')+'. Nothing changes.'},
+  {t:'Steps 3 to 5: a cost improves twice',press:'5',show:'col:G',p:ch8_.E+' joins at '+ch8_v('6')+', then '+ch8_.C+' at '+ch8_v('7')+', then '+ch8_.F+' at '+ch8_v('8')+'. '+ch8_.C+' gave '+ch8_.G+' a cost of '+ch8_v('10')+'; '+ch8_.F+' lowers it to '+ch8_v('9')+', and the letter changes from '+ch8_.C+' to '+ch8_.F+'.'},
+  {t:'Step 6: the tree is complete',press:'6',show:'row:6',p:ch8_.G+' joins at '+ch8_v('9')+'. Order: '+ch8_Q('A, B, D, E, C, F, G','col:Added')+'. <b>A node that has joined never changes again: any other way to it starts with something at least as expensive.</b> With '+ch8_v('n')+' routers there are about '+ch8_v('n')+' steps, each searching up to '+ch8_v('n')+' costs: '+ch8_v('n × n')+' searches in all.'}]),
+ b:ch8_h('dij'),after:'ch8_dij',
+ key:'Repeat: add the cheapest node outside the tree, then for each of its neighbors keep the smaller of the old cost and (its cost + the link).'},
+
+{id:'predecessors',s:4,t:'Link state',h:'Read the routes backwards',
+ idea:ch8_ps('The finished table gives a cost and a “from” letter for each router. The letter is the '+ch8_tm('predecessor')+', the router just before it on the best path. Where is the next hop?',
+  'Here is a busier network, with the last cost and letter of each router. Take '+ch8_lk('F','row:F')+': '+ch8_v('7 B')+'. It comes from '+ch8_.B+', and '+ch8_.B+' comes from '+ch8_.A+'. Reading back gives '+ch8_P('ABF')+', so the next hop is '+ch8_.B+'.',
+  '<b>Follow the letters back to the root. The last router before the root is the next hop.</b> '+ch8_lk('E','row:E')+' is '+ch8_v('6 D')+', and '+ch8_.D+' comes from '+ch8_.A+', so its next hop is '+ch8_.D+'. Many tables write a dash for a direct neighbor such as '+ch8_.C+'.',
+  'Sometimes two routers outside the tree tie for the smallest cost. Either may join first. The costs come out the same, so take them in alphabetical order.'),
+ b:ch8_h('pred'),after:'ch8_pred',
+ key:'The letter in the table is the previous router. Trace the letters back to the root to find the next hop.'},
+
+{id:'check-dijkstra',s:4,t:'Check · Dijkstra',h:'Which router joins next?',
+ q:'<p>Dijkstra runs at '+ch8_N('S')+' in the network below. A has joined at 3, then R at 4. Which line describes the table now, and the next step?</p>'+ch8_pic({G:'GH',max:360}),
+ o:['B is 8 from A, C is 5 from A, and C joins next','B is 7 from R, C is 5 from A, and C joins next','B is 7 from R, C is 5 from A, and B joins next','B is 3 from R, C is 2 from A, and C joins next'],a:1,
+ why:'Adding A gives B = 3 + 5 = 8 and C = 3 + 2 = 5. Adding R improves B: min(8, 4 + 3) = 7. The smallest cost outside the tree is C at 5.',
+ miss:{0:{why:'The update after R was skipped. When R joins, try its links too: B becomes min(8, 4 + 3) = 7.',tag:'no-relax'},2:{why:'A changed cell does not get priority. The smallest cost outside the tree joins next, and 5 is below 7.',tag:'latest-joins'},3:{why:'Those are single links. The table holds totals from S, so add the cost of the router that just joined.',tag:'link-not-total'}},
+ whyNot:{0:'R’s link to B was not tried.',2:'C at 5 is smaller than B at 7.',3:'The table holds totals from S, not link costs.'},
+ hint:'After R joins, try R’s links. Then look for the smallest cost outside the tree.',src:'Network of homework 3, question 2; written for this deck'},
+
+{id:'dv-or-ls',s:4,t:'Link state',h:'The same failure, heard two ways',
+ idea:ch8_ps('Break the link '+ch8_Q('A – C','edge:A,C')+' again. With distance vector it took four rounds, and for a while packets went in a loop. With link state, '+ch8_.A+' and '+ch8_.C+' each flood a new packet: “this link is gone”. Every router corrects its map, runs Dijkstra once, and finds the final costs.',
+  '<b>Link state settles quickly because every router computes from the same facts, not from a neighbor’s conclusion.</b> A faulty router also does less damage, since the others do their own calculation.',
+  'It has a price. '+ch8_lk('Each router stores the whole map','row:Stores')+' and '+ch8_lk('runs a longer calculation','row:Work')+', and every change is flooded to everybody. Distance vector stores one line per destination, and talks only to its neighbors.',
+  'Small network, simple routers: distance vector. Large network that must recover fast: link state.'),
+ b:ch8_h('cmp'),after:'ch8_cmp',
+ key:'Distance vector is light but slow to accept bad news. Link state recovers fast but floods, stores and computes more.'},
+
+{id:'check-dv-ls',s:4,t:'Check · Two algorithms',h:'Whose message is it?',
+ q:'<p>A router in a network of 40 routers receives this message: “I am router K. My links: L, cost 4; M, cost 1.” It has never heard of K. Which algorithm is running, and what does the router do with the message?</p>',
+ o:['Distance vector; it adds its link cost to 4 and 1','Distance vector; it drops the message, as K is no neighbor','Link state; it keeps the message, as K is no neighbor','Link state; it stores the message and sends it on'],a:3,
+ why:'The message lists only K’s own links, so it is a link-state packet. Such packets reach every router by flooding: store it, then send it out of every link except the one it came by.',
+ miss:{0:{why:'A distance vector lists a cost for every destination, not just the sender’s links. This message has only two links, and it came from far away.',tag:'lsp-vs-vector'},1:{why:'A distance vector would come from a neighbor, so a message from an unknown router is a sign of flooding.',tag:'lsp-vs-vector'},2:{why:'If every router kept packets to itself, most routers would never get them. A new packet must be passed on.',tag:'no-flooding'}},
+ whyNot:{0:'A vector has a cost for every destination.',1:'Vectors only come from neighbors, so this is not one.',2:'A new packet must be passed on.'},
+ hint:'Does the message list everything K can reach, or only what K is connected to?',src:'Ch8 Part 1, slides 21 to 23; written for this deck'},
+
+/* ===================== 5 Path vector ===================== */
+{id:'path-vector',s:5,t:'Path vector',h:'When the cheapest route is not allowed',
+ idea:ch8_ps('So far the smallest cost always won. Now suppose router '+ch8_.C+' belongs to a company whose rival '+ch8_.E+' does not want its packets to pass there. A vector that says “'+ch8_.A+', cost 3” cannot help '+ch8_.E+'. The number does not say who carries the packet.',
+  'So send the route itself. In '+ch8_tm('path-vector routing')+', each entry is the list of routers on the way. '+ch8_lk('B’s column','col:B')+' at power-on reads: to '+ch8_.A+' by '+ch8_Q('B, A','cell:A,B')+', to itself by '+ch8_Q('B','cell:B,B')+', to '+ch8_.C+' by '+ch8_Q('B, C','cell:C,B')+'. An empty cell means “no path yet”.',
+  'This network has no link costs. What makes one path better than another is now up to each router. A common choice is the path with the fewest nodes.',
+  '<b>A path vector lets a router see who is on the way, and say no.</b> Such a rule is called a '+ch8_tm('policy')+'.'),
+ b:ch8_h('pv'),after:'ch8_pv',
+ key:'A path vector carries the whole path to each destination, so a router can judge who is on it.'},
+
+{id:'pv-update',s:5,t:'Path vector',h:'Put yourself in front, unless you are already there',
+ idea:ch8_ps('Path vectors are exchanged like distance vectors: with neighbors, again and again. Take '+ch8_lk('B’s vector arriving at C','col:B')+'. '+ch8_.B+' offers '+ch8_Q('B, A','row:A')+' as a path to '+ch8_.A+'. To use it, '+ch8_.C+' puts itself in front: '+ch8_Q('C, B, A','row:A')+'. Its empty cell for '+ch8_.A+' is filled.',
+  '<b>Adding a cost has become adding a name.</b>',
+  'Now '+ch8_.B+'’s path to '+ch8_.C+' itself: '+ch8_Q('B, C','row:C')+'. '+ch8_.C+' finds its own name on it. Following it would bring the packet back, so '+ch8_.C+' drops it. <b>A router never accepts a path that already contains it.</b> This one test rules out every loop, whether it has two routers, three or ten.',
+  'When '+ch8_.D+'’s vector arrives, nothing changes. Its paths are no shorter than the ones '+ch8_.C+' has, so '+ch8_.C+' keeps its own.'),
+ b:ch8_h('pvu'),after:'ch8_pvu',
+ key:'Add your own name to the front of the neighbor’s path. If your name is already in it, drop it: that is a loop.'},
+
+{id:'pv-policy',s:5,t:'Path vector',h:'The same network under three policies',
+ idea:ch8_ps('Give '+ch8_.E+' its wish. Its path to '+ch8_.A+' can go by '+ch8_Q('E, C, B, A','edge:C,E edge:B,C edge:A,B')+' or by '+ch8_Q('E, D, B, A','edge:D,E edge:B,D edge:A,B')+'. Both have four nodes. With no policy against it, '+ch8_.E+' keeps the first one it heard.',
+  'Now choose '+ch8_lk('“Never through C”','pol')+'. Every path with '+ch8_.C+' in the middle is refused. '+ch8_.E+' still reaches '+ch8_.A+' and '+ch8_.B+', through '+ch8_.D+'. And it still talks to '+ch8_.C+' itself: the rule is about carrying traffic, not about being a destination.',
+  'Then choose “Never through B”. Every way to '+ch8_.A+' passes '+ch8_.B+', so '+ch8_.E+' has no acceptable path, and the cell stays empty. <b>A policy can make a place unreachable although the cables are fine.</b>',
+  'Distance vector and link state cannot express such a rule. They compare numbers.'),
+ b:ch8_h('pol'),after:'ch8_pol',
+ key:'A policy is checked before length: first throw out the paths you refuse, then take the one with the fewest nodes.'},
+
+{id:'check-path-vector',s:5,t:'Check · Path vector',h:'Three offers for one destination',
+ q:'<p>Router C has no path to A. Its policy says: never use E as a middle node. Three paths to A arrive from its neighbors:</p><p>'+ch8_Q('B, D, A')+'<br>'+ch8_Q('E, A')+'<br>'+ch8_Q('D, C, B, A')+'</p><p>What does C store?</p>',
+ o:['C, B, D, A','C, E, A','D, C, B, A','Nothing, since none of the offers passes'],a:0,
+ why:'E, A is refused by the policy. D, C, B, A already contains C, so it is a loop. That leaves B, D, A, and C puts its own name in front.',
+ miss:{1:{why:'It is the shortest, but E would be a middle node. The policy is checked before the length.',tag:'policy-after-length'},2:{why:'C is already on that path. Using it would bring the packet back to C.',tag:'loop-kept'},3:{why:'B, D, A is clean: C is not on it, and neither is E.',tag:'over-refused'}},
+ whyNot:{1:'The policy refuses E as a middle node.',2:'C is already on it: a loop.',3:'B, D, A passes both tests.'},
+ hint:'Two tests first: is C on the path? Is E in the middle?',src:'Ch8 Part 1, slides 30 to 32; written for this deck'},
+
+/* ===================== 6 RIP and OSPF ===================== */
+{id:'autonomous-systems',s:6,t:'RIP and OSPF',h:'Why the Internet does not run one algorithm',
+ idea:ch8_ps('Which of the three runs the Internet? All of them, on two levels. One algorithm for everything would need huge tables and endless updates, and each of the Internet’s thousands of owners wants to run its own part.',
+  'So the Internet is split into '+ch8_tm('autonomous systems (AS)','AS')+', each one the networks under one administration, with a number of its own. <b>Inside an AS, routers use an intradomain protocol such as RIP or OSPF. Between ASs there is one interdomain protocol, BGP.</b> Every AS must understand every other, so outside they need one common language.',
+  'The figure has four. '+ch8_lk('AS2, AS3 and AS4','as:AS2 as:AS3 as:AS4')+' have one connection each. They are '+ch8_tm('stub')+' ASs: traffic starts or ends there. '+ch8_lk('AS1','as:AS1')+' also carries traffic between the others: a '+ch8_tm('transient')+' AS. A company with two providers that refuses to carry traffic between them is '+ch8_tm('multihomed')+'.'),
+ b:ch8_h('as'),after:'ch8_as',
+ key:'RIP or OSPF inside an AS, BGP between ASs. Only a transient AS carries traffic for others.'},
+
+{id:'rip-hops',s:6,t:'RIP and OSPF',h:'RIP: distance vector, counted in networks crossed',
+ idea:ch8_ps(ch8_tm('RIP','RIP')+', the Routing Information Protocol, is distance vector made real, with two changes.',
+  'First, a packet is sent to a network, not to a router. So a RIP table lists networks. In the figure, '+ch8_N('R1')+'’s '+ch8_lk('line for N4','span:R1')+' says: next router '+ch8_N('R2')+', cost '+ch8_v('3')+'.',
+  'Second, every network costs 1. The cost is the number of networks the packet crosses from the router to the destination, counting the last one: from '+ch8_N('R1')+' that is N2, N3, N4. This is the '+ch8_tm('hop count')+'. The source’s own network is not counted, because the first router does the choosing.',
+  '<b>A route may have at most '+ch8_v('15')+' hops; '+ch8_v('16')+' means unreachable.</b> That keeps the count to infinity short, and keeps RIP for small systems. The cost column is not used to forward a packet. It is there for the next update.'),
+ b:ch8_h('rip'),after:'ch8_rip',
+ key:'RIP cost = networks crossed from the router to the destination network. 16 is infinity.'},
+
+{id:'rip-update',s:6,t:'RIP and OSPF',h:'A RIP message arrives: add one, then three cases',
+ idea:ch8_ps('A RIP router sends its neighbors its whole table. '+ch8_N('R2','')+'’s table reaches '+ch8_N('R1','')+', who adds one hop to each cost and writes '+ch8_N('R2','')+' as the next router. Then each '+ch8_lk('received route','col:Received')+' meets the '+ch8_lk('old one','col:Old')+'. '+ch8_N('R1','')+' keeps the old one, except in three cases.',
+  '<b>1. The network is new.</b> '+ch8_lk('N4','row:N4')+' and '+ch8_lk('N5','row:N5')+' are added at cost '+ch8_v('2')+'.',
+  '<b>2. The received cost is lower.</b> Not so for '+ch8_lk('N3','row:N3')+': '+ch8_v('2')+' is no better than '+ch8_v('1')+'.',
+  '<b>3. The next router is the same.</b> Press “N4 is lost”. '+ch8_N('R2','')+' now reports N4 at '+ch8_v('16')+'. That is worse than '+ch8_v('2')+', yet '+ch8_N('R1','')+' must accept it, because the old route came from '+ch8_N('R2','')+' too. The one who gave you the route has just told you it changed.'),
+ b:ch8_h('ripu'),after:'ch8_ripu',
+ key:'Add 1 hop. Take the received route if it is new, cheaper, or from the same next router (even when worse).'},
+
+{id:'rip-timers',s:6,t:'RIP and OSPF',h:'What if R2 just goes silent?',
+ idea:ch8_ps('A router that loses power sends no bad news. So RIP treats silence as news, and measures it with timers. Follow '+ch8_N('R1','')+'’s route to N4, learned from '+ch8_N('R2','')+'.',
+  'While all is well, '+ch8_N('R2','')+' repeats its table about '+ch8_lk('every 30 seconds','t:periodic')+'. The exact time is random, from '+ch8_v('25 s')+' to '+ch8_v('35 s')+', so that routers do not all send at once.',
+  'Each message restarts the route’s '+ch8_lk('expiration timer','t:expiration')+', '+ch8_v('180 s')+'. If it runs out, the route is dead: '+ch8_N('R1','')+' sets its cost to '+ch8_v('16')+'.',
+  '<b>'+ch8_N('R1','')+' does not delete it yet.</b> For another '+ch8_v('120 s')+', the '+ch8_lk('garbage collection timer','t:garbage')+', it keeps advertising “N4, 16”, so that its neighbors learn too. Then the line is removed.',
+  'The messages travel in UDP, on port '+ch8_v('520')+'. UDP can lose one, but the next comes half a minute later.'),
+ b:ch8_h('timers'),after:'ch8_timers',
+ key:'One periodic timer per router (25 to 35 s). Per route: 180 s until it expires, then 120 s advertised as 16 before removal.'},
+
+{id:'check-rip',s:6,t:'Check · RIP',h:'Which lines does R1 change?',
+ q:'<p>'+ch8_N('R1','')+' receives this table from its neighbor '+ch8_N('R2','')+':</p>'+'<table class="plain ch8-qt"><tr><th>Network</th><th>R1 now has</th><th>R2 sends</th></tr><tr><td>N6</td><td>cost 4, next R3</td><td>3</td></tr><tr><td>N7</td><td>cost 2, next R2</td><td>4</td></tr><tr><td>N8</td><td>cost 5, next R3</td><td>2</td></tr></table>'+'<p>Which lines change?</p>',
+ o:['Only N8, as no other route gets better','N6 and N8, as 3 and 2 are lower','N7 becomes 5 and N8 becomes 3, both by R2','N7 becomes 4 and N8 becomes 2, both by R2'],a:2,
+ why:'Add one hop: 4, 5, 3. N6: 4 is not lower than 4, keep it. N7: 5 is worse, but the next router is R2 itself, so accept it. N8: 3 is lower than 5, so switch to R2.',
+ miss:{0:{why:'N7 gets worse, but R1’s route to N7 goes through R2, and R2 just said it changed. R1 has to accept.',tag:'same-next-ignored'},1:{why:'That compares before adding the hop. R1 reaches N6 through R2 at 3 + 1 = 4, which is no better.',tag:'forgot-hop'},3:{why:'Right lines, but the costs are R2’s own. R1 is one hop further away.',tag:'forgot-hop'}},
+ whyNot:{0:'A worse cost from the same next router must be accepted.',1:'After adding a hop, N6 is 4, no better.',3:'Add one hop to each received cost.'},
+ hint:'Add one hop first. Then ask for each line: new, lower, or same next router?',src:'Ch8 Part 2, slides 8 and 9; written for this deck'},
+
+{id:'ospf-cost',s:6,t:'RIP and OSPF',h:'OSPF: the same road, with real costs',
+ idea:ch8_ps('RIP thinks a fast fiber and an old slow line are equal: one hop each. '+ch8_tm('OSPF','OSPF')+', Open Shortest Path First, gives every network a cost of its own, from its throughput, delay or reliability. The cost can even differ by the type of service a packet asks for.',
+  'Same chain, now with costs. From '+ch8_N('R1')+' to N4 the packet crosses '+ch8_lk('N2, N3 and N4','node:N2 node:N3 node:N4')+':',
+  ch8_disp(ch8_f('5 + 3 + 4 = 12','span:R1')),
+  'N1 is not counted: '+ch8_N('R1')+' is already past it. Compare '+ch8_lk('the table','row:N4')+' with RIP’s. The next routers are the same; only the costs changed.',
+  '<b>OSPF is link state.</b> Each router floods its links, builds the LSDB and runs Dijkstra. So a broken router harms less than in RIP, where its errors are passed on from table to table.'),
+ b:ch8_h('ospf'),after:'ch8_ospf',
+ key:'OSPF cost = sum of the costs of the networks crossed, from the first router to the destination network.'},
+
+{id:'ospf-areas',s:6,t:'RIP and OSPF',h:'One link changes: who has to hear about it?',
+ idea:ch8_ps('Flooding has a price: every change reaches every router. In a large AS that is too much traffic. So OSPF cuts the AS into '+ch8_tm('areas','area')+', and an LSP is flooded only inside its area. One area, the backbone (area 0), joins the others.',
+  'Change a link in '+ch8_lk('area 1','a1')+' and follow it. The router on that link floods a '+ch8_lk('router link','row:Routerlink')+': “here are my links now”. If the LAN itself must be announced, a LAN cannot speak, so one of its routers does it, with a '+ch8_lk('network link','row:Networklink')+'.',
+  'At the edge, the '+ch8_lk('area border router','abr')+' does not repeat all this. It sends one '+ch8_lk('summary link','row:Summarylinktonetwork')+' to the backbone: “this network, at this cost”. Area 2 gets a summary as well.',
+  '<b>Outside area 1, nobody has to learn its map.</b> News from other ASs enters at the '+ch8_lk('AS boundary router','asbr')+'.'),
+ b:ch8_h('areas'),after:'ch8_areas',
+ key:'LSPs are flooded within one area. Area border routers pass only summaries through the backbone, area 0.'},
+
+{id:'ospf-messages',s:6,t:'RIP and OSPF',h:'A new router joins and asks for the map',
+ idea:ch8_ps('A router that is switched on in a running network needs the whole LSDB. It gets it in a short conversation with a neighbor. This is where OSPF’s five messages come from.',
+  '<ol class="ch8-ol"><li>'+ch8_lk('Hello','m:1')+': “I am here, and these are the neighbors I know.”</li><li>'+ch8_lk('Database description','m:2')+': the neighbor answers with an outline of its LSDB.</li><li>'+ch8_lk('Link-state request','m:3')+': “I am missing these entries.”</li><li>'+ch8_lk('Link-state update','m:4')+': the entries themselves. Every router link, network link or summary you have met travels in this message, and one message can mix several.</li><li>'+ch8_lk('Link-state acknowledgment','m:5')+': “received.”</li></ol>',
+  '<b>The fifth exists because nobody below OSPF guarantees delivery.</b> OSPF messages go straight into IP datagrams, with no UDP or TCP. The datagram’s protocol field says '+ch8_v('89')+', so the receiver knows the content is OSPF.'),
+ b:ch8_h('join'),after:'ch8_join',
+ key:'Hello, description, request, update, acknowledgment. OSPF runs directly on IP, protocol number 89.'},
+
+{id:'check-ospf',s:6,t:'Check · OSPF',h:'RIP and OSPF on one network',
+ q:'<p>In the AS below, what cost does each protocol give '+ch8_N('R3','')+' for network N1?</p>'+ch8_pic({show:'chain',max:480,costs:[4,5,3,4]}),
+ o:['RIP 2, OSPF 8','RIP 3, OSPF 12','RIP 4, OSPF 16','RIP 3, OSPF 8'],a:1,
+ why:'From R3 the packet crosses N3, N2 and N1. That is three hops for RIP, and 3 + 5 + 4 = 12 for OSPF. N4 is behind R3 and is not crossed.',
+ miss:{0:{why:'That leaves out N1, the destination network. It is crossed too, so it counts: one more hop, and 4 more cost.',tag:'last-net-missed'},2:{why:'That also counts N4, which the packet never crosses on the way to N1.',tag:'extra-net'},3:{why:'The hops are right. The OSPF sum left out N1’s own cost, 4.',tag:'last-net-missed'}},
+ whyNot:{0:'N1 itself is crossed and counts.',2:'N4 is not on the way.',3:'The OSPF sum left out N1’s cost.'},
+ hint:'List the networks the packet crosses from R3, including the last one.',src:'Same network as Ch8 Part 2, slide 12; written for this deck'},
+
+/* ===================== 7 BGP ===================== */
+{id:'ebgp',s:7,t:'BGP',h:'At the border, two routers tell each other what lies behind them',
+ idea:ch8_ps('RIP and OSPF stop at the edge of the AS. '+ch8_N('R5')+' knows N8 and N9, and nothing else in the world. Who tells it about the rest?',
+  'Its neighbor across the border does. '+ch8_tm('BGP','BGP')+', the Border Gateway Protocol, is path vector where the names on the path are ASs. Each pair of border routers opens a TCP connection, on port '+ch8_v('179')+', and keeps it open. This is a '+ch8_tm('session')+'. TCP fits because the updates must arrive, all of them and in order.',
+  'Between two ASs the session is called '+ch8_lk(ch8_tm('external BGP (eBGP)','eBGP'),'ebgp')+', and there are three here. In '+ch8_lk('message 1','row:1')+', '+ch8_N('R1')+' tells '+ch8_N('R5')+': N1 to N4 are reached through me, path AS1.',
+  '<b>Is that enough? No.</b> '+ch8_N('R5')+' still knows nothing of AS3 and AS4. And '+ch8_N('R3')+', which has no border, has heard nothing at all.'),
+ b:ch8_h('ebgp'),after:'ch8_ebgp',
+ key:'eBGP: a TCP session (port 179) between border routers of two ASs. Each announces its networks with their AS path.'},
+
+{id:'ibgp',s:7,t:'BGP',h:'Inside the AS, the news must reach every router',
+ idea:ch8_ps('So the routers of one AS also run BGP with each other. This is '+ch8_lk(ch8_tm('internal BGP (iBGP)','iBGP'),'ibgp')+'. Every pair has its own session, so with '+ch8_s('n','n routers')+' routers there are '+ch8_f('n × (n − 1) / 2')+' sessions: '+ch8_v('6')+' in AS1, '+ch8_v('3')+' in AS3, none in an AS with one router. The session is a TCP connection, so the pair needs no direct cable.',
+  'Now '+ch8_N('R2')+', who heard about AS3 at its border, tells '+ch8_N('R1')+', '+ch8_N('R3')+' and '+ch8_N('R4')+'. '+ch8_N('R1')+' passes it on to '+ch8_N('R5')+', and '+ch8_N('R5')+'’s AS puts its name in front.',
+  'Pick a router to see its finished path table. '+ch8_N('R5')+' reaches '+ch8_lk('N10 to N12','row:N10,N11,N12')+' by '+ch8_Q('AS2, AS1, AS3','row:N10,N11,N12')+', next router '+ch8_N('R1')+'.',
+  '<b>eBGP brings the news in. iBGP hands it around.</b> A border router therefore runs three protocols: RIP or OSPF, eBGP and iBGP. The others run two.'),
+ b:ch8_h('ibgp'),after:'ch8_ibgp',
+ key:'iBGP: one session between every pair of routers in the AS, '+ch8_f('n(n − 1) / 2')+' in all.'},
+
+{id:'bgp-inject',s:7,t:'BGP',h:'From path tables to forwarding tables',
+ idea:ch8_ps('A packet is never forwarded with a path table. BGP’s routes are copied into the forwarding table that RIP or OSPF has already built. How many lines that takes depends on the kind of AS.',
+  '<b>A stub AS needs only one.</b> Everything outside AS3 is reached through '+ch8_N('R6')+'. So '+ch8_N('R7')+' adds a '+ch8_tm('default route')+' to '+ch8_N('R6')+', one line for every destination that has no line of its own. The tables write that destination as '+ch8_v('0','row:0')+'. '+ch8_N('R6')+'’s own default is '+ch8_N('R2')+'.',
+  '<b>A transient AS needs them all.</b> '+ch8_N('R1')+' has three different exits, so every foreign network gets a line: '+ch8_lk('N8 to AS2, N10 to AS3, N13 to AS4','row:N8,N9 row:N10,N11,N12 row:N13,N14,N15')+'.',
+  'Follow a packet from '+ch8_N('R7')+' to N14 in the figure. In AS3 it goes by default routes. In AS1 each router looks N14 up. The cost copied in is the cost to the first foreign AS, here in hops, as all four ASs use RIP.'),
+ b:ch8_h('inj'),after:'ch8_inj',
+ key:'BGP results are copied into the forwarding tables: one default route in a stub AS, every foreign network in a transient AS.'},
+
+{id:'bgp-choice',s:7,t:'BGP',h:'Three ways to the same place: which one does BGP take?',
+ idea:ch8_ps('AS1 hears three routes to a network in AS5. A route carries '+ch8_tm('attributes')+'. Two you know: the AS path, and the next hop. The administrator of AS1 adds a third: '+ch8_tm('LOCAL-PREF')+', a number that says how much AS1 likes the route.',
+  'The tests run in a fixed order. First the loop test: a path that lists AS1 itself is dropped. Then <b>the highest LOCAL-PREF wins, and only a tie is decided by the shortest AS path.</b> '+ch8_lk('The route through AS2','row:AS2,AS6,AS5')+' wins with '+ch8_v('400')+', although '+ch8_lk('the one through AS4','row:AS4,AS5')+' is shorter. The administrator does not trust AS4.',
+  'If these tie too, and two links lead to the same neighbor AS, the neighbor can ask for one of them with a '+ch8_tm('MULT-EXIT-DISC')+', a number where the lowest wins. It is optional, and is not passed on to further ASs.',
+  'All this travels in BGP’s update message. Open starts a session, keepalive shows it lives, notification closes it on an error.'),
+ b:ch8_h('choice'),after:'ch8_choice',
+ key:'BGP order: drop loops, highest LOCAL-PREF, then shortest AS path. Policy comes before length.'},
+
+{id:'three-protocols',s:7,t:'BGP',h:'Three routers speak about the same network',
+ idea:ch8_ps('Listen to three messages about network N4, one per protocol. From the words alone you can tell who is speaking.',
+  '<b>“I reach N4 in 2 hops.”</b> A conclusion, sent to a neighbor: '+ch8_lk('RIP','col:RIP')+'. The listener can only add one and believe it.',
+  '<b>“I am R3. I am attached to N4, at cost 4.”</b> A fact about the speaker’s own links, flooded through the area: '+ch8_lk('OSPF','col:OSPF')+'. The listener puts it on the map and does its own calculation.',
+  '<b>“N4, by AS3 then AS1, next router R6.”</b> A whole path, with names: '+ch8_lk('BGP','col:BGP')+'. The listener can look for itself on it, and it can refuse it.',
+  'The rest of each column follows from that one choice. If you can say what is sent and to whom, you can rebuild the table.'),
+ b:ch8_h('three'),after:'ch8_three',
+ key:'RIP sends distances to neighbors, OSPF sends its own links to its area, BGP sends AS paths over TCP sessions.'},
+
+{id:'check-bgp',s:7,t:'Check · BGP',h:'Who runs what?',
+ q:'<p>The internet below runs RIP inside every AS. Which statement about its routers is right?</p>'+ch8_pic({show:'internet',max:430}),
+ o:['R3 runs RIP only, since no other AS is attached to it','R6 runs RIP and eBGP, and R7 learns of N1 from R6 by RIP','R8 adds one line for every network outside AS3','R5 runs no iBGP session, since it is the only router in AS2'],a:3,
+ why:'An iBGP session joins two routers of the same AS. AS2 has one router, so it can have none. R5 still runs RIP and eBGP.',
+ miss:{0:{why:'R3 must also learn about AS2, AS3 and AS4. That news comes to it by iBGP.',tag:'nonborder-no-bgp'},1:{why:'News from outside is handed around inside an AS by iBGP. R6, a border router in an AS of three, runs RIP, eBGP and iBGP.',tag:'ibgp-missed'},2:{why:'AS3 is a stub. One default route to R6 covers every outside network.',tag:'stub-full-table'}},
+ whyNot:{0:'R3 also runs iBGP.',1:'R6 also runs iBGP, which carries the news to R7.',2:'A stub AS needs only a default route.'},
+ hint:'An iBGP session needs two ends in the same AS.',src:'Same internet as Ch8 Part 2, slides 16 to 21; written for this deck'},
+
+{id:'check-choice',s:7,t:'Check · Route choice',h:'AS7 has four offers',
+ q:'<p>A router in AS7 has four routes to the same network. Which one does BGP use?</p><table class="plain ch8-qt"><tr><th>Route</th><th>LOCAL-PREF</th><th>AS path</th></tr><tr><td>W</td><td>200</td><td>AS4, AS9</td></tr><tr><td>X</td><td>300</td><td>AS2, AS3, AS9</td></tr><tr><td>Y</td><td>300</td><td>AS5, AS3, AS6, AS9</td></tr><tr><td>Z</td><td>500</td><td>AS8, AS7, AS9</td></tr></table>',
+ o:['Route W','Route X','Route Y','Route Z'],a:1,
+ why:'Z lists AS7 itself, so it is a loop and is dropped. Of the rest, X and Y share the highest LOCAL-PREF, 300. X has the shorter AS path, three ASs against four.',
+ miss:{0:{why:'W is the shortest, but path length is only compared among the routes with the highest LOCAL-PREF.',tag:'length-first'},2:{why:'Y ties with X on LOCAL-PREF. Then the shorter path wins, and that is X.',tag:'tie-longer'},3:{why:'Z has the highest LOCAL-PREF, but AS7 is already on its path. The loop test comes first.',tag:'loop-kept'}},
+ whyNot:{0:'LOCAL-PREF is compared before length.',2:'X has the shorter path.',3:'AS7 is on that path: a loop.'},
+ hint:'Run the tests in order: loop, LOCAL-PREF, path length.',src:'Written for this deck; method of book section 8.3.4'},
+
+{id:'finish',s:7,t:'Finish',finish:true}
+);
+/* keep a node's ring on one line with the 's or the punctuation after it */
+S.forEach(function(s){['idea','key','q'].forEach(function(k){if(s[k])s[k]=s[k].replace(/(<span class="nt" data-k="node"[^>]*>[^<]*<\/span>)((?:’s)?[.,;:!?)”]*)/g,function(m,a,b){return b?'<span style="white-space:nowrap">'+a+b+'</span>':m})})});

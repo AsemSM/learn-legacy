@@ -1,0 +1,921 @@
+=== Slide 1 (ch3a-start) ===
+ICS 343, Chapter 3A
+Framing and flow control
+
+You can now find a route from one network to another. Follow a photo along that route and look at a single step of it: one router, one wire, the next router.
+
+On that wire there is only a long row of bits. The neighbor has to find where one piece ends and the next begins, and the photo may contain any bits at all, even the ones chosen to mean "the end".
+
+This chapter is about that one step: cutting the stream into pieces that can always be told apart, and not sending them faster than the neighbor can take them.
+
+Remember
+One link, two questions: where does a piece end, and is the other side ready for the next one?
+
+=== Slide 2 (ch3a-one-hop) ===
+One link at a time
+Notes
+Mark for review
+A route is a row of separate links
+Start
+One link at a time
+Where a frame ends
+A slow receiver
+
+Alice sends data to Bob. Routing has chosen the way: through four routers. Hosts and routers on such a way are called nodes, and whatever joins two neighbors, a cable or a whole local network, counts as one link.
+
+Six nodes in a row are joined by five links. The network layer, which does the routing, thinks end to end: from Alice to Bob.
+
+Below the network layer sits the data-link layer, the second of the five layers: physical, data link, network, transport, application. It carries data node to node, over one link, and then its job is done. So this trip uses five data-link connections. A router has a data-link layer on each side: one for the link a packet comes in on, one for the link it leaves by.
+
+network layer and above: end to end
+1
+2
+3
+4
+5
+Alice
+R2
+R4
+R5
+R7
+Bob
+data-link layer: node to node, five times
+
+Remember
+The network layer works end to end, the data-link layer node to node: six nodes, five links.
+[Figure labels: network layer and above: end to end 1 2 3 4 5 Alice R2 R4 R5 R7 Bob data-link layer: node to node, five times]
+
+=== Slide 3 (ch3a-new-frame) ===
+One link at a time
+Notes
+Mark for review
+The same packet, a new envelope on every link
+
+The packet that the network layer hands down is a datagram. Before it goes onto the wire, the data-link layer puts it in an envelope: some bytes in front, the header, and some behind, the trailer, which hold a check for errors. The whole package is called a frame, and the wrapping encapsulation.
+
+At the router the envelope has served its purpose. The router opens it, takes out the datagram, chooses the next link, and wraps the same datagram in a new frame.
+
+Why not simply pass the old frame on? Because the next link may be of another kind. The first may be an office network, the second a long fiber line, and each has its own frame format. The datagram travels from Alice to Bob. A frame travels over one link.
+
+Alice
+router
+Bob
+header
+trailer
+datagram
+frame on link 1
+header
+trailer
+datagram
+frame on link 2
+link 1
+link 2
+datagram
+unwrap
+wrap again
+
+Remember
+Every router unwraps the datagram and wraps it again for the next link. The frame is new, the datagram is the same.
+[Figure labels: Alice router Bob header trailer datagram frame on link 1 header trailer datagram frame on link 2 link 1 link 2 datagram unwrap wrap again]
+
+=== Slide 4 (ch3a-two-links) ===
+One link at a time
+Notes
+Mark for review
+A private line or a shared room
+
+Two friends talk on old home phones. The line between them carries only their call. This is a point-to-point link: it belongs to two devices, and they use all of it.
+
+The same friends talk on cell phones. Now the air carries their call and those of everybody around them. This is a broadcast link: many devices share it, and each pair gets only part of it.
+
+On both kinds the data must be put in frames and checked for errors. So the data-link layer is split into two halves, called sublayers. The common work is done by data-link control (DLC). On a shared link two devices may also talk at once. Deciding whose turn it is belongs to the other sublayer, media access control (MAC). A point-to-point link has no MAC: nobody else is there.
+
+This chapter stays with DLC.
+
+Point-to-point link
+
+DLC
+frames, errors, speed
+no MAC
+only two devices
+
+a home phone line, a leased line between two routers
+
+Broadcast link
+
+DLC
+frames, errors, speed
+MAC
+whose turn is it?
+
+cell phones, Wi-Fi, a cable shared by many PCs
+
+Remember
+DLC: what every link needs. MAC: whose turn it is, needed on broadcast links only.
+
+=== Slide 5 (ch3a-check-links) ===
+Quick check 1 of 4, One link at a time
+Notes
+
+Four links are set up. Which one needs a MAC sublayer?
+
+A
+A leased line that joins two routers and carries very heavy traffic
+B
+An old hub with six PCs, where every PC hears every frame
+C
+A fiber cable between two routers in different buildings
+D
+A home line to an Internet provider, used by one modem
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 6 (ch3a-practice-s1) ===
+Practice, One link at a time
+Notes
+Mark for review
+Practice questions
+
+11 questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 1
+A packet travels host, router, router, router, host, always from neighbor to neighbor. Fill in the numbers.
+Question 2
+Which half of the data-link layer does the job, or is it another layer?
+Question 3
+A packet from Alice to Bob passes these nodes in order: Alice, R2, R4, R5, R7, Bob. How many separate node-to-node (data-link) connections does it…
+Question 4
+On the path Alice, R2, R4, R5, R7, Bob, how many data-link layers take part at router R4 while it forwards the packet?
+Question 5
+Communication at the application, transport and network layers is end-to-end. How is communication at the data-link layer described?
+Question 6
+Which statement best tells communication at the data-link layer from communication at the physical layer?
+Question 7
+Two friends talk on their cell phones. What kind of link are they using?
+Question 8
+A leased line connects exactly two routers and is used only by them. Which sublayer(s) does the data-link layer of this link need?
+Question 9
+For which of the following links is a media-access-control (MAC) sublayer needed?
+Question 10
+The data-link layer sits between the network layer (above) and the physical layer (below). Which order, from top to bottom, is right for a broadcast…
+Question 11
+The MAC sublayer deals with which issues?
+Start these questions
+Open this section in Practice
+
+=== Slide 7 (ch3a-why-frames) ===
+Where a frame ends
+Notes
+Mark for review
+One wrong bit, and how much goes again
+Start
+One link at a time
+Where a frame ends
+A slow receiver
+
+A 20 MB photo could travel as one enormous frame. Suppose noise on the wire flips a single bit of it, somewhere in the middle.
+
+The check in the trailer tells the receiver that a frame is damaged, but usually not where. All it can do is throw the frame away and get it again. With one huge frame that means all 20 MB, for one bit.
+
+Cut the photo into many small frames and the same flipped bit spoils just one of them. Only that one goes again. An error costs the frame it falls in, so frames are kept small.
+
+Small frames also give the receiver a chance to say "wait" in between. But now the wire carries one frame after another, and the receiver has to see where each one stops.
+
+One huge frame: all 20 MB go again
+the same flipped bit
+Small frames: one of them goes again
+
+Remember
+A damaged frame is sent again as a whole. Small frames make that cheap.
+[Figure labels: One huge frame: all 20 MB go again the same flipped bit Small frames: one of them goes again]
+
+=== Slide 8 (ch3a-where-ends) ===
+Where a frame ends
+Notes
+Mark for review
+Count the bytes, or mark the ends
+
+If every frame has the same size, the receiver only has to count. A network technology called ATM works this way: each of its small frames, called cells, is 5 bytes of header and 48 bytes of data. After 53 bytes the next cell begins. The size itself is the border.
+
+Most networks let frames vary, because packets do. One may have 80 bytes and the next 1500. Counting no longer helps, since the receiver does not know what to count to.
+
+So the sender marks the border. It puts a special pattern, the flag, in front of the frame and behind it. The receiver reads along and looks for flags: one opens a frame, the next one closes it.
+
+That works as long as the pattern appears nowhere else.
+
+Fixed size: after 53 bytes a new cell begins
+5
+48 bytes
+5
+48 bytes
+5
+48 bytes
+Variable size: a flag at both ends
+flag
+80
+flag
+flag
+1500 bytes
+flag
+
+Remember
+Fixed size: count. Variable size: a flag at both ends.
+[Figure labels: Fixed size: after 53 bytes a new cell begins 5 48 bytes 5 48 bytes 5 48 bytes Variable size: a flag at both ends flag 80 flag flag 1500 bytes flag]
+
+=== Slide 9 (ch3a-byte-flag) ===
+Where a frame ends
+Notes
+Mark for review
+When the photo contains the flag
+
+Early networks carried text, and text is made of characters of 8 bits. Frames were built from whole characters too: character-oriented framing. The flag was one byte that never occurs in text.
+
+Then people sent photos. In a photo any byte can occur, also the flag byte. In the figure F is the flag byte and D is any ordinary byte. The receiver meets the F inside the data and takes it for the end of the frame. The rest of the photo is lost.
+
+The cure is a warning in front of it: a second special byte, the escape, written E. It means: the next byte is data, whatever it looks like. Press "With an escape". The sender adds the escape, the receiver removes it, and the photo arrives whole.
+
+Without an escape
+With an escape
+On the link
+F
+D
+D
+F
+D
+D
+D
+F
+What the receiver hands up
+D
+D
+
+It stops at the F in the data. That F and the three bytes behind it are missing.
+
+Remember
+An escape byte before a flag in the data says: this one is not the end.
+
+=== Slide 10 (ch3a-byte-work) ===
+Where a frame ends
+Notes
+Mark for review
+Byte stuffing, worked on paper
+
+The escape can be data too
+
+A photo can also contain the byte E itself. If it is sent as it is, the receiver takes it for a warning and drops it. So an E in the data needs a warning as well. Rule: one extra E before every F and every E in the data. This is byte stuffing.
+
+Mark the special bytes
+
+Take the 12 bytes D E D D F D D E E D F D. Go through them and underline each E and F: E, F, E, E, F. That is five.
+
+Write the line
+
+Copy the bytes again and write an extra E in front of each underlined one. Two E in a row become four, because each has its own warning.
+
+Check the length
+
+12 bytes and 5 extra ones make 17. If your line has another length, one is missing or too many. Tap a byte in the figure to try other data.
+
+Step through
+Data, 12 bytes (tap to change one)
+D
+E
+D
+D
+F
+D
+D
+E
+E
+D
+F
+D
+On the link, 17 bytes
+D
+E
+E
+D
+D
+E
+F
+D
+D
+E
+E
+E
+E
+D
+E
+F
+D
+
+5 added: 12 + 5 = 17 bytes
+
+Remember
+One extra E for every E and every F in the data: 12 + 5 = 17 bytes.
+
+=== Slide 11 (ch3a-byte-undo) ===
+Where a frame ends
+Notes
+Mark for review
+Reading it back, from the left
+
+Now be the receiver. Between the flags arrive the bytes D E E E F D. Three E stand in a row. Which of them are warnings?
+
+You cannot tell by looking at the middle one alone. Start at the left and follow one rule: when you meet an E, drop it and keep the next byte, without judging it.
+
+D is kept. Then comes an E: drop it and keep the byte after it, which is an E and is data. Go on behind that pair. Another E: drop it and keep the F. Last comes a D. The data is D E F D.
+
+This is called unstuffing. The receiver never confuses the two kinds of E, because a byte behind a warning is used up together with it. And an F with no warning in front can only be the real end.
+
+On the link
+D
+E
+E
+E
+F
+D
+Handed up, 4 bytes
+D
+E
+F
+D
+
+Crossed out: the 2 escapes the receiver removes.
+
+Remember
+Unstuff from the left: drop an E, keep the next byte, go on behind it.
+
+=== Slide 12 (ch3a-check-bytes) ===
+Quick check 2 of 4, Where a frame ends
+Notes
+
+The data is E F D. E is the escape byte and F the flag. What goes between the two flags?
+
+A
+E E F D
+B
+E F E D
+C
+E E E F D
+D
+E E E E F D
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 13 (ch3a-bit-flag) ===
+Where a frame ends
+Notes
+Mark for review
+A flag made of bits
+
+Sound, video and modern text are not made of 8-bit characters. Unicode, for example, also has characters of 16 and 32 bits. So newer protocols treat the data as a plain row of bits: bit-oriented framing.
+
+The flag is then a pattern of bits, 01111110: a 0, six 1s, a 0. And the old problem is back, since the data can contain these eight bits too.
+
+Here one extra bit is enough. After five 1s in a row in the data, the sender always adds a 0. Then six 1s in a row never occur there, and only a real flag has them. The data 01111110 leaves as 011111010.
+
+This is bit stuffing. The flags themselves are not stuffed. Why not use it in character-oriented frames too? One extra bit would shift every character behind it.
+
+Data, 8 bits
+0
+1
+1
+1
+1
+1
+1
+0
+On the link, 9 bits
+01111110
+header
+0
+1
+1
+1
+2
+1
+3
+1
+4
+1
+5
+0
+1
+1
+0
+trailer
+01111110
+Handed up by the receiver
+0
+1
+1
+1
+1
+1
+1
+0
+
+Below each 1: how many 1s in a row. 1 added: 8 + 1 = 9 bits
+
+Remember
+Flag 01111110. A 0 after every five 1s keeps six 1s out of the data.
+
+=== Slide 14 (ch3a-bit-work) ===
+Where a frame ends
+Notes
+Mark for review
+Bit stuffing, worked on paper
+
+Count the 1s
+
+The data has 40 bits. Walk along it and count the 1s in a row. Any 0 sets the count back to nothing. The small numbers in the figure are this count.
+
+At five, add a 0
+
+The moment the count reaches 5, write an extra 0 and start counting again. Do not look at the next bit first. The first run has seven 1s and gets one extra 0, after its fifth 1.
+
+Also when a 0 follows
+
+The second run has exactly five 1s, and a 0 comes next anyway. It still gets its extra 0. The receiver removes a 0 after every five 1s. Had the sender skipped it, a real bit of data would be removed.
+
+Long runs get more than one
+
+In the run of eleven 1s the count reaches five twice, so two zeros are added. Four in all: 40 + 4 = 44 bits.
+
+Step through
+Data, 40 bits
+0
+0
+0
+1
+1
+1
+1
+1
+1
+1
+0
+0
+1
+1
+1
+1
+1
+0
+1
+0
+0
+0
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+1
+0
+0
+0
+0
+1
+1
+1
+On the link, 44 bits
+0
+0
+0
+1
+1
+1
+2
+1
+3
+1
+4
+1
+5
+0
+1
+1
+1
+2
+0
+0
+1
+1
+1
+2
+1
+3
+1
+4
+1
+5
+0
+0
+1
+1
+0
+0
+0
+1
+1
+1
+2
+1
+3
+1
+4
+1
+5
+0
+1
+1
+1
+2
+1
+3
+1
+4
+1
+5
+0
+1
+1
+0
+0
+0
+0
+1
+1
+1
+2
+1
+3
+
+Below each 1: how many 1s in a row. 4 added: 40 + 4 = 44 bits
+
+Remember
+Count to five, add a 0, count from the start again: 40 + 4 = 44 bits.
+
+=== Slide 15 (ch3a-check-bits) ===
+Quick check 3 of 4, Where a frame ends
+Notes
+
+Between two flags a receiver finds 0111110111110001. Which data does it hand up?
+
+A
+0111110111110001
+B
+01111111111001
+C
+0111111111100001
+D
+01111101111101
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 16 (ch3a-practice-s2) ===
+Practice, Where a frame ends
+Notes
+Mark for review
+Practice questions
+
+4 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 3
+KEY
+Bit-stuff each piece of data.
+Question 12
+KEY
+In a character-oriented protocol E is the escape byte, F the flag byte and D any other data byte. Byte-stuff this payload: D E D D F D D E E D F D
+Question 18
+KEY
+Bit-stuff this payload: 0001111111001111101000111111111110000111
+Question 22
+KEY
+A bit-oriented frame arrives. Between header and trailer stands 0111110111110101111100 Which data goes up to the next layer after unstuffing?
+Start these questions
+All 23 questions on this section
+
+=== Slide 17 (ch3a-flow-error) ===
+A slow receiver
+Notes
+Mark for review
+Perfect frames, and no room for them
+Start
+One link at a time
+Where a frame ends
+A slow receiver
+
+The receiver now finds every border. But it also has to check each frame, unwrap it and hand the datagram up, and meanwhile the next frames keep coming. They wait in a small piece of memory, a buffer. If the sending node is faster for long enough, the buffer is full and good frames are thrown away.
+
+So the receiver must be able to slow the sender down. You know the name: flow control. Flow control protects the receiver's speed and memory.
+
+A second problem looks similar from outside. A frame can be lost or damaged by noise on the way, however fast the receiver is. Noticing that and sending the frame again is error control. The data-link layer does it by itself, without asking the layers above, and calls it automatic repeat request (ARQ).
+
+Sending node
+pushes
+frames
+Receiving node
+buffer full
+flow control: "wait"
+
+Remember
+Flow control: the receiver is too slow. Error control: the frame was lost or damaged.
+[Figure labels: Sending node pushes frames Receiving node buffer full flow control: "wait"]
+
+=== Slide 18 (ch3a-stop-wait) ===
+A slow receiver
+Notes
+Mark for review
+One frame, then wait
+
+The simplest way to never flood the receiver: send one frame and stop. The receiver takes its time. When it is ready for more, it answers with a very short frame, an acknowledgment (ACK). Only then does the sender send the next one. This is Stop-and-Wait.
+
+The figure is the diagram you know from delays: time runs down. The frame slopes to the right while it travels, the ACK slopes back. From the end of the frame until the ACK is in, the sender is idle.
+
+At any moment at most one frame is on its way, so a buffer for one frame is enough. The price is the waiting: on a long link the sender sits idle for a whole trip there and back, for every single frame.
+
+frame
+ACK
+Sender
+Receiver
+one frame,
+then wait
+next frame
+
+Remember
+Stop-and-Wait: send one frame, stop, wait for its ACK, then send the next.
+[Figure labels: frame ACK Sender Receiver one frame, then wait next frame]
+
+=== Slide 19 (ch3a-lost-frames) ===
+A slow receiver
+Notes
+Mark for review
+When the ACK never comes
+
+What if the frame is lost on the way? The receiver does not know that it should have got something, so it says nothing. The sender would wait forever.
+
+So the sender starts a timer with every frame and keeps a copy. If the time runs out without an ACK, it sends the same frame again. A damaged frame ends the same way: the receiver sees that the check in the trailer fails, drops the frame and stays silent.
+
+Now press "ACK lost". The frame did arrive, only the answer disappeared. The sender cannot see the difference, so it sends again, and the receiver gets a copy of what it already has. It must recognize the copy, drop it, and send the ACK once more.
+
+How can a check at the end of a frame notice one flipped bit? That is the next chapter.
+
+Frame lost
+ACK lost
+lost
+same frame again
+ACK
+Sender
+Receiver
+timer
+runs out
+next frame
+
+Remember
+No ACK before the timer runs out: send the same frame again. After a lost ACK the receiver gets a copy.
+[Figure labels: lost same frame again ACK Sender Receiver timer runs out next frame]
+
+=== Slide 20 (ch3a-check-loss) ===
+Quick check 4 of 4, A slow receiver
+Notes
+
+A sender using Stop-and-Wait sends a frame. Its timer runs out and no ACK has come. What does the sender know?
+
+A
+That the frame was lost, so the receiver has nothing
+B
+That the receiver is too slow, so it must send smaller frames
+C
+That the frame arrived with an error and was dropped
+D
+Only that no ACK came, so it sends the same frame again
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 21 (ch3a-practice-s3) ===
+Practice, A slow receiver
+Notes
+Mark for review
+Practice questions
+
+3 questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 1
+Flow control or error control?
+Question 2
+With Stop-and-Wait the first ACK is lost. Put the events in order.
+Question 3
+Stop-and-Wait sends frames 1, 2 and 3. Frame 2 is lost once. The first ACK for frame 3 is lost once. Nothing else goes wrong.
+Start these questions
+Open this section in Practice
+
+=== Slide 22 (ch3a-finish) ===
+End of Chapter 3A
+You haven't tried the checks yet.
+0/4
+0 of 4 right first try
+Answer the quick checks to see what to review.
+Start the checks
+Practice Chapter 3A
+Start this chapter again
+That was the last chapter
+Mix the book questions from every chapter, or pick a chapter to go back to.
+Practice every chapter
+All chapters
+Key points
+The data-link layer works node to node: five links mean five data-link connections, each with its own frame around the same datagram.
+DLC does the work every link needs. MAC decides whose turn it is, and only a shared (broadcast) link needs it.
+Small frames, because one wrong bit costs the whole frame it is in.
+Fixed-size frames end by counting. Variable-size frames need a flag at both ends.
+Byte stuffing: one escape before every flag and every escape in the data. The receiver drops an escape and keeps the next byte, whatever it is.
+Bit stuffing: a 0 after every five 1s in a row, whatever comes next. The count starts again after the added 0. The flag is 01111110.
+Stop-and-Wait: one frame, then wait for its ACK. If the timer runs out, the same frame goes again.
+Read: Data Communications and Networking with TCP/IP Protocol Suite, 6th edition: sections 3.1 and 3.2.1
+[Figure labels: 0/4]
+
+
+########## QUESTIONS ##########
+
+G3A-7. A student bit-stuffs 0111110 1111110 and writes: 0111110 11111010. What is wrong?
+   0) Nothing, the pattern 01111110 no longer appears
+   1) The first run needs an extra 0 too, although a 0 follows it
+   2) The second run needs two extra zeros, because it has six 1s
+   3) The extra 0 in the second run must come after the sixth 1
+
+G3A-8. A payload of 100 bytes is sent with byte stuffing. How long can it become in the worst case?
+   0) 101 bytes
+   1) 150 bytes
+   2) 200 bytes
+   3) 108 bytes
+
+Q3A-1. A packet from Alice to Bob passes these nodes in order: Alice, R2, R4, R5, R7, Bob. How many separate node-to-node (data-link) connections does it use on its way?
+   0) 4
+   1) 6
+   2) 5
+   3) 7
+
+Q3A-2. On the path Alice, R2, R4, R5, R7, Bob, how many data-link layers take part at router R4 while it forwards the packet?
+   0) Two: one for the incoming link and one for the outgoing link
+   1) One, shared by both links
+   2) Three: LAN, WAN and the router itself
+   3) None, routers work only at the network layer
+
+Q3A-3. Communication at the application, transport and network layers is end-to-end. How is communication at the data-link layer described?
+   0) Node-to-node
+   1) End-to-end
+   2) Process-to-process
+   3) Host-to-host only
+
+Q3A-4. Which statement best tells communication at the data-link layer from communication at the physical layer?
+   0) The data-link layer moves bits as signals; the physical layer packs bits into frames
+   1) Both layers deliver packets end-to-end between the two hosts
+   2) The data-link layer delivers frames between two adjacent nodes; the physical layer moves individual bits as signals
+   3) The physical layer adds addresses; the data-link layer only adds timing
+
+Q3A-5. Two friends talk on their cell phones. What kind of link are they using?
+   0) A broadcast link, because the air is shared by many users
+   1) A point-to-point link, because only two people talk
+   2) A dedicated link, because each call has its own wire
+   3) A multipoint link controlled by a primary station
+
+Q3A-6. A leased line connects exactly two routers and is used only by them. Which sublayer(s) does the data-link layer of this link need?
+   0) Only the media-access-control (MAC) sublayer
+   1) Both DLC and MAC sublayers
+   2) Neither; the physical layer is enough
+   3) Only the data-link-control (DLC) sublayer
+
+Q3A-7. For which of the following links is a media-access-control (MAC) sublayer needed?
+   0) A fiber link joining two switches
+   1) A leased line joining two routers
+   2) A dial-up telephone line between two modems
+   3) A Wi-Fi network in a classroom
+
+Q3A-8. The data-link layer sits between the network layer (above) and the physical layer (below). Which order, from top to bottom, is right for a broadcast link?
+   0) Network, MAC, DLC, physical
+   1) Network, DLC, MAC, physical
+   2) Network, DLC, physical
+   3) Network, MAC, physical
+
+Q3A-9. The MAC sublayer deals with which issues?
+   0) Issues common to point-to-point and broadcast links
+   1) Routing of packets between networks
+   2) Keeping sender and receiver in step bit by bit
+   3) Issues specific to broadcast (shared) links only
+
+Q3A-10. A 20 MB message is sent in one very large frame instead of many small frames. What is the main drawback?
+   0) The receiver cannot find the sender address
+   1) Bit stuffing becomes impossible
+   2) The physical layer cannot synchronize the bits
+   3) A single-bit error forces the whole large frame to be resent
+
+Q3A-11. ATM uses fixed-size frames called cells. Why does fixed-size framing not need flags?
+   0) Each cell carries a length field
+   1) ATM uses bit stuffing instead
+   2) The size itself acts as the delimiter
+   3) ATM links never have errors
+
+Q3A-12. Why are flags needed when frames have different sizes?
+   0) To carry the sender and receiver addresses
+   1) To detect bit errors in the payload
+   2) To mark where one frame ends and the next begins
+   3) To tell the receiver the frame priority
+
+Q3A-13. In character-oriented framing a flag byte may appear in the text. Why can it not be changed by stuffing one extra bit?
+   0) Data are handled as whole 8-bit characters, so one inserted bit would break the character boundaries
+   1) Bit stuffing adds too many bits for text
+   2) Character-oriented protocols have no flags
+   3) The flag in character-oriented framing is only 1 bit long
+
+Q3A-14. In character-oriented framing, what is the size of the flag?
+   0) 1 bit
+   1) 2 bytes
+   2) 1 byte (8 bits)
+   3) Variable, equal to the header size
+
+Q3A-15. In a character-oriented protocol E is the escape byte, F the flag byte and D any other data byte. Byte-stuff this payload: D E D D F D D E E D F D
+   0) D E E D D E F D D E E E E D E F D
+   1) D E D D E F D D E E D E F D
+   2) D E E D D E F D D E E D E F D
+   3) E D E D D F E D D E E D F E D
+
+Q3A-16. The payload D E D D F D D E E D F D has 12 bytes (E = escape, F = flag). How many bytes does it have after byte stuffing?
+   0) 12
+   1) 15
+   2) 17
+   3) 19
+
+Q3A-17. A receiver gets the stuffed payload D E E E F D (E = escape, F = flag, D = data). What data are passed to the upper layer?
+   0) D E E F D
+   1) D F D
+   2) D E E E F D
+   3) D E F D
+
+Q3A-18. A sender must send the data D F D E D (E = escape, F = flag). What stands between the two flags of the frame?
+   0) D E F D E D
+   1) D F E D E E D
+   2) D E F D E E E D
+   3) D E F D E E D
+
+Q3A-19. Byte stuffing in a character-oriented protocol adds one extra byte whenever the data contain:
+   0) Only a flag byte
+   1) A flag byte or an escape byte
+   2) Only an escape byte
+   3) Any byte whose value is greater than 127
+
+Q3A-20. Why is the trend moving from character-oriented framing toward bit-oriented framing?
+   0) Bit-oriented framing needs no delimiter
+   1) Character-oriented framing cannot carry addresses
+   2) Modern codes such as Unicode use 16- and 32-bit characters that conflict with 8-bit characters
+   3) Bit-oriented framing has no stuffing overhead
+
+Q3A-21. Bit-stuff this payload: 0001111111001111101000111111111110000111
+   0) 00011111011001111100100011111011111010000111
+   1) 0001111111001111100100011111011111010000111
+   2) 0001111101100111110100011111011111010000111
+   3) 0001111101100111110100011111111111010000111
+
+Q3A-22. How many bits are stuffed into the payload 0001111111001111101000111111111110000111?
+   0) 2
+   1) 3
+   2) 5
+   3) 4
+
+Q3A-23. The bit pattern 01111110 appears in the data of a bit-oriented frame. What is actually sent?
+   0) 01111110
+   1) 0111111010
+   2) 011111010
+   3) 001111110
+
+Q3A-24. In bit stuffing, when does the sender add an extra 0?
+   0) After every six consecutive 1s
+   1) After a 0 followed by five consecutive 1s, whatever the next bit is
+   2) Only when the next bit after five 1s is also 1
+   3) Before every flag found in the data
+
+Q3A-25. A bit-oriented frame arrives. Between header and trailer stands 0111110111110101111100 Which data goes up to the next layer after unstuffing?
+   0) 0111111111110111110
+   1) 0111110111110101111100
+   2) 0111111110111110
+   3) 011111111110101111100
+
+Q3A-26. How does the receiver tell a real flag 01111110 from data in a bit-oriented frame?
+   0) The sender never lets six 1s in a row appear in the data, so 01111110 can only be a flag
+   1) Real flags are sent at a higher voltage
+   2) The header carries the position of the flag
+   3) The receiver counts bytes from the start of the frame

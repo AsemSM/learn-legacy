@@ -1,0 +1,540 @@
+## start | Network security: what can Bob still be sure of?
+Alice runs a shop. Bob is her accountant and pays whatever she orders. Today she sends him three words: pay omar 100.
+Every chapter so far worked to carry those bits to Bob. None of them asked who else handles the bits on the way. The routers and cables belong to strangers, and one stranger, Eve, is listening.
+When the order arrives, how does Bob know that nobody read it, that nobody changed it, and that Alice really sent it?
+Eve does not give up. Every time a tool stops her, she looks for the next hole. The table is her plan for this chapter, and each section answers one line of it.
+[figure] Alice the shop Bob pays orders pay omar 100 Eve on the wire Eve's next move the answer reads the order Ciphers by hand, Modern ciphers steals the key on its way to Bob Public keys and RSA changes the order Proving a message plays back an old login, or offers her own key as Bob's Proving who is there waits where no lock reaches Inside the Internet sends something harmful herself Firewalls
+[remember] One order, one attacker: every section answers Eve's next move.
+
+## goals | Three things Eve can do to one order
+The figure shows the same order three times. Each time Eve does something different on the way.
+She reads it and knows whom Alice pays. The order has lost its confidentiality: it was not hidden from people who have no right to see it.
+She changes it, and Bob pays nine hundred. The order has lost its integrity: it was not protected from change by people who have no right to change it.
+She blocks the way, so Bob gets nothing. The service has lost its availability: it was not there for the people entitled to it.
+Network security means keeping these three promises, together called the CIA triad.
+[figure] Start Attacks Ciphers by hand Modern ciphers Public keys and RSA Proving a message Proving who is there Inside the Internet Firewalls | Confidentiality is lost Alice Bob Eve pay omar 100 pay omar 100 Eve reads it and passes it on Integrity is lost Alice Bob Eve pay omar 100 pay omar 900 Eve changes one digit Availability is lost Alice Bob Eve pay omar 100 nothing Eve floods or cuts the line
+[remember] Confidentiality: hidden. Integrity: unchanged. Availability: there when needed.
+
+## attacks | Seven attacks, sorted by the goal they break
+You know what we want to protect. Now see in how many ways Eve can break it. An attack is named after what the attacker does. Press one on the right and compare what Alice sent with what Bob sees.
+Two attacks only listen. Reading the contents is snooping. Encryption stops that, but Eve can still note who writes to whom and how often: traffic analysis.
+Four break integrity. Modification changes a message. Masquerading pretends to be someone else. Replaying sends a copy of a genuine message again. Repudiation is the odd one: Alice or Bob, not Eve, denies what really happened.
+One breaks availability: denial of service slows or stops a system, for example by flooding it with false requests.
+[figure] Breaks confidentiality Breaks integrity Breaks availability Snooping Traffic analysis Modification Masquerading Replaying Repudiation Denial of service Alice sends pay omar 100 Eve changes the amount Bob sees pay omar 900
+[remember] Listening breaks confidentiality; change, pretence, repetition and denial break integrity; flooding breaks availability.
+
+## hide-or-cover | Hide the meaning, or hide the message
+Alice wants to tell Bob meet at nine without Eve learning it. She can hide two different things.
+She can scramble the words. Eve sees that a message passed but cannot read it. This is cryptography, from the Greek for secret writing.
+Or she can cover the message with something innocent. The weather report in the figure carries bits in its gaps: one space is a 0, two spaces are a 1. Its eight gaps spell 01101101, the eight bits a computer stores for the letter m. This is steganography, covered writing.
+Cryptography hides what a message says. Steganography hides that there is a message.
+Networks rely on cryptography, in three forms: encryption with one shared key, encryption with a pair of keys, and hashing.
+[figure] Cryptography Alice means meet at nine Eve sees BTTI PI CXCT Steganography Alice means m Eve sees a weather report. The gaps are marked here: narrow for 0, wide for 1. Rain 0 is 1 expected 1 in 0 the 1 north 1 later 0 this 1 week
+[remember] Cryptography: secret writing, the contents are hidden. Steganography: covered writing, the message itself is hidden.
+
+## practice-s1 | Practice questions
+12 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## symmetric-key | One secret key, used at both ends
+Take the first promise: Eve must not read the order. Alice's readable text is the plaintext P. An encryption algorithm scrambles it into the ciphertext C.
+The algorithm, called the cipher, is public. Eve may know exactly how it works. What she lacks is a number that Alice and Bob agreed on earlier, the key k.
+C = Ek(P)   encrypt with the keyP = Dk(C)   decrypt with the same key
+The same key locks and unlocks, so this is a symmetric-key cipher, also called a secret-key cipher.
+That is also its weak point: the key must first reach both of them over a channel Eve cannot tap.
+[figure] Start Attacks Ciphers by hand Modern ciphers Public keys and RSA Proving a message Proving who is there Inside the Internet Firewalls | Alice Bob plaintext P plaintext P encrypt decrypt ciphertext C ciphertext C k k key goes by a safe channel open wire Eve sees C only
+[remember] Symmetric key: one shared secret encrypts and decrypts. The algorithm is public; only the key is secret.
+
+## additive | The additive cipher: shift every letter
+The oldest way to scramble a text is to replace each letter by another, a substitution cipher. To do it with arithmetic, number the letters: a = 0, b = 1, up to z = 25.
+Alice and Bob agree on the key 15, and Alice encrypts hello. She adds 15 to every letter's number. In the formula P is the number of the plain letter, k is the key, and C is the number of the encrypted letter:
+C = (P + k) mod 26
+Here mod 26 is the remainder after dividing by 26, so counting past z starts again at a. The letter h gives 7 + 15 = 22, W. The letter l gives 11 + 15 = 26, which wraps to 0, A.
+Both l's became A: a letter always gets the same substitute, wherever it stands. Such a cipher is monoalphabetic.
+[figure] key = 15 plaintext value + 15 mod 26 ciphertext h 07 22 22 W e 04 19 19 T l 11 26 00 − 26 A l 11 26 00 − 26 A o 14 29 03 − 26 D hello becomes WTAAD Drag the key. Every letter moves by the same amount.
+[remember] Additive cipher: C = (P + k) mod 26, with a = 0 to z = 25. Equal letters stay equal.
+
+## break-additive | Going back, with the key and without it
+Bob receives WTAAD and knows the key 15. Alice made every letter by adding 15, so Bob undoes it by taking 15 away. In the formula C is the number of the cipher letter (a = 0 up to z = 25, as before), k is the key, and P is the plain letter he wants back:
+P = (C − k) mod 26
+W is letter 22, and 22 − 15 = 7 is h. A is letter 0, and 0 − 15 = −15. No letter has a negative number, so Bob goes once around the alphabet backwards by adding 26: −15 + 26 = 11 is l. For a negative result, that is what mod 26 does.
+Eve has the same five letters but no key. She does know the cipher, and it has very few keys. Key 0 changes nothing, and key 26 goes once around the alphabet and changes nothing either, so only the keys 1 to 25 hide anything. She tries them all, a brute-force attack, until one line makes sense. In the list on the right only key 15 gives an English word.
+She will not always need all 25 tries. The right key is equally likely to be anywhere in her list, so on average she finds it halfway through: 13 tries if a question counts all 26 keys, 12.5 if it counts only the 25 that change anything.
+With a long text she can skip the list altogether. E is the most common letter in English, and this cipher turns every e into the same letter. So the most common ciphertext letter probably stands for e, and the distance between the two is the key.
+Encrypting twice does not rescue Alice. A shift by 5 followed by a shift by 9 moves every letter 14 places, exactly what one shift with key 14 does, and Eve's 25 tries already cover that.
+So the additive cipher fails twice: it has too few keys, and equal letters still look equal.
+[figure] 1vszzc 2uryyb 3tqxxa 4spwwz 5rovvy 6qnuux 7pmttw 8olssv 9nkrru 10mjqqt 11lipps 12khoor 13jgnnq 14ifmmp 15hello 16gdkkn 17fcjjm 18ebiil 19dahhk 20czggj 21byffi 22axeeh 23zwddg 24yvccf 25xubbe WTAAD decrypted with every key from 1 to 25.
+[remember] Decrypt with P = (C − k) mod 26, adding 26 to a negative result. Eve needs at most 25 tries, about half of them on average.
+
+## autokey | The autokey cipher: a key that changes at every letter
+Equal letters gave the additive cipher away. So let the shift change from letter to letter.
+In the autokey cipher Alice and Bob agree on one number only, the first subkey, here 12. After that the message supplies its own keys. The second subkey is the value of the first plaintext letter, the third is the value of the second, and so on.
+Encrypt attack is today. a gives 0 + 12 = 12, M. t gives 19 + 0 = 19, T. The next t gives 19 + 19 = 38, minus 26 is 12, M.
+The same t became T, then M. A cipher in which one letter can have many substitutes is polyalphabetic.
+Bob subtracts 12 to get the first letter; that letter is his next subkey. The set "Letters by hand" has new words for both ciphers.
+[figure] first subkey = 12 Plaintext a t t a c k i s t o d a y value 00 19 19 00 02 10 08 18 19 14 03 00 24 Key stream 12 00 19 19 00 02 10 08 18 19 14 03 00 sum mod 26 12 19 12 19 02 12 18 00 11 07 17 03 24 Ciphertext M T M T C M S A L H R D Y The key stream is the value row moved one place to the right, with the first subkey in front.
+[remember] Autokey: the key stream is the first subkey, then the plaintext values shifted one place to the right.
+
+## transposition | Transposition: keep the letters, move them
+Write by rows
+Every cipher so far replaced letters. A transposition cipher replaces nothing; it changes where the letters stand. Alice writes enemy attacks tonight row by row, five letters to a row, and fills the last gap with an extra z.
+Reorder the columns
+The key is 3 1 4 5 2. It lists the old columns in their new order: old column 3 comes first, then old columns 1, 4, 5 and 2.
+Read by columns
+She reads the new table column by column: ETTH, EAKI, MAOT, YCNZ, NTSG. That string is the ciphertext.
+Undo it
+Bob writes the ciphertext back column by column, returns each column to its old place and reads the rows.
+The ciphertext holds exactly the letters of the plaintext, in another order.
+Practice has this with new words: "Transposition with a column key".
+[figure] 1. Write row by row 1 2 3 4 5 e n e m y a t t a c k s t o n i g h t z 2. Column order 3 1 4 5 2 3 1 4 5 2 E E M Y N T A A C T T K O N S H I T Z G 3. Read column by column ETTHEAKIMAOTYCNZNTSG
+[remember] Write by rows, reorder the columns with the key, read by columns. Letters move; none changes.
+
+## practice-s2 | Practice questions
+10 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## one-time-pad | The one-time pad: perfect, and almost useless
+The hand ciphers fell to patterns. What if the key were random and never repeated? Computers do this on bits, with XOR: equal bits give 0, different bits give 1. XOR with the same bit twice brings the original back.
+So Alice XORs every plaintext bit with a fresh random key bit, and Bob XORs with the same key bits to get the plaintext. This is the one-time pad. It works one symbol at a time, which makes it a stream cipher.
+It is the ideal cipher. Every key bit is random, so the ciphertext tells Eve nothing, however long she computes.
+The price: the key is random, as long as the message, used only once, and must already be in Bob's hands. A channel that safe could have carried the message.
+[figure] Start Attacks Ciphers by hand Modern ciphers Public keys and RSA Proving a message Proving who is there Inside the Internet Firewalls | plaintext bits 0 1 1 0 1 1 0 1 XOR random key 1 0 1 1 0 0 1 0 ciphertext, on the wire 1 1 0 1 1 1 1 1 XOR the same key 1 0 1 1 0 0 1 0 plaintext again 0 1 1 0 1 1 0 1 Compare column by column: equal bits give 0, different bits give 1.
+[remember] One-time pad: XOR each bit with a fresh random key bit. Unbreakable, but the key is as long as the message.
+
+## block-cipher | Block ciphers: a short key for a long message
+The one-time pad failed because its key had to be as long as the message. Modern ciphers go the other way: one short key, used again and again on pieces of the message.
+A block cipher takes a fixed number of plaintext bits, a block, and turns them into the same number of ciphertext bits. Call the block size n; here it is 64 bits. Other common sizes are 128, 256 and 512 bits.
+Messages rarely fill whole blocks. Take a message of 150 bits. Two full blocks carry 2 × 64 = 128 bits, which leaves 150 − 128 = 22 bits, so the last piece holds only 22 bits. The cipher cannot work on part of a block, so Alice fills the rest with 42 bits of padding (64 − 22 = 42), filler that Bob removes after decrypting.
+To count blocks, divide the message length by the block size and round up: 150 / 64 is 2.3, so 3 blocks. They hold 3 × 64 = 192 bits, and the padding is 192 − 150 = 42 bits. Change the message length and watch the padding.
+[figure] message = 150 bits the message, 150 bits 64 bits encrypt 64 bits 64 bits encrypt 64 bits 22 + 42 encrypt 64 bits 3 blocks × 64 = 192 bits, so padding = 192 − 150 = 42 bits
+[remember] A block cipher encrypts one fixed-size block at a time with one short key. Blocks = message length / block size, rounded up; the last block is padded to full size.
+
+## components | What a block cipher is built from
+A block cipher must turn 64 bits into 64 others so that nobody can see how the two are connected, and yet Bob must be able to turn them back. It gets there by chaining a few simple parts. Two of them are the moves you already did by hand with letters, now done on bits.
+Transposition, which moved letters without changing them, becomes a P-box, a permutation box that moves bits along fixed wires. A straight P-box has as many bits out as in, a compression P-box has fewer out, and an expansion P-box has more out, because some bits are copied.
+Substitution, which replaced each letter by another, becomes an S-box, a small table that replaces a few input bits by other bits.
+The remaining parts only rearrange. Follow the word 1001 1011 in the table on the right. A circular shift takes bits off one end and puts them back at the other. A swap exchanges the two halves. Split and combine cut a word into two halves and join two halves into one word.
+All of these parts are fixed and public, like the cipher itself. The key enters at one place only: the XOR. It compares the data with the key bit by bit: same bits give 0, different bits give 1.
+Bob can decrypt only because every part can be run backwards. A straight P-box is undone by the reverse permutation, which moves each bit back along its wire. Expansion and compression undo each other. An S-box is undone by its reverse table, and such a table exists only if every input gives a different output. XOR with the same key a second time brings the data back, as in the one-time pad. A circular shift to the left is undone by a shift to the right. A second swap restores the halves, and the split-and-combine undoes itself.
+[figure] 1 2 3 4 5 1 2 3 4 5 straight 1 2 3 4 5 1 2 3 compression 1 2 3 1 2 3 4 5 expansion part in out shift left 3 1001 1011 1101 1100 swap halves 1001 1011 1011 1001 split 1001 1011 1001 and 1011 combine 1001 and 1011 1001 1011 XOR with key 0110 0110 1001 1011 1111 1101
+[remember] P-boxes move bits, S-boxes replace them, and XOR is where the key enters. Every part can be undone, so Bob can decrypt.
+
+## des | DES: the same small step, sixteen times
+One pass through those parts is too weak, so a block cipher repeats them in rounds. The classic example is the Data Encryption Standard (DES).
+DES takes a 64-bit block, shuffles it, runs 16 rounds and shuffles it back. From its 56-bit key it makes a different 48-bit round key for each round.
+One round splits the block into two halves, L and R. The mixer scrambles R with the round key and XORs the result onto L. The swapper exchanges the halves, so the next round changes the other half.
+Can Bob undo a round? R itself passes through unchanged, so he has it. He scrambles it with the same round key and gets the same bits that Alice XORed onto L. He XORs them on once more. The same bits twice cancel, and L is back.
+So a round can be undone even though the scrambling itself cannot.
+Why does each round get its own key? With one key every round would be the same operation, so patterns would survive the rounds and the cipher would be easier to break. And anyone who found that one key would have the key of all sixteen rounds.
+[figure] 64-bit block shuffle round 1 round 2 round 16 shuffle back ⋮ 64-bit ciphertext 48 48 48 round keys 56-bit key one round L, 32 bits R, 32 bits mixer ⊕ f round key swapper new L new R
+[remember] DES: 64-bit block, 56-bit key, 16 rounds, each with its own 48-bit round key. A round is a mixer, then a swapper.
+
+## des-function | Inside one DES round: 32 bits in, 32 bits out
+Expand
+The mixer's scrambling is called the DES function. It must combine the 32-bit right half with a 48-bit round key, and XOR needs equal lengths. So an expansion P-box copies some bits and makes 48 out of 32.
+Add the key
+The 48 bits are XORed with the round key. Nothing else in the round uses the key.
+Substitute
+Eight S-boxes each take 6 bits and give 4: 8 × 6 = 48 bits in, 8 × 4 = 32 bits out. The length is right again.
+Permute
+Each S-box changed only its own few bits. A straight P-box spreads them over the whole half, so that in the next round they reach other S-boxes.
+Make the round keys
+A DES key is stored as 64 bits, of which 8 are parity bits. Parity drop leaves 56. The generator shifts, splits and combines them into sixteen keys of 48 bits.
+Function: 32, 48, 48, 32 bits. Key: 64, 56, 48 bits.
+[figure] right half 32 bits expansion P-box 48 bits ⊕ 48-bit round key 48 bits S S S S S S S S 32 bits straight P-box 32 bits XORed onto the left half the DES key 64 bits parity drop 56 bits generator shift, split, combine 16 keys, 48 bits each
+[remember] Expand 32 to 48, XOR the 48-bit round key, S-boxes back to 32, straight P-box.
+
+## aes | When 56 bits became too few: 3DES, then AES
+DES was well designed, but computers became fast enough to try all its 56-bit keys. The quick repair was triple DES (3DES): three passes of DES with different keys.
+The middle pass runs in reverse. If all keys are equal, the first two passes cancel and plain DES remains, so new equipment can still talk to old.
+Three passes are slow, and the block is still 64 bits. The Advanced Encryption Standard (AES) replaced it in 2001.
+AES always works on 128-bit blocks. You choose the key size, and a longer key brings more rounds: 128 bits with 10, 192 with 12, 256 with 14. Each round uses four steps, SubBytes, ShiftRows, MixColumns and AddRoundKey.
+In AES the key size changes; the block size never does.
+[figure] 3DES, encryption P DES encrypt key 1 DES in reverse key 2 DES encrypt key 3 C cipher block key rounds DES 64 bits 56 bits 16 3DES 64 bits three DES keys 3 × 16 AES-128 128 bits 128 bits 10 AES-192 128 bits 192 bits 12 AES-256 128 bits 256 bits 14
+[remember] 3DES: DES, reverse DES, DES. AES: 128-bit blocks; keys of 128, 192, 256 bits use 10, 12, 14 rounds.
+
+## ecb-cbc | Equal blocks must not look equal
+A block cipher with one key is a fixed machine: the same input always gives the same output. What if a message contains the same block more than once?
+Encrypting every block alone is electronic codebook (ECB) mode. Blocks 1, 2 and 4 are equal, and so are their ciphertexts. Eve cannot read them, but she sees the repetition, as she did with the additive cipher.
+Press CBC. In cipher block chaining (CBC) each plaintext block is first XORed with the ciphertext block before it. The first block has none before it, so it uses an agreed starting block, the initialization vector (IV).
+Now equal plaintext blocks give different ciphertext blocks, because the previous block is mixed in.
+[figure] ECB CBC plain cipher 1010 encrypt 1100 1010 encrypt 1100 0111 encrypt 1011 1010 encrypt 1100 Blocks 1, 2 and 4 are equal, and so are their ciphertexts. A toy cipher for the eye: it swaps the two halves of a 4-bit block and XORs the key 0110. The dashed boxes hold equal values.
+[remember] ECB: each block alone, so equal blocks show. CBC: XOR with the previous ciphertext block first.
+
+## practice-s3 | Practice questions
+5 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## key-count | A shared key for every pair runs out of hand
+AES, the cipher with one shared key, is strong and fast, and it leaves one problem untouched: Alice and Bob must already share a key. Now let more people join.
+Take n people. Each shares a key with each of the other n − 1. That counts every pair twice, so divide by 2:
+n(n − 1)/2 shared keys
+Move the slider; every line is a key. For 100 people it is 100 × 99 / 2 = 4950, and each one must be delivered over a channel Eve cannot tap.
+What if nobody had to share a secret? Give each person one secret of their own and something public to go with it. Then 100 people need 100 secrets, and no secret ever travels.
+[figure] Start Attacks Ciphers by hand Modern ciphers Public keys and RSA Proving a message Proving who is there Inside the Internet Firewalls | people = 6 shared keys 6 × 5 / 2 = 15 with one key pair each 6 secrets people shared keys personal secrets 10 45 10 100 4950 100 1000 499 500 1000
+[remember] Symmetric keys for n people: n(n&nbsp;−&nbsp;1)/2 shared secrets. With asymmetric keys: n personal secrets.
+
+## two-keys | Two keys: one to lock, another to unlock
+In asymmetric-key cryptography Bob makes two keys that belong together. He gives the public key to the whole world and keeps the private key to himself.
+What one key locks, only the other unlocks. To write to Bob, Alice takes Bob's public key and encrypts. Bob decrypts with his private key.
+Eve has the public key too, like everyone, and it does not help her: it locks, but it does not unlock. Computing the private key from it would take far too long.
+To send a secret to Bob, use Bob's pair: his public key to encrypt, his private key to decrypt. Alice's own keys play no part. When Bob answers, Alice's pair is used.
+[figure] Alice Bob makes a key pair public key to everyone private key encrypt decrypt locked order pay omar 100 pay omar 100 Eve has the public key too and cannot open the lock
+[remember] For secrecy use the receiver's pair: public key to encrypt, private key to decrypt.
+
+## rsa-keys | RSA: how Bob makes his two keys
+Two primes
+The best-known asymmetric cipher is RSA, published in 1977 by Rivest, Shamir and Adleman. Bob picks two different prime numbers, 7 and 11, called p and q, and multiplies them: n = 77.
+A second number
+To find a pair of keys that undo each other, Bob needs one more number. He subtracts 1 from each prime and multiplies again: 6 × 10 = 60. This number is written φ(n), read "phi of 77". He tells nobody. Why this number matters becomes clear once RSA has run.
+The public exponent
+He chooses a number e between 1 and 60 that shares no factor with 60. 13 is fine; 15 would fail: 5 divides both, and then no partner d exists. 1 would be useless: a number to the power 1 is itself, so nothing is hidden.
+The private exponent
+Now he needs the partner of e, the key that undoes it. He finds the number d for which e × d mod φ(n) = 1. It is 37: 13 × 37 = 481 = 8 × 60 + 1.
+Publish one, keep one
+The public key is (13, 77). The private key is (37, 77).
+Eve knows 77 but needs 60, and for that she must split 77 into its primes. With 77 it is easy. Real RSA uses numbers of more than 300 digits.
+[figure] step Bob's numbers two primes p = 7, q = 11 secret n = p × q 7 × 11 = 77 published φ(n) = (p − 1)(q − 1) 6 × 10 = 60 secret e, no common factor with φ(n) 13 published d, with e × d mod φ(n) = 1 37 secret public key (13, 77) private key (37, 77)
+[remember] n&nbsp;=&nbsp;p&nbsp;×&nbsp;q; φ(n) = (p − 1)(q − 1); e shares no factor with φ(n); e × d mod φ(n) = 1. Public (e, n), private (d, n).
+
+## rsa-find-d | Finding d on paper
+What is wanted
+Bob has published 13 and now needs its partner, the private number d that undoes it. The key recipe asks for 13 × d mod 60 = 1, where 60 is φ(n): 13 times the partner must be one more than a multiple of 60. With small numbers you can simply test the numbers one above a multiple of 60, which are 61, 121, 181 and so on, until 13 divides one. The eighth does: 481 / 13 = 37. With real key sizes that guessing would never end. The table on the right, called the extended Euclid method, always gets there in a few rows. You do not have to see why it works; every row repeats the same three moves.
+Row 1: divide
+Start with the two numbers 60 and 13. Divide 60 by 13: 60 = 4 × 13 + 8. Write the quotient 4 and the remainder 8.
+Row 1: the t columns
+Beside the division run three t columns, helper numbers the method carries from row to row; the last one becomes the answer. The first two always start as t1 = 0 and t2 = 1. The third is worked out with the quotient of the same row, called q here (not the prime q): t = t1 − q × t2, here 0 − 4 × 1 = −4.
+Slide left
+For the next row, everything moves one place to the left. Divided now are 13 and 8. The two t values are now 1 and −4. Row 2: 13 = 1 × 8 + 5, so the quotient is 1 and the remainder 5. And t = 1 − 1 × (−4) = 5.
+Repeat until the remainder is 1
+Row 3: 8 = 1 × 5 + 3, t = −4 − 1 × 5 = −9.
+Row 4: 5 = 1 × 3 + 2, t = 5 − 1 × (−9) = 14.
+Row 5: 3 = 1 × 2 + 1, t = −9 − 1 × 14 = −23. The remainder is 1, so this t is the answer, −23.
+Make it positive
+−23 + 60 = 37. If the answer is negative, add φ(n) once. Then check it: 13 × 37 = 481 = 8 × 60 + 1.
+Practice has this with new numbers: "Finding d by Euclid, then signing a digest".
+[figure] q r1 r2 r t1 t2 t 4 60 13 8 0 1 −4 1 13 8 5 1 −4 5 1 8 5 3 −4 5 −9 1 5 3 2 5 −9 14 1 3 2 1 −9 14 −23 2 2 1 0 14 −23 60 −23 + 60 = 37 and 13 × 37 mod 60 = 1 Each row: q and r come from dividing r1 by r2. The last row only shows that the remainder reaches 0; you may stop one row earlier.
+[remember] Divide until the remainder is 1; the t in that row is d. If it is negative, add φ(n).
+
+## rsa-encrypt | RSA at work: one number out, the same number back
+RSA encrypts numbers, so a text is first turned into numbers smaller than n. Alice wants to send 5. Both directions are the same operation, a power and a remainder. P is the number Alice wants to send, C is the number that travels over the cable, and the exponents and the modulus come from Bob's two keys: e and n from the public key, d from the private key:
+C = Pe mod n   with Bob's public keyP = Cd mod n   with Bob's private key
+Alice looks up Bob's public key (13, 77), computes 513 mod 77 = 26 and sends 26. Bob uses 37, which only he knows: 2637 mod 77 = 5. The number is back. Why 37 undoes 13 is the next slide, and how to compute such a power on paper is the slide after it.
+Eve saw 13, 77 and 26. Without 37 they are no use to her.
+Encrypt with the public exponent, decrypt with the private one; n is in both keys. Numbers this small are for learning the steps. They protect nothing.
+[figure] Alice Bob published (13, 77) secret (37, 77) 513 mod 77 encrypt 2637 mod 77 decrypt 26 P = 5 P = 5 Eve sees 13, 77 and 26
+[remember] C = Pe mod n with the receiver's public key; P = Cd mod n with the receiver's private key.
+
+## rsa-why | Why 37 undoes 13
+The question
+Alice raised 5 to the power 13 and sent the remainder, 26. Bob raised 26 to the power 37. A power of a power multiplies the exponents, so between them they multiplied 13 × 37 = 481 fives, keeping only remainders by 77. Taking remainders along the way does not change the final remainder. So the question is: why do 481 fives leave exactly 5, the number Alice started with? The answer is a pattern in remainders.
+Remainders go in circles
+Start small, with the prime 7. Multiply fives one at a time, and after each multiplication keep only the remainder by 7. One five leaves 5. Two fives make 25 = 3 × 7 + 4, so 4. Multiply that 4 by the next five: 20 leaves 6. Going on gives 2, then 3, then 1. One more five turns 1 into 5 again, and the list starts over: after 6 fives the remainder is 1.
+6 is 7 − 1, and that is no accident: for any prime, the remainder comes back to 1 after (prime − 1) multiplications, as long as the prime does not divide the number. So with 11 the remainder is 1 after 10 fives. In that row the 1 even shows up early, after 5 fives. That does no harm: what matters is that after 10 multiplications the remainder is 1 for every message, not only for 5.
+Both circles meet at 60
+The list for 7 is back at 1 after every 6 fives, the list for 11 after every 10. So after 6 × 10 = 60 fives both lists have finished whole rounds, and both remainders are 1.
+Remainder 1 by 7 means one more than a multiple of 7, and remainder 1 by 11 means one more than a multiple of 11. Take that 1 away, and what is left divides by 7 and by 11, so it divides by 7 × 11 = 77. So 60 fives leave 1 by 77 too. This 60 is φ(n) = (7 − 1)(11 − 1), the secret number Bob computed when he made his keys.
+Walk 481 steps
+Picture it as the ring in the figure. Each step multiplies by 5, keeps the remainder by 77 and moves one place on. The walk starts at 1, before any five, and after 60 steps the remainder is 1 again, so the walk is back at the start. Bob's 481 steps split as 481 = 8 × 60 + 1. Eight full rounds end at 1, where they began, and the one step left multiplies 1 by 5. The walk ends on 5: the message.
+What Bob had planned
+This is why Bob chose d so that e × d is one more than a multiple of φ(n): whole rounds lead back to the start, and the one step left brings back the message.
+[figure] Alice: 13 steps Bob: 481 steps start, and after 60 steps: 1 1 step: 5 13 steps: 26 481 steps 8 rounds and 1 step fives multiplied 1 2 3 4 5 6 7 8 9 10 11 divided by 7 5 4 6 2 3 1 5 4 6 2 3 divided by 11 5 3 4 9 1 5 3 4 9 1 5 Each step on the ring multiplies by 5 and keeps the remainder by 77. The table keeps the remainders by 7 and by 11.
+[remember] After φ(n) steps the remainders start over. e&nbsp;×&nbsp;d is whole rounds plus one step, back at the message.
+
+## fast-powers | Computing 26 to the power 37 without a giant number
+Exponent in binary
+To decrypt, Bob raises 26, the number he received, to his private 37 and keeps the remainder by 77. Written out, 2637 has more than 50 digits, far too many for paper. The way out is to build the power from a few pieces and keep only remainders all the way.
+The pieces come from the exponent written in binary. 37 is 100101, which means 37 = 32 + 4 + 1. Multiplying 37 twenty-sixes is the same as multiplying 32 of them, then 4 more, then 1 more. So 2637 = 2632 × 264 × 261.
+Square and reduce
+Squaring doubles the exponent: 26² times 26² is 26⁴. So five squarings climb from 26 through the powers 2, 4, 8 and 16 to 32, each line squaring the one above it. After each squaring Bob keeps only the remainder by 77. That is allowed because the remainder of a product depends only on the remainders of its factors, and it keeps every number small: 26² = 676, remainder 60; then 60² = 3600, remainder 58, so 26⁴ leaves 58; and so on down to 2632, which leaves 60.
+Remainders by hand
+For 676, divide: 676 / 77 = 8.7... Keep the whole part: 8 × 77 = 616, and 676 − 616 = 60. Every remainder in the table comes from these three moves.
+Multiply the used lines
+Now Bob takes only the powers that appear in 37: the lines for 32, 4 and 1, whose remainders are 60, 58 and 26. (This 60 is the one in the line for 2632; 26² also leaves 60, but that line is not used.) He multiplies them one at a time and reduces after each product: 60 × 58 = 3480, remainder 15; then 15 × 26 = 390, remainder 5.
+The answer is 5, the number Alice sent, and nothing larger than 3600 was ever written down.
+Practice has the whole way with new numbers: "RSA from the primes to the message".
+[figure] 37 = 100101 in binary = 32 + 4 + 1 power square the one above mod 77 261 26 26 262 26² = 676 60 264 60² = 3600 58 268 58² = 3364 53 2616 53² = 2809 37 2632 37² = 1369 60 60 × 58 = 3480 mod 77 = 15 15 × 26 = 390 mod 77 = 5
+[remember] Exponent in binary, square down the table with mod at every line, multiply only the powers you need.
+
+## two-families | Why both families are still in use
+RSA removed the shared secret, so why does anyone still use AES? Compare them on one long file.
+An AES key is short and its steps are simple bit operations. RSA keys are far longer, and every block needs powers of huge numbers. On long messages RSA is much too slow.
+Now compare the keys. In the symmetric family both parties hold the secret, and it must be delivered. In the asymmetric family only its owner knows it.
+Each is strong exactly where the other is weak, so they work together. Alice invents a fresh AES key and encrypts the file with it, which is fast. Then she encrypts that short key with Bob's public key. Bob recovers the key with his private key, and with it the file.
+The Internet protocols later in this chapter are built on this pattern.
+[figure]  symmetric asymmetric keys one shared secret key a public and a private key who knows the secret both parties only its owner secrets for 100 people 4950 100 key length short long long messages fast slow used for the data itself exchanging keys, signatures Each column has one green cell where the other has a red one.
+[remember] Symmetric for bulk data, because it is fast. Asymmetric for keys and signatures, because nothing secret is shared.
+
+## practice-s4 | Practice questions
+15 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## hash | A fingerprint for a message
+Encryption hides the order. It does not prove that the order arrived unchanged, and some messages, such as a price list, need that proof and no hiding.
+Bob needs a fingerprint of the message. A cryptographic hash function takes an input of any length and returns a short output of fixed length, the digest, also called hash value or modification detection code. Examples are MD5, SHA-1 and SHA-256.
+The figure runs the real SHA-256. The first box is Alice's order. Change one character in the second and almost every digit of its digest changes.
+A checksum is also a short value computed from a message, but anyone can write a second message with the same checksum. With a cryptographic hash, finding a second message with the same digest is hopeless.
+[figure] Start Attacks Ciphers by hand Modern ciphers Public keys and RSA Proving a message Proving who is there Inside the Internet Firewalls | Alice's order pay omar 100 its SHA-256 digest 89c858046e1e612d2965df001d517d901b9223db7969ac6af4938ec8435c8f7e a second message, type anything its SHA-256 digest c15742278cea6dc76db1f892f881028d5d4e141cd6fb73f9ae0c507a5244b046 62 of 64 hexadecimal digits differ. The length is always 
+[remember] Hash function: input of any size, short digest of fixed size. One changed character changes it all.
+
+## hash-properties | Three searches that must be hopeless
+A digest is useful only if Eve cannot work around it. The figure shows three things she may try. h is the hash function; a question mark is what she searches for.
+She holds a digest and wants the input behind it. Because that is hopeless, the function is one-way, or pre-image resistant.
+She holds one message, such as Alice's order, and wants a different message with the same digest. Resisting this is weak collision resistance.
+She may choose both messages herself, any two with the same digest. Resisting even this is strong collision resistance.
+Weak: one message is given. Strong: neither is given. Strong is the harder promise, since Eve has more freedom.
+Three more properties have names you may be asked for. Deterministic: the same input always gives the same digest. Avalanche effect: one changed character gives a completely different digest, as you saw. Fixed-size output: the digest is equally long for one word and for a whole book.
+[figure] input = ? h digest given one-way find the input given other = ? h same digest weak collision find a second input one = ? two = ? h same digest strong collision find any two
+[remember] One-way: digest given, find the input. Weak collision: one input given. Strong collision: find any two.
+
+## digest-path | A digest helps only if Eve cannot reach it
+Alice computes the digest of her order and sends both. Bob hashes the message he received and compares the result with the digest he received. Equal: keep. Different: discard.
+Press the second button. Eve changes 100 to 900 and leaves the digest alone. Bob's two values differ, and he throws the order away.
+Press the third. Eve changes the order and replaces the digest by the digest of her own version. The hash function is public, so she can compute it as well as Alice can. The values match, and Bob pays nine hundred.
+So the digest must travel where nobody can change it, for example on a website Bob trusts. Sent over the same open wire, it proves nothing against Eve.
+[figure] Eve does nothing She changes the order She changes both Alice sends Bob receives pay omar 100 89c85804 digest Eve pay omar 100 89c85804 Bob hashes the order himself 89c85804 = Equal, so Bob pays. First 8 digits of real SHA-256 values.
+[remember] Bob recomputes the digest and compares. It protects integrity only while the digest itself is safe from change.
+
+## mac | Put a secret into the digest: the MAC
+Eve won because computing a digest needs no secret. So add one. Alice and Bob share a key, K, and Alice hashes the message together with the key. The result is a message authentication code (MAC), or tag.
+She sends message and MAC over the same open wire. Bob computes the MAC of what he received, with the same key, and compares.
+Press the third button again. Eve changes the order and needs a matching MAC, but without K she can only hash the message alone. It does not match.
+A match now tells Bob two things: the order is unchanged, and whoever sent it holds the key, which means Alice. A MAC gives integrity and authentication of the origin. A common way to build one is called HMAC.
+[figure] Eve does nothing She changes the order She changes both Alice sends Bob receives pay omar 100 1932c872 MAC, made with K Eve pay omar 900 c1574227 Bob hashes the order with K 4fa05194 ≠ Different, so Bob throws it away. Eve had to hash without K. First 8 digits of real SHA-256 values, with the key hashed in front of the order.
+[remember] MAC: a digest of the message and a shared secret key. It proves the message is unchanged and who sent it.
+
+## signature | When Alice denies it: the digital signature
+Bob pays Omar. A month later Alice says: "I never ordered that." Bob shows a judge the order and its MAC. The judge shrugs: Bob holds the same key, so he could have made that MAC himself.
+Bob needs non-repudiation, proof that Alice cannot deny. Only something that nobody but Alice can produce will do, and she has such a thing: her private key.
+So she signs the message with her private key and sends the message with its signature. Bob, or the judge, verifies it with her public key. This is a digital signature.
+For secrecy use the receiver's pair. For signing use the sender's pair: private to sign, public to verify. A signature hides nothing; anyone can still read the order.
+[figure] Alice Bob or a judge Alice's private key Alice's public key sign verify the order signature the order, readable accept: only Alice could have signed
+[remember] Sign with the sender's private key, verify with the sender's public key. This adds non-repudiation.
+
+## sign-digest | Sign the digest, not the document
+Private-key operations are slow on long messages. But every message has a short stand-in, its digest, so Alice signs that.
+Say her public key is (13, 77), her private key (37, 77), and the digest of her order is 26. The digest is D and the signature S:
+S = Dd mod n = 2637 mod 77 = 5
+Bob receives the order and 5. He undoes the signature with Alice's public key, 513 mod 77 = 26: the digest she signed. He also hashes the order himself. Equal values: accept.
+Press the second button to let Eve change the order. The hash changes, the signed value does not. One short signature protects the whole document.
+[figure] Order arrives as sent Eve changes the order Alice Bob pay omar 100 hash D = 26 2637 mod 77 = 5 her private key order S = 5 pay omar 100 hash 513 mod 77 = 26 Alice's public key 26 = 26 accept The digest values 26 and 40 are invented to keep the arithmetic small. The powers are real.
+[remember] S = Dd mod n with the private key. Bob computes Se mod n and accepts if it equals his own hash of the message.
+
+## trusted-center | A witness for later
+Alice has one excuse left. She makes a new pair of keys and says: "That old public key was never mine." If the proof depends on a key she controls, she can keep arguing.
+So they agree on a witness, a trusted center. Alice sends her order with her signature to the center. The center verifies it with her public key and files a copy with the names and the time.
+Then the center signs the order itself and sends it to Bob with its own signature. Bob verifies that with the center's public key.
+If Alice denies the order, the center shows its copy. Her keys may change; the record does not.
+[figure] Alice signs Bob verifies order + Alice's signature trusted center verify Alice's public key file a copy names, time sign its private key order + center's signature later: "I never sent that." The copy says otherwise.
+[remember] A trusted center verifies Alice's signature, files a copy, then signs the message itself for Bob.
+
+## three-tools | Hash, MAC or signature: who could have made it?
+Three tools now produce a short value that travels with a message. One question rebuilds the whole table: who could have computed this value?
+A plain hash uses no key, so anyone could. It detects a change, as long as the digest itself is safe. It says nothing about the sender.
+A MAC needs the shared key, so it was Alice or Bob. Bob knows it was not Bob, so to him the origin is proven. An outsider cannot tell the two apart, and a key shared by fifty people proves even less.
+A signature needs the private key, so it was Alice and nobody else. Anyone can check that, a judge included.
+The fewer people who could have made it, the more it proves. The cost grows too: a signature needs a key pair and slow arithmetic.
+Now Bob can check a message. Whether the person at the other end is really Alice is another question.
+[figure]  hash MAC signature who could make it anyone Alice or Bob only Alice key none shared secret private, then public integrity yes yes yes authentication no yes yes non-repudiation no no yes
+[remember] Hash: integrity. MAC: integrity and origin. Signature: integrity, origin and non-repudiation.
+
+## practice-s5 | Practice questions
+11 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## who-is-there | Proving who is at the other end
+A signature ties a person to one message. When Alice logs in to Bob's server, the question is different: who is there right now? Answering it is entity authentication. Alice, who must prove herself, is the claimant; Bob, who checks, is the verifier.
+Her proof can be something she knows (a password, a PIN, a private key), something she has (a passport, a smart card) or something she is (a fingerprint, a voice).
+The oldest is a password. Alice sends hers and gets in. Eve records the message. Later she plays it back and gets in.
+A password on the wire is the same every time, so a recording is as good as the original. Encrypting it does not help: Eve replays the encrypted version.
+Do not confuse this with message authentication. Message authentication, from a MAC or a signature, proves who wrote one message and that it was not changed; it works on each message, even when the sender is not there. Entity authentication proves who is present now, for a whole session. E-mail has no live session, so it only has message authentication. SSL does both: entity authentication in the handshake, message authentication in every record.
+[figure] Start Attacks Ciphers by hand Modern ciphers Public keys and RSA Proving a message Proving who is there Inside the Internet Firewalls | Alice claimant Bob verifier Eve Alice, pw 7788 Monday recording welcome, Alice Alice, pw 7788 Friday welcome, Alice but it is Eve
+[remember] The claimant proves, the verifier checks: something known, possessed or inherent. A fixed password can be replayed.
+
+## challenge | Ask a question that was never asked before
+A recording is useless if Bob wants a different answer every time. So he sends a nonce RB, a number used only once, and Alice must do something with it that only she can do. This is challenge-response authentication. The secret itself never travels.
+The figure shows three ways to answer. With a shared key, Alice encrypts the nonce, and Bob decrypts it and looks for his number. With her key pair, Bob sends the nonce locked with her public key; only her private key opens it, so returning it in clear proves her. With a signature, she signs the nonce with her private key.
+Eve's recording answers an old nonce, and Bob is asking a new one. The nonce makes the proof fresh, and freshness defeats replay.
+[figure] shared key Alice's key pair signature Alice claimant Bob verifier 1 Alice 2 RB​ 3 RB​, encrypted encrypted with the key they share RB is a nonce chosen by Bob, new in every login.
+[remember] Challenge-response: the verifier sends a fresh nonce, the claimant proves the secret by using it, never by sending it.
+
+## kdc-ticket | A key center instead of a key for every pair
+One key each
+To answer Bob with a shared key, Alice must first have one, and we counted 4950 keys for 100 people. Let everybody trust one server instead, a key distribution center (KDC). Each person shares one key with the center and none with each other: 100 keys for 100 people. Alice's is KA, Bob's is KB.
+Alice asks
+Message 1 says only: Alice wants to talk to Bob. Nothing in it is secret, so it goes unprotected.
+The center answers
+The center makes a fresh key for this one conversation, a session key. Message 2 goes to Alice, locked with KA. It holds the session key for her and a ticket for Bob.
+What the ticket is
+The ticket contains both names and the same session key, locked with KB. Alice can carry it but cannot open it.
+Alice delivers it
+In message 3 Alice passes the ticket to Bob. He opens it and finds the session key next to Alice's name.
+Besides Bob, only the center knows KB, so he trusts what is inside. Both now hold the same key, and it never crossed the wire unprotected. After the conversation they throw it away.
+Many centers
+One center cannot serve the world. Centers form a tree, local, national and international, and a request climbs until it reaches a center above both people.
+[figure] Alice KDC Bob KA KB 1 Alice, Bob 2 locked with KA session key ticket for Bob 3 locked with KB Alice, Bob session key
+[remember] One key per person with the KDC. Request, then session key plus a ticket locked with Bob's key, then Alice hands the ticket to Bob.
+
+## diffie-hellman | Agreeing on a secret in public
+Suppose Alice and Bob trust no center and share nothing. With Diffie-Hellman they still end up with a shared key, although Eve hears every word.
+First they agree openly on two numbers that Eve may know: a prime p = 23 and a base g = 5. Then each picks a secret that never leaves their own computer: Alice x = 6, Bob y = 15. Each raises 5 to their own secret and sends only the remainder after dividing by 23. Alice sends 56 mod 23 = 8 (56 = 15 625, and 15 625 − 679 × 23 = 8). Bob sends 515 mod 23 = 19. Then each raises the number that arrived to their own secret:
+Alice: 196 mod 23 = 2Bob: 815 mod 23 = 2
+Why do both end on 2? Bob's 19 stands for 15 fives multiplied, and Alice takes it 6 times: 15 × 6 = 90 fives. Alice's 8 stands for 6 fives, and Bob takes it 15 times: 6 × 15 = 90 fives, the same number. Working with the remainders 8 and 19 instead of the full powers does not change the final remainder, so both hold the remainder of 90 fives by 23. In letters, both have gxy mod p.
+Eve has heard 23, 5, 8 and 19. To get the key she needs one of the secrets, for example the 6 behind 8: which power of 5 leaves 8? With 23 she can try every power. When the prime has hundreds of digits, that search is hopeless.
+Neither sends the key. Each sends a half that is useless without a secret. The set "Diffie-Hellman by hand" has new numbers.
+[figure] Alice’s secret x = 6 Alice secret x = 6 sends 56 mod 23 = 8 K = 196 mod 23 = 2 on the wire, seen by Eve p = 23, g = 5 8 → ← 19 Bob secret y = 15 sends 515 mod 23 = 19 K = 815 mod 23 = 2 Move Alice's secret. The numbers on the wire change, and both sides still end on the same K.
+[remember] Send gx mod p and gy mod p; raise what you receive to your own secret; both get gxy mod p.
+
+## certificate | Whose public key is it? The certificate
+There is a hole under all public-key tools. Alice finds a key on a page titled "Bob's public key". What if Eve put it there? Then Alice encrypts for Eve and accepts Eve's signature as Bob's.
+A certification authority (CA) vouches for keys. Bob applies with his public key, and the CA checks who he is. It records the key and issues a certificate, a document that says: this public key belongs to Bob. The CA signs it with its own private key.
+Anyone who knows the CA's public key can check that signature and take Bob's key from the certificate. The CA's key is so widely known that Eve cannot fake it.
+A certificate binds a name to a public key. The standard format is X.509, so every program knows where each field is.
+[figure] Bob CA checks who he is 1 Bob's public key 2 directory Bob: his key 3 certificate name: Bob key: Bob's public key signed by the CA open to everyone Alice checks it with the CA's public key
+[remember] A CA signs a certificate that binds a public key to its owner; verify it with the CA's public key. Format: X.509.
+
+## which-tool | Six moves, six tools
+Eve has tried everything on one message and one login. Questions rarely name the tool; the words do.
+A file is published, and its digest is safe elsewhere: a hash function.
+Two banks share a secret key and check change and origin: a MAC. But when a court must know who sent a contract: only a digital signature convinces a third party.
+A recorded login is played back. The answer must be fresh: a nonce.
+Two people need a common key and share nothing yet: Diffie-Hellman. A public key may belong to someone else, so somebody must vouch for it: a CA certificate.
+Look for three clues: is there a key, who must be convinced, and what is already shared.
+[figure] the move or the need the clue the tool a published file is changed only change matters hash function an order between two banks is forged they share a secret key MAC a sender denies a contract a third party must be convinced digital signature a recorded login is played back the answer must be fresh nonce two people need a common key nothing shared yet Diffie-Hellman Eve offers her key as Bob's somebody must vouch CA 
+[remember] Change: hash. Origin: MAC. Third party: signature. Replay: nonce. Common key: Diffie-Hellman. Whose key: certificate.
+
+## practice-s6 | Practice questions
+3 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## boundaries | Where along the way do you put the lock?
+The tools are ready. Which stretch of the way should they cover? Alice's e-mailed order passes her router, the Internet, Bob's router and his mail server, and Eve may sit at any point. Each bar shows where one protection keeps the order unreadable. The next slides open them one by one.
+Lock the packets from router to router, with IPSec. Inside both sites the order travels in clear.
+Lock the connection from Alice's program to the mail server, with SSL/TLS. The server opens it and can read the order.
+Lock the message itself, with PGP or S/MIME. It stays locked in the mailbox until Bob's private key opens it.
+For each of the three ask: where does its protection begin and end, and who holds the key there?
+[figure] Start Attacks Ciphers by hand Modern ciphers Public keys and RSA Proving a message Proving who is there Inside the Internet Firewalls | Alice R1 Internet R2 mail server Bob IPSec packets, R1 to R2 TLS one connection, Alice to the mail server PGP or S/MIME the message itself, Alice to Bob who sets it up who can open it IPSec whoever runs the routers R1 and R2 TLS the two programs, on the spot Alice's program, the serv
+[remember] IPSec protects packets, SSL/TLS one connection, PGP and S/MIME one message from person to person.
+
+## ipsec-modes | IPSec: wrap the payload, or the whole packet
+Begin with the packet. At the network layer, IPSec protects IP packets between two hosts, two routers, or a host and a router. It serves anything that travels in a packet, including UDP applications and routing protocols.
+In transport mode IPSec takes the payload from the transport layer, wraps it in its own header and trailer, and the ordinary IP header goes in front, unprotected. This suits two hosts talking end to end.
+Press tunnel mode. The finished packet, header included, is wrapped, and a new IP header is added. This suits two routers, or a host and a router.
+Transport mode protects the payload. Tunnel mode protects the whole original packet.
+[figure] transport mode tunnel mode from the transport layer: its payload payload IPSec wraps it header trailer payload the packet on the wire IP header the payload, protected where IPSec sits application transport IPSec network Blue parts are protected. The header on the far left is what routers read.
+[remember] Transport mode: only the transport-layer payload, host to host. Tunnel mode: the whole packet inside a new one, usually router to router.
+
+## ah-esp | AH proves, ESP proves and hides
+Inside that wrapper IPSec uses one of two protocols.
+The Authentication Header (AH) puts a MAC into an extra header. The receiver learns that the packet is unchanged and who sent it; nothing is hidden. How does the receiver find the AH? Every IP header has a protocol field, a number that says what comes next, for example 6 for TCP. Now AH comes next, so the field says 51. The old number is not lost: AH keeps it in a field of its own, called next header.
+Press ESP. The Encapsulating Security Payload (ESP) also encrypts the payload and its own trailer. Its MAC comes at the end and covers the ESP header too, but not the IP header. The protocol field is 50.
+ESP does everything AH does and adds confidentiality. AH remains only because older products contain it.
+[figure] AH ESP covered by the MAC, except fields that routers change IP header AH holds the MAC payload, readable protocol = 51 next header = the old value (TCP) AH ESP source authentication yes yes integrity yes yes confidentiality no yes
+[remember] AH (protocol 51): source authentication and integrity. ESP (protocol 50): those two and confidentiality.
+
+## vpn | A private network over public cables: the VPN
+Alice's shop opens a second site in another city. A private line between them is expensive; the Internet is already there, but so is Eve. A virtual private network (VPN) runs over the Internet and is as private as a line of their own.
+Station 100 sends an ordinary packet from 100 to 200. At the edge of the site router R1 applies ESP in tunnel mode: it encrypts the whole packet, header included, and adds a new header from R1 to R2.
+R2 removes the wrapper, finds the real destination and delivers.
+Out on the Internet Eve sees two routers talking. She learns neither the contents nor which stations are involved.
+The stations notice nothing; the routers do all the work.
+Both words of the name have a meaning. Virtual: the company has no line of its own; the traffic crosses the shared Internet. Private: ESP in tunnel mode hides the contents and the inner addresses, so outsiders see only traffic between the two routers.
+[figure] site A site B station 100 station 200 R1 R2 Internet inside site A 100 to 200 ordinary on the Internet R1 to R2 100 to 200 new header, old one hidden inside site B 100 to 200 unwrapped
+[remember] VPN: ESP in tunnel mode between the two sites' routers. Outside, only R1 and R2 are visible.
+
+## tls-place | Protecting one connection: SSL and TLS
+IPSec is set up by whoever runs the hosts or routers. A shopper's browser and an unknown shop have no such arrangement. They need protection that the two programs can agree on by themselves.
+That is Secure Sockets Layer (SSL), placed between the application and TCP. Transport Layer Security (TLS) is the standardised version of it. HTTP running on top is called HTTPS.
+SSL needs TCP, so UDP applications cannot use it. The two sides first talk and agree, then send. That talk is the Handshake Protocol: they agree on a cipher suite, the algorithms for key exchange, encryption and hashing, and then each side makes separate keys for each direction.
+What they agree on is kept as a session: the agreed algorithms, the certificates and the secret the two sides now share. Data travels in connections. One session can serve many connections, each with fresh keys.
+The order of events follows from this place. First the TCP three-way handshake opens the connection, because SSL messages travel inside it. Then the SSL handshake runs, and only then does the data flow.
+[figure] HTTP, the application SSL or TLS TCP IP one session algorithms, certificates, master secret connection 1, keys 1 connection 2, keys 2 connection 3, keys 3
+[remember] SSL/TLS sits between the application and TCP. One session can hold many connections.
+
+## tls-record | What happens to the data: the Record Protocol
+Cut
+With the keys ready, the Record Protocol prepares the data for TCP. First it cuts the data into fragments of at most 214 bytes, which is 16 384.
+Compress
+Each fragment may be compressed without losing anything. This step is optional.
+Add a MAC
+A MAC is computed with the sender's MAC key and attached. This gives integrity.
+Encrypt
+Fragment and MAC are encrypted together. This gives confidentiality.
+Frame
+A header goes in front and the record is passed to TCP.
+The MAC is made before the encryption, and only the header stays readable.
+Who else uses records
+SSL has four protocols. Besides Record there are Handshake, ChangeCipherSpec and Alert, whose messages also travel in records. ChangeCipherSpec says "from now on, the new secrets". Alert reports an error, as a warning or as fatal.
+[figure] Handshake ChangeCipherSpec Alert application data fragment next fragment cut compressed compress compressed MAC add MAC all of it encrypted encrypt header encrypted frame to TCP
+[remember] Fragment, compress, add the MAC, encrypt, add the header, pass to TCP.
+
+## email-pgp | An e-mail cannot negotiate
+Alice e-mails her order while Bob is asleep. SSL needs both sides present to agree; an e-mail goes one way only. So the message must carry everything Bob will need: the names of the algorithms and the key itself.
+Pretty Good Privacy (PGP) builds such a message. Press the versions. The signed one adds a digest signed with Alice's private key. Compressing the message adds no security; it only saves traffic.
+For the confidential one, the message must be encrypted. Public-key encryption is too slow for a long message, so Alice invents a session key, a fresh key for this one e-mail, and encrypts message and digest with it. She locks the session key with Bob's public key and sends it along.
+Bob goes backwards: his private key frees the session key, that opens the message, and Alice's public key checks the digest.
+[figure] plaintext signed compressed confidential Alice Bob one e-mail, one way locked with the session key order compressed digest signed by Alice locked with Bob's public key session key Confidentiality as well. Only Bob's private key opens the session key.
+[remember] PGP: sign the digest, lock the message with a session key, lock that key with the receiver's public key.
+
+## pgp-smime | Two ways to trust a public key: PGP and S/MIME
+To lock the session key, Alice needs Bob's public key, and it must really be his. The two e-mail systems answer that differently.
+In PGP every user decides alone. Alice keeps two key rings: one with her own key pairs, one with other people's public keys. If she trusts Bob, she may accept a key that Bob signed for Ted. Such chains among friends form a web of trust, with nobody at the top.
+S/MIME adds security to MIME, the format that lets e-mail carry attachments. It relies on X.509 certificates from a CA.
+PGP trusts people, S/MIME trusts an authority. So PGP suits personal mail and S/MIME suits companies. Both turn the encrypted bits into printable characters, PGP with Radix-64, S/MIME with MIME encodings such as Base64.
+[figure] PGP: Alice's two rings S/MIME: one authority private ring her own pairs public ring Bob, Ted, Sara CA Bob Ted Sara X.509 certificates PGP S/MIME built on its own packet format MIME, with signed and enveloped data who vouches for a key people: a web of trust a CA: X.509 certificates printable form Radix-64 MIME encoding, such as Base64 typical use personal mail company mail
+[remember] PGP: key rings and a web of trust. S/MIME: X.509 certificates from a CA.
+
+## smime-objects | Two envelopes in S/MIME
+What must a protected e-mail contain, so that the receiver can check it or open it? S/MIME packs everything into one named object. Two of them matter, for two different needs.
+signedData proves who wrote the content. The content is hashed, the digest is signed with the signer's private key, and the certificate and algorithm names travel along. The content stays readable. With several signers, each adds a signature.
+Press envelopedData. The content is encrypted with a random session key. If the e-mail goes to three people, must it be encrypted three times? No: only the session key is encrypted again for each person, with that person's public key.
+signedData has one entry per signer, made with private keys. envelopedData has one entry per recipient, made with public keys, and the content only once.
+Count the keys when Alice signs and encrypts a message to 100 people. She signs once, with her own private key. The session key is locked once for each recipient, with their public keys. So she uses 1 private key and 100 public keys.
+[figure] signedData envelopedData signedData hash, then sign private key of signer 1 signature 1 and certificate hash, then sign private key of signer 2 signature 2 and certificate hash, then sign private key of signer 3 signature 3 and certificate the content sent as it is content readable
+[remember] signedData: content plus signatures. envelopedData: content encrypted once, session key encrypted once per recipient.
+
+## practice-s7 | Practice questions
+21 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## packet-filter | Keeping packets out: the packet-filter firewall
+Encryption protects what Alice and Bob send. It does not stop Eve from sending something of her own. A harmful packet may be perfectly formed, even encrypted, and still crash Bob's server.
+So the site puts a guard at its door. A firewall is a router or computer between the site and the Internet that lets some packets through and drops others. The simplest kind, the packet-filter firewall, checks every packet against a table.
+The table uses port numbers. Here a port is not a socket on a switch. It is a number in the transport header that says which program on the computer gets the packet. Well-known services have fixed numbers: 80 is the web, 23 is remote login.
+In this table a match means block, and a star matches anything. Interface 1 faces the Internet, interface 2 the site. Rule 2 stops everything arriving for port 23, so nobody outside can log in. Rule 4 stops what the staff send to port 80, so they cannot browse the web.
+Send the packets through it. The filter reads only network and transport headers: addresses, ports, protocol.
+[figure] Start Attacks Ciphers by hand Modern ciphers Public keys and RSA Proving a message Proving who is there Inside the Internet Firewalls | packet A B C D E interface source IP source port destination IP destination port 1 131.34.0.0 * * * 1 * * * 23 1 * * 194.78.20.8 * 2 * * * 80 Packet A, from network 131.34.0.0: interface 1, 131.34.7.9 port 5100 to 194.78.20.3 port 25. Rule 1 matches: blocked. The first address, 131.3
+[remember] A packet filter blocks by interface, IP addresses and port numbers. It never looks inside the message.
+
+## proxy-firewall | Reading the message: the proxy firewall
+A company wants its web server to show internal prices to partners and refuse everyone else. But all requests go to the same address and the same port 80. To a packet filter they look alike.
+The difference is inside the message, in the URL, the address of the page. Reading it takes a program that speaks HTTP. A proxy firewall, or application gateway, is that program.
+The firewall sends every HTTP packet to the proxy. The proxy opens the message as if it were the server. A legitimate request goes on to the real server. Any other gets an error back, and the server never sees it.
+A packet filter works on headers; a proxy works at the application layer, on the content. It sees more, and every application protocol needs its own proxy.
+[figure] Internet port 80 firewall the site HTTP proxy reads the URL web server the real one all HTTP legitimate requests error, for all others
+[remember] A proxy firewall checks the message at the application layer, for example the URL, and forwards only legitimate requests.
+
+## story | Can you stop Eve without the slides?
+Each line on the right is a move or a problem. Say which tool answers it and why it works, then open the line.
+From top to bottom it is the story of the chapter: every answer leaves the next hole open.
+If a line stops you, its section is the one to read again.
+[figure] 
+[remember] Read, change, deny, replay, pretend: each move has its own answer.
+
+## practice-s8 | Practice questions
+13 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## finish | 
+
+[figure] 
+[remember] 
+

@@ -1,0 +1,35 @@
+- [Story is the backbone](story-is-the-backbone.md) — the concept's problem-and-fix story is the backbone; figures, examples, checks serve it (fix skill wording)
+- [Hold hints lightly](hold-hints-lightly.md) — his hints are gray direction, not hard rules; pass them on in his words; ask if unsure
+- [All standards apply together](all-standards-apply-together.md) — STANDARDS.md is context for judgment, not hard rules; only hard rule: no em dashes
+- [Decks must teach to mastery](decks-must-teach-to-mastery.md) — no-context student to 100%; research-based method, not pattern/notes; verify by read-through + mastery test
+- [Teaching slides: no question-style interactives](teaching-slides-no-question-style-interactives.md) — models to manipulate on teaching slides; questions only in quick checks and practice
+- [Decks stay close to slide figures](decks-stay-close-to-slide-figures.md) — reuse the professor's diagrams, labels and values; exam questions come from them
+- [Practice view as card pages](practice-view-card-pages.md) — outlined cards, separate pages, many navigation routes; old practice app is a structure reference only
+- [Republish after every change](republish-after-every-change.md) — rebuild and reship to the same link as soon as a change is verified
+- [First-time user, professional](first-time-user-professional.md) — figures open on the professor's example, no preset buttons, nothing sloppy
+- [Token efficiency](token-efficiency.md) — 3 to 4 agents per wave, grep/offset reads, only affected tests, short reports
+- [Explore, not just fix](explore-not-just-fix.md) — agents explore and test alternatives and new systems, not only bug fixes
+- [Improvements at system level](improvements-at-system-level.md) — fix the system (kits, build checks, skill, briefs, tests), not one-off slide patches
+- [PM task inbox](pm-task-inbox.md) — every task goes into TASKS.md at once; keep agents busy; never drop a task
+- [UX agent never stops](ux-continuous-improvement.md) — standing UX agent in continuous batches with a backlog
+- [Diagrams must speed up learning](diagrams-speed-up-learning.md) — not UI-styled, one idea, few controls, faster than text, like textbook figures
+- [Study pattern: exam windows](study-pattern-exam-windows.md) — studies in bursts before exams, not daily; mostly English; must memorise formulas and their purpose
+- [Notes are his own words](notes-own-words-human-memory.md) — AI never writes notes, only checks them; system must not rely on him recalling slides
+- [Design suggestions are examples](design-suggestions-are-examples.md) — Asim's design ideas show the goal, not the spec; the design agent picks the patterns
+- [New pages stay calm, not vibe-coded](new-pages-stay-calm-not-vibe-coded.md) — new nav/pages go through the design agent; chapters get their own page; sparse screens
+- [Lesson platform scaling vision](lesson-platform-scaling-vision.md) — combined deck now, built as a platform for many chapters and subjects with plug-in systems
+- [Journey-first decks](journey-first-decks.md) — story + flow diagram first, few terms per slide, one home slide per concept, index + summary
+- [SWE 316 final deck](swe316-final-deck.md) — courses/swe316, final 2026-12-15, ship chapter by chapter
+- [Write for public readers](write-for-public-readers.md) — 120+ students: no slide-N references, no Problem:/Fix: labels, prose over bullets
+- [Record course info in MD](record-course-info-in-md.md) — every course fact Asim says goes into NEW-COURSE-NOTES.md at once; read it each session
+- [Partner, not order-taker](partner-not-order-taker.md) — think, decide, push back; his vision is cloudy; notes are the minimum, not the job
+- [Toolbox, not template](toolbox-not-template.md) — no deck element fixed per chapter/slide; use each only where the topic earns it
+- [Toolbox, not template](toolbox-not-template.md) — arc parts, traps, guess-then-run used only where the topic earns them; never 'in every chapter'
+- [Lead owns features](lead-owns-features.md) — I direct feature agents, can order one-off specs per concept; the test is value to his exam study
+- [Options that bite](options-that-bite.md) — convincing wrong options, no length tell, varied positions (opt_audit.js), a few written items
+- [Define before use](define-before-use.md) — define each term and symbol plainly; every step points at a live example in the figure
+- [Teach the method](teach-the-method.md) — give numbered steps to work out a question type, like the tutor did; not only facts
+- [Slides follow content](slides-follow-content.md) — slide count per chapter follows content, no filler; book-like prose; practical not exam-shaped; no extra short layers
+- [Author writing is core](author-writing-is-core.md) — slide prose grounded in book + professor slides, never filler; writing first in every brief
+- [Clean readable slides](clean-readable-slides.md) — no dense walls; notation set apart; key idea emphasised; air on every slide
+- [Standalone: show the figure](standalone-show-the-figure.md) — every question citing a graph/table/code shows it; no 'Figure 7.2' or bare edge lists

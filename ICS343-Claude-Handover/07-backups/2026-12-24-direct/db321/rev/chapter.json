@@ -1,0 +1,21 @@
+{
+ "id": "rev",
+ "num": "6 to 9",
+ "short": "Review",
+ "title": "Tell them apart",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Review of chapters 6 to 9: ideas that are easily confused, compared with each other. The student is preparing for a multiple choice exam of 50 to 75 questions.",
+  "numbers": "every computed value must come from the calc tool when it is available. Never do arithmetic in your head.",
+  "calcTopics": ""
+ }
+}

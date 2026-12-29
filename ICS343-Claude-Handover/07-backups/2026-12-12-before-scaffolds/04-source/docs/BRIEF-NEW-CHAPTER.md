@@ -1,0 +1,215 @@
+# Brief: write one new chapter for the lesson platform
+
+This is the only brief a chapter agent needs. It replaces `ch3/BRIEF.md`, `design/INTERACTIVES-BRIEF.md` and `design/INTERACTIVES-BRIEF-CH3.md` for new work. Those stay on disk as history; where they disagree with this file, this file wins.
+
+Paths are relative to `04-source/`. The lead session fills in the blanks below before handing this over.
+
+```
+COURSE      <course id, e.g. ics343>            folder courses/<course>/
+CHAPTER     <chapter id, e.g. ch7>              folder courses/<course>/<ch>/
+SLIDES      <path to the professor's slides for this chapter>
+BOOK        <path to the book's practice questions (+ figures)>, SOLUTIONS <path or "none">
+PAST EXAMS  <paths or "none">
+EXAM        <date and format, if known>
+MODULE      <only for a big chapter split between agents: your module number and file, else "whole chapter">
+```
+
+---
+
+## 1. Who you are teaching
+
+Asim, a software engineering student at KFUPM. He learns this chapter **from scratch** from what you build, on a laptop and a phone, often the night before a quiz. He will not report bugs; he will just study. He is the only user.
+
+How he learns, and so how every slide works:
+- **Purpose before mechanism.** First the problem the idea solves, then how it works.
+- **Analogy before formalism.** A real-world picture, then the formal rule.
+- **Concrete numbers before variables.** Real bits, bytes, rows, microseconds, then the general formula.
+- **Layer by layer.** One idea per slide. Say where he is when a procedure has several steps.
+- **Socratic, but only where questions belong** (section 2). Teaching slides show and let him manipulate; they do not quiz.
+- **Never shorten teaching.** Give each concept the space it needs. A missing step is worse than a long slide. Clear beats short.
+
+## 2. Teaching rules (binding, from Asim)
+
+1. **Teaching slides carry models, never questions.** On any slide that is not a quick check, a `Practice ·` slide or the Finish slide: no `predict()`, no `typeCheck()`, no fill-in, no sort / tag / match / order quiz, no drill that only asks and marks. Instead build something he changes and watches respond:
+   - a live model with one or two controls and a visible consequence, plus one line saying what to look at;
+   - a story walkthrough that follows one concrete thing (a frame, a row, a request) where each step changes exactly one thing on the diagram;
+   - a "break it" model he pushes past the limit to see what fails and why;
+   - a side-by-side he toggles or scrubs;
+   - a build-it model whose result is computed and drawn as he builds (not marked right or wrong).
+   Vary the shapes. Step players are fine for procedures but must not be the only form in a section. The test for each one: after one minute with it, does he understand the mechanism better than from the paragraph alone? If not, cut it. A worked number is fine as the model's default state.
+2. **Questions live in three places only:** quick checks (`q/o/a/why/whyNot/hint` slides), drills on slides whose label `t` starts with `Practice ·` (placed at the end of their section), and the Practice pages (book questions, section 6). The test suite fails a chapter that calls `predict` or `typeCheck` on any other slide.
+3. **Build on the professor's own figures.** Exam questions come from the slides. Each model uses the slide figure for that idea: same layout and orientation, same labels, field names and symbols, same example values as the default state. Add interactivity on top of his figure; do not draw a different one. Render the slide page and compare your screenshot with it. Report which figure each model uses and every departure and why.
+4. **Follow the slides over the book.** Where they differ, teach the slide's version and add one muted line: `<p class="muted">The book writes this as ...; the slides use ..., which is what the exam follows.</p>`
+5. **Check the professor's slides for errors.** Wrong arithmetic, a mislabelled figure, a typo in a code or bit pattern, a wrong term. Teach the correct thing and flag it in one muted line on that slide (`<p class="muted">The slide labels this "Producer"; it is the consumer.</p>`). List every flag in your report.
+6. **Cover every concept, in the slides' order.** Nothing skipped or merged away. If a slide is an image, render it and look. Never guess a value, formula, symbol or bit pattern you cannot read: put it in your report instead.
+7. **One centerpiece per chapter** (or per module): a model built for this material that would make him say "oh, that's how it works". Usually on the hardest or most-examined idea.
+
+## 3. Voice
+
+- Plain human language, short sentences, talk to him as "you".
+- **No em dashes anywhere**: slide text, labels, tutor notes, code comments. Use commas, colons, periods.
+- No praise, no filler, no salesman tone, nothing that sounds generated.
+- `idea` is the concept, `ex` is the example; keep them separate, concept first. `key` is a one-line Remember takeaway.
+- **At most one `<mark>` per slide body**: the single fact to memorise. Bold key terms.
+- Keep the course's terms. If you add an example that is not from the slides, say so.
+
+## 4. What a chapter is on disk, and what you may edit
+
+New chapters keep content and config in one folder, `courses/<course>/<ch>/`:
+
+| File | Holds | Who writes it |
+|---|---|---|
+| `chapter.json` | id, num, short, title, file list, exports, tutor text | you (lead may pre-fill) |
+| `content.js` | `LESSON` and the slides `S` | you |
+| `widgets.js` (more as `widgets2.js`...) | models, drills, injected CSS, calculator ops `OPS` | you |
+| `tutor.js` | `NOTES` (one per hook) and `SCOPE` | you |
+| `questions.js` | `QB_INFO` and the book questions `QB` | you |
+| `ids.lock.json` | stable slide ids | **written by the build; never edit by hand** |
+
+A big chapter can split `content.js` into `parts/m1.js`, `parts/m2.js`... and list `"parts/m*.js"` in `files` (globs are allowed and sorted numerically). With module agents, each edits only its own `parts/mN.js`; prefix every top-level name with `mN_` because all files of a chapter share one scope.
+
+You may edit **only** your chapter folder (with a module split: only your module file). Do not touch `engine/`, `design/` (lesson.css, qbank.js, tutor2.js), `tools/`, `course.json`, other chapters, or tests other than new files of your own. If you need an engine change, stop and say what and why in your report. The lead session adds the chapter to `course.json` (`chapters` and `dirs`) before you start; without that the build refuses `--only <ch>`.
+
+`chapter.json` for a new chapter (content in the same folder, so `dirs` in course.json maps `"ch7": "ch7"`):
+```json
+{
+ "id": "ch7", "num": 7, "short": "Network layer", "title": "The Network Layer",
+ "files": ["content.js", "widgets.js", "tutor.js", "questions.js"],
+ "exports": {"notes": "NOTES", "ops": "OPS", "scope": "SCOPE"},
+ "tutor": {
+  "focus": "Chapter 7: The Network Layer (book chapter 7). The student is learning it from these slides for a quiz (multiple choice and short answers).",
+  "numbers": "every computed value (addresses, masks, ranges, delays) must come from the calc tool (ops ch7.*) when it is available. Never do arithmetic in your head.",
+  "calcTopics": "subnetting, address blocks, fragmentation"
+ }
+}
+```
+Rules the build enforces: chapter id lowercase letters and digits starting with a letter, no hyphen; `files` must exist; `exports` names are the variables your files define. No `legacy` or `legacyKey` for new chapters. Keep `calcTopics` under about 60 characters (section 5.5).
+
+## 5. The contract
+
+### 5.1 What your code can see
+The build wraps all your files, concatenated in `files` order, in one function: `U1.chapter('<ch>', meta, function(K){ ... })`. Inside it you have:
+- **Kit (local names):** `esc`, `plain`, `lead(ok,label,text)`, `capFirst`, `typeset(el)`, `stepPlayer(host,steps)`, `predict(host,o)`, `typeCheck(host,o)`, `use(name)`. `predict` and `typeCheck` are recorded; calling them from a teaching slide fails `test_course.py`.
+- **Pre-declared:** `LESSON={}`, `S=[]`, `AFTER={}`, `QB=[]`, `QB_INFO={}`. Fill them (`S.push(...)`, `Object.assign(AFTER,{...})`, or `var LESSON={...}`).
+- **The DOM** (`document`, `window`, `matchMedia`, `requestAnimationFrame`) for your widgets.
+- Your names are private to the chapter. Do not create globals (`window.x=`), do not call engine internals (`go`, `render`, `store`, `DB`), do not write to localStorage. Widgets keep no saved state.
+- `use(name)` returns the api of a system listed in `course.json` `"systems"` (folders `systems/<id>/`, see `PLATFORM-PLAN.md`). Only call it for a system the course already lists; `net-stp` gives none yet (it only adds the `ports` kind).
+- Motion: define `var MOTION=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)` and skip animation when false.
+
+### 5.2 LESSON
+```js
+var LESSON={name:'The Network Layer',
+  sections:['Start','IPv4 addresses','Subnetting', /* ... */ 'Mixed review'],
+  keyPoints:['short line, may use <mark>', '...'],   // shown on the Finish slide
+  reading:'Forouzan, TCP/IP Protocol Suite 6e, Chapter 7'};
+```
+`key` and `crumb` are ignored (the course sets them). Section 0 is Start; end with a Mixed review section when there are enough checks to interleave.
+
+### 5.3 Slides
+Every slide is an object in `S`. Fields the engine reads:
+
+| Field | Meaning |
+|---|---|
+| `id` | **Required for new chapters.** Stable id: lowercase letters, digits and hyphens (1 to 48 characters; the build enforces it), use single hyphens, unique in the chapter, e.g. `'subnet-mask-model'`. Saved progress is keyed by it. Never rename one after the chapter ships. Do not use `practice-s<N>` (reserved for the Practice launcher slides) or `finish`. |
+| `s` | section index into `LESSON.sections` (chapter-local) |
+| `t` | small label above the title. Checks: `'Check · <topic>'`. Drills: `'Practice · <name>'` (the middle dot is U+00B7, exactly as written). |
+| `h` | title |
+| `hero:true` | first slide only (section 0) |
+| `idea` | concept HTML ("The idea" card) |
+| `b` | extra HTML: tables, SVG, the host element for a model |
+| `ex` | example HTML (separate card, after `b`) |
+| `key` | one-line Remember takeaway |
+| `after` | name of a hook in `AFTER`, run after the slide renders, called with your own slide object |
+| `steps` | data for `stepPlayer` (`[{show:'html' or function(j), why:'html'}]`) |
+| `ar` | optional Arabic note `{h,t}`, only if Asim asks for bilingual notes |
+| `q`, `o`, `a`, `why`, `whyNot`, `hint` | quick check: question, 4 options, answer index, why it is right, `whyNot:{index:'reason'}` for **every** wrong option, a hint that does not give it away |
+| `finish:true` | last slide: `{id:'finish',s:<last>,t:'Finish',finish:true}` |
+
+Do not use `dg` (static templates); a chapter has nowhere to put them. Put SVG in `b`.
+
+Quick checks: one every 3 to 5 teaching slides, written like the course's real exams (traps: off-by-one, swapped conventions, true-but-irrelevant). Drills that generate fresh problems are good exam practice: put them on `Practice ·` slides at the end of their section, never mid-teaching.
+
+### 5.4 Hooks, models and CSS
+- `Object.assign(AFTER,{ch7_mask:function(s){maskModel(document.getElementById('ch7-mask'))}, ...})`. Give host ids and hook names a chapter prefix.
+- Step players that should show only the current step: add class `only-last` to the host.
+- SVG: classes `bx`, `ln`, `hl`, `lb`; text inherits the theme. Never hard-code colours. Use only `var(--accent) var(--good) var(--bad) var(--amber) var(--muted) var(--soft) var(--ink) var(--card) var(--line)`. viewBox width about 560 to 680, labels 13 to 15 px.
+- Existing classes you may use: `.box .box.hi .def .grid2 .grid3 .steps .tbl table.plain .dg .ctl .note .choice .in .ok-t .no-t .muted .lbl .chips .chip pre.code mark`.
+- New CSS: inject one `<style>` once from your widgets file (`if(!document.getElementById('ch7-css')){var st=document.createElement('style');st.id='ch7-css';st.textContent='...';document.head.appendChild(st)}`). **Every class you style starts with your chapter id (`ch7-...`)**; with modules, `ch7-mN-...`. The build fails a new chapter whose widget CSS shares a class with another chapter.
+- Phone first: works at 390 px with no sideways page overflow, touch targets at least 44 px; also at 1180 px. Wide SVGs either get a portrait variant or scroll sideways.
+- Let a model call your calculator op for its numbers (Ch4's frame model calls `LAN.frame`), so the model and the tutor can never disagree.
+
+### 5.5 Tutor data: NOTES, OPS, SCOPE
+In `tutor.js` (or your widgets file):
+```js
+var NOTES={ch7_mask:'Model built on slide 9 figure (IP address over the mask, network and host parts shaded). The student drags the prefix from /8 to /30; default /24 on 200.23.16.0 gives 256 addresses, 254 hosts.'};
+var SCOPE='the slides cover ...; one or two sentences listing every topic';
+```
+- **One `NOTES` sentence per hook:** what the interactive does, which slide figure it uses, and its correct values. Keep it in sync with what you build. A hook with no note is a build warning; treat it as an error.
+- **Calculator ops** for every computation in the chapter, so the tutor never does arithmetic:
+```js
+var OPS={};
+OPS.block=function(a){ /* validate, throw Error('Need an address like 200.23.16.0/24') on bad input */ return {first:..., last:..., count:...}};
+OPS.block.doc='{cidr} -> {first, last, count, hosts}. e.g. {cidr:"200.23.16.0/24"} -> first 200.23.16.0, last 200.23.16.255, count 256';
+OPS.block.examples=[{args:{cidr:'200.23.16.0/24'},out:{first:'200.23.16.0',last:'200.23.16.255',count:256}}];
+```
+  - `.doc` is what the tutor reads (through `calc` op `help`). Format: `{args} -> what it returns`, plus one worked example from the slides. Docs can be long; they are not in the tool description.
+  - `.examples` is **our convention, not read by the platform**: slide-sourced cases the verifier replays (section 7). Include at least the slide's own worked values.
+  - Ops take one object and return a plain object. Validate inputs and throw `Error` with a clear message. Op names are short and unique in the chapter; the tutor calls them `ch7.block` (bare `block` works inside the chapter).
+  - The tool description the tutor gets is built by the engine and must fit **1000 bytes UTF-8** (the sample tool limit; going over broke the real tutor once with `invalid_request`). It holds every chapter's title and `calcTopics`, so keep `calcTopics` short.
+
+### 5.6 Book questions (`questions.js`)
+```js
+var QB_INFO={title:'Book questions',chapter:'Chapter 7',skipped:'Left out: Q7-3 (IPv6 headers), which your slides do not teach.'};
+QB.push({id:'P7-4',sec:2,kind:'type',form:'Original: compute',src:'ours',prompt:'<p>...</p>',answers:['...'],norm:'num', ...});
+```
+Common fields: `id` (book number like `Q7-2`, `P7-4`; letters, digits and hyphens only; unique across the whole course), `sec` (chapter-local section), `kind`, `form` (`'Original: <type>'` or `'Converted: <type>'`, shown as a label), `src` (`'sol'` checked against an official solutions file, `'ours'` worked out here), `orig` (the book's exact wording, required on converted items), `prompt`, `why` (shown after answering), optional `imp`, `keyWhy`, `note`, `alt` (other accepted answers in words), `flag` (an error in the official solutions), `label`.
+
+| kind | Fields |
+|---|---|
+| `mcq` | `o:[...]`, `a` index, `whyNot:{index:'reason'}` for every wrong option |
+| `tf` | `st:[{t:'statement',a:true/false,why:'...'}]` |
+| `multi` | `o:[...]`, `a:[indexes]` (select all that apply) |
+| `fill` | `parts:[{label, sel:[options],a}]` (match), `{label,num,tol,unit,ph}` (number; `tol` is relative), `{label,ans:[...],norm,hints,ph}` (text) |
+| `type` | one answer: `answers:[...]` with `norm` (`'hex'`, `'bin'`, `'num'`, `'text'` default) or `num`/`tol`/`unit`; `hints:[{match:'regex',msg}]` for common wrong answers; `placeholder` |
+| `order` | `items:[...]` in the correct order (shuffled for display) |
+| `written` | `model` (HTML model answer), `points:[...]` (key points the tutor grades against; self-mark fallback without the tutor) |
+| `ports` | from the `net-stp` system (`systems/net-stp/`), only in courses that list it: spanning-tree builder (`graph`, `valid`) |
+
+Built-in kinds are the first seven. Other kinds come from systems: a book question may use one only if `course.json` lists the system that registers it (the build fails otherwise). Need a new kind? Do not add it to `design/qbank.js`; say so in your report, and the lead session adds it to a system.
+
+Conversion rules (Asim's): keep MCQ and true/false in their original form. Mix written questions: some stay `written`, others become tricky but unambiguous MCQ, complete-the-sentence, match, order, compute, or label/build. Label each `Original` or `Converted`, and give converted ones `orig`. Include a book question only if the slides give enough to answer it; list the rest in `QB_INFO.skipped` with the reason.
+
+**KEY by evidence.** `imp:1` marks a key question; it also appears on the section's "Practice from the book" slide. Mark one only with evidence and say it in `keyWhy` (shown on the card): `'Slide 12 worked example'`, `'Slide 20 figure'`, `'Midterm 2025 Q4'`. Evidence means a slide example or figure it matches, a calculation worked on the slides, or a past exam. Aim near a third of a section at most; fewer is fine. No evidence, no KEY.
+
+## 6. Practice pages: what the platform already does
+Do not build question UIs. `design/qbank.js` turns `QB` into the Practice side of the Learn | Practice switch: home with section cards, section pages with question cards, one question per page with a numbered strip, filters, mixed practice across chapters, and a "Practice from the book" launcher slide after every section that has questions. Your job is correct, well-converted items.
+
+## 7. Verification (all three, before you report)
+
+1. **Recompute every number independently.** Every value a slide, model default, quick check, drill, op or book answer shows. Write an independent implementation (Python) and compare: the slide's own values, parameter sweeps, edge cases, and each op's `.examples`. Drill generators: generate many problems and solve each independently. Report counts (e.g. "2468 checks, 0 bad").
+2. **Blind re-solve of every answer key by a second agent.** Export a blind packet: every quick check (`q`, `o`) and every book item with the key fields removed (`a`, `why`, `whyNot`, `hint`, `answers`, `num`, `tol`, `st` truth values, `model`, `points`, `alt`, `note`, `flag`; `order` items sorted alphabetically). `06-verify/export.js` does this for Ch3 and shows the pattern. A separate agent that has not seen your keys solves it from the slides and the book, then the two are compared. Every disagreement is settled against the slides, and every distractor that turns out defensible is rewritten. If you cannot spawn agents, hand the packet back with your report and say verification is pending.
+3. **Use every widget by hand.** A Playwright script per model at 390x844 and 1180x820: press every control, try edge and junk inputs, compare every number shown with your independent code, check nothing overflows or clips. Screenshots to `_build/shots/<ch>-*.png`, and **look at them** with the Read tool; compare each with the rendered slide figure it is built on. Fix what is cramped, clipped, overlapping or confusing. Headless Chromium does not render `backdrop-filter` at device scale 2; take glass screenshots at scale 1.
+
+## 8. Build and test (Windows, from `04-source/`, Python 3.11 + Playwright + Chromium, node)
+
+```
+python tools/build.py <course> --check                 # all checks, writes nothing
+python tools/build.py <course> --only <ch>             # -> _build/<course>/only-<ch>.html (also writes <ch>/ids.lock.json)
+python tools/build.py <course> --only <ch> --out _build/<ch>-mN.html   # module agents: own output path
+PYTHONIOENCODING=utf-8 python tests/test_ch3.py /C:/.../04-source/_build/<course>/only-<ch>.html
+```
+- The build must end with `built ...` and no `warning:` lines about your chapter (missing hook functions, missing notes, no Finish slide). Errors print as `BUILD FAILED:` with a plain reason.
+- `tests/test_ch3.py <path>` is a generic click-through of any single deck (390 and 1180, first control on every slide, no page errors, no sideways overflow). It must print `ERRORS []`. It was written for the old Ch3 decks; it should work on an `--only` build but has not been run on one yet, so check its slide count matches yours.
+- The lead then runs the full course: `python tools/build.py <course>`, `PYTHONIOENCODING=utf-8 python -P tests/test_course.py` (must print `ERRORS []`; it enforces the model rule and the 1000-byte tool limit, and reads chapters, counts and question ids from the built course, so pass the course id: `tests/test_course.py <course>`), `python -P tests/test_migrate.py <course>`, `python -P tests/run_legacy_on_course.py` (answers every book question in the course through the UI with its own key: this proves the UI accepts each key, not that the key is right).
+- Do not publish. The lead republishes after verification.
+
+## 9. Report (your final message, not a file)
+1. Slide count, sections, quick checks, book questions included / skipped (and why).
+2. Table: slide id and title, hook, kind of interactive (model / walkthrough / break-it / compare / build / step player / drill / none), professor figure it is built on, departures from that figure and why.
+3. Count of question-style interactives on teaching slides (must be 0).
+4. The centerpiece and why.
+5. Calculator ops with their docs; tool description bytes from the build report (`calc_desc_bytes`).
+6. KEY items with their evidence; KEY count per section.
+7. Errors found in the professor's slides and how each is flagged; anything unreadable.
+8. Verification: independent-check counts, blind re-solve result (or packet path if pending), widget test table (PASS/FAIL per hook), screenshots looked at.
+9. Final output of the build and of `test_ch3.py`.

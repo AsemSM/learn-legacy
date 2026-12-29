@@ -1,0 +1,6 @@
+{
+ "id": "net-stp",
+ "title": "Spanning tree (networks)",
+ "files": ["ports.js"],
+ "registers": {"kinds": ["ports"]}
+}

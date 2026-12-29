@@ -1,0 +1,1194 @@
+9.1 Transactions
+Transactions
+A transaction is a sequence of database operations that must be either completed or rejected as a whole. Partial execution of a transaction results in
+inconsistent or incorrect data.
+Ex: The debit-credit transaction transfers funds from one bank account to another. The first operation removes funds, say $100, from one account, and
+the second operation deposits $100 in another account. If the first operation succeeds but the second fails, $100 is mysteriously lost. The transaction
+must complete and save either both operations or neither operation.
+Saving complete transaction results in the database is called a commit. Rejecting an incomplete transaction is called a rollback. A rollback reverses
+the transaction and resets data to initial values. A variety of circumstances cause a rollback:
+The operating system detects a device failure. Ex: Magnetic disk fails during execution of a transaction, and transaction results cannot be written
+to the database.
+The database detects a conflict between concurrent transactions. Ex: Two airline customers attempt to reserve the same seat on a flight.
+The application program detects an unsuccessful database operation. Ex: In the debit-credit transaction, funds are removed from the debit
+account, but the credit account is deleted prior to deposit.
+When a failure occurs, the database is notified and rolls back the transaction. If the failure is temporary, such as intermittent network problems, the
+database attempts to restart the transaction. If the failure is persistent, such as a deleted bank account, the database 'kills' the transaction
+permanently.
+PARTICIPATION
+ACTIVITY
+9.1.1: Commit and rollback.
+@@9 p2
+Animation content:
+Static figure:
+Two diagrams appear, with captions transaction commits and transaction rolls back. Both diagrams show a transaction between two
+unnamed tables.
+The first diagram, transaction commits, appears as follows:
+The upper table has caption initial state. The table has columns AccountID, AccountName, and BalanceAmount, and three rows:
+A, Maria Rodriquez, 11980
+B, Sam Snead, 1000
+C Sam Snead, 2900
+Values 1000 and 2900 are highlighted.
+The transaction is a rectangle containing three actions:
+subtract $100 from account B
+add $100 to account C
+@@9 p3
+commit
+The commit action is highlighted.
+The lower table has caption final state. The table has the same columns as the upper table and three rows:
+A, Maria Rodriquez, 11980
+B, Sam Snead, 900
+C Sam Snead, 3000
+Values 900 and 3000 are highlighted.
+The second diagram, transaction rolls back, appears as follows:
+The upper table is the same as the upper table in the first diagram.
+The transaction is a rectangle containing three actions:
+subtract $100 from account B
+roll back
+add $100 to account C
+The roll back action is highlighted. The add action is struck out.
+The lower table has caption final state. The table has the same columns as the upper table and three rows:
+A, Maria Rodriquez, 11980
+B, Sam Snead, 1000
+C Sam Snead, 2900
+Values 1000 and 2900 are highlighted.
+Step 1: Initially, Sam Snead has $1,000 in account B and $2,900 in account C. The caption transaction commits appears. The upper table
+appears
+Step 2: The transaction changes balances and commits. Changes are saved in the database. The transaction and lower table appear. The
+subtract action and the value 900 in the lower table are highlighted. The add action and the value 3000 in the lower table are highlighted.
+Step 3: If the operating system, database, or application fails during transaction, the transaction must roll back. The caption transaction rolls
+@@9 p4
+PARTICIPATION
+ACTIVITY
+9.1.2: Transactions.
+back appears. The upper table appears.
+Step 4: The database updates account B, detects failure, and restores account B to the initial value $1,000. The transaction and lower table
+appear. The subtract action and the value 900 in the lower table are highlighted. The rollback action is highlighted and the value 900 is
+replaced by 1000.
+Step 5: After rollback, the transaction terminates. The final operation is not executed, so account C remains $2,900. The add action and the
+value 2900 in the lower table are highlighted.
+Animation captions:
+1. Initially, Sam Snead has $1,000 in account B and $2,900 in account C.
+2. The transaction changes balances and commits. Changes are saved in the database.
+3. If the operating system, database, or application fails during transaction, the transaction must roll back.
+4. The database updates account B, detects failure, and restores account B to the initial value $1,000.
+5. After rollback, the transaction terminates. The final operation is not executed, so account C remains $2,900.
+1) How many SQL statements must be in one transaction?
+Exactly one
+At least one
+At least two
+2) After a transaction commits, the transaction can be rolled back:
+Always
+Sometimes
+Never
+@@9 p5
+ACID properties
+All transactions must be atomic, consistent, isolated, and durable, commonly called the ACID properties:
+In an atomic transaction, either all or none of the operations are executed and applied to the database. Partial or incomplete results are rolled
+back, and the database returns to its state prior to execution of the transaction.
+In a consistent transaction, all rules governing data are valid when the transaction is committed. Completed transactions that violate any rules
+are rolled back.
+Consistency applies to both universal and business rules. Universal rules apply to all relational data. Ex: Primary keys must be unique and not
+NULL. Business rules are particular to a specific database or application. Ex: Funds must not be lost in a debit-credit transaction.
+An isolated transaction is processed without interference from other transactions. Isolated transactions behave as if each transaction were
+executed one at a time, or serially, when in fact the transactions are processed concurrently.
+Computers usually process multiple transactions concurrently. Multiple processors, or cores, in a single computer might work on multiple
+transactions in parallel. A single processor might switch to a new transaction while waiting for an active transaction to read or write data.
+Concurrent transactions that access the same data might conflict. Ex: One transaction sums all salaries while another increases all salaries by
+10%. If both transactions run concurrently, the sum might include some increased salaries but not others, and thus the sum might be invalid. To
+ensure transactions are isolated, databases must prevent conflicts between concurrent transactions.
+A durable transaction is permanently saved in the database once committed, regardless of system failures.
+System failures potentially cause the loss of transaction data after the transaction is committed. Ex: An application commits a transaction, the
+transaction data is written to blocks in memory, but hardware fails before the blocks are saved on magnetic disk. Because transaction results are
+lost, the transaction is not durable.
+3) After a rollback, the database restarts a transaction:
+Always
+Sometimes
+Never
+@@9 p6
+The ACID properties are supported in two database subsystems. The recovery system enforces atomic and durable transactions. The concurrency
+system enforces isolated transactions. Both the recovery and concurrency systems, along with other database components, support consistency.
+Table 9.1.1: Subsystem support for ACID properties.
+Atomic Consistent Isolated Durable
+Concurrency system supporting supporting primary none
+Recovery system primary supporting supporting primary
+PARTICIPATION
+ACTIVITY
+9.1.3: ACID properties.
+Each example violates an ACID property. Match the property with the violation.
+A transaction increases all employee salaries by 10%. Due to a system failure,
+increases for only half of the employees are written to the database.
+A transaction saves a row with a foreign key. The foreign key is not NULL and
+does not match any values of the corresponding primary key.
+Two transactions running in parallel reserve the same seat for different
+passengers.
+Isolated Atomic Consistent Durable
+@@9 p7
+A transaction withdraws $500 from account A and deposits $500 in account B.
+The withdrawal and deposit are written in the database, but due to a disk drive
+failure, the information is permanently lost.
+Isolation
+Concurrent transactions T and T can conflict in many ways. Common conflicts include dirty read, nonrepeatable read, and phantom read.
+In a dirty read, a transaction reads data that has been updated in a second, uncommitted transaction. A dirty read creates invalid results when the
+second transaction rolls back or makes additional updates to the data. Ex:
+1. T updates data X.
+2. T reads the updated value of X before T commits.
+3. T fails and is rolled back.
+Since T reads a value that is eventually rolled back, the result of T is invalid.
+In a nonrepeatable read, a transaction repeatedly reads changing data. Ex:
+1. T reads data X.
+2. T updates X.
+3. T rereads X.
+If T incorrectly assumes the value of X is stable, the result of T is invalid.
+In a phantom read, one transaction inserts or deletes a table row that another transaction is reading. Ex:
+1. T begins reading table rows.
+2. T inserts a new row into the table.
+3. T continues reading table rows.
+Since T sees or misses the new row, depending on precisely when T writes the row to the database, the result of T is unpredictable.
+1 2
+2
+1 2
+2
+1 1
+1
+2
+1
+1 1
+1
+2
+1
+1 2 1
+@@9 p8
+To ensure concurrent transactions are isolated, the concurrency system must prevent dirty reads, nonrepeatable reads, phantom reads, and other
+potential conflicts. Strict prevention of all conflicts, however, increases transaction duration and resource utilization. Most databases can be configured
+for relaxed enforcement, producing greater efficiency but occasional violations of isolation.
+PARTICIPATION
+ACTIVITY
+9.1.4: Dirty, nonrepeatable, and phantom reads.
+upgrade seat
+read seat class
+write ticket cost
+rollback
+commit
+upgrade seat
+read seat class
+write ticket cost
+commit
+read seat class
+assign boarding priority
+commit
+read first class seats
+reserve first class seat
+read economy seats
+write total seats
+commit
+commit
+dirty read nonrepeatable read
+phantom read
+Animation content:
+@@9 p9
+Static figure:
+Three examples of concurrent transactions appear, with captions dirty read, nonrepeatable read, and phantom read. The concurrent transactions
+are named T1 and T2.
+The dirty read example shows actions in the following sequence:
+T1: upgrade seat
+T2: read seat class
+T2: write ticket cost
+T1: rollback
+T2: commit
+The nonrepeatable read example shows actions in the following sequence:
+T2: read seat class
+T2: write ticket cost
+T1: upgrade seat
+T2: read seat class
+T2: assign boarding priority
+T1: commit
+T2: commit
+The phantom read example shows actions in the following sequence:
+T1: read first class seats
+T2: reserve first class seat
+T1: read economy seats
+T1: write total seats
+T1: commit
+T2: commit
+Step 1: After T1 upgrades the seat, T2 determines the ticket cost. However, the upgrade is rolled back, so the customer is overcharged. The dirty
+read example appears.
+Step 2: T2 writes the ticket cost based on an economy seat. T1 later upgrades the seat, so the passenger gets first class priority. Cost and priority
+@@9 p10
+PARTICIPATION
+ACTIVITY 9.1.5: Conflicting transactions.
+Match the conflict type with the corresponding transactions.
+T reads salaries of some Accounting department employees
+T transfers Maria Rodriguez from Accounting to Development
+T commits
+T reads salaries of remaining Accounting employees
+T computes and writes total salary of Accounting employees
+T commits
+T increases Sam Snead's salary by 20%
+T reads Sam Snead's salary
+T rolls back
+are inconsistent. The nonrepeatable read example appears.
+Step 3: T2 reserves a first class seat after T1 reads the first class seats, so T1 writes an incorrect seat total. The phantom read example appears.
+Animation captions:
+1. After T upgrades the seat, T determines the ticket cost. However, the upgrade is rolled back, so the customer is overcharged.
+2. T writes the ticket cost based on an economy seat. T later upgrades the seat, so the passenger gets first class priority. Cost and priority
+are inconsistent.
+3. T reserves a first class seat after T reads the first class seats, so T writes an incorrect seat total.
+Dirty read Nonrepeatable read Phantom read
+1
+2
+2
+1
+1
+1
+2
+1
+2
+@@9 p11
+T computes and writes Sam Snead's bonus based on his salary
+T commits
+T computes total salary for the entire company
+T increases Sam Snead's salary by 20%
+T commits
+T computes total salary by department
+T writes ( department total / company total ) for each department
+T commits
+External resources
+A transaction is a sequence of database operations. A transaction does not affect external resources, such as laptop computers, email systems, or
+files that are not managed by the database.
+An action is a sequence of software operations that affect the database or external resources. Because application software has limited control over
+external resources, an action may violate the ACID properties.
+Ex: An application executes an action that reserves a seat on a flight. The action commits the reservation in the database and then sends an email
+confirmation to the customer. If the internet fails, the customer does not receive the confirmation, and the database and email system have different
+information. The action is not consistent.
+Ex: Suppose the action sends the email confirmation to a message server. The message server repeatedly sends the email until the internet is
+available and the email system confirms receipt. In this scenario, the action is temporarily inconsistent but eventually consistent.
+PARTICIPATION
+ACTIVITY 9.1.6: Actions with external resources.
+1
+1
+1
+2
+2
+1
+1
+1
+reserve seat reserve seat
+Action 1 Action 2
+@@9 p12
+send confirmation message commit
+internet fails send confirmation message rollback
+no confirmation! confirmation!
+invalid
+Animation content:
+Static figure:
+Two diagrams appear, with captions Action 1 and Action 2. Both diagrams show a transaction and a computer monitor.
+The Action 1 diagram shows a transaction with three actions:
+Reserve seat
+Internet fails
+Send confirmation message
+Commit
+The internet fails action is highlighted.
+The computer monitor displays the message "no confirmation".
+The Action 2 diagram shows a transaction with three actions:
+Reserve seat
+Send confirmation message
+Rollback
+The rollback action is highlighted.
+@@9 p13
+Terminology
+In informal communications, transaction occasionally means an action that affects the database or external resources. In this material,
+transaction always refers to a sequence of database operations.
+PARTICIPATION
+ACTIVITY
+9.1.7: Actions with external resources.
+The computer monitor displays the message "invalid confirmation".
+Step 1: Action 1 reserves a seat, but the internet fails before a confirmation message is sent. Action 1 appears without the commit action and "no
+confirmation" message.
+Step 2: The database changes commit, but the confirmation is not delivered. The commit action and "no confirmation" message appear.
+Step 3: Action 2 reserves a seat, and the confirmation message is delivered. Action 2 appears without the rollback action. The message is
+"confirmation".
+Step 4: The database changes are rolled back. The seat is not reserved, so the confirmation is invalid. The rollback action appears. The message
+changes to "invalid confirmation".
+Animation captions:
+1. Action 1 reserves a seat, but the internet fails before a confirmation message is sent.
+2. The database changes commit, but the confirmation is not delivered.
+3. Action 2 reserves a seat, and the confirmation message is delivered.
+4. The database changes are rolled back. The seat is not reserved, so the confirmation is invalid.
+@@9 p14
+A bank stores checking account data in a database. The bank stores account owner data in a file on a different computer. An action creates a new
+owner in the file and assigns the owner to a checking account in the database.
+Exploring further:
+Historical perspective on transaction management
+The classic reference book on transaction management, by Jim Gray
+CHALLENGE
+ACTIVITY
+9.1.1: Transactions.
+1) The action is always atomic.
+True
+False
+2) The action is always consistent.
+True
+False
+3) The action is always isolated.
+True
+False
+4) The action is always durable.
+True
+False
+@@9 p15
+2
+Start
+Select the ACID property violated in each example.
+(a) A transaction updates all accounts with a BalanceAmount of NULL to 0. The updates are
+written in the database, but due to a drive failure, the information is permanently lost.
+(b) A transaction updates an account with a foreign key. The foreign key does not match any
+values of the corresponding primary key and is not NULL.
+(c) A transaction removes expired subscriptions. Removes for only half of the subscriptions
+are written to the database due to a system failure.
+(d) Transaction 1 slowly updates account A's balance by a complex algorithm that reads the
+balance. Transaction 2 quickly withdraws 5 from account A's balance. Transaction 2 starts
+before 1 finishes.
+Pick
+Pick
+Pick
+Pick
+1
+@@9 p16
+9.2 Schedules
+Schedules
+Often, a database interleaves operations of multiple transactions, in order to utilize computer resources efficiently. A transaction schedule is a
+sequential order of operations in multiple transactions.
+Schedules must preserve the original order of operations within each transaction, as the order within a transaction may affect the result. Operations in
+different transactions conflict when the order of the operations may affect the result. Two operations in different transactions conflict when:
+Both operations write the same data.
+One operation reads and another writes the same data.
+Two read operations in different transactions never conflict, since the order of reads does not affect the result.
+Equivalent schedules contain the same transactions with all conflicting operations in the same order. Conflicting schedules contain the same
+transactions with some conflicting operations in different order. Equivalent schedules always have the same result. Conflicting schedules can
+potentially have different results.
+PARTICIPATION
+ACTIVITY 9.2.1: Equivalent and conflicting schedules.
+read X
+Z = X / 3
+write Z
+Conflicting Schedule Schedule Equivalent Schedule
+read Y read X
+X = Y + 2
+write X Z = X / 3
+read X
+read Y
+@@9 p17
+read Y
+X = Y + 2
+write X
+commit
+commit Z = X / 3 read Y
+write Z
+commit
+commit
+read X
+X = Y + 2
+write X
+write Z
+commit
+commit
+Animation content:
+Static figure:
+Three transaction schedules appear, with captions conflicting schedule, schedule, and equivalent schedule. Each schedule shows two concurrent
+transactions, named T1 and T2. Individual actions of these transactions appear sequentially.
+The schedule shows actions in the following sequence:
+T1: read X (highlighted)
+T1: Z = X / 3
+T1: write Z
+T1: commit
+T2: read Y (highlighted)
+T2: X = Y + 2
+T2: write X (highlighted)
+T2: commit
+The conflicting schedule shows actions in the following sequence:
+T2: read Y
+T2: X = Y + 2
+T2: write X (highlighted)
+T1: read X (highlighted)
+T1: Z = X / 3
+T1: write Z
+T1: commit
+@@9 p18
+T2: commit
+The equivalent schedule shows actions in the following sequence:
+T2: read Y (highlighted)
+T1: read X (highlighted)
+T1: Z = X / 3
+T1: write Z
+T1: commit
+T2: X = Y + 2
+T2: write X
+T2: commit
+Step 1: The schedule has transactions T1 and T2, each with a sequence of operations. The schedule appears without action highlights.
+Step 2: Operations read X and write X conflict because the order of the read and write operations affects the final outcome. In schedule, actions
+T1: read X and T2: read Y are highlighted.
+Step 3: In a conflicting schedule, conflicting operations are in a different order. The final value of Z may be different in the conflicting schedule. The
+conflicting schedule appears with highlighted actions.
+Step 4: Operations read X and read Y do not conflict. In schedule, the two read actions are highlighted and the highlight for T2: write X disappears.
+Step 5: In an equivalent schedule, non-conflicting operations may be in a different order, but conflicting operations are in the same order. The final
+value of Z is the same. The equivalent schedule appears with highlights. In schedule, the highlight for T2: write X reappears.
+Animation captions:
+1. The schedule has transactions T and T , each with a sequence of operations.
+2. Operations read X and write X conflict because the order of the read and write operations affects the final outcome.
+3. In a conflicting schedule, conflicting operations are in a different order. The final value of Z may be different in the conflicting schedule.
+4. Operations read X and read Y do not conflict.
+@@9 p19
+PARTICIPATION
+ACTIVITY
+9.2.2: Equivalent and conflicting schedules.
+Refer to the schedules in the above animation. Use the initial values below for each question:
+X Y Z
+9 4 0
+5. In an equivalent schedule, non-conflicting operations may be in a different order, but conflicting operations are in the same order. The final
+value of Z is the same.
+1) After Schedule executes, what is the value of Z?
+2) After Equivalent Schedule executes, what is the value of Z?
+3) After Conflicting Schedule executes, what is the value of Z?
+@@9 p20
+Schedules and concurrency
+A serial schedule is a schedule in which transactions are executed one at a time. Serial schedules have no concurrent transactions. Every transaction
+begins, executes, and commits or rolls back before the next transaction begins. All transactions in a serial schedule are isolated.
+Any schedule that is equivalent to a serial schedule is a serializable schedule. A serializable schedule can be transformed into a serial schedule by
+switching the relative order of reads in different transactions. The order of all operations within a single transaction, and reads and writes of the same
+data in different transactions, cannot be changed.
+Serializable schedules generate the same result as the equivalent serial schedule. Therefore, concurrent transactions in a serializable schedule are
+isolated.
+PARTICIPATION
+ACTIVITY
+9.2.3: Serial and serializable schedules.
+4) The __________ Schedule has the same result as Schedule.
+5) The ___________ Schedule has a different result than Schedule.
+read X read Y
+Serial Schedule Serializable Schedule
+@@9 p21
+X = Y + 2
+write X
+read X
+Z = X / 3
+write Z
+commit
+commit
+read Y
+X = Y + 2
+write X
+Z = X / 3
+write Z
+commit
+commit
+read X
+write X
+Animation content:
+Static figure:
+Two transaction schedules appear, with captions serial schedule and serializable schedule. Each schedule shows two concurrent transactions,
+named T1 and T2. Individual actions of these transactions appear sequentially.
+The serial schedule shows actions in the following sequence:
+T1: read X (highlighted)
+T1: Z = X / 3
+T1: write Z
+T1: commit
+T2: read Y
+T2: X = Y + 2
+T2: write X
+T2: commit
+The serializable schedule shows actions in the following sequence:
+T2: read Y
+T1: read X (highlighted)
+T1: Z = X / 3
+T2: X = Y + 2
+T2: write X (highlighted)
+@@9 p22
+PARTICIPATION
+ACTIVITY
+9.2.4: Serial and serializable schedules.
+Match the schedule type to the example schedule.
+T T
+read X
+Y = X + 4
+T2: commit
+T1: write Z
+T1: commit
+Step 1: Serial schedules have no concurrent transactions. The T1 transaction commits before T2 starts. The serial schedule appears.
+Step 2: The serial schedule is transformed to a new schedule by changing the order of non-conflicting operations. The serial schedule is
+duplicated. In the duplicate, actions move to the serializable schedule sequence. The first action and last two actions are highlighted.
+Step 3: The relative order of all conflicting operations (read X and write X) is unchanged. The new schedule is equivalent to the serial schedule. In
+the duplicate, the serializable schedule caption appears and highlights revert to the static figure.
+Animation captions:
+1. Serial schedules have no concurrent transactions. The T transaction commits before T starts.
+2. The serial schedule is transformed to a new schedule by changing the order of non-conflicting operations.
+3. The relative order of all conflicting operations (read X and write X) is unchanged. The new schedule is equivalent to the serial schedule.
+Serializable schedule Serial schedule Non-serializable schedule
+1 2
+@@9 p23
+write Y
+commit
+read X
+X = X / 8
+write X
+commit
+T T
+read X
+Y = X + 4
+read X
+X = X / 8
+write X
+write Y
+commit
+commit
+T T
+read X
+X = X + 4
+read X
+X = X / 8
+write X
+write X
+commit
+commit
+Isolation levels
+1 2
+1 2
+@@9 p24
+Relational databases allow database administrators and application programmers to specify strict or relaxed levels of isolation for each transaction.
+The SQL standard defines four isolation levels:
+1. SERIALIZABLE transactions run in a serializable schedule with concurrent transactions. Isolation is guaranteed.
+2. REPEATABLE READ transactions read only committed data. After the transaction reads data, other transactions cannot update the data.
+REPEATABLE READ prevents most types of isolation violations but allows phantom reads.
+3. READ COMMITTED transactions read only committed data. After the transaction reads data, other transactions can update the data. READ
+COMMITTED allows nonrepeatable and phantom reads.
+4. READ UNCOMMITTED transactions read uncommitted data. READ UNCOMMITTED processes concurrent transactions efficiently but allows a
+broad range of isolation violations, including dirty, nonrepeatable, and phantom reads.
+Each successive level enables faster processing of concurrent transactions but allows more types of isolation violations. All four levels are supported
+by most relational databases, but implementation details vary.
+Table 9.2.1: Isolation levels.
+Phantom read Nonrepeatable read Dirty read
+SERIALIZABLE Not allowed Not allowed Not allowed
+REPEATABLE READ Allowed Not allowed Not allowed
+READ COMMITTED Allowed Allowed Not allowed
+READ UNCOMMITTED Allowed Allowed Allowed
+PARTICIPATION
+ACTIVITY 9.2.5: Isolation levels.
+@@9 p25
+Schedules and recovery
+Serializable schedules affect the concurrency system, which supports isolated transactions. Three additional schedule types affect the recovery
+system, which supports atomic and durable transactions:
+In a nonrecoverable schedule, one or more transactions cannot be rolled back.
+In a cascading schedule, rollback of one transaction forces rollback of other transactions.
+In a strict schedule, rollback of one transaction never forces rollback of other transactions.
+In nonrecoverable and cascading schedules, a transaction accesses data written by another uncommitted transaction. In a strict schedule, a
+transaction cannot access data written by uncommitted transactions.
+Since rollback is necessary for atomic and durable transactions, nonrecoverable schedules may violate the ACID properties. Therefore, most relational
+databases detect and prevent nonrecoverable schedules. Cascading schedules do not violate the ACID properties, but cascading rollbacks affect
+multiple transactions and degrade database performance. Therefore, many databases do not allow cascading schedules.
+1) A SERIALIZABLE transaction can run concurrently with a READ
+COMMITTED transaction.
+True
+False
+2) When two READ UNCOMMITTED transactions run concurrently, the
+result may vary.
+True
+False
+3) Transactions A and B are both SERIALIZABLE, and A always starts
+before B. The result may vary.
+True
+False
+@@9 p26
+Most databases allow strict schedules only, which simplifies the recovery system and improves database efficiency.
+PARTICIPATION
+ACTIVITY 9.2.6: Nonrecoverable, cascading, and strict schedules.
+Nonrecoverable Schedule
+read X
+commit
+write X
+rollback
+write X
+read X
+must rollback
+Cascading Schedule
+rollback
+write X
+read X
+commit
+Strict Schedule
+rollback
+Animation content:
+Static figure:
+Three transaction schedules appear, with captions nonrecoverable schedule, cascading schedule, and strict schedule. Each schedule shows two
+concurrent transactions, named T1 and T2. Individual actions of these transactions appear sequentially.
+The nonrecoverable schedule shows actions in the following sequence:
+T1: write X
+T2: read X
+T2: commit
+T1: rollback (highlighted and struck out)
+@@9 p27
+PARTICIPATION
+ACTIVITY 9.2.7: Schedules and recovery.
+Match the schedule type to the description.
+The cascading schedule shows actions in the following sequence:
+T1: write X
+T2: read X
+T2: rollback
+T1: must rollback (highlighted and italicized)
+The strict schedule shows actions in the following sequence:
+T1: write X
+T1: commit
+T2: read X
+T2: rollback (highlighted)
+Step 1: Rolling back T1 would change data that T2 has read. Since T2 has committed, T1 cannot roll back. The nonrecoverable schedule appears.
+Step 2: Rolling back T1 changes data read by T2. T2 must also rollback. The cascading schedule appears.
+Step 3: T2 reads after T1 commits. Rollback of T2 does not cascade to T1. The strict schedule appears.
+Animation captions:
+1. Rolling back T would change data that T has read. Since T has committed, T cannot roll back.
+2. Rolling back T changes data read by T . T must also rollback.
+3. T reads after T commits. Rollback of T does not cascade to T .
+@@9 p28
+Transaction A writes data and rolls back before transaction B reads the data.
+Transaction A writes data. Transaction B reads the data and commits before
+transaction A commits.
+Transaction A writes data. Transaction B reads the data. Transaction A rolls back
+before B commits.
+CHALLENGE
+ACTIVITY 9.2.1: Schedules.
+Cascading Nonrecoverable Strict
+Start
+Enter the value of Z after each schedule executes. Initial values: X = 2, Y = 8, Z = 0.
+Schedule A
+read Y
+X = Y + 4
+write X
+read X
+Schedule B
+read X
+Z = X * 2
+write Z
+commit
+read Y
+Schedule C
+read Y read X
+Z = X * 2
+X = Y + 4 write Z
+commit
+@@9 p29
+Z = X * 2
+write Z
+commit commit
+X = Y + 4
+write X
+commit
+write X
+commit
+Z = Z = Z =
+A and B are
+A and C are
+B and C are
+schedules.
+schedules.
+schedules.
+Ex: 5
+Pick
+Pick
+Pick
+Check Try again
+9.3 Concurrency
+Locking
+The concurrency system is a database component that manages concurrent transactions. The concurrency system implements isolation levels while
+attempting to optimize overall database performance. Tradeoffs between isolation levels and performance are complex, and many techniques have
+been implemented in concurrency systems. The most common technique is locking.
+A lock is permission for one transaction to read or write data. Concurrent transactions are prevented from reading or writing the same data. A
+transaction takes locks when the transaction needs to read or write data. A transaction releases locks when the transaction is committed or no longer
+needs the locked data.
+A shared lock allows a transaction to read, but not write, data. An exclusive lock allows a transaction to read and write data. Concurrent transactions
+can hold shared locks on the same data. When one transaction holds an exclusive lock, however, no concurrent transaction can take a shared or
+1
+@@9 p30
+exclusive lock on the same data.
+Lock scope is the collection of data reserved by a lock. Lock scope is often a single row, allowing other transactions to access other rows in the same
+table. If a transaction needs access to multiple rows, lock scope might be a block or the entire table. Since transactions also read and write indexes,
+lock scope might be an index entry, index block, or entire index.
+The concurrency system monitors active transactions, determines when locks are needed, and issues requests to grant and release locks. Requests
+are sent to the lock manager, a component of the concurrency system that tracks, grants, and releases locks.
+By requesting shared and exclusive locks as needed, the concurrency system implements the isolation level specified for each transaction. By
+minimizing lock scope and duration, the concurrency system reduces the duration of transactions that are waiting for locked data.
+PARTICIPATION
+ACTIVITY
+9.3.1: Shared and exclusive locking.
+140 Aer Lingus 10:30 DUB Boeing 737
+552 Lufthansa 18:00 MSN MD 111
+626 United Airlines 6:00 ATL Airbus 321
+698 Air India 3:15 MSN Boeing 747
+702 American Airlines 5:05 MSN Airbus 323
+799 Air China 3:20 LAX Boeing 777
+803 British Airways 13:50 ATL Airbus 323
+1001 Southwest Airlines 5:05 SJC Airbus 323
+107 Air China 3:20 ATL Boeing 787
+1154 American Airlines 13:50 ORD MD 111
+1222 Delta Airlines 8:25 LAX Boeing 747
+blocks
+SELECT AirlineName
+FROM Flight
+WHERE FlightNumber = 702;
+SELECT AirportCode
+FROM Flight
+WHERE FlightNumber = 702;
+971 Air India 19:35 SEA Boeing 747 
+UPDATE Flight
+SET AirlineName = 'Lufthansa'
+WHERE FlightNumber = 107; SELECT AirportCode
+FROM Flight
+WHERE FlightNumber = 107;
+row locks
+UPDATE Flight
+SET AirlineName = 'Lufthansa'
+block locks
+shared locks exclusive locks
+@@9 p31
+WHERE FlightNumber = 803; SELECT AirportCode
+FROM Flight
+WHERE FlightNumber = 1222
+Animation content:
+Static figure:
+Three transaction schedules appear.
+The first schedule has caption row lock and actions in the following sequence:
+T1: SELECT AirlineName FROM Flight WHERE FlightNumber = 702;
+T2: SELECT AirportCode FROM Flight WHERE FlightNumber = 702;
+The second schedule has caption row lock and actions in the following sequence:
+T1: UPDATE Flight SET AirlineName = 'Lufthansa' WHERE FlightNumber = 107;
+T2: SELECT AirportCode FROM Flight WHERE FlightNumber = 107;
+The last action in this schedule is struck out.
+The third schedule has caption block lock and actions in the following sequence:
+T1: UPDATE Flight SET AirlineName = 'Lufthansa' WHERE FlightNumber = 803;
+T2: SELECT AirportCode FROM Flight WHERE FlightNumber = 1222;
+The last action in this schedule is struck out.
+Three blocks of data appear, with columns flight number, airline name, departure time, airport code, and aircraft type. Each block has four rows of
+data. Rows are sorted on airport code. Highlights indicate a shared lock on one row and exclusive locks on another row and one block.
+Step 1: The concurrent transactions T1 and T2 can take a shared lock on the same row. The shared lock allows the transactions to read the row
+with FlightNumber 702. The first schedule appears. The fourth row of the second block takes a shared lock:
+702, American Airlines, 5:05, MSN, Airbus 323
+@@9 p32
+PARTICIPATION
+ACTIVITY 9.3.2: Locking.
+Step 2: If T1 takes an exclusive lock on the row with FlightNumber 107, T2 cannot access the row until the lock is released. The second schedule
+appears. The second row of the second block takes an exclusive lock:
+107, Air China, 3:30, AT, Boeing 787
+The T2 SELECT action, which attempts to read flight number 107, is struck out.
+Step 3: If T1 takes an exclusive lock on a block, T2 cannot access any row in the block until the lock is released. The third schedule appears. The
+third block contains the following rows:
+803, British Airways, 13:50, ATL, Airbus 323
+1222, Delta Airlines, 8:25, LAX, Boeing 747
+The third block takes an exclusive lock. The T2 SELECT action, which attempts to read fight number 1222, is struck out.
+Animation captions:
+1. The concurrent transactions T and T can take a shared lock on the same row. The shared lock allows the transactions to read the row
+with FlightNumber 702.
+2. If T takes an exclusive lock on the row with FlightNumber 107, T cannot access the row until the lock is released.
+3. If T takes an exclusive lock on a block, T cannot access any row in the block until the lock is released.
+1) Several transactions can hold concurrent shared locks on the same
+row.
+True
+False
+@@9 p33
+Two-phase locking
+When a transaction's isolation level is set to SERIALIZABLE, a transaction is fully isolated from other transactions. Two-phase locking is a specific
+locking technique that ensures serializable transactions. Three variations of two-phase locking are common in relational databases:
+Basic two-phase locking has expand and contract phases for each transaction, also known as grow and shrink phases. In the expand phase, the
+transaction can take, but not release, locks. In the contract phase, the transaction can release, but not take, locks.
+Strict two-phase locking holds all exclusive locks until the transaction commits or rolls back. The expand phase is the same as in basic twophase locking, but the contract phase releases only shared locks.
+2) Several transactions can hold concurrent exclusive locks on the same
+row.
+True
+False
+3) One transaction can hold an exclusive lock while other transactions
+hold shared locks on the same row.
+True
+False
+4) Several transactions can hold concurrent exclusive locks on the same
+block, as long as the transactions access different rows in the block.
+True
+False
+5) When a transaction takes a shared lock on a block, other transactions
+may be delayed.
+True
+False
+@@9 p34
+Rigorous two-phase locking holds both shared and exclusive locks until the transaction commits or rolls back. In effect, rigorous two-phase
+locking has no contract phase.
+All three variations prevent conflicts and ensure serializable transactions. Strict and rigorous also prevent cascading rollbacks while basic does not.
+Rigorous is easier to implement than strict, but less efficient, since rigorous holds shared locks longer.
+Concurrency systems in most relational databases implement strict two-phase locking.
+PARTICIPATION
+ACTIVITY
+9.3.3: Strict two-phase locking.
+write X
+read X
+rollback
+must rollback
+Cascading Schedule
+write X
+read X
+rollback
+Strict Two-Phase Locking
+hold exclusive lock
+wait for lock release
+continues
+Animation content:
+@@9 p35
+Static figure:
+Two transaction schedules appear.
+The first schedule has caption cascading schedule and actions in the following sequence:
+T1: write X
+T2: read X
+T1: rollback
+T2: must rollback (highlighted and italicized)
+The second schedule has caption strict two-phase locking and actions in the following sequence:
+T1: write X
+T1: rollback
+T2: read X
+T2: continues (highlighted and italicized)
+An arrow, with caption hold exclusive lock, extends from the write X action to the rollback action. An arrow, with caption wait for lock release,
+extends from the rollback action to the continues action.
+Step 1: Rollback of T1 forces rollback of T2, so the schedule is cascading. The cascading schedule appears.
+Step 2: With strict two-phase locking, exclusive locks are not released during the contract phase. The exclusive lock is held until T1 rolls back. The
+strict two-phase locking schedule appears, with actions in the same sequence as the cascading schedule. An arrow, with caption hold exclusive
+lock, appears. The arrow extends from the write X action to the rollback action.
+Step 3: T2 read must wait until the exclusive lock is released. The strict two-phase locking actions change to:
+T1: write X
+T1: rollback
+T2: read X
+An arrow, with caption wait for lock release, appears. The arrow extends from the rollback action to the read X action.
+Step 4: Rollback of T1 does not cascade to T2. The T2: continues action is added to the end of the strict two-phase locking schedule.
+Animation captions:
+@@9 p36
+PARTICIPATION
+ACTIVITY 9.3.4: Two-phase locking.
+1. Rollback of T forces rollback of T , so the schedule is cascading.
+2. With strict two-phase locking, exclusive locks are not released during the contract phase. The exclusive lock is held until T rolls back.
+3. T read must wait until the exclusive lock is released.
+4. Rollback of T does not cascade to T .
+1) Which two-phase locking technique results in the longest wait times
+for concurrent transactions?
+Basic
+Strict
+Rigorous
+2) Which two-phase locking technique has, in effect, just one phase?
+Basic
+Strict
+Rigorous
+3) A database uses basic two-phase locking. Transaction A takes an
+exclusive lock on X. Transaction B requests a shared lock on X. When
+is the shared lock granted?
+During the contract phase of A
+Immediately, when B requests the shared lock
+After A commits or rolls back
+@@9 p37
+Deadlock
+Deadlock is a state in which a group of transactions are frozen. In a deadlock, all transactions request access to data that is locked by another
+transaction in the group. None of the transactions can proceed. Ex:
+1. T takes an exclusive lock on X.
+2. T takes an exclusive lock on Y.
+3. T requests a shared lock on Y.
+4. T requests a shared lock on X.
+T waits for T to release the lock on Y. T waits for T to release the lock on X. The transactions are deadlocked.
+A dependent transaction is waiting for data locked by another transaction. A cycle of dependent transactions indicates deadlock has occurred. Ex: T
+depends on T , which depends on T , which depends on T . The transactions are deadlocked.
+Concurrency systems manage deadlock with a variety of techniques:
+Aggressive locking. Each transaction requests all locks when the transaction starts. If all locks are granted, the transaction runs to completion. If
+not, the transaction waits until other transactions release locks. Either way, the transaction cannot participate in a deadlock.
+Data ordering. All data needed by concurrent transactions is ordered, and each transaction takes locks in order. Taking locks in order prevents
+deadlock. Ex: The sequence above is modified so that locks on X precede locks on Y:
+1. T takes an exclusive lock on X.
+2. T requests a shared lock on X.
+3. T takes a shared lock on Y.
+4) A database uses strict two-phase locking. Transaction A takes an
+exclusive lock on X. Transaction B requests a shared lock on X. When
+is the shared lock granted?
+During the contract phase of A
+Immediately, when B requests the shared lock
+After A commits or rolls back
+1
+2
+1
+2
+1 2 2 1
+1
+2 3 1
+1
+2
+1
+@@9 p38
+4. T takes an exclusive lock on Y.
+Request 2 waits for T to release the exclusive lock on X. T proceeds and eventually releases the lock on X. Now request 2 is granted and T
+proceeds.
+Timeout. When waiting time for a lock exceeds a fixed period, the transaction requesting the lock rolls back. Alternatively, the concurrency
+system compares transaction start times and rolls back the later transaction. The timeout period is set by the database or configured by the
+database administrator.
+Cycle detection. The concurrency system periodically checks for cycles of dependent transactions. When a cycle is detected, the concurrency
+system selects and rolls back the 'cheapest' transaction. The cheapest transaction might, for example, have the fewest rows locked or most
+recent start time. The rollback breaks the deadlock.
+PARTICIPATION
+ACTIVITY 9.3.5: Cycle of dependent transactions.
+2
+1 1 2
+read X
+read Y
+read Z
+write Y
+write Z
+write X
+read X
+read Y
+read Z
+Y = X + 2
+write Y
+Z = Y / 100
+write Z
+X = Z x 89
+write X
+commit
+commit
+commit
+shared locks
+exclusive locks
+- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - deadlock
+@@9 p39
+Animation content:
+Static figure:
+A schedule has three transactions and actions in the following sequence:
+T1: read X
+T2: read Y
+T3: read Z
+T1: Y = X + 2
+T1: write Y
+T2: Z = Y / 100
+T2: write Z
+T3: X = Z x 89
+T3: write X
+T1: commit
+T2: commit
+T3: commit
+The three read actions have caption shared locks. The three write actions have caption exclusive locks. A dashed line above the commit actions
+has caption deadlock. Arrows indicate each exclusive lock blocks another transaction:
+T1: write Y blocks T2
+T2: write Z blocks T3
+T3: write X blocks T1
+Step 1: The schedule has three transactions that read and write X, Y, and Z. The schedule appears.
+Step 2: Transactions first take shared locks when reading, then request exclusive locks when writing. The read actions are labeled shared locks.
+The write actions are labeled exclusive locks.
+Step 3: Since T2 has a shared lock on Y, the T1 exclusive lock request for Y waits for T2 to commit and release the shared lock. An arrow appears,
+indicating T1: write Y blocks T2.
+Step 4: Similarly, T2 waits for T3 to release the shared lock on Z, and T3 waits for T1 to release the shared lock on X. Two more arrows appear,
+@@9 p40
+PARTICIPATION
+ACTIVITY
+9.3.6: Deadlock.
+indicating T2: write Z blocks T3 and T3: write X blocks T1.
+Step 5: The dependency cycle causes deadlock. A dashed line appears above the commit actions, with caption deadlock.
+Animation captions:
+1. The schedule has three transactions that read and write X, Y, and Z.
+2. Transactions first take shared locks when reading, then request exclusive locks when writing.
+3. Since T has a shared lock on Y, the T exclusive lock request for Y waits for T to commit and release the shared lock.
+4. Similarly, T waits for T to release the shared lock on Z, and T waits for T to release the shared lock on X.
+5. The dependency cycle causes deadlock.
+1) Refer to the above animation. How many transactions must roll back
+to break the deadlock?
+One
+Two
+Three
+2) Whenever deadlock occurs, a cycle of dependent transactions always
+exists.
+True
+False
+@@9 p41
+Snapshot isolation
+Exclusive locks prevent concurrent transactions from accessing data and therefore increase transaction duration. For this reason, many databases
+support alternative concurrency techniques. Optimistic techniques execute concurrent transactions without locks and, instead, detect and resolve
+conflicts when transactions commit. Optimistic techniques are effective when conflicts are infrequent, as in analytic applications with many reads and
+few updates.
+One leading optimistic technique is snapshot isolation. Snapshot isolation creates a private copy of all data accessed by a transaction, called a
+snapshot, as follows:
+1. Create a snapshot when the transaction starts.
+2. Apply updates to the snapshot rather than the database.
+3. Prior to commit, check for conflicts. A conflict occurs when concurrent transactions write the same data. Reads do not cause conflicts.
+4. If no conflict is detected, write snapshot updates to the database (commit).
+3) Deadlock can occur in a serializable schedule.
+True
+False
+4) A transaction with isolation level SERIALIZABLE can participate in a
+deadlock.
+True
+False
+5) Which deadlock management technique delays the fewest possible
+transactions?
+Aggressive locking
+Data ordering
+Timeout
+Cycle detection
+@@9 p42
+5. If a conflict is detected, discard the snapshot and restart the transaction (roll back).
+Since snapshot isolation does not take locks, transactions never wait. However, transactions occasionally restart after all operations are processed.
+Two-phase locking is the most common concurrency technique, implemented in most relational databases. Snapshot isolation is a widely used
+alternative, available in Oracle and SQL Server.
+PARTICIPATION
+ACTIVITY 9.3.7: Snapshot isolation vs. two-phase locking.
+read X
+read Y
+Y = X + 2
+Z = Y / 100
+write Y
+write Z
+commit
+commit
+read X
+read Y
+Y = X + 2
+Z = Y / 100
+write Y
+write Z
+commit
+commit
+take
+snapshots
+no conflict
+detected
+Snapshot Isolation Two-Phase Locking
+ waits for 
+read Y
+write Y
+neither transaction waits
+Animation content:
+Static figure:
+Two schedules appear, with captions snapshot isolation and two-phase locking. Both schedules have the same sequence of actions:
+T1: read X
+T2: read Y
+@@9 p43
+T1: Y = X + 2
+T2: Z = Y / 100
+T1: write X
+T2: write Z
+T1: commit
+T2: commit
+The snapshot isolation schedule has caption neither transaction waits. The read actions have caption take snapshots. The commit actions have
+caption no conflict detected.
+The two-phase locking schedule has caption T1 waits for T2. An arrow indicates T1: write X blocks T2.
+Step 1: Under snapshot isolation, the transactions take snapshots and process in parallel. The snapshot isolation schedule appears. The take
+snapshots caption appears.
+Step 2: Since the transactions write different data, no conflict is detected. Both transactions commit. The write actions are highlighted. The no
+conflict detected caption appears.
+Step 3: Under snapshot isolation, neither transaction waits. The caption neither transaction waits appears.
+Step 4: Under two-phase locking, T1 waits for T2 to commit and release the shared lock on Y. The two-phase locking schedule, caption, and arrow
+appear.
+Animation captions:
+1. Under snapshot isolation, the transactions take snapshots and process in parallel.
+2. Since the transactions write different data, no conflict is detected. Both transactions commit.
+3. Under snapshot isolation, neither transaction waits.
+4. Under two-phase locking, T waits for T to commit and release the shared lock on Y.
+@@9 p44
+When isolation level is set to SERIALIZABLE, two-phase locking ensures serializable schedules. Snapshot isolation does not ensure serializable
+schedules and may generate unexpected results. As a result, some databases implement a modified version of snapshot isolation.
+Serializable snapshot isolation extends standard snapshot isolation and ensures serializable schedules when isolation level is set to SERIALIZABLE.
+Postgres supports serializable snapshot isolation.
+PARTICIPATION
+ACTIVITY 9.3.8: Snapshot isolation allows non-serializable schedule.
+read X
+read Y
+Y = X
+X = Y
+write Y
+write X
+commit
+commit
+Serial Schedule
+read X
+read Y
+Y = X
+X = Y
+write Y
+write X
+commit
+commit
+Non-Serializable Schedule
+transactions commit
+X, Y have same value
+Two-Phase Locking
+deadlock
+Snapshot Isolation
+transactions commit
+X, Y swap values
+Animation content:
+Static figure:
+Two schedules appear, with captions serial schedule and non-serializable schedule.
+@@9 p45
+The serial schedule has actions in the following sequence:
+T1: read X
+T1: Y = X
+T1: write Y
+T1: commit
+T2: read Y
+T2: X = Y
+T2: write X
+T2: commit
+The serial schedule has one caption:
+Transactions commit: X, Y have same value
+The non-serializable schedule has actions in the following sequence:
+T1: read X
+T2: read Y
+T1: Y = X
+T2: X = Y
+T1: write Y
+T2: write X
+T1: commit
+T2: commit
+The non-serializable schedule has two captions:
+Two-phase locking: deadlock
+Snapshot isolation: transactions commit / X, Y swap values
+Step 1: The serial schedule commits and results in the same value for X and Y. The serial schedule appears, with caption Transactions commit.
+Step 2: The non-serializable schedule contains conflicting operations in a different order than the serializable schedule. The non-serializable
+schedule appears. Actions T1: write Y and T2: read Y are highlighted, indicating the order has reversed.
+@@9 p46
+PARTICIPATION
+ACTIVITY
+9.3.9: Snapshot isolation.
+Place snapshot isolation steps in the correct order.
+Step 1
+Step 3: The non-serializable schedule contains a cycle and results in deadlock under two-phase locking. In the non-serializable schedule, the Twophase locking caption appears. An arrow indicates T1: write Y blocks T2. Another arrow indicates T2: write X blocks T1.
+Step 4: Under snapshot isolation, no conflict is detected, and the transactions commit. In the non-serializable schedule, the Snapshot isolation
+caption appears. The arrows disappear.
+Step 5: Snapshot isolation results in different values for X and Y. The caption X, Y swap values appears.
+Animation captions:
+1. The serial schedule commits and results in the same value for X and Y.
+2. The non-serializable schedule contains conflicting operations in a different order than the serializable schedule.
+3. The non-serializable schedule contains a cycle and results in deadlock under two-phase locking.
+4. Under snapshot isolation, no conflict is detected, and the transactions commit.
+5. Snapshot isolation results in different values for X and Y.
+Write updates to the database or roll back the transaction Determine if any updates conflict with other transactions
+Write updates to a private copy of data Make a private copy of data accessed by the transaction
+@@9 p47
+Step 2
+Step 3
+Step 4
+CHALLENGE
+ACTIVITY
+9.3.1: Concurrency.
+Start
+SELECT IndepYear
+FROM Country
+WHERE CountryID = 414;
+UPDATE Country
+SET IndepYear = 1865
+WHERE CountryID = 430;
+If lock scope is a single row, and T takes an exclusive lock on CountryID 414, what happens to T ?
+If lock scope is a block, and T takes an exclusive lock on CountryID 414, select the row(s) that are locked.
+300 Greece Athens 1821 Europe
+222 El Salvador San Salvador 1821 NAmerica
+4 Afghanistan Kabul 1919 Asia
+566 Nigeria Abuja 1960 Africa
+Pick
+@@9 p48
+2 3 4
+348 Hungary Budapest 1989 Europe
+795 Turkmenistan Ashgabat 1991 Asia
+414 Kuwait Kuwait City 1961 Asia
+430 Liberia Monrovia 1847 Africa
+44 Bahamas Nassau 1973 NAmerica

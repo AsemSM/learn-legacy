@@ -1,0 +1,5 @@
+system net-stp (Spanning tree (networks)): kinds ports; files systems/net-stp/ports.js
+ch3 {"slides": 229, "sections": 7, "checks": 60, "book": 46, "ops": 50, "notes": 139, "calc_desc_bytes": 510, "css_classes": 73, "restyles_shared": ["only-last"]}
+ch4 {"slides": 49, "sections": 9, "checks": 13, "book": 12, "ops": 5, "notes": 22, "calc_desc_bytes": 491, "css_classes": 18, "restyles_shared": []}
+ch6 {"slides": 48, "sections": 7, "checks": 13, "book": 17, "ops": 2, "notes": 24, "calc_desc_bytes": 458, "css_classes": 14, "restyles_shared": []}
+built C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\_build\ics343\index.html 1517 KB

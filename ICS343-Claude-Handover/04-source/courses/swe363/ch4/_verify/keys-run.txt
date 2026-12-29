@@ -1,0 +1,50 @@
+W4-N1      | 310 / 33
+W4-N2      | Average = 22714298.25
+W4-N3      | true false true false false
+W4-N4      | 4.2
+W4-N5      | "false" true / 0 false / " " true / [] true / null false / null false / "0" true
+W4-N6      | 100
+W4-N7      | D
+W4-N8      | other
+W4-N9      | { fruits: 0, drinks: 1, dairy: 1, meat: 0, other: 0 }
+W4-N10     | 10
+W4-N11     | Hello, Sam! / undefined
+W4-N12A    | 5
+W4-N12B    |  / [exit 1] ReferenceError: Cannot access 'big' before initialization
+W4-N12C    |  / [exit 1] ReferenceError: Cannot access 'big' before initialization
+W4-N12D    | 5
+W4-N13     | 4 8 2,4,6
+W4-N14     | 21,34,4,90 / 90,34,21,4
+W4-N15     | map a=3,1,2 unchanged / filter a=3,1,2 unchanged / sort a=1,2,3 CHANGED / splice a=1,2 CHANGED / slice a=3,1,2 unchanged / forEach a=3,1,2 unchanged
+W4-N16     | Average is 79.25 / New average is 84.25
+W4-N17     | The Avengers
+W4-N18a    |  / [exit 1] TypeError: game.winner is not a function
+W4-N18b    | Serena Williams
+W4-N18c    |  / [exit 1] TypeError: game.matchDate is not a function
+W4-N18d    | Thu Jun 09 2016
+W4-N19a    | dave@yahoo.com
+W4-N19b    |  / [exit 1] TypeError: Cannot read properties of undefined (reading 'email')
+W4-N19c    |  / [exit 1] TypeError: Cannot read properties of undefined (reading 'email')
+W4-N19d    | dave@yahoo.com
+W4-N20     | 3
+W4-N21     | ["you","you","you wish."]
+W4-N22     | Thu Jan 25 2018 / 6 / 30
+W4-N23     | min 2 max 11 (1e6 draws)
+W4-N24     | try / catch / finally / [exit 1] function test(){try{console.log("try");throw "crash!!!"}catch(exception){console.log("catch");throw "oops!!!"}finally{console.log("finally")}console.log("after")} test(); console.log("done"); ; oops!!!
+W4-N25     | 2.9% / error / ********
+chk-parse  | 3
+chk-compare | true false false false
+chk-call   | undefined, Maria!
+chk-splice | 6,7,8,10
+chk-maps   | rosa@gmail.com undefined / dave@yahoo.com undefined / TypeError: Cannot read properties of undefined (reading 'email')
+chk-strings | I am Spartacus!
+chk-dates  | 6 30
+chk-errors | TypeError
+chk-gradebook | 123 Tiara: 84.8 B / checked TIARA / 444 Lee: Error: Must supply at least one score. / checked LEE / 987 Braden: TypeError: Score 'cat' is not an integer. / checked BRADEN
+chk-maps-get | TypeError: contacts.get is not a function
+chk-strings2 | I @m Spartacus!
+W4-N13b    | 4 8 2,4,6 3
+W4-W1-bug  | Average = 22714298.25 global i: number
+W4-W1-fix  | Average = 84.75 global i: undefined
+W4-W2 [90, 85, 71, 93] | Average = 84.75 / done
+W4-W2 [60, "cat", 70] | TypeError: Score 'cat' is not an integer. / done

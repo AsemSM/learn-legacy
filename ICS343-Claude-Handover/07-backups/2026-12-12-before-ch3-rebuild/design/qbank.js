@@ -1,0 +1,465 @@
+/* ===================== QUESTION BANK (shared engine) =====================
+   Needs QB (items) and QB_INFO from the deck's questions.js. Adds:
+   - a "Practice from the book" slide at the end of every section that has key items (imp:1); its cards open the practice pages
+   - the Practice side of the Learn | Practice switch, as real pages in the reading column: home (section cards), one section
+     (question cards), one question per page. The rail and the phone sheet show the practice outline while Practice is open.
+   Item kinds: mcq, tf, multi, fill, type, order, written (tutor-graded), ports (build the spanning tree). */
+var QBK=(function(){
+ if(typeof QB==='undefined')return null;
+ var KIND={mcq:'Multiple choice',tf:'True or false',multi:'Select all',fill:'Fill in',type:'Compute',order:'Put in order',written:'Written',ports:'Build the tree'};
+ var SRC={sol:'Answer checked against your solutions file.',ours:'Not in the solutions file (it only answers odd numbers). Worked out here and checked against your slides.',mixed:'P6-5 is in the solutions file. P6-4 was worked out here from Figure 6.5.'};
+ var byId={};QB.forEach(function(q){byId[q.id]=q});
+ var KEY=LESSON.key+':qb',R;
+ try{R=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){R={}}
+ function save(){try{localStorage.setItem(KEY,JSON.stringify(R))}catch(e){}}
+ function rec(id){return R[id]||(R[id]={})}
+ function E(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+ function P(h){return String(h||'').replace(/<[^>]*>/g,' ').replace(/\s+/g,' ').trim()}
+ function label(q){return q.label||q.id}
+ function formHTML(f){var m=/^(Converted|Original)\s*:\s*(.*)$/.exec(f||'');if(!m)return '<span class="qb-tag">'+E(f)+'</span>';
+  return '<span class="qb-tag qb-form '+(m[1]==='Original'?'orig':'conv')+'" title="'+E(f)+'"><i aria-hidden="true"></i><b>'+m[1]+'</b><span>'+E(m[2])+'</span></span>'}
+ var IC={chev:'<svg class="qb-ic" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 6.5 8 10l3.5-3.5"/></svg>',
+  close:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>'};
+
+ /* ---------- answer checking ---------- */
+ function normv(v,mode){v=String(v||'');
+  if(mode==='hex')return v.toUpperCase().replace(/[^0-9A-F]/g,'');
+  if(mode==='bin')return v.replace(/[^01]/g,'');
+  return v.toLowerCase().replace(/[\s\-_.,;:'"]/g,'')}
+ /* One number, or NaN. Accepts thousands written with commas or spaces (200,000 / 200 000 / 51 200), a simple fraction (31/32),
+    powers of ten (2e8, 2 x 10^8), a trailing unit (22.5 μs, 5120 m, 10 km/h) and a trailing % (divided by 100 only when the
+    expected answer is a probability in (0,1], otherwise read as a unit). Anything else, like 1-(1/2)^6 or 0,5, is NaN: never guess. */
+ var NUM_RE=(function(){var N='[+-]?(?:(?:\\d{1,3}(?:,\\d{3})+|\\d{1,3}(?: \\d{3})+|\\d+)(?:\\.\\d+)?|\\.\\d+)',T='[a-zµμΩ°]+(?:\\^?-?\\d)?';
+  return new RegExp('^('+N+')(?:\\s*\\/\\s*('+N+'))?(?:\\s*(?:e|(?:x|\\*)\\s*10\\s*\\^)\\s*([+-]?\\d{1,3}))?\\s*(%|'+T+'(?:\\s*[\\/·*.]?\\s*'+T+')*)?$','i')})();
+ function numOf(v,exp){
+  var s=String(v==null?'':v).replace(/[\u00A0\u202F\u2009]/g,' ').replace(/[\u2212\u2013]/g,'-').replace(/[\u00D7\u2715]/g,'x').replace(/\s+/g,' ').trim().replace(/^(?:=|≈|~)\s*/,'').replace(/([0-9a-zµμ%])\.$/i,'$1');
+  var m=NUM_RE.exec(s);if(!m)return NaN;
+  function n(t){return parseFloat(t.replace(/[ ,]/g,''))}
+  var x=n(m[1]);
+  if(m[2]!==undefined){var d=n(m[2]);if(!d)return NaN;x=x/d}
+  if(m[3]!==undefined)x=x*Math.pow(10,parseInt(m[3],10));
+  if(m[4]==='%'){if(typeof exp!=='number')return NaN;if(exp>0&&exp<=1)x=x/100}
+  return isFinite(x)?x:NaN}
+ function partOk(p,v){
+  if(p.sel)return +v===p.a;
+  if('num' in p){var x=numOf(v,p.num);if(isNaN(x))return false;var tol=p.tol?Math.abs(p.num)*p.tol:1e-9;return Math.abs(x-p.num)<=tol+1e-9}
+  var n=normv(v,p.norm);return (p.ans||[]).some(function(a){return normv(a,p.norm)===n})}
+ function partAns(p){if(p.sel)return p.sel[p.a];if('num' in p){var t=String(p.num).split('.');t[0]=t[0].replace(/\B(?=(\d{3})+(?!\d))/g,'\u00A0');return t.join('.')+(p.unit?' '+p.unit:'')}return p.ans[0]}
+ function partHint(p,v){if('num' in p&&String(v||'').trim()!==''&&isNaN(numOf(v,p.num)))return 'Write one number, like 0.25 or 51 200. A fraction such as 31/32 works too.';if(!p.hints)return '';var raw=String(v||'').trim(),n=p.norm==='hex'||p.norm==='bin'?normv(v,p.norm):raw;
+  for(var k=0;k<p.hints.length;k++){try{if(new RegExp(p.hints[k].match,'i').test(n))return p.hints[k].msg}catch(e){}}return ''}
+
+ /* ---------- one item ---------- */
+ function itemHTML(q,mode){var r=rec(q.id);
+  return '<div class="qb-item" data-qid="'+E(q.id)+'">'+
+   '<div class="qb-meta"><span class="qb-id">Book '+E(label(q))+'</span>'+formHTML(q.form)+(q.imp?'<span class="qb-key" title="Key question for the exam">Key</span>':'')+
+   '<button class="qb-ask" type="button" title="Ask the AI tutor about this question">Ask the tutor</button><button class="qb-mark" type="button" aria-pressed="'+!!r.m+'" title="Mark for review">'+(r.m?'Marked':'Mark')+'</button></div>'+
+   '<div class="qb-q body">'+q.prompt+'</div>'+
+   (q.orig?'<details class="qb-orig"><summary>'+IC.chev+'The book\'s wording</summary><blockquote>'+E(q.orig)+'</blockquote></details>':'')+
+   '<div class="qb-work"></div><div class="qb-res" aria-live="polite"></div></div>'}
+ function mount(el,q){var w=el.querySelector('.qb-work'),res=el.querySelector('.qb-res'),r=rec(q.id);
+  el.querySelector('.qb-mark').onclick=function(){r.m=r.m?0:1;save();this.setAttribute('aria-pressed',!!r.m);this.textContent=r.m?'Marked':'Mark';refreshBank()};
+  function done(status,extra){r.r=status;r.t=Date.now();save();showRes(res,q,status,extra);refreshBank()}
+  el.querySelector('.qb-ask').onclick=function(){if(typeof window.__tutorAsk!=='function')return;
+   window.__tutorAsk(q.id,function(){var ta=w.querySelector('textarea');if(ta&&ta.value.trim())return ta.value.trim();var ins=w.querySelectorAll('.qb-part .in');if(ins.length){var vs=[].map.call(ins,function(x){return x.tagName==='SELECT'&&x.value!==''?x.options[x.selectedIndex].text:x.value});if(vs.some(function(x){return x}))return vs.join('; ')}var sel=w.querySelectorAll('.opt[aria-pressed="true"]');if(sel.length)return 'currently selected: '+[].map.call(sel,function(b){return b.textContent.trim()}).join(', ');return ''},
+    function(v){if(q.kind!=='written'||r.r)return;var st=/right/.test(v)?'ok':/partly/.test(v)?'half':'no';var ta=w.querySelector('textarea');if(ta){r.v=ta.value}done(st,'<p>Graded by the tutor in the side panel.</p>');build()})};
+  function reset(){delete r.r;delete r.v;delete r.t;delete r.x;delete r.g;save();res.innerHTML='';build();refreshBank()}
+  res.reset=reset;
+  function build(){(KINDS[q.kind]||KINDS.mcq)(w,q,r,done);if(r.r)showRes(res,q,r.r,r.x||'')}
+  build()}
+ function showRes(res,q,status,extra){var r=rec(q.id);r.x=extra||'';save();
+  var head=status==='ok'?'Right.':status==='half'?(q.kind==='written'?'Partly there.':'Right, with a retry.'):'Not quite.';
+  var x=String(extra||''),sc='',m=/^<p>([^<]{1,44})<\/p>/.exec(x);if(m){sc=m[1];x=x.slice(m[0].length)}
+  res.innerHTML='<div class="fb qb-fb '+(status==='ok'?'ok':status==='half'?'mid':'no')+'"><div class="qb-fh"><span class="h"><i class="fi" aria-hidden="true">'+(status==='ok'?'✓':status==='half'?'~':'✗')+'</i>'+head+'</span>'+(sc?'<span class="qb-score">'+sc+'</span>':'')+'</div>'+
+   '<div class="qb-why"><span class="lbl">Answer</span><div class="qb-ans">'+q.why+'</div></div>'+
+   (x?'<div class="qb-fx">'+x+'</div>':'')+
+   (q.alt||q.note?'<div class="qb-aux">'+(q.alt?'<div class="qb-alt"><span class="lbl">Also accepted</span><p>'+q.alt+'</p></div>':'')+(q.note?'<div class="qb-alt"><span class="lbl">Note</span><p>'+q.note+'</p></div>':'')+'</div>':'')+
+   (q.flag?'<div class="qb-flag"><span class="lbl">About the solutions file</span><p>'+q.flag+'</p></div>':'')+
+   '<div class="qb-foot"><p class="qb-src">'+(SRC[q.src]||'')+'</p><div class="ctl"><button type="button" class="ghost qb-again">Try again</button></div></div></div>';
+  res.querySelector('.qb-again').onclick=function(){res.reset()}}
+
+ var L='ABCDEFGH';
+ var KINDS={
+  mcq:function(w,q,r){
+   var h='<div class="opts" role="group" aria-label="Answer options">'+q.o.map(function(o,j){return '<button class="opt" type="button" data-j="'+j+'"><span class="let">'+L[j]+'</span><span>'+o+'</span><span class="tg"></span></button>'}).join('')+'</div>';
+   w.innerHTML=h;var done=arguments[3];
+   function lock(j){w.querySelectorAll('.opt').forEach(function(b){var k=+b.dataset.j;b.disabled=true;if(k===q.a){b.classList.add('right');b.querySelector('.tg').textContent='Correct answer'}else if(k===j){b.classList.add('wrong');b.querySelector('.tg').textContent='Your answer'}})}
+   function why(j){var wn=q.whyNot||{},ks=Object.keys(wn).filter(function(k){return +k!==q.a});
+    return ks.length?'<div class="others"><span class="lbl">Why not the others</span>'+ks.map(function(k){return '<span'+(+k===j?' class="mine"':'')+'><b>'+L[+k]+'</b> '+wn[k]+'</span>'}).join('')+'</div>':''}
+   if(r.r&&'v' in r){lock(r.v);return}
+   w.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var j=+b.dataset.j;r.v=j;lock(j);done(j===q.a?'ok':'no',why(j))}})},
+
+  tf:function(w,q,r,done){
+   var v=r.v||{};
+   w.innerHTML=q.st.map(function(s,k){return '<div class="qb-tf" data-k="'+k+'"><p>'+s.t+'</p><div class="qb-seg" role="group" aria-label="True or false"><button type="button" data-v="1">True</button><button type="button" data-v="0">False</button></div><p class="qb-tfw"></p></div>'}).join('');
+   function mark(k){var row=w.querySelector('[data-k="'+k+'"]'),s=q.st[k],pick=v[k];
+    row.querySelectorAll('button').forEach(function(b){b.disabled=true;var bv=b.dataset.v==='1';if(bv===s.a)b.classList.add('right');else if(bv===pick)b.classList.add('wrong')});
+    row.querySelector('.qb-tfw').innerHTML=(pick===s.a?'<span class="ok-t">Right.</span> ':'<span class="no-t">'+(s.a?'True.':'False.')+'</span> ')+s.why}
+   Object.keys(v).forEach(function(k){mark(+k)});
+   w.querySelectorAll('.qb-tf').forEach(function(row){var k=+row.dataset.k;row.querySelectorAll('button').forEach(function(b){b.onclick=function(){v[k]=b.dataset.v==='1';r.v=v;save();mark(k);
+    if(Object.keys(v).length===q.st.length){var n=q.st.filter(function(s,j){return v[j]===s.a}).length;done(n===q.st.length?'ok':n?'half':'no','<p>'+n+' of '+q.st.length+' right.</p>')}}})})},
+
+  multi:function(w,q,r,done){
+   var sel=r.v||[];
+   w.innerHTML='<div class="opts" role="group" aria-label="Pick all that apply">'+q.o.map(function(o,j){return '<button class="opt multi" type="button" data-j="'+j+'" aria-pressed="'+(sel.indexOf(j)>=0)+'"><span class="let box" aria-hidden="true"></span><span>'+o+'</span><span class="tg"></span></button>'}).join('')+'</div><div class="ctl"><button type="button" class="go qb-check">Check</button></div>';
+   function lock(){w.querySelectorAll('.opt').forEach(function(b){var j=+b.dataset.j,c=q.a.indexOf(j)>=0,p=sel.indexOf(j)>=0;b.disabled=true;
+     if(c&&p)b.classList.add('right');else if(!c&&p){b.classList.add('wrong');b.querySelector('.tg').textContent='Not one'}else if(c){b.classList.add('missed');b.querySelector('.tg').textContent='Missed'}});w.querySelector('.qb-check').hidden=true}
+   if(r.r){lock();return}
+   w.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var j=+b.dataset.j,k=sel.indexOf(j);if(k>=0)sel.splice(k,1);else sel.push(j);b.setAttribute('aria-pressed',k<0)}});
+   w.querySelector('.qb-check').onclick=function(){if(!sel.length)return;r.v=sel.slice();lock();
+    var hit=sel.filter(function(j){return q.a.indexOf(j)>=0}).length,extra=sel.length-hit,miss=q.a.length-hit;
+    done(!extra&&!miss?'ok':hit?'half':'no','<p>'+hit+' of '+q.a.length+' right'+(extra?', '+extra+' extra':'')+(miss?', '+miss+' missed':'')+'.</p>')}},
+
+  fill:function(w,q,r,done){
+   var parts=q.parts,tries=0;
+   w.innerHTML='<div class="qb-parts">'+parts.map(function(p,k){var id='qbf-'+q.id+'-'+k;
+     return '<div class="qb-part" data-k="'+k+'">'+(p.label?'<label for="'+id+'">'+p.label+'</label>':'')+
+     (p.sel?'<select class="in" id="'+id+'"><option value="">Choose…</option>'+p.sel.map(function(o,j){return '<option value="'+j+'">'+E(o)+'</option>'}).join('')+'</select>':
+      '<input class="in" id="'+id+'" autocomplete="off" spellcheck="false" placeholder="'+E(p.ph||'Your answer')+'"'+(p.label?'':' aria-label="Your answer"')+'>')+
+     '<span class="qb-pm" aria-live="polite"></span></div>'}).join('')+'</div>'+
+    '<div class="ctl"><button type="button" class="go qb-check">Check</button><button type="button" class="ghost qb-show">Show answer</button></div>';
+   var ins=w.querySelectorAll('.qb-part .in');
+   function fillFrom(vals){ins.forEach(function(el,k){if(vals&&vals[k]!=null)el.value=vals[k]})}
+   function markAll(reveal){var all=true;ins.forEach(function(el,k){var p=parts[k],ok=partOk(p,el.value),pm=el.parentNode.querySelector('.qb-pm');
+     el.classList.toggle('ok',ok);el.classList.toggle('bad',!ok&&el.value!=='');
+     if(!ok)all=false;
+     pm.innerHTML=ok?'<span class="ok-t">✓</span>':reveal?'<span class="qb-give">'+E(partAns(p))+'</span>':(el.value===''?'':'<span class="no-t">✗</span>'+(partHint(p,el.value)?' <span class="qb-hint">'+partHint(p,el.value)+'</span>':''))});return all}
+   function lock(){ins.forEach(function(el){el.disabled=true});w.querySelector('.ctl').hidden=true}
+   if(r.r){fillFrom(r.v);markAll(r.r==='no');lock();return}
+   function vals(){return [].map.call(ins,function(el){return el.value})}
+   w.querySelector('.qb-check').onclick=function(){if(vals().every(function(x){return x===''}))return;tries++;
+    if(markAll(false)){r.v=vals();lock();done(tries===1?'ok':'half')}};
+   w.querySelector('.qb-show').onclick=function(){r.v=vals();markAll(true);lock();done('no')};
+   ins.forEach(function(el){el.addEventListener('keydown',function(e){if(e.key==='Enter')w.querySelector('.qb-check').click()})})},
+
+  type:function(w,q,r,done){var p={ans:q.answers,norm:q.norm,hints:q.hints,ph:q.placeholder,unit:q.unit};if('num' in q){p.num=q.num;p.tol=q.tol}
+   KINDS.fill(w,{id:q.id,parts:[p]},r,done)},
+
+  order:function(w,q,r,done){
+   var n=q.items.length,idx=q.items.map(function(_,k){return k}),seed=0;for(var c=0;c<q.id.length;c++)seed+=q.id.charCodeAt(c);
+   for(var k=n-1;k>0;k--){seed=(seed*9301+49297)%233280;var j=Math.floor(seed/233280*(k+1)),t=idx[k];idx[k]=idx[j];idx[j]=t}
+   if(idx.every(function(x,k){return x===k})){idx.push(idx.shift())}
+   var seq=r.v||[],tries=0;
+   function draw(locked){
+    w.innerHTML='<p class="qb-ins">Tap the events in the order they happen.</p><div class="qb-ord">'+idx.map(function(it){var pos=seq.indexOf(it);
+      var cls=locked?(pos===it?' right':pos>=0?' wrong':''):'';
+      return '<button type="button" class="opt qb-oi'+cls+(pos>=0?' on':'')+'" data-it="'+it+'"'+(locked||pos>=0?' disabled':'')+'><span class="let">'+(pos>=0?pos+1:'')+'</span><span>'+q.items[it]+'</span>'+(locked&&pos!==it?'<span class="tg">Goes '+(it+1)+'</span>':'')+'</button>'}).join('')+'</div>'+
+     (locked?'':'<div class="ctl"><button type="button" class="ghost qb-undo"'+(seq.length?'':' disabled')+'>Undo</button><button type="button" class="go qb-check"'+(seq.length===n?'':' disabled')+'>Check</button><button type="button" class="ghost qb-show">Show order</button></div>');
+    if(locked)return;
+    w.querySelectorAll('.qb-oi').forEach(function(b){b.onclick=function(){seq.push(+b.dataset.it);draw(false)}});
+    w.querySelector('.qb-undo').onclick=function(){seq.pop();draw(false)};
+    w.querySelector('.qb-show').onclick=function(){seq=q.items.map(function(_,k){return k});r.v=seq;draw(true);done('no')};
+    w.querySelector('.qb-check').onclick=function(){tries++;var right=seq.filter(function(x,k){return x===k}).length;
+     if(right===n){r.v=seq;draw(true);done(tries===1?'ok':'half')}else{draw(true);var hold=seq;w.insertAdjacentHTML('beforeend','<p class="note">'+right+' of '+n+' in the right place.</p><div class="ctl"><button type="button" class="go qb-retry">Try the order again</button><button type="button" class="qb-show2">Show order</button></div>');
+      w.querySelector('.qb-retry').onclick=function(){seq=[];draw(false)};
+      w.querySelector('.qb-show2').onclick=function(){seq=q.items.map(function(_,k){return k});r.v=seq;draw(true);done('no','<p>First try: '+right+' of '+n+' in place.</p>')}}}}
+   draw(!!r.r)},
+
+  written:function(w,q,r,done){
+   w.innerHTML='<textarea class="in qb-ta" rows="4" placeholder="Write your answer in your own words"></textarea>'+
+    '<div class="ctl"><button type="button" class="go qb-grade">Check with the tutor</button><button type="button" class="ghost qb-show">Show model answer</button></div><div class="qb-wout" aria-live="polite"></div>';
+   var ta=w.querySelector('textarea'),out=w.querySelector('.qb-wout');if(r.v)ta.value=r.v;
+   function modelHTML(){return '<div class="qb-model"><span class="lbl">Model answer</span>'+q.model+'</div>'}
+   function selfMark(msg){out.innerHTML=(msg?'<p class="qb-msg">'+msg+'</p>':'')+modelHTML()+'<div class="qb-self"><p class="qb-ins">Compare it with yours. How did you do?</p><div class="ctl qb-segc" role="group" aria-label="Mark yourself"><button type="button" data-s="ok">Got it all</button><button type="button" data-s="half">Got some</button><button type="button" data-s="no">Missed it</button></div></div>';
+    out.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){r.v=ta.value;lockW();done(b.dataset.s,'')}})}
+   function lockW(){ta.disabled=true;var c=w.querySelector('.ctl');if(c)c.hidden=true;out.querySelectorAll('.ctl').forEach(function(c){c.hidden=true});out.querySelectorAll('.qb-self').forEach(function(c){c.hidden=true})}
+   if(r.r){ta.disabled=true;w.querySelector('.ctl').hidden=true;out.innerHTML=(r.g||'')+modelHTML();return}
+   w.querySelector('.qb-show').onclick=function(){selfMark('')};
+   w.querySelector('.qb-grade').onclick=function(){var ans=ta.value.trim();if(ans.length<4){ta.focus();return}
+    var btn=this;btn.disabled=true;btn.textContent='Checking…';
+    (typeof getSample==='function'?getSample():Promise.resolve(null)).then(function(sm){
+     if(!sm||!sm.json){btn.disabled=false;btn.textContent='Check with the tutor';selfMark('The tutor only works when this page is open in the Claude app or website. Check yourself against the model answer.');return}
+     var pr='You grade a student\'s short written answer for a university computer networks course (ICS 343, '+(QB_INFO.chapter||'')+'). Judge meaning, not wording: accept correct answers in any phrasing and correct extra detail. A key point counts as hit only if the student actually states it (or a clear equivalent) correctly.\n\nQUESTION: '+P(q.prompt)+'\n\nMODEL ANSWER (private): '+P(q.model)+'\n\nKEY POINTS (private, numbered):\n'+q.points.map(function(p,k){return (k+1)+'. '+p}).join('\n')+'\n\nSTUDENT ANSWER: '+ans+'\n\nReply with ONLY JSON: {"verdict":"correct"|"partial"|"incorrect","hit":[numbers of key points the student got],"wrong":"one sentence naming anything the student stated that is wrong, or empty string","note":"one or two short sentences of feedback to the student, plain English, no dashes used as punctuation"}. "correct" means every key point is hit and nothing wrong is stated.';
+     return sm.json(pr,{cache:false}).then(function(d){
+      var hit=(d&&d.hit||[]).map(Number).filter(function(x){return x>=1&&x<=q.points.length}),v=d&&d.verdict;
+      if(v!=='correct'&&v!=='partial'&&v!=='incorrect')throw new Error('bad');
+      var g='<div class="qb-grade-out"><ul class="qb-pts">'+q.points.map(function(p,k){var h=hit.indexOf(k+1)>=0;return '<li class="'+(h?'hit':'miss')+'"><span aria-hidden="true">'+(h?'✓':'○')+'</span> '+E(p)+'<span class="sr">'+(h?' (you got this)':' (missing)')+'</span></li>'}).join('')+'</ul>'+
+       (d.wrong?'<p class="qb-wrong"><b>Careful:</b> '+E(d.wrong)+'</p>':'')+(d.note?'<p>'+E(d.note)+'</p>':'')+'</div>';
+      r.v=ans;r.g=g;save();lockW();out.innerHTML=modelHTML();
+      done(v==='correct'?'ok':v==='partial'?'half':'no',g)})
+    }).catch(function(){btn.disabled=false;btn.textContent='Check with the tutor';selfMark('The tutor couldn\'t grade this right now. Check yourself against the model answer.')})}},
+
+  ports:function(w,q,r,done){
+   var G=q.graph,blk=(r.v||[]).slice(),tries=0,N={};G.nodes.forEach(function(n){N[n.id]=n});
+   /* two drawings of the same graph: the book's landscape one, and a transposed portrait one for narrow screens (the container query picks) */
+   var xs=G.nodes.map(function(n){return n.x}),ys=G.nodes.map(function(n){return n.y}),x0=Math.min.apply(0,xs),y0=Math.min.apply(0,ys);
+   var TW=Math.round(100+(Math.max.apply(0,ys)-y0)*1.15),TH=Math.round(84+(Math.max.apply(0,xs)-x0)*.6);
+   function at(n,tall){return tall?{x:50+(n.y-y0)*1.15,y:44+(n.x-x0)*.6}:{x:n.x,y:n.y}}
+   function pt(e,tall){var a=at(N[e.sw],tall),b=at(N[e.lan],tall),dx=b.x-a.x,dy=b.y-a.y,len=Math.sqrt(dx*dx+dy*dy)||1,ux=Math.abs(dx/len),uy=Math.abs(dy/len);
+    var clear=Math.min(ux?34/ux:1e9,uy?18/uy:1e9)+15,d=Math.max(len*.3,clear)/len;
+    return {x1:a.x,y1:a.y,x2:b.x,y2:b.y,px:a.x+dx*d,py:a.y+dy*d}}
+   function elab(e){return e.sw+' → '+e.lan+(e.p?' (port '+e.p+')':'')}
+   function svg(show,tall){var pr=tall?13:11,s='<svg class="'+(tall?'qb-tall':'qb-wide')+'" viewBox="0 0 '+(tall?TW+' '+TH:G.w+' '+G.h)+'" role="img" aria-label="Switches and LANs; blocked ports are dashed">';
+    G.edges.forEach(function(e){var p=pt(e,tall),b=blk.indexOf(e.id)>=0,ok=show&&q.valid[0].indexOf(e.id)>=0,c=pr*.55;
+     s+='<g class="qb-e'+(b?' blk':'')+(ok?' sol':'')+'" data-e="'+e.id+'"><line class="ln" x1="'+p.x1+'" y1="'+p.y1+'" x2="'+p.x2+'" y2="'+p.y2+'"'+(b||ok?' stroke-dasharray="7 6"':'')+'/><line class="qb-hit" x1="'+p.x1+'" y1="'+p.y1+'" x2="'+p.x2+'" y2="'+p.y2+'"/>'+
+      '<circle class="qb-port" cx="'+p.px+'" cy="'+p.py+'" r="'+pr+'"/>'+(e.p&&!b?'<text x="'+p.px+'" y="'+(p.py+4.5)+'" text-anchor="middle" class="qb-pn">'+e.p+'</text>':'')+(b?'<path class="qb-x" d="M'+(p.px-c)+' '+(p.py-c)+'L'+(p.px+c)+' '+(p.py+c)+'M'+(p.px+c)+' '+(p.py-c)+'L'+(p.px-c)+' '+(p.py+c)+'"/>':'')+'</g>'});
+    G.nodes.forEach(function(n0){var n=at(n0,tall),root=n0.id==='S1';
+     s+=n0.t==='sw'?'<rect class="'+(root?'hl':'bx')+'" x="'+(n.x-34)+'" y="'+(n.y-18)+'" width="68" height="36" rx="8"/><text x="'+n.x+'" y="'+(n.y+5)+'" text-anchor="middle" font-weight="700">'+n0.id+'</text>'+(root?'<text x="'+n.x+'" y="'+(n.y-26)+'" text-anchor="middle" class="lb">root</text>':''):
+      '<rect class="bx qb-lan" x="'+(n.x-40)+'" y="'+(n.y-15)+'" width="80" height="30" rx="15"/><text x="'+n.x+'" y="'+(n.y+5)+'" text-anchor="middle">'+n0.id+'</text>'});
+    return s+'</svg>'}
+   function draw(locked,show){
+    w.innerHTML='<div class="dg qb-dg">'+svg(show,false)+svg(show,true)+'</div><p class="qb-ins">Tap a port on the drawing, or its name below, to block it. Tap again to unblock.</p>'+
+     '<div class="qb-plist" role="group" aria-label="Ports">'+G.edges.map(function(e){var b=blk.indexOf(e.id)>=0;return '<button type="button" class="chip" data-e="'+e.id+'" aria-pressed="'+b+'"'+(locked?' disabled':'')+'><b>'+E(e.sw)+'</b><span class="qb-arr" aria-hidden="true">→</span>'+E(e.lan)+(e.p?'<span class="qb-pp">port '+E(e.p)+'</span>':'')+'</button>'}).join('')+'</div>'+
+     (locked?'':'<div class="ctl"><button type="button" class="go qb-check"'+(blk.length?'':' disabled')+'>Check</button><button type="button" class="ghost qb-show">Show the tree</button></div><p class="qb-pfb" aria-live="polite"></p>');
+    if(locked)return;
+    function tog(id){var k=blk.indexOf(id);if(k>=0)blk.splice(k,1);else blk.push(id);draw(false,false)}
+    w.querySelectorAll('[data-e]').forEach(function(el){el.addEventListener('click',function(){tog(el.dataset.e)})});
+    w.querySelector('.qb-show').onclick=function(){blk=q.valid[0].slice();r.v=blk;draw(true,true);done('no','<p>Blocked ports are dashed: '+q.valid[0].map(function(id){return elab(G.edges.filter(function(e){return e.id===id})[0])}).join(' and ')+'.</p>')};
+    w.querySelector('.qb-check').onclick=function(){tries++;var mine=blk.slice().sort().join(),need=q.valid[0].length;
+     var hit=q.valid.map(function(v){return v.slice().sort().join()}).indexOf(mine);
+     if(hit>=0){r.v=blk.slice();draw(true,false);done(tries===1?'ok':'half',hit===0?'<p>That\'s exactly the solution\'s tree.</p>':'<p>That\'s a valid tree. The solution blocks '+q.valid[0].map(function(id){return elab(G.edges.filter(function(e){return e.id===id})[0])}).join(' and ')+' instead (a tie).</p>')}
+     else w.querySelector('.qb-pfb').innerHTML='<span class="no-t">Not a valid tree yet.</span> '+(blk.length!==need?'A tree here blocks exactly <b>'+need+'</b> port'+(need>1?'s':'')+'. You have '+blk.length+'.':'Right number of ports, but this either leaves a loop, cuts a LAN off, or makes some path to the root longer than it needs to be.')}}
+   draw(!!r.r,r.r==='no')}
+ };
+
+ /* ---------- shared bits for the practice pages ---------- */
+ function status(q){var r=R[q.id]||{};return r.r||''}
+ function isBad(s){return s==='no'||s==='half'}
+ function secList(si){return QB.filter(function(q){return q.sec===si})}
+ var SECS=[],ALL=[];LESSON.sections.forEach(function(nm,si){var l=secList(si);if(l.length){SECS.push(si);ALL=ALL.concat(l)}});
+ var keyOf={};QB.forEach(function(q){if(q.imp)(keyOf[q.sec]=keyOf[q.sec]||[]).push(q)});
+ function tally(list){var t={n:list.length,d:0,ok:0,bad:0,mk:0,key:0};list.forEach(function(q){var s=status(q);if(s)t.d++;if(s==='ok')t.ok++;if(isBad(s))t.bad++;if((R[q.id]||{}).m)t.mk++;if(q.imp)t.key++});return t}
+ function plural(n,w){return n+' '+w+(n===1?'':'s')}
+ function meter(list){return '<span class="qp-meter" aria-hidden="true">'+list.map(function(q){return '<i class="'+status(q)+'"></i>'}).join('')+'</span>'}
+ var ST={'':'Not tried',ok:'Right',half:'Partly',no:'Wrong'};
+ var FL={all:'All',todo:'Not tried',wrong:'To review',marked:'Marked',key:'Key'};
+ function first(q,n){var t=P(q.prompt).replace(/\s+([.,;:?!])/g,'$1');n=n||150;return t.length>n?t.slice(0,n).replace(/\s+\S*$/,'')+'…':t}
+ function conv(q){return q.form.indexOf('Converted')===0}
+ function secName(si){return LESSON.sections[si]||''}
+ var CH={l:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5 5.5 8l4.5 4.5"/></svg>',
+  r:'<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg>',
+  grid:'<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="5.4" height="5.4" rx="1.4"/><rect x="10.1" y="2.5" width="5.4" height="5.4" rx="1.4"/><rect x="2.5" y="10.1" width="5.4" height="5.4" rx="1.4"/><rect x="10.1" y="10.1" width="5.4" height="5.4" rx="1.4"/></svg>',
+  book:'<svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 3.2h4a1.5 1.5 0 0 1 1.5 1.5v8.1a1.5 1.5 0 0 0-1.5-1.5h-4zM13.5 3.2h-4A1.5 1.5 0 0 0 8 4.7v8.1a1.5 1.5 0 0 1 1.5-1.5h4z"/></svg>'};
+ function qCard(q){var s=status(q),mk=(R[q.id]||{}).m;
+  return '<button type="button" class="qp-card qp-qc'+(s?' '+s:'')+'" data-open="'+E(q.id)+'">'+
+   '<span class="qp-qc-top"><span class="qp-id">'+E(label(q))+'</span>'+(q.imp?'<span class="qb-key" title="Key question for the exam">Key</span>':'')+'<span class="qp-st '+s+'"><i aria-hidden="true"></i>'+ST[s]+'</span></span>'+
+   '<span class="qp-qc-t">'+E(first(q))+'</span>'+
+   '<span class="qp-qc-m"><span>'+E(KIND[q.kind])+'</span><span class="qp-form '+(conv(q)?'conv':'orig')+'">'+(conv(q)?'Converted':'Original')+'</span>'+(mk?'<span class="qp-mk">Marked</span>':'')+'</span></button>'}
+
+ /* ---------- "Practice from the book" slide at the end of a section: a launcher into the practice pages ---------- */
+ Object.keys(keyOf).map(Number).sort(function(a,b){return b-a}).forEach(function(si){
+  var last=-1;S.forEach(function(s,k){if(s.s===si&&!s.finish)last=k});if(last<0)return;
+  var nm='qs'+si,list=keyOf[si],all=secList(si);
+  S.splice(last+1,0,{s:si,t:'Practice · '+secName(si),h:'Practice from the book',qset:list.map(function(q){return q.id}),
+   idea:'<p>'+(list.length>1?list.length+' key questions':'One key question')+' from the textbook\'s practice set on this section. Open one to answer it. Each question gets its own page in <b>Practice</b>, and the result shows up here.</p>',
+   b:'<div class="qb-set qb-launch" id="'+nm+'" data-ks="'+si+'"></div>',after:nm});
+  AFTER[nm]=function(){var h=document.getElementById(nm);if(!h)return;var t=tally(list),nx=list.filter(function(q){return !status(q)})[0]||list.filter(function(q){return isBad(status(q))})[0]||list[0];
+   h.innerHTML='<div class="qp-grid">'+list.map(qCard).join('')+'</div>'+
+    '<div class="ctl"><button type="button" class="go" data-open="'+E(nx.id)+'">'+(!t.d?'Start these questions':t.d<t.n?'Continue with '+E(label(nx)):t.bad?'Retry '+E(label(nx)):'Go through them again')+'</button>'+
+    '<button type="button" class="ghost" data-osec="'+si+'">'+(all.length>list.length?'All '+all.length+' questions on this section':'Open this section in Practice')+'</button></div>'}});
+
+ /* ---------- routes: home, one section, one question ---------- */
+ var view,navBar,route={p:'home'},filt='all',kindF='',scrollMem={},qQuery='';
+ var NAVK=LESSON.key+':qbnav',NAV;try{NAV=JSON.parse(localStorage.getItem(NAVK)||'{}')||{}}catch(e){NAV={}}
+ function passF(q,f,k){var s=status(q),r=R[q.id]||{};
+  if(k&&q.kind!==k&&!(k==='fill'&&q.kind==='type'))return false;
+  if(f==='todo')return !s;if(f==='wrong')return isBad(s);if(f==='marked')return !!r.m;if(f==='key')return !!q.imp;return true}
+ function pass(q){return passF(q,filt,kindF)}
+ function filtered(){return filt!=='all'||!!kindF}
+ function scopeList(sc){return sc.t==='all'?ALL:sc.t==='key'?(keyOf[sc.s]||[]):secList(sc.s)}
+ function scopeIds(sc){return scopeList(sc).filter(function(q){return passF(q,sc.f||'all',sc.k||'')}).map(function(q){return q.id})}
+ function nextFrom(id,test){var k=id&&byId[id]?ALL.indexOf(byId[id]):-1,n=ALL.length;for(var j=1;j<=n;j++){var q=ALL[(k+j+n)%n];if(q.id!==id&&test(status(q)))return q}return null}
+ function nextUntried(id){return nextFrom(id,function(s){return !s})}
+ function nextReview(id){return nextFrom(id,isBad)}
+ function contTarget(){var l=NAV.last&&byId[NAV.last]?byId[NAV.last]:null;
+  var q=l&&!status(l)?l:(l?nextUntried(l.id):null)||ALL.filter(function(q){return !status(q)})[0];if(q)return {q:q};
+  q=ALL.filter(function(q){return isBad(status(q))})[0];return q?{q:q,retry:1}:{}}
+ function upOf(r){if(r.p==='q')return r.sc.t==='all'?{p:'home'}:{p:'sec',s:r.sc.s!=null?r.sc.s:byId[r.id].sec};if(r.p==='sec')return {p:'home'};return null}
+ function rkey(r){return r.p==='sec'?'s'+r.s:r.p}
+
+ function headHTML(title,list){var t=tally(list);
+  return '<header class="qp-head"><span class="eyebrow">Practice · '+E(QB_INFO.chapter)+'</span><h2 tabindex="-1">'+E(title)+'</h2>'+
+   '<p class="qp-sub">'+plural(t.n,'question')+' · '+t.d+' done · '+t.ok+' right'+(t.bad?' · '+t.bad+' to review':'')+'</p>'+meter(list)+'</header>'}
+ function filtersHTML(list){var c={all:list.length,todo:0,wrong:0,marked:0,key:0},kinds={};
+  list.forEach(function(q){var s=status(q);if(!s)c.todo++;if(isBad(s))c.wrong++;if((R[q.id]||{}).m)c.marked++;if(q.imp)c.key++;kinds[q.kind==='type'?'fill':q.kind]=1});
+  if(kindF&&!kinds[kindF])kinds[kindF]=1;
+  return '<div class="qp-filters"><div class="chips qp-chips" role="group" aria-label="Show">'+['all','todo','wrong','marked','key'].map(function(f){return '<button type="button" class="chip" data-f="'+f+'" aria-pressed="'+(filt===f)+'">'+FL[f]+'<span class="n">'+c[f]+'</span></button>'}).join('')+'</div>'+
+   (Object.keys(kinds).length>1?'<label class="qp-type"><span class="sr">Question type</span><select class="in" data-kind><option value="">Any type</option>'+Object.keys(kinds).map(function(k){return '<option value="'+k+'"'+(kindF===k?' selected':'')+'>'+(k==='fill'?'Fill in / compute':KIND[k])+'</option>'}).join('')+'</select></label>':'')+'</div>'}
+ function emptyHTML(where){var m=kindF&&filt==='all'?'No questions of this type '+where+'.':filt==='todo'?'Nothing left to try '+where+'. Every question has an answer.':filt==='wrong'?'Nothing to review '+where+'. Questions you miss will wait for you in this list.':filt==='marked'?'Nothing marked '+where+'. Use Mark on a question to keep it for later.':filt==='key'?'No key questions '+where+'.':'Nothing matches '+where+'.';
+  return '<div class="qp-empty"><p>'+m+'</p><button type="button" class="qp-link" data-oclear>Show all questions</button></div>'}
+ function secCard(si){var list=secList(si),t=tally(list);
+  return '<button type="button" class="qp-card qp-sc" data-osec="'+si+'"><span class="qp-sc-n">'+plural(t.n,'question')+(t.key?' · '+t.key+' key':'')+'</span>'+
+   '<span class="qp-sc-t">'+E(secName(si))+'</span><span class="qp-sc-b">'+meter(list)+'<span class="qp-sc-c"><b>'+t.d+'</b> of '+t.n+' done</span>'+
+   (t.bad?'<span class="qp-sc-r">'+t.bad+' to review</span>':t.d===t.n?'<span class="qp-sc-r ok">All right</span>':'')+'</span></button>'}
+ function contHTML(){var c=contTarget();
+  if(!c.q)return '<div class="qp-cont done"><span class="qp-cont-x"><span class="qp-cont-l">All done</span><span class="qp-cont-t">Every question has an answer and none are waiting for review.</span></span></div>';
+  var q=c.q,lab=c.retry?'Review a missed one':tally(ALL).d?'Continue':'Start here';
+  return '<button type="button" class="qp-cont" data-open="'+E(q.id)+'" data-cont="1"><span class="qp-cont-x"><span class="qp-cont-l">'+lab+'</span><span class="qp-cont-t">'+E(first(q,120))+'</span>'+
+   '<span class="qp-cont-m"><span class="qp-id">'+E(label(q))+'</span><span>'+E(secName(q.sec))+' · '+E(KIND[q.kind])+'</span></span></span><span class="btn primary qp-cont-go">'+(c.retry?'Retry':'Open')+CH.r+'</span></button>'}
+
+ function drawHome(){var h='<div class="qp qp-home">'+headHTML('The book\'s questions',ALL)+contHTML()+filtersHTML(ALL);
+  if(!filtered())h+='<div class="qp-grid qp-secs">'+SECS.map(secCard).join('')+'</div>';
+  else{var any=false;SECS.forEach(function(si){var vis=secList(si).filter(pass);if(!vis.length)return;any=true;
+    h+='<section class="qp-group"><div class="qp-gh"><h3>'+E(secName(si))+'</h3><button type="button" class="qp-link" data-osec="'+si+'">Open section'+CH.r+'</button></div><div class="qp-grid">'+vis.map(qCard).join('')+'</div></section>'});
+   if(!any)h+=emptyHTML('in this chapter')}
+  if(QB_INFO.skipped)h+='<p class="qp-skip">'+E(QB_INFO.skipped)+'</p>';
+  view.innerHTML=h+'</div>'}
+ function drawSec(){var si=route.s,list=secList(si),t=tally(list),vis=list.filter(pass),k=SECS.indexOf(si);
+  var nx=vis.filter(function(q){return !status(q)})[0]||vis.filter(function(q){return isBad(status(q))})[0]||vis[0];
+  var lab=!nx?'':!t.d?'Start this section':!status(nx)?'Continue with '+E(label(nx)):isBad(status(nx))?'Retry '+E(label(nx)):'Go through it again';
+  var h='<div class="qp qp-secp"><button type="button" class="qp-back" data-ohome>'+CH.l+'All sections</button>'+headHTML(secName(si),list)+
+   '<div class="qp-acts">'+(nx?'<button type="button" class="btn primary" data-open="'+E(nx.id)+'" data-start="1">'+lab+'</button>':'')+'<button type="button" class="qp-link" data-olearn="'+si+'">'+CH.book+'Lesson slides</button></div>'+filtersHTML(list)+
+   (vis.length?'<div class="qp-grid">'+vis.map(qCard).join('')+'</div>':emptyHTML('in this section'))+
+   '<div class="qp-pn">'+(k>0?'<button type="button" class="qp-link" data-osec="'+SECS[k-1]+'">'+CH.l+'<span>'+E(secName(SECS[k-1]))+'</span></button>':'<span></span>')+(k<SECS.length-1?'<button type="button" class="qp-link" data-osec="'+SECS[k+1]+'"><span>'+E(secName(SECS[k+1]))+'</span>'+CH.r+'</button>':'')+'</div></div>';
+  view.innerHTML=h}
+ function scopeNote(sc){var f=sc.f&&sc.f!=='all'?FL[sc.f]:'';return sc.t==='all'?(f||'All')+', every section':sc.t==='key'?'Key questions':f?f+' in this section':''}
+ function stripHTML(){var seq=route.seq;return seq.map(function(id,j){var q=byId[id],s=status(q),mk=(R[id]||{}).m,cur=id===route.id;
+   return '<button type="button" class="qp-sq'+(s?' '+s:'')+(cur?' cur':'')+(mk?' mk':'')+'" data-ostep="'+E(id)+'"'+(cur?' aria-current="true"':'')+' title="'+E(label(q))+'" aria-label="Question '+(j+1)+', '+E(label(q))+', '+ST[s]+(mk?', marked':'')+'">'+(j+1)+'</button>'}).join('')}
+ function gotoHTML(){var q=byId[route.id],nu=nextUntried(q.id),nr=nu?null:nextReview(q.id),n=nu||nr;
+  return (n?'<button type="button" class="qp-go nu" data-open="'+E(n.id)+'" data-onu="1"><small>'+(nu?'Next not tried':'Next to review')+'</small><b>'+E(label(n))+'</b></button>':'<span class="qp-go off"><small>Next not tried</small><b>None left</b></span>')+
+   '<button type="button" class="qp-go" data-osec="'+q.sec+'"><small>This section</small><b>'+E(secName(q.sec))+'</b></button>'+
+   '<button type="button" class="qp-go" data-ohome><small>Practice home</small><b>All sections</b></button>'+
+   '<button type="button" class="qp-go" data-olearn="'+q.sec+'"><small>Lesson slides</small><b>'+E(secName(q.sec))+'</b></button>'}
+ function nextStep(){var seq=route.seq,k=seq.indexOf(route.id),sc=route.sc;
+  if(k<seq.length-1)return {t:'Next →',id:seq[k+1]};
+  if(sc.t!=='all'&&!(sc.f&&sc.f!=='all')&&!sc.k){var j=SECS.indexOf(byId[route.id].sec);if(j>=0&&j<SECS.length-1)return {t:'Next section →',sec:SECS[j+1]}}
+  return {t:'Back to the list',up:1}}
+ function navHTML(){var q=byId[route.id],seq=route.seq,k=seq.indexOf(q.id),nx=nextStep(),note=scopeNote(route.sc);
+  return '<div class="in"><button type="button" class="btn" data-oprev'+(k<=0?' disabled':'')+'>← Previous</button>'+
+   '<span class="mid"><span><b>'+E(label(q))+'</b> · '+(k+1)+' of '+seq.length+(note?' · '+E(note):'')+'</span><span class="kbd-hint">← → to move · N next not tried · Esc list</span></span>'+
+   '<button type="button" class="btn'+(status(q)?' primary':'')+'" data-onext>'+nx.t+'</button></div>'}
+ function drawQ(){var q=byId[route.id],seq=route.seq,k=seq.indexOf(q.id),up=upOf(route),note=scopeNote(route.sc);
+  view.innerHTML='<div class="qp qp-qp"><div class="qp-qtop"><button type="button" class="qp-back" data-oup>'+CH.l+E(up.p==='home'?'All sections':secName(up.s))+'</button>'+
+   '<span class="qp-pos"><b>'+(k+1)+'</b> of '+seq.length+(note?'<span class="qp-scope"> · '+E(note)+'</span>':'')+'</span></div>'+
+   '<div class="qp-strip" role="group" aria-label="Questions in this set">'+stripHTML()+'</div>'+
+   '<article class="qp-qcard" tabindex="-1" aria-label="Book question '+E(label(q))+'">'+itemHTML(q)+'</article>'+
+   '<nav class="qp-goto" aria-label="Go to">'+gotoHTML()+'</nav></div>';
+  mount(view.querySelector('.qb-item'),q);navBar.innerHTML=navHTML();centerStrip()}
+ function centerStrip(){var st=view.querySelector('.qp-strip'),c=st&&st.querySelector('.cur');if(!c)return;st.scrollLeft=Math.max(0,c.offsetLeft-(st.clientWidth-c.offsetWidth)/2)}
+ function updQ(){if(route.p!=='q'||!view)return;var st=view.querySelector('.qp-strip'),g=view.querySelector('.qp-goto');
+  if(st){var x=st.scrollLeft;st.innerHTML=stripHTML();st.scrollLeft=x}if(g)g.innerHTML=gotoHTML();navBar.innerHTML=navHTML()}
+ function draw(){if(route.p==='q'&&!byId[route.id])route={p:'home'};if(route.p==='sec'&&SECS.indexOf(route.s)<0)route={p:'home'};
+  if(route.p==='q')drawQ();else if(route.p==='sec')drawSec();else drawHome();
+  navBar.hidden=route.p!=='q';
+  view.querySelectorAll('[data-f]').forEach(function(b){b.onclick=function(){filt=b.dataset.f;redraw('[data-f="'+filt+'"]')}});
+  var ks=view.querySelector('[data-kind]');if(ks)ks.onchange=function(){kindF=ks.value;redraw('[data-kind]')};
+  try{typeset(view)}catch(e){}}
+ function redraw(sel){var y=window.scrollY;draw();window.scrollTo(0,y);var el=sel&&view.querySelector(sel);if(el)el.focus({preventScroll:true})}
+
+ /* browser / hardware back steps through practice pages when the History API is available; nothing depends on it */
+ var hOn=true;
+ function hist(r,rep){if(!hOn)return;try{var s={qbk:1,r:r};if(rep)history.replaceState(s,'');else history.pushState(s,'')}catch(e){hOn=false}}
+ function show(r,o){if(!view)return;o=o||{};var was=!view.hidden,prev=route;
+  if(was)scrollMem[rkey(prev)]=window.scrollY;
+  route=r;
+  if(!was){document.documentElement.style.setProperty('--top-h',topH()+'px');view.hidden=false;setMode(true)}
+  draw();
+  if(route.p==='q'){NAV.last=route.id;try{localStorage.setItem(NAVK,JSON.stringify(NAV))}catch(e){}}
+  if(o.hist!=='none')hist(route,o.hist==='replace');
+  syncSide();
+  window.scrollTo(0,o.back&&route.p!=='q'?(scrollMem[rkey(route)]||0):0);
+  var f=null;if(o.back&&prev&&prev.p==='q')f=view.querySelector('.qp-qc[data-open="'+prev.id+'"]');
+  if(!f)f=route.p==='q'?view.querySelector('.qp-qcard'):view.querySelector('h2');
+  if(f&&o.focus!==false)try{f.focus({preventScroll:true})}catch(e){}}
+ function syncSide(){try{drawSide();if(!sheet.hidden)drawSheet()}catch(e){}}
+ function openQ(id,sc,o){var q=byId[id];if(!q)return;sc=sc||{t:'sec',s:q.sec};var seq=scopeIds(sc);
+  if(seq.indexOf(id)<0){sc={t:'sec',s:q.sec};seq=scopeIds(sc)}
+  filt=sc.f||'all';kindF=sc.k||'';
+  show({p:'q',id:id,sc:sc,seq:seq},o)}
+ function step(id){if(!byId[id]||route.p!=='q')return;show({p:'q',id:id,sc:route.sc,seq:route.seq},{hist:'replace'})}
+ function goUp(){var u=upOf(route);if(u)show(u,{back:true})}
+ function goNext(){if(route.p!=='q')return;var n=nextStep();if(n.id)step(n.id);else if(n.sec!=null)show({p:'sec',s:n.sec});else goUp()}
+ function goPrev(){if(route.p!=='q')return;var k=route.seq.indexOf(route.id);if(k>0)step(route.seq[k-1])}
+ function toLearn(si){var k=i;if(si!=null&&S[i].s!==si){for(var j=0;j<S.length;j++)if(S[j].s===si){k=j;break}}go(k)}
+
+ function topH(){var t=document.querySelector('.top');return t?t.offsetHeight:0}
+ function frac(ids){var n=0,ok=0,bad=0;ids.forEach(function(id){var s=status(byId[id]||{id:id});if(s)n++;if(s==='ok')ok++;if(isBad(s))bad++});
+  return '<span class="t qp'+(n===ids.length?(bad?' half':' ok'):'')+'" title="'+n+' of '+ids.length+' book questions answered">'+n+'/'+ids.length+'</span>'}
+ function badge(){var b=document.getElementById('qbN');if(b)b.textContent=tally(ALL).d+'/'+ALL.length}
+ function refreshBank(){badge();if(!view)return;syncSide();if(view.hidden)return;updQ();try{typeset(view)}catch(e){}}
+ function setMode(on){document.body.classList.toggle('practice',on);var a=document.getElementById('qbBtn'),l=document.getElementById('learnBtn');if(a)a.setAttribute('aria-pressed',on);if(l)l.setAttribute('aria-pressed',!on)}
+ function isOpen(){return !!view&&!view.hidden}
+ /* the Practice tab: from Learn it returns to the practice page you were last on; pressed again it goes to practice home */
+ function openBank(){if(!view)return;if(isOpen()){filt='all';kindF='';show({p:'home'})}else show(route)}
+ function closeBank(silent,noHist){if(!isOpen())return;scrollMem[rkey(route)]=window.scrollY;view.hidden=true;navBar.hidden=true;setMode(false);if(!noHist)hist({p:'learn'});
+  var h2=document.querySelector('#sheet .sheet-h h2');if(h2)h2.textContent='Lesson contents';
+  if(silent===true)return;try{render()}catch(e){}window.scrollTo(0,0);if(!noHist){var b=document.getElementById('learnBtn');if(b)b.focus()}}
+ function openItem(id){if(!byId[id])return;if(window.innerWidth<900){var c=document.getElementById('tClose'),tu=document.getElementById('tutor');if(c&&tu&&!tu.hidden)c.click()}openQ(id)}
+
+ /* ---------- the rail and the phone contents sheet, while in Practice ---------- */
+ function curSec(){return route.p==='sec'?route.s:route.p==='q'&&byId[route.id]?byId[route.id].sec:-1}
+ function ring(t){return t.d===t.n?'<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="var(--accent-soft)"/><path d="M5.5 9.2l2.3 2.3 4.7-4.8" fill="none" stroke="var(--accent)" stroke-width="1.8"/></svg>':
+   '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="var(--line)" stroke-width="2"/>'+(t.d?'<circle cx="9" cy="9" r="7.5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="'+(47.1*t.d/t.n).toFixed(1)+' 47.1" transform="rotate(-90 9 9)"/>':'')+'</svg>'}
+ function qRow(q,withSec){var s=status(q);return '<button type="button" class="item qr-q" data-open="'+E(q.id)+'" aria-current="'+(route.p==='q'&&route.id===q.id)+'"><i class="qr-d '+s+'" role="img" aria-label="'+ST[s]+'"></i><span class="qr-id">'+E(label(q))+'</span><span class="qr-t">'+E(first(q,70))+'</span></button>'}
+ function outlineHTML(isSheet){var cs=curSec(),ta=tally(ALL),id='qfind'+(isSheet?'2':''),qy=qQuery.trim().toLowerCase(),h='';
+  h+='<label class="lbl" for="'+id+'">Find a question</label><div class="search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input id="'+id+'" placeholder="Find a question or its number" enterkeyhint="search" autocomplete="off" value="'+E(qQuery)+'"></div>';
+  if(qy){var tk=qy.split(/\s+/),hits=ALL.filter(function(q){var t=(label(q)+' '+q.id+' '+P(q.prompt)+' '+(q.orig||'')+' '+KIND[q.kind]).toLowerCase();return tk.every(function(w){return t.indexOf(w)>=0})});
+   h+=hits.length?'<div class="sec cur">'+hits.map(function(q){return qRow(q)}).join('')+'</div>':'<p class="empty">No question matches. Try a number like '+E(label(ALL[0]))+' or one word.</p>'}
+  else{
+   h+='<div class="sec'+(route.p==='home'?' cur':'')+'"><button type="button" class="sec-h qr-home" data-ohome aria-current="'+(route.p==='home')+'">'+CH.grid+'<span>All sections</span><span class="c">'+ta.d+'/'+ta.n+'</span></button></div>';
+   SECS.forEach(function(si){var list=secList(si),t=tally(list);
+    h+='<div class="sec'+(si===cs?' cur':'')+'"><button type="button" class="sec-h" data-osec="'+si+'" aria-current="'+(route.p==='sec'&&route.s===si)+'" title="'+t.d+' of '+t.n+' questions done">'+ring(t)+'<span>'+E(secName(si))+'</span>'+(t.bad?'<span class="cdots" aria-hidden="true"><i class="no"></i></span>':'')+'<span class="c">'+t.d+'/'+t.n+'</span></button>'+
+     (si===cs?list.map(function(q){return qRow(q)}).join(''):'')+'</div>'})}
+  h+='<button type="button" class="item qr-learn" data-olearn="">'+CH.book+'<span>Back to the lesson</span></button>';
+  return h}
+ function railHTML(){var cs=curSec(),ta=tally(ALL),C=2*Math.PI*12,h='';
+  h+='<button type="button" class="r-sec qr-rh'+(route.p==='home'?' cur':'')+'" data-ohome data-name="All sections" aria-label="All sections, '+ta.d+' of '+ta.n+' questions done">'+CH.grid+'</button>';
+  SECS.forEach(function(si){var list=secList(si),t=tally(list),st=t.bad?' bad':t.d===t.n?' good':'';
+   h+='<button type="button" class="r-sec'+(si===cs?' cur':'')+st+'" data-osec="'+si+'" data-name="'+E(secName(si))+' · '+t.d+' of '+t.n+' done" aria-label="'+E(secName(si))+', '+t.d+' of '+t.n+' questions done"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="var(--track)" stroke-width="2.5"/>'+(t.d?'<circle cx="15" cy="15" r="12" fill="none" stroke="'+(si===cs?'var(--accent)':'var(--muted)')+'" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="'+(C*t.d/t.n).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 15 15)"/>':'')+'<text x="15" y="19.5" text-anchor="middle">'+(si+1)+'</text></svg>'+(st?'<i class="r-dot" aria-hidden="true"></i>':'')+'</button>';
+   if(si===cs)h+='<div class="r-pos" aria-hidden="true">'+list.map(function(q){var s=status(q);return '<i class="q '+(route.p==='q'&&route.id===q.id?'c ':'')+s+'"></i>'}).join('')+'</div>'});
+  h+='<div class="r-foot"><span class="r-n" title="'+ta.d+' of '+ta.n+' questions done">'+ta.d+'<small>/'+ta.n+'</small></span><button type="button" class="r-mk qr-rl" data-olearn="" title="Back to the lesson" aria-label="Back to the lesson">'+CH.book+'</button></div>';
+  return h}
+ function bindSide(host,isSheet){var inp=host.querySelector('.search input');
+  if(inp){inp.addEventListener('input',function(){qQuery=inp.value;var pos=inp.selectionStart;host.innerHTML=outlineHTML(isSheet);bindSide(host,isSheet);var n=host.querySelector('.search input');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}});
+   inp.addEventListener('keydown',function(e){if(e.key!=='Enter')return;e.preventDefault();var hit=qQuery.trim()?host.querySelector('.qr-q'):null;if(hit)hit.click()})}
+  var tip=document.getElementById('railTip');if(tip)host.querySelectorAll('.r-sec').forEach(function(b){function showT(){var r=b.getBoundingClientRect();tip.textContent=b.dataset.name;tip.hidden=false;tip.style.top=(r.top+r.height/2)+'px';tip.style.left=(r.right+8)+'px'}function hideT(){tip.hidden=true}
+   b.addEventListener('pointerenter',showT);b.addEventListener('focus',showT);b.addEventListener('pointerleave',hideT);b.addEventListener('blur',hideT);b.addEventListener('click',hideT)})}
+ function sideHook(host,rail){if(!isOpen())return false;host.innerHTML=rail?railHTML():outlineHTML(false);bindSide(host,false);var c=rail?null:host.querySelector('.qr-q[aria-current="true"]');if(c&&c.scrollIntoView&&document.activeElement.tagName!=='INPUT')c.scrollIntoView({block:'nearest'});return true}
+ function sheetHook(host){var h2=document.querySelector('#sheet .sheet-h h2');if(!isOpen()){if(h2)h2.textContent='Lesson contents';return false}
+  if(h2)h2.textContent='Practice';host.innerHTML=outlineHTML(true);bindSide(host,true);return true}
+
+ function init(){
+  var sw=document.getElementById('modeSw'),b=document.getElementById('qbBtn'),tb=document.getElementById('tutorBtn');
+  if(!b){if(!tb)return;b=document.createElement('button');b.className='pill qb-btn';b.id='qbBtn';b.type='button';b.textContent='Practice';tb.parentNode.insertBefore(b,tb)}
+  if(sw)sw.hidden=false;b.onclick=function(){openBank()};var lb=document.getElementById('learnBtn');if(lb)lb.onclick=function(){closeBank()};
+  view=document.createElement('section');view.className='qbv';view.hidden=true;view.setAttribute('aria-label','Practice: the book\'s questions');
+  var lay=document.querySelector('.layout');(lay||document.body).appendChild(view);
+  navBar=document.createElement('div');navBar.className='nav qp-nav';navBar.hidden=true;document.body.appendChild(navBar);badge();
+
+  /* one click handler for every practice link, wherever it sits: the pages, the rail, the phone sheet, a lesson slide */
+  document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-open],[data-osec],[data-ohome],[data-olearn],[data-oup],[data-ostep],[data-oprev],[data-onext],[data-oclear]');
+   if(!t||t.disabled)return;var d=t.dataset;
+   if(t.closest('#sheet')){try{closeSheet()}catch(x){}}
+   if('open' in d){var sc=null,la=t.closest('.qb-launch');
+    if(la)sc={t:'key',s:+la.dataset.ks};
+    else if(isOpen()&&view.contains(t)&&!d.cont){
+     if(route.p==='sec')sc={t:'sec',s:route.s,f:filt,k:kindF};
+     else if(route.p==='home'&&filtered())sc={t:'all',f:filt,k:kindF};
+     else if(route.p==='q'&&route.seq.indexOf(d.open)>=0){step(d.open);return}}
+    qQuery='';openQ(d.open,sc)}
+   else if('osec' in d){if(SECS.indexOf(+d.osec)>=0)show({p:'sec',s:+d.osec})}
+   else if('ohome' in d)show({p:'home'},{back:isOpen()&&route.p!=='home'});
+   else if('olearn' in d)toLearn(d.olearn===''?null:+d.olearn);
+   else if('oup' in d)goUp();
+   else if('ostep' in d)step(d.ostep);
+   else if('oprev' in d)goPrev();
+   else if('onext' in d)goNext();
+   else if('oclear' in d){filt='all';kindF='';redraw('h2')}});
+
+  /* on a question page the top-bar tutor button opens the tutor on that question, not on the hidden slide */
+  document.addEventListener('click',function(e){var tb=e.target.closest&&e.target.closest('#tutorBtn');if(!tb||!isOpen()||route.p!=='q')return;var tu=document.getElementById('tutor');if(!tu||!tu.hidden)return;var a=view.querySelector('.qp-qcard .qb-ask');if(!a||typeof window.__tutorAsk!=='function')return;e.stopImmediatePropagation();e.preventDefault();a.click()},true);
+
+  window.addEventListener('popstate',function(e){var s=e.state;
+   if(s&&s.qbk&&s.r&&s.r.p!=='learn'){var r=s.r;if(r.p==='q'){filt=(r.sc&&r.sc.f)||'all';kindF=(r.sc&&r.sc.k)||''}show(r,{hist:'none',back:true})}
+   else if(isOpen())closeBank(false,true)});
+
+  /* keys: arrows move between questions, N jumps to the next one not tried, 1 to 8 pick an option, Esc goes up one level */
+  document.addEventListener('keydown',function(e){if(!isOpen())return;var tg=e.target.tagName;if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT')return;if(e.key==='\\')return;
+   var tu=document.getElementById('tutor'),over=(tu&&!tu.hidden)||!sheet.hidden;
+   if(e.key==='Escape'){if(over)return;e.stopPropagation();if(route.p==='home')closeBank();else goUp();return}
+   e.stopPropagation();if(over||e.metaKey||e.ctrlKey||e.altKey||route.p!=='q')return;
+   if(e.key==='ArrowRight'){e.preventDefault();goNext()}
+   else if(e.key==='ArrowLeft'){e.preventDefault();goPrev()}
+   else if(e.key==='n'||e.key==='N'){var n=nextUntried(route.id);if(n)openQ(n.id,route.seq.indexOf(n.id)>=0?route.sc:null,{hist:'replace'})}
+   else if(/^[1-8]$/.test(e.key)&&byId[route.id].kind==='mcq'){var ob=view.querySelectorAll('.qb-work .opt')[+e.key-1];if(ob&&!ob.disabled)ob.click()}},true);
+
+  /* phone: swipe sideways on a question page, unless the touch starts on an answer control or something that scrolls */
+  var x0=null,y0=0,t0=0;
+  view.addEventListener('touchstart',function(e){if(route.p!=='q'||e.touches.length!==1||e.target.closest('input,textarea,select,svg,button,summary,.opts,.ctl,.qb-ord,.qb-plist,.qb-seg,.qb-tf,.qp-strip,pre,table'))return x0=null;var t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
+  view.addEventListener('touchend',function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(route.p==='q'&&Date.now()-t0<600&&Math.abs(dx)>70&&Math.abs(dy)<45){if(dx<0)goNext();else goPrev()}},{passive:true});
+
+  if(typeof WIDGET_NOTE!=='undefined')Object.keys(keyOf).forEach(function(si){WIDGET_NOTE['qs'+si]='This slide lists the key book practice questions on this section as cards. Tapping a card opens that question on its own page in Practice, where the student answers it. '+keyOf[si].map(function(q){return 'Book '+label(q)+': '+P(q.prompt)+' ANSWER (private): '+P(q.why)}).join(' | ')})}
+ setTimeout(init,0);window.__qbItems=QB;
+ return {open:openBank,close:closeBank,openItem:openItem,items:QB,frac:frac,isOpen:isOpen,side:sideHook,sheet:sheetHook,numOf:numOf,
+  home:function(){show({p:'home'})},section:function(si){if(SECS.indexOf(+si)>=0)show({p:'sec',s:+si})},route:function(){return route}};
+})();
+if(QBK)window.QBK=QBK;

@@ -1,0 +1,190 @@
+/* ===== design/notes.css: notes (design/notes.js). Packed by tools/build.py after engine/course.css. Same tokens, no new colours.
+   His words are in the reading serif; everything the tutor says sits in a grey box in the interface sans, labelled. ===== */
+
+/* Notes button on the slide, beside Mark */
+.n-tools{display:inline-flex;align-items:center;gap:4px;margin-left:auto}
+.slide-top .n-tools .pill{margin-right:0}
+.slide-top .n-tools #markBtn{margin-right:-8px}
+.slide-top .pill.n-pill{gap:7px;padding:0 12px;color:var(--muted);background:transparent!important;box-shadow:none!important}
+.slide-top .pill.n-pill:hover{color:var(--ink);background:var(--soft)!important}
+.slide-top .pill.n-pill.on{color:var(--accent);background:var(--accent-soft)!important}
+.n-pill .n-cnt{font:650 12.5px var(--f-ui);background:var(--accent-soft);color:var(--accent);border-radius:8px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.n-pill .n-cnt:empty{display:none}
+.n-pill.on .n-cnt{background:var(--card)}
+
+/* the margin (desktop) and the bottom sheet (phone) */
+.n-panel{position:fixed;z-index:34;top:var(--n-top,66px);right:0;bottom:0;width:min(400px,100vw);display:flex;flex-direction:column;background:var(--side);border-left:1px solid var(--line2);font-family:var(--f-ui);box-shadow:-18px 0 50px -34px rgba(0,0,0,.5)}
+.n-panel[hidden],.n-shade[hidden]{display:none}
+.n-grab{display:none}
+.n-ph{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:16px 16px 10px 18px;border-bottom:1px solid var(--line2)}
+.n-pt{display:flex;flex-direction:column;gap:2px;min-width:0}
+.n-ph h2{font:650 17px/1.3 var(--f-ui);color:var(--ink);outline:none}
+.n-where{font:500 13.5px/1.35 var(--f-ui);color:var(--muted)}
+.n-ph .n-x{height:40px;min-height:40px;padding:0 14px;font-size:14px}
+.n-pb{flex:1;overflow:auto;overscroll-behavior:contain;padding:14px 16px calc(40px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+@media (min-width:1100px){body.n-open .main{padding-right:400px}body.n-open .nav{right:400px}}
+body.n-hide .main .slide{filter:blur(7px);transition:filter .2s}
+@media (prefers-reduced-motion:reduce){body.n-hide .main .slide{transition:none}}
+
+/* one note */
+.n-card{border:1px solid var(--qline,var(--line));border-radius:14px;background:var(--card);padding:14px 14px 12px;display:flex;flex-direction:column;gap:9px;min-width:0}
+.n-card.n-fixme{border-color:var(--amber-line)}
+.n-cue{display:flex;gap:8px;font:600 14.5px/1.4 var(--f-ui);color:var(--ink)}
+.n-q{color:var(--muted);font-weight:600}
+.n-tx{font:400 16.5px/1.55 var(--f-head);color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+.n-flag{text-decoration:underline wavy var(--bad);text-underline-offset:4px;text-decoration-thickness:1.4px;text-decoration-skip-ink:none}
+.n-meta{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;font:500 13px var(--f-ui);color:var(--muted)}
+.n-st{display:inline-flex;align-items:center;gap:6px;font:600 13px var(--f-ui);padding:2px 9px 2px 7px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--soft)}
+.n-st i{width:7px;height:7px;border-radius:50%;background:currentColor}
+.n-st.n-right,.n-st.n-kept{color:var(--good);background:var(--good-soft);border-color:var(--good-line)}
+.n-st.n-fix{color:var(--amber-ink);background:var(--amber-soft);border-color:var(--amber-line)}
+.n-st.n-none i,.n-st.n-unclear i,.n-st.n-outside i{background:none;border:1.5px solid currentColor;width:8px;height:8px}
+.n-kind{font:600 12.5px var(--f-ui);color:var(--muted);border:1px solid var(--line);border-radius:7px;padding:1px 7px}
+.n-chg{color:var(--amber-ink);font-weight:600}
+.n-help{font-style:italic}
+/* the tutor's voice: always a separate grey box, labelled */
+.n-ai{font:500 14.5px/1.5 var(--f-ui);color:var(--text);background:var(--soft);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.n-ai.n-small{font-size:13px;color:var(--muted)}
+.n-ai-l{font:700 12.5px/1.2 var(--f-ui);color:var(--muted);letter-spacing:.02em}
+.n-qt{font-weight:600;color:var(--ink)}
+.n-diff .n-dtx{font:400 15.5px/1.55 var(--f-head);color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere}
+.n-diff s{color:var(--bad);text-decoration-thickness:1.3px}
+.n-diff ins{text-decoration:none;color:var(--good);font-weight:600}
+.n-dl{font:600 12.5px var(--f-ui);color:var(--muted)}
+.n-why{font-size:13.5px;color:var(--muted)}
+.n-busy,.n-msg{font:500 13.5px/1.45 var(--f-ui);color:var(--muted)}
+.n-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.n-row.n-end{justify-content:flex-end}
+.n-conf span{font:600 14px var(--f-ui);color:var(--ink);margin-right:4px}
+.btn.n-sm,.btn.n-new{display:inline-flex;align-items:center;gap:6px}
+.btn.n-sm{height:38px;min-height:38px;padding:0 14px;font-size:14px}
+.btn.n-danger{color:var(--bad)}
+.n-link{font:600 14px var(--f-ui);color:var(--accent);background:none;border:0;padding:8px 4px;min-height:38px;cursor:pointer}
+.n-link:hover{text-decoration:underline}
+.n-link.n-del{color:var(--muted);margin-left:auto}
+.n-new{align-self:flex-start;gap:8px}
+.n-tobook{align-self:flex-start;margin-top:4px}
+
+/* formula note */
+.n-fm{display:flex;flex-direction:column;gap:8px;min-width:0}
+.n-fx{font:500 18px/1.4 var(--f-mono);color:var(--ink);background:var(--soft);border-radius:10px;padding:9px 12px;overflow-wrap:anywhere}
+.n-fs{margin:0;padding-left:18px;font:400 15.5px/1.5 var(--f-head);color:var(--text)}
+.n-fs b{font-family:var(--f-mono);font-weight:500;color:var(--ink);margin-right:4px}
+.n-fl p{font:400 15.5px/1.5 var(--f-head);color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}
+.n-fl span{display:block;font:600 12.5px var(--f-ui);color:var(--muted)}
+
+/* the composer */
+.n-comp{border:1.5px solid var(--accent-line);border-radius:14px;background:var(--card);padding:12px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.n-kinds{display:flex;gap:6px;flex-wrap:wrap}
+.n-kinds button{min-height:36px;padding:0 12px;border-radius:9px;border:1px solid var(--line);background:var(--card);font:600 13.5px var(--f-ui);color:var(--muted);cursor:pointer}
+.n-kinds button[aria-checked="true"]{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.n-field{display:flex;flex-direction:column;gap:4px}
+.n-field label{font:600 13px var(--f-ui);color:var(--muted)}
+.n-field textarea,.n-field input{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;font:400 16px/1.5 var(--f-head);color:var(--ink);background:var(--bg);resize:vertical}
+.n-field input.n-mono{font-family:var(--f-mono);font-size:15px}
+.n-field textarea:focus,.n-field input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+.n-hint,.n-tip{font:500 13px/1.45 var(--f-ui);color:var(--muted)}
+.n-verb{font:600 13px/1.45 var(--f-ui);color:var(--amber-ink)}
+.n-err{font:600 13.5px var(--f-ui);color:var(--bad)}
+.n-tiprow{display:flex;flex-direction:column;gap:4px}
+.n-hide{display:inline-flex;align-items:center;gap:8px;font:500 13.5px var(--f-ui);color:var(--muted);min-height:36px;cursor:pointer}
+
+/* ---------- the Notebook page (replaces the reading column like Practice does) ---------- */
+body.notebook .main,body.notebook .nav:not(.qp-nav),body.notebook .try-cue{display:none!important}
+body.notebook .top .prog{visibility:hidden}
+.nbv{grid-column:2;min-width:0;font-family:var(--f-ui);padding:30px clamp(18px,4.5vw,56px) calc(150px + env(safe-area-inset-bottom,0px))}
+.nbv[hidden]{display:none}
+@media (min-width:1300px){body.t-open .nbv{padding-right:460px}}
+@media (min-width:1100px){body.n-open .nbv{padding-right:440px}}
+.nb,.nt{max-width:880px;margin:0 auto;display:flex;flex-direction:column;gap:14px;min-width:0}
+.nb-head{display:flex;flex-direction:column;gap:6px;margin-bottom:8px}
+.nb-h1{font:650 32px/1.2 var(--f-head);color:var(--ink);outline:none}
+.nb-sub{font:500 15.5px/1.5 var(--f-ui);color:var(--muted)}
+.nb-sub b{color:var(--ink)}
+.nb-test{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:20px 22px;border-radius:16px;background:var(--accent-soft);border:1px solid var(--accent-line)}
+.nb-tl{display:flex;flex-direction:column;gap:8px;min-width:0}
+.nb-tl h3{font:600 21px/1.3 var(--f-head);color:var(--ink)}
+.nb-tl p{font:500 14.5px/1.45 var(--f-ui);color:var(--muted)}
+.nb-scope,.nb-size,.nb-fil{display:flex;flex-wrap:wrap;gap:6px}
+.nb-scope .chip[aria-pressed="true"],.nb-size .chip[aria-pressed="true"],.nb-fil .chip[aria-pressed="true"]{border-color:var(--accent);color:var(--ink);background:var(--card);box-shadow:inset 0 0 0 1px var(--accent)}
+.nb-fil{margin-top:12px}
+.nb-fil .n{font-weight:500;margin-left:6px;color:var(--muted)}
+.nb-ready{color:var(--text)!important}
+.nb-any{display:inline-flex;align-items:center;gap:8px;font:500 14px var(--f-ui);color:var(--text);min-height:36px;cursor:pointer}
+.nb-tact{display:flex;flex-direction:column;gap:8px;flex:none;min-width:240px}
+.nb-tact .btn{width:100%}
+.nb-batch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font:500 13.5px var(--f-ui);color:var(--muted)}
+.nb-chh{font:650 22px/1.3 var(--f-head);color:var(--ink);margin:24px 0 0}
+.nb-sec{font:650 19px var(--f-ui);color:var(--ink);margin:22px 0 0;display:flex;justify-content:space-between;align-items:baseline;gap:10px;scroll-margin-top:90px}
+.nb-sec span{font:500 14px var(--f-ui);color:var(--muted)}
+.nb-page{border:1px solid var(--qline,var(--line));border-radius:16px;background:var(--card);overflow:hidden}
+.nb-ph{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 10px 6px 16px;border-bottom:1px solid var(--line2);background:var(--soft);font:600 14.5px var(--f-ui);color:var(--ink);min-height:46px}
+.nb-gone{font-style:normal;font-weight:500;color:var(--amber-ink);margin-left:6px}
+.nb-row{display:grid;grid-template-columns:34% minmax(0,1fr);border-bottom:1px solid var(--line2)}
+.nb-row:last-child{border-bottom:0}
+.nb-cue{padding:14px 16px;border-right:1px solid var(--line2);font:600 15px/1.4 var(--f-ui);color:var(--ink);overflow-wrap:anywhere}
+.nb-cue.none{color:var(--muted);font-weight:500;font-style:italic}
+.nb-nn{padding:14px 16px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.nb-acts{margin-left:auto}
+.nb-empty{border:1.5px dashed var(--qline,var(--line));border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:10px;align-items:flex-start;font:500 15px/1.5 var(--f-ui);color:var(--muted)}
+.nb-oldcard{margin-top:22px;text-align:left;border:1.5px dashed var(--qline,var(--line));border-radius:16px;padding:16px 18px;background:transparent;display:flex;flex-direction:column;gap:4px;font-family:var(--f-ui);cursor:pointer;color:var(--ink)}
+.nb-oldcard b{font:650 16px var(--f-ui)}
+.nb-oldcard span{font:500 14px/1.45 var(--f-ui);color:var(--muted)}
+.nb-old{background:var(--soft);border-radius:12px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.nb-old p{font:500 15px/1.5 var(--f-ui);color:var(--text)}
+.n-across{display:block;margin:14px 10px 4px}
+.n-rail .item{padding-left:24px}
+.n-rail .sec-h[aria-current="true"]{background:var(--soft)}
+.n-rail .item[aria-current="true"]{color:var(--ink);background:var(--soft)}
+.n-rail .item .t{margin-left:auto;font:500 12.5px var(--f-ui);color:var(--muted)}
+
+/* ---------- Test me: one card per screen ---------- */
+.nt{max-width:660px;gap:16px}
+.nt-meta{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:500 14px var(--f-ui);color:var(--muted)}
+.nt-dots{display:flex;gap:5px}
+.nt-dots i{flex:1;height:5px;border-radius:3px;background:var(--track);max-width:40px}
+.nt-dots i.k{background:var(--good)}.nt-dots i.x{background:var(--amber-dot)}.nt-dots i.c{background:var(--accent)}
+.nt-card{border:1px solid var(--accent-line);border-radius:18px;background:var(--card);padding:26px 26px 22px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.nt-from{font:600 14px var(--f-ui);color:var(--muted)}
+.nt-qq{font:600 27px/1.3 var(--f-head);color:var(--ink);text-wrap:balance;outline:none;overflow-wrap:anywhere}
+.nt-qq.nt-mono{font:500 23px/1.4 var(--f-mono)}
+.nt-say{border:1px dashed var(--line);border-radius:12px;padding:12px 14px;font:500 14.5px/1.5 var(--f-ui);color:var(--muted)}
+.nt-show{align-self:flex-start}
+.nt-rev{border-top:1px solid var(--line2);padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.nt-lab{font:600 13.5px var(--f-ui);color:var(--muted)}
+.nt-rev .n-tx{font-size:19px;line-height:1.6;color:var(--ink)}
+.nt-grade{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nt-grade .btn{width:100%;min-height:48px}
+.btn.nt-knew{background:var(--good-soft)!important;color:var(--good);box-shadow:0 0 0 1px var(--good-line)!important}
+.btn.nt-not{background:var(--amber-soft)!important;color:var(--amber-ink);box-shadow:0 0 0 1px var(--amber-line)!important}
+.nt-after{font:500 14px/1.5 var(--f-ui);color:var(--muted);text-align:center}
+.nt-miss{margin:0;padding-left:20px;font:500 15px/1.6 var(--f-ui);color:var(--text)}
+.nt-foot{justify-content:center}
+
+/* mode switch with a third button */
+@media (max-width:899px){.mode-sw.n-3 button{padding:0 12px}}
+@media (max-width:430px){.mode-sw.n-3 button{padding:0 9px;font-size:14px}}
+
+/* phone and small tablets: the margin is a bottom sheet over the lower part; the slide title stays visible above */
+@media (max-width:899px){
+  .n-panel{top:auto!important;left:0;right:0;width:auto;max-height:min(74vh,74dvh);border-left:0;border-radius:20px 20px 0 0;box-shadow:0 -12px 40px -10px rgba(0,0,0,.45),0 0 0 1px var(--ring,var(--line));z-index:36}
+  .n-grab{display:block;width:40px;height:5px;border-radius:3px;background:var(--track);margin:8px auto 0;flex:none}
+  .n-ph{padding:8px 14px 10px}
+  .n-ph .n-x{height:44px;min-height:44px}
+  .n-pb{padding:12px 14px calc(28px + env(safe-area-inset-bottom,0px))}
+  .n-shade{position:fixed;inset:0;background:rgba(0,0,0,.28);z-index:35}
+  .slide-top .n-pill .n-pl{display:none}
+  .slide-top .pill.n-pill{min-width:44px;height:44px;min-height:44px}
+  .nbv{grid-column:1;padding-top:18px}
+  body.notebook .top .prog{display:none}
+  .nb-test{flex-direction:column;align-items:stretch;padding:18px 16px}
+  .nb-tact{min-width:0}
+  .nb-h1{font-size:26px}
+  .nb-row{grid-template-columns:1fr}
+  .nb-cue{border-right:0;padding-bottom:4px}
+  .nb-nn{padding-top:4px}
+  .nt-card{padding:20px 18px}
+  .nt-qq{font-size:23px}
+  .n-kinds button,.btn.n-sm,.n-link,.nb-scope .chip,.nb-size .chip,.nb-fil .chip{min-height:44px}
+}
+@media print{.n-panel,.n-shade,.nb-test,.nb-fil{display:none}}

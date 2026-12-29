@@ -1,0 +1,6 @@
+{
+ "id": "test-graph",
+ "title": "Graph coverage engine and figures (software testing)",
+ "files": ["engine.js", "figures.js", "main.js"],
+ "registers": {"kinds": []}
+}

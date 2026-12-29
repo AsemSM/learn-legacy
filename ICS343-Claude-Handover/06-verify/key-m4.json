@@ -1,0 +1,494 @@
+{
+ "module": "4",
+ "checks": [
+  {
+   "id": "m4-c6",
+   "a": 1,
+   "why": "Random access means <b>no station is superior</b> and there is no schedule. Every station decides on its own, so they <b>compete</b>, and collisions are possible.",
+   "whyNot": {
+    "0": "Token passing is <b>controlled</b> access: stations take turns.",
+    "2": "Fixed time slots per station is <b>TDMA</b>, a channelization method.",
+    "3": "Polling is <b>controlled</b> access: a primary station decides who sends."
+   },
+   "hint": "Which option has nobody in charge?"
+  },
+  {
+   "id": "m4-c15",
+   "a": 1,
+   "why": "T<sub>fr</sub> = 500 / 250,000 = <b>2 ms</b>. Slotted ALOHA's vulnerable time is exactly T<sub>fr</sub>, so <b>2 ms</b>.",
+   "whyNot": {
+    "0": "That halves T<sub>fr</sub>. Slotted ALOHA's window <b>is</b> T<sub>fr</sub>; it's half of the pure window, not half of T<sub>fr</sub>.",
+    "2": "4 ms = 2 × T<sub>fr</sub>, the <b>pure</b> ALOHA answer.",
+    "3": "0.5 ms is 250/500, the division upside down."
+   },
+   "hint": "Find T<sub>fr</sub> = bits / rate first. Then which multiple of it is slotted?"
+  },
+  {
+   "id": "m4-c23",
+   "a": 1,
+   "why": "S = G·e<sup>−G</sup> peaks at <b>G = 1</b>, one attempt per slot on average, giving S = e<sup>−1</sup> = 0.368.",
+   "whyNot": {
+    "0": "G = ½ is where <b>pure</b> ALOHA peaks.",
+    "2": "At G = 2 there are too many collisions: S = 2e<sup>−2</sup> ≈ 0.27.",
+    "3": "0.368 is the maximum <b>S</b>, not the G that produces it."
+   },
+   "hint": "One frame per slot on average sounds about right, doesn't it?"
+  },
+  {
+   "id": "m4-c28",
+   "a": 1,
+   "why": "Carrier sense only tells a station what has <b>already arrived</b>. Within T<sub>p</sub> of someone starting, a far station still hears silence. That's propagation delay.",
+   "whyNot": {
+    "0": "True of plain CSMA, but it explains why collisions are <b>wasteful</b>, not why they happen.",
+    "2": "Long frames don't cause collisions; the delay before the first bit arrives does.",
+    "3": "ACKs are about learning the result, not about whether a collision happens."
+   },
+   "hint": "What does a station hear in the microseconds before another station's signal reaches it?"
+  },
+  {
+   "id": "m4-c34",
+   "a": 1,
+   "why": "That's the p-persistent rule for an idle channel: send with probability <b>p</b>, otherwise wait <b>one slot</b> and check again.",
+   "whyNot": {
+    "0": "That's 1-persistent (and nonpersistent) on an idle channel.",
+    "2": "That's what nonpersistent does when the channel is <b>busy</b>.",
+    "3": "Nobody waits for a busy channel. Sensing is for finding it idle."
+   },
+   "hint": "p is a probability. Where does it get used?"
+  },
+  {
+   "id": "m4-c38",
+   "a": 1,
+   "why": "CSMA/CD transmits and receives <b>at the same time</b>. A detects the collision when it hears a foreign signal (energy) <b>while still sending</b>.",
+   "whyNot": {
+    "0": "That's how <b>ALOHA</b> finds out. CSMA/CD needs no ACK to detect a collision.",
+    "2": "No NAK is involved. The receiver gets garbage and does nothing.",
+    "3": "After it finishes, it has stopped listening for collisions. That's exactly why the frame must be long enough."
+   },
+   "hint": "What does the D in CSMA/CD rely on?"
+  },
+  {
+   "id": "m4-c48",
+   "a": 1,
+   "why": "T<sub>fr</sub> ≥ 2 × 5 = <b>10 µs</b>, and 100 Mbps × 10 µs = <b>1000 bits</b> (125 bytes).",
+   "whyNot": {
+    "0": "500 bits = 100 Mbps × 5 µs. It forgets the round trip, the 2 in 2 × T<sub>p</sub>.",
+    "2": "125 is the answer in <b>bytes</b>, not bits.",
+    "3": "2000 bits doubles twice: 4 × T<sub>p</sub>."
+   },
+   "hint": "The frame has to last a full round trip."
+  },
+  {
+   "id": "m4-c49",
+   "a": 2,
+   "why": "B senses idle at 15 µs (A's first bit arrives at 20), so they collide. B hears A at <b>20 µs</b> while sending until 45: B detects. B's first bit reaches A at 15 + 20 = <b>35 µs</b>, but A finished at 30: A <b>misses</b> it. The rule T<sub>fr</sub> ≥ 2T<sub>p</sub> = 40 is broken.",
+   "whyNot": {
+    "0": "A is done at 30 µs, before B's signal arrives at 35.",
+    "1": "It's the other way round: the late starter is the one that always hears it.",
+    "3": "At 15 µs A's first bit is still 5 µs away from B, so B senses idle and sends."
+   },
+   "hint": "Each station detects when the other's first bit arrives. Is it still sending then?"
+  },
+  {
+   "id": "m4-c52",
+   "a": 1,
+   "why": "Slotted ALOHA: S = G·e<sup>−G</sup> peaks at <b>G = 1</b> with <b>0.368</b>.",
+   "whyNot": {
+    "0": "Pure ALOHA's vulnerable time is <b>2</b> × T<sub>fr</sub>. T<sub>fr</sub> is slotted.",
+    "2": "CSMA's vulnerable time is T<sub>p</sub>. 2 × T<sub>p</sub> is the round trip CSMA/CD frames must cover.",
+    "3": "The rule is T<sub>fr</sub> ≥ <b>2</b> × T<sub>p</sub>, a full round trip."
+   },
+   "hint": "Each wrong option is off by exactly a factor of 2."
+  }
+ ],
+ "book": [
+  {
+   "id": "Q3-19",
+   "a": 0,
+   "why": "<b>CSMA/CD</b> is random access: stations compete and nobody is in charge.",
+   "whyNot": {
+    "1": "Polling is <b>controlled access</b>: a primary station decides who sends.",
+    "2": "TDMA is <b>channelization</b>: the channel is split into time slots."
+   }
+  },
+  {
+   "id": "Q3-20",
+   "answers": [
+    "2"
+   ],
+   "num": 2,
+   "tol": 0.001,
+   "hints": [
+    {
+     "match": "^\\s*1\\b",
+     "msg": "1 ms is T<sub>fr</sub>, the slotted answer. Pure is twice that."
+    },
+    {
+     "match": "^\\s*2000",
+     "msg": "That's in µs. The question wants ms."
+    }
+   ],
+   "why": "T<sub>fr</sub> = 1000 / 10⁶ = <b>1 ms</b>. Pure ALOHA's vulnerable time is 2 × T<sub>fr</sub> = <b>2 ms</b>."
+  },
+  {
+   "id": "Q3-21",
+   "parts": [
+    {
+     "label": "a. S when G rises to 1",
+     "num": 0.135,
+     "tol": 0.01,
+     "ph": "3 decimals"
+    },
+    {
+     "label": "a. So the throughput…",
+     "sel": [
+      "increases",
+      "decreases",
+      "stays the same"
+     ],
+     "a": 1
+    },
+    {
+     "label": "b. S when G falls to ¼",
+     "num": 0.152,
+     "tol": 0.01,
+     "ph": "3 decimals"
+    },
+    {
+     "label": "b. So the throughput…",
+     "sel": [
+      "increases",
+      "decreases",
+      "stays the same"
+     ],
+     "a": 1
+    }
+   ],
+   "why": "S = G·e<sup>−2G</sup>. <b>a.</b> 1 × e<sup>−2</sup> = <b>0.135</b>, down from 0.184: more frames, more collisions. <b>b.</b> ¼ × e<sup>−½</sup> = <b>0.152</b>, also down: too few frames, the channel sits idle. G = ½ is the maximum, so moving either way lowers throughput."
+  },
+  {
+   "id": "Q3-22",
+   "parts": [
+    {
+     "label": "a (μs)",
+     "num": 5,
+     "tol": 0.001,
+     "ph": "μs"
+    },
+    {
+     "label": "b (μs)",
+     "num": 10,
+     "tol": 0.001,
+     "ph": "μs",
+     "hints": [
+      {
+       "match": "^\\s*15",
+       "msg": "15 μs is when the last bit arrives counted from the start. The question asks after the first bit arrived."
+      }
+     ]
+    },
+    {
+     "label": "c (μs)",
+     "num": 15,
+     "tol": 0.001,
+     "ph": "μs",
+     "hints": [
+      {
+       "match": "^\\s*20",
+       "msg": "One way only: T<sub>fr</sub> + T<sub>p</sub>."
+      }
+     ]
+    }
+   ],
+   "why": "<b>a.</b> The first bit just travels: T<sub>p</sub> = <b>5 μs</b>. <b>b.</b> The last bit leaves 10 μs after the first and travels the same path, so it arrives <b>10 μs</b> after the first. <b>c.</b> From the first bit leaving to the last bit arriving: T<sub>fr</sub> + T<sub>p</sub> = <b>15 μs</b>."
+  },
+  {
+   "id": "Q3-23",
+   "a": 1,
+   "why": "CSMA/CD needs T<sub>fr</sub> ≥ 2 × T<sub>p</sub> = <b>6 μs</b>. With 5 μs, a collision near the far end can return after the sender has finished, so it goes unnoticed.",
+   "whyNot": {
+    "0": "Longer than one-way isn't enough. The news has to come back: a round trip.",
+    "2": "In CSMA/CD the <b>sender</b> detects collisions, while it is still sending.",
+    "3": "CSMA/CD detects them fine when the frame is long enough."
+   }
+  },
+  {
+   "id": "P3-13",
+   "parts": [
+    {
+     "label": "a. A",
+     "num": 0.084,
+     "tol": 0.01,
+     "ph": "probability"
+    },
+    {
+     "label": "a. B",
+     "num": 0.144,
+     "tol": 0.01,
+     "ph": "probability"
+    },
+    {
+     "label": "a. C",
+     "num": 0.224,
+     "tol": 0.01,
+     "ph": "probability"
+    },
+    {
+     "label": "b. Network",
+     "num": 0.452,
+     "tol": 0.01,
+     "ph": "probability"
+    }
+   ],
+   "why": "In slotted Aloha a station succeeds in a slot only if it sends and the others stay silent. A: 0.2 × 0.7 × 0.6 = <b>0.084</b>. B: 0.3 × 0.8 × 0.6 = <b>0.144</b>. C: 0.4 × 0.8 × 0.7 = <b>0.224</b>. The network: 0.084 + 0.144 + 0.224 = <b>0.452</b> successful frames per slot.",
+   "note": "Your slides don't do per-station probabilities. You only need the slotted rule (a slot works only if exactly one station sends) and multiplying independent probabilities."
+  },
+  {
+   "id": "P3-16",
+   "answers": [
+    "0.5"
+   ],
+   "num": 0.5,
+   "tol": 0.001,
+   "hints": [
+    {
+     "match": "^\\s*2\\b",
+     "msg": "2 is meters per bit. Bits per meter is R / V."
+    }
+   ],
+   "why": "n<sub>b/m</sub> = R / V = 10⁸ / (2 × 10⁸) = <b>0.5 bit per meter</b>. Put another way, each bit is 2 m long on the cable."
+  },
+  {
+   "id": "P3-17",
+   "answers": [
+    "100"
+   ],
+   "num": 100,
+   "tol": 0.001,
+   "hints": [
+    {
+     "match": "^\\s*400",
+     "msg": "That uses 2 m per bit the wrong way. L<sub>b</sub> = L<sub>m</sub> × n<sub>b/m</sub> = 200 × 0.5."
+    },
+    {
+     "match": "^\\s*1\\b",
+     "msg": "That's T<sub>p</sub> in μs. Multiply by the rate to get bits."
+    }
+   ],
+   "why": "L<sub>b</sub> = L<sub>m</sub> × n<sub>b/m</sub> = 200 × 0.5 = <b>100 bits</b>. Same thing via time: T<sub>p</sub> = 200 / 2 × 10⁸ = 1 μs, and 1 μs × 100 Mbps = 100 bits."
+  },
+  {
+   "id": "P3-18",
+   "model": "<p>Let L<sub>m</sub> be the medium length, V the propagation speed and R the data rate. Then T<sub>p</sub> = L<sub>m</sub> / V and T<sub>fr</sub> = F<sub>b</sub> / R.</p><p>So T<sub>p</sub> / T<sub>fr</sub> = (L<sub>m</sub> / V) / (F<sub>b</sub> / R) = (L<sub>m</sub> × R / V) / F<sub>b</sub>.</p><p>But L<sub>m</sub> × R / V is the bit length of the medium, L<sub>b</sub> (length times bits per meter). So T<sub>p</sub> / T<sub>fr</sub> = L<sub>b</sub> / F<sub>b</sub>.</p>",
+   "points": [
+    "T<sub>p</sub> = L<sub>m</sub> / V",
+    "T<sub>fr</sub> = F<sub>b</sub> / R",
+    "Divide: T<sub>p</sub>/T<sub>fr</sub> = L<sub>m</sub>·R / (V·F<sub>b</sub>)",
+    "Recognise L<sub>m</sub>·R/V = L<sub>b</sub> (bits per meter R/V times length), so a = L<sub>b</sub>/F<sub>b</sub>"
+   ],
+   "why": "Both are the same ratio, measured once in time and once in bits."
+  },
+  {
+   "id": "P3-19",
+   "answers": [
+    "400"
+   ],
+   "num": 400,
+   "tol": 0.001,
+   "hints": [
+    {
+     "match": "^\\s*200\\b",
+     "msg": "The collision happens 20 μs out, but the news still has to travel back to the sender: another 20 μs."
+    },
+    {
+     "match": "^\\s*50\\b",
+     "msg": "That's in bytes. The question asks for bits."
+    }
+   ],
+   "why": "The collision happens 20 μs into the trip, and the collided signal needs another 20 μs to come back. The sender must still be sending at 2 × 20 = <b>40 μs</b>, so the frame needs at least 10 Mbps × 40 μs = <b>400 bits</b> (50 bytes).",
+   "note": "This reads \"occurs 20 μs after\" as the time the first bits meet out on the cable. If you read it as the moment the sender hears the collision, the answer would be 200 bits. The round-trip reading matches how your slides treat collision detection."
+  },
+  {
+   "id": "P3-20",
+   "st": [
+    {
+     "t": "The propagation time between A and B is 10 μs.",
+     "a": true,
+     "why": "2000 / (2 × 10⁸) = 10 μs."
+    },
+    {
+     "t": "B may start at t<sub>1</sub> + 8 μs.",
+     "a": true,
+     "why": "A's first bit hasn't reached B yet, so B senses idle."
+    },
+    {
+     "t": "If B starts at t<sub>1</sub> + 8 μs, both frames get through.",
+     "a": false,
+     "why": "The signals meet on the cable: a collision, and both frames are destroyed."
+    },
+    {
+     "t": "B may start at t<sub>1</sub> + 11 μs.",
+     "a": false,
+     "why": "A's signal reached B at t<sub>1</sub> + 10 μs, so B senses busy and must wait."
+    }
+   ],
+   "why": "Everything hangs on T<sub>p</sub> = 10 μs: before it, B hears idle and collides; after it, B hears A and waits."
+  },
+  {
+   "id": "P3-21",
+   "parts": [
+    {
+     "label": "After the 1st failure, R is chosen from",
+     "sel": [
+      "{0, 1}",
+      "{0, 1, 2}",
+      "{0, 1, 2, 3}",
+      "{1, 2}"
+     ],
+     "a": 0
+    },
+    {
+     "label": "1st backoff T<sub>B</sub> (μs)",
+     "num": 51.2,
+     "tol": 0.001,
+     "ph": "μs"
+    },
+    {
+     "label": "After the 2nd failure, R is chosen from",
+     "sel": [
+      "{0, 1}",
+      "{0, 1, 2}",
+      "{0, 1, 2, 3}",
+      "{1, 2, 3, 4}"
+     ],
+     "a": 2
+    },
+    {
+     "label": "2nd backoff T<sub>B</sub> (μs)",
+     "num": 102.4,
+     "tol": 0.001,
+     "ph": "μs"
+    },
+    {
+     "label": "Minimum frame time this network needs (μs)",
+     "num": 51.2,
+     "tol": 0.001,
+     "ph": "μs"
+    }
+   ],
+   "why": "After the 1st failure K = 1, so R ∈ {0, 1}; R = 1 gives T<sub>B</sub> = 1 × 51.2 = <b>51.2 μs</b>. After the 2nd, K = 2, so R ∈ {0, 1, 2, 3}; R = 2 gives <b>102.4 μs</b>. The timeline: send, detect, abort, wait 51.2 μs, sense (1-persistent), send, detect, abort, wait 102.4 μs, sense, send the whole 51.2 μs frame with no collision. T<sub>fr</sub> = 2 × T<sub>p</sub> exactly, so every collision is detected.",
+   "note": "The book asks for a drawn timeline but doesn't say when B transmits, so the exact detection times can't be fixed. This version asks for the parts that are fully determined. Some versions use T<sub>B</sub> = R × T<sub>p</sub> instead (25.6 and 51.2 μs)."
+  },
+  {
+   "id": "P3-22",
+   "st": [
+    {
+     "t": "a. The frames collide.",
+     "a": true,
+     "why": "At 23 μs B senses idle, because A's first bit arrives only at 25 μs."
+    },
+    {
+     "t": "b. A detects the collision.",
+     "a": false,
+     "why": "B's first bit reaches A at 23 + 25 = 48 μs, but A finished at 40 μs."
+    },
+    {
+     "t": "c. B detects the collision.",
+     "a": true,
+     "why": "A's first bit reaches B at 25 μs while B sends until 63 μs."
+    }
+   ],
+   "why": "T<sub>fr</sub> = 40 &lt; 2 × T<sub>p</sub> = 50, so A can finish before the collision gets back. That's exactly why the minimum frame size exists."
+  },
+  {
+   "id": "P3-23",
+   "parts": [
+    {
+     "label": "When each station detects the collision and aborts",
+     "num": 50,
+     "tol": 0.001,
+     "ph": "μs"
+    },
+    {
+     "label": "When A's retry actually starts (it senses B's dying signal first)",
+     "num": 100,
+     "tol": 0.001,
+     "ph": "μs"
+    },
+    {
+     "label": "When B's backoff ends",
+     "num": 170,
+     "tol": 0.001,
+     "ph": "μs"
+    },
+    {
+     "label": "At that moment B senses the channel as",
+     "sel": [
+      "idle",
+      "busy"
+     ],
+     "a": 1
+    },
+    {
+     "label": "When B finally starts sending",
+     "num": 270,
+     "tol": 0.001,
+     "ph": "μs"
+    },
+    {
+     "label": "Do the frames collide again?",
+     "sel": [
+      "Yes",
+      "No"
+     ],
+     "a": 1
+    }
+   ],
+   "why": "Each station hears the other's first bit at <b>50 μs</b> and aborts. The bits B sent from 0 to 50 keep arriving at A until 100 μs, so A (R = 0, no wait) senses busy and, being 1-persistent, starts at <b>100 μs</b>. B waits 1 × 120 μs and senses at <b>170 μs</b>, but A's new frame has been reaching B since 150 μs: <b>busy</b>. B waits until A's last bit passes, 100 + 120 + 50 = <b>270 μs</b>, then sends. <b>No second collision</b>: the different random numbers separated them, so yes, the random number helped.",
+   "note": "With T<sub>B</sub> = R × T<sub>p</sub> instead, B would come back at 100 μs, exactly when A restarts, sense idle (A's new bits reach B only at 150) and collide again. The answer depends on which backoff unit you use; your slides use T<sub>fr</sub> for CSMA/CD."
+  },
+  {
+   "id": "P3-24",
+   "answers": [
+    "1840"
+   ],
+   "num": 1840,
+   "tol": 0.002,
+   "hints": [
+    {
+     "match": "^\\s*3,?6[78]",
+     "msg": "That's slotted ALOHA (0.368). Pure peaks at 0.184."
+    },
+    {
+     "match": "^\\s*10,?000",
+     "msg": "That's the raw capacity. Only 18.4% of it gets through at best."
+    }
+   ],
+   "why": "T<sub>fr</sub> = 1000 / 10⁷ = 100 μs, so at most 10,000 frames/s fit. Pure ALOHA's best is S = 0.184 (at G = ½), so <b>0.184 × 10,000 = 1840 frames/s</b>."
+  },
+  {
+   "id": "P3-25",
+   "parts": [
+    {
+     "label": "a. 100 Mbps",
+     "num": 5120,
+     "tol": 0.001,
+     "ph": "bits"
+    },
+    {
+     "label": "b. 1 Gbps",
+     "num": 51200,
+     "tol": 0.001,
+     "ph": "bits"
+    },
+    {
+     "label": "c. 10 Gbps",
+     "num": 512000,
+     "tol": 0.001,
+     "ph": "bits"
+    }
+   ],
+   "why": "Same network, same T<sub>p</sub>, so the frame must still last 512 / 10⁷ = <b>51.2 μs</b>. Bits = rate × 51.2 μs: <b>5120</b>, <b>51,200</b> and <b>512,000 bits</b>. The minimum frame grows in step with the rate."
+  }
+ ]
+}

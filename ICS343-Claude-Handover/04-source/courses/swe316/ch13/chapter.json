@@ -1,0 +1,23 @@
+{
+ "id": "ch13",
+ "num": 13,
+ "short": "Observer Pattern",
+ "title": "Observer Pattern",
+ "files": [
+  "content.js",
+  "origfigs.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 13: Observer Pattern (Lecture 13, PollData example: Subject, Observer, PollData, TableView, BarChartView, PieChartView, AlertView, PollDemo client; timer polling). The student is learning it for the final exam: true/false, multiple choice (who calls attach, when notify runs, push vs pull, from a sequence diagram), short answers (polling problem, classes changed for a new observer, SRP in SubjectImpl).",
+  "numbers": "This chapter has no calculations except the slide-7 timer counts (10 ticks, 30 redraws, 24 wasted, 150 ms late). Quote code and names exactly as on the slides (attach, detach, notifyObservers, update, setVotes, getA).",
+  "calcTopics": ""
+ }
+}

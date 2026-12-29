@@ -1,0 +1,7 @@
+# Chapter 2: the physical layer
+Guiding question: how does a row of bits become something a cable can carry, how fast can it go, and how do many users share one cable?
+
+Chain: a frame must become a signal (P1 s3-7) -> repeating signals are described by amplitude, frequency, phase, wavelength (s8-15) -> one sine carries no data, so signals have a spectrum and a bandwidth (s16-25) -> cables damage signals: attenuation, distortion, noise (s26-29) -> stepped signals: levels, bit rate, bit length (s30-35) -> Nyquist and Shannon limits, the 1 MHz, SNR 63 example (s36-37) -> choosing voltages: unipolar, the lost clock, signal elements, NRZ-L, NRZ-I, RZ, Manchester, Differential Manchester, AMI, pseudoternary, comparison, decoding activities (P2 s3-14, 17) -> 4B/5B and control codes (s15-16) -> modem and devices (s18-20) -> FDM, guard bands, analog hierarchy, WDM (s21-27) -> TDM, its numbers, framing bits, T-1, DS ladder, unequal rates, statistical TDM (s28-36) -> FHSS, DSSS (s37-38) -> packet switch parts (s49).
+Left out: P2 s39-48. Tools: wave ruler with a bit to flip (line codes are learnt by changing one bit), slot and band figures (TDM and FDM are counted on the drawing), the SNR slider (the ceiling moves, Nyquist does not).
+
+Slide errata: P2 s17 lists a DC component for AMI, s12 says none (s12 is right, alternating pulses cancel). P2 s32 figure prints 44.376 Mbps for DS-3, its table 44.736 (the table is right). P1 s13 rounds pi/3 to 1.046 (1.047).

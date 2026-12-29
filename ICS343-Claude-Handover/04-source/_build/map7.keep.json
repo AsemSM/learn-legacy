@@ -1,0 +1,1143 @@
+{
+ "take": "1-140",
+ "sec": {
+  "97": 3,
+  "113": 3,
+  "114": 4,
+  "119": 4,
+  "122": 4,
+  "123": 3,
+  "124": 4,
+  "125": 3,
+  "130": 4,
+  "135": 4,
+  "1-28": 1,
+  "29-41": 2,
+  "42-67": 3,
+  "69-71": 4,
+  "72-80": 4,
+  "81-87": 3,
+  "88-91": 4,
+  "92-93": 3,
+  "94-96": 4,
+  "98-99": 4,
+  "100-101": 3,
+  "102-104": 4,
+  "105-109": 3,
+  "110-112": 4,
+  "115-118": 3,
+  "120-121": 3,
+  "126-127": 4,
+  "128-129": 3,
+  "131-134": 3,
+  "136-138": 3,
+  "139-140": 4
+ },
+ "drop": {
+  "6": "fragments and reassembly are out of scope",
+  "7": "header checksum is out of scope",
+  "9": "options need datagram header fields",
+  "13": "ICMP is out of scope",
+  "14": "quality of service is not on the slides",
+  "15": "security history is not on the slides",
+  "16": "IPSec is not on the slides",
+  "18": "fragmentation detail is out of scope",
+  "68": "DHCP is not on the slides",
+  "75": "longest-prefix forwarding is out of scope"
+ },
+ "imp": "20,21,26,30,31,32,34,36,50,65,77,79,84,85,87,88,89,90,91",
+ "fix": {
+  "5": {
+   "prompt": "<p>Packetizing at the network layer is often compared to a postal carrier. Which feature of the carrier makes the comparison fit?</p>"
+  },
+  "8": {
+   "prompt": "<p>Why did the designers of the Internet network layer not provide error control for the data being carried?</p>",
+   "why": "Routers may change fragmentation boundaries, making repeated payload checking undesirable. IP therefore checks its header rather than providing reliable end-to-end data delivery. Upper layers handle data integrity and recovery as needed."
+  },
+  "12": {
+   "o": [
+    "Dropped datagrams stay in the router buffers and block new datagrams.",
+    "Routers must slow down all the datagrams that are left.",
+    "Error control at upper layers may make senders resend duplicates of the lost packets, which adds more traffic.",
+    "Every dropped datagram is automatically forwarded to a neighbor router."
+   ]
+  },
+  "14": {
+   "prompt": "<p>Where are most quality-of-service (QoS) provisions for multimedia traffic implemented, and why?</p>",
+   "why": "For this question, choose the upper-layer approach: applications and transport mechanisms can accommodate multimedia without redesigning IP. This is not a claim that network-layer QoS is impossible; priority marking and queue management also exist."
+  },
+  "16": {
+   "why": "The calls the added security relationship a virtual connection-oriented level. More precisely, IPsec establishes security associations containing keys and policy; IP packet forwarding itself remains connectionless. Do not interpret this as IPsec turning IP into TCP."
+  },
+  "18": {
+   "prompt": "<p>When do routers normally encapsulate or decapsulate the payload of a passing packet?</p>"
+  },
+  "20": {
+   "o": [
+    "The number of the packet in its message",
+    "The destination address",
+    "The source address",
+    "The virtual-circuit label"
+   ],
+   "why": "A datagram router looks up the destination address. Each datagram is routed on its own. The source address says who sent it, not where it goes.",
+   "keyWhy": "The course compares the two approaches on exactly this point"
+  },
+  "21": {
+   "o": [
+    "The destination address only",
+    "The length of the packet",
+    "The label (virtual-circuit identifier)",
+    "The source address only"
+   ],
+   "keyWhy": "The course compares the two approaches on exactly this point"
+  },
+  "22": {
+   "why": "Each bit has two possibilities. Ten bits therefore give 2<sup>10</sup> = 1024 distinct labels, assuming none are reserved. Count combinations, not 10 times 2."
+  },
+  "23": {
+   "why": "Find the smallest b with 2<sup>b</sup> >= 3000. Since 2<sup>11</sup> = 2048 is too small and 2<sup>12</sup> = 4096 is enough, 12 bits are required. Always round the required bit count upward."
+  },
+  "26": {
+   "keyWhy": "The course's own figure shows packets arriving out of order",
+   "o": [
+    "The packets are always delivered to the upper layer in the order they were sent.",
+    "The packets must carry the same label on every link.",
+    "The packets are guaranteed to follow the path chosen in a setup phase.",
+    "The packets take different routes and arrive out of order."
+   ]
+  },
+  "28": {
+   "prompt": "<p>In a virtual-circuit service every packet carries a label, yet parts of the Internet still keep the source and destination addresses in it. Which reason explains this?</p>"
+  },
+  "29": {
+   "why": "The four delays are processing, queuing, transmission, and propagation. Encoding is not a separate category in that four-part model. Learn what each category measures rather than treating all delay as distance."
+  },
+  "30": {
+   "keyWhy": "Same calculation as the course's transmission example",
+   "miss": {
+    "0": {
+     "why": "Off by ten: 12,000 ÷ 10,000,000 = 0.0012 s.",
+     "tag": "power-of-ten"
+    },
+    "2": {
+     "why": "Off by ten: 12,000 ÷ 10,000,000 = 0.0012 s.",
+     "tag": "power-of-ten"
+    },
+    "3": {
+     "why": "That divides bytes by bits per second. 1,500 bytes are 12,000 bits.",
+     "tag": "bytes-as-bits"
+    }
+   }
+  },
+  "31": {
+   "prompt": "<p>A link is 2000 km long, and the propagation speed is 2 × 10<sup>8</sup> m/s. What is the propagation delay?</p>",
+   "keyWhy": "Same calculation as the course's cable example",
+   "miss": {
+    "0": {
+     "why": "Off by ten: 2,000,000 m ÷ (2 × 10<sup>8</sup>) m/s = 0.01 s.",
+     "tag": "power-of-ten"
+    },
+    "1": {
+     "why": "That uses 3 × 10<sup>8</sup> m/s. The question gives 2 × 10<sup>8</sup>.",
+     "tag": "wrong-speed"
+    },
+    "3": {
+     "why": "Off by ten: 2,000,000 m ÷ (2 × 10<sup>8</sup>) m/s = 0.01 s.",
+     "tag": "power-of-ten"
+    }
+   }
+  },
+  "32": {
+   "prompt": "<p>A path has 3 routers. Each transmission delay is 1 ms, each propagation delay is 2 ms, each processing delay is 0.5 ms, and each queuing delay is 4 ms. What is the total delay?</p>",
+   "why": "Use the formula (n+1)(transmission + propagation + processing) + n(queuing). With n=3: 4(1+2+0.5) + 3(4) = 14+12 = 26 ms. Processing counts can differ in other models; use the question's convention.",
+   "keyWhy": "The course's total delay formula",
+   "miss": {
+    "0": {
+     "why": "That counts 4 queues. Only the 3 routers have queues.",
+     "tag": "queue-per-link"
+    },
+    "1": {
+     "why": "That leaves out the queues: 3 × 4 = 12 ms more.",
+     "tag": "forgot-queuing"
+    },
+    "2": {
+     "why": "That counts 3 links. 3 routers make 4 links.",
+     "tag": "n-for-links"
+    }
+   }
+  },
+  "33": {
+   "prompt": "<p>In the formula for the total delay with n routers, why are there only n queuing delays but (n + 1) transmission delays?</p>",
+   "why": "With n intermediate routers there are n+1 links, including the first link from the source. The formula counts router queues only, hence n queuing terms. Count locations and links before multiplying delays."
+  },
+  "34": {
+   "prompt": "<p>A path has three links. The link from the source to R1 runs at 140 kbps, the link from R1 to R2 at 170 kbps, and the link from R2 to the destination at 150 kbps. What is the throughput, and which link is the bottleneck?</p>",
+   "keyWhy": "The course's three-link path with new rates",
+   "miss": {
+    "0": {
+     "why": "The last link could carry 150, but only 140 reach it.",
+     "tag": "last-link"
+    },
+    "2": {
+     "why": "Rates along a path are never averaged. Nothing passes the slowest link faster.",
+     "tag": "average-rate"
+    },
+    "3": {
+     "why": "That is the fastest link. The slowest one decides.",
+     "tag": "max-for-min"
+    }
+   }
+  },
+  "35": {
+   "prompt": "<p>A file of 4 × 10<sup>6</sup> bytes is sent over four links in series with rates 2 Mbps, 512 kbps, 10 Mbps, and 1 Mbps. Ignoring all delays except the bottleneck rate, about how long does the transfer take?</p>"
+  },
+  "36": {
+   "keyWhy": "The course's backbone example",
+   "miss": {
+    "0": {
+     "why": "Rates along a path are never averaged.",
+     "tag": "average-rate"
+    },
+    "1": {
+     "why": "The backbone is the fastest part. The slowest link decides.",
+     "tag": "max-for-min"
+    },
+    "2": {
+     "why": "The other access network is slower, and every bit crosses it too.",
+     "tag": "last-link"
+    }
+   }
+  },
+  "39": {
+   "o": [
+    "The packet has no label.",
+    "The destination address is too long.",
+    "The propagation speed of the medium is too low.",
+    "A packet arrives when the router's input buffer is full, so it must be dropped."
+   ],
+   "why": "A router has a limited buffer. If packets arrive faster than they can leave for long enough, the buffer fills and the next packets are dropped."
+  },
+  "41": {
+   "prompt": "<p>What is throughput at a point in a network?</p>",
+   "o": [
+    "The time a bit needs to travel from one point to another",
+    "The total delay divided by the number of routers",
+    "The number of bits passing through that point in one second",
+    "The number of packets lost per second at that point"
+   ]
+  },
+  "42": {
+   "why": "Each hexadecimal digit has 16 possibilities. Five digits give 16<sup>5</sup> = 2<sup>20</sup> = 1,048,576 addresses. A hex digit represents four bits."
+  },
+  "43": {
+   "why": "Each octal digit has 8 possibilities. Five octal digits give 8<sup>5</sup> = 2<sup>15</sup> = 32,768 addresses. An octal digit represents three bits."
+  },
+  "44": {
+   "why": "Six hexadecimal digits represent 24 bits. Compare address spaces: 2<sup>24</sup> / 2<sup>16</sup> = 2<sup>8</sup> = 256. Compare the number of combinations, not just 24 divided by 16."
+  },
+  "45": {},
+  "46": {},
+  "47": {},
+  "48": {},
+  "49": {},
+  "50": {
+   "keyWhy": "Classes by first byte, a class activity",
+   "miss": {
+    "1": {
+     "why": "The second address starts with 200, which is class C.",
+     "tag": "class-limits"
+    },
+    "2": {
+     "why": "The third address starts with 245, which is class E.",
+     "tag": "class-limits"
+    },
+    "3": {
+     "why": "The first address starts with 130, which is class B.",
+     "tag": "class-limits"
+    }
+   }
+  },
+  "51": {},
+  "52": {},
+  "53": {
+   "why": "The class-A prefix has eight bits, but its first bit is fixed at 0. Only seven can vary, giving 2<sup>7</sup> = 128 theoretical network numbers. Special reservations reduce ordinary usable assignments; the question counts the bit patterns."
+  },
+  "54": {
+   "why": "A class-C block has eight host bits: 2<sup>8</sup> = 256 total addresses, normally 254 usable hosts. Fixed class sizes were inflexible: a company needing slightly more had to obtain a much larger allocation or multiple blocks."
+  },
+  "55": {
+   "why": "Class B has a 16-bit prefix whose first two bits are fixed at 10. The remaining 14 network bits give 2<sup>14</sup> = 16,384 network numbers. Do not count the fixed class bits as freely selectable."
+  },
+  "57": {
+   "why": "A /14 leaves 32-14 = 18 variable bits. Block size = 2<sup>18</sup> = 262,144 total addresses. Only subtract reserved addresses if asked for usable hosts.",
+   "miss": {
+    "0": {
+     "why": "That is 2<sup>17</sup>, the size of a /15.",
+     "tag": "power-off-by-one"
+    },
+    "2": {
+     "why": "That is 2<sup>19</sup>, the size of a /13.",
+     "tag": "power-off-by-one"
+    },
+    "3": {
+     "why": "That is 2<sup>14</sup>. The suffix has 32 − 14 = 18 bits.",
+     "tag": "prefix-as-suffix"
+    }
+   }
+  },
+  "58": {
+   "o": [
+    "2<sup>32</sup> addresses and 0 addresses",
+    "1 address and 2<sup>32</sup> addresses",
+    "0 addresses and 2<sup>32</sup> addresses",
+    "2<sup>32</sup> addresses and 1 address"
+   ],
+   "why": "For /0, all 32 bits vary: 2<sup>32</sup> addresses. For /32, no bits vary: 2<sup>0</sup> = 1 address. A longer prefix always means a smaller block."
+  },
+  "59": {
+   "why": "4096 = 2<sup>12</sup>, so the block needs 12 host bits. Prefix length = 32-12 = 20. Thus the block is /20.",
+   "miss": {
+    "1": {
+     "why": "12 is the number of suffix bits. The prefix has 32 − 12.",
+     "tag": "suffix-as-prefix"
+    },
+    "2": {
+     "why": "A /19 has 8,192 addresses.",
+     "tag": "power-off-by-one"
+    },
+    "3": {
+     "why": "A /22 has 1,024 addresses.",
+     "tag": "power-off-by-one"
+    }
+   }
+  },
+  "60": {
+   "prompt": "<p>In classless addressing, what are the prefix lengths for blocks of N = 1 and N = 2<sup>32</sup> addresses?</p>",
+   "why": "One address needs zero variable bits, so its prefix is /32. The entire 2<sup>32</sup>-address space needs 32 variable bits, so its prefix is /0. These are the two extreme CIDR sizes."
+  },
+  "61": {
+   "miss": {
+    "0": {
+     "why": "255.254.0.0 is the mask of /15. Count the ones.",
+     "tag": "mask-off-by-one"
+    },
+    "1": {
+     "why": "255.255.192.0 is the mask of /18. Count the ones.",
+     "tag": "mask-off-by-one"
+    },
+    "3": {
+     "why": "255.248.0.0 is the mask of /13. Count the ones.",
+     "tag": "mask-off-by-one"
+    }
+   }
+  },
+  "62": {
+   "miss": {
+    "0": {
+     "why": "255.255.255.248 is the mask of /29. Count the ones.",
+     "tag": "mask-off-by-one"
+    },
+    "1": {
+     "why": "255.255.255.254 is the mask of /31. Count the ones.",
+     "tag": "mask-off-by-one"
+    },
+    "2": {
+     "why": "255.255.255.240 is the mask of /28. Count the ones.",
+     "tag": "mask-off-by-one"
+    }
+   }
+  },
+  "63": {},
+  "65": {
+   "keyWhy": "First and last address, the course's standard example",
+   "miss": {
+    "0": {
+     "why": "The start is right, but a /18 ends at 200.107.63.255.",
+     "tag": "wrong-size"
+    },
+    "2": {
+     "why": "A /18 moves in steps of 64 in byte 3, so it cannot start at 200.107.16.0.",
+     "tag": "start-not-multiple"
+    },
+    "3": {
+     "why": "A /18 moves in steps of 64 in byte 3, so it cannot start at 200.107.16.0.",
+     "tag": "start-not-multiple"
+    }
+   }
+  },
+  "66": {
+   "miss": {
+    "0": {
+     "why": "A /13 moves in steps of 8 in byte 2, so it cannot start at 70.110.0.0.",
+     "tag": "start-not-multiple"
+    },
+    "1": {
+     "why": "The start is right, but a /13 ends at 70.111.255.255.",
+     "tag": "wrong-size"
+    },
+    "3": {
+     "why": "That range is too wide: it holds more than 524,288 addresses.",
+     "tag": "wrong-size"
+    }
+   }
+  },
+  "67": {},
+  "69": {
+   "why": "Four equal networks require log2(4)=2 prefix bits. In this toy 8-bit address system, that leaves 6 host bits and 2<sup>6</sup>=64 addresses per network. Use the stated 8-bit width, not IPv4's 32 bits."
+  },
+  "70": {},
+  "72": {
+   "miss": {
+    "0": {
+     "why": "A /21 covers twice as much as the given blocks.",
+     "tag": "too-wide"
+    },
+    "2": {
+     "why": "100.20.34.0 cannot be the first address of a /22: it is not a multiple of the size.",
+     "tag": "start-not-multiple"
+    },
+    "3": {
+     "why": "A /23 is too small: it ends at 100.20.33.255.",
+     "tag": "half-the-blocks"
+    }
+   }
+  },
+  "73": {
+   "miss": {
+    "1": {
+     "why": "16.27.24.128 cannot be the first address of a /24: it is not a multiple of the size.",
+     "tag": "start-not-multiple"
+    },
+    "2": {
+     "why": "A /23 covers twice as much as the given blocks.",
+     "tag": "too-wide"
+    },
+    "3": {
+     "why": "A /25 is too small: it ends at 16.27.24.127.",
+     "tag": "half-the-blocks"
+    }
+   }
+  },
+  "74": {},
+  "76": {},
+  "77": {
+   "keyWhy": "The same plan as homework 2",
+   "miss": {
+    "0": {
+     "why": "The three blocks of 64 fill .62.0 to .62.191 only. Free space starts at .62.192.",
+     "tag": "skipped-space"
+    },
+    "1": {
+     "why": "Only two blocks of 64 end at .127. There are three.",
+     "tag": "miscount"
+    },
+    "2": {
+     "why": "That adds the needs, 3 × 50. Each one takes a block of 64.",
+     "tag": "forgot-round-up"
+    }
+   }
+  },
+  "78": {
+   "prompt": "<p>In the same allocation of 80.70.56.0/21 (two 500-address, two 250-address, three 50-address organizations, largest first), which block does the first 50-address organization receive?</p>"
+  },
+  "79": {
+   "why": "1024=2<sup>10</sup>, so borrow 10 bits: /16 becomes /26. Each subnet has 64 addresses. The last block in the /16 is 130.56.255.192 through 130.56.255.255.",
+   "keyWhy": "Homework 2 asks for the same 1,024 subnets",
+   "miss": {
+    "1": {
+     "why": "1,024 = 2<sup>10</sup>, so ten bits are added to 16. That is /26.",
+     "tag": "power-off-by-one"
+    },
+    "2": {
+     "why": "That range is right for the first /26 of byte 255, not the last one.",
+     "tag": "first-for-last"
+    },
+    "3": {
+     "why": "1,024 = 2<sup>10</sup>, so ten bits are added to 16. That is /26.",
+     "tag": "power-off-by-one"
+    }
+   }
+  },
+  "80": {
+   "why": "To create at least 200 equal subnets, borrow the smallest b with 2<sup>b</sup> >=200: b=8. The new prefix is /16+8=/24, giving 256 possible equal subnets. Borrowing fewer bits yields only 128, which is insufficient."
+  },
+  "81": {
+   "why": "Third octets 8 through 15 give eight full sets of 256 addresses: 2048=2<sup>11</sup>. Eleven host bits leave prefix 32-11=/21. The start at third octet 8 is correctly aligned.",
+   "miss": {
+    "0": {
+     "why": "From 72.16.8.0 a /20 cannot start, since 8 is not a multiple of 16.",
+     "tag": "wrong-size"
+    },
+    "1": {
+     "why": "From 72.16.8.0 a /24 ends at 72.16.8.255.",
+     "tag": "wrong-size"
+    },
+    "2": {
+     "why": "From 72.16.8.0 a /22 ends at 72.16.11.255.",
+     "tag": "wrong-size"
+    }
+   }
+  },
+  "82": {
+   "why": "16,384=2<sup>14</sup>, so there are 14 host bits. Prefix=32-14=/18. Such blocks advance by 64 in the third octet, matching the given start of 64.",
+   "miss": {
+    "0": {
+     "why": "14 is the number of suffix bits. The prefix has 32 − 14.",
+     "tag": "suffix-as-prefix"
+    },
+    "2": {
+     "why": "A /19 has 8,192 addresses.",
+     "tag": "power-off-by-one"
+    },
+    "3": {
+     "why": "A /16 has 65,536 addresses.",
+     "tag": "power-off-by-one"
+    }
+   }
+  },
+  "84": {
+   "keyWhy": "The course's three mask operations",
+   "miss": {
+    "0": {
+     "why": "That keeps only the suffix bits of the address.",
+     "tag": "wrong-operation"
+    },
+    "1": {
+     "why": "AND with the mask clears the suffix. That is the first address.",
+     "tag": "first-for-last"
+    },
+    "3": {
+     "why": "That is the number of addresses in the block.",
+     "tag": "count-for-last"
+    }
+   }
+  },
+  "85": {
+   "keyWhy": "Same method as the course's /27 example"
+  },
+  "86": {
+   "miss": {
+    "0": {
+     "why": "The address 52.17.200.77 is not even in this range.",
+     "tag": "not-containing"
+    },
+    "1": {
+     "why": "A /20 moves in steps of 16 in byte 3, so it cannot start at 52.17.200.0.",
+     "tag": "start-not-multiple"
+    },
+    "3": {
+     "why": "A /20 moves in steps of 16 in byte 3, so it cannot start at 52.17.200.0.",
+     "tag": "start-not-multiple"
+    }
+   }
+  },
+  "87": {
+   "why": "1024=2<sup>10</sup> requires /22. Its third-octet block size is 4, so a network must start on a multiple of 4 with a zero fourth octet. 18.14.12.0 satisfies that alignment.",
+   "keyWhy": "The block the course hands to an ISP",
+   "miss": {
+    "0": {
+     "why": "A block of 1,024 takes 4 steps in the third byte, and 13 is not a multiple of 4.",
+     "tag": "start-not-multiple"
+    },
+    "2": {
+     "why": "A block of 1,024 takes 4 steps in the third byte, and 10 is not a multiple of 4.",
+     "tag": "start-not-multiple"
+    },
+    "3": {
+     "why": "A block of 1,024 takes 4 steps in the third byte, and 14 is not a multiple of 4.",
+     "tag": "start-not-multiple"
+    }
+   }
+  },
+  "88": {
+   "why": "A single CIDR block must have power-of-two size. 2048 is too small for 3000, so choose 4096=2<sup>12</sup>. Twelve host bits imply /20.",
+   "keyWhy": "Same method as the course's 1,000-address request",
+   "miss": {
+    "0": {
+     "why": "The size is right, but 12 is the number of suffix bits. 32 − 12 = 20.",
+     "tag": "suffix-as-prefix"
+    },
+    "1": {
+     "why": "2,048 is below 3,000. Round up, not to the nearest.",
+     "tag": "rounded-down"
+    },
+    "2": {
+     "why": "A block must be a power of 2, and 3,000 is not.",
+     "tag": "forgot-round-up"
+    }
+   }
+  },
+  "89": {
+   "keyWhy": "Same method as the course's three-subnet example",
+   "miss": {
+    "1": {
+     "why": "That leaves .192 to .223 empty. The next free address is .192.",
+     "tag": "skipped-space"
+    },
+    "2": {
+     "why": "A /28 has 16 addresses, too few for 25.",
+     "tag": "prefix-too-long"
+    },
+    "3": {
+     "why": "160 is inside the block of the 50, which runs from .128 to .191.",
+     "tag": "forgot-round-up"
+    }
+   }
+  },
+  "90": {
+   "keyWhy": "The rule behind the course's three-subnet example"
+  },
+  "91": {
+   "keyWhy": "The course's aggregation example",
+   "miss": {
+    "0": {
+     "why": "That is only the first of the four blocks.",
+     "tag": "one-block-only"
+    },
+    "1": {
+     "why": "A /25 holds two of the four blocks.",
+     "tag": "half-the-blocks"
+    },
+    "3": {
+     "why": "A /16 also covers thousands of addresses that belong to others.",
+     "tag": "too-wide"
+    }
+   }
+  },
+  "93": {
+   "miss": {
+    "0": {
+     "why": "Routers have an IPv4 address on every network they join.",
+     "tag": "no-address"
+    },
+    "1": {
+     "why": "Input and output of one connection share its address.",
+     "tag": "address-per-direction"
+    },
+    "2": {
+     "why": "An address names a connection, not a machine. Three connections need three.",
+     "tag": "address-per-machine"
+    }
+   }
+  },
+  "94": {
+   "why": "Need h such that 2<sup>h</sup>-2 >=30. h=5 gives exactly 30 usable hosts, so use /27. Borrowing 27-24=3 bits gives 2<sup>3</sup>=8 subnets.",
+   "miss": {
+    "0": {
+     "why": "32 subnets would be /29, with 6 usable hosts each. The question needs 30.",
+     "tag": "prefix-too-long"
+    },
+    "2": {
+     "why": "4 subnets would be /26. They can be cut smaller: a /27 still has 30 usable hosts.",
+     "tag": "prefix-too-short"
+    },
+    "3": {
+     "why": "16 subnets would be /28, with 14 usable hosts each. The question needs 30.",
+     "tag": "prefix-too-long"
+    }
+   }
+  },
+  "95": {
+   "miss": {
+    "1": {
+     "why": "A /22 has room for 1,022 hosts. A longer prefix still holds 500 and wastes less.",
+     "tag": "prefix-too-short"
+    },
+    "2": {
+     "why": "A /24 has 256 addresses, 254 of them usable. That is too few for 500.",
+     "tag": "prefix-too-long"
+    },
+    "3": {
+     "why": "A /25 has 128 addresses, 126 of them usable. That is too few for 500.",
+     "tag": "prefix-too-long"
+    }
+   }
+  },
+  "96": {
+   "why": "2<sup>9</sup>-2=510 is too small; 2<sup>10</sup>-2=1022 supports 1000. Ten host bits mean /22. A longer prefix would leave fewer host bits and fail the requirement.",
+   "miss": {
+    "0": {
+     "why": "A /24 has 256 addresses, 254 of them usable. That is too few for 1,000.",
+     "tag": "prefix-too-long"
+    },
+    "1": {
+     "why": "A /23 has 512 addresses, 510 of them usable. That is too few for 1,000.",
+     "tag": "prefix-too-long"
+    },
+    "3": {
+     "why": "A /21 has room for 2,046 hosts. A longer prefix still holds 1,000 and wastes less.",
+     "tag": "prefix-too-short"
+    }
+   }
+  },
+  "97": {
+   "miss": {
+    "0": {
+     "why": "192.168.15.64 is inside the block, but the block goes on to 192.168.15.127, where all suffix bits are 1.",
+     "tag": "stops-early"
+    },
+    "1": {
+     "why": "192.168.15.255 is already outside: the next block starts at 192.168.15.128.",
+     "tag": "past-the-block"
+    },
+    "2": {
+     "why": "192.168.15.126 is the last address a computer may use. The broadcast address is one higher.",
+     "tag": "last-host"
+    }
+   }
+  },
+  "98": {
+   "miss": {
+    "1": {
+     "why": "192.168.1.0 cannot be the first address of a /22: it is not a multiple of the size.",
+     "tag": "start-not-multiple"
+    },
+    "2": {
+     "why": "A /21 covers twice as much as the given blocks.",
+     "tag": "too-wide"
+    },
+    "3": {
+     "why": "A /23 is too small: it ends at 192.168.1.255.",
+     "tag": "half-the-blocks"
+    }
+   }
+  },
+  "99": {},
+  "100": {
+   "miss": {
+    "0": {
+     "why": "The start is right, but a /26 ends at 192.168.50.255.",
+     "tag": "wrong-size"
+    },
+    "2": {
+     "why": "The address 192.168.50.200 is not even in this range.",
+     "tag": "not-containing"
+    },
+    "3": {
+     "why": "The address 192.168.50.200 is not even in this range.",
+     "tag": "not-containing"
+    }
+   }
+  },
+  "101": {
+   "why": "/22 leaves 10 host bits: 2<sup>10</sup>=1024 total addresses. Excluding the network and broadcast gives 1022 usable hosts, under the question's single-subnet assumption."
+  },
+  "102": {
+   "why": "Marketing needs 400 usable: 2<sup>9</sup>-2=510 -> /23. Sales needs 200 usable: 2<sup>8</sup>-2=254 -> /24. Smaller blocks would not fit, so these are the minimum suitable sizes.",
+   "miss": {
+    "0": {
+     "why": "Sales needs 200 hosts. A /24 with 254 is enough.",
+     "tag": "prefix-too-short"
+    },
+    "1": {
+     "why": "A /22 has 1,022 usable hosts. A /23 with 510 is enough for 400.",
+     "tag": "prefix-too-short"
+    },
+    "2": {
+     "why": "A /24 has 254 usable hosts, too few for 400.",
+     "tag": "prefix-too-long"
+    }
+   }
+  },
+  "103": {
+   "miss": {
+    "0": {
+     "why": "A /28 has 16 addresses, 14 of them usable. That is too few for 50.",
+     "tag": "prefix-too-long"
+    },
+    "1": {
+     "why": "A /27 has 32 addresses, 30 of them usable. That is too few for 50.",
+     "tag": "prefix-too-long"
+    },
+    "3": {
+     "why": "A /25 has room for 126 hosts. A longer prefix still holds 50 and wastes less.",
+     "tag": "prefix-too-short"
+    }
+   }
+  },
+  "104": {
+   "why": "60 usable hosts require six host bits because 2<sup>6</sup>-2=62. The child prefix is /26. From /20 to /26, borrow six bits, creating 2<sup>6</sup>=64 subnets.",
+   "miss": {
+    "0": {
+     "why": "32 subnets would be /25. They can be cut smaller: a /26 still has 62 usable hosts.",
+     "tag": "prefix-too-short"
+    },
+    "2": {
+     "why": "16 subnets would be /24. They can be cut smaller: a /26 still has 62 usable hosts.",
+     "tag": "prefix-too-short"
+    },
+    "3": {
+     "why": "128 subnets would be /27, with 30 usable hosts each. The question needs 60.",
+     "tag": "prefix-too-long"
+    }
+   }
+  },
+  "105": {},
+  "106": {
+   "miss": {
+    "0": {
+     "why": "172.31.24.255 is already outside: the next block starts at 172.31.24.0.",
+     "tag": "past-the-block"
+    },
+    "2": {
+     "why": "172.31.16.255 is inside the block, but the block goes on to 172.31.23.255, where all suffix bits are 1.",
+     "tag": "stops-early"
+    },
+    "3": {
+     "why": "172.31.31.255 is already outside: the next block starts at 172.31.24.0.",
+     "tag": "past-the-block"
+    }
+   }
+  },
+  "107": {},
+  "108": {
+   "why": "/29 leaves three host bits: 2<sup>3</sup>=8 total addresses. Subtract network and broadcast to get six usable hosts. The prefix, not the specific host value .55, determines capacity."
+  },
+  "109": {},
+  "110": {
+   "miss": {
+    "0": {
+     "why": "A /21 is too small: it ends at 172.16.7.255.",
+     "tag": "half-the-blocks"
+    },
+    "1": {
+     "why": "A /19 covers twice as much as the given blocks.",
+     "tag": "too-wide"
+    },
+    "2": {
+     "why": "A /22 is too small: it ends at 172.16.3.255.",
+     "tag": "half-the-blocks"
+    }
+   }
+  },
+  "111": {
+   "miss": {
+    "0": {
+     "why": "A /24 takes the whole block and leaves nothing for the second subnet.",
+     "tag": "prefix-too-short"
+    },
+    "1": {
+     "why": "A /26 has 62 usable hosts, too few for 120.",
+     "tag": "prefix-too-long"
+    },
+    "3": {
+     "why": "A /28 has 14 usable hosts, too few for 30.",
+     "tag": "prefix-too-long"
+    }
+   }
+  },
+  "112": {
+   "miss": {
+    "1": {
+     "why": "A /25 has 128 addresses, 126 of them usable. That is too few for 300.",
+     "tag": "prefix-too-long"
+    },
+    "2": {
+     "why": "A /24 has 256 addresses, 254 of them usable. That is too few for 300.",
+     "tag": "prefix-too-long"
+    },
+    "3": {
+     "why": "A /22 has room for 1,022 hosts. A longer prefix still holds 300 and wastes less.",
+     "tag": "prefix-too-short"
+    }
+   }
+  },
+  "113": {
+   "miss": {
+    "0": {
+     "why": "That start is too low. The multiple of 32 at or below the address is 32.",
+     "tag": "wrong-step"
+    },
+    "1": {
+     "why": "Byte 3 of the first address must be a multiple of 32. In 10.15.35.0 some suffix bits are still 1.",
+     "tag": "start-not-multiple"
+    },
+    "2": {
+     "why": "That start is too low. The multiple of 32 at or below the address is 32.",
+     "tag": "wrong-step"
+    }
+   }
+  },
+  "114": {
+   "why": "Solve 2<sup>h</sup>-2=14: 2<sup>h</sup>=16, so h=4. Prefix=32-4=/28. This is 16 total addresses with exactly 14 usable.",
+   "miss": {
+    "0": {
+     "why": "A /30 has 4 addresses, 2 of them usable. That is too few for 14.",
+     "tag": "prefix-too-long"
+    },
+    "1": {
+     "why": "A /27 has room for 30 hosts. A longer prefix still holds 14 and wastes less.",
+     "tag": "prefix-too-short"
+    },
+    "3": {
+     "why": "A /29 has 8 addresses, 6 of them usable. That is too few for 14.",
+     "tag": "prefix-too-long"
+    }
+   }
+  },
+  "115": {
+   "miss": {
+    "0": {
+     "why": "198.51.100.95 is already outside: the next block starts at 198.51.100.80.",
+     "tag": "past-the-block"
+    },
+    "2": {
+     "why": "198.51.100.80 is already outside: the next block starts at 198.51.100.80.",
+     "tag": "past-the-block"
+    },
+    "3": {
+     "why": "198.51.100.83 is already outside: the next block starts at 198.51.100.80.",
+     "tag": "past-the-block"
+    }
+   }
+  },
+  "116": {},
+  "117": {
+   "miss": {
+    "0": {
+     "why": "255.255.192.0 is the mask of /18. Count the ones.",
+     "tag": "mask-off-by-one"
+    },
+    "2": {
+     "why": "255.255.248.0 is the mask of /21. Count the ones.",
+     "tag": "mask-off-by-one"
+    },
+    "3": {
+     "why": "255.255.240.0 is the mask of /20. Count the ones.",
+     "tag": "mask-off-by-one"
+    }
+   }
+  },
+  "118": {},
+  "119": {
+   "why": "200 usable hosts require eight host bits, giving /24 and 254 usable hosts. Subdividing /16 into /24 borrows eight bits. Thus there are 2<sup>8</sup>=256 equal subnets.",
+   "miss": {
+    "0": {
+     "why": "512 subnets would be /25, with 126 usable hosts each. The question needs 200.",
+     "tag": "prefix-too-long"
+    },
+    "1": {
+     "why": "128 subnets would be /23. They can be cut smaller: a /24 still has 254 usable hosts.",
+     "tag": "prefix-too-short"
+    },
+    "2": {
+     "why": "1,024 subnets would be /26, with 62 usable hosts each. The question needs 200.",
+     "tag": "prefix-too-long"
+    }
+   }
+  },
+  "120": {},
+  "121": {},
+  "122": {
+   "miss": {
+    "0": {
+     "why": "From a /23, a /27 gives 16 subnets, not 4.",
+     "tag": "power-off-by-one"
+    },
+    "1": {
+     "why": "From a /23, a /26 gives 8 subnets, not 4.",
+     "tag": "power-off-by-one"
+    },
+    "2": {
+     "why": "From a /23, a /24 gives 2 subnets, not 4.",
+     "tag": "power-off-by-one"
+    }
+   }
+  },
+  "123": {},
+  "124": {
+   "why": "1200 usable hosts need 11 host bits: 2<sup>10</sup>-2=1022 is too small, but 2<sup>11</sup>-2=2046 is enough. Thus use /21. A /16 contains 2<sup>21-16</sup>=32 such subnets.",
+   "miss": {
+    "0": {
+     "why": "8 subnets would be /19. They can be cut smaller: a /21 still has 2,046 usable hosts.",
+     "tag": "prefix-too-short"
+    },
+    "1": {
+     "why": "16 subnets would be /20. They can be cut smaller: a /21 still has 2,046 usable hosts.",
+     "tag": "prefix-too-short"
+    },
+    "3": {
+     "why": "64 subnets would be /22, with 1,022 usable hosts each. The question needs 1,200.",
+     "tag": "prefix-too-long"
+    }
+   }
+  },
+  "125": {
+   "miss": {
+    "0": {
+     "why": "The mask of /26 ends in 192, not 240.",
+     "tag": "mask-off-by-one"
+    },
+    "1": {
+     "why": "The mask of /27 ends in 224, not 240.",
+     "tag": "mask-off-by-one"
+    },
+    "2": {
+     "why": "The mask of /29 ends in 248, not 240.",
+     "tag": "mask-off-by-one"
+    }
+   }
+  },
+  "126": {},
+  "127": {
+   "why": "The prefix grows from 19 to 23, borrowing four bits. The number of children is 2<sup>4</sup>=16. Equivalently, divide 8192 parent addresses by 512 per child.",
+   "miss": {
+    "0": {
+     "why": "4 = 2<sup>2</sup>, but 23 − 19 = 4 bits lie between them, and 2<sup>4</sup> = 16.",
+     "tag": "power-off-by-one"
+    },
+    "1": {
+     "why": "8 = 2<sup>3</sup>, but 23 − 19 = 4 bits lie between them, and 2<sup>4</sup> = 16.",
+     "tag": "power-off-by-one"
+    },
+    "3": {
+     "why": "32 = 2<sup>5</sup>, but 23 − 19 = 4 bits lie between them, and 2<sup>4</sup> = 16.",
+     "tag": "power-off-by-one"
+    }
+   }
+  },
+  "128": {
+   "miss": {
+    "0": {
+     "why": "192.0.2.192 is above the address in the question, so it cannot be the first one.",
+     "tag": "start-above"
+    },
+    "2": {
+     "why": "That start is too low. The multiple of 128 at or below the address is 128.",
+     "tag": "wrong-step"
+    },
+    "3": {
+     "why": "That start is too low. The multiple of 128 at or below the address is 128.",
+     "tag": "wrong-step"
+    }
+   }
+  },
+  "129": {
+   "miss": {
+    "0": {
+     "why": "10.1.1.31 is already outside: the next block starts at 10.1.1.16.",
+     "tag": "past-the-block"
+    },
+    "2": {
+     "why": "10.1.1.16 is already outside: the next block starts at 10.1.1.16.",
+     "tag": "past-the-block"
+    },
+    "3": {
+     "why": "10.1.1.14 is the last address a computer may use. The broadcast address is one higher.",
+     "tag": "last-host"
+    }
+   }
+  },
+  "130": {},
+  "131": {
+   "miss": {
+    "1": {
+     "why": "172.16.95.255 is inside the block, but the block goes on to 172.16.127.255, where all suffix bits are 1.",
+     "tag": "stops-early"
+    },
+    "2": {
+     "why": "172.16.63.255 lies below the first address, 172.16.64.0.",
+     "tag": "below-the-block"
+    },
+    "3": {
+     "why": "172.16.64.255 is inside the block, but the block goes on to 172.16.127.255, where all suffix bits are 1.",
+     "tag": "stops-early"
+    }
+   }
+  },
+  "132": {},
+  "133": {
+   "why": "/17 leaves 15 host bits. Total=2<sup>15</sup>=32,768; usable=32,768-2=32,766. The subtraction applies to ordinary network and broadcast reservations."
+  },
+  "134": {
+   "miss": {
+    "1": {
+     "why": "Byte 4 of the first address must be a multiple of 8. In 10.20.15.60 some suffix bits are still 1.",
+     "tag": "start-not-multiple"
+    },
+    "2": {
+     "why": "Byte 4 of the first address must be a multiple of 8. In 10.20.15.62 some suffix bits are still 1.",
+     "tag": "start-not-multiple"
+    },
+    "3": {
+     "why": "10.20.15.64 is above the address in the question, so it cannot be the first one.",
+     "tag": "start-above"
+    }
+   }
+  },
+  "135": {
+   "why": "Two host bits give only two usable hosts, so at least three are needed. /29 provides six usable hosts and eight total addresses. A /24 contains 2<sup>29-24</sup>=32 such subnets.",
+   "miss": {
+    "0": {
+     "why": "64 subnets would be /30, with 2 usable hosts each. The question needs 4.",
+     "tag": "prefix-too-long"
+    },
+    "1": {
+     "why": "128 subnets would be /31, with 0 usable hosts each. The question needs 4.",
+     "tag": "prefix-too-long"
+    },
+    "3": {
+     "why": "16 subnets would be /28. They can be cut smaller: a /29 still has 6 usable hosts.",
+     "tag": "prefix-too-short"
+    }
+   }
+  },
+  "136": {},
+  "137": {
+   "miss": {
+    "0": {
+     "why": "203.0.113.32 is already outside: the next block starts at 203.0.113.32.",
+     "tag": "past-the-block"
+    },
+    "1": {
+     "why": "203.0.113.30 is the last address a computer may use. The broadcast address is one higher.",
+     "tag": "last-host"
+    },
+    "2": {
+     "why": "203.0.113.63 is already outside: the next block starts at 203.0.113.32.",
+     "tag": "past-the-block"
+    }
+   }
+  },
+  "138": {},
+  "139": {
+   "miss": {
+    "0": {
+     "why": "A /25 has room for 126 hosts. A longer prefix still holds 25 and wastes less.",
+     "tag": "prefix-too-short"
+    },
+    "2": {
+     "why": "A /26 has room for 62 hosts. A longer prefix still holds 25 and wastes less.",
+     "tag": "prefix-too-short"
+    },
+    "3": {
+     "why": "A /28 has 16 addresses, 14 of them usable. That is too few for 25.",
+     "tag": "prefix-too-long"
+    }
+   }
+  },
+  "140": {
+   "why": "Borrow 28-24=4 bits. The number of /28 subnets is 2<sup>4</sup>=16. Each has 16 total addresses, and 16x16=256 fills the parent /24.",
+   "o": [
+    "32",
+    "8",
+    "16",
+    "4"
+   ],
+   "miss": {
+    "0": {
+     "why": "32 = 2<sup>5</sup>, but 28 − 24 = 4 bits were added, and 2<sup>4</sup> = 16.",
+     "tag": "power-off-by-one"
+    },
+    "1": {
+     "why": "8 = 2<sup>3</sup>, but 28 − 24 = 4 bits were added, and 2<sup>4</sup> = 16.",
+     "tag": "power-off-by-one"
+    },
+    "3": {
+     "why": "4 = 2<sup>2</sup>, but 28 − 24 = 4 bits were added, and 2<sup>4</sup> = 16.",
+     "tag": "power-off-by-one"
+    }
+   }
+  }
+ }
+}

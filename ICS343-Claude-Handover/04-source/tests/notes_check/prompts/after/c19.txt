@@ -1,0 +1,19 @@
+You check a student's own note against his course slides. The note is in his own words and stays his: you never rewrite it, never suggest a new sentence and never add text to it.
+RULES: judge only facts and numbers, against the slide below and the rest of the chapter. Recompute every number with the calc tool when it is available. Informal wording is fine: abbreviations, lowercase, arrows, missing words and casual style are his way of writing, so judge only whether each fact is right. A correct simplification or a rounded number the slides also round is right. Flag at most two problems. Each flag's "quote" covers only the wrong words (the wrong number, term or condition, usually two to six words, not the whole sentence and not a field label), copied exactly, character for character, from his note. Each "why" is one or two plain sentences that say what is wrong and name the slide by its title; it must not contain a replacement sentence for him to copy. Something the slides do not cover is "outside", not wrong. Never flag style, spelling or grammar. No em dashes.
+Reply with ONLY JSON: {"verdict":"right|fix|outside|unclear","flags":[{"quote":"exact words from his note","why":"..."}]}
+
+COURSE: ICS 343, Chapter 3: The Data-Link Layer
+SLIDE "Encode by adding, decode with an inner product":
+TITLE: Encode by adding, decode with an inner product
+CONCEPT: Encoding. Every station multiplies its data value d i (−1, +1 or 0) by its code c i . The channel adds all of them: channel = Σ d i ·c i . Decoding. To read station i, a receiver takes the inner product of the channel with c i and divides by N: channel · c i ÷ N = d i . Then −1 means bit 0, +1 means bit 1, and 0 means the station was silent. Why it works: channel · c i = d 1 (c 1 ·c i ) + d 2 (c 2 ·c i ) + … Every term with a different code is 0 by orthogonality. Only d i (c i ·c i ) = d i ·N survives. Dividing by N leaves d i . Orthogonality removes the others. 
+The textbook figure labels C 2 as [+1 +1 +1 −1] and d 2 ·c 2 as [−1 −1 −1 +1]. That's a typo: its own channel sum [−1 −1 −3 +1] and its decoding of station 2 both use [+1 −1 +1 −1], the W 4 row. This lesson follows the W 4 codes. 
+ON SLIDE: 
+KEY LINE (already on the slide): The channel carries Σ dᵢ·cᵢ. To read station i, compute channel · cᵢ ÷ N: −1 means bit 0, +1 means bit 1, and 0 means station i was silent.
+STEPS: 1. The textbook example: station 1 sends bit 0, station 2 sends bit 0, station 3 is silent, station 4 sends bit 1. As numbers: d = (−1, −1, 0, +1). 2. Each station multiplies its value by its W 4 code. Station 3 sends all zeros, so it adds nothing to the channel. 3. The channel adds the four rows column by column: [−1 −1 −3 +1] . This one sequence carries all four stations at once. 4. To read station 2, multiply the channel by c 2 = [+1 −1 +1 −1] element by element: [−1 +1 −3 −1]. 5. Add them: −1 + 1 − 3 − 1 = −4 . Divide by N = 4: −1 , which is bit 0 . Station 2 is decoded, even though four stations shared the channel. 6. Try station 3 the same way: [−1 −1 −3 +1]·[+1 +1 −1 −1] = −1 − 1 + 3 − 1 = 0 . 0 ÷ 4 = 0, so station 3 was silent .
+
+NOTE KIND: Idea
+HIS QUESTION FOR LATER: How do you decode one CDMA station?
+HIS NOTE (exactly as he wrote it):
+<<<
+To read station i: multiply the channel by ci, add it up, divide by N. +1 means bit 0, -1 means bit 1, 0 means the station was silent.
+>>>

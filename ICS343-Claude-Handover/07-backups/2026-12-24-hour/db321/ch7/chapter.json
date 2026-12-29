@@ -1,0 +1,13 @@
+{
+ "id": "ch7",
+ "num": 7,
+ "short": "Normal forms",
+ "title": "Normal forms",
+ "files": ["content.js", "widgets.js", "tutor.js", "questions.js"],
+ "exports": {"notes": "WIDGET_NOTE", "opdoc": "OPDOC", "scope": "SCOPE"},
+ "tutor": {
+  "focus": "Chapter 7: Normal forms. The student is learning it from these slides for a quiz (multiple choice and short answers).",
+  "numbers": "every computed value must come from the calc tool (ops ch7.*) when it is available. Never do arithmetic in your head.",
+  "calcTopics": ""
+ }
+}

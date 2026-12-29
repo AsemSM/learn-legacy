@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Eve against three tools</title>
+<meta name="claude:search" content="An animated explainer of three network security tools: the hash digest, the message authentication code (MAC) and the digital signature. An order travels from Alice to Bob, Eve attacks it, and the viewer steps through each result, then plays Eve and predicts nine outcomes. Bright postal yellow stage with small numbers computed live.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#16171b);--ink:light-dark(#17181c,#f3f1ea);--soft:light-dark(#5b5d66,#b4b2aa);--line:light-dark(#17181c,#55575f);--field:light-dark(#ffc83d,#dca423);--fill:light-dark(#fff3cf,#2b2616);--red:light-dark(#c9141f,#ff7a78);--blue:light-dark(#1746c9,#8fb0ff);--cond:"Barlow Condensed","Arial Narrow",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,"Segoe UI",sans-serif;overflow-x:clip}
+.in{max-width:1120px;margin:auto;padding-inline:max(16px,4vw)}
+.field{background:var(--field);color:#17181c}
+h1,h2{font-family:var(--cond);font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:clamp(28px,4vw,38px)}
+header p,section>p{max-width:66ch;margin:8px 0 0}
+.field header{padding:26px 0 6px}
+svg{display:block;width:100%;height:auto;font-family:var(--cond);font-weight:600}
+.play{background:#17181c;color:#fff;padding:16px 0 18px}
+.cap{font-size:clamp(18px,2.1vw,21px);line-height:1.45;margin:0;min-height:5.9em;max-width:70ch}
+@media(max-width:620px){.cap{min-height:9em}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:600 17px/1.2 Barlow,sans-serif;min-height:44px;padding:8px 18px;border:2px solid currentColor;border-radius:6px;background:none;color:inherit;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}
+.go{background:#ffc83d;color:#17181c;border-color:#ffc83d;min-width:104px}
+:focus-visible{outline:3px solid #3f7bff;outline-offset:2px}
+input[type=range]{flex:1 1 180px;height:44px;accent-color:#ffc83d;margin:0}
+.marks{display:flex;gap:4px 18px;flex-wrap:wrap;margin-top:6px}
+.marks button{border:0;border-bottom:3px solid transparent;border-radius:0;padding:8px 0;font-weight:500;font-size:16px;color:#cfcfd4}
+.marks button[aria-current=true]{color:#fff;border-color:#ffc83d}
+section{padding-block:44px 8px}
+.orders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px;max-width:640px}
+label{font-weight:600;display:block}
+input[type=text]{width:100%;min-height:44px;margin-top:4px;padding:8px 12px;font:500 17px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:6px}
+.lab{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:26px;margin-top:22px;align-items:start}
+@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.grid{display:grid;grid-template-columns:86px repeat(3,minmax(0,1fr));gap:6px}
+.grid>*{padding:8px;font-size:15px;line-height:1.25}
+.grid b{font-family:var(--cond);font-size:20px;align-self:center;padding-inline:0}
+.grid i{font-style:normal;font-weight:600;align-self:end}
+.grid button{min-height:78px;border:2px solid var(--line);text-align:left;font-weight:600;hyphens:none}
+.grid button[aria-pressed=true]{background:var(--fill);box-shadow:0 0 0 3px var(--field)}
+.grid .stop{color:var(--blue)}.grid .fool{color:var(--red)}
+.sum{grid-column:1/-1;padding:0 0 12px!important;font-size:16px!important;color:var(--soft)}
+@media(max-width:480px){.grid{grid-template-columns:62px repeat(3,minmax(0,1fr))}.grid>*{font-size:14px;padding:6px}.grid b{font-size:17px}}
+.ask{font-weight:600;font-size:19px;margin:0 0 10px;min-height:3em}
+.say{min-height:7em;margin:12px 0 0}
+@media(min-width:861px){.mini{grid-column:1/-1}}
+.mini{background:var(--field);border-radius:8px;overflow:hidden}
+.recall{display:grid;gap:18px;margin:20px 0 56px;max-width:760px;padding:0;list-style:none}
+.recall .row{margin-top:4px}.recall input{flex:1 1 200px;width:auto;margin:0}
+.recall output{flex:1 1 100%;min-height:1.5em;color:var(--soft)}
+.note{color:var(--soft);font-size:15px}
+</style>
+</head>
+<body>
+<div class="field"><div class="in">
+<header><h1>Eve changes the order. Who notices?</h1>
+<p>Alice sends Bob an order to pay. Three tools can protect it, and Eve attacks each one. Press play, or go one step at a time.</p></header>
+<svg id="stage" role="img" aria-label="Animation of an order travelling from Alice to Bob past Eve"></svg>
+</div></div>
+<div class="play"><div class="in">
+<p class="cap" id="cap" aria-live="polite"></p>
+<div class="row"><button class="go" id="play">Play</button><button id="back">Back</button><button id="next">Next step</button><input type="range" id="bar" min="0" max="1000" value="0" aria-label="Position in the story"></div>
+<div class="marks" id="marks"></div>
+</div></div>
+
+<main class="in">
+<section>
+<h2>Now you are Eve</h2>
+<p>Pick a tool and a move, say what will happen, then watch whether you were right. You can also write your own orders, and every number is worked out again.</p>
+<div class="orders"><div><label for="m1">Alice's order</label><input type="text" id="m1" maxlength="16" value="pay omar 100"></div><div><label for="m2">Your version</label><input type="text" id="m2" maxlength="16" value="pay omar 900"></div></div>
+<div class="lab"><div class="grid" id="grid"></div>
+<div><p class="ask" id="ask" aria-live="polite"></p><div class="row" id="ans"></div><p class="say" id="say" aria-live="polite"></p></div><div class="mini"><svg id="mini" role="img" aria-label="Animation of your attack"></svg></div></div>
+</section>
+<section>
+<h2>Say it without looking</h2>
+<p>Every answer comes from one question: who could have made this number?</p>
+<ul class="recall" id="recall"></ul>
+<p class="note">The numbers here are made small on purpose, so you can follow them. The digest is a real SHA-256 value reduced to 0 to 76, and the signature uses the small RSA keys (13, 77) and (37, 77). A real digest has 256 bits, and a real MAC mixes in its key more carefully than this one does.</p>
+</section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+/* ---- numbers ---- */
+function sha(str){ // SHA-256, returned as a remainder by 77
+  const rr=(x,n)=>x>>>n|x<<32-n,b=[...new TextEncoder().encode(str)],L=b.length*8,K=[],H=[];
+  for(let n=2;K.length<64;n++){let p=true;for(let f=2;f*f<=n;f++)if(n%f===0){p=false;break}if(p){const fr=x=>(x-Math.floor(x))*2**32|0;if(H.length<8)H.push(fr(Math.sqrt(n)));K.push(fr(Math.cbrt(n)))}}
+  b.push(128);while(b.length%64!==56)b.push(0);for(let i=7;i>=0;i--)b.push(i>3?0:L>>>i*8&255);
+  for(let o=0;o<b.length;o+=64){const w=[];for(let i=0;i<64;i++)w[i]=i<16?b[o+i*4]<<24|b[o+i*4+1]<<16|b[o+i*4+2]<<8|b[o+i*4+3]:(w[i-16]+(rr(w[i-15],7)^rr(w[i-15],18)^w[i-15]>>>3)+w[i-7]+(rr(w[i-2],17)^rr(w[i-2],19)^w[i-2]>>>10))|0;
+    let [a,c,d,e,f,g,h,j]=H;for(let i=0;i<64;i++){const t=(j+(rr(f,6)^rr(f,11)^rr(f,25))+(f&g^~f&h)+K[i]+w[i])|0,u=((rr(a,2)^rr(a,13)^rr(a,22))+(a&c^a&d^c&d))|0;j=h;h=g;g=f;f=(e+t)|0;e=d;d=c;c=a;a=(t+u)|0}
+    [a,c,d,e,f,g,h,j].forEach((v,i)=>H[i]=(H[i]+v)|0)}
+  return H.reduce((r,v)=>(r*(2**32%77)+(v>>>0))%77,0)}
+const pow=(b,e)=>{let r=1;while(e--)r=r*b%77;return r},mac=m=>sha('K7|'+m);
+const WORD={hash:'digest',safe:'digest',mac:'MAC',sign:'signature'};
+function calc(c){const got=c.eve==='none'?c.m1:c.m2,t=c.tool,make=m=>t==='mac'?mac(m):t==='sign'?pow(sha(m),37):sha(m);
+  const sent=t==='none'?null:make(c.m1),fake=t==='sign'?pow(sha(c.m2),11):sha(c.m2),rec=c.eve==='both'?fake:sent,seen=t==='sign'?pow(rec,13):rec,mine=t==='mac'?mac(got):sha(got);
+  const same=c.m1.trim()===c.m2.trim();return{got,sent,fake,rec,seen,mine,ok:t==='none'||seen===mine,luck:t!=='none'&&c.eve!=='none'&&!same&&seen===mine&&!(t==='hash'&&c.eve==='both'),same}}
+/* ---- steps of one run ---- */
+function steps(c,cap){const L=[],add=(id)=>L.push({id,cap:cap[id]||''});if(c.tool!=='none')add('make');add('go1');if(c.eve!=='none')add('eve');if(c.eve==='both')add('evetag');add('go2');if(c.tool!=='none')add('check');add('end');if(c.deny){add('deny');add('judge')}return L}
+/* ---- drawing ---- */
+const INK='#17181c',RED='#c9141f',BLUE='#1746c9';
+const G={wide:{w:960,h:452,A:[130,205],E:[480,205],D:[480,318],B:[830,205],ma:[130,78],mb:[830,78],me:[655,330],fa:[130,372],fb:[830,372],fe:[330,352],fj:[480,96],pipe:[[245,142],[715,142]],fs:21},
+ tall:{w:420,h:690,A:[98,118],E:[98,318],D:[98,330],B:[98,534],ma:[318,120],mb:[318,520],me:[318,410],fa:[350,42],fb:[350,626],fe:[330,298],fj:[300,300],pipe:[[208,190],[208,470]],fs:19}};
+const ease=x=>x<.5?2*x*x:1-2*(1-x)*(1-x),cl=x=>Math.max(0,Math.min(1,x)),part=(p,a,b)=>ease(cl((p-a)/(b-a))),mix=(a,b,p)=>[a[0]+(b[0]-a[0])*p,a[1]+(b[1]-a[1])*p];
+const tx=(x,y,s,fs,o='')=>`<text x="${x}" y="${y}" font-size="${fs}" text-anchor="middle" fill="${INK}" ${o}>${s}</text>`;
+function person(at,name,col,kind,s,side){const [x,y]=at;return`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-44 44C-44 8-26-2 0-2S44 8 44 44Z" fill="${col}"/><path d="M0-2C26-2 44 8 44 44H14C18 22 12 6 0-2Z" fill="#000" opacity=".16"/><circle cy="-22" r="22" fill="#f6dcc2"/><path d="M4-43.600A22 22 0 0 1 4-.4C14-10 14-34 4-43.600Z" fill="#000" opacity=".1"/>${kind==='eve'?`<path d="M-34-30H34Q34-24 0-24T-34-30ZM-20-30Q-20-54 0-52T20-30Z" fill="${INK}"/>`:kind==='judge'?'<path d="M-25-10Q-32-48 0-48T25-10L17-14Q18-36 0-36T-17-14Z" fill="#fff" stroke="#17181c" stroke-width="2"/><path d="M-7 2H7L4 24H-4Z" fill="#fff"/>':kind==='a'?`<path d="M-23-14Q-28-47 0-46T23-14Q20-34 4-34T-23-14Z" fill="#4a2b18"/>`:`<path d="M-21-26Q-18-46 2-45T22-24Q6-36-21-26Z" fill="#2a2320"/>`}</g>${side==='side'?`<text x="${x-46}" y="${y+6}" font-size="22" text-anchor="end" fill="${INK}">${name}</text>`:tx(x,y+44*s+22,name,22)}`}
+function card(at,old,now,f,fs,op=1,k=1){const [x,y]=at,s=fs*Math.min(1,13/Math.max(13,Math.max(old.length,now.length)));return`<g transform="translate(${x} ${y}) scale(${k})" opacity="${op}"><rect x="-80" y="-32" width="164" height="70" rx="3" fill="#000" opacity=".18"/><rect x="-82" y="-36" width="164" height="70" rx="3" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M-80-28H80" stroke="${BLUE}" stroke-width="5" stroke-dasharray="14 10"/><path d="M-68-28H80" stroke="${RED}" stroke-width="5" stroke-dasharray="6 18"/>${f<=0?tx(0,12,esc(old),s):`<g opacity="${1-f*.55}">${tx(0,f>.5?-4:12-16*Math.min(1,f*2),esc(old),s*(1-.25*f))}</g><path d="M-60-9H${-60+120*Math.min(1,f*2)}" stroke="${RED}" stroke-width="3"/>${f>.4?`<g opacity="${cl((f-.4)*2.500)}"><text x="0" y="22" font-size="${s}" text-anchor="middle" fill="${RED}">${esc(now)}</text></g>`:''}`}</g>`}
+function chip(at,s,fs,col,op=1,w=122){return op<=0?'':`<g transform="translate(${at[0]} ${at[1]})" opacity="${op}"><path d="M${-w/2} 0L${-w/2+12}-17H${w/2}V17H${-w/2+12}Z" fill="${col}" stroke="${INK}" stroke-width="2"/><circle cx="${-w/2+13}" r="3.500" fill="#fff"/><text x="5" y="7" font-size="${fs}" text-anchor="middle" fill="#fff">${s}</text></g>`}
+function machine(at,l,fs,on,col){const [x,y]=at,j=on>0&&on<1?Math.sin(on*60)*1.600:0;return`<g transform="translate(${x+j} ${y})"><path d="M-40-48H40L22-28H-22Z" fill="${INK}"/><rect x="-86" y="-28" width="172" height="58" rx="5" fill="#fff" stroke="${INK}" stroke-width="2"/><path d="M-86 18H86V25Q86 30 81 30H-81Q-86 30-86 25Z" fill="${col}"/>${tx(0,3,l[0],fs*.92)}${l[1]?tx(0,14,'',1):''}</g>`}
+function key(at,label,col,fs,tall){const [x,y]=at;return`<g transform="translate(${x} ${y})"><circle r="11" fill="none" stroke="${col}" stroke-width="6"/><path d="M11 0H40M30 0V10M38 0V10" stroke="${col}" stroke-width="6"/></g>${tx(x+15,y+32,label,fs*.82)}`}
+function stamp(at,s,ok,p,fs){if(p<=0)return'';const k=1+(1-p)*1.400,c=ok?BLUE:RED;return`<g transform="translate(${at[0]} ${at[1]}) rotate(-7) scale(${k})" opacity="${p}"><rect x="-86" y="-23" width="172" height="46" rx="5" fill="#fff" stroke="${c}" stroke-width="5"/><text y="9" font-size="${fs*1.250}" text-anchor="middle" fill="${c}">${s}</text></g>`}
+function bubble(at,s,p,fs,up){if(p<=0)return'';const w=s.length*fs*.46+34;return`<g transform="translate(${at[0]} ${at[1]}) scale(${.7+.3*p})" opacity="${p}"><path d="M${-w/2}-24H${w/2}V22H${up?12:w/2}${up?'L0 38L-6 22':''}H${-w/2}Z" fill="#fff" stroke="${INK}" stroke-width="2"/>${tx(0,6,s,fs)}</g>`}
+function draw(svg,c,L,bi,p){
+  const tall=svg.clientWidth<600,g=tall?G.tall:G.wide,fs=g.fs,v=calc(c),n=id=>L.findIndex(b=>b.id===id),f=id=>{const k=n(id);return k<0?0:bi>k?1:bi===k?p:0},now=id=>n(id)===bi;
+  const t=c.tool,word=WORD[t],col=t==='sign'?'#6a2a86':t==='mac'?BLUE:'#3b3d45',off=[0,56],plus=(a,b)=>[a[0]+b[0],a[1]+b[1]];
+  let o='';
+  // wire and safe channel
+  const ea=tall?[98,60]:[215,205],eb=tall?[98,600]:[745,205];
+  o+=`<path d="M${ea}L${eb}" stroke="${INK}" stroke-width="4" stroke-dasharray="2 11" stroke-linecap="round" opacity=".55"/>`;
+  if(!tall)o+=tx(605,196,'public wire',19,'opacity=".75"');
+  if(t==='safe'){const [a,b]=g.pipe;o+=`<path d="M${a}L${b}" stroke="${INK}" stroke-width="40" stroke-linecap="round"/><path d="M${a}L${b}" stroke="#fff" stroke-width="34" stroke-linecap="round"/>`+(tall?`<text transform="translate(262 330) rotate(90)" font-size="19" text-anchor="middle" fill="${INK}">channel Eve cannot change</text>`:tx(480,108,'channel Eve cannot change',21))}
+  // people
+  const S=tall?.72:1;
+  o+=person(g.fa,'Alice',BLUE,'a',S,tall&&'side')+person(g.fb,'Bob','#2f5d62','b',S,tall&&'side');
+  const jp=f('judge');
+  if(!c.deny||f('deny')<=0)o+=`<g opacity="${c.deny?.35:1}">${person(g.fe,'Eve',RED,'eve',S)}</g>`;
+  // keys
+  const mk=f('make');
+  if(t==='mac'){const a=tall?[212,42]:[212,340],b=tall?[212,644]:[892,340];o+=key(a,'key K',BLUE,fs)+key(b,'key K',BLUE,fs)}
+  if(t==='sign'){const a=tall?[212,42]:[212,340],b=tall?[212,644]:[892,340];o+=key(a,'private key',col,fs)+key(b,'public key','#b06bd0',fs)}
+  // machines
+  const lab=t==='mac'?'hash with key K':t==='sign'?'hash, then sign':'hash function';
+  if(t!=='none'){o+=machine(g.ma,[lab],fs,now('make')?part(p,.3,.6):0,col);o+=machine(g.mb,[t==='mac'?'hash with key K':'hash function'],fs,now('check')?part(p,.25,.5):0,t==='mac'?BLUE:'#3b3d45')}
+  if(c.eve==='both'&&t!=='none')o+=machine(g.me,[t==='mac'?'hash, no key':t==='sign'?"sign, Eve's key":'hash function'],fs,now('evetag')?part(p,.3,.6):0,RED);
+  // where the order is
+  const e1=part(f('go1'),0,1),ev=f('eve'),g2=f('go2');let at=mix(g.A,g.E,e1);if(c.eve!=='none')at=mix(at,g.D,part(ev,0,.35));if(g2>0)at=c.eve!=='none'?(g2<.25?mix(g.D,g.E,ease(g2/.25)):mix(g.E,g.B,ease((g2-.25)/.75))):mix(g.E,g.B,ease(g2));
+  const chg=c.eve==='none'?0:part(ev,.4,.95);
+  // the tag that travels
+  if(t!=='none'){let ta=plus(at,off),val=v.sent,op=mk>.6?1:0,tc=col;
+    if(mk<1)ta=mix(g.ma,t==='safe'?g.pipe[0]:plus(g.A,off),part(mk,.6,1));
+    else if(t==='safe')ta=mix(g.pipe[0],g.pipe[1],ease((f('go1')+f('go2'))/2));
+    const et=f('evetag');if(et>0){if(et<.55)op=1-part(et,.05,.35);else{val=v.fake;tc=RED;op=1;ta=mix(g.me,plus(g.D,off),part(et,.6,1))}if(et>=1)ta=plus(at,off)}
+    const ck=f('check');
+    if(ck>0){const y=g.B[1]+58,x=g.B[0]+(tall?28:0),hw=tall?60:62,L0=[x-hw,y],R0=[x+hw+(tall?14:0),y],from=t==='safe'?g.pipe[1]:plus(g.B,off);
+      if(ck<.25)o+=card(mix(g.B,g.mb,part(ck,0,.25)),v.got,v.got,0,fs,1-part(ck,.15,.25),.6);
+      const un=t==='sign'&&ck>.62;ta=mix(from,L0,part(ck,.4,.6));val=un?v.seen:v.rec;
+      o+=card(at,c.m1,c.m2,chg,fs);
+      o+=chip(ta,(un?'digest ':word+' ')+val,fs*(t==='sign'&&!un?.86:.92),un?'#3b3d45':tc,1,112);
+      if(ck>.5)o+=chip(mix(g.mb,R0,part(ck,.5,.75)),(t==='mac'?'MAC ':'digest ')+v.mine,fs*.92,t==='mac'?BLUE:'#3b3d45',1,112);
+      const q=part(ck,.8,1);if(q>0){const mx=(L0[0]+R0[0])/2;o+=`<g transform="translate(${mx} ${y+36}) scale(${q})"><circle r="17" fill="${v.ok?BLUE:RED}"/><text y="9" font-size="28" text-anchor="middle" fill="#fff">${v.ok?'=':'≠'}</text></g>`}
+    }else{o+=card(at,c.m1,c.m2,chg,fs);o+=chip(ta,word+' '+val,fs*(t==='sign'?.86:.92),tc,op)}
+    if(mk>0&&mk<.3)o+=card(mix(g.A,g.ma,part(mk,0,.3)),c.m1,c.m1,0,fs,1-part(mk,.18,.3),.6);
+    if(et>0&&et<.3)o+=card(mix(g.D,g.me,part(et,0,.3)),c.m2,c.m2,0,fs,1-part(et,.18,.3),.6);
+  }else o+=card(at,c.m1,c.m2,chg,fs);
+  o+=stamp([g.B[0],g.B[1]+(tall?-58:-2)],v.ok?'Bob pays':'Rejected',v.ok,part(f('end'),0,.35),fs);
+  if(c.deny){o+=bubble(tall?[92,46]:[170,300],'“I never sent that.”',part(f('deny'),0,.3),tall?15.5:fs,!tall);
+    if(jp>0){const yes=t==='sign',q=part(jp,0,.3);o+=`<g opacity="${q}">${person(g.fj,'Judge','#17181c','judge',S)}</g>`+stamp(tall?[300,408]:[480,218],yes?'Alice signed':'Cannot decide',yes,part(jp,.4,.7),fs*.9)}}
+  svg.setAttribute('viewBox',`0 0 ${g.w} ${g.h}`);svg.innerHTML=o}
+/* ---- the story ---- */
+const M1='pay omar 100',M2='pay omar 900',D1=sha(M1),D2=sha(M2),Kx=mac(M1),Ky=mac(M2),Sg=pow(D1,37);
+const run=(name,tool,eve,deny,cap)=>{const c={tool,eve,deny,m1:M1,m2:M2};return{name,c,L:steps(c,cap)}};
+const STORY=[
+ run('No protection','none','msg',0,{go1:'Alice sends Bob an order: pay Omar 100. It travels over a wire that belongs to strangers.',eve:'Eve sits on that wire. She changes 100 to 900 and lets the order go on its way.',go2:'To Bob it looks like any other order from Alice.',end:'Nothing on the order tells Bob that somebody touched it, so he pays 900. He needs something to check it against.'}),
+ run('Digest','hash','msg',0,{make:`So Alice runs the order through a hash function, which turns a text of any length into one short number, its digest. This order gives ${D1}. If the text changes, the digest changes too.`,go1:'She sends the order and the digest together.',eve:'Eve changes the order again, but this time she leaves the digest as it was.',go2:'Bob receives an order and a digest that no longer belong together, but he does not know that yet.',check:`He runs the order he received through the same hash function and gets ${D2}, while the digest that came with it says ${D1}.`,end:'The two numbers differ, so Bob knows that the order was changed, and he throws it away.'}),
+ run('Eve recomputes','hash','both',0,{make:`Alice tries it again the next day, with the digest ${D1}.`,go1:'The order and its digest pass Eve once more, and she has learned from yesterday.',eve:'She changes the order as before.',evetag:`Then she remembers that the hash function is public. She runs her own version through it, gets ${D2}, and puts that in place of Alice's digest.`,go2:'Now the order and the digest belong together again, although both of them are hers.',check:`Bob computes ${D2} and compares it with the ${D2} he received.`,end:'They match, so Bob pays 900. Computing a digest needs no secret, which means a digest only helps when Eve cannot reach it.'}),
+ run('Safe channel','safe','msg',0,{make:'One repair is to send the digest another way, for example on a website that Bob already trusts and Eve cannot change.',go1:'The order still takes the public wire, while the digest goes through the safe channel.',eve:'Eve can rewrite the order as often as she likes, but the digest is out of her reach.',go2:'The two arrive at Bob by different ways.',check:`Bob computes ${D2} from the order, and the digest from the safe channel says ${D1}.`,end:'They differ, and the trick fails. This is the integrity figure from the past finals: a public channel for the message, and a channel immune to change for the digest.'}),
+ run('MAC','mac','both',0,{make:`Usually there is no safe channel. So Alice and Bob agree on a secret key K beforehand, and Alice hashes the order together with that key. The result, here ${Kx}, is called a message authentication code, or MAC.`,go1:'The order and its MAC share the open wire, and the key itself is never sent.',eve:'Eve changes the order, and now she needs a MAC that fits it.',evetag:`She does not have the key, so the best she can do is hash without it. She gets ${D2} and hopes for the best.`,go2:'Her order arrives with her number.',check:`Bob hashes what he received together with his copy of the key, and he gets ${Ky} instead of ${D2}.`,end:'The numbers differ, so the order is rejected. Had they matched, Bob would know two things: the order is unchanged, and it came from someone who holds the key.'}),
+ run('Alice denies it','mac','none',1,{make:'The MAC stops Eve. The next problem comes from Alice herself.',go1:'She sends a real order with a correct MAC, and nobody touches it on the way.',go2:'It reaches Bob exactly as she wrote it.',check:`Bob computes ${Kx} with his copy of the key, the same number that arrived.`,end:'Everything fits, so Bob pays 100.',deny:'A month later Alice wants her money back, and she says that she never sent this order.',judge:'Bob shows the order and its MAC to a judge. But Bob holds the same key, so he could have made that MAC himself. The judge cannot tell which of the two did it.'}),
+ run('Signature','sign','none',1,{make:`Bob needs a number that only Alice could have made. She has a private key, (37, 77), that nobody else knows. She takes the digest ${D1} and computes ${D1} to the power 37, mod 77, which is ${Sg}. That is her digital signature.`,go1:'She sends the order with the signature. Anyone can still read the order, because signing hides nothing.',go2:'It reaches Bob unchanged.',check:`Bob undoes the signature with Alice's public key, (13, 77), which everybody may know: ${Sg} to the power 13, mod 77, gives ${D1}. He hashes the order himself and also gets ${D1}.`,end:'The two digests are equal, so Bob pays 100.',deny:'Again Alice says that she never sent it.',judge:'This time the judge repeats Bob\'s check with the public key. Only the private key could have made this signature, and only Alice has it, so she cannot deny the order. That service is called non-repudiation.'})];
+const F=[];STORY.forEach((r,ri)=>r.L.forEach((b,bi)=>{const d=1.8+b.cap.split(' ').length/2.7;F.push({ri,bi,cap:b.cap,d:Math.max(3.4,d)})}));let acc=0;F.forEach(b=>{b.s=acc;acc+=b.d});const TOTAL=acc,MOVE=2.8;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let T=0,playing=false,stopAt=null,last=0,shown=-1;
+const at=t=>{let k=F.length-1;while(k>0&&F[k].s>t+1e-6)k--;return k};
+function show(){const k=at(T),b=F[k],r=STORY[b.ri],p=still?1:cl((T-b.s)/Math.min(MOVE,b.d-.2));draw($('stage'),r.c,r.L,b.bi,p);if(k!==shown){shown=k;$('cap').textContent=b.cap;[...$('marks').children].forEach((e,i)=>e.setAttribute('aria-current',i===b.ri))}$('bar').value=Math.round(T/TOTAL*1000);$('play').textContent=playing&&stopAt===null?'Pause':T>=TOTAL-.05?'Play again':'Play';$('back').disabled=T<=0;$('next').disabled=T>=TOTAL-.05}
+function tick(n){if(!playing)return;const dt=Math.min(.1,(n-last)/1000);last=n;T=Math.min(TOTAL,T+dt);if(stopAt!==null&&T>=stopAt){T=stopAt;playing=false;stopAt=null}if(T>=TOTAL)playing=false;show();if(playing)requestAnimationFrame(tick)}
+const start=()=>{playing=true;last=performance.now();requestAnimationFrame(tick)};
+const pause=()=>{playing=false;stopAt=null};
+$('play').onclick=()=>{if(playing&&stopAt===null){pause();show();return}if(T>=TOTAL-.05)T=0;stopAt=null;if(playing){show();return}start();show()};
+const endOf=b=>b.s+Math.min(MOVE,b.d-.2);
+function next(){let k=at(T);const b=F[k];if(T>=endOf(b)-.02||still||playing){k=Math.min(F.length-1,k+1);T=k===at(T)?endOf(F[k]):F[k].s}stopAt=null;if(still){pause();T=F[k].s+.01;show();return}const was=playing;stopAt=endOf(F[k]);if(k===F.length-1&&T>=stopAt-.02){T=TOTAL;pause();show();return}if(!was)start();show()}
+function back(){const k=at(T);pause();T=F[Math.max(0,k-1)].s;if(!still)T=endOf(F[Math.max(0,k-1)]);if(k===0)T=0;show()}
+$('next').onclick=next;$('back').onclick=back;
+$('bar').oninput=e=>{pause();T=e.target.value/1000*TOTAL;show()};
+$('marks').innerHTML=STORY.map((r,i)=>`<button data-r="${i}">${r.name}</button>`).join('');
+$('marks').onclick=e=>{const i=e.target.dataset.r;if(i==null)return;const go=playing&&stopAt===null;pause();T=F.find(b=>b.ri===+i).s;show();if(go)start()};
+addEventListener('keydown',e=>{if(/INPUT|BUTTON/.test(e.target.tagName))return;if(e.key===' '){e.preventDefault();$('play').click()}if(e.key==='ArrowRight')next();if(e.key==='ArrowLeft')back()});
+/* ---- your turn ---- */
+const TOOLS=[['hash','Hash'],['mac','MAC'],['sign','Signature']],MOVES=[['msg','Change the order only'],['both','Change the order and the number'],['deny','Do nothing. Later Alice denies it']];
+const SUM={hash:'Anyone can make a digest, so it gives integrity, and only while the digest itself is safe.',mac:'Alice or Bob made it, so it gives integrity and shows where the order came from.',sign:'Only Alice could make it, so it gives integrity, origin and non-repudiation.'};
+let done={},pick=['hash','both'],anim=0;
+const cfg=([t,m])=>({tool:t,eve:m==='deny'?'none':m,deny:m==='deny'?1:0,m1:$('m1').value.trim()||'pay omar 100',m2:$('m2').value.trim()||'pay omar 900'});
+const result=k=>{const c=cfg(k),v=calc(c);return c.deny?(c.tool==='sign'?['Judge believes Bob','stop']:['Judge cannot decide','fool']):v.ok?['Bob is fooled','fool']:['Bob rejects it','stop']};
+function grid(){$('grid').innerHTML='<span></span>'+MOVES.map(m=>`<i>${m[1]}</i>`).join('')+TOOLS.map(t=>`<b>${t[1]}</b>`+MOVES.map(m=>{const k=t[0]+m[0],r=done[k]&&result([t[0],m[0]]);return`<button data-t="${t[0]}" data-m="${m[0]}" aria-pressed="${pick[0]===t[0]&&pick[1]===m[0]}" aria-label="${t[1]}: ${m[1]}${r?'. '+r[0]:''}" class="${r?r[1]:''}">${r?r[0]:'?'}</button>`}).join('')+(MOVES.every(m=>done[t[0]+m[0]])?`<span class="sum">${SUM[t[0]]}</span>`:'')).join('')}
+function why(k){const c=cfg(k),v=calc(c),t=c.tool;if(!c.deny&&v.same)return'Your version is the same as Alice\'s order, so there is nothing to notice. Change it and try again.';
+ if(v.luck)return`This is a lucky hit for Eve: both numbers happen to be ${v.mine}. With only 77 possible values that will happen sometimes, and with 256 bits it practically never does.`;
+ if(c.deny)return t==='hash'?'Anyone can compute a digest, Bob included, so it says nothing about who wrote the order.':t==='mac'?'Bob holds the same key as Alice, so the MAC could be his own work.':'Only Alice\'s private key makes this signature, and anyone can check it with her public key.';
+ if(c.eve==='msg')return`Bob works out ${v.mine} from the changed order, but the ${t==='sign'?'signature opens to':WORD[t]+' that came with it says'} ${v.seen}.`;
+ return t==='hash'?`You computed the digest of your own version, ${v.fake}, exactly as Alice would have. Nothing secret was needed, so Bob gets ${v.mine} as well.`:t==='mac'?`Without the key you get ${v.fake}, and Bob, who has it, gets ${v.mine}.`:`You signed with your own key. Bob opens it with Alice's public key and gets ${v.seen}, but the order's digest is ${v.mine}.`}
+function choose(k){pick=k;cancelAnimationFrame(anim);const c=cfg(k);grid();$('say').textContent='';$('ask').textContent=`${TOOLS.find(t=>t[0]===k[0])[1]}: ${c.deny?'the order arrives untouched, and a month later Alice denies it. What can the judge do?':c.eve==='msg'?'you change the order and leave the number alone. What does Bob do?':'you change the order and replace the number too. What does Bob do?'}`;
+ $('ans').innerHTML=(c.deny?['Judge believes Bob','Judge cannot decide']:['Bob is fooled','Bob rejects it']).map(a=>`<button data-a="${a}">${a.replace('Bob is fooled','Bob pays').replace('Judge','The judge')}</button>`).join('');const L=steps(c,{});draw($('mini'),c,L,0,0)}
+function playMini(k,a){const c=cfg(k),L=steps(c,{});let t0=performance.now();const D=1500;$('ans').querySelectorAll('button').forEach(b=>b.disabled=true);$('say').textContent='Watch.';$('mini').scrollIntoView({block:'nearest',behavior:still?'auto':'smooth'});
+ const end=()=>{draw($('mini'),c,L,L.length-1,1);const r=result(k);done[k[0]+k[1]]=1;grid();$('say').textContent=(r[0]===a?'You called it. ':'Not this time. ')+why(k);$('ans').innerHTML='<button data-again="1">Watch again</button>'+(Object.keys(done).length<9?'<button data-nextcell="1">Next attack</button>':'')};
+ if(still){end();return}
+ const f=n=>{const x=(n-t0)/D,b=Math.floor(x);if(b>=L.length){end();return}draw($('mini'),c,L,b,cl((x-b)/.92));anim=requestAnimationFrame(f)};anim=requestAnimationFrame(f)}
+let lastA='';
+$('grid').onclick=e=>{const d=e.target.dataset;if(d.t){const f=document.activeElement===e.target;choose([d.t,d.m]);if(f)$('grid').querySelector('[aria-pressed=true]').focus()}};
+$('ans').onclick=e=>{const d=e.target.dataset;if(d.a){lastA=d.a;playMini(pick,d.a)}else if(d.again)playMini(pick,lastA);else if(d.nextcell){for(const t of TOOLS)for(const m of MOVES)if(!done[t[0]+m[0]]){choose([t[0],m[0]]);return}}};
+for(const i of['m1','m2'])$(i).addEventListener('input',()=>{done={};choose(pick)});
+/* ---- recall ---- */
+const Q=[['A short number computed from a message, which anyone could have made, is called a','digest',/^(message ?)?(digest|hash( value)?)$/,'A digest, also called a hash value. It needs no key.'],
+ ['A number made from the message and a key that Alice and Bob share is called a','MAC',/^(mac|message ?authentication ?code|hmac)$/,'A MAC, message authentication code.'],
+ ['Alice signs with her','private key',/^(own |her )?private ?key$|^private$/,'Her private key. Bob checks with her public key, which is the opposite of encrypting for secrecy.'],
+ ['When the sender cannot deny the message later, that service is called','non-repudiation',/^non ?repudiation$/,'Non-repudiation. Of these three tools, only the signature gives it.']];
+$('recall').innerHTML=Q.map((q,i)=>`<li><label for="r${i}">${q[0]}</label><div class="row"><input type="text" id="r${i}" autocomplete="off" autocapitalize="off" spellcheck="false"><button data-c="${i}">Check</button><button data-s="${i}">Show</button><output id="o${i}" for="r${i}"></output></div></li>`).join('');
+const check=i=>{const x=$('r'+i).value.toLowerCase().replace(/\./g,'').trim().replace(/^(a|an|the)\s+/,'').replace(/[-.\s]+/g,' ').trim();$('o'+i).textContent=!x?'Type the term first.':Q[i][2].test(x)?'Right. '+Q[i][3]:'Not that one. Ask yourself who could have made the number.'};
+$('recall').onclick=e=>{const d=e.target.dataset;if(d.c)check(+d.c);if(d.s)$('o'+d.s).textContent=Q[d.s][3]};
+$('recall').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id[0]==='r')check(+e.target.id.slice(1))});
+/* ---- start ---- */
+function boot(d){d=d||{};if(d.m1!=null){$('m1').value=d.m1;$('m2').value=d.m2;done=d.done||{};pick=d.pick||pick;(d.r||[]).forEach((v,i)=>{if($('r'+i))$('r'+i).value=v});T=Math.min(TOTAL,d.T||0)}choose(pick);show()}
+boot();const hot=window.claude&&window.claude.hot;
+if(hot){hot.snapshot&&hot.snapshot(()=>({m1:$('m1').value,m2:$('m2').value,done,pick,T,r:Q.map((q,i)=>$('r'+i).value)}));hot.ready&&hot.ready(d=>{if(d&&d.m1!=null)boot(d)})}
+const ro=new ResizeObserver(()=>{if(!playing)show();const c=cfg(pick),L=steps(c,{}),fin=done[pick[0]+pick[1]];draw($('mini'),c,L,fin?L.length-1:0,fin?1:0)});ro.observe($('stage'));
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,87 @@
+{
+ "chapter": "ch1",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 363 · Chapter 1|The web in 10 minutes: internet, addresses and HTTP|",
+   "s": 0,
+   "t": "SWE 363 · Chapter 1",
+   "h": "The web in 10 minutes: internet, addresses and HTTP",
+   "q": ""
+  },
+  {
+   "id": "pages-standards",
+   "fp": "1|The web|Pages, browsers, and who sets the HTML standard|",
+   "s": 1,
+   "t": "The web",
+   "h": "Pages, browsers, and who sets the HTML standard",
+   "q": ""
+  },
+  {
+   "id": "ip-dns",
+   "fp": "2|Addresses and URLs|IP addresses and DNS|",
+   "s": 2,
+   "t": "Addresses and URLs",
+   "h": "IP addresses and DNS",
+   "q": ""
+  },
+  {
+   "id": "domains-urls",
+   "fp": "2|Addresses and URLs|Domain levels, and the five parts of a URL|",
+   "s": 2,
+   "t": "Addresses and URLs",
+   "h": "Domain levels, and the five parts of a URL",
+   "q": ""
+  },
+  {
+   "id": "check-domain",
+   "fp": "2|Check · Domain levels|Who owns this link?|A message links to <code>bankofamerica.xxyz.com</code>. Which part is the second-level domain, the part that names the organization behind the site?",
+   "s": 2,
+   "t": "Check · Domain levels",
+   "h": "Who owns this link?",
+   "q": "A message links to <code>bankofamerica.xxyz.com</code>. Which part is the second-level domain, the part that names the organization behind the site?"
+  },
+  {
+   "id": "http-exchange",
+   "fp": "3|HTTP|One page, several requests|",
+   "s": 3,
+   "t": "HTTP",
+   "h": "One page, several requests",
+   "q": ""
+  },
+  {
+   "id": "methods-status",
+   "fp": "3|HTTP|Request methods and status codes|",
+   "s": 3,
+   "t": "HTTP",
+   "h": "Request methods and status codes",
+   "q": ""
+  },
+  {
+   "id": "check-redirect",
+   "fp": "3|Check · Status codes|What does a short link send back?|You click <code>http://tinyurl.com/urlwiki</code>, a short link to a Wikipedia article. What does the shortening service send back?",
+   "s": 3,
+   "t": "Check · Status codes",
+   "h": "What does a short link send back?",
+   "q": "You click <code>http://tinyurl.com/urlwiki</code>, a short link to a Wikipedia article. What does the shortening service send back?"
+  },
+  {
+   "id": "caching-https",
+   "fp": "3|HTTP|Caching with ETags, and HTTPS|",
+   "s": 3,
+   "t": "HTTP",
+   "h": "Caching with ETags, and HTTPS",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "3|Finish||",
+   "s": 3,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": []
+}

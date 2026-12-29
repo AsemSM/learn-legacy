@@ -1,0 +1,11 @@
+[
+ {
+  "mod": 2,
+  "slide": 30,
+  "hook": "m2_crcm",
+  "vp": 1180,
+  "what": "3 presets: watch (every step drawing + explanation vs independent division, back, run all, reset), you-do-it (wrong choice, junk, OR, wrong XOR, next-window, full and short forms, show me, wrong codewords, right codeword), receiver (clean, every single-bit flip, 10 live multi-flips, 6 missed-error patterns, undo); 8 random problems (watch + you/receiver) with divisors ['10011', '10111', '11001', '1101', '111']; custom problems incl. 1-bit dataword, all-zero dataword, 14-bit/9-bit max, 2-bit divisor, spaces; 12 invalid inputs; mode switching; preset re-selection",
+  "ok": true,
+  "details": "NOTE: receiver keeps corruption when you leave and return: 1011110 (sent 1001110)"
+ }
+]

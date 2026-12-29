@@ -1,0 +1,77 @@
+versions: mongoose 9.13.6 express 5.3.0 node v24.13.0
+W7-N1 | find / findOne year>=2013 | 100,200,400 / 100
+W7-N2 | shell find/findOne 2016; Student.find/findOne Nobody; findById valid absent | (empty) ;  ; [] ;  ; 
+W7-N3 | $and / one-object range / two keys / $or / year2013&price<15000 | 100,400 ; 100,400 ; 100,300,400 ; 100,200,300 ; 400
+W7-N4 | updateOne price>10000 $set sold | matched 1 modified 1; sold on 100
+W7-N5 | updateOne origin.year>1900 $set 1900 | 111:9:1900 222:5:1940
+W7-N6 a | deleteOne(111) | THROWS ObjectParameterError: Parameter "filter" to deleteOne() must be an object, got "111" (type number)
+W7-N6 b | deleteOne({id:111}) | {"acknowledged":true,"deletedCount":0} left 111:9:1941 222:5:1940
+W7-N6 c | deleteOne({_id:111}) without await | left 111:9:1941 222:5:1940
+W7-N6 d | await deleteOne({_id:111}) | {"acknowledged":true,"deletedCount":1} left 222:5:1940
+W7-N26 | deleteOne 3 equal birth dates | 1
+W7-N8 | model Dog collection | dogs
+W7-N9 | save gpa 5 | THROWS ValidationError: Student validation failed: gpa: Path `gpa` (5) is more than maximum allowed value (4).
+W7-N9 | save name '' | THROWS ValidationError: Student validation failed: name: Path `name` is required.
+W7-N9 | save gpa '3.5' | saved ["_id","name","gpa","interests","birthDate","__v"] gpa 3.5
+W7-N9 | save color | saved ["_id","name","gpa","interests","birthDate","__v"] gpa 3
+W7-N9 | save no birthDate | saved ["_id","name","gpa","interests","birthDate","__v"] gpa 3
+W7-N10 | Jack without birthDate | birthDate is Date: true, within 5s of now: true
+W7-N11 | chain sort desc | Dana, Sue
+W7-N11 | chain sort asc | Greg, Sue
+W7-N12 | findById('abc') in try/catch | THROWS CastError: Cast to ObjectId failed for value "abc" (type string) at path "_id" for model "Student"
+W7-N13 | await inside a non-async callback (node --check) | SyntaxError: await is only valid in async functions and the top level bodies of modules
+W7-N25 | updateMany({}, $inc stamina 1) | matched 2 modified 2; 111:10:1941 222:6:1940
+W7-N22 | stage B: GET /songs | 404 ok=false body=<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>
+W7-N22 | stage B: GET /api/songs | 200 ok=true body=[{"title":"We Found Love"},{"title":"Happy"}]
+    [stage B] req.body = undefined
+W7-N22 | stage B: POST text/plain | 201 ok=true body=Created
+    [stage B] req.body = { title: "Stayin' Alive" }
+W7-N22 | stage B: POST JSON (sendStatus body) | 201 ok=true body=Created
+W7-N22 | app.get('/api/songs') instead | 200 ok=true body=[1,2] ; /songs 404 ok=false body=<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>
+W7-N16 | GET valid absent id | 200 ok=true body=null
+W7-N17 | ?genre=rap | 200 ok=true body=[]
+W7-N17 | ?Genre=funk count | 5 songs; ?genre=funk 3
+W7-N17 | GET someid | 400 ok=false body=Cast to ObjectId failed for value "someid" (type string) at path "_id"
+W7-N18 | PUT same title | 204 ok=true body=(empty)
+W7-N18 | PUT valid absent | 404 ok=false body=Not Found
+W7-N18 | PUT someid | 400 ok=false body=Cast to ObjectId failed for value "someid" (type string) at path "_id"
+W7-N18 | PUT new title | 204 ok=true body=(empty)
+W7-N18 | PUT popularity 50 | 204 ok=true body=(empty) stored 50
+W7-N19 | DELETE twice | 204 ok=true body=(empty) ; 404 ok=false body=Not Found
+W7-N20 | POST without Content-Type | 400 ok=false body=Song validation failed: title: Path `title` is required.
+check-fetch-post A | POST text/javascript | 400 ok=false body=Song validation failed: title: Path `title` is required.
+check-fetch-post B | POST body: object | 400 ok=false body=<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>
+SyntaxError: "[object Object]" is not valid JSON
+    at JSON.parse (<anonymous>)
+    at parse (C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\courses\swe363\ch7\_verify\node_modules\body-parser\lib\types\json.js:93:21)
+    at C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\courses\swe363\ch7\_verify\node_modules\body-parser\lib\read.js:194:18
+    at AsyncResource.runInAsyncScope (node:async_hooks:214:14)
+    at invokeCallback (C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\courses\swe363\ch7\_verify\node_modules\raw-body\index.js:238:16)
+    at done (C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\courses\swe363\ch7\_verify\node_modules\raw-body\index.js:227:7)
+    at IncomingMessage.onEnd (C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\courses\swe363\ch7\_verify\node_modules\raw-body\index.js:287:7)
+    at IncomingMessage.emit (node:events:508:28)
+    at endReadableNT (node:internal/streams/readable:1701:12)
+    at process.processTicksAndRejections (node:internal/process/task_queues:89:21) {
+  expose: true,
+  statusCode: 400,
+  status: 400,
+  body: '[object Object]',
+  type: 'entity.parse.failed'
+}
+check-fetch-post C / W7-N24 | POST correct | 201 ok=true body={"title":"Hello","artist":"Adele","genre":[],"_id":"6b22dffdbc56350bbd
+check-fetch-post D | no method, body | THROWS TypeError: Request with GET/HEAD method cannot have body.
+W7-N21 | DELETE /api/songs/888 (fetch) | resolved status 400 ok false
+W7-N21 | DELETE missing valid id | resolved status 404 ok false
+W7-N23 | songs[0].artist / song.popularity | Bruno Mars / songs.artist=undefined / 10

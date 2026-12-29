@@ -1,0 +1,6 @@
+/* SWE 316 Chapter 17: Exam-eve review. Tutor data. */
+var WIDGET_NOTE={
+ review_uml:'Static UML class diagram for the topic on this screen (slide field fig): ocp = DiscountManager uses the BookDiscount interface, CookbookDiscount and BiographyDiscount implement it; singleton = Singleton with static instance, private constructor, static Instance(); composite = Client, Component, Leaf, Composite with children; state = Context, State, ConcreteStateA/B (GoF names); strategy = Context, Strategy, ConcreteStrategyA to C; observer = Subject, Observer, ConcreteSubject, ConcreteObserver; facade = Client, Facade, subsystem classes; command = Client, Invoker, Command, ConcreteCommand, Receiver; template = AbstractClass with templateMethod and two abstract primitive operations, ConcreteClass. No controls.'
+};
+var OPDOC={};
+var SCOPE='Exam-eve review of the whole SWE 316 final: the Open-Closed Principle, coupling and cohesion, and the patterns Singleton, Composite, State, Strategy, Observer, Facade (with the Principle of Least Knowledge), Command and Template Method: each intent word for word, its class diagram, its key method, variants and trade-offs, look-alikes (Strategy/State, Template Method/Strategy, Facade/Adapter/Command) and true/false trap words.';

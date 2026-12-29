@@ -1,0 +1,660 @@
+{
+"2": {
+"0": {
+"why": "Standard Ethernet runs at 10 Mbps. 100 Mbps belongs to Fast Ethernet.",
+"tag": "generation-rate"
+},
+"2": {
+"why": "1 Gbps belongs to Gigabit Ethernet. 10 Gigabit Ethernet runs at 10 Gbps.",
+"tag": "generation-rate"
+},
+"3": {
+"why": "The rates are swapped. Gigabit Ethernet runs at 1 Gbps; 10 Gbps is 10 Gigabit Ethernet.",
+"tag": "generation-rate"
+}
+},
+"5": {
+"1": {
+"why": "802.3z is Gigabit Ethernet, one generation below 10 Gigabit Ethernet.",
+"tag": "standard-numbers"
+},
+"2": {
+"why": "802.1Q is the VLAN frame tagging standard, not an Ethernet speed.",
+"tag": "standard-numbers"
+},
+"3": {
+"why": "802.1d is the standard for transparent switches, not an Ethernet speed.",
+"tag": "standard-numbers"
+}
+},
+"8": {
+"1": {
+"why": "10Base2 uses thin coax, limited to 185 m, far short of 1.5 km.",
+"tag": "10base-reach"
+},
+"2": {
+"why": "10Base5 uses thick coax, limited to 500 m, so it cannot span 1.5 km.",
+"tag": "10base-reach"
+},
+"3": {
+"why": "10Base-T runs on twisted pair up to 100 m, far short of 1.5 km.",
+"tag": "10base-reach"
+}
+},
+"9": {
+"0": {
+"why": "10Base5 is a thick-coax bus up to 500 m, not a star around a hub.",
+"tag": "10base-names"
+},
+"1": {
+"why": "100Base-TX also uses twisted pair, but it runs at 100 Mbps, and this LAN runs at 10 Mbps.",
+"tag": "10base-names"
+},
+"2": {
+"why": "10Base2 is a thin-coax bus up to 185 m, not a star around a hub.",
+"tag": "10base-names"
+}
+},
+"10": {
+"1": {
+"why": "4B/5B with MLT-3 is the encoding of 100Base-TX, a Fast Ethernet implementation.",
+"tag": "encoding-map"
+},
+"2": {
+"why": "8B/10B with NRZ belongs to Gigabit Ethernet, not Standard Ethernet.",
+"tag": "encoding-map"
+},
+"3": {
+"why": "Standard Ethernet is baseband digital. Broadband analog QAM is not used on Ethernet.",
+"tag": "encoding-map"
+}
+},
+"11": {
+"0": {
+"why": "This waveform never changes inside a bit, so it is not Manchester, which always changes in the middle.",
+"tag": "manchester-level"
+},
+"2": {
+"why": "This is the inverted waveform: it falls in the middle for 1s, so by this rule it encodes 0 1 0 0.",
+"tag": "manchester-polarity"
+},
+"3": {
+"why": "The middle changes are up, down, down, up, which encode 1 0 0 1. The third bit must also go up.",
+"tag": "manchester-bit-read"
+}
+},
+"12": {
+"0": {
+"why": "A parity bit is error detection and does not give the receiver a clock.",
+"tag": "self-sync"
+},
+"2": {
+"why": "Three voltage levels belong to MLT-3. Manchester uses two levels and a change in every bit.",
+"tag": "self-sync"
+},
+"3": {
+"why": "Self-synchronizing means the clock is recovered from the signal itself, with no separate wire.",
+"tag": "self-sync"
+}
+},
+"13": {
+"1": {
+"why": "100Base-FX is fiber with two strands, using 4B/5B and NRZ-I.",
+"tag": "fast-ethernet-names"
+},
+"2": {
+"why": "100Base-TX uses two pairs of UTP or STP with 4B/5B and MLT-3, not four pairs.",
+"tag": "fast-ethernet-names"
+},
+"3": {
+"why": "1000Base-T is Gigabit Ethernet, not a Fast Ethernet implementation.",
+"tag": "fast-ethernet-names"
+}
+},
+"15": {
+"0": {
+"why": "Manchester is self-synchronizing, which is a strength. The problem is the 200-Mbaud rate it would need.",
+"tag": "manchester-rate"
+},
+"2": {
+"why": "Address size has nothing to do with the line code. The problem is the 200-Mbaud rate.",
+"tag": "manchester-rate"
+},
+"3": {
+"why": "Manchester works on copper as well. The problem is that it would need 200 Mbaud on twisted pair.",
+"tag": "manchester-rate"
+}
+},
+"17": {
+"0": {
+"why": "Fast Ethernet moved to a star with hubs or switches, not a coax bus.",
+"tag": "keep-vs-change"
+},
+"1": {
+"why": "2500 m is the Standard Ethernet limit. At 100 Mbps collision detection needs a much shorter network.",
+"tag": "keep-vs-change"
+},
+"3": {
+"why": "10 Mbps is the Standard Ethernet rate. Fast Ethernet raised it to 100 Mbps.",
+"tag": "keep-vs-change"
+}
+},
+"18": {
+"1": {
+"why": "Carrier extension pads short frames in half-duplex Gigabit Ethernet. It has no role in rate negotiation.",
+"tag": "feature-names"
+},
+"2": {
+"why": "The spanning tree algorithm prevents loops among switches, not rate agreement.",
+"tag": "feature-names"
+},
+"3": {
+"why": "Frame bursting is a Gigabit Ethernet feature for sending several short frames together.",
+"tag": "feature-names"
+}
+},
+"19": {
+"0": {
+"why": "8B/6T is used by 100Base-T4 over four pairs of UTP, not by fiber.",
+"tag": "encoding-map"
+},
+"1": {
+"why": "8B/10B with NRZ is the Gigabit Ethernet encoding, not Fast Ethernet.",
+"tag": "encoding-map"
+},
+"3": {
+"why": "4B/5B with MLT-3 is the encoding of 100Base-TX, which runs on copper.",
+"tag": "encoding-map"
+}
+},
+"20": {
+"0": {
+"why": "1000Base-CX uses short shielded copper, only 25 m, and needs new cable.",
+"tag": "gigabit-names"
+},
+"1": {
+"why": "1000Base-SX needs short-wave fiber. The school has Category 5 copper only.",
+"tag": "gigabit-names"
+},
+"2": {
+"why": "1000Base-LX needs long-wave fiber. The school has Category 5 copper only.",
+"tag": "gigabit-names"
+}
+},
+"21": {
+"0": {
+"why": "1000Base-SX reaches only 550 m, far short of 3 km.",
+"tag": "gigabit-reach"
+},
+"2": {
+"why": "1000Base-T reaches only 100 m, far short of 3 km.",
+"tag": "gigabit-reach"
+},
+"3": {
+"why": "1000Base-CX reaches only 25 m, far short of 3 km.",
+"tag": "gigabit-reach"
+}
+},
+"25": {
+"0": {
+"why": "Frame bursting is about short frames being padded, not long frames. 1518 bytes is the normal maximum.",
+"tag": "bursting-reason"
+},
+"1": {
+"why": "Manchester is not used in Gigabit Ethernet. Bursting exists to cut the waste from padding.",
+"tag": "bursting-reason"
+},
+"2": {
+"why": "Full-duplex links have no collisions at all. Bursting is for half-duplex operation.",
+"tag": "bursting-reason"
+}
+},
+"26": {
+"0": {
+"why": "The minimum frame size matters only for half-duplex, where collisions must be detected.",
+"tag": "full-duplex-reason"
+},
+"2": {
+"why": "The number of stations does not set length here. A full-duplex link joins just two devices.",
+"tag": "full-duplex-reason"
+},
+"3": {
+"why": "Full duplex has no collisions, so no collision detection time limits the length.",
+"tag": "full-duplex-reason"
+}
+},
+"27": {
+"0": {
+"why": "4B/5B with MLT-3 is the Fast Ethernet 100Base-TX encoding.",
+"tag": "encoding-map"
+},
+"1": {
+"why": "4D-PAM5 is used by the four-wire UTP version, 1000Base-T, not by the two-wire versions.",
+"tag": "encoding-map"
+},
+"2": {
+"why": "Manchester would need 2 Gbaud at 1 Gbps, so Gigabit Ethernet does not use it.",
+"tag": "encoding-map"
+}
+},
+"28": {
+"0": {
+"why": "Manchester would need 2 Gbaud at 1 Gbps. Gigabit Ethernet uses block codes instead.",
+"tag": "keep-vs-change"
+},
+"2": {
+"why": "The 48-bit address was kept in Gigabit Ethernet, which is part of its compatibility goal.",
+"tag": "keep-vs-change"
+},
+"3": {
+"why": "Gigabit Ethernet supports autonegotiation, so it was not dropped.",
+"tag": "keep-vs-change"
+}
+},
+"29": {
+"0": {
+"why": "10GBase-SR reaches only 300 m, far short of 25 km.",
+"tag": "tengig-reach"
+},
+"1": {
+"why": "10GBase-X4 reaches at most 10 km, not 25 km.",
+"tag": "tengig-reach"
+},
+"3": {
+"why": "10GBase-LR reaches 10 km, short of 25 km.",
+"tag": "tengig-reach"
+}
+},
+"30": {
+"0": {
+"why": "10 Gigabit Ethernet frames keep both addresses. The reason is the full-duplex-only operation.",
+"tag": "full-duplex-reason"
+},
+"2": {
+"why": "Topology is not the reason. Without shared media there is nothing to contend for, so no CSMA/CD.",
+"tag": "full-duplex-reason"
+},
+"3": {
+"why": "Ethernet never uses token passing. 10 Gigabit Ethernet drops CSMA/CD because it is full-duplex only.",
+"tag": "full-duplex-reason"
+}
+},
+"31": {
+"0": {
+"why": "Infrared light is not part of 10 Gigabit Ethernet's WAN PHY.",
+"tag": "wan-phy"
+},
+"1": {
+"why": "Thick coax belongs to old 10Base5. The WAN PHY connects through SONET.",
+"tag": "wan-phy"
+},
+"2": {
+"why": "Category 5 UTP carries Fast and Gigabit Ethernet. The WAN PHY uses SONET OC-192 links.",
+"tag": "wan-phy"
+}
+},
+"32": {
+"0": {
+"why": "4B/5B is used by Fast Ethernet 100Base-TX and 100Base-FX.",
+"tag": "encoding-map"
+},
+"1": {
+"why": "8B/6T is the encoding of 100Base-T4 in Fast Ethernet, not of the 10 Gigabit SR and LR versions.",
+"tag": "encoding-map"
+},
+"3": {
+"why": "8B/10B is used by 10GBase-X4 and by Gigabit Ethernet, not SR or LR.",
+"tag": "encoding-map"
+}
+},
+"33": {
+"0": {
+"why": "Neither the preamble nor the SFD is part of the frame, so the CRC covers neither.",
+"tag": "preamble-sfd"
+},
+"2": {
+"why": "The sizes are swapped: the preamble is 7 bytes and the SFD is 1 byte.",
+"tag": "preamble-sfd"
+},
+"3": {
+"why": "The SFD carries no address. It is a one-byte flag marking where the frame starts.",
+"tag": "preamble-sfd"
+}
+},
+"34": {
+"0": {
+"why": "01111110 is a flag from other protocols such as HDLC, not the Ethernet SFD.",
+"tag": "preamble-sfd"
+},
+"1": {
+"why": "10101010 is a preamble byte. The SFD ends in 11 instead.",
+"tag": "preamble-sfd"
+},
+"3": {
+"why": "11111111 is not a delimiter. The SFD alternates and ends in 11: 10101011.",
+"tag": "preamble-sfd"
+}
+},
+"35": {
+"1": {
+"why": "The network layer handles datagrams and addresses. It knows nothing of the preamble or the SFD.",
+"tag": "preamble-layer"
+},
+"2": {
+"why": "The transport layer deals with segments. The preamble and the SFD belong to line signalling.",
+"tag": "preamble-layer"
+},
+"3": {
+"why": "The LLC sublayer is above the Ethernet MAC. The preamble and SFD are added at the physical layer.",
+"tag": "preamble-layer"
+}
+},
+"37": {
+"0": {
+"why": "The preamble opens the frame, before the destination address, not after the source.",
+"tag": "frame-fields"
+},
+"2": {
+"why": "The SFD sits right after the preamble, before the destination address.",
+"tag": "frame-fields"
+},
+"3": {
+"why": "The CRC is the last field, after the data. The marked field is right after the source address.",
+"tag": "frame-fields"
+}
+},
+"41": {
+"1": {
+"why": "Ethernet has no negative acknowledgment. A corrupted frame is dropped silently.",
+"tag": "ethernet-unreliable"
+},
+"2": {
+"why": "Ethernet has no retransmission by the sender. Reliability, if needed, comes from higher layers.",
+"tag": "ethernet-unreliable"
+},
+"3": {
+"why": "The CRC only detects errors; it cannot correct them.",
+"tag": "crc-corrects"
+}
+},
+"42": {
+"0": {
+"why": "CRC does not depend on frame length for correction. It detects errors; it never corrects them.",
+"tag": "min-vs-max-reason"
+},
+"1": {
+"why": "Collision detection explains the minimum length, not the maximum.",
+"tag": "min-vs-max-reason"
+},
+"3": {
+"why": "The address size is fixed at 48 bits and has no bearing on the maximum length.",
+"tag": "min-vs-max-reason"
+}
+},
+"43": {
+"1": {
+"why": "The NIC buffer has no such need. The minimum length exists for collision detection.",
+"tag": "min-frame-reason"
+},
+"2": {
+"why": "Frames carry many protocols, not only IP. The minimum length exists for collision detection.",
+"tag": "min-frame-reason"
+},
+"3": {
+"why": "CRC checking time is not the reason. The sender must still be sending when a collision signal returns.",
+"tag": "min-frame-reason"
+}
+},
+"45": {
+"0": {
+"why": "Broadcast is FF:FF:FF:FF:FF:FF, and it is never a source address. This address is multicast.",
+"tag": "unicast-multicast-swap"
+},
+"1": {
+"why": "This address is multicast, but a source address is always unicast, because only one station sends.",
+"tag": "unicast-multicast-swap"
+},
+"2": {
+"why": "The second digit 1 is odd, so this is a multicast address, not unicast.",
+"tag": "unicast-multicast-swap"
+}
+},
+"47": {
+"0": {
+"why": "A frame sent to the station's own unicast address is kept and passed up.",
+"tag": "frame-filter"
+},
+"1": {
+"why": "A broadcast frame is received and kept by every station.",
+"tag": "frame-filter"
+},
+"2": {
+"why": "A station keeps frames for a multicast group it belongs to.",
+"tag": "frame-filter"
+}
+},
+"49": {
+"1": {
+"why": "00010001 is 0001 0001 = 11, not 21. Convert each group of four bits separately.",
+"tag": "bit-order"
+},
+"2": {
+"why": "The two hex digits of every byte are reversed here. The first four bits of each byte give the first digit.",
+"tag": "nibble-swap"
+},
+"3": {
+"why": "00001111 is 0 then F, so 0F. F0 reverses the two digits of the last byte.",
+"tag": "nibble-swap"
+}
+},
+"56": {
+"0": {
+"why": "The ratio of payload to header has nothing to do with a. It compares propagation and transmission delays.",
+"tag": "efficiency-a"
+},
+"2": {
+"why": "Collisions are not counted by a. It is a delay ratio, not a fraction of frames.",
+"tag": "efficiency-a"
+},
+"3": {
+"why": "The number of stations does not appear in a. It compares propagation delay and transmission delay.",
+"tag": "efficiency-a"
+}
+},
+"63": {
+"0": {
+"why": "Finding an IP address from a name is the job of DNS, not ARP.",
+"tag": "arp-job"
+},
+"1": {
+"why": "ARP does no error detection. The CRC in the frame does that.",
+"tag": "arp-job"
+},
+"2": {
+"why": "Choosing a route is the job of routing protocols. ARP maps an address within a link.",
+"tag": "arp-job"
+}
+},
+"214": {
+"0": {
+"why": "Only the IP datagram puts the source first. A frame puts the destination first.",
+"tag": "address-order"
+},
+"2": {
+"why": "Only the frame puts the destination first. The datagram starts with the source IP address.",
+"tag": "address-order"
+},
+"3": {
+"why": "The orders are swapped: the datagram has the source first and the frame has the destination first.",
+"tag": "address-order"
+}
+},
+"215": {
+"0": {
+"why": "One pair would be a single interface. A router has one pair per link it connects.",
+"tag": "counts-links"
+},
+"1": {
+"why": "Two pairs would fit two links. This router has three links, so three interfaces.",
+"tag": "counts-links"
+},
+"2": {
+"why": "Six counts the addresses separately, 2 per interface. The question asks for pairs, one per interface.",
+"tag": "pairs-vs-addresses"
+}
+},
+"216": {
+"0": {
+"why": "A frame never leaves its link, so a duplicate address on another link causes no delivery problem.",
+"tag": "mac-end-to-end"
+},
+"1": {
+"why": "IP addresses are assigned by the network and are not built from link-layer addresses.",
+"tag": "mac-end-to-end"
+},
+"2": {
+"why": "Routers do use link-layer addresses, but only on each link separately and not across links.",
+"tag": "router-ignores-mac"
+}
+},
+"217": {
+"0": {
+"why": "32 bits is the size of an IPv4 address, not a link-layer address.",
+"tag": "address-size"
+},
+"1": {
+"why": "64 bits is not the Ethernet size. Ethernet addresses have 6 bytes.",
+"tag": "address-size"
+},
+"3": {
+"why": "128 bits is the size of an IPv6 address, not an Ethernet address.",
+"tag": "address-size"
+}
+},
+"218": {
+"0": {
+"why": "All zeros is not the broadcast address. Broadcast has all 48 bits set to 1.",
+"tag": "broadcast-address"
+},
+"1": {
+"why": "This address has a normal station-like form, not all 1s. It cannot be broadcast.",
+"tag": "broadcast-address"
+},
+"2": {
+"why": "Broadcast needs all 48 bits set to 1. Only the first 24 bits are 1 here.",
+"tag": "broadcast-address"
+}
+},
+"219": {
+"1": {
+"why": "One-to-one communication is unicast, not multicast. Multicast reaches a group of stations on the link.",
+"tag": "unicast-multicast-swap"
+},
+"2": {
+"why": "One-to-all communication is broadcast. Multicast reaches only a chosen group, within the local link.",
+"tag": "unicast-multicast-swap"
+},
+"3": {
+"why": "A link-layer address works only within a link, not across the whole Internet.",
+"tag": "unicast-multicast-swap"
+}
+},
+"220": {
+"0": {
+"why": "An even second digit means the last bit of the first byte is 0, which marks unicast.",
+"tag": "unicast-multicast-swap"
+},
+"1": {
+"why": "The first hex digit does not decide. The group bit in the second hex digit does.",
+"tag": "group-bit"
+},
+"2": {
+"why": "Repeating digits do not matter. The group bit in the second hex digit decides.",
+"tag": "group-bit"
+}
+},
+"221": {
+"0": {
+"why": "A in 4A is 1010, ending in 0, so this address is unicast.",
+"tag": "unicast-multicast-swap"
+},
+"1": {
+"why": "2 in A2 is 0010, ending in 0, so this address is unicast.",
+"tag": "unicast-multicast-swap"
+},
+"2": {
+"why": "0 in 00 is 0000, ending in 0, so this address is unicast.",
+"tag": "unicast-multicast-swap"
+}
+},
+"223": {
+"0": {
+"why": "It has exactly 12 hex digits, which is the correct length for a 48-bit address.",
+"tag": "address-size"
+},
+"1": {
+"why": "There is no such rule for A. The second hex digit decides, not the first.",
+"tag": "group-bit"
+},
+"2": {
+"why": "A card's address need not start with 00. Only the group bit in the second digit matters.",
+"tag": "group-bit"
+}
+},
+"224": {
+"1": {
+"why": "DNS maps names to IP addresses, not IP addresses to link-layer addresses.",
+"tag": "arp-job"
+},
+"2": {
+"why": "DHCP hands out IP configuration. It does not resolve a router's link-layer address.",
+"tag": "arp-job"
+},
+"3": {
+"why": "ICMP reports errors and diagnostics. It does not map IP to link-layer addresses.",
+"tag": "arp-job"
+}
+},
+"225": {
+"0": {
+"why": "IP addresses are short enough to fit in a header. The real issue is that they name only the ends.",
+"tag": "why-two-addresses"
+},
+"1": {
+"why": "Routers read IP addresses to forward. The IP header still lacks the next hop's link-layer address.",
+"tag": "why-two-addresses"
+},
+"2": {
+"why": "Link-layer addresses are needed for every frame, not just broadcasts, to reach the next node.",
+"tag": "why-two-addresses"
+}
+},
+"226": {
+"0": {
+"why": "A port number identifies a process at the transport layer, not a link-layer address.",
+"tag": "address-names"
+},
+"1": {
+"why": "An IP address is a network-layer address, not a link-layer one.",
+"tag": "address-names"
+},
+"2": {
+"why": "A domain name is an application-level name that DNS maps to an IP address.",
+"tag": "address-names"
+}
+},
+"68": {
+"0": {
+"why": "IP is a network-layer protocol, not a sublayer of the data-link layer.",
+"tag": "sublayer-names"
+},
+"1": {
+"why": "ARP is a protocol and CRC is an error check. Neither is a sublayer of the data-link layer.",
+"tag": "sublayer-names"
+},
+"2": {
+"why": "PHY is the physical layer, a separate layer. IEEE splits the data-link layer into LLC and MAC.",
+"tag": "sublayer-names"
+}
+}
+}

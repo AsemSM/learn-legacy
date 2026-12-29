@@ -1,0 +1,1010 @@
+{
+ "assessment": [
+  {
+   "item": "QB:Q4-1",
+   "needs": [
+    "ethernet-generations"
+   ],
+   "taughtOn": [
+    "what-a-lan-is",
+    "faster-every-time-same-frame"
+   ]
+  },
+  {
+   "item": "QB:Q4-2",
+   "needs": [
+    "standard-impl"
+   ],
+   "taughtOn": [
+    "10basex-the-name-tells-you-the-spec"
+   ]
+  },
+  {
+   "item": "QB:Q4-3",
+   "needs": [
+    "fast-ethernet"
+   ],
+   "taughtOn": [
+    "100-mbps-same-mac-new-physical-layer"
+   ]
+  },
+  {
+   "item": "QB:Q4-4",
+   "needs": [
+    "gigabit"
+   ],
+   "taughtOn": [
+    "1-gbps-this-time-the-mac-changed"
+   ]
+  },
+  {
+   "item": "QB:Q4-6",
+   "needs": [
+    "preamble-sfd"
+   ],
+   "taughtOn": [
+    "the-seven-fields"
+   ]
+  },
+  {
+   "item": "QB:Q4-7",
+   "needs": [
+    "address-types"
+   ],
+   "taughtOn": [
+    "unicast-multicast-broadcast"
+   ]
+  },
+  {
+   "item": "QB:P4-1",
+   "needs": [
+    "mac-address"
+   ],
+   "taughtOn": [
+    "how-an-address-goes-on-the-wire"
+   ]
+  },
+  {
+   "item": "QB:P4-2",
+   "needs": [
+    "mac-address",
+    "bit-order"
+   ],
+   "taughtOn": [
+    "how-an-address-goes-on-the-wire"
+   ]
+  },
+  {
+   "item": "QB:P4-3",
+   "needs": [
+    "address-types"
+   ],
+   "taughtOn": [
+    "unicast-multicast-broadcast"
+   ]
+  },
+  {
+   "item": "QB:P4-4",
+   "needs": [
+    "propagation-delay"
+   ],
+   "taughtOn": [
+    "how-much-of-the-time-is-useful"
+   ]
+  },
+  {
+   "item": "QB:P4-5",
+   "needs": [
+    "lan-demand"
+   ],
+   "taughtOn": [
+    "who-gets-how-much-bandwidth"
+   ]
+  },
+  {
+   "item": "QB:P4-6",
+   "needs": [
+    "crc32-drop",
+    "transmission-delay"
+   ],
+   "taughtOn": [
+    "what-standard-ethernet-promises",
+    "how-much-of-the-time-is-useful"
+   ]
+  },
+  {
+   "item": "EX:ch4-padding",
+   "needs": [
+    "padding",
+    "frame-length"
+   ],
+   "taughtOn": [
+    "change-the-data-size-watch-the-padding",
+    "the-seven-fields"
+   ]
+  },
+  {
+   "item": "EX:ch4-frame-bits",
+   "needs": [
+    "frame-length",
+    "preamble-sfd"
+   ],
+   "taughtOn": [
+    "the-seven-fields"
+   ]
+  },
+  {
+   "item": "EX:ch4-wire-bits",
+   "needs": [
+    "mac-address",
+    "bit-order"
+   ],
+   "taughtOn": [
+    "how-an-address-goes-on-the-wire"
+   ]
+  },
+  {
+   "item": "EX:ch4-wire-to-hex",
+   "needs": [
+    "mac-address",
+    "bit-order",
+    "address-types"
+   ],
+   "taughtOn": [
+    "how-an-address-goes-on-the-wire",
+    "unicast-multicast-broadcast"
+   ]
+  },
+  {
+   "item": "EX:ch4-address-type",
+   "needs": [
+    "address-types",
+    "nic-filter"
+   ],
+   "taughtOn": [
+    "unicast-multicast-broadcast",
+    "who-keeps-the-frame"
+   ]
+  },
+  {
+   "item": "EX:ch4-hop-addresses",
+   "needs": [
+    "link-addressing"
+   ],
+   "taughtOn": [
+    "same-packet-new-frame-on-every-link"
+   ]
+  },
+  {
+   "item": "EX:ch4-arp",
+   "needs": [
+    "arp"
+   ],
+   "taughtOn": [
+    "finding-a-mac-address-from-an-ip"
+   ]
+  },
+  {
+   "item": "EX:ch4-manchester",
+   "needs": [
+    "manchester",
+    "diff-manchester"
+   ],
+   "taughtOn": [
+    "the-clock-is-hidden-inside-the-signal"
+   ]
+  },
+  {
+   "item": "EX:ch4-standard-impl",
+   "needs": [
+    "standard-impl"
+   ],
+   "taughtOn": [
+    "10basex-the-name-tells-you-the-spec"
+   ]
+  },
+  {
+   "item": "EX:ch4-efficiency",
+   "needs": [
+    "efficiency",
+    "propagation-delay",
+    "transmission-delay"
+   ],
+   "taughtOn": [
+    "how-much-of-the-time-is-useful",
+    "stretch-the-cable-watch-efficiency-drop"
+   ]
+  },
+  {
+   "item": "EX:ch4-fast-gigabit",
+   "needs": [
+    "fast-ethernet",
+    "fast-encoding",
+    "gigabit"
+   ],
+   "taughtOn": [
+    "100-mbps-same-mac-new-physical-layer",
+    "1-gbps-this-time-the-mac-changed"
+   ]
+  },
+  {
+   "item": "EX:ch4-fmin",
+   "needs": [
+    "min-frame-rule"
+   ],
+   "taughtOn": [
+    "why-a-frame-cant-be-too-short",
+    "can-a-hear-the-collision"
+   ]
+  },
+  {
+   "item": "EX:ch4-dmax-rate",
+   "needs": [
+    "dmax-rate"
+   ],
+   "taughtOn": [
+    "same-frame-10-faster"
+   ]
+  },
+  {
+   "item": "EX:ch4-fairness",
+   "needs": [
+    "fairness",
+    "transmission-delay"
+   ],
+   "taughtOn": [
+    "why-a-maximum-taking-turns"
+   ]
+  },
+  {
+   "item": "EX:ch4-domains",
+   "needs": [
+    "bridge",
+    "switch",
+    "full-duplex"
+   ],
+   "taughtOn": [
+    "a-bridge-splits-the-collisions",
+    "a-switch-is-a-bridge-with-many-ports",
+    "who-gets-how-much-bandwidth"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "Q4-1",
+   "src": "Book (Forouzan 6e), Ch. 4, Q4-1",
+   "sec": 1,
+   "kind": "fill",
+   "form": "Converted: match",
+   "ansFrom": "sol",
+   "orig": "Compare the data rates for Standard Ethernet, Fast Ethernet, Gigabit Ethernet, and 10 Gigabit Ethernet.",
+   "prompt": "<p>Match each Ethernet generation to its data rate.</p>",
+   "parts": [
+    {
+     "label": "Standard Ethernet",
+     "sel": [
+      "10 Mbps",
+      "100 Mbps",
+      "1 Gbps",
+      "10 Gbps"
+     ],
+     "a": 0
+    },
+    {
+     "label": "Fast Ethernet",
+     "sel": [
+      "10 Mbps",
+      "100 Mbps",
+      "1 Gbps",
+      "10 Gbps"
+     ],
+     "a": 1
+    },
+    {
+     "label": "Gigabit Ethernet",
+     "sel": [
+      "10 Mbps",
+      "100 Mbps",
+      "1 Gbps",
+      "10 Gbps"
+     ],
+     "a": 2
+    },
+    {
+     "label": "10 Gigabit Ethernet",
+     "sel": [
+      "10 Mbps",
+      "100 Mbps",
+      "1 Gbps",
+      "10 Gbps"
+     ],
+     "a": 3
+    }
+   ],
+   "why": "Each generation is <b>ten times</b> the one before it: 10 Mbps, 100 Mbps, 1 Gbps, 10 Gbps. The 48-bit address, the frame format, and the 64-byte minimum and 1518-byte maximum frame length stay the same across all of them."
+  },
+  {
+   "id": "Q4-2",
+   "src": "Book (Forouzan 6e), Ch. 4, Q4-2; see Ch4 slides (261-Ch04-LANs.pdf), slide 12, its figure and table",
+   "imp": 1,
+   "keyWhy": "Slide 12 figure and table",
+   "sec": 4,
+   "kind": "multi",
+   "form": "Converted: select all that apply",
+   "ansFrom": "ours",
+   "orig": "What are the common Standard Ethernet implementations?",
+   "prompt": "<p>Which of these are <b>Standard Ethernet</b> (10 Mbps) implementations? Pick all that apply.</p>",
+   "o": [
+    "10Base5",
+    "10Base2",
+    "10Base-T",
+    "10Base-F",
+    "100Base-T4",
+    "10Base-FX"
+   ],
+   "a": [
+    0,
+    1,
+    2,
+    3
+   ],
+   "why": "The four Standard Ethernet implementations are <b>10Base5</b> (thick coax, bus), <b>10Base2</b> (thin coax, bus), <b>10Base-T</b> (UTP, star) and <b>10Base-F</b> (fiber, star). <b>100Base-T4</b> is Fast Ethernet (100 in front). <b>10Base-FX</b> mixes the Standard prefix with the Fast Ethernet fiber name 100Base-FX, and doesn't exist."
+  },
+  {
+   "id": "Q4-3",
+   "src": "Book (Forouzan 6e), Ch. 4, Q4-3",
+   "sec": 5,
+   "kind": "mcq",
+   "form": "Converted: spot the odd one",
+   "ansFrom": "sol",
+   "orig": "What are the common Fast Ethernet implementations?",
+   "prompt": "<p>Three of these are the common <b>Fast Ethernet</b> implementations. Which one is <b>not</b>?</p>",
+   "o": [
+    "100Base-TX",
+    "100Base-FX",
+    "100Base-T4",
+    "1000Base-T4"
+   ],
+   "a": 3,
+   "why": "Fast Ethernet is 100 Mbps: <b>100Base-TX</b>, <b>100Base-FX</b> and <b>100Base-T4</b>. <b>1000Base-T4</b> starts with 1000, so it's Gigabit Ethernet (your slide's table labels 1000Base-T that way).",
+   "whyNot": {
+    "0": "100Base-TX is Fast Ethernet. It uses two pairs with 4B5B and MLT-3.",
+    "1": "100Base-FX is Fast Ethernet over fiber. It uses 4B5B and NRZ-I.",
+    "2": "100Base-T4 is Fast Ethernet over four pairs of Cat 3 UTP."
+   }
+  },
+  {
+   "id": "Q4-4",
+   "src": "Book (Forouzan 6e), Ch. 4, Q4-4",
+   "sec": 5,
+   "kind": "fill",
+   "form": "Converted: match",
+   "ansFrom": "ours",
+   "orig": "What are the common Gigabit Ethernet implementations?",
+   "prompt": "<p>The four common <b>Gigabit Ethernet</b> implementations are 1000Base-SX, -LX, -CX and -T4. Match each one to its medium.</p>",
+   "parts": [
+    {
+     "label": "1000Base-SX",
+     "sel": [
+      "Fiber, short wave",
+      "Fiber, long wave",
+      "STP copper",
+      "UTP, 4 pairs"
+     ],
+     "a": 0
+    },
+    {
+     "label": "1000Base-LX",
+     "sel": [
+      "Fiber, short wave",
+      "Fiber, long wave",
+      "STP copper",
+      "UTP, 4 pairs"
+     ],
+     "a": 1
+    },
+    {
+     "label": "1000Base-CX",
+     "sel": [
+      "Fiber, short wave",
+      "Fiber, long wave",
+      "STP copper",
+      "UTP, 4 pairs"
+     ],
+     "a": 2
+    },
+    {
+     "label": "1000Base-T4",
+     "sel": [
+      "Fiber, short wave",
+      "Fiber, long wave",
+      "STP copper",
+      "UTP, 4 pairs"
+     ],
+     "a": 3
+    }
+   ],
+   "why": "<b>S</b>X is <b>s</b>hort-wave fiber (550 m) and <b>L</b>X is <b>l</b>ong-wave fiber (5000 m). <b>C</b>X is <b>c</b>opper STP (25 m). <b>T</b>4 is <b>t</b>wisted-pair UTP using all 4 pairs (100 m). The letters give it away."
+  },
+  {
+   "id": "Q4-6",
+   "src": "Book (Forouzan 6e), Ch. 4, Q4-6; see Ch4 slides (261-Ch04-LANs.pdf), slide 6, its frame figure",
+   "imp": 1,
+   "keyWhy": "Slide 6 frame figure",
+   "sec": 2,
+   "kind": "written",
+   "form": "Original: written",
+   "ansFrom": "ours",
+   "prompt": "<p>How is the <b>preamble</b> field different from the <b>SFD</b> field?</p>",
+   "model": "<p>The <b>preamble</b> is <b>7 bytes</b> (56 bits) of alternating 1s and 0s. It alerts the receiver that a frame is coming and lets it <b>synchronize its clock</b>.</p><p>The <b>SFD</b> (start frame delimiter) is <b>1 byte</b>, <code>10101011</code>. It marks where the frame actually <b>starts</b>: its last two bits, <code>11</code>, tell the receiver that the destination address comes next.</p><p>Neither one counts in the frame length (64 to 1518 bytes).</p>",
+   "points": [
+    "The preamble is 7 bytes of alternating 1s and 0s",
+    "The preamble alerts the receiver and lets it synchronize its clock",
+    "The SFD is one byte, 10101011",
+    "The SFD marks the start of the frame: its final 11 says the destination address comes next"
+   ],
+   "why": "Both fields come before the real frame and only prepare the receiver. The preamble is the rhythm the receiver locks its clock onto. The SFD is the \"go\" signal that says the frame starts now."
+  },
+  {
+   "id": "Q4-7",
+   "src": "Book (Forouzan 6e), Ch. 4, Q4-7",
+   "sec": 3,
+   "kind": "written",
+   "form": "Original: written",
+   "ansFrom": "sol",
+   "prompt": "<p>What is the difference between <b>unicast</b>, <b>multicast</b> and <b>broadcast</b> addresses?</p>",
+   "model": "<p>A <b>unicast</b> address identifies <b>one</b> station. A <b>multicast</b> address identifies a <b>group</b> of stations. A <b>broadcast</b> address identifies <b>all</b> stations on the network.</p><p>On the wire you can tell them apart from the first byte: its <b>least significant bit</b> is 0 for unicast and 1 for multicast. Broadcast is the special case of all 1s, <code>FF:FF:FF:FF:FF:FF</code>.</p>",
+   "points": [
+    "A unicast address identifies one station",
+    "A multicast address identifies a group of stations",
+    "A broadcast address identifies all stations on the network",
+    "The LSB of the first byte tells them apart: 0 means unicast and 1 means multicast; broadcast is all 1s (FF:FF:FF:FF:FF:FF)"
+   ],
+   "why": "The three definitions are what the book expects. The rule about the first byte's LSB is how your slides test it, so it's worth having ready."
+  },
+  {
+   "id": "P4-1",
+   "src": "Book (Forouzan 6e), Ch. 4, P4-1",
+   "sec": 3,
+   "kind": "type",
+   "form": "Original: compute",
+   "ansFrom": "sol",
+   "prompt": "<p>What is the hexadecimal equivalent of this Ethernet address?</p><pre class=\"code\">01011010 00010001 01010101 00011000 10101010 00001111</pre>",
+   "answers": [
+    "5A:11:55:18:AA:0F"
+   ],
+   "norm": "hex",
+   "placeholder": "e.g. 4A:30:…",
+   "hints": [
+    {
+     "match": "^A5",
+     "msg": "Read each byte left to right, as written. Reversal only happens on the wire."
+    }
+   ],
+   "why": "Split each byte into two 4-bit groups: <code>0101 1010</code> is <b>5A</b>, <code>0001 0001</code> is <b>11</b>, and so on. Answer: <b>5A:11:55:18:AA:0F</b>."
+  },
+  {
+   "id": "P4-2",
+   "src": "Book (Forouzan 6e), Ch. 4, P4-2; see Ch4 slides (261-Ch04-LANs.pdf), slide 8, its worked example",
+   "imp": 1,
+   "keyWhy": "Slide 8 worked example",
+   "sec": 3,
+   "kind": "type",
+   "form": "Original: compute",
+   "ansFrom": "ours",
+   "prompt": "<p>How does the Ethernet address <code>1A:2B:3C:4D:5E:6F</code> appear <b>on the line</b> in binary?</p>",
+   "answers": [
+    "01011000 11010100 00111100 10110010 01111010 11110110"
+   ],
+   "norm": "bin",
+   "placeholder": "48 bits, spaces optional",
+   "hints": [
+    {
+     "match": "^00011010",
+     "msg": "That's the byte as written. On the line, each byte is sent least significant bit first, so reverse the bits inside each byte."
+    },
+    {
+     "match": "^01101111",
+     "msg": "Bytes still go left to right (1A first). Only the bits inside each byte are reversed."
+    },
+    {
+     "match": "^11110110",
+     "msg": "Bytes still go left to right (1A first). Reverse the bits inside each byte, not the whole address."
+    }
+   ],
+   "why": "Bytes are sent left to right, but each byte goes out <b>least significant bit first</b>. So reverse the bits inside every byte: 1A = <code>00011010</code> becomes <code>01011000</code>, 2B = <code>00101011</code> becomes <code>11010100</code>, and so on. Answer: <b>01011000 11010100 00111100 10110010 01111010 11110110</b>."
+  },
+  {
+   "id": "P4-3",
+   "src": "Book (Forouzan 6e), Ch. 4, P4-3; see Ch4 slides (261-Ch04-LANs.pdf), slide 9, its figure",
+   "imp": 1,
+   "keyWhy": "Slide 9 figure",
+   "sec": 3,
+   "kind": "mcq",
+   "form": "Converted: multiple choice",
+   "ansFrom": "sol",
+   "orig": "If an Ethernet destination address is 07:01:02:03:04:05, what is the type of the address (unicast, multicast, or broadcast)?",
+   "prompt": "<p>An Ethernet destination address is <code>07:01:02:03:04:05</code>. What type is it?</p>",
+   "o": [
+    "Unicast, because the most significant bit of 07 is 0",
+    "Multicast, because the least significant bit of 07 is 1",
+    "Broadcast, because it is a destination address",
+    "You can't tell without the source address"
+   ],
+   "a": 1,
+   "why": "Look at the first byte, <code>07</code> = <code>00000111</code>. Its <b>least significant bit is 1</b>, so it's <b>multicast</b>. It isn't all 1s, so it isn't broadcast.",
+   "whyNot": {
+    "0": "The trap: the type is read from the <b>least</b> significant bit of the first byte, not the most significant one.",
+    "2": "Broadcast is only the all-1s address, FF:FF:FF:FF:FF:FF.",
+    "3": "The type is in the destination address itself. The source is always unicast and doesn't help."
+   }
+  },
+  {
+   "id": "P4-4",
+   "src": "Book (Forouzan 6e), Ch. 4, P4-4; see Ch4 slides (261-Ch04-LANs.pdf), slide 15, the same calculation",
+   "srcQuote": "the length of the medium is 2500 m",
+   "imp": 1,
+   "keyWhy": "Same calculation as slide 15",
+   "sec": 5,
+   "kind": "type",
+   "form": "Original: compute",
+   "ansFrom": "ours",
+   "prompt": "<p>A 10Base5 cable is <b>2500 m</b> long and the signal travels at <b>200,000,000 m/s</b>. How long does a bit take to get from one end of the network to the other, if the equipment adds a <b>10 μs</b> delay? Answer in μs.</p>",
+   "answers": [
+    "22.5"
+   ],
+   "norm": "num",
+   "num": 22.5,
+   "tol": 0.01,
+   "unit": "μs",
+   "placeholder": "μs",
+   "hints": [
+    {
+     "match": "^12\\.5",
+     "msg": "That's the propagation part only. Add the 10 μs equipment delay."
+    },
+    {
+     "match": "^25\\b",
+     "msg": "That doubles something. This is one way, end to end, not a round trip."
+    }
+   ],
+   "why": "Propagation: 2500 m ÷ (2 × 10<sup>8</sup> m/s) = <b>12.5 μs</b>. Add the equipment delay: 12.5 + 10 = <b>22.5 μs</b>."
+  },
+  {
+   "id": "P4-6",
+   "src": "Book (Forouzan 6e), Ch. 4, P4-6",
+   "sec": 6,
+   "kind": "fill",
+   "form": "Converted: step by step",
+   "ansFrom": "ours",
+   "orig": "In a Standard Ethernet LAN, the average size of a frame is 1000 bytes. If a noise of 2 ms occurs on the LAN, how many frames are destroyed?",
+   "prompt": "<p>On a Standard Ethernet LAN the average frame is <b>1000 bytes</b>. A burst of noise lasts <b>2 ms</b>. Work it out in steps.</p>",
+   "parts": [
+    {
+     "label": "Time to send one frame (ms)",
+     "num": 0.8,
+     "tol": 0.01,
+     "ph": "ms"
+    },
+    {
+     "label": "How many frame times the noise covers",
+     "num": 2.5,
+     "tol": 0.01,
+     "ph": "frames"
+    },
+    {
+     "label": "At least how many frames are destroyed?",
+     "num": 3,
+     "tol": 0,
+     "ph": "frames"
+    }
+   ],
+   "why": "Standard Ethernet is 10 Mbps, so one frame takes 8000 bits ÷ 10<sup>7</sup> bps = <b>0.8 ms</b>. The noise covers 2 ÷ 0.8 = <b>2.5</b> frame times. A frame hit even partly is destroyed, so at least <b>3 frames</b> are lost. (If the noise starts late inside a frame, it can touch 4.)"
+  },
+  {
+   "id": "P4-5",
+   "src": "Book (Forouzan 6e), Ch. 4, P4-5",
+   "sec": 8,
+   "kind": "fill",
+   "form": "Original: compute",
+   "ansFrom": "sol",
+   "prompt": "<p>You design a LAN for <b>100 employees</b>. Find the data rate each use needs, in bps.</p><p><b>a.</b> Each employee retrieves a <b>10 MB</b> file, on average <b>10 times</b> in an <b>8-hour</b> day.<br><b>b.</b> <b>10 employees</b> at a time access the Internet at <b>250 kbps</b> each.<br><b>c.</b> Each employee receives <b>10 e-mails per hour</b>, <b>100 kB</b> each, and <b>half</b> of them may receive at the same time.</p>",
+   "parts": [
+    {
+     "label": "a (bps)",
+     "num": 2777778,
+     "tol": 0.01,
+     "ph": "bps"
+    },
+    {
+     "label": "b (bps)",
+     "num": 2500000,
+     "tol": 0.01,
+     "ph": "bps"
+    },
+    {
+     "label": "c (bps)",
+     "num": 111111,
+     "tol": 0.01,
+     "ph": "bps"
+    },
+    {
+     "label": "Total (Mbps)",
+     "num": 5.39,
+     "tol": 0.01,
+     "ph": "Mbps"
+    }
+   ],
+   "why": "<b>a.</b> 100 × (10,000,000 × 8 bits) × 10 ÷ (8 × 3600 s) ≈ <b>2,777,778 bps</b>.<br><b>b.</b> 10 × 250,000 = <b>2,500,000 bps</b>.<br><b>c.</b> ½ × 100 × 10 × (100,000 × 8) ÷ 3600 ≈ <b>111,111 bps</b>.<br>Total ≈ <b>5,388,889 bps</b>, about <b>5.39 Mbps</b>.",
+   "note": "The book says each file is retrieved \"in a second\" (80 Mbps per download while it lasts). The solutions file ignores that and averages over the 8-hour day, and says itself that the real rate needed is much higher. This key follows the solutions file.",
+   "flag": "The solutions file writes part a as 277,778 bps and the total as 2.89 Mbps. That's an arithmetic slip: 100 × 80,000,000 × 10 ÷ 28,800 = 2,777,778. Its own formula gives the numbers here."
+  },
+  {
+   "id": "EX:ch4-padding",
+   "kind": "fill",
+   "prompt": "An upper layer hands 30 bytes of data to Standard Ethernet. Give (a) the number of padding bytes added and (b) the frame length in bytes, not counting the preamble and SFD.",
+   "answer": "(a) 16 bytes of padding; (b) 64 bytes",
+   "why": "Data below 46 bytes is padded up to 46: 46 - 30 = 16. Frame = 18 fixed bytes (6 dest + 6 source + 2 type + 4 CRC) + 46 = 64 bytes. Trap: 18 + 30 = 48 bytes, which is below the 64-byte minimum.",
+   "src": "Written for the A2 gate from 261-Ch04-LANs.pdf, slides 6 and 19",
+   "sec": 1
+  },
+  {
+   "id": "EX:ch4-frame-bits",
+   "kind": "mcq",
+   "prompt": "A station sends one maximum-length Standard Ethernet frame. How many bits go onto the wire for it, counting the preamble and SFD (ignore any gap between frames)?",
+   "o": [
+    "12,144 bits",
+    "12,208 bits",
+    "12,000 bits",
+    "12,152 bits"
+   ],
+   "a": 1,
+   "why": "Maximum frame = 1518 bytes = 12,144 bits, which excludes the 7-byte preamble and 1-byte SFD. On the wire: (1518 + 8) x 8 = 1526 x 8 = 12,208 bits. Trap: 12,144 forgets the physical-layer header; 12,000 is only the 1500 data bytes.",
+   "src": "Written for the A2 gate from 261-Ch04-LANs.pdf, slides 6 and 19",
+   "sec": 1
+  },
+  {
+   "id": "EX:ch4-wire-bits",
+   "kind": "fill",
+   "prompt": "Show the bits as they are sent on the wire for the Ethernet address 2C:4B:08:11:61:A3 (first bit sent on the left).",
+   "answer": "00110100 11010010 00010000 10001000 10000110 11000101",
+   "why": "Bytes keep their order; each byte is sent least significant bit first, so each byte's 8 bits are reversed. 2C=00101100 -> 00110100; 4B=01001011 -> 11010010; 08=00001000 -> 00010000; 11=00010001 -> 10001000; 61=01100001 -> 10000110; A3=10100011 -> 11000101. Trap: reversing the whole 48-bit string (which also reverses the byte order).",
+   "src": "Written for the A2 gate from 261-Ch04-LANs.pdf, slide 8",
+   "sec": 1
+  },
+  {
+   "id": "EX:ch4-wire-to-hex",
+   "kind": "fill",
+   "prompt": "A NIC receives a destination address whose bits arrive in this order: 10000000 00010010 00110100 01011000 11000000 11111111. Write the address in hexadecimal with colons, and say whether it is unicast, multicast or broadcast.",
+   "answer": "01:48:2C:1A:03:FF, multicast",
+   "why": "Reverse the bits inside each byte, keep byte order: 10000000 -> 00000001 = 01; 00010010 -> 01001000 = 48; 00110100 -> 00101100 = 2C; 01011000 -> 00011010 = 1A; 11000000 -> 00000011 = 03; 11111111 -> FF. First byte 01: its LSB is 1 (second hex digit odd), so multicast. Trap: reading the first byte as 80 (even) and calling it unicast.",
+   "src": "Written for the A2 gate from 261-Ch04-LANs.pdf, slides 8 and 9",
+   "sec": 1
+  },
+  {
+   "id": "EX:ch4-address-type",
+   "kind": "multi",
+   "prompt": "A NIC has the unicast address 4A:30:10:21:10:1A and has joined no multicast group. Frames arrive with the destination addresses below. Which frames does the NIC keep?",
+   "o": [
+    "4A:30:10:21:10:1A",
+    "FF:FF:FF:FF:FF:FF",
+    "47:20:1B:2E:08:EE",
+    "4B:30:10:21:10:1A",
+    "A4:30:10:21:10:1A"
+   ],
+   "a": [
+    0,
+    1
+   ],
+   "why": "Keep: its own unicast address and broadcast (all 1s). 47:... and 4B:... have an odd second hex digit, so they are multicast addresses of groups it has not joined: drop. A4:... is someone else's unicast (4 is even): drop. Trap: thinking 4B:30:... is 'almost ours' or that every multicast reaches every NIC.",
+   "src": "Written for the A2 gate from 261-Ch04-LANs.pdf, slide 9",
+   "sec": 1
+  },
+  {
+   "id": "EX:ch4-hop-addresses",
+   "kind": "mcq",
+   "prompt": "Host A (IP N1, link-layer address L1) sends a datagram to host B (IP N8, link-layer address L8) through one router R. R's interface on A's link has link-layer address L2; R's interface on B's link has link-layer address L3. For the frame on the link between R and B, which is correct (written as destination, source)?",
+   "o": [
+    "Link-layer L8, L3; IP N8, N1",
+    "Link-layer L8, L1; IP N8, N1",
+    "Link-layer L3, L2; IP N8, N1",
+    "Link-layer L8, L3; IP N8, N3"
+   ],
+   "a": 0,
+   "why": "On each link the frame carries the link-layer addresses of the two ends of that link: the destination is B (L8) and the source is R's outgoing interface (L3). The datagram inside keeps the same IP addresses end to end: N1 to N8. Trap: keeping L1 as source, or changing the IP source to the router.",
+   "src": "Written for the A2 gate from 261-Ch04-LANs.pdf, slide 7",
+   "sec": 1
+  },
+  {
+   "id": "EX:ch4-arp",
+   "kind": "mcq",
+   "prompt": "Host A wants to send an IP datagram to a host on a different network. Its ARP cache is empty. Which describes what A's ARP does?",
+   "o": [
+    "It asks for the link-layer address of the destination host; the request is broadcast and the reply is unicast",
+    "It asks for the link-layer address of its router; the request is broadcast and the reply is unicast",
+    "It asks for the link-layer address of its router; the request is unicast and the reply is broadcast",
+    "It asks for the link-layer address of the destination host; both request and reply are broadcast"
+   ],
+   "a": 1,
+   "why": "ARP only resolves addresses on the sender's own network, so A asks for the next hop's (the router's) link-layer address. The request goes to everyone (broadcast) because A does not know the answer; the owner replies directly to A (unicast). Trap: asking for the remote host's address, which is not on A's link.",
+   "src": "Written for the A2 gate from 261-Ch04-LANs.pdf, slide 10",
+   "sec": 1
+  },
+  {
+   "id": "EX:ch4-manchester",
+   "kind": "tf",
+   "prompt": "Decide whether each statement is true or false.",
+   "st": [
+    {
+     "t": "In Manchester encoding there is a transition in the middle of every bit, whatever its value.",
+     "a": true
+    },
+    {
+     "t": "In IEEE 802.3 Manchester, sending the bits 0 0 needs an extra transition at the boundary between the two bits.",
+     "a": true
+    },
+    {
+     "t": "In Differential Manchester, a transition at the start of a bit means 1.",
+     "a": false
+    },
+    {
+     "t": "In Differential Manchester, a 1 bit has no transition in the middle of the bit.",
+     "a": false
+    },
+    {
+     "t": "Differential Manchester is the encoding of classic Ethernet; Manchester is used by Token Ring.",
+     "a": false
+    }
+   ],
+   "why": "1 true: the mid-bit transition is what makes it self-clocked. 2 true: equal bits end and start at different levels, so a boundary transition is needed. 3 false: a transition at the start means 0, none means 1. 4 false: Differential Manchester also always has a mid-bit transition. 5 false: Manchester is IEEE 802.3, Differential Manchester is Token Ring (802.5).",
+   "src": "Written for the A2 gate from 261-Ch04-LANs.pdf, slide 11",
+   "sec": 1
+  },
+  {
+   "id": "EX:ch4-standard-impl",
+   "kind": "tf",
+   "prompt": "Decide whether each statement about Standard Ethernet implementations is true or false.",
+   "st": [
+    {
+     "t": "10Base2 uses thin coaxial cable in a bus topology with segments up to 185 m.",
+     "a": true
+    },
+    {
+     "t": "10Base5 connects stations in a star to a hub.",
+     "a": false
+    },
+    {
+     "t": "10Base-T uses twisted pair in a star with up to 100 m from station to hub.",
+     "a": true
+    },
+    {
+     "t": "10Base-F uses fiber in a star with links up to 2000 m.",
+     "a": true
+    },
+    {
+     "t": "In the name 10Base5, the 5 means 5 Mbps.",
+     "a": false
+    }
+   ],
+   "why": "10Base5: thick coax, bus, 500 m. 10Base2: thin coax, bus, 185 m. 10Base-T: UTP, star (hub), 100 m. 10Base-F: fiber, star, 2000 m. In the name, 10 is the rate in Mbps, Base is baseband, and the last part is the segment length in hundreds of metres (5 = 500 m) or the medium (T, F).",
+   "src": "Written for the A2 gate from 261-Ch04-LANs.pdf, slides 12 to 14",
+   "sec": 1
+  },
+  {
+   "id": "EX:ch4-efficiency",
+   "kind": "fill",
+   "prompt": "A Standard Ethernet runs at 10 Mbps on a 1000 m medium with 512-bit frames. Propagation speed is 2 x 10^8 m/s. Find a and the efficiency (to the nearest percent).",
+   "answer": "a = 0.0977 (about 0.1); efficiency = 1/(1 + 6.4 x 0.0977) = 1/1.625 = about 62%",
+   "why": "Propagation delay = 1000 / (2 x 10^8) = 5 microseconds. Transmission delay = 512 / 10^7 = 51.2 microseconds. a = 5 / 51.2 = 0.0977. Efficiency = 1 / (1 + 6.4 x 0.0977) = 1 / 1.625 = 0.615, about 62%. Trap: inverting a (51.2/5) or using 10 x 10^3 for 10 Mbps.",
+   "src": "Written for the A2 gate from 261-Ch04-LANs.pdf, slide 15",
+   "sec": 1
+  },
+  {
+   "id": "EX:ch4-fast-gigabit",
+   "kind": "tf",
+   "prompt": "Decide whether each statement is true or false.",
+   "st": [
+    {
+     "t": "Fast Ethernet changed the MAC sublayer to reach 100 Mbps.",
+     "a": false
+    },
+    {
+     "t": "Gigabit Ethernet keeps the 48-bit address, the frame format and the minimum and maximum frame lengths.",
+     "a": true
+    },
+    {
+     "t": "100Base-TX sends 4B/5B blocks with MLT-3 over Cat 5 UTP, so the line runs at 125 Mbps.",
+     "a": true
+    },
+    {
+     "t": "100Base-T4 uses NRZ-I over Cat 5 UTP.",
+     "a": false
+    },
+    {
+     "t": "Gigabit Ethernet is mostly run in half-duplex mode with CSMA/CD.",
+     "a": false
+    }
+   ],
+   "why": "Fast Ethernet kept the MAC and changed the physical layer (and shrank the network). Gigabit keeps address, frame format and frame lengths but changed the MAC. 100Base-TX: 4B/5B (100 -> 125 Mbps) plus MLT-3 on Cat 5. 100Base-T4: 8B/6T on Cat 3 UTP (NRZ-I with 4B/5B is 100Base-FX on fiber). Gigabit half duplex is ignored; full duplex is used.",
+   "src": "Written for the A2 gate from 261-Ch04-LANs.pdf, slides 16 to 18",
+   "sec": 1
+  },
+  {
+   "id": "EX:ch4-fmin",
+   "kind": "fill",
+   "prompt": "An Ethernet runs at 10 Mbps with a 512-bit minimum frame, but on a cable whose propagation speed is 1 x 10^8 m/s. What is the longest distance between two stations that still lets CSMA/CD detect every collision?",
+   "answer": "2560 m",
+   "why": "The shortest frame must last a round trip: Fmin / R >= 2 dmax / S, so dmax = Fmin S / (2R) = 512 x 10^8 / (2 x 10^7) = 2560 m. Trap: dropping the 2 (5120 m) or reusing the 5120 m figure that holds only for 2 x 10^8 m/s.",
+   "src": "Written for the A2 gate from 261-Ch04-LANs.pdf, slide 19",
+   "sec": 1
+  },
+  {
+   "id": "EX:ch4-dmax-rate",
+   "kind": "fill",
+   "prompt": "Suppose Gigabit Ethernet (1 Gbps) had to keep the 5120 m maximum distance of 10 Mbps Ethernet with CSMA/CD, at propagation speed 2 x 10^8 m/s. What minimum frame length would it need, in bits and in bytes?",
+   "answer": "51,200 bits = 6400 bytes",
+   "why": "Fmin = 2 dmax R / S = 2 x 5120 x 10^9 / (2 x 10^8) = 51,200 bits = 6400 bytes. Rate up 100 times, so with the distance fixed the minimum frame must grow 100 times (512 -> 51,200 bits). Keeping 512 bits instead shrinks dmax to 51.2 m. Trap: answering 512 bits or 51.2 m.",
+   "src": "Written for the A2 gate from 261-Ch04-LANs.pdf, slide 19",
+   "sec": 1
+  },
+  {
+   "id": "EX:ch4-fairness",
+   "kind": "fill",
+   "prompt": "Why does Ethernet set a maximum frame length? Using the 1518-byte maximum (preamble and SFD not counted), how long does one station hold a 10 Mbps cable with one maximum frame?",
+   "answer": "For fairness: it limits how long one station can occupy the shared medium. 1518 x 8 = 12,144 bits / 10^7 bps = 1.2144 ms",
+   "why": "Transmission delay = frame size / rate = 12,144 / 10,000,000 = 0.0012144 s = 1.2144 ms. Without a maximum, one station could hold the shared bus for an unbounded time while others wait. Trap: giving the minimum-frame (collision detection) reason, or using 1500 bytes (1.2 ms).",
+   "src": "Written for the A2 gate from 261-Ch04-LANs.pdf, slide 19",
+   "sec": 1
+  },
+  {
+   "id": "EX:ch4-domains",
+   "kind": "fill",
+   "prompt": "24 stations share one 10 Mbps Ethernet. (a) Average bandwidth per station? (b) A bridge splits them into 3 collision domains of 8 stations: bandwidth per station? (c) A full-duplex switch gives each station its own port: bandwidth per station?",
+   "answer": "(a) about 0.42 Mbps; (b) 1.25 Mbps; (c) 20 Mbps (10 transmit + 10 receive)",
+   "why": "(a) 10 / 24 = 0.417 Mbps. (b) Each domain has its own 10 Mbps shared by 8: 10 / 8 = 1.25 Mbps. (c) One station per port is one collision domain per station; full duplex uses separate transmit and receive links with no CSMA/CD, so 10 + 10 = 20 Mbps. Trap: (b) 10/3 per domain divided again by 24, or (c) 10 Mbps.",
+   "src": "Written for the A2 gate from 261-Ch04-LANs.pdf, slides 20 to 23",
+   "sec": 1
+  }
+ ],
+ "shuffled": {
+  "note": "packet option order: map[new index] = original index",
+  "maps": {
+   "Q4-1": {
+    "parts[0].sel": [
+     0,
+     1,
+     3,
+     2
+    ],
+    "parts[1].sel": [
+     0,
+     3,
+     2,
+     1
+    ],
+    "parts[2].sel": [
+     2,
+     3,
+     0,
+     1
+    ],
+    "parts[3].sel": [
+     2,
+     0,
+     3,
+     1
+    ]
+   },
+   "Q4-2": {
+    "o": [
+     3,
+     5,
+     0,
+     2,
+     4,
+     1
+    ]
+   },
+   "Q4-3": {
+    "o": [
+     1,
+     0,
+     2,
+     3
+    ]
+   },
+   "Q4-4": {
+    "parts[0].sel": [
+     3,
+     2,
+     0,
+     1
+    ],
+    "parts[1].sel": [
+     1,
+     0,
+     2,
+     3
+    ],
+    "parts[2].sel": [
+     1,
+     3,
+     0,
+     2
+    ],
+    "parts[3].sel": [
+     0,
+     1,
+     3,
+     2
+    ]
+   },
+   "P4-3": {
+    "o": [
+     1,
+     0,
+     2,
+     3
+    ]
+   },
+   "EX:ch4-frame-bits": {
+    "o": [
+     3,
+     0,
+     1,
+     2
+    ]
+   },
+   "EX:ch4-address-type": {
+    "o": [
+     4,
+     1,
+     0,
+     3,
+     2
+    ]
+   },
+   "EX:ch4-hop-addresses": {
+    "o": [
+     0,
+     3,
+     2,
+     1
+    ]
+   },
+   "EX:ch4-arp": {
+    "o": [
+     2,
+     0,
+     1,
+     3
+    ]
+   }
+  }
+ },
+ "exItems": {
+  "planned": [
+   "EX:ch4-padding",
+   "EX:ch4-frame-bits",
+   "EX:ch4-wire-bits",
+   "EX:ch4-wire-to-hex",
+   "EX:ch4-address-type",
+   "EX:ch4-hop-addresses",
+   "EX:ch4-arp",
+   "EX:ch4-manchester",
+   "EX:ch4-standard-impl",
+   "EX:ch4-efficiency",
+   "EX:ch4-fast-gigabit",
+   "EX:ch4-fmin",
+   "EX:ch4-dmax-rate",
+   "EX:ch4-fairness",
+   "EX:ch4-domains"
+  ],
+  "missing": []
+ },
+ "printedSolutions": [
+  "Q4-7 (its values and key are printed together on `unicast-multicast-broadcast`)"
+ ],
+ "slideIds": {}
+}

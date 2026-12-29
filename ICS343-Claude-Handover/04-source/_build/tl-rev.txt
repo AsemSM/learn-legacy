@@ -1,0 +1,2 @@
+1180x800 ch12:pc-values past: select right 1264
+ERRORS [["1180x800", "ch12:pc-values", "past: select right 1264"]]

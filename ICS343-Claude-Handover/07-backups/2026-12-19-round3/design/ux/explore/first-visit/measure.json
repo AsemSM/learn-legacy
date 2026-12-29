@@ -1,0 +1,212 @@
+{
+ "current-desk": {
+  "T1": {
+   "clicks": 2,
+   "screens": 3,
+   "scrolls": 0,
+   "ok": true
+  },
+  "T2": {
+   "clicks": 2,
+   "screens": 3,
+   "scrolls": 1,
+   "ok": true
+  },
+  "T3": {
+   "clicks": 0,
+   "screens": 1,
+   "scrolls": 0,
+   "ok": true
+  },
+  "first": {
+   "controls": 19,
+   "words": 266,
+   "small": null
+  }
+ },
+ "A-desk": {
+  "T1": {
+   "clicks": 1,
+   "screens": 2,
+   "scrolls": 1,
+   "ok": true
+  },
+  "T2": {
+   "clicks": 1,
+   "screens": 2,
+   "scrolls": 1,
+   "ok": true
+  },
+  "T3": {
+   "clicks": 0,
+   "screens": 1,
+   "scrolls": 0,
+   "ok": "by rule: same boot resume as the build"
+  },
+  "first": {
+   "controls": 7,
+   "words": 119,
+   "small": null
+  }
+ },
+ "B-desk": {
+  "T1": {
+   "clicks": 2,
+   "screens": 3,
+   "scrolls": 0,
+   "ok": true
+  },
+  "T2": {
+   "clicks": 2,
+   "screens": 3,
+   "scrolls": 1,
+   "ok": true
+  },
+  "T3": {
+   "clicks": 0,
+   "screens": 1,
+   "scrolls": 0,
+   "ok": "by rule: same boot resume as the build"
+  },
+  "first": {
+   "controls": 21,
+   "words": 248,
+   "small": null
+  }
+ },
+ "current-phone": {
+  "T1": {
+   "clicks": 3,
+   "screens": 3,
+   "scrolls": 1,
+   "ok": true
+  },
+  "T2": {
+   "clicks": 3,
+   "screens": 3,
+   "scrolls": 1,
+   "ok": true
+  },
+  "T3": {
+   "clicks": 0,
+   "screens": 1,
+   "scrolls": 0,
+   "ok": true
+  },
+  "first": {
+   "controls": 7,
+   "words": 126,
+   "small": []
+  }
+ },
+ "A-phone": {
+  "T1": {
+   "clicks": 1,
+   "screens": 2,
+   "scrolls": 1,
+   "ok": true
+  },
+  "T2": {
+   "clicks": 1,
+   "screens": 2,
+   "scrolls": 1,
+   "ok": true
+  },
+  "T3": {
+   "clicks": 0,
+   "screens": 1,
+   "scrolls": 0,
+   "ok": "by rule: same boot resume as the build"
+  },
+  "first": {
+   "controls": 4,
+   "words": 87,
+   "small": []
+  }
+ },
+ "B-phone": {
+  "T1": {
+   "clicks": 2,
+   "screens": 3,
+   "scrolls": 1,
+   "ok": true
+  },
+  "T2": {
+   "clicks": 2,
+   "screens": 3,
+   "scrolls": 1,
+   "ok": true
+  },
+  "T3": {
+   "clicks": 0,
+   "screens": 1,
+   "scrolls": 0,
+   "ok": "by rule: same boot resume as the build"
+  },
+  "first": {
+   "controls": 9,
+   "words": 123,
+   "small": []
+  }
+ },
+ "touch": {
+  "A-home": {
+   "controls": 4,
+   "under44": []
+  },
+  "B-slide-ch3": {
+   "controls": 9,
+   "under44": []
+  },
+  "B-home": {
+   "controls": 6,
+   "under44": []
+  },
+  "practice-ch6": {
+   "controls": 10,
+   "under44": []
+  },
+  "review-empty": {
+   "controls": 10,
+   "under44": []
+  },
+  "marked-empty": {
+   "controls": 10,
+   "under44": []
+  },
+  "search-empty": {
+   "controls": 19,
+   "under44": [
+    {
+     "t": "Search the course",
+     "w": 309,
+     "h": 23
+    }
+   ]
+  },
+  "tutor-outside": {
+   "controls": 13,
+   "under44": []
+  },
+  "base-review-empty": {
+   "controls": 10,
+   "under44": []
+  },
+  "base-marked-empty": {
+   "controls": 10,
+   "under44": []
+  },
+  "live:first": {
+   "controls": 7,
+   "under44": []
+  },
+  "live:home": {
+   "controls": 6,
+   "under44": []
+  },
+  "live:practice-ch6": {
+   "controls": 11,
+   "under44": []
+  }
+ }
+}

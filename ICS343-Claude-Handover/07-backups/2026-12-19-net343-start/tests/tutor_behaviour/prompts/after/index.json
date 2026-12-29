@@ -1,0 +1,208 @@
+{
+ "01-hi-ch3-7": {
+  "tools": [],
+  "tier": "quick",
+  "chars": 14092,
+  "tail": " by the student; reply to it as a chat message, sized to it):\nHi\nREPLY SHAPE: This is small talk (a greeting, thanks or an acknowledgement), not a question. Reply in one or two plain, warm sentences, in the student's language: greet or acknowledge, then offer help with this slide, naming its topic in a few words. Nothing else: no >> line, no explanation, no quiz, no !! line, no visual, no markers."
+ },
+ "02-hello-ch4-31": {
+  "tools": [],
+  "tier": "quick",
+  "chars": 10688,
+  "tail": "the student; reply to it as a chat message, sized to it):\nhello!\nREPLY SHAPE: This is small talk (a greeting, thanks or an acknowledgement), not a question. Reply in one or two plain, warm sentences, in the student's language: greet or acknowledge, then offer help with this slide, naming its topic in a few words. Nothing else: no >> line, no explanation, no quiz, no !! line, no visual, no markers."
+ },
+ "03-hi-check-ch3-10": {
+  "tools": [],
+  "tier": "quick",
+  "chars": 14071,
+  "tail": " by the student; reply to it as a chat message, sized to it):\nHi\nREPLY SHAPE: This is small talk (a greeting, thanks or an acknowledgement), not a question. Reply in one or two plain, warm sentences, in the student's language: greet or acknowledge, then offer help with this slide, naming its topic in a few words. Nothing else: no >> line, no explanation, no quiz, no !! line, no visual, no markers."
+ },
+ "04-salam-ar-ch6-13": {
+  "tools": [],
+  "tier": "quick",
+  "chars": 12278,
+  "tail": "udent; reply to it as a chat message, sized to it):\nالسلام عليكم\nREPLY SHAPE: This is small talk (a greeting, thanks or an acknowledgement), not a question. Reply in one or two plain, warm sentences, in the student's language: greet or acknowledge, then offer help with this slide, naming its topic in a few words. Nothing else: no >> line, no explanation, no quiz, no !! line, no visual, no markers."
+ },
+ "05-thanks-ch3-9": {
+  "tools": [],
+  "tier": "quick",
+  "chars": 13994,
+  "tail": "the student; reply to it as a chat message, sized to it):\nthanks\nREPLY SHAPE: This is small talk (a greeting, thanks or an acknowledgement), not a question. Reply in one or two plain, warm sentences, in the student's language: greet or acknowledge, then offer help with this slide, naming its topic in a few words. Nothing else: no >> line, no explanation, no quiz, no !! line, no visual, no markers."
+ },
+ "06-thanks-long-ch6-19": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 12184,
+  "tail": " other copy back up (2 copies on LAN 1, tables wrongly A|2), forever; copies carried go 1, 3, 5, 7 and D receives 2, 2, 4, 4. One switch: 1 copy, then quiet (single point of failure). Two switches with port 2 of Switch 2 blocking: D gets 1 copy, no loop, cable still plugged in.\n\nSTUDENT MESSAGE (typed by the student; reply to it as a chat message, sized to it):\nthank you so much, that helped a lot"
+ },
+ "07-qmark-ch3-8": {
+  "tools": [],
+  "tier": "quick",
+  "chars": 13763,
+  "tail": "C only \nKEY LINE (already on the slide): DLC: jobs common to both kinds of link. MAC: sharing the medium, needed only on broadcast links.\n\nSTUDENT MESSAGE (typed by the student; reply to it as a chat message, sized to it):\n?\nREPLY SHAPE: The student sent only a question mark. Reply with one sentence asking what they would like help with, then two [[ask:]] follow-ups about this slide. Nothing else."
+ },
+ "08-dontget-ch3-8": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 13600,
+  "tail": "hapter 4 is a MAC protocol. \nON SLIDE: \nData-link control \nMedia access control \na. Broadcast link DLC + MAC \nData-link control \n(empty) \nb. Point-to-point link DLC only \nKEY LINE (already on the slide): DLC: jobs common to both kinds of link. MAC: sharing the medium, needed only on broadcast links.\n\nSTUDENT MESSAGE (typed by the student; reply to it as a chat message, sized to it):\nI don't get it"
+ },
+ "09-short-ch3-7": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 13790,
+  "tail": "e: point-to-point. The same two friends on cellular phones are sharing the air with everyone else nearby: broadcast. Same conversation, different kind of link. \nKEY LINE (already on the slide): Point-to-point: two devices, whole capacity. Broadcast: shared, each pair gets part.\n\nSTUDENT MESSAGE (typed by the student; reply to it as a chat message, sized to it):\nis wifi point-to-point or broadcast?"
+ },
+ "10-short-ch4-16": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 11169,
+  "tail": " that bytes are sent reversed. That makes this deciding bit the very first bit on the wire , so a receiver knows the address type almost instantly. \nKEY LINE (already on the slide): Second hex digit: even = unicast, odd = multicast. All F = broadcast. The source is always unicast.\n\nSTUDENT MESSAGE (typed by the student; reply to it as a chat message, sized to it):\nwhat does FF:FF:FF:FF:FF:FF mean?"
+ },
+ "11-yesno-ch6-11": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 11484,
+  "tail": "ght port only Collisions Possible, shared medium None, send any time Mixed rates and media Not listed for hubs Yes, if the frame format is the same \nKEY LINE (already on the slide): A switch can join different rates and media. The frame format must stay the same.\n\nSTUDENT MESSAGE (typed by the student; reply to it as a chat message, sized to it):\ncan two stations on different switch ports collide?"
+ },
+ "12-calc-ch3-17": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 13586,
+  "tail": "data adds exactly one E.\nINTERACTIVE ON THE SLIDE: A2 build-it: payload buttons (tap cycles D, E, F), default D E D D F D D E E D F D; live stuffed line and count: 12 bytes, 5 special, 17 bytes D E E D D E F D D E E E E D E F D.\n\nSTUDENT MESSAGE (typed by the student; reply to it as a chat message, sized to it):\na 10-byte payload has 2 flag bytes and 1 ESC byte. how long is it after byte stuffing?"
+ },
+ "13-calc-check-ch3-151": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 13483,
+  "tail": "vate): A: That halves T fr . Slotted ALOHA's window  is  T fr ; it's half of the pure window, not half of T fr . | C: 4 ms = 2 × T fr , the  pure  ALOHA answer. | D: 0.5 ms is 250/500, the division upside down.\nSTUDENT: has not answered yet\n\nSTUDENT MESSAGE (typed by the student; reply to it as a chat message, sized to it):\nwhat is the vulnerable time for pure ALOHA with 1000-bit frames at 1 Mbps?"
+ },
+ "14-calc-ch4-31": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 10418,
+  "tail": "one frame on the wire (a = how many frames fit on the medium) and shows the slide working. Slide example 2500 m, 512 bits, 10 Mbps: propagation 12.5 us, transmission 51.2 us, a = 0.244, efficiency 39.0%. 500 m gives 76.2%, 1000 m gives 61.5%.\n\nSTUDENT MESSAGE (typed by the student; reply to it as a chat message, sized to it):\nwhat efficiency do I get with a 1000 m cable, 512-bit frames at 10 Mbps?"
+ },
+ "15-quizme-ch3-152": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 13863,
+  "tail": "84 at G = ½ , slotted ALOHA at 0.368 at G = 1. \nON SLIDE: \nKEY LINE (already on the slide): Pure S = G·e^(−2G), max 0.184 at G = ½. Slotted S = G·e^(−G), max 0.368 at G = 1.\nINTERACTIVE ON THE SLIDE: Plot of S = G e^-2G (pure) and S = G e^-G (slotted) with a G slider; peaks 0.184 at G=1/2 and 0.368 at G=1.\n\nSTUDENT MESSAGE (typed by the student; reply to it as a chat message, sized to it):\nquiz me"
+ },
+ "16-offtopic-ch3-7": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 13792,
+  "tail": " point-to-point. The same two friends on cellular phones are sharing the air with everyone else nearby: broadcast. Same conversation, different kind of link. \nKEY LINE (already on the slide): Point-to-point: two devices, whole capacity. Broadcast: shared, each pair gets part.\n\nSTUDENT MESSAGE (typed by the student; reply to it as a chat message, sized to it):\nwhat's the best laptop to buy for uni?"
+ },
+ "17-ask-answer-ch3-18": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 13456,
+  "tail": ".\nWHY OTHERS ARE WRONG (private): A: That stuffs only the flags. ESC bytes in the data need an ESC in front of them too. | C: That stuffs only the ESCs. The flags are the reason stuffing exists. | D: Each special byte gets one ESC, not two extra bytes.\nSTUDENT: has not answered yet\n\nSTUDENT MESSAGE (typed by the student; reply to it as a chat message, sized to it):\nwhat's the answer to this check?"
+ },
+ "18-explain-check-ch3-6": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 13674,
+  "tail": "ters in a chain. | C: One frame would only be true if the frame went end to end. Frames live on one link, and each router builds a new one. | D: That counts every encapsulation and decapsulation as a separate frame. Each frame is built once and opened once.\nSTUDENT: has not answered yet\n\nSTUDENT MESSAGE (typed by the student; reply to it as a chat message, sized to it):\ncan you explain this slide?"
+ },
+ "19-mixed-ar-ch3-8": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 13609,
+  "tail": "is a MAC protocol. \nON SLIDE: \nData-link control \nMedia access control \na. Broadcast link DLC + MAC \nData-link control \n(empty) \nb. Point-to-point link DLC only \nKEY LINE (already on the slide): DLC: jobs common to both kinds of link. MAC: sharing the medium, needed only on broadcast links.\n\nSTUDENT MESSAGE (typed by the student; reply to it as a chat message, sized to it):\nما الفرق بين DLC و MAC؟"
+ },
+ "20-long-confused-ch3-24": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 14352,
+  "tail": "o it as a chat message, sized to it):\nok so I have been staring at this bit stuffing thing for like an hour and I still don't understand it. the sender adds a 0 after five 1s right? but then how does the receiver know which 0s were added and which ones were real data? what if the real data has 0 after five 1s too? wouldn't it remove the real 0 by mistake?? I'm so confused and the exam is next week"
+ },
+ "21-show-ch3-7": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 13887,
+  "tail": " nearby: broadcast. Same conversation, different kind of link. \nKEY LINE (already on the slide): Point-to-point: two devices, whole capacity. Broadcast: shared, each pair gets part.\n\nTASK: Show this as a visual built from real values. If anything happens over time, use an animate block with captions on every event; otherwise the best static visual. Then at most two sentences. Topic: the difference"
+ },
+ "22-chip-explain-ch3-7": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 14014,
+  "tail": "hole capacity. Broadcast: shared, each pair gets part.\n\nTASK: Explain the idea on this slide a different way than the slide does. Shape: >> line; a real-world analogy in two or three sentences; a concrete example with real values (from the calculator) as a short calc block, a table or a visual; how it shows up in exam questions and the trap students fall into; one !! rule; two [[ask:]] follow-ups."
+ },
+ "23-hint-ch6-25": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 11394,
+  "tail": "e hop on their own links, so the  S1–S3  link only closes the loop and gets blocked.\nWHY OTHERS ARE WRONG (private): A: S1 has ID 5. The root is the smallest ID, 3. | C: S3 has the largest ID. | D: S1–S2 is S1's own shortest path to the root, so it stays on the tree.\nSTUDENT: has not answered yet\n\nSTUDENT MESSAGE (typed by the student; reply to it as a chat message, sized to it):\ncan I get a hint?"
+ }
+}

@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ICS 321: 8B and 9</title><style>body{font:17px/1.5 system-ui,sans-serif;max-width:760px;margin:24px auto;padding:0 16px;color:#1b1d21;background:#fff}h1{font-size:25px;margin:36px 0 10px;border-top:2px solid #ccc;padding-top:18px}p{margin:16px 0 6px}.l{margin:4px 0}table{border-collapse:collapse;margin:8px 0 14px;width:100%}td,th{border:1px solid #bbb;padding:6px 9px;text-align:left;vertical-align:top}th{background:#eef1f5}</style><body><h1>8B: Indexes and physical design</h1>
+<p><b>Multi-level index</b></p>
+<div class="l" style="margin-left:8px">&bull; It is an index on top of an index, until the top fits in <b>one block</b>.</div>
+<div class="l" style="margin-left:8px">&bull; Levels above the bottom are <b>always sparse</b>.</div>
+<div class="l" style="margin-left:8px">&bull; Bottom level: <b>sparse</b> if the table is sorted on that column (primary index), <b>dense</b> if not (secondary index).</div>
+<div class="l" style="margin-left:8px">&bull; <b>Fan-out</b> = index entries per block. Larger fan-out = fewer levels. Longer entries = smaller fan-out.</div>
+<p><b>Most blocks read to find one row</b></p>
+<table><tr><th>Search</th><th>Reads</th></tr><tr><td>Table scan</td><td>all table blocks</td></tr><tr><td>Index scan</td><td>all index blocks + the table block</td></tr><tr><td>Binary search</td><td>log base 2 of the index blocks + the table block</td></tr><tr><td>Multi-level</td><td>one block per level + the table block</td></tr></table>
+<p><b>Growing</b></p>
+<div class="l" style="margin-left:8px">&bull; A full block splits, and the split moves <b>up</b>. A new level is added only <b>at the top</b>, so the index stays <b>balanced</b>.</div>
+<div class="l" style="margin-left:8px">&bull; If all index blocks are full:</div>
+<div class="l" style="margin-left:28px">&bull; dense + insert: <b>always</b> a new level</div>
+<div class="l" style="margin-left:28px">&bull; sparse + insert: <b>not always</b>, the table block may have room</div>
+<div class="l" style="margin-left:28px">&bull; dense + update: <b>not always</b>, the old entry frees a place</div>
+<p><b>B-tree or B+tree</b></p>
+<table><tr><th>B-tree</th><th>B+tree</th></tr><tr><td>table pointers at <b>any</b> level</td><td>table pointers <b>only at the bottom</b></td></tr><tr><td>each value once, more compact</td><td>values repeat in upper levels</td></tr><tr><td>can stop early</td><td>bottom level can be scanned alone</td></tr></table>
+<p>Most databases use B+tree. MySQL writes "BTREE" but means B+tree.</p>
+<p><b>Logical or physical design</b></p>
+<div class="l" style="margin-left:8px">&bull; Can it change query <b>results</b>? Logical: UNIQUE, primary key, foreign key.</div>
+<div class="l" style="margin-left:8px">&bull; Does it change only <b>speed</b>? Physical: indexes, table structure, storage engine.</div>
+<p><b>InnoDB (the MySQL default)</b></p>
+<div class="l" style="margin-left:8px">&bull; Primary key: sorted table + primary index, automatic. No primary key: heap.</div>
+<div class="l" style="margin-left:8px">&bull; Foreign key: secondary index, automatic.</div>
+<div class="l" style="margin-left:8px">&bull; Only B+tree indexes. The MEMORY engine also has hash indexes.</div>
+<div class="l" style="margin-left:8px">&bull; CREATE INDEX is <b>not</b> in the SQL standard.</div>
+<p><b>SHOW INDEX:</b> one row per <b>column</b> of each index</p>
+<div class="l" style="margin-left:8px">&bull; Seq_in_index = the column's position in the index</div>
+<div class="l" style="margin-left:8px">&bull; Cardinality = number of <b>different values</b></div>
+<div class="l" style="margin-left:8px">&bull; Non_unique <b>0 = unique</b></div>
+<p><b>EXPLAIN:</b> one row per table</p>
+<div class="l" style="margin-left:8px">&bull; possible_keys = could be used. <b>key = really used</b>. key NULL = table scan.</div>
+<div class="l" style="margin-left:8px">&bull; rows = estimated rows read. filtered = <b>% of them that pass</b> WHERE.</div>
+<div class="l" style="margin-left:8px">&bull; type, best to worst: const, eq_ref, range, ALL (full scan)</div>
+<div class="l" style="margin-left:8px">&bull; select_type: SIMPLE = no nested query, PRIMARY = outer query, SUBQUERY = inner query</div>
+<p><b>Tuning</b></p>
+<div class="l" style="margin-left:8px">&bull; Order: automatic indexes, slow query log, EXPLAIN, create or drop indexes, partition very large tables.</div>
+<div class="l" style="margin-left:8px">&bull; <b>High rows + low filtered + key NULL = create an index.</b></div>
+<div class="l" style="margin-left:8px">&bull; An extra index slows <b>inserts</b>, never SELECT.</div>
+<div class="l" style="margin-left:8px">&bull; An index missing from the slow queries should <b>not</b> always be dropped. It may be what keeps other queries fast.</div>
+<h1>9A: Transactions and locks</h1>
+<p><b>Transaction:</b> done or rejected as a whole. Commit saves, rollback restores. <b>After a commit, no rollback.</b></p>
+<p><b>ACID</b></p>
+<table><tr><th>Property</th><th>Meaning</th><th>Broken when</th><th>Mainly kept by</th></tr><tr><td>Atomic</td><td>all or nothing</td><td>half is done</td><td>recovery</td></tr><tr><td>Consistent</td><td>rules hold at commit</td><td>a rule is broken</td><td>both</td></tr><tr><td>Isolated</td><td>as if alone</td><td>others disturb it</td><td>concurrency</td></tr><tr><td>Durable</td><td>never lost after commit</td><td>committed data is lost</td><td>recovery</td></tr></table>
+<p>An action that touches things outside the database, such as an email, may break ACID.</p>
+<p><b>Wrong reads</b></p>
+<div class="l" style="margin-left:8px">&bull; <b>Dirty:</b> reads <b>uncommitted</b> data</div>
+<div class="l" style="margin-left:8px">&bull; <b>Nonrepeatable:</b> same data read twice, the <b>value changed</b></div>
+<div class="l" style="margin-left:8px">&bull; <b>Phantom:</b> a <b>row</b> enters or leaves the set</div>
+<table><tr><th>Level</th><th>Dirty</th><th>Nonrepeatable</th><th>Phantom</th></tr><tr><td>SERIALIZABLE</td><td>no</td><td>no</td><td>no</td></tr><tr><td>REPEATABLE READ</td><td>no</td><td>no</td><td><b>yes</b></td></tr><tr><td>READ COMMITTED</td><td>no</td><td><b>yes</b></td><td><b>yes</b></td></tr><tr><td>READ UNCOMMITTED</td><td><b>yes</b></td><td><b>yes</b></td><td><b>yes</b></td></tr></table>
+<p><b>Schedules</b></p>
+<div class="l" style="margin-left:8px">&bull; <b>Conflict</b> = different transactions + same data + <b>at least one write</b></div>
+<div class="l" style="margin-left:8px">&bull; <b>Equivalent</b> = all conflicts in the same order</div>
+<div class="l" style="margin-left:8px">&bull; <b>Serial</b> = one after the other. <b>Serializable</b> = mixed, but equivalent to a serial one.</div>
+<p><b>T2 read T1's uncommitted data, and T1 rolls back</b></p>
+<div class="l" style="margin-left:8px">&bull; <b>Cascading:</b> T2 still running, so it rolls back too</div>
+<div class="l" style="margin-left:8px">&bull; <b>Nonrecoverable:</b> T2 already committed, so the wrong result stays</div>
+<div class="l" style="margin-left:8px">&bull; <b>Strict:</b> T2 could not touch the data at all</div>
+<p>Serializable is about the <b>result</b>, strict is about <b>rollback</b>. One can hold without the other.</p>
+<p><b>Locks</b></p>
+<div class="l" style="margin-left:8px">&bull; Shared + shared: allowed. Exclusive + anything: <b>wait</b>.</div>
+<div class="l" style="margin-left:8px">&bull; Larger lock scope = fewer locks, more waiting.</div>
+<div class="l" style="margin-left:8px">&bull; Two-phase locking: <b>expand</b> (only take), then <b>contract</b> (only release). All three kinds give serializable schedules.</div>
+<table><tr><th>Kind</th><th>Keeps until the end</th><th>Cascading rollback</th></tr><tr><td>Basic</td><td>nothing required</td><td>possible</td></tr><tr><td>Strict</td><td><b>exclusive</b> locks</td><td>no</td></tr><tr><td>Rigorous</td><td><b>all</b> locks, longest waits</td><td>no</td></tr></table>
+<p><b>Deadlock</b> = a cycle of waiting. <b>One</b> rollback breaks it. Possible even at SERIALIZABLE.</p>
+<div class="l" style="margin-left:8px">&bull; Prevent: <b>aggressive locking</b> (all locks at the start), <b>data ordering</b> (same order for everybody)</div>
+<div class="l" style="margin-left:8px">&bull; Repair: <b>timeout</b> (may hit a slow one), <b>cycle detection</b> (delays the fewest)</div>
+<p><b>Snapshot isolation:</b> private copy, no locks, no waiting (optimistic).</p>
+<div class="l" style="margin-left:8px">&bull; Steps: take the snapshot, work on it, check for conflicts, then commit or restart.</div>
+<div class="l" style="margin-left:8px">&bull; It checks only whether both <b>wrote the same data</b>, so the result <b>may not be serializable</b>.</div>
+<h1>9B: Recovery and SQL</h1>
+<p><b>Failures: what was lost?</b></p>
+<div class="l" style="margin-left:8px">&bull; <b>Transaction:</b> nothing, one rolls back (deadlock, program error, full disk)</div>
+<div class="l" style="margin-left:8px">&bull; <b>System:</b> main memory (database or operating system crash)</div>
+<div class="l" style="margin-left:8px">&bull; <b>Storage media:</b> the database is damaged <b>or unreachable</b>, even if only the network broke</div>
+<p><b>Log records</b></p>
+<table><tr><th>Record</th><th>Holds</th></tr><tr><td>Update</td><td>original <b>and</b> new value (inserts and deletes too)</td></tr><tr><td>Compensation (undo)</td><td><b>only the original</b> value</td></tr><tr><td>Transaction</td><td>start, commit or rollback</td></tr><tr><td>Checkpoint</td><td>list of <b>active</b> transactions</td></tr></table>
+<p>A rollback reads the log <b>backwards</b> and writes the rollback record <b>last</b>.</p>
+<p><b>After a system failure</b></p>
+<div class="l" style="margin-left:8px">&bull; <b>Redo:</b> forward from the <b>last checkpoint</b>. Repeats all updates and compensations. Start adds to the active list, <b>commit or rollback removes</b>.</div>
+<div class="l" style="margin-left:8px">&bull; <b>Undo:</b> backwards from the end. Reverses those still on the list. <b>Goes past the checkpoint</b> to the last one's start record.</div>
+<p><b>Backups</b></p>
+<div class="l" style="margin-left:8px">&bull; <b>Cold:</b> copy made from time to time, then process the log from the latest checkpoint. Minutes or hours.</div>
+<div class="l" style="margin-left:8px">&bull; <b>Hot:</b> second running database that receives <b>log records</b>. Seconds.</div>
+<div class="l" style="margin-left:8px">&bull; <b>Availability</b> = % of time the system responds</div>
+<p><b>SQL</b></p>
+<div class="l" style="margin-left:8px">&bull; SET <b>SESSION</b>: this connection. <b>GLOBAL</b>: only sessions that begin later. <b>No word</b>: next transaction only.</div>
+<div class="l" style="margin-left:8px">&bull; Autocommit <b>ON</b>: each single statement commits at once. <b>OFF</b>: always inside a transaction until COMMIT or ROLLBACK.</div>
+<div class="l" style="margin-left:8px">&bull; <b>AND CHAIN</b>: starts the next transaction, same level. <b>RELEASE</b>: ends the session.</div>
+<div class="l" style="margin-left:8px">&bull; CREATE and DROP <b>commit immediately</b>, with everything open before them.</div>
+<p><b>Savepoints</b></p>
+<div class="l" style="margin-left:8px">&bull; ROLLBACK TO: undoes what came after, removes later savepoints, and the transaction <b>continues</b></div>
+<div class="l" style="margin-left:8px">&bull; RELEASE SAVEPOINT: removes one mark, changes <b>no data</b></div>
+<div class="l" style="margin-left:8px">&bull; ROLLBACK: undoes everything</div>
+<p><b>Checkpoint:</b> saves the log and the <b>dirty blocks</b> (changed in memory, not yet on disk).</p>
+<div class="l" style="margin-left:8px">&bull; <b>Fuzzy checkpoint:</b> the database keeps working</div>
+<div class="l" style="margin-left:8px">&bull; FLUSH LOGS saves the log, FLUSH TABLES the dirty blocks. <b>Neither writes a checkpoint record.</b></div>
+<p><b>If you have 2 minutes left</b>, reread these: isolation levels, strict/cascading/nonrecoverable, strict/rigorous locking, redo/undo, and the EXPLAIN columns.</p></body></html>

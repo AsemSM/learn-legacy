@@ -1,0 +1,221 @@
+{
+ "module": "1",
+ "checks": [
+  {
+   "id": "m1-c4",
+   "topic": "Check · frames per trip",
+   "q": "A datagram goes from a source host to a destination host through 3 routers. How many different frames carry it along the way?",
+   "options": [
+    "3",
+    "4",
+    "1",
+    "6"
+   ]
+  },
+  {
+   "id": "m1-c8",
+   "topic": "Check · sublayers",
+   "q": "A leased line joins two routers. Which data-link sublayers does that link need?",
+   "options": [
+    "DLC only",
+    "MAC only",
+    "Both DLC and MAC",
+    "Neither; the physical layer handles a leased line"
+   ]
+  },
+  {
+   "id": "m1-c12",
+   "topic": "Check · fixed-size framing",
+   "q": "Why does an ATM link need no flags between cells?",
+   "options": [
+    "Every cell is exactly 53 bytes, so the receiver finds the boundaries by counting",
+    "ATM uses bit stuffing, so flags are never needed",
+    "ATM cells carry no header, so there is nothing to separate",
+    "The 5-byte header is a flag that marks the start of each cell"
+   ]
+  },
+  {
+   "id": "m1-c17",
+   "topic": "Check · byte stuffing",
+   "q": "A 20-byte payload contains 3 flag bytes and 2 ESC bytes. How many bytes long is the stuffed payload?",
+   "options": [
+    "23",
+    "25",
+    "22",
+    "30"
+   ]
+  },
+  {
+   "id": "m1-c24",
+   "topic": "Check · long runs",
+   "q": "A payload is a 0 followed by fifteen 1s: <code>0111111111111111</code>. How many bits does the sender stuff?",
+   "options": [
+    "2",
+    "3",
+    "1",
+    "4"
+   ]
+  },
+  {
+   "id": "m1-c25",
+   "topic": "Check · the stuffing rule",
+   "q": "Data <code>0111110</code> is sent by a sender who thinks: \"the bit after the five 1s is already 0, so I don't need to stuff.\" What does the receiver deliver?",
+   "options": [
+    "0111110, correct, because nothing was stuffed",
+    "011111, one bit short: it removed the real 0 as if it were stuffed",
+    "0111111, because it adds a 1 back",
+    "Nothing: it sees a flag and ends the frame"
+   ]
+  },
+  {
+   "id": "m1-c28",
+   "topic": "Check · flow vs error control",
+   "q": "A fast server sends frames to a slow embedded device faster than the device can store them. Which data-link job deals with this?",
+   "options": [
+    "Flow control",
+    "Error control",
+    "Byte stuffing",
+    "Media access control"
+   ]
+  },
+  {
+   "id": "m1-c29",
+   "topic": "Check · stop-and-wait",
+   "q": "In stop-and-wait, a frame arrives but its CRC check fails. What happens next?",
+   "options": [
+    "The receiver discards it, no ACK is sent, the sender's timer runs out, and it resends the frame",
+    "The receiver fixes the bad bits using the CRC and sends an ACK",
+    "The sender sends the next frame, since the first one did arrive",
+    "The receiver keeps the frame and asks the upper layer to fix it"
+   ]
+  }
+ ],
+ "book": [
+  {
+   "id": "Q3-1",
+   "sec": 1,
+   "imp": 1,
+   "kind": "fill",
+   "form": "Converted: complete the sentence",
+   "src": "ours",
+   "orig": "Distinguish between communication at the physical layer and communication at the data-link layer.",
+   "prompt": "<p>Complete the comparison between the physical layer and the data-link layer.</p>",
+   "parts": [
+    {
+     "label": "At the physical layer, adjacent nodes exchange ______.",
+     "sel": [
+      "bits",
+      "frames",
+      "datagrams",
+      "messages"
+     ]
+    },
+    {
+     "label": "At the data-link layer, adjacent nodes exchange ______.",
+     "sel": [
+      "bits",
+      "frames",
+      "datagrams",
+      "segments"
+     ]
+    },
+    {
+     "label": "Both kinds of communication are ______.",
+     "sel": [
+      "node-to-node (one link at a time)",
+      "end-to-end (source host to destination host)",
+      "process-to-process"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q3-2",
+   "sec": 1,
+   "imp": 1,
+   "kind": "tf",
+   "form": "Converted: true or false",
+   "src": "ours",
+   "orig": "Distinguish between a point-to-point link and a broadcast link.",
+   "prompt": "<p>True or false, about point-to-point and broadcast links.</p>"
+  },
+  {
+   "id": "Q3-3",
+   "sec": 1,
+   "imp": 1,
+   "kind": "written",
+   "form": "Original: written",
+   "src": "ours",
+   "prompt": "<p>Explain why <b>flags</b> are needed when we use <b>variable-size</b> frames.</p>"
+  },
+  {
+   "id": "Q3-4",
+   "sec": 1,
+   "imp": 1,
+   "kind": "mcq",
+   "form": "Converted: multiple choice",
+   "src": "ours",
+   "orig": "Explain why we cannot bit-stuff in character-oriented framing to change a flag byte appearing in the text.",
+   "prompt": "<p>Why can't we use <b>bit stuffing</b> in character-oriented framing to change a flag byte that appears in the text?</p>",
+   "o": [
+    "The receiver works in whole 8-bit characters; inserting single bits would break the byte boundaries, so a whole byte (ESC) must be inserted instead",
+    "Bit stuffing only works on flags that are exactly 01111110, and character flags are longer than 8 bits",
+    "Bit stuffing would remove the header and trailer",
+    "Character-oriented frames have no flags, so there is nothing to stuff"
+   ]
+  },
+  {
+   "id": "Q3-24",
+   "sec": 1,
+   "kind": "mcq",
+   "form": "Converted: multiple choice",
+   "src": "ours",
+   "orig": "Can two hosts in two different networks have the same link-layer address?",
+   "prompt": "<p>Can two hosts in two <b>different networks</b> have the same link-layer address?</p>",
+   "o": [
+    "Yes: a link-layer address only matters on its own link, because every router builds a new frame for the next link",
+    "No: the destination would also receive frames meant for the other host",
+    "No: routers forward a frame end to end using its link-layer addresses",
+    "Only if the two networks use the same frame format"
+   ]
+  },
+  {
+   "id": "P3-1",
+   "sec": 1,
+   "imp": 1,
+   "kind": "fill",
+   "form": "Converted: step by step",
+   "src": "ours",
+   "orig": "Byte-stuff the following frame payload in which E is the escape byte, F is the flag byte, and D is a data byte other than an escape or a flag character. D E D D F D D E E D F D",
+   "prompt": "<p>Byte-stuff this payload. E is the escape byte, F is the flag byte, D is any other data byte.</p><pre class=\"code\">D E D D F D D E E D F D</pre>",
+   "parts": [
+    {
+     "label": "How many bytes in the payload are E or F?",
+     "num": 5,
+     "ph": "count"
+    },
+    {
+     "label": "The stuffed payload",
+     "norm": "hex",
+     "ph": "letters, spaces optional"
+    },
+    {
+     "label": "Length of the stuffed payload, in bytes",
+     "num": 17,
+     "ph": "bytes"
+    }
+   ]
+  },
+  {
+   "id": "P3-2",
+   "sec": 1,
+   "imp": 1,
+   "kind": "type",
+   "form": "Original: compute",
+   "src": "ours",
+   "prompt": "<p>Bit-stuff the following frame payload:</p><pre class=\"code\">0001111111001111101000111111111110000111</pre>",
+   "norm": "bin",
+   "placeholder": "stuffed bits, spaces optional"
+  }
+ ]
+}

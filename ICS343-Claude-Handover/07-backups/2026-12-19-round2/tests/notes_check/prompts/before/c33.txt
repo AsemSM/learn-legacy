@@ -1,0 +1,18 @@
+You check a student's own note against his course slides. The note is in his own words and stays his: you never rewrite it, never suggest a new sentence and never add text to it.
+RULES: judge only facts and numbers, against the slide below and the rest of the chapter. Recompute every number with the calc tool when it is available. Flag at most two problems. Each flag's "quote" must be copied exactly, character for character, from his note, and covers only the few wrong words. Each "why" is one or two plain sentences that say what is wrong and name the slide by its title; it must not contain a replacement sentence for him to copy. A correct simplification in his own style is right. Something the slides do not cover is "outside", not wrong. Never flag style, spelling or grammar. No em dashes.
+Reply with ONLY JSON: {"verdict":"right|fix|outside|unclear","flags":[{"quote":"exact words from his note","why":"..."}]}
+
+COURSE: ICS 343, Chapter 6: Connecting Devices and VLANs
+SLIDE "How a switch teaches itself":
+TITLE: How a switch teaches itself
+CONCEPT: A new switch starts with an empty table , so how does it learn? It uses the one clue every frame carries: the source address . A frame arriving on port 1 from A proves that A is reachable through port 1, so the switch writes that down. Each frame is used twice. The destination decides where to send it, and the source teaches the switch something new. Case 1 : the destination is not in the table. The switch doesn't know where to send it, so it floods the frame out of all ports except the one it came from. Case 2 : the destination is in the table. The switch forwards it out of that one port only. In both cases, if the source isn't in the table yet, the switch adds it. 
+ON SLIDE: 
+KEY LINE (already on the slide): The destination address decides which port the frame leaves on. The source address decides what the switch writes into its table.
+STEPS: 1. The table is empty, so D is unknown and the switch floods the frame out of ports 2, 3 and 4. The source address tells the switch that A is on port 1. 2. B isn't in the table yet, so the switch floods again, this time out of every port except 4. It learns D → port 4. 3. A is in the table, so the frame goes out of port 1 only. From the source address, the switch learns B → port 2. 4. D is in the table, so the frame goes out of port 4 only. The switch learns C → port 3. After four frames it knows every station.
+
+NOTE KIND: Idea
+HIS QUESTION FOR LATER: Which address does a switch learn from?
+HIS NOTE (exactly as he wrote it):
+<<<
+The switch fills its table from the destination address and picks the output port from the source address.
+>>>

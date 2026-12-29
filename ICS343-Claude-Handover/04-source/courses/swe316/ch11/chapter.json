@@ -1,0 +1,23 @@
+{
+ "id": "ch11",
+ "num": 11,
+ "short": "State Pattern",
+ "title": "State Pattern",
+ "files": [
+  "content.js",
+  "origfigs.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 11: State Pattern (Lecture 11, Gumball machine from Head First Design Patterns ch. 10). The student is learning it for the final exam: true/false, multiple choice, code completion (HasQuarterState) and short answers (easy vs difficult maintenance, State vs Strategy).",
+  "numbers": "This chapter has no calculations. Quote code and names exactly as on the slides (GumballMachine, State, NoQuarterState, HasQuarterState, SoldState, SoldOutState, WinnerState, setState, getNoQuarterState, getSoldState).",
+  "calcTopics": ""
+ }
+}

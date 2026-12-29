@@ -1,0 +1,113 @@
+{
+ "chapter": "final",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 326 · Chapter 13|Before the final: the written problems, drilled|",
+   "s": 0,
+   "t": "SWE 326 · Chapter 13",
+   "h": "Before the final: the written problems, drilled",
+   "q": ""
+  },
+  {
+   "id": "call-graph",
+   "fp": "1|Graphs from design|Recipe: a call graph from code, then tests on it|",
+   "s": 1,
+   "t": "Graphs from design",
+   "h": "Recipe: a call graph from code, then tests on it",
+   "q": ""
+  },
+  {
+   "id": "coupling",
+   "fp": "1|Graphs from design|Recipe: last-defs, first-uses and coupling du-pairs|",
+   "s": 1,
+   "t": "Graphs from design",
+   "h": "Recipe: last-defs, first-uses and coupling du-pairs",
+   "q": ""
+  },
+  {
+   "id": "sequencing",
+   "fp": "2|Specifications and use cases|Recipe: checking a client against sequencing constraints|",
+   "s": 2,
+   "t": "Specifications and use cases",
+   "h": "Recipe: checking a client against sequencing constraints",
+   "q": ""
+  },
+  {
+   "id": "fsm",
+   "fp": "2|Specifications and use cases|Recipe: an FSM from state variables, then covering it|",
+   "s": 2,
+   "t": "Specifications and use cases",
+   "h": "Recipe: an FSM from state variables, then covering it",
+   "q": ""
+  },
+  {
+   "id": "use-case",
+   "fp": "2|Specifications and use cases|Recipe: a use case to an activity graph, tests and scenarios|",
+   "s": 2,
+   "t": "Specifications and use cases",
+   "h": "Recipe: a use case to an activity graph, tests and scenarios",
+   "q": ""
+  },
+  {
+   "id": "pc-cc-coc",
+   "fp": "3|Logic coverage|Recipe: clauses, the truth table, PC, CC and CoC|",
+   "s": 3,
+   "t": "Logic coverage",
+   "h": "Recipe: clauses, the truth table, PC, CC and CoC",
+   "q": ""
+  },
+  {
+   "id": "determination",
+   "fp": "3|Logic coverage|Recipe: where a clause determines p, by XOR|",
+   "s": 3,
+   "t": "Logic coverage",
+   "h": "Recipe: where a clause determines p, by XOR",
+   "q": ""
+  },
+  {
+   "id": "acc-pairs",
+   "fp": "3|Logic coverage|Recipe: GACC, CACC and RACC pairs from the table|",
+   "s": 3,
+   "t": "Logic coverage",
+   "h": "Recipe: GACC, CACC and RACC pairs from the table",
+   "q": ""
+  },
+  {
+   "id": "source-code",
+   "fp": "3|Logic coverage|Recipe: logic coverage on source code, back to inputs|",
+   "s": 3,
+   "t": "Logic coverage",
+   "h": "Recipe: logic coverage on source code, back to inputs",
+   "q": ""
+  },
+  {
+   "id": "timed-run",
+   "fp": "4|Mixed review|The timed run: one problem per kind, then the whole course|",
+   "s": 4,
+   "t": "Mixed review",
+   "h": "The timed run: one problem per kind, then the whole course",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "4|Finish||",
+   "s": 4,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-20"
+  }
+ ]
+}

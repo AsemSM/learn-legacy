@@ -1,0 +1,135 @@
+{
+ "chapter": "review",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 316 · Exam-eve review|The whole course on ten screens|",
+   "s": 0,
+   "t": "SWE 316 · Exam-eve review",
+   "h": "The whole course on ten screens",
+   "q": ""
+  },
+  {
+   "id": "ocp-coupling-cohesion",
+   "fp": "1|Principles|Open-Closed, coupling and cohesion|",
+   "s": 1,
+   "t": "Principles",
+   "h": "Open-Closed, coupling and cohesion",
+   "q": ""
+  },
+  {
+   "id": "singleton",
+   "fp": "2|Singleton|Singleton: one object, one global way in|",
+   "s": 2,
+   "t": "Singleton",
+   "h": "Singleton: one object, one global way in",
+   "q": ""
+  },
+  {
+   "id": "composite",
+   "fp": "2|Composite|Composite: a group answers like one item|",
+   "s": 2,
+   "t": "Composite",
+   "h": "Composite: a group answers like one item",
+   "q": ""
+  },
+  {
+   "id": "state",
+   "fp": "3|State|State: the object behaves by its current state|",
+   "s": 3,
+   "t": "State",
+   "h": "State: the object behaves by its current state",
+   "q": ""
+  },
+  {
+   "id": "strategy",
+   "fp": "3|Strategy|Strategy: the algorithm is a plug-in object|",
+   "s": 3,
+   "t": "Strategy",
+   "h": "Strategy: the algorithm is a plug-in object",
+   "q": ""
+  },
+  {
+   "id": "observer",
+   "fp": "4|Observer|Observer: one change, every dependent told|",
+   "s": 4,
+   "t": "Observer",
+   "h": "Observer: one change, every dependent told",
+   "q": ""
+  },
+  {
+   "id": "facade",
+   "fp": "4|Facade and Least Knowledge|Facade: one simple door into a subsystem|",
+   "s": 4,
+   "t": "Facade and Least Knowledge",
+   "h": "Facade: one simple door into a subsystem",
+   "q": ""
+  },
+  {
+   "id": "command",
+   "fp": "5|Command|Command: a request you can keep, queue and undo|",
+   "s": 5,
+   "t": "Command",
+   "h": "Command: a request you can keep, queue and undo",
+   "q": ""
+  },
+  {
+   "id": "template-method",
+   "fp": "5|Template Method|Template Method: fixed steps, some filled in later|",
+   "s": 5,
+   "t": "Template Method",
+   "h": "Template Method: fixed steps, some filled in later",
+   "q": ""
+  },
+  {
+   "id": "look-alikes",
+   "fp": "6|Look-alikes|The look-alikes side by side|",
+   "s": 6,
+   "t": "Look-alikes",
+   "h": "The look-alikes side by side",
+   "q": ""
+  },
+  {
+   "id": "trap-words",
+   "fp": "6|Look-alikes|Trap words in true/false|",
+   "s": 6,
+   "t": "Look-alikes",
+   "h": "Trap words in true/false",
+   "q": ""
+  },
+  {
+   "id": "check-cohesion",
+   "fp": "7|Check · Mixed review|True or false|Cohesion measures the link between different components.",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "True or false",
+   "q": "Cohesion measures the link between different components."
+  },
+  {
+   "id": "check-invoker",
+   "fp": "7|Check · Mixed review|True or false|[Command] The Invoker is responsible for creating Concrete Commands.",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "True or false",
+   "q": "[Command] The Invoker is responsible for creating Concrete Commands."
+  },
+  {
+   "id": "check-srp",
+   "fp": "7|Check · Mixed review|True or false|Single Responsibility means that you should never modify classes, interfaces, and other code units that already exist.",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "True or false",
+   "q": "Single Responsibility means that you should never modify classes, interfaces, and other code units that already exist."
+  },
+  {
+   "id": "finish",
+   "fp": "7|Finish||",
+   "s": 7,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": []
+}

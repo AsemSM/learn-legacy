@@ -1,0 +1,78 @@
+/* ===== Wide teaching-slide layout: DEMO ONLY (design/wide). Not part of lesson.css. =====
+   The script (demo.js) wraps a teaching slide's blocks into two columns and sets data-wd to the slide type:
+     model    idea + interactive panel          text left, model right
+     steps    idea + step-through panel         text left, stepper right
+     figure   idea + static figure (.dg)        text left, figure (+ example) right
+     table    idea + table                      text left, table (+ example) right
+     example  idea + worked example, no figure  idea left, worked example right
+     text     idea + Remember only              reading column, Remember in a rail on the right
+   Same rule everywhere: the left column is what you read and keep (idea, Remember);
+   the right column is what you look at or work through. Only applied when the content area is wide enough. */
+
+.main.wd-main{padding-left:40px;padding-right:40px}
+
+.slide.wd{max-width:1280px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);column-gap:clamp(36px,3.4vw,60px);row-gap:22px;align-items:start;align-content:start}
+.slide.wd>.slide-top,.slide.wd>h1{grid-column:1/-1}
+.slide.wd>h1{max-width:22em;text-wrap:balance}
+.wd-a,.wd-b{display:flex;flex-direction:column;gap:22px;min-width:0}
+
+/* both columns are prose or a figure that reads at any width: split evenly */
+.slide.wd[data-wd=figure],.slide.wd[data-wd=table],.slide.wd[data-wd=example]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+
+/* the left column follows the reader while they work the model, when it fits on screen */
+.wd-a.wd-stick{position:sticky;top:86px}
+
+/* the right column starts level with the first line of the idea, not 6px lower */
+.wd-b>.ex-card:first-child{margin-top:0}
+.wd-b>.ex-card{margin-top:4px}
+
+/* Remember under the idea: a hairline above it separates "read" from "keep" */
+.wd-a>.remember,.wd-b>.remember:not(:first-child){margin-top:2px;padding-top:18px;border-top:1px solid var(--line2)}
+
+/* full-width row: a wide figure band above the columns, or a wide model below them */
+.wd-c{grid-column:1/-1;display:flex;flex-direction:column;gap:22px;min-width:0}
+.slide.wd-band>.wd-c{margin:2px 0 6px}
+.slide.wd-band>.wd-c .dg svg{max-width:780px;margin-inline:0}
+
+/* long text, or text above a full-width model: one reading column at full measure, Remember in a rail beside it */
+.slide.wd[data-wd=text],.slide.wd.wd-rail{grid-template-columns:minmax(0,665px) minmax(220px,320px);justify-content:start}
+.slide.wd[data-wd=text]{max-width:1060px}
+.slide.wd.wd-stack:not(.wd-rail){grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.slide.wd[data-wd=text] .wd-b>.remember,.slide.wd-stack .wd-b>.remember:first-child{margin:4px 0 0;padding:0 0 0 22px;border-top:0;border-left:1px solid var(--line);font-size:19px}
+
+/* tables keep their own width; the scroll cue handles anything wider than the column */
+.wd-b>table.plain{width:100%}
+
+/* ---- demo controls in the top bar (hidden below 1100px so phone and tablet bars stay as they are) ---- */
+.wd-ctl{display:none;align-items:center;gap:4px;margin-left:auto;padding:3px;border:1px solid var(--line);border-radius:12px;background:var(--card);font:500 14px/1 var(--f-ui)}
+@media (min-width:1100px){.wd-ctl{display:flex}.wd-ctl+.prog{margin-left:14px}}
+.wd-ctl button{display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 12px;border:0;border-radius:9px;background:none;color:var(--muted);font:inherit;cursor:pointer;white-space:nowrap}
+.wd-ctl button:hover{color:var(--ink);background:var(--soft)}
+.wd-ctl button:focus-visible,.wd-ix button:focus-visible,.wd-ix a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wd-sw{width:30px;height:18px;border-radius:9px;background:var(--track);position:relative;flex:none;transition:background .18s ease}
+.wd-sw::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--card);box-shadow:0 1px 2px rgba(15,20,30,.25);transition:transform .18s cubic-bezier(.2,.8,.2,1)}
+[aria-pressed="true"]>.wd-sw{background:var(--accent)}
+[aria-pressed="true"]>.wd-sw::after{transform:translateX(12px)}
+#wdTog[aria-pressed="true"]{color:var(--ink)}
+
+/* ---- the demo index ---- */
+.wd-ix{position:fixed;inset:0;z-index:30;overflow:auto;background:var(--bg);font-family:var(--f-ui);color:var(--text);padding:clamp(28px,7vh,88px) 24px 64px}
+.wd-ix[hidden]{display:none}
+.wd-ix-in{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.wd-ix h1{font:650 clamp(30px,4vw,40px)/1.14 var(--f-head);letter-spacing:-.018em;color:var(--ink);text-wrap:balance}
+.wd-ix p{font:400 18px/1.6 var(--f-read);color:var(--text);max-width:36em}
+.wd-ix-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.wd-ix-row .wd-sw-btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:500 15px var(--f-ui);cursor:pointer}
+.wd-ix-row .wd-close{min-height:44px;padding:0 18px;border:0;border-radius:12px;background:var(--fill);color:var(--fill-ink);font:600 15px var(--f-ui);cursor:pointer}
+.wd-ix-row .wd-close:hover{background:var(--fill-hover)}
+.wd-ix-note{font:400 14.5px/1.5 var(--f-ui)!important;color:var(--muted)!important}
+.wd-list{list-style:none;margin:8px 0 0;padding:0;border-top:1px solid var(--line)}
+.wd-list li{border-bottom:1px solid var(--line2)}
+.wd-list a{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:16px 8px;color:inherit;text-decoration:none;border-radius:8px}
+.wd-list a:hover{background:var(--soft)}
+.wd-list .c{font:600 13px/1.3 var(--f-ui);color:var(--muted);font-variant-numeric:tabular-nums}
+.wd-list .t{font:600 19px/1.3 var(--f-head);color:var(--ink)}
+.wd-list .k{font:500 14px/1.3 var(--f-ui);color:var(--muted);text-align:right}
+.wd-list .d{grid-column:2/-1;font:400 15px/1.5 var(--f-ui);color:var(--muted)}
+@media (max-width:640px){.wd-list a{grid-template-columns:44px minmax(0,1fr)}.wd-list .k{grid-column:2;text-align:left}}
+@media (prefers-reduced-motion:reduce){.wd-sw,.wd-sw::after{transition:none}}

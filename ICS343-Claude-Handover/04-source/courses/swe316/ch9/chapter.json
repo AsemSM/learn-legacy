@@ -1,0 +1,23 @@
+{
+ "id": "ch9",
+ "num": 9,
+ "short": "Composite",
+ "title": "Composite Pattern",
+ "files": [
+  "content.js",
+  "origfigs.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 9: Composite Pattern (Lecture 09 and the Improper Use of Composite class activity with FileSystemComponent, File, Folder; Head First Design Patterns ch. 9). The student is learning it for the final exam: true/false, multiple choice, code repair and code writing.",
+  "numbers": "This chapter has no calculations. Quote code and names exactly as on the slides (Component, Leaf, Composite, add, remove, display, FileSystemComponent, EDocument, print).",
+  "calcTopics": ""
+ }
+}

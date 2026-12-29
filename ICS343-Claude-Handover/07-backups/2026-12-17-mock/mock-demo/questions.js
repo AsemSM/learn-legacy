@@ -1,0 +1,36 @@
+/* Mock final "mock-demo": a 5-question demo that proves the mock format (courses/swe363/BOOKLETS.md, "Mock finals").
+   The five single-answer questions of the job-portal set on the same app; every key was run on the real stack there
+   (booklets/job-portal/_verify/KEYS.md: req.params.id is the string "7"; a 401 resolves fetch and sets applied to
+   undefined; job 9 gives 200 with null, then a TypeError in the client; only the response.ok check shows Please sign in;
+   without next() the request never gets a response). slideId points each miss at its home slide. */
+QB.push(
+{id:'B-mock-demo-1',slideId:'ch6:params',from:'new',kind:'mcq',form:'Generated: exact value and type',src:'Job Portal booklet',ansFrom:'ours',
+ prompt:'<p>A signed-in user clicks Apply on <b>Junior Web Developer</b> (its <code>_id</code> is the number <code>7</code>). What is <code>req.params.id</code> on <span data-wl="line:server/routes/jobs.js:13">line 13 of routes/jobs.js</span>?</p>',
+ o:['<code>7</code>, a number','<code>"7"</code>, a string','<code>":id"</code>, the name in the route path','<code>undefined</code>, because the id is sent in the body'],a:1,
+ why:'The client builds the URL <code>/api/jobs/7</code> (<span data-wl="line:client/src/JobCard.jsx:9">line 9 of JobCard.jsx</span>). A URL is text, so Express gives every route parameter as a string: <code>"7"</code>. That is why line 13 converts it with <code>Number()</code> before the query.',
+ whyNot:{0:'The number 7 was turned into text when it went into the URL; only Number() on line 13 makes it a number again.',2:'":id" is the pattern; req.params holds the value that matched it.',3:'The id is in the URL path, and req.params reads the path.'}},
+
+{id:'B-mock-demo-2',slideId:'ch7:fetch-ok',from:'new',kind:'mcq',form:'Generated: status codes and fetch',src:'Job Portal booklet',ansFrom:'ours',
+ prompt:'<p>The user is signed out, so <code>token</code> is <code>""</code>. They click Apply on a job. What happens in <code>apply()</code> in JobCard.jsx?</p>',
+ o:['<code>fetch</code> rejects, so the <code>catch</code> block shows Could not apply','<code>fetch</code> resolves, and <code>response.json()</code> throws because a 401 has no body','<code>fetch</code> resolves with a 401 response, <code>setApplied(undefined)</code> runs, and the button still says Apply','The request is never sent, because the token is empty'],a:2,
+ why:'The middleware answers <code>401</code> with <code>{ "error": "Please sign in" }</code> (<span data-wl="line:server/middleware/auth.js:4">line 4 of auth.js</span>). A response arrived, so <code>fetch</code> resolves. <code>data.applied</code> is <code>undefined</code>, so <code>applied</code> becomes <code>undefined</code> and the label stays Apply. Nothing threw, so the <code>catch</code> block never runs and no error shows.',
+ whyNot:{0:'fetch rejects only on a network failure, such as no server listening. A 401 is a normal response.',1:'The 401 has a JSON body, { "error": "Please sign in" }, and response.json() reads it.',3:'An empty header value is still sent; the server then rejects it.'}},
+
+{id:'B-mock-demo-3',slideId:'ch7:fetch-ok',from:'new',kind:'mcq',form:'Generated: trace the failure',src:'Job Portal booklet',ansFrom:'ours',
+ prompt:'<p>After the list loaded, an admin deleted job 9 from the database. A signed-in user now clicks Apply on job 9. Which describes what happens?</p>',
+ o:['The server sends 200 with the body <code>null</code>; the client then throws a TypeError reading <code>data.applied</code>, so Could not apply shows','The server sends 404, so <code>fetch</code> rejects and Could not apply shows','The server throws a TypeError on <span data-wl="line:server/routes/jobs.js:15">line 15</span> and sends 500','The server sends 200 with <code>{}</code>, so the button says Apply and no error shows'],a:0,
+ why:'<code>findByIdAndUpdate</code> finds nothing and resolves to <code>null</code>. <code>res.json(null)</code> sends status 200 with the body <code>null</code>. In the client, <code>data</code> is <code>null</code>, so <code>data.applied</code> on <span data-wl="line:client/src/JobCard.jsx:14">line 14 of JobCard.jsx</span> throws <code>TypeError: Cannot read properties of null (reading \'applied\')</code>. That throw is inside <code>try</code>, so the <code>catch</code> block shows Could not apply.',
+ whyNot:{1:'Nothing in the route sends 404, and fetch would resolve on a 404 anyway.',2:'res.json(null) is valid on the server; reading a property of null happens only in the client.',3:'A missing document is null, not an empty object.'}},
+
+{id:'B-mock-demo-4',slideId:'ch7:fetch-ok',from:'new',kind:'mcq',form:'Generated: find the fix',src:'Job Portal booklet',ansFrom:'ours',
+ prompt:'<p>A signed-out user who clicks Apply should see Please sign in. Which change to <code>apply()</code> in JobCard.jsx does that, and still marks the job Applied for a signed-in user?</p>',
+ o:['Before <code>setApplied</code>, add <code>if (!data) { setError("Please sign in"); return; }</code>','In the <code>catch</code> block, use <code>setError(err.status === 401 ? "Please sign in" : "Could not apply")</code>','Change <span data-wl="line:client/src/JobCard.jsx:14">line 14</span> to <code>setApplied(data.applied === true)</code>','Right after the <code>fetch</code> on <span data-wl="lines:client/src/JobCard.jsx:9-12">lines 9 to 12</span>, add <code>if (!response.ok) { setError("Please sign in"); return; }</code>'],a:3,
+ why:'A 401 resolves <code>fetch</code>, so the code has to look at the status itself. <code>response.ok</code> is <code>false</code> for 401, so the new check shows Please sign in and stops. For a signed-in user the status is 200, <code>ok</code> is <code>true</code>, and the code goes on to mark the job Applied.',
+ whyNot:{0:'For the 401, data is { error: "Please sign in" }, an object, so !data is false and the check never fires.',1:'The catch block never runs for a 401, because nothing throws.',2:'That keeps the label at Apply but shows no message.'}},
+
+{id:'B-mock-demo-5',slideId:'ch6:forgetting-next',from:'new',kind:'mcq',form:'Generated: what if',src:'Job Portal booklet',ansFrom:'ours',
+ prompt:'<p>Someone deletes <span data-wl="line:server/middleware/auth.js:6"><code>next();</code> on line 6 of auth.js</span>. A signed-in user clicks Apply. What happens?</p>',
+ o:['Express runs the route handler anyway, so the job is marked Applied','The request never gets a response: <code>fetch</code> keeps waiting and the button stays Apply','Express sends 500, because the middleware ended without a response','Express sends 404, because no handler answered the request'],a:1,
+ why:'With the right token, <code>auth</code> neither answers nor calls <code>next()</code>. Express does not move on by itself, so the route handler on <span data-wl="lines:server/routes/jobs.js:12-16">lines 12 to 16</span> never runs and no response is ever sent. <code>fetch</code> stays pending, no state changes, and the button keeps saying Apply. A signed-out user still gets the 401.',
+ whyNot:{0:'Only next() passes the request on; returning from the middleware does not.',2:'Express sends 500 only when an error is thrown or passed to next(err).',3:'The 404 comes only when next() runs past the last handler.'}}
+);

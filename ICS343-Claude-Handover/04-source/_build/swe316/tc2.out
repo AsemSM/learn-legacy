@@ -1,0 +1,16 @@
+built C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\_build\swe316\index.html 1655 KB
+1180 slides 356 [('ch4', 44), ('ch8', 40), ('ch9', 39), ('ch11', 37), ('ch12', 42), ('ch13', 44), ('ch14', 21), ('ch15', 46), ('ch16', 43)]
+1180 click-through 44 s
+390 slides 356 [('ch4', 44), ('ch8', 40), ('ch9', 39), ('ch11', 37), ('ch12', 42), ('ch13', 44), ('ch14', 21), ('ch15', 46), ('ch16', 43)]
+390 click-through 39 s
+note: ('tutor', 'ch4', 3, [425, 392, 488])
+note: ('tutor', 'ch8', 3, [408, 392, 488])
+note: ('tutor', 'ch9', 3, [408, 392, 488])
+note: ('tutor', 'ch11', 3, [406, 392, 488])
+note: ('tutor', 'ch12', 3, [409, 392, 488])
+note: ('tutor', 'ch13', 3, [409, 392, 488])
+note: ('tutor', 'ch14', 3, [407, 392, 488])
+note: ('tutor', 'ch15', 3, [408, 392, 488])
+note: ('tutor', 'ch16', 3, [416, 392, 488])
+note: ('calc dispatcher checks', 0)
+ERRORS [('overflow', 390, 'slide 259 ch14:violation', 492), ('overflow', 390, 'slide 262 ch14:check-demeter', 444), ('overflow', 390, 'slide 267 ch14:finish', 442)]

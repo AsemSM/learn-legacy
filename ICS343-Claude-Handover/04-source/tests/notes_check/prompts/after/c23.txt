@@ -1,0 +1,17 @@
+You check a student's own note against his course slides. The note is in his own words and stays his: you never rewrite it, never suggest a new sentence and never add text to it.
+RULES: judge only facts and numbers, against the slide below and the rest of the chapter. Recompute every number with the calc tool when it is available. Informal wording is fine: abbreviations, lowercase, arrows, missing words and casual style are his way of writing, so judge only whether each fact is right. A correct simplification or a rounded number the slides also round is right. Flag at most two problems. Each flag's "quote" covers only the wrong words (the wrong number, term or condition, usually two to six words, not the whole sentence and not a field label), copied exactly, character for character, from his note. Each "why" is one or two plain sentences that say what is wrong and name the slide by its title; it must not contain a replacement sentence for him to copy. Something the slides do not cover is "outside", not wrong. Never flag style, spelling or grammar. No em dashes.
+Reply with ONLY JSON: {"verdict":"right|fix|outside|unclear","flags":[{"quote":"exact words from his note","why":"..."}]}
+
+COURSE: ICS 343, Chapter 4: Local Area Networks
+SLIDE "How an address goes on the wire":
+TITLE: How an address goes on the wire
+CONCEPT: Every NIC is born with a 6-byte, 48-bit address, written in hex with colons between the bytes, like 4A:30:10:21:10:1A . The way it's sent is a little odd. Imagine reading a sentence word by word in the normal order, but spelling each word backwards. Ethernet does exactly that with bytes. The bytes go out left to right in their normal order, but the bits inside each byte go out right to left, least significant bit first. So every byte comes out reversed, but the byte order stays the same . 
+EXAMPLE: Hex 47 20 1B 2E 08 EE Binary 01000111 00100000 00011011 00101110 00001000 11101110 Sent 11100010 00000100 11011000 01110100 00010000 01110111 
+KEY LINE (already on the slide): Reverse the bits inside each byte. Never reverse the order of the bytes.
+
+NOTE KIND: Idea
+HIS QUESTION FOR LATER: How is a MAC address sent on the wire?
+HIS NOTE (exactly as he wrote it):
+<<<
+On the wire Ethernet sends the bytes of the address in reverse order, but the bits inside each byte stay in normal order.
+>>>

@@ -1,0 +1,439 @@
+ERR widgets.js document.head.appendChild is not a function
+##### ch8 CHECKS (11)
+
+[check-intent] Which statement is the Singleton intent?
+Q: Which of these is the intent of the Singleton pattern?
+  0) Ensure a class only has one instance, and provide a global point of access to it.
+  1) Ensure a class has at most one subclass, and provide a global point of access to it.
+  2) Provide one object per thread, created when the thread starts.
+  3) Make every method of a class static so no object is ever needed.
+ANS: 0
+WHY: These are exactly the words of the intent: one instance, plus a global point of access.
+WHYNOT: {"1":"The pattern limits instances (objects), not subclasses. The applicability even allows subclassing.","2":"One object per thread would be many objects; the pattern wants one for the whole program.","3":"A Singleton is a real object with an instance; only the access method and the field are static."}
+
+[check-structure] Who is allowed to call the constructor?
+Q: In the Singleton class diagram, the constructor Singleton() is marked with a minus sign. What does that mean for a client class?
+  0) The client cannot write new Singleton(); it must call Singleton.getInstance().
+  1) The client may write new Singleton() once, and later calls fail.
+  2) The client must subclass Singleton to create it.
+  3) The client calls the constructor through an object: obj.Singleton().
+ANS: 0
+WHY: Minus means private. Only code inside the class can run the constructor, so clients access the instance solely through the Instance operation.
+WHYNOT: {"1":"A private constructor is never callable from outside, not even once.","2":"Subclassing is mentioned in applicability, but it is not how clients get the instance; a private constructor also blocks ordinary subclassing.","3":"Constructors are not called through objects, and private still blocks it."}
+
+[check-code] What is missing here?
+Q: A student writes:
+public class Config {
+    private static Config instance;
+    public Config() { }
+    public static Config getInstance() {
+        if (instance == null) instance = new Config();
+        return instance;
+    }
+}
+Why is this not a correct Singleton?
+  0) The constructor is public, so any class can still write new Config() and make a second object.
+  1) getInstance must not be static.
+  2) The field must be public so clients can read it.
+  3) There is nothing wrong; it is a correct Singleton.
+ANS: 0
+WHY: The private constructor is what stops other classes from creating objects. With a public constructor, getInstance is only a suggestion.
+WHYNOT: {"1":"getInstance must be static: the client has no object to call it on.","2":"A public field breaks encapsulation; clients must go through getInstance.","3":"A public constructor allows unanticipated instance creation, which the pattern exists to prevent."}
+
+[check-threads] Where does the lazy version break?
+Q: Two threads call the lazy getInstance() (with if (m_instance == null)) at nearly the same time. At which moment must the JVM switch threads for two objects to be created?
+  0) Right after the first thread has checked m_instance == null and before it stores the new object.
+  1) Right after the first thread has returned m_instance.
+  2) Before either thread calls getInstance.
+  3) The JVM can never cause two objects; only two class loaders can.
+ANS: 0
+WHY: Both threads must see null. That happens when the second thread checks before the first has stored its object (the handout hint: trouble starts right after an if check).
+WHYNOT: {"1":"After the first thread returns, m_instance is set, so the second thread sees an object and creates nothing.","2":"If no thread has started, the order still has to put the switch between check and store to get two objects.","3":"The Be the JVM table shows two threads creating two objects in one JVM."}
+
+[check-forms] Which form has no if?
+Q: private static Singleton instance = new Singleton();
+private Singleton() { }
+public static Singleton getInstance() { return instance; }
+Which statement about this code is true?
+  0) It is early instantiation; the JVM creates the object when the class is loaded, so two threads cannot create two objects.
+  1) It is lazy instantiation, because the object is created only when getInstance is called.
+  2) It needs synchronized on getInstance, or two threads will create two objects.
+  3) It is double locking without the lock.
+ANS: 0
+WHY: The object is created in the field declaration. getInstance only returns it.
+WHYNOT: {"1":"Lazy creates inside getInstance behind an if; here creation happens at class loading.","2":"There is no check-then-create in getInstance, so there is no race to lock against.","3":"Double locking is a lazy form with two checks; this code has no checks at all."}
+
+[check-uses] Why make the factory a Singleton?
+Q: An application uses a factory to create Account, Customer, Site and Address objects with ids, in a multithreading environment. Why is the factory made a Singleton?
+  0) If the factory is instantiated twice in two threads, two objects could get overlapping ids.
+  1) A factory must always be a Singleton.
+  2) Singleton makes the factory create objects faster.
+  3) So that each thread gets its own factory.
+ANS: 0
+WHY: two factory objects in two threads could give two different objects the same id; one factory keeps one id sequence, like the IDGenerator activity.
+WHYNOT: {"1":"\"Always\" is too strong; combining them is common practice for this case.","2":"The reason is correct ids, not speed.","3":"One factory per thread is the problem, not the solution."}
+
+[check-mixed-a] Calling it from a client
+Q: In a client class, which expression correctly gets the logger, given a correct Singleton SingletonLogger? (It goes after SingletonLogger sing = .)
+  0) SingletonLogger.getInstance()
+  1) new SingletonLogger().getInstance()
+  2) new SingletonLogger()
+  3) SingletonLogger.instance
+ANS: 0
+WHY: getInstance is static, so it is called on the class; the constructor is private.
+WHYNOT: {"1":"The constructor is private, so new SingletonLogger() does not compile outside the class.","2":"Same problem: the constructor is private.","3":"The field is private, and clients must go through getInstance."}
+
+[check-mixed-b] Lazy or early?
+Q: Creating the object is expensive, and most runs of the program never use it. The program is single-threaded. Which version fits best?
+  0) Lazy instantiation
+  1) Early instantiation
+  2) Both are equally good
+  3) Neither; use many objects
+ANS: 0
+WHY: Lazy creates the object only when first asked, so runs that never use it never pay for it. With one thread there is no race.
+WHYNOT: {"1":"Early creates the expensive object on every run, even unused.","2":"They differ exactly in this cost.","3":"The pattern exists to have one object."}
+
+[check-past-p13a] Lazy or early for the database?
+Q: An application needs access to the database for only 10% of user requests. Which singleton implementation is more suitable for the database connection object?
+  0) Early instantiation
+  1) Lazy instantiation
+  2) Both a and b
+  3) Neither a nor b
+ANS: 1
+WHY: Lazy: the connection is usually not needed, so create it only when first asked for.
+WHYNOT: {"0":"Early would create the connection on every run, even the 90% that never need it.","2":"They differ exactly in when the costly object is made.","3":"A singleton connection is reasonable; the question is only which form."}
+
+[check-past-p16a] True or false
+Q: [Singleton] If we use early instantiation, the JVM will ensure correct behaviour (that only one object is instantiated).
+  0) True
+  1) False
+ANS: 0
+WHY: The JVM creates the object during class initialization, before any thread can ask.
+WHYNOT: {"1":"The JVM does the work; no lock is needed."}
+
+[check-practice-1d] True or false
+Q: [Singleton Pattern] Lazy instantiation of a singleton is thread-safe by default in Java.
+  0) True
+  1) False
+ANS: 1
+WHY: Two threads can both see null and create two objects. Use synchronized, eager instantiation, or double-checked locking.
+WHYNOT: {"0":"Lazy is only safe once you add one of those."}
+
+##### ch8 QUESTIONS (24)
+
+[SW8-P16] tf src=Old quiz (Quiz 3, Term 232, in swe316-past-questions.md), question P16 (a) and (b) ansFrom=ours
+Q: Mark each statement as true or false.
+  0) [Singleton] If we use early instantiation, the JVM will ensure correct behaviour (that only one object is instantiated). => true | The JVM creates the object during class initialization, before any thread can ask (slide 16).
+  1) The class diagram of the singleton pattern is a clear case of the delegation form in design patterns. => false | The class holds a reference to its own type (the line from the class back to itself), which the course calls the recursion form, not delegation.
+  +imp: 1
+  +keyWhy: Quiz 3, Term 232
+  +why: Early instantiation is JVM-safe; the Singleton diagram is a self-reference, not delegation to another class.
+
+[SW8-P17] written src=Old quiz (Quiz 3, Term 232, in swe316-past-questions.md), question P17 ansFrom=ours
+Q: Identify two mistakes in this code. Give the line number, the issue, and the code fix.
+/* 01 */ public class SingletonLogger {
+/* 02 */     private static SingletonLogger instance;
+/* 03 */     private static SingletonLogger() {
+/* 04 */         //
+/* 05 */     }
+/* 06 */     public static SingletonLogger getInstance() {
+/* 07 */         if (instance == null) {
+/* 08 */             System.out.println("New logger object created!");
+/* 09 */             instance = new SingletonLogger();
+/* 10 */         }
+/* 11 */         return instance;
+/* 12 */     }
+/* 13 */ }
+/* 14 */ // =====================
+/* 15 */ class App {
+/* 16 */     public static void main(String[] args) {
+/* 17 */         SingletonLogger sing = new SingletonLogger().getInstance();
+/* 18 */     }
+/* 19 */ }
+(a) First mistake. (b) Second mistake.
+  +imp: 1
+  +keyWhy: Quiz 3, Term 232
+  +model: (a) Line 3: a constructor cannot be static. Fix: private SingletonLogger() { }.
+(b) Line 17: App calls the private constructor with new, which is not allowed outside the class, and getInstance() is static so it is called on the class. Fix: SingletonLogger sing = SingletonLogger.getInstance();
+  +points: ["Line 3: constructor cannot be static; make it private SingletonLogger() { }","Line 17: new SingletonLogger() calls a private constructor from outside the class","Fix line 17: SingletonLogger.getInstance(), called on the class because it is static"]
+  +why: A Singleton needs a private (not static) constructor, and clients reach it only through the static getInstance.
+
+[SW8-P08a] mcq src=Old exam (Final, Term 232, in swe316-past-questions.md), question P08 (a) ansFrom=ours
+Q: In multi-threaded applications, implementing the singleton pattern should be different. One possible implementation:
+/* 01 */ class Singleton {
+/* 02 */     private static Singleton instance = new Singleton();
+/* 03 */     private Singleton() { ... }
+/* 04 */     public static Singleton getInstance() {
+/* 05 */         return instance;
+/* 06 */     }
+/* 07 */ }
+(a) This implementation is called:
+  0) Double locking
+  1) Early instantiation
+  2) Lazy instantiation
+  +imp: 1
+  +keyWhy: Final, Term 232
+  +a: 1
+  +whyNot: {"0":"There is no lock and no check at all.","2":"Lazy creates inside getInstance behind an if; here the object is created in the field declaration."}
+  +why: Early (eager): the object is created in the field declaration (slide 16, no if).
+
+[SW8-P08b] written src=Old exam (Final, Term 232, in swe316-past-questions.md), question P08 (b) ansFrom=ours
+Q: Same code as P08 (a): private static Singleton instance = new Singleton(); and getInstance only returns it.
+(b) In this implementation, how do you make sure that no two threads instantiate two objects at the same time?
+  +imp: 1
+  +keyWhy: Final, Term 232
+  +model: The JVM creates the instance when it loads and initializes the class, before any thread can call getInstance(). getInstance() never creates anything; it only returns the existing object, so there is nothing for two threads to race on.
+  +points: ["The object is created by the JVM at class loading or initialization","This happens before any thread can call getInstance","getInstance only returns, it has no check-then-create, so there is no race"]
+  +why: Early instantiation moves creation out of getInstance into class initialization.
+
+[SW8-P08c] written src=Old exam (Final, Term 232, in swe316-past-questions.md), question P08 (c) ansFrom=ours
+Q: Same code as P08 (a) (early instantiation).
+(c) What is the main disadvantage of this approach?
+  +imp: 1
+  +keyWhy: Final, Term 232
+  +model: The object is created even if it is never used, which wastes memory and start-up time, especially if it is heavy.
+  +points: ["Object is created even if it is never used","Wastes memory and start-up time, worse for a heavy object"]
+  +why: Early creation pays the cost on every run.
+
+[SW8-P09] written src=Old exam (Final, Term 232, in swe316-past-questions.md), question P09 ansFrom=ours
+Q: Complete the getInstance method using lazy instantiation with the double-locking mechanism.
+public class SingletonLogger {
+    private static SingletonLogger instance = null;
+    private SingletonLogger() { ... }
+    public static SingletonLogger getInstance() {
+        // your code here
+        return instance;
+    }
+}
+(a) Write the missing code.
+  +imp: 1
+  +keyWhy: Final, Term 232; slide 17 code
+  +model: if (instance == null) {
+    synchronized (SingletonLogger.class) {
+        if (instance == null) {
+            instance = new SingletonLogger();
+        }
+    }
+}
+First check: skip the lock once the object exists. Lock: only one thread creates. Second check: a thread that waited for the lock must not create a second object.
+  +points: ["Outer check if (instance == null)","synchronized (SingletonLogger.class) block","Inner check if (instance == null) inside the block","instance = new SingletonLogger(); inside the inner check"]
+  +why: Check, lock, check again, create (slide 17).
+
+[SW8-P12] written src=Old exam (Final, Term 241, in swe316-past-questions.md), question P12 ansFrom=ours
+Q: Consider this Logger class:
+/* 01 */ public class Logger {
+/* 02 */     private static final String LOG_FILE = "log.txt";
+/* 03 */
+/* 04 */     public void log(String message) {
+/* 05 */         try (BufferedWriter writer = new BufferedWriter(new FileWriter(LOG_FILE, true))) {
+/* 06 */             writer.write(message);
+/* 07 */             writer.newLine();
+/* 08 */         } catch (IOException e) {
+/* 09 */             System.err.println("Failed to log message: " + e.getMessage());
+/* 10 */         }
+/* 11 */     }
+/* 12 */ }
+(a) Write the additional lines of code needed for this class to become a Singleton. Make sure your implementation takes multi-threading into consideration.
+  +imp: 1
+  +keyWhy: Final, Term 241
+  +model: private static Logger instance;
+private Logger() { }
+public static synchronized Logger getInstance() {
+    if (instance == null) {
+        instance = new Logger();
+    }
+    return instance;
+}
+Also full marks: eager (private static Logger instance = new Logger(); with getInstance() returning it), or double-checked locking.
+  +points: ["A static field of type Logger","A private constructor","A public static access method getInstance()","One thread-safety form: synchronized method, early instantiation, or double locking"]
+  +why: The three ingredients plus one of the three thread-safe forms.
+
+[SW8-P13a] mcq src=Old exam (Final, Term 241, in swe316-past-questions.md), question P13 (a) ansFrom=ours
+Q: An application needs access to the database for only 10% of user requests. Which singleton implementation is more suitable for the database connection object?
+  0) Early instantiation
+  1) Lazy instantiation
+  2) Both a and b
+  3) Neither a nor b
+  +imp: 1
+  +keyWhy: Final, Term 241
+  +a: 1
+  +whyNot: {"0":"Early would create the connection on every run, even the 90% that never need it.","2":"They differ exactly in when the costly object is made; lazy fits better.","3":"A singleton connection is a reasonable choice here; the question is only which form."}
+  +why: Lazy: the connection is usually not needed, so create it only when first asked for.
+
+[CA8-IDG1] written src=Class activity, Unique ID Generator (2026-02-05 Class Activity - Singleton - ID Generator.pdf), page 1 ansFrom=ours
+Q: Your application needs a small utility that generates unique IDs: Employee 1001, Task 1002, Employee 1003, Task 1004. The IDs must be sequential and unique, regardless of which class requests the next ID.
+Design and code the IDGenerator component so that: there is only one instance of IDGenerator throughout the application; the same instance can be accessed by different classes; the generator maintains a single shared sequence of IDs; each request for a new ID returns the next sequential ID; the IDGenerator cannot be instantiated directly from outside the class; any attempt to obtain the generator from different parts of the application must return the same object.
+  +act: Unique ID Generator
+  +label: ID Gen
+  +slideId: activity-id-generator
+  +hint: Three ingredients, plus a field for the next ID.
+  +model: public class IDGenerator {
+    private int nextID = 1000;
+    private static IDGenerator instance;
+    private IDGenerator() { }
+    public static IDGenerator getInstance() {
+        if (instance == null) {
+            instance = new IDGenerator();
+        }
+        return instance;
+    }
+    public int getNextID() {
+        return ++nextID;
+    }
+}
+Employee and Task call IDGenerator.getInstance().getNextID() in their constructors.
+  +points: ["private static IDGenerator instance","private IDGenerator() constructor","public static getInstance() that creates once and returns the same object","instance field nextID starting at 1000 and getNextID returning ++nextID (first ID 1001)"]
+  +why: One shared object means one shared sequence, so IDs never repeat.
+
+[SW8-N1] tf src=Written for this deck from Ch8 slides (Lecture-08 - Singleton Design Pattern.pptx), slides 4 to 8 ansFrom=ours
+Q: Mark each statement as true or false.
+  0) The Singleton pattern never allows more than one instance, whatever you change. => false | Slide 7: it permits a variable number of instances, by changing only getInstance.
+  1) Instance (getInstance) is a class operation. => true | Slide 6: Instance is a class operation, that is, static.
+  2) Clients may create the Singleton with new, as long as they do it only once. => false | The constructor is private; clients access the instance solely through Instance (slide 6).
+  3) The Singleton class is responsible for creating and maintaining its own unique instance. => true | Slide 6, Structure.
+  4) The constructor of a Singleton must be public static. => false | It must be private, and a constructor cannot be static.
+  +why: Watch for one swapped word: private/public, class/instance operation, never/variable number.
+
+[SW8-N2] mcq src=Written for this deck from Ch8 slides (Lecture-08 - Singleton Design Pattern.pptx), slide 5 ansFrom=ours
+Q: Which of the following is an applicability condition for Singleton listed on the slides?
+  0) There must be exactly one instance of a class, and it must be accessible to clients from a well-known access point.
+  1) A class needs to add responsibilities to objects dynamically.
+  2) An object must notify many dependents when its state changes.
+  3) All of the above
+  +a: 0
+  +whyNot: {"1":"That is Decorator.","2":"That is Observer.","3":"Only the first one is a Singleton condition."}
+  +why: Slide 5, first bullet. The second bullet is about extending the sole instance by subclassing.
+
+[SW8-N3] mcq src=Written for this deck from Ch8 slides (Lecture-08 - Singleton Design Pattern.pptx), slide 9 (class activity: why static) ansFrom=ours
+Q: Why must getInstance() be static?
+  0) Because the client has no object yet, so the method must be callable on the class itself.
+  1) Because static methods run faster.
+  2) Because static methods are thread-safe by default.
+  3) None of the above
+  +a: 0
+  +whyNot: {"1":"Speed is not the reason.","2":"static does not give thread safety; slide 12 shows a static getInstance breaking.","3":"The first option is correct."}
+  +why: A non-static method needs an object, and getInstance is the only way to get that object.
+
+[SW8-N4] mcq src=Written for this deck from Ch8 slides (Lecture-08 - Singleton Design Pattern.pptx), slide 14 ansFrom=ours
+Q: public static synchronized Singleton getInstance() fixes the multi-threading problem. What is the problem with this approach?
+  0) Every call takes the lock, even after the object exists, which hurts performance.
+  1) It can still create two objects.
+  2) It prevents subclassing.
+  3) It creates the object when the class loads.
+  +a: 0
+  +whyNot: {"1":"Only one thread is inside at a time, so only one object is created.","2":"synchronized has nothing to do with subclassing.","3":"That describes early instantiation."}
+  +why: The lock is needed only for the first call, but every call pays for it.
+
+[SW8-N5] mcq src=Written for this deck from Ch8 slides (Lecture-08 - Singleton Design Pattern.pptx), slide 17 ansFrom=ours
+Q: In the double locking version, why is if (m_instance == null) checked a second time inside synchronized (Singleton.class)?
+  0) A thread that waited for the lock may arrive after another thread already created the object; the second check stops it creating a second one.
+  1) To make getInstance faster after the object exists.
+  2) Java requires an if inside every synchronized block.
+  3) None of the above
+  +a: 0
+  +whyNot: {"1":"That is the job of the first (outer) check.","2":"There is no such rule.","3":"The first option is the reason."}
+  +why: Outer check: performance. Inner check: correctness.
+
+[SW8-N6] order src=Written for this deck from Ch8 slides (Lecture-08 - Singleton Design Pattern.pptx), slide 17 ansFrom=ours
+Q: Put the lines of the double locking getInstance in order.
+  +items: ["if (m_instance == null) { (first check)","synchronized (Singleton.class) {","if (m_instance == null) { (second check)","m_instance = new Singleton();","return m_instance;"]
+  +why: Check, lock, check again, create, then return outside all blocks.
+
+[SW8-N7] fill src=Written for this deck from Ch8 slides (Lecture-08 - Singleton Design Pattern.pptx), slide 6, and the ID Generator activity ansFrom=ours
+Q: Match each part of the activity's IDGenerator to its role in the Singleton pattern.
+  +parts: [{"label":"private static IDGenerator instance;","sel":["holds the sole instance","blocks creation from outside","the global point of access","ordinary state of the one object"],"a":0},{"label":"private IDGenerator() { }","sel":["holds the sole instance","blocks creation from outside","the global point of access","ordinary state of the one object"],"a":1},{"label":"public static IDGenerator getInstance()","sel":["holds the sole instance","blocks creation from outside","the global point of access","ordinary state of the one object"],"a":2},{"label":"private int nextID = 1000;","sel":["holds the sole instance","blocks creation from outside","the global point of access","ordinary state of the one object"],"a":3}]
+  +why: nextID is not part of the pattern; it is the data the one object shares with everyone.
+
+[SW8-N8] type src=Written for this deck from the ID Generator activity (IDGenerator.java) ansFrom=ours
+Q: With the activity's IDGenerator (nextID = 1000, getNextID() returns ++nextID), the program runs new Employee(); new Task(); new Task();. What ID does the second Task get?
+  +answers: ["1003"]
+  +norm: num
+  +placeholder: an ID
+  +hints: [{"match":"^1002$","msg":"Count every call: Employee is first, so the second Task is the third request."},{"match":"^1001$","msg":"Each Task does not start its own sequence; they share one generator."}]
+  +why: Employee 1001, Task 1002, Task 1003: one shared sequence.
+
+[SW8-N9] mcq src=Written for this deck from Ch8 slides (Lecture-08 - Singleton Design Pattern.pptx), slides 12 and 13 ansFrom=ours
+Q: The lazy SingletonFrame.getInstance() (with if (myInstance == null), not synchronized) is called by two threads at about the same time. Which outcomes are possible?
+  0) Only one frame is ever created
+  1) Two frames with different timestamps can be created
+  2) The program never compiles
+  3) None of the above
+  +a: 1
+  +whyNot: {"0":"Slide 12 shows two frames: both threads can pass the null check before either stores its object.","2":"The code compiles; the problem appears at run time.","3":"The second option is possible."}
+  +why: If the JVM switches threads right after the if check, both create an object (Be the JVM).
+
+[SW8-N10] mcq src=Written for this deck from Ch8 slides (Lecture-08 - Singleton Design Pattern.pptx), slide 19 ansFrom=ours
+Q: Besides a global access point, what extra benefit do the slides give for making a configuration class a Singleton?
+  0) The instance acts as a cache, so values read from a database or files are not reloaded each time.
+  1) It encrypts the configuration values.
+  2) It lets every class keep its own copy of the settings.
+  3) All of the above
+  +a: 0
+  +whyNot: {"1":"Nothing about encryption on the slide.","2":"The opposite: one shared copy.","3":"Only the first is on the slide."}
+  +why: Slide 19: the singleton keeps the values in its internal structure, avoiding reloading.
+
+[SW8-N11] written src=Written for this deck from Ch8 slides (Lecture-08 - Singleton Design Pattern.pptx), slides 6 and 16 ansFrom=ours
+Q: Write the Java class for this diagram using early instantiation:
++-----------------------------+
+|          Printer            |
++-----------------------------+
+| - instance : Printer  (static) |
++-----------------------------+
+| - Printer()                 |
+| + getInstance() : Printer (static) |
++-----------------------------+
+  +model: public class Printer {
+    private static Printer instance = new Printer();
+    private Printer() { }
+    public static Printer getInstance() {
+        return instance;
+    }
+}
+  +points: ["private static Printer instance = new Printer(); created in the declaration","private constructor Printer()","public static Printer getInstance() returning instance, with no if"]
+  +why: Minus is private, plus is public, underlined (static) members become static.
+
+[SW8-N12] written src=Written for this deck from Lecture-08 Threads Handout, pages 4 and 5 ansFrom=ours
+Q: In two or three lines: why does the lazy getInstance work in a single-threaded program but fail with two threads?
+  +model: With one thread, the first call stores the object before any other call can check, so later checks see it. With two threads, the JVM can switch right after one thread checks m_instance == null and before it stores the object; the other thread also sees null, and both create an object.
+  +points: ["m_instance is shared by the threads","The JVM can switch between the null check and the assignment","Both threads see null and each creates an object, so two instances"]
+  +why: Check-then-create on a shared variable is not atomic.
+
+[SW8-PF1d] tf src=Practice final exam (Term 251), question 1 (d) ansFrom=sol
+Q: Classify the following statement as True or False.
+  0) [Singleton Pattern] Lazy instantiation of a singleton is thread-safe by default in Java. => false | Two threads can both see null and create two objects. Make the method synchronized, use eager instantiation, or use double-checked locking.
+  +why: Practice final, Q1 (d).
+
+[SW8-PF5a] written src=Practice final exam (Term 251), question 5 (a) ansFrom=sol
+Q: The developer wants only one database connection in the whole application:
+1 public class DatabaseConnection {
+2     public static DatabaseConnection connection;
+3
+4     public DatabaseConnection() {
+5         System.out.println("Connecting to DB...");
+6     }
+7
+8     public DatabaseConnection getConnection() {
+9         if (connection == null) {
+10             connection = new DatabaseConnection();
+11         }
+12         return connection;
+13     }
+14 }
+(a) Identify three mistakes in the above code. Specify the line number, issue, and fix the code. [3 marks]
+  +model: Line 2: the instance is public, so anyone can read or replace it. Fix: private static DatabaseConnection connection;
+Line 4: public constructor: any class can call new and make more objects. Fix: private DatabaseConnection()
+Line 8: the access method is not static, so you need an object to get the object. Fix: public static DatabaseConnection getConnection()
+  +points: ["Line 2: make the field private","Line 4: make the constructor private","Line 8: make getConnection static"]
+  +why: Practice final, Q5 (a).
+
+[SW8-PF5b] written src=Practice final exam (Term 251), question 5 (b) ansFrom=sol
+Q: Same DatabaseConnection code as the previous question. (b) Two threads call the access method at the same moment, before any instance exists. What can go wrong? Show one way to fix it. [2 marks]
+  +model: Both threads can see connection == null and each create an object, so two instances exist. Fix with any one of: make the method synchronized, use eager instantiation, or use double-checked locking with a volatile field.
+// option 1
+private static DatabaseConnection connection;
+public static synchronized DatabaseConnection getConnection() { ... }
+// option 2: eager
+private static final DatabaseConnection connection = new DatabaseConnection();
+public static DatabaseConnection getConnection() { return connection; }
+  +points: ["Race: both threads see null and create an object, giving two instances","Fix: synchronized method, or eager instantiation, or double-checked locking with volatile"]
+  +why: Practice final, Q5 (b).

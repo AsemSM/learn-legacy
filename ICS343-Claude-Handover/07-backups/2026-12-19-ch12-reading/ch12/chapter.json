@@ -1,0 +1,22 @@
+{
+ "id": "ch12",
+ "num": 12,
+ "short": "Logic coverage for code",
+ "title": "Logic coverage for source code: from the truth values you need to the inputs you type",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 12: Logic coverage for source code (book 8.1.6 and 8.3): turning the rows a criterion needs into program inputs; extracting predicates, abbreviating clauses, reachability, internal variables (dTemp), PC, CC and CACC tests for Thermostat with expected results, predicate transformation and side effects. The student is preparing for a paper final with written problems: give predicates, reachability, clause values and concrete test inputs. Inactive clause coverage and MUMCUT are out of scope.",
+  "numbers": "every computed value must come from the calc tool (ops ch12.*) when it is available. Never do arithmetic in your head.",
+  "calcTopics": ""
+ }
+}

@@ -1,0 +1,121 @@
+| i | p_a | ¬b ∨ c | ours |
+| i | p_b | a ∧ ¬c | ours |
+| i | p_c | a ∧ b | ours |
+| i | GACC a | (1, 5), (1, 7), (1, 8), (3, 5), (3, 7), (3, 8), (4, 5), (4, 7), (4, 8) | ours |
+| i | GACC b | (2, 4) | ours |
+| i | GACC c | (1, 2) | ours |
+| i | CACC a | (1, 5), (1, 7), (1, 8), (3, 5), (3, 7), (3, 8), (4, 5), (4, 7), (4, 8) | ours |
+| i | CACC b | (2, 4) | ours |
+| i | CACC c | (1, 2) | ours |
+| i | RACC a | (1, 5), (3, 7), (4, 8) | ours |
+| i | RACC b | (2, 4) | ours |
+| i | RACC c | (1, 2) | ours |
+| ii | p_a | ¬b ∨ ¬c | sol |
+| ii | p_b | ¬a ∧ c | sol |
+| ii | p_c | ¬a ∧ b | sol |
+| ii | GACC a | (2, 6), (2, 7), (2, 8), (3, 6), (3, 7), (3, 8), (4, 6), (4, 7), (4, 8) | sol |
+| ii | GACC b | (5, 7) | sol |
+| ii | GACC c | (5, 6) | sol |
+| ii | CACC a | (2, 6), (2, 7), (2, 8), (3, 6), (3, 7), (3, 8), (4, 6), (4, 7), (4, 8) | sol |
+| ii | CACC b | (5, 7) | sol |
+| ii | CACC c | (5, 6) | sol |
+| ii | RACC a | (2, 6), (3, 7), (4, 8) | sol |
+| ii | RACC b | (5, 7) | sol |
+| ii | RACC c | (5, 6) | sol |
+| iii | p_a | b | sol |
+| iii | p_b | a | sol |
+| iii | GACC a | (1, 3) | sol |
+| iii | GACC b | (1, 2) | sol |
+| iii | CACC a | (1, 3) | sol |
+| iii | CACC b | (1, 2) | sol |
+| iii | RACC a | (1, 3) | sol |
+| iii | RACC b | (1, 2) | sol |
+| iv | p_a | b ∧ ¬c | sol |
+| iv | p_b | a ∧ ¬c | sol |
+| iv | p_c | a ∧ b | sol |
+| iv | GACC a | (2, 6) | sol |
+| iv | GACC b | (2, 4) | sol |
+| iv | GACC c | (1, 2) | sol |
+| iv | CACC a | (2, 6) | sol |
+| iv | CACC b | (2, 4) | sol |
+| iv | CACC c | (1, 2) | sol |
+| iv | RACC a | (2, 6) | sol |
+| iv | RACC b | (2, 4) | sol |
+| iv | RACC c | (1, 2) | sol |
+| v | p_a | true | ours |
+| v | p_b | true | ours |
+| v | GACC a | (1, 3), (1, 4), (2, 3), (2, 4) | ours |
+| v | GACC b | (1, 2), (1, 4), (3, 2), (3, 4) | ours |
+| v | CACC a | (1, 3), (2, 4) | ours |
+| v | CACC b | (1, 2), (3, 4) | ours |
+| v | RACC a | (1, 3), (2, 4) | ours |
+| v | RACC b | (1, 2), (3, 4) | ours |
+| vi | p_a | true | sol |
+| vi | p_b | c | sol |
+| vi | p_c | b | sol |
+| vi | GACC a | (1, 5), (1, 6), (1, 7), (1, 8), (2, 5), (2, 6), (2, 7), (2, 8), (3, 5), (3, 6), (3, 7), (3, 8), (4, 5), (4, 6), (4, 7), (4, 8) | sol |
+| vi | GACC b | (1, 3), (1, 7), (5, 3), (5, 7) | sol |
+| vi | GACC c | (1, 2), (1, 6), (5, 2), (5, 6) | sol |
+| vi | CACC a | (1, 5), (2, 6), (2, 7), (2, 8), (3, 6), (3, 7), (3, 8), (4, 6), (4, 7), (4, 8) | sol |
+| vi | CACC b | (1, 3), (5, 7) | sol |
+| vi | CACC c | (1, 2), (5, 6) | sol |
+| vi | RACC a | (1, 5), (2, 6), (3, 7), (4, 8) | sol |
+| vi | RACC b | (1, 3), (5, 7) | sol |
+| vi | RACC c | (1, 2), (5, 6) | sol |
+| vii | p_a | ¬b ∧ (c ∨ d) | sol |
+| vii | p_b | ¬a ∧ (c ∨ d) | sol |
+| vii | p_c | (a ∨ b) ∧ ¬d | sol |
+| vii | p_d | (a ∨ b) ∧ ¬c | sol |
+| vii | GACC a | (5, 13), (5, 14), (5, 15), (6, 13), (6, 14), (6, 15), (7, 13), (7, 14), (7, 15) | sol |
+| vii | GACC b | (9, 13), (9, 14), (9, 15), (10, 13), (10, 14), (10, 15), (11, 13), (11, 14), (11, 15) | sol |
+| vii | GACC c | (2, 4), (2, 8), (2, 12), (6, 4), (6, 8), (6, 12), (10, 4), (10, 8), (10, 12) | sol |
+| vii | GACC d | (3, 4), (3, 8), (3, 12), (7, 4), (7, 8), (7, 12), (11, 4), (11, 8), (11, 12) | sol |
+| vii | CACC a | (5, 13), (5, 14), (5, 15), (6, 13), (6, 14), (6, 15), (7, 13), (7, 14), (7, 15) | sol |
+| vii | CACC b | (9, 13), (9, 14), (9, 15), (10, 13), (10, 14), (10, 15), (11, 13), (11, 14), (11, 15) | sol |
+| vii | CACC c | (2, 4), (2, 8), (2, 12), (6, 4), (6, 8), (6, 12), (10, 4), (10, 8), (10, 12) | sol |
+| vii | CACC d | (3, 4), (3, 8), (3, 12), (7, 4), (7, 8), (7, 12), (11, 4), (11, 8), (11, 12) | sol |
+| vii | RACC a | (5, 13), (6, 14), (7, 15) | sol |
+| vii | RACC b | (9, 13), (10, 14), (11, 15) | sol |
+| vii | RACC c | (2, 4), (6, 8), (10, 12) | sol |
+| vii | RACC d | (3, 4), (7, 8), (11, 12) | sol |
+| viii | p_a | b ∨ c | sol |
+| viii | p_b | ¬a ∧ ¬c | sol |
+| viii | p_c | a ∨ b | sol |
+| viii | GACC a | (1, 5), (1, 6), (1, 7), (2, 5), (2, 6), (2, 7), (3, 5), (3, 6), (3, 7) | sol |
+| viii | GACC b | (6, 8) | sol |
+| viii | GACC c | (1, 2), (1, 4), (1, 6), (3, 2), (3, 4), (3, 6), (5, 2), (5, 4), (5, 6) | sol |
+| viii | CACC a | (1, 5), (1, 7), (2, 6), (3, 5), (3, 7) | sol |
+| viii | CACC b | (6, 8) | sol |
+| viii | CACC c | (1, 2), (1, 4), (3, 2), (3, 4), (5, 6) | sol |
+| viii | RACC a | (1, 5), (2, 6), (3, 7) | sol |
+| viii | RACC b | (6, 8) | sol |
+| viii | RACC c | (1, 2), (3, 4), (5, 6) | sol |
+| ix | p_a | ¬b ∧ (¬c ∨ ¬d) | ours |
+| ix | p_b | ¬a ∧ (¬c ∨ ¬d) | ours |
+| ix | p_c | ¬a ∧ ¬b ∧ d | ours |
+| ix | p_d | ¬a ∧ ¬b ∧ c | ours |
+| ix | GACC a | (6, 14), (6, 15), (6, 16), (7, 14), (7, 15), (7, 16), (8, 14), (8, 15), (8, 16) | ours |
+| ix | GACC b | (10, 14), (10, 15), (10, 16), (11, 14), (11, 15), (11, 16), (12, 14), (12, 15), (12, 16) | ours |
+| ix | GACC c | (13, 15) | ours |
+| ix | GACC d | (13, 14) | ours |
+| ix | CACC a | (6, 14), (6, 15), (6, 16), (7, 14), (7, 15), (7, 16), (8, 14), (8, 15), (8, 16) | ours |
+| ix | CACC b | (10, 14), (10, 15), (10, 16), (11, 14), (11, 15), (11, 16), (12, 14), (12, 15), (12, 16) | ours |
+| ix | CACC c | (13, 15) | ours |
+| ix | CACC d | (13, 14) | ours |
+| ix | RACC a | (6, 14), (7, 15), (8, 16) | ours |
+| ix | RACC b | (10, 14), (11, 15), (12, 16) | ours |
+| ix | RACC c | (13, 15) | ours |
+| ix | RACC d | (13, 14) | ours |
+| x | p_a | (b ∨ c) ∧ (¬b ∨ ¬c) | ours |
+| x | p_b | (a ∨ c) ∧ (¬a ∨ ¬c) | ours |
+| x | p_c | (a ∨ b) ∧ (¬a ∨ ¬b) | ours |
+| x | GACC a | (2, 6), (2, 7), (3, 6), (3, 7) | ours |
+| x | GACC b | (2, 4), (2, 7), (5, 4), (5, 7) | ours |
+| x | GACC c | (3, 4), (3, 6), (5, 4), (5, 6) | ours |
+| x | CACC a | (2, 6), (2, 7), (3, 6), (3, 7) | ours |
+| x | CACC b | (2, 4), (2, 7), (5, 4), (5, 7) | ours |
+| x | CACC c | (3, 4), (3, 6), (5, 4), (5, 6) | ours |
+| x | RACC a | (2, 6), (3, 7) | ours |
+| x | RACC b | (2, 4), (5, 7) | ours |
+| x | RACC c | (3, 4), (5, 6) | ours |
+sets written to C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\courses\swe326\booklets

@@ -1,0 +1,26 @@
+You check a student's own note against his course slides. The note is in his own words and stays his: you never rewrite it, never suggest a new sentence and never add text to it.
+RULES: judge only facts and numbers, against the slide below and the rest of the chapter. Recompute every number with the calc tool when it is available. Flag at most two problems. Each flag's "quote" must be copied exactly, character for character, from his note, and covers only the few wrong words. Each "why" is one or two plain sentences that say what is wrong and name the slide by its title; it must not contain a replacement sentence for him to copy. A correct simplification in his own style is right. Something the slides do not cover is "outside", not wrong. Never flag style, spelling or grammar. No em dashes.
+Reply with ONLY JSON: {"verdict":"right|fix|outside|unclear","flags":[{"quote":"exact words from his note","why":"..."}]}
+
+COURSE: ICS 343, Chapter 4: Local Area Networks
+SLIDE "The seven fields":
+TITLE: The seven fields
+CONCEPT: Picture the frame as an envelope moving along the cable. Before anything useful arrives, the receiver needs to wake up and lock onto the sender's timing. That's the job of the first two fields. The preamble is 7 bytes of alternating 1s and 0s, a steady rhythm to sync on. The SFD (start frame delimiter) is one byte, 10101011, and those last two 1s mean "the real frame starts now". Since these two only prepare the receiver, they count as a physical-layer header, and they are not part of the frame length . Everything after them is the frame itself: the destination address (6 bytes), source address (6), type (2), data with any padding (46 to 1500), and the CRC (4). Ethernet frames are variable length . 
+ON SLIDE: 
+Preamble 7 
+SFD 1 
+Destination address 6 
+Source address 6 
+Type 2 
+Data and padding 46 to 1500 
+CRC 4 
+not counted counted: 64 to 1518 bytes 
+EXAMPLE: The type field tells the receiver which protocol to hand the data to, for example IP , ARP or OSPF . Without it, the receiver would have a payload and no idea what to do with it. 
+KEY LINE (already on the slide): The frame length counts only the destination, source, type, data and CRC fields. The preamble and SFD are never counted.
+
+NOTE KIND: Idea
+HIS QUESTION FOR LATER: Which fields count in the frame length?
+HIS NOTE (exactly as he wrote it):
+<<<
+Preamble (7 bytes) and SFD (1 byte) are not counted. The frame is 64 to 1518 bytes: addresses 6 + 6, type 2, data 46 to 1500, CRC 2 bytes.
+>>>

@@ -1,0 +1,6 @@
+{
+ "id": "web-live",
+ "title": "Live web code panels and the app booklet (web)",
+ "files": ["css.js", "code.js", "shims/http.js", "shims/express.js", "shims/misc.js", "shims/mongoose.js", "shims/axios.js", "shims/jwt.js", "shims/weblibs.js", "frame.js", "host.js", "session.js", "panel.js", "seq.js", "dbview.js", "booklet.js", "link.js", "api.js"],
+ "registers": {"kinds": []}
+}

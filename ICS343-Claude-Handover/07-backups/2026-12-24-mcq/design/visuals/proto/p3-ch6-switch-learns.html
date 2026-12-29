@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototype 3 · Ch6 · How a switch teaches itself</title>
+<script>(function(){var m=/theme=(light|dark)/.exec(location.search);if(m)document.documentElement.setAttribute('data-theme',m[1])})()</script>
+<style>/* Teaching-figure language (see ../../VISUAL-LANGUAGE.md).
+   Figures get their own tokens (--fig-*), separate from the app's UI tokens,
+   so a figure never borrows button, chip or card styling. */
+:root{
+  --fig-ink:#1d2127;      /* structure: cables, devices, axes */
+  --fig-ink2:#5c6470;     /* secondary lines, axis labels, leader lines */
+  --fig-hair:#c7ccd4;     /* hairlines, ghost states */
+  --fig-paper:#ffffff;    /* knockout behind labels that cross lines */
+  --fig-a:#2d6593;        /* signal A / data in flight */
+  --fig-a-fill:rgba(45,101,147,.15);
+  --fig-b:#9c6a06;        /* signal B */
+  --fig-b-fill:rgba(156,106,6,.15);
+  --fig-hit:#c0391f;      /* collision, loss, flood */
+  --fig-hit-fill:rgba(192,57,31,.16);
+  --fig-ok:#2b7149;       /* delivered, forwarded */
+  --fig-mark:rgba(240,184,60,.5);  /* the one thing just learned (marker) */
+  --fig-domain:#b83d72;   /* collision / broadcast domain (professor's pink) */
+  --fig-domain-fill:rgba(184,61,114,.07);
+  --fig-f-label:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+  --fig-f-note:"Literata",Georgia,"Times New Roman",serif;
+}
+:root[data-theme=dark]{
+  --fig-ink:#e4e7eb;--fig-ink2:#a5adb9;--fig-hair:#3b4048;--fig-paper:#141518;
+  --fig-a:#8fbbe3;--fig-a-fill:rgba(143,187,227,.17);
+  --fig-b:#e2b24e;--fig-b-fill:rgba(226,178,78,.16);
+  --fig-hit:#f08068;--fig-hit-fill:rgba(240,128,104,.18);
+  --fig-ok:#7cc39a;--fig-mark:rgba(226,178,78,.34);
+  --fig-domain:#e88cb4;--fig-domain-fill:rgba(232,140,180,.08);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){
+  --fig-ink:#e4e7eb;--fig-ink2:#a5adb9;--fig-hair:#3b4048;--fig-paper:#141518;
+  --fig-a:#8fbbe3;--fig-a-fill:rgba(143,187,227,.17);
+  --fig-b:#e2b24e;--fig-b-fill:rgba(226,178,78,.16);
+  --fig-hit:#f08068;--fig-hit-fill:rgba(240,128,104,.18);
+  --fig-ok:#7cc39a;--fig-mark:rgba(226,178,78,.34);
+  --fig-domain:#e88cb4;--fig-domain-fill:rgba(232,140,180,.08);
+}}
+
+/* The figure: no card, no border, no shadow. Space separates it from the text. */
+.fig{margin:28px 0 8px;color:var(--fig-ink)}
+.fig svg{display:block;width:100%;height:auto;max-width:var(--fig-max,560px);margin:0 auto;overflow:visible;touch-action:pan-y}
+.fig svg text{font-family:var(--fig-f-label);fill:var(--fig-ink);font-size:15px;font-variant-numeric:tabular-nums}
+.fig .t-s{font-size:13.5px;fill:var(--fig-ink2)}
+.fig .t-b{font-weight:700}
+.fig .t-big{font-size:20px;font-weight:600}
+/* annotation voice: italic serif, never inside a box */
+.fig .note{font-family:var(--fig-f-note);font-style:italic;font-size:15px;fill:var(--fig-ink)}
+.fig .ko{paint-order:stroke;stroke:var(--fig-paper);stroke-width:5px;stroke-linejoin:round}
+.fig .ink{stroke:var(--fig-ink);stroke-width:1.5;fill:none}
+.fig .hair{stroke:var(--fig-hair);stroke-width:1;fill:none}
+.fig .lead{stroke:var(--fig-ink2);stroke-width:1;fill:none}
+.fig .dev{fill:var(--fig-paper);stroke:var(--fig-ink);stroke-width:1.5}
+.fig .cell{fill:none;stroke:var(--fig-ink2);stroke-width:1}
+
+/* Phones: the figure scales down, so labels scale up in user units to stay near 12 px on screen. */
+@media (max-width:520px){.fig svg text{font-size:18px}.fig .t-s{font-size:16.5px}.fig .note{font-size:17px}}
+
+/* Caption: the takeaway sentence, then its source in the professor's deck. */
+.fig figcaption{max-width:var(--fig-max,560px);margin:14px auto 0;font:400 16px/1.5 var(--fig-f-note);color:var(--fig-ink)}
+.fig figcaption .src{display:block;margin-top:4px;font:400 13px/1.4 var(--fig-f-label);color:var(--fig-ink2)}
+.fig .replay{display:inline-flex;align-items:center;gap:6px;margin-left:10px;padding:0;min-height:44px;border:0;background:none;color:var(--fig-ink2);font:600 14px var(--fig-f-label);cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--fig-hair)}
+.fig .replay:hover{color:var(--fig-ink)}
+.fig .replay svg{width:15px;height:15px;display:inline;margin:0}
+.fig :focus-visible{outline:2px solid var(--fig-a);outline-offset:3px;border-radius:2px}
+.fig .grab{cursor:grab}.fig .grab:active{cursor:grabbing}
+.fig ol.beats{max-width:var(--fig-max,560px);margin:12px auto 0;padding-left:22px;font:400 15.5px/1.5 var(--fig-f-note)}
+.fig ol.beats li{opacity:.42;transition:opacity .35s ease-out}
+.fig ol.beats li.on{opacity:1}
+@media (prefers-reduced-motion:reduce){.fig ol.beats li{transition:none}}
+/* avoid-ai-design-ignore: SD2 (dark ground #141518 is the app's approved dark mode; red is the professor's collision colour, a data role, not an accent) */
+/* Comparison page shell: mimics the lesson column so the figure is judged in place. */
+:root{--bg:#fff;--ink:#16191d;--muted:#5d6570;--line:#e3e6ea;color-scheme:light}
+:root[data-theme=dark]{--bg:#141518;--ink:#e6e8eb;--muted:#9aa3ae;--line:#2a2d33;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141518;--ink:#e6e8eb;--muted:#9aa3ae;--line:#2a2d33;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 "Literata",Georgia,serif}
+::selection{background:var(--fig-mark)}
+.page{max-width:1280px;margin:0 auto;padding:28px 20px 60px}
+.meta{font:400 14px/1.5 "Source Sans 3","Segoe UI",system-ui,sans-serif;color:var(--muted);max-width:70ch;margin:0 0 26px}
+.meta b{color:var(--ink)}
+.cmp{display:grid;grid-template-columns:1fr;gap:40px}
+@media (min-width:1100px){.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.side{min-width:0}
+.side h2{font:600 13px/1 "Source Sans 3","Segoe UI",system-ui,sans-serif;color:var(--muted);margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.now img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.slide{max-width:700px}
+.slide h1{font:700 clamp(28px,4vw,40px)/1.15 "Literata",Georgia,serif;margin:0 0 14px;letter-spacing:-.01em}
+.slide p{margin:0 0 12px;max-width:36em}
+.slide table{border-collapse:collapse;font:400 14px/1.4 "Source Sans 3","Segoe UI",system-ui,sans-serif;margin:18px auto 0;font-variant-numeric:tabular-nums}
+.slide th,.slide td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+.slide th:first-child,.slide td:first-child{text-align:left}
+.slide .tbl{overflow-x:auto;max-width:100%}
+.slide td.col,.slide th.col{background:var(--fig-mark)}
+
+.sm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:560px;margin:18px auto 0}
+@media (min-width:640px){.sm{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sm button{all:unset;box-sizing:border-box;display:block;padding:10px 10px 12px;border:1px solid var(--fig-hair);color:var(--fig-ink);font:400 14px/1.35 var(--fig-f-label);cursor:pointer;transition:opacity .3s ease-out}
+.sm button:focus-visible{outline:2px solid var(--fig-a);outline-offset:2px}
+.sm .hd{font-weight:700;font-size:15.5px;font-variant-numeric:tabular-nums}
+.sm .hd span{color:var(--fig-ink2);font-weight:400;margin-right:6px}
+.sm .vd{margin:4px 0 8px;font-weight:700}
+.sm .vd.flood{color:var(--fig-hit)}.sm .vd.fwd{color:var(--fig-ok)}
+.sm .vd small{display:block;font-weight:400;color:var(--fig-ink2);font-size:13px}
+.sm .nb{border-top:1px solid var(--fig-hair);padding-top:6px}
+.sm .nb div{padding:3px 4px;font-variant-numeric:tabular-nums}
+.sm .nb div.new{background:var(--fig-mark)}
+.sm .nb div.empty{border-bottom:1px dashed var(--fig-hair);height:1.35em;padding:3px 0 0}
+.sm button.dim{opacity:.38}
+@media (prefers-reduced-motion:reduce){.sm button{transition:none}}
+</style></head>
+<body><div class="page">
+<p class="meta"><b>Prototype 3, Chapter 6, slides "How a switch teaches itself" (4-step player) and "Watch the table fill" (sandbox).</b> Kind: one complete figure with optional motion replaces a step player plus a sandbox. Now: 3 step controls on one slide, then 14 buttons in 4 rows on the next (frame presets, from, to, empty the table); about 15 s plus 55 s. Proposed: the professor's four table states shown at once (Ch6 slide 16), the network drawn above them, "Play it" and tap-a-panel as the only actions; about 12 s.</p>
+<div class="cmp">
+<section class="side"><h2>Proposed</h2>
+<div class="slide">
+<h1>How a switch teaches itself</h1>
+<p>The switch starts knowing nobody. Like a receptionist with a notebook, it writes down which door each visitor came in through. It learns from the <b>source</b> of every frame and decides where to send from the <b>destination</b>: unknown destination, flood; known destination, one port.</p>
+<figure class="fig" id="sw" style="--fig-max:520px">
+<svg viewBox="0 0 520 222" role="img" aria-labelledby="p3t p3d"><title id="p3t">A four-port switch with hosts A to D</title>
+<desc id="p3d">Hosts A, B, C and D are on switch ports 1, 2, 3 and 4.</desc></svg>
+<div class="sm" aria-label="The switch table after each frame"></div>
+<figcaption>Learn from the source, send by the destination. After four frames the switch knows every host.<span class="src">Built on Ch6 slide 16, "Learning: Building the Table", same frames and order. Tap a panel to see that frame move.</span></figcaption>
+</figure>
+</div></section>
+<section class="side now"><h2>Now</h2><img src="../audit/ch6-303-bethe-1180.png" alt="Current slide: Watch the table fill, with 14 buttons"></section>
+</div></div>
+<script>/* Shared helpers for teaching figures.
+   Rule: the figure is complete on load. Motion only runs when the student asks ("Play it"). */
+var FIG={
+  NS:'http://www.w3.org/2000/svg',
+  MOTION:!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches),
+  el:function(tag,attrs,parent){var e=document.createElementNS(FIG.NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(parent)parent.appendChild(e);return e},
+  text:function(parent,x,y,str,cls,anchor){var t=FIG.el('text',{x:x,y:y},parent);if(cls)t.setAttribute('class',cls);if(anchor)t.setAttribute('text-anchor',anchor);t.textContent=str;return t},
+  /* pointer position in SVG units */
+  pt:function(svg,ev){var p=svg.createSVGPoint();p.x=ev.clientX;p.y=ev.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())},
+  /* a "Play it" link with a drawn replay icon (no glyphs) */
+  playButton:function(label){var b=document.createElement('button');b.type='button';b.className='replay';
+    b.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.2 8a4.8 4.8 0 1 0 1.5-3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M4.4 1.8v3.1H1.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span></span>';
+    b.querySelector('span').textContent=label;return b},
+  /* run a timeline of {at:seconds, fn} plus a continuous tick(t); returns stop() */
+  run:function(total,tick,done){var t0=null,raf;function f(ts){if(t0===null)t0=ts;var t=Math.min((ts-t0)/1000,total);tick(t);if(t<total)raf=requestAnimationFrame(f);else if(done)done()}
+    raf=requestAnimationFrame(f);return function(){cancelAnimationFrame(raf)}},
+  easeOut:function(x){return 1-Math.pow(1-x,3)}
+};
+
+(function(){
+var fig=document.getElementById('sw'),svg=fig.querySelector('svg'),E=FIG.el,T=FIG.text,sm=fig.querySelector('.sm');
+var H=['A','B','C','D'],PX=[228,272,316,360],HX=[85,205,325,445],PY=54,HY=150;
+/* the switch: a 1U box with four RJ45 sockets */
+E('rect',{x:150,y:16,width:240,height:52,rx:3,class:'dev'},svg);
+T(svg,162,36,'Switch','t-s');
+for(var p=0;p<4;p++){
+  E('path',{d:'M'+(PX[p]-11)+' 41h22v13h-6v3h-10v-3h-6z',fill:'none',stroke:'var(--fig-ink)','stroke-width':1.3},svg);
+  T(svg,PX[p],35,String(p+1),'t-s','middle');
+  E('path',{id:'cab'+p,d:'M'+PX[p]+' '+PY+' C '+PX[p]+' 110, '+HX[p]+' 100, '+HX[p]+' '+(HY-4),fill:'none',stroke:'var(--fig-ink2)','stroke-width':1.5},svg);
+  /* a laptop */
+  E('rect',{x:HX[p]-22,y:HY,width:44,height:28,rx:2,class:'dev'},svg);
+  E('path',{d:'M'+(HX[p]-30)+' '+(HY+34)+'h60l-5 -6h-50z',fill:'var(--fig-paper)',stroke:'var(--fig-ink)','stroke-width':1.5,'stroke-linejoin':'round'},svg);
+  var lb=T(svg,HX[p],HY+56,H[p],'t-b','middle');lb.setAttribute('id','h'+p);lb.setAttribute('font-size','17');
+}
+/* frames from the slide */
+var F=[{s:0,d:3,out:[1,2,3],flood:true},{s:3,d:1,out:[0,1,2],flood:true},{s:1,d:0,out:[0],flood:false},{s:2,d:3,out:[3],flood:false}];
+var learned=[0,3,1,2];
+var panels=F.map(function(f,i){var b=document.createElement('button');b.type='button';
+  var rows='';for(var r=0;r<4;r++){if(r<=i){var h=learned[r];rows+='<div class="'+(r===i?'new':'')+'"><b>'+H[h]+'</b> → port '+(h+1)+'</div>'}else rows+='<div class="empty"></div>'}
+  b.innerHTML='<div class="hd"><span>'+(i+1)+'</span>'+H[f.s]+' → '+H[f.d]+'</div><div class="vd '+(f.flood?'flood':'fwd')+'">'+(f.flood?'Flood':'Forward')+'<small>'+(f.flood?'ports ':'port ')+f.out.map(function(o){return o+1}).join(', ')+(f.flood?'':' only')+'</small></div><div class="nb">'+rows+'</div>';
+  b.setAttribute('aria-label','Frame '+(i+1)+', '+H[f.s]+' to '+H[f.d]+': '+(f.flood?'flood':'forward')+'. Play this frame.');
+  sm.appendChild(b);return b});
+/* envelopes in flight */
+var env=[];for(var k=0;k<4;k++){var g=E('g',{opacity:0},svg);E('rect',{x:-9,y:-6,width:18,height:12,fill:'var(--fig-paper)',stroke:'var(--fig-a)','stroke-width':1.6},g);E('path',{d:'M-9 -6l9 7 9 -7',fill:'none',stroke:'var(--fig-a)','stroke-width':1.3},g);env.push(g)}
+function at(g,pathId,u){var P=document.getElementById(pathId),L=P.getTotalLength(),q=P.getPointAtLength(L*u);g.setAttribute('transform','translate('+q.x+' '+q.y+')');g.setAttribute('opacity',1)}
+function hideEnv(){env.forEach(function(g){g.setAttribute('opacity',0)})}
+function hostMark(i){for(var p=0;p<4;p++){var t=document.getElementById('h'+p);t.style.fill=(i!==null&&p===i)?'var(--fig-ok)':''}}
+function panelsFor(i){panels.forEach(function(b,j){b.classList.toggle('dim',i!==null&&j!==i)})}
+/* one frame: up to the switch, write the notebook, then out of the port(s) */
+function frameAt(i,t){var f=F[i];panelsFor(i);
+  if(t<0.8){hideEnv();at(env[0],'cab'+f.s,1-FIG.easeOut(t/0.8));hostMark(null)}
+  else if(t<1.3){hideEnv();at(env[0],'cab'+f.s,0)}
+  else if(t<2.2){hideEnv();f.out.forEach(function(o,k){at(env[k],'cab'+o,FIG.easeOut((t-1.3)/0.9))})}
+  else{hideEnv();hostMark(f.d)}}
+function complete(){hideEnv();hostMark(null);panelsFor(null)}
+complete();
+var stop=null,PER=2.8;
+function play(list){if(stop)stop();if(!FIG.MOTION){complete();return}
+  stop=FIG.run(PER*list.length,function(s){var n=Math.min(list.length-1,Math.floor(s/PER));frameAt(list[n],s-n*PER)},function(){stop=null;complete()})}
+var btn=FIG.playButton('Play it');fig.querySelector('figcaption').insertBefore(btn,fig.querySelector('.src'));
+btn.onclick=function(){play([0,1,2,3])};
+panels.forEach(function(b,i){b.onclick=function(){play([i])}});
+})();
+</script></body></html>

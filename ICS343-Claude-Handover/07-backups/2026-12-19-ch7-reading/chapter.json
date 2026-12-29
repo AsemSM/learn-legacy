@@ -1,0 +1,22 @@
+{
+ "id": "ch7",
+ "num": 7,
+ "short": "Design elements",
+ "title": "Graph coverage for design elements: call graphs and the data that crosses between units",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 7: graph coverage for design elements (deck 7, book 7.4): call graphs with node and edge coverage, drawing a call graph from code, prime paths on call graphs, why call graphs miss values and call sequences, the three couplings, caller/callee/call site/actual/formal, last-defs and first-uses, coupling du-pairs and the All-Coupling criteria, Quadratic, trash and takeOut. The final asks these as written problems (draw call graphs, list call sites and coupling du-pairs, give inputs) and as multiple choice.",
+  "numbers": "Paths, pairs and test values come from the slides' worked examples and the engines; show each step (decision evaluated with the values passed, def-clear and use-clear checks).",
+  "calcTopics": ""
+ }
+}

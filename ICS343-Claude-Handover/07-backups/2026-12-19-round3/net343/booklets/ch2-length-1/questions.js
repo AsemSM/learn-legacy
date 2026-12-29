@@ -1,0 +1,20 @@
+function n(a,tol,slips,ask,w){return {a:a,norm:'num',tol:tol||0,slips:slips||{},ask:ask||'',w:w||8}}
+function s(why,tag){return {why:why,tag:tag}}
+function h(x){return {head:x}}
+QB.push(
+{id:'B-ch2-length-1-1',part:'a',kind:'np-grid',ansFrom:'sol',src:'Book, Ch. 2, P2-27 and P2-28',prompt:'<p>The link has a delay of 2 ms. Fill in the table.</p>',
+ a:{head:['Bit rate','Length of one bit','Bits on the link at once'],chain:false,rows:[
+  ['1 Mbps',{parts:[n('200',0,{'20':s('Check the powers of ten: 200 000 000 / 1 000 000.','unit-slip')},'Speed divided by bit rate?',6),'m']},n('2000',0,{'2':s('2 ms is 0.002 s, and the rate is 1 000 000 per second.','unit-slip'),'500':s('Multiply the rate by the delay, do not divide.','bits-in-flight')},'How many bits leave in 2 ms?',9)],
+  ['10 Mbps',{parts:[n('20',0,{'2000':s('A faster rate makes bits shorter.','bit-length-direction')},'Speed divided by bit rate?',6),'m']},n('20000',0,{},'How many bits leave in 2 ms?',9)],
+  ['100 Mbps',{parts:[n('2',0,{'20000':s('A faster rate makes bits shorter.','bit-length-direction')},'Speed divided by bit rate?',6),'m']},n('200000',0,{},'How many bits leave in 2 ms?',9)]]},
+ steps:['Bit length at 1 Mbps: 2 × 10⁸ / 10⁶ = 200 m. Ten times the rate, one tenth of the length.','Bits on the link: 0.002 s × 1 000 000 bits per second = 2000. Ten times the rate, ten times the bits.','Check: a delay of 2 ms is 400 km of cable, and 400 000 m / 200 m = 2000 bits.'],why:'Shorter bits, so more of them fit.'},
+{id:'B-ch2-length-1-2',part:'b',kind:'np-grid',ansFrom:'sol',src:'Book, Ch. 2, P2-7',prompt:'<p>Give the bit rate of each signal.</p>',
+ a:{head:['Signal','Bit rate'],chain:false,rows:[['1 bit lasts 0.001 s',{parts:[n('1000',0,{},'How many such bits fit in one second?',8),'bps']}],['1 bit lasts 2 ms',{parts:[n('500',0,{'2000':s('A longer bit means a lower rate.','bit-rate-inverse')},'How many times does 2 ms fit in 1000 ms?',8),'bps']}],['10 bits last 20 µs',{parts:[n('500',0,{'50':s('That treats 20 µs as one bit. Ten bits share it.','bit-rate-inverse'),'500000':s('That is in bps. The cell asks for kbps.','unit-slip')},'How long is one bit?',8),'kbps']}]]},
+ steps:['Bit rate = 1 / bit duration. 1 / 0.001 = 1000 bps.','1 / 0.002 = 500 bps.','One bit lasts 20 / 10 = 2 µs, so the rate is 1 / 0.000002 = 500 000 bps = 500 kbps.'],why:'Find the time of one bit first.'},
+{id:'B-ch2-length-1-3',part:'c',kind:'np-grid',ansFrom:'sol',src:'Book, Ch. 2, P2-19',prompt:'<p>A file holds 2 million bytes. How long does it take to send?</p>',
+ a:{head:['Step','Value'],order:'row',rows:[[h('Bits in the file'),{parts:[n('16000000',0,{'2000000':s('That is in bytes. Each byte has 8 bits.','bytes-vs-bits')},'How many bits are in one byte?',11),'bits']}],[h('Time at 56 kbps'),{parts:[n('286',1,{'35.7':s('That divides the bytes. Use bits.','bytes-vs-bits')},'Bits divided by 56 000?',7),'s']}],[h('Time at 1 Mbps'),{parts:[n('16',0,{'2':s('That divides the bytes. Use bits.','bytes-vs-bits')},'Bits divided by 1 000 000?',7),'s']}]]},
+ steps:['2 000 000 × 8 = 16 000 000 bits.','16 000 000 / 56 000 = 286 s, almost 5 minutes.','16 000 000 / 1 000 000 = 16 s.'],why:'Bytes to bits first, then divide by the rate.'},
+{id:'B-ch2-length-1-4',part:'d',kind:'np-grid',ansFrom:'sol',src:'Book, Ch. 2, P2-17',prompt:'<p>Two wavelength questions.</p>',
+ a:{head:['Question','Answer'],chain:false,rows:[['A signal has a wavelength of 1 µm in air. How far does its front travel in 1000 periods?',{parts:[n('1',0,{'1000':s('That is in micrometres. The cell asks for millimetres.','unit-slip')},'One wavelength per period, 1000 times?',6),'mm']}],['What is the wavelength of a 50 MHz wave in the cable?',{parts:[n('4',0,{'0.25':s('That divides the frequency by the speed.','wavelength-formula'),'6':s('That uses the speed in air. The cable is slower.','wavelength-formula')},'Speed divided by frequency?',6),'m']}]]},
+ steps:['In each period the front moves one wavelength ahead: 1000 × 1 µm = 1000 µm = 1 mm.','λ = 2 × 10⁸ / 50 × 10⁶ = 4 m.'],why:'One period, one wavelength.'}
+);

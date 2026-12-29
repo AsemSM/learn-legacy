@@ -1,0 +1,14 @@
+{
+ "id": "ch4:P4-2",
+ "num": "P4-2",
+ "section": "s3",
+ "key": true,
+ "keyNote": "Slide 8 worked example",
+ "book": "",
+ "explanation": "Bytes are sent left to right, but each byte goes out **least significant bit first**. So reverse the bits inside every byte: 1A = `00011010` becomes `01011000`, 2B = `00101011` becomes `11010100`, and so on. Answer: **01011000 11010100 00111100 10110010 01111010 11110110**.",
+ "note": "",
+ "src": "Book (Forouzan 6e), Ch. 4, P4-2; see Ch4 slides (261-Ch04-LANs.pdf), slide 8, its worked example",
+ "prompt": "How does the Ethernet address `1A:2B:3C:4D:5E:6F` appear **on the line** in binary?",
+ "kind": "short",
+ "answer": "01011000 11010100 00111100 10110010 01111010 11110110"
+}

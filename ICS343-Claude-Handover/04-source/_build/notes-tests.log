@@ -1,0 +1,28 @@
+=== test_course.py ics343
+note: ('tutor', 'ch4', 3, [491, 392, 488])
+note: ('tutor', 'ch6', 3, [458, 392, 488])
+note: ('calc dispatcher checks', 113)
+ERRORS []
+=== test_migrate.py ics343
+ch3: 225 old slides, 219 map, 6 orphaned, answers carried 34, dropped (check changed) 0
+ch4: 54 old slides, 54 map, 0 orphaned, answers carried 9, dropped (check changed) 0
+ch6: 54 old slides, 54 map, 0 orphaned, answers carried 9, dropped (check changed) 0
+ERRORS []
+=== run_legacy_on_course.py
+  - waiting for fonts to load...
+  - fonts loaded
+  - attempting scroll into view action
+
+=== test_phase2.py
+ERRORS []
+=== test_systems.py
+  capture index.html 390 P6-7
+  capture index.before.html 390 P6-7
+P6-7 390 checked first, wrong, tie, solution, show, reload against before
+ERRORS []
+=== test_tutor_render.py
+ERRORS []
+=== tutor_behaviour/run.py check
+ERRORS []
+=== test_theme.py
+ERRORS []

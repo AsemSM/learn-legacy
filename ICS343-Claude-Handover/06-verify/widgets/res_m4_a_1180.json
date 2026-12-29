@@ -1,0 +1,299 @@
+[
+ {
+  "mod": 4,
+  "slide": 3,
+  "hook": "m4_coll",
+  "vp": 1180,
+  "what": "predict m4coll: right first, wrong then right, wrong twice (4 options)",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 4,
+  "slide": 4,
+  "hook": "m4_tax",
+  "vp": 1180,
+  "what": "3 full rounds of 10 (all right → 10/10, 3 wrong → 7/10, all wrong → 0/10), feedback and score checked, Sort again",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 4,
+  "slide": 8,
+  "hook": "m4_pure",
+  "vp": 1180,
+  "what": "predict m4pq: right first, wrong then right, wrong twice (4 options); figure: 8 frames, reveal marks exactly the 2 survivors (independent overlap check)",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 4,
+  "slide": 9,
+  "hook": "m4_aflow",
+  "vp": 1180,
+  "what": "stepped to last step (7), back to first, reset",
+  "ok": true,
+  "details": "NOTE: highlighted boxes per step: [['K = 0', 'Send the frame'], ['K = 0', 'Send the frame', 'Wait time-out 2 × Tp', 'ACK received?'], ['K = 0', 'Send the frame', 'Wait time-out 2 × Tp', 'ACK received?', 'K = K + 1', 'K > Kmax?'], ['K = 0', 'Send the frame', 'Wait time-out 2 × Tp', 'ACK received?', 'K = K + 1', 'K > Kmax?', 'Choose R: 0 to 2K − 1', 'Wait TB = R × Tp'], ['K = 0', 'Send the frame', 'Wait time-out 2 × Tp', 'ACK received?', 'K = K + 1', 'K > Kmax?', 'Choose R: 0 to 2K − 1', 'Wait TB = R × Tp', 'Send the frame', 'Wait time-out 2 × Tp', 'ACK received?', 'K = K + 1', 'K > Kmax?'], ['K = 0', 'Send the frame', 'Wait time-out 2 × Tp', 'ACK received?', 'K = K + 1', 'K > Kmax?', 'Choose R: 0 to 2K − 1', 'Wait TB = R × Tp', 'Send the frame', 'Wait time-out 2 × Tp', 'ACK received?', 'K = K + 1', 'K > Kmax?', 'Choose R: 0 to 2K − 1', 'Wait TB = R × Tp'], ['K = 0', 'Send the frame', 'Wait time-out 2 × Tp', 'ACK received?', 'K = K + 1', 'K > Kmax?', 'Choose R: 0 to 2K − 1', 'Wait TB = R × Tp', 'Send the frame', 'Wait time-out 2 × Tp', 'ACK received?', 'K = K + 1', 'K > Kmax?', 'Choose R: 0 to 2K − 1', 'Wait TB = R × Tp', 'Send the frame', 'Wait time-out 2 × Tp', 'ACK received?', 'Success']]"
+ },
+ {
+  "mod": 4,
+  "slide": 10,
+  "hook": "m4_backoff",
+  "vp": 1180,
+  "what": "K = 0..15 × 3 units: choices, longest wait and every cell vs independent calc; 25 random picks; invalid/huge/tiny unit; keyboard; typeCheck m4boffq: empty/blank, correct formats ['14', '14 ms', '14ms', '14.0', ' 14 '], 6 wrong answers (hints checked), junk ['abc', '???', '-1', '9999999'], show answer",
+  "ok": true,
+  "details": "NOTE: with an invalid unit the old R cells (8) stay on screen under the error message || NOTE: unit 1e9 → : 7,000,000,000 ms. Picked R = 1, so this station waits 1000000000 ms. || NOTE: unit 0.0001 → 0.001, 0.001, 0.001} ms. Longest wait: 0.001 ms. Picked R = 1, so this station waits 0 ms. || NOTE: also tried: accepted ['14 milliseconds'], rejected ['0.014 s', '7 x 2 = 14', '14,0', 'fourteen']"
+ },
+ {
+  "mod": 4,
+  "slide": 11,
+  "hook": "m4_vulnP",
+  "vp": 1180,
+  "what": "m4vuln: both versions, all 73 slider positions (−1.8…1.8) vs independent collision rule, boundaries ±Tfr and 0, keyboard",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 4,
+  "slide": 12,
+  "hook": "m4_cfq",
+  "vp": 1180,
+  "what": "typeCheck m4cfq: empty/blank, correct formats ['8', '8 ms', '8ms', '8.0', '8 milliseconds'], 5 wrong answers (hints checked), junk ['abc', '???', '-1', '9999999'], show answer",
+  "ok": true,
+  "details": "NOTE: also tried: accepted [], rejected ['0.008 s', '0.008', '8000 µs', '8e-3 s', '2 x 4 = 8']"
+ },
+ {
+  "mod": 4,
+  "slide": 13,
+  "hook": "m4_slot",
+  "vp": 1180,
+  "what": "predict m4sq: right first, wrong then right, wrong twice (4 options); figure reveal marks 4 survivors",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 4,
+  "slide": 14,
+  "hook": "m4_vulnS",
+  "vp": 1180,
+  "what": "m4vuln2: both versions, all 73 slider positions (−1.8…1.8) vs independent collision rule, boundaries ±Tfr and 0, keyboard",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 4,
+  "slide": 15,
+  "hook": "m4_d1",
+  "vp": 1180,
+  "what": "typeCheck m4d1: empty/blank, correct formats ['2, 1', '2 1', '2,1', '2 ms, 1 ms', '2ms,1ms', 'pure 2, slotted 1', '2; 1', '2 / 1'], 8 wrong answers (hints checked), junk ['abc', '???', '-1', '9999999'], show answer",
+  "ok": true,
+  "details": "NOTE: also tried: accepted ['2 and 1', '2.0, 1.0', 'pure = 2 ms and slotted = 1 ms', '2 ms 1 ms', '2ms/1ms'], rejected ['2-1', '0.002, 0.001']"
+ },
+ {
+  "mod": 4,
+  "slide": 17,
+  "hook": "m4_curve",
+  "vp": 1180,
+  "what": "all 81 slider positions G=0…4: both S values and per-1000 counts vs independent formula; 4 jump buttons; peaks; keyboard",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 4,
+  "slide": 18,
+  "hook": "m4_alab",
+  "vp": 1180,
+  "what": "pure and slotted × 8 loads × 3 runs: formula value, measured ≈ formula, offered ≈ G, drawn frame counts, each drawn frame colour re-derived from overlaps, slot alignment",
+  "ok": true,
+  "details": "NOTE: largest |measured − formula| over 48 runs: 0.017"
+ },
+ {
+  "mod": 4,
+  "slide": 19,
+  "hook": "m4_thq",
+  "vp": 1180,
+  "what": "typeCheck m4thq: empty/blank, correct formats ['0.037', '.037', '0.0366', '0.03663', ' 0.037 '], 6 wrong answers (hints checked), junk ['abc', '???', '-1', '9999999'], show answer",
+  "ok": true,
+  "details": "NOTE: also tried: accepted ['0.0370', '3.7e-2', 'S = 0.037'], rejected ['3.7%', '0.036', '0.038', '0,037', '2 x e^-4 = 0.037']"
+ },
+ {
+  "mod": 4,
+  "slide": 20,
+  "hook": "m4_d2",
+  "vp": 1180,
+  "what": "predict m4d2: right first, wrong then right, wrong twice (4 options)",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 4,
+  "slide": 21,
+  "hook": "m4_slq",
+  "vp": 1180,
+  "what": "typeCheck m4slq: empty/blank, correct formats ['0.271', '.271', '0.2707', '0.27067'], 6 wrong answers (hints checked), junk ['abc', '???', '-1', '9999999'], show answer",
+  "ok": true,
+  "details": "NOTE: also tried: accepted ['0.2710', 'S = 0.271'], rejected ['27.1%', '0.270', '0.272']"
+ },
+ {
+  "mod": 4,
+  "slide": 22,
+  "hook": "m4_d3",
+  "vp": 1180,
+  "what": "typeCheck m4d3: empty/blank, correct formats ['1840, 3680', '1839, 3679', '1840 3680', '1840,3680', '1,840, 3,680', '1839.4, 3678.8', '1840 frames/s, 3680 frames/s', '1839, 3680'], 7 wrong answers (hints checked), junk ['abc', '???', '-1', '9999999'], show answer",
+  "ok": true,
+  "details": "NOTE: also tried: accepted ['1840 and 3680', '1840/3680', '1840; 3680', '1.84e3, 3.68e3', 'pure 1840 slotted 3680', '1,840,3,680'], rejected ['1838, 3678', '1840-3680']"
+ },
+ {
+  "mod": 4,
+  "slide": 25,
+  "hook": "m4_cs",
+  "vp": 1180,
+  "what": "predict m4cs: right first, wrong then right, wrong twice (2 options)",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 4,
+  "slide": 26,
+  "hook": "m4_why",
+  "vp": 1180,
+  "what": "stepped to last step (4), back to first, reset",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 4,
+  "slide": 27,
+  "hook": "m4_sense",
+  "vp": 1180,
+  "what": "all 61 slider positions: which of B (0.25), C (0.6), D (1.0) hear busy vs independent rule, text; keyboard",
+  "ok": true,
+  "details": "NOTE: wording at t=0: A's first bit has covered 0% of the cable. B and C and D still sense idle: if either starts now, it collides with A."
+ },
+ {
+  "mod": 4,
+  "slide": 28,
+  "hook": "m4_d4",
+  "vp": 1180,
+  "what": "typeCheck m4d4: empty/blank, correct formats ['5, 10, 15', '5 10 15', '5,10,15', '5 µs, 10 µs, 15 µs', '5; 10; 15', '5.0, 10.0, 15.0'], 6 wrong answers (hints checked), junk ['abc', '???', '-1', '9999999'], show answer",
+  "ok": true,
+  "details": "NOTE: also tried: accepted ['a=5 b=10 c=15', 'a. 5 b. 10 c. 15', '5us 10us 15us', '5/10/15', 'a) 5, b) 10, c) 15'], rejected ['5-10-15']"
+ },
+ {
+  "mod": 4,
+  "slide": 32,
+  "hook": "m4_race",
+  "vp": 1180,
+  "what": "n = 2..5 × p = 0.1/0.3/0.5/0.9: 4 single runs each (1-persistent always collides with all n, nonpersistent verdict re-derived from drawn ticks), 2000-run stats vs closed-form theory",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 4,
+  "slide": 33,
+  "hook": "m4_pp",
+  "vp": 1180,
+  "what": "predict m4pp: right first, wrong then right, wrong twice (4 options)",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 4,
+  "slide": 34,
+  "hook": "m4_tput",
+  "vp": 1180,
+  "what": "predict m4tput: right first, wrong then right, wrong twice (4 options); chart revealed; both views toggled; ALOHA values vs formula",
+  "ok": true,
+  "details": "NOTE: G=9 view labels: Pure ALOHA ≈ 0 Slotted ALOHA ≈ 0 1-persistent CSMA ≈ 0 0.5-persistent CSMA ≈ 0.05 0.1-persistent CSMA ≈ 0.67 Nonpersistent CSMA ≈ 0.9 0.01-persistent CSMA ≈ 0.99"
+ },
+ {
+  "mod": 4,
+  "slide": 37,
+  "hook": "m4_first",
+  "vp": 1180,
+  "what": "stepped to last step (4), back to first, reset",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 4,
+  "slide": 38,
+  "hook": "m4_abort",
+  "vp": 1180,
+  "what": "toggled with/without CD and back; times 15/25/40/85 µs re-derived",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 4,
+  "slide": 40,
+  "hook": "m4_snake",
+  "vp": 1180,
+  "what": "3 rates × 2 frames × 7 cable lengths: bits/m, bit length, Lb, snake length, a and verdict vs independent calc; label clipping; keyboard; typeCheck m4snq: empty/blank, correct formats ['250', '250 bits', '250bits', '250.0'], 5 wrong answers (hints checked), junk ['abc', '???', '-1', '9999999'], show answer",
+  "ok": false,
+  "details": "value label runs past the right edge of the picture and is cut off, e.g. R=1e9 F=12144 L=5000: ['10,000 m ends at 663 > 640']"
+ },
+ {
+  "mod": 4,
+  "slide": 41,
+  "hook": "m4_mfq",
+  "vp": 1180,
+  "what": "typeCheck m4mfq: empty/blank, correct formats ['200', '200 bits', '200bits', '200.0'], 5 wrong answers (hints checked), junk ['abc', '???', '-1', '9999999'], show answer",
+  "ok": true,
+  "details": "NOTE: also tried: accepted ['200 b', '2e2'], rejected ['25 bytes', '0.2 kb']"
+ },
+ {
+  "mod": 4,
+  "slide": 42,
+  "hook": "m4_lab",
+  "vp": 1180,
+  "what": "D7 with right/wrong/no predictions, 5 presets, 40 slider settings incl. boundaries (tB=Tp, tB=Tp+Tfr, Tfr=2Tp, min/max) with random predictions (14 colliding): truths, score, ✓/✗ lines, every number in the verdict, rule check, SVG labels vs independent model; CD on/off; New call; keyboard",
+  "ok": true,
+  "details": "NOTE: before Reveal, the \"Collision detection On/Off\" buttons change nothing visible (frames are drawn full length either way until Reveal)"
+ },
+ {
+  "mod": 4,
+  "slide": 43,
+  "hook": "m4_d5",
+  "vp": 1180,
+  "what": "predict m4d5a: right first, wrong then right, wrong twice (2 options); typeCheck m4d5b: empty/blank, correct formats ['5120, 51200, 512000', '5120 51200 512000', '5,120, 51,200, 512,000', '5120,51200,512000', '5120 bits, 51200 bits, 512000 bits'], 5 wrong answers (hints checked), junk ['abc', '???', '-1', '9999999'], show answer",
+  "ok": true,
+  "details": "NOTE: also tried: accepted ['5120; 51200; 512000', '5120/51200/512000', '5.12e3, 5.12e4, 5.12e5', '5120, 51,200, 512,000', '5120 and 51200 and 512000'], rejected ['5,120,51,200,512,000']"
+ },
+ {
+  "mod": 4,
+  "slide": 44,
+  "hook": "m4_cdflow",
+  "vp": 1180,
+  "what": "stepped to last step (7), back to first, reset",
+  "ok": true,
+  "details": "NOTE: highlighted boxes per step: [['K = 0', 'Apply persistence method'], ['K = 0', 'Apply persistence method', 'Transmit and receive', 'Done or collision?'], ['K = 0', 'Apply persistence method', 'Transmit and receive', 'Done or collision?', 'Collision detected?', 'Send jam, K = K + 1'], ['K = 0', 'Apply persistence method', 'Transmit and receive', 'Done or collision?', 'Collision detected?', 'Send jam, K = K + 1', 'K < 15?', 'Choose R: 0 to 2K − 1', 'Wait TB = R × Tfr'], ['K = 0', 'Apply persistence method', 'Transmit and receive', 'Done or collision?', 'Collision detected?', 'Send jam, K = K + 1', 'K < 15?', 'Choose R: 0 to 2K − 1', 'Wait TB = R × Tfr', 'Apply persistence method', 'Transmit and receive', 'Done or collision?', 'Collision detected?', 'Send jam, K = K + 1'], ['K = 0', 'Apply persistence method', 'Transmit and receive', 'Done or collision?', 'Collision detected?', 'Send jam, K = K + 1', 'K < 15?', 'Choose R: 0 to 2K − 1', 'Wait TB = R × Tfr', 'Apply persistence method', 'Transmit and receive', 'Done or collision?', 'Collision detected?', 'Send jam, K = K + 1', 'K < 15?', 'Choose R: 0 to 2K − 1', 'Wait TB = R × Tfr'], ['K = 0', 'Apply persistence method', 'Transmit and receive', 'Done or collision?', 'Collision detected?', 'Send jam, K = K + 1', 'K < 15?', 'Choose R: 0 to 2K − 1', 'Wait TB = R × Tfr', 'Apply persistence method', 'Transmit and receive', 'Done or collision?', 'Collision detected?', 'Send jam, K = K + 1', 'K < 15?', 'Choose R: 0 to 2K − 1', 'Wait TB = R × Tfr', 'Apply persistence method', 'Transmit and receive', 'Done or collision?', 'Collision detected?', 'Success']]"
+ },
+ {
+  "mod": 4,
+  "slide": 45,
+  "hook": "m4_en",
+  "vp": 1180,
+  "what": "predict m4en: right first, wrong then right, wrong twice (4 options)",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 4,
+  "slide": 46,
+  "hook": "m4_d6",
+  "vp": 1180,
+  "what": "predict m4d6a: right first, wrong then right, wrong twice (3 options); predict m4d6b: right first, wrong then right, wrong twice (2 options)",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 4,
+  "slide": 47,
+  "hook": "m4_d7",
+  "vp": 1180,
+  "what": "predict m4d7a: right first, wrong then right, wrong twice (2 options); predict m4d7b: right first, wrong then right, wrong twice (2 options); predict m4d7c: right first, wrong then right, wrong twice (2 options)",
+  "ok": true,
+  "details": ""
+ }
+]

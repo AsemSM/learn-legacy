@@ -1,0 +1,22 @@
+const bcrypt = require("bcryptjs");
+const crypto = require("crypto");
+const L = (...a) => console.log(...a);
+for (let c = 0; c < 3; c++) L("Hash:", bcrypt.hashSync("opensesame", 10));
+const h = bcrypt.hashSync("opensesame", 10);
+L("len", h.length, "prefix", h.slice(0, 7), "salt", h.slice(7, 29), "digest", h.slice(29), h.slice(29).length);
+L("compare same", bcrypt.compareSync("opensesame", h));
+L("compare OpenSesame", bcrypt.compareSync("OpenSesame", h));
+L("qwerty vs Qwerty", bcrypt.compareSync("Qwerty", bcrypt.hashSync("qwerty", 10)));
+L("book hash compare opensesame", bcrypt.compareSync("opensesame", "$2a$10$33M.4Zn7R7k3jHOISHxCe.yUqI4vl9mv4/oeiLuhHDQZcfySVg6wC"));
+L("hash==hash of same pw?", bcrypt.hashSync("a", 10) === bcrypt.hashSync("a", 10));
+L("wrong arg order compareSync(hash,pw)", (() => { try { return bcrypt.compareSync(h, "opensesame"); } catch (e) { return "THROWS " + e.message; } })());
+L("long pw 1 char vs 100 chars length", bcrypt.hashSync("a", 10).length, bcrypt.hashSync("x".repeat(100), 10).length);
+L("72-byte limit: ", bcrypt.compareSync("x".repeat(72) + "DIFFERENT", bcrypt.hashSync("x".repeat(72) + "abc", 10)));
+L("getRounds", bcrypt.getRounds(h), "getSalt", bcrypt.getSalt(h));
+for (const c of [4, 8, 10, 12]) { const t = Date.now(); bcrypt.hashSync("opensesame", c); L("cost", c, "ms", Date.now() - t); }
+L("hashSync no rounds ->", (() => { const x = bcrypt.hashSync("a"); return x.slice(0, 7); })());
+L("md5 password", crypto.createHash("md5").update("password").digest("hex"));
+L("md5 Password", crypto.createHash("md5").update("Password").digest("hex"));
+L("md5 long", crypto.createHash("md5").update("a much longer password here").digest("hex").length);
+L("sha1 len", crypto.createHash("sha1").update("password").digest("hex").length);
+L("hash async returns", bcrypt.hash("a", 4) instanceof Promise);

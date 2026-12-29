@@ -1,0 +1,342 @@
+{
+ "chapter": "ch13",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 316 · Chapter 13|Observer: one change, every view updated|",
+   "s": 0,
+   "t": "SWE 316 · Chapter 13",
+   "h": "Observer: one change, every view updated",
+   "q": ""
+  },
+  {
+   "id": "journey",
+   "fp": "0|The whole pattern as one story|PollData tells its views|",
+   "s": 0,
+   "t": "The whole pattern as one story",
+   "h": "PollData tells its views",
+   "q": ""
+  },
+  {
+   "id": "final-use",
+   "fp": "0|The whole pattern as one story|The final product, in use|",
+   "s": 0,
+   "t": "The whole pattern as one story",
+   "h": "The final product, in use",
+   "q": ""
+  },
+  {
+   "id": "first-attempt",
+   "fp": "1|The problem|First attempt: PollData calls each view|",
+   "s": 1,
+   "t": "The problem",
+   "h": "First attempt: PollData calls each view",
+   "q": ""
+  },
+  {
+   "id": "change-request",
+   "fp": "1|The problem|A change request: a new view|",
+   "s": 1,
+   "t": "The problem",
+   "h": "A change request: a new view",
+   "q": ""
+  },
+  {
+   "id": "what-went-wrong",
+   "fp": "1|The problem|What went wrong, and three principles|",
+   "s": 1,
+   "t": "The problem",
+   "h": "What went wrong, and three principles",
+   "q": ""
+  },
+  {
+   "id": "timer-attempt",
+   "fp": "1|The problem|Second attempt: the app refreshes on a timer|",
+   "s": 1,
+   "t": "The problem",
+   "h": "Second attempt: the app refreshes on a timer",
+   "q": ""
+  },
+  {
+   "id": "timer-waste",
+   "fp": "1|The problem|Better, but wasteful: polling|",
+   "s": 1,
+   "t": "The problem",
+   "h": "Better, but wasteful: polling",
+   "q": ""
+  },
+  {
+   "id": "check-polling",
+   "fp": "1|Check · The problem|The main issue with a timer|One solution is to put a timer in the observer that checks the subject every 500 milliseconds to see if it changed. What is the main issue? Choose the correct answer.",
+   "s": 1,
+   "t": "Check · The problem",
+   "h": "The main issue with a timer",
+   "q": "One solution is to put a timer in the observer that checks the subject every 500 milliseconds to see if it changed. What is the main issue? Choose the correct answer."
+  },
+  {
+   "id": "new-design",
+   "fp": "2|Views subscribe|The new design: views subscribe|",
+   "s": 2,
+   "t": "Views subscribe",
+   "h": "The new design: views subscribe",
+   "q": ""
+  },
+  {
+   "id": "subject-code",
+   "fp": "2|Views subscribe|The Subject and the Observer|",
+   "s": 2,
+   "t": "Views subscribe",
+   "h": "The Subject and the Observer",
+   "q": ""
+  },
+  {
+   "id": "concrete-code",
+   "fp": "2|Views subscribe|The concrete subject and a concrete observer|",
+   "s": 2,
+   "t": "Views subscribe",
+   "h": "The concrete subject and a concrete observer",
+   "q": ""
+  },
+  {
+   "id": "client-wires",
+   "fp": "2|Views subscribe|The client wires it up|",
+   "s": 2,
+   "t": "Views subscribe",
+   "h": "The client wires it up",
+   "q": ""
+  },
+  {
+   "id": "payoff",
+   "fp": "2|Views subscribe|Payoff: adding a new view|",
+   "s": 2,
+   "t": "Views subscribe",
+   "h": "Payoff: adding a new view",
+   "q": ""
+  },
+  {
+   "id": "check-attach",
+   "fp": "2|Check · Views subscribe|Who calls attach?|In the Observer class diagram (Subject with Attach, Detach, Notify; Observer with Update; ConcreteSubject; ConcreteObserver), which class is responsible for calling the Attach and Detach methods?",
+   "s": 2,
+   "t": "Check · Views subscribe",
+   "h": "Who calls attach?",
+   "q": "In the Observer class diagram (Subject with Attach, Detach, Notify; Observer with Update; ConcreteSubject; ConcreteObserver), which class is responsible for calling the Attach and Detach methods?"
+  },
+  {
+   "id": "intent",
+   "fp": "3|The pattern|The intent, word for word|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "The intent, word for word",
+   "q": ""
+  },
+  {
+   "id": "applicability",
+   "fp": "3|The pattern|When to use it|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "When to use it",
+   "q": ""
+  },
+  {
+   "id": "structure",
+   "fp": "3|The pattern|Structure and participants|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "Structure and participants",
+   "q": ""
+  },
+  {
+   "id": "collaborations",
+   "fp": "3|The pattern|Collaborations: notify, then pull|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "Collaborations: notify, then pull",
+   "q": ""
+  },
+  {
+   "id": "consequences",
+   "fp": "3|The pattern|Benefits and liabilities|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "Benefits and liabilities",
+   "q": ""
+  },
+  {
+   "id": "check-notify",
+   "fp": "3|Check · The pattern|When does Notify run?|When should the Notify() method be invoked?",
+   "s": 3,
+   "t": "Check · The pattern",
+   "h": "When does Notify run?",
+   "q": "When should the Notify() method be invoked?"
+  },
+  {
+   "id": "push-pull",
+   "fp": "4|Design choices|Push or pull?|",
+   "s": 4,
+   "t": "Design choices",
+   "h": "Push or pull?",
+   "q": ""
+  },
+  {
+   "id": "check-push-large",
+   "fp": "4|Check · Design decisions|Push with large data|True or false: [Observer Pattern] The push model is more efficient when the Subject has a large amount of data.",
+   "s": 4,
+   "t": "Check · Design decisions",
+   "h": "Push with large data",
+   "q": "True or false: [Observer Pattern] The push model is more efficient when the Subject has a large amount of data."
+  },
+  {
+   "id": "check-seq-pull",
+   "fp": "4|Check · Design decisions|Push or pull from a sequence diagram|<svg viewBox=\"0 0 560 280\" style=\"max-width:560px;width:100%;font:12.5px var(--f-mono,monospace)\" role=\"img\" aria-label=\"Sequence diagram: aConcreteObserver calls SetState() on aConcreteSubject; the subject calls Notify() on itself, then Update() on aConcreteObserver, which calls GetState() back; then Update() on anotherConcreteObserver, which also calls GetState().\"><rect x=\"10\" y=\"8\" width=\"160\" height=\"30\" rx=\"4\" fill=\"none\" stroke=\"currentColor\"/><text x=\"90\" y=\"28\" text-anchor=\"middle\" fill=\"currentColor\">aConcreteObserver</text><path d=\"M90 38 V270\" stroke=\"currentColor\" stroke-dasharray=\"4 4\" fill=\"none\" opacity=\".6\"/><rect x=\"200\" y=\"8\" width=\"160\" height=\"30\" rx=\"4\" fill=\"none\" stroke=\"currentColor\"/><text x=\"280\" y=\"28\" text-anchor=\"middle\" fill=\"currentColor\">aConcreteSubject</text><path d=\"M280 38 V270\" stroke=\"currentColor\" stroke-dasharray=\"4 4\" fill=\"none\" opacity=\".6\"/><rect x=\"390\" y=\"8\" width=\"160\" height=\"30\" rx=\"4\" fill=\"none\" stroke=\"currentColor\"/><text x=\"470\" y=\"28\" text-anchor=\"middle\" fill=\"currentColor\">anotherConcreteObserver</text><path d=\"M470 38 V270\" stroke=\"currentColor\" stroke-dasharray=\"4 4\" fill=\"none\" opacity=\".6\"/><path d=\"M90 70 H278\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M271 65 L279 70 L271 75\" fill=\"none\" stroke=\"currentColor\"/><text x=\"185.0\" y=\"64\" text-anchor=\"middle\" fill=\"currentColor\">SetState()</text><path d=\"M280 104 h40 v16 h-38\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M288 115 L281 120 L288 125\" fill=\"none\" stroke=\"currentColor\"/><text x=\"328\" y=\"116\" fill=\"currentColor\">Notify()</text><path d=\"M280 144 H92\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M99 139 L91 144 L99 149\" fill=\"none\" stroke=\"currentColor\"/><text x=\"185.0\" y=\"138\" text-anchor=\"middle\" fill=\"currentColor\">Update()</text><path d=\"M90 178 H278\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M271 173 L279 178 L271 183\" fill=\"none\" stroke=\"currentColor\"/><text x=\"185.0\" y=\"172\" text-anchor=\"middle\" fill=\"currentColor\">GetState()</text><path d=\"M280 212 H468\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M461 207 L469 212 L461 217\" fill=\"none\" stroke=\"currentColor\"/><text x=\"375.0\" y=\"206\" text-anchor=\"middle\" fill=\"currentColor\">Update()</text><path d=\"M470 246 H282\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M289 241 L281 246 L289 251\" fill=\"none\" stroke=\"currentColor\"/><text x=\"375.0\" y=\"240\" text-anchor=\"middle\" fill=\"currentColor\">GetState()</text></svg>Which type of notification method have you used?",
+   "s": 4,
+   "t": "Check · Design decisions",
+   "h": "Push or pull from a sequence diagram",
+   "q": "<svg viewBox=\"0 0 560 280\" style=\"max-width:560px;width:100%;font:12.5px var(--f-mono,monospace)\" role=\"img\" aria-label=\"Sequence diagram: aConcreteObserver calls SetState() on aConcreteSubject; the subject calls Notify() on itself, then Update() on aConcreteObserver, which calls GetState() back; then Update() on anotherConcreteObserver, which also calls GetState().\"><rect x=\"10\" y=\"8\" width=\"160\" height=\"30\" rx=\"4\" fill=\"none\" stroke=\"currentColor\"/><text x=\"90\" y=\"28\" text-anchor=\"middle\" fill=\"currentColor\">aConcreteObserver</text><path d=\"M90 38 V270\" stroke=\"currentColor\" stroke-dasharray=\"4 4\" fill=\"none\" opacity=\".6\"/><rect x=\"200\" y=\"8\" width=\"160\" height=\"30\" rx=\"4\" fill=\"none\" stroke=\"currentColor\"/><text x=\"280\" y=\"28\" text-anchor=\"middle\" fill=\"currentColor\">aConcreteSubject</text><path d=\"M280 38 V270\" stroke=\"currentColor\" stroke-dasharray=\"4 4\" fill=\"none\" opacity=\".6\"/><rect x=\"390\" y=\"8\" width=\"160\" height=\"30\" rx=\"4\" fill=\"none\" stroke=\"currentColor\"/><text x=\"470\" y=\"28\" text-anchor=\"middle\" fill=\"currentColor\">anotherConcreteObserver</text><path d=\"M470 38 V270\" stroke=\"currentColor\" stroke-dasharray=\"4 4\" fill=\"none\" opacity=\".6\"/><path d=\"M90 70 H278\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M271 65 L279 70 L271 75\" fill=\"none\" stroke=\"currentColor\"/><text x=\"185.0\" y=\"64\" text-anchor=\"middle\" fill=\"currentColor\">SetState()</text><path d=\"M280 104 h40 v16 h-38\" fill=\"none\" stroke=\"currentColor\"/><path d=\"M288 115 L281 120 L288 125\" fill=\"none\" stroke=\"currentColor\"/><text x=\"328\" y=\"116\" fill=\"currentColor\">Notify()</text><path d=\"M280 144 H92\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M99 139 L91 144 L99 149\" fill=\"none\" stroke=\"currentColor\"/><text x=\"185.0\" y=\"138\" text-anchor=\"middle\" fill=\"currentColor\">Update()</text><path d=\"M90 178 H278\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M271 173 L279 178 L271 183\" fill=\"none\" stroke=\"currentColor\"/><text x=\"185.0\" y=\"172\" text-anchor=\"middle\" fill=\"currentColor\">GetState()</text><path d=\"M280 212 H468\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M461 207 L469 212 L461 217\" fill=\"none\" stroke=\"currentColor\"/><text x=\"375.0\" y=\"206\" text-anchor=\"middle\" fill=\"currentColor\">Update()</text><path d=\"M470 246 H282\" stroke=\"currentColor\" fill=\"none\"/><path d=\"M289 241 L281 246 L289 251\" fill=\"none\" stroke=\"currentColor\"/><text x=\"375.0\" y=\"240\" text-anchor=\"middle\" fill=\"currentColor\">GetState()</text></svg>Which type of notification method have you used?"
+  },
+  {
+   "id": "who-triggers",
+   "fp": "4|Design choices|Who triggers the update?|",
+   "s": 4,
+   "t": "Design choices",
+   "h": "Who triggers the update?",
+   "q": ""
+  },
+  {
+   "id": "pitfalls",
+   "fp": "4|Design choices|Common pitfalls|",
+   "s": 4,
+   "t": "Design choices",
+   "h": "Common pitfalls",
+   "q": ""
+  },
+  {
+   "id": "check-detach",
+   "fp": "4|Check · Design decisions|A view never detaches|A closed view never calls detach. What happens?",
+   "s": 4,
+   "t": "Check · Design decisions",
+   "h": "A view never detaches",
+   "q": "A closed view never calls detach. What happens?"
+  },
+  {
+   "id": "activity",
+   "fp": "5|Wrap-up|Self-test: features, problems, related patterns|",
+   "s": 5,
+   "t": "Wrap-up",
+   "h": "Self-test: features, problems, related patterns",
+   "q": ""
+  },
+  {
+   "id": "srp-subject",
+   "fp": "5|Wrap-up|Which principle does SubjectImpl break?|",
+   "s": 5,
+   "t": "Wrap-up",
+   "h": "Which principle does SubjectImpl break?",
+   "q": ""
+  },
+  {
+   "id": "check-srp",
+   "fp": "5|Check · Wrap-up|The principle SubjectImpl contradicts|A <code>SubjectImpl</code> holds <code>state</code> with <code>getState</code>/<code>setState</code>, and also <code>observers</code> with <code>addObserver</code>, <code>removeObserver</code> and a <code>notifyObservers</code> loop calling <code>o.update(this)</code>. Which principle does it contradict?",
+   "s": 5,
+   "t": "Check · Wrap-up",
+   "h": "The principle SubjectImpl contradicts",
+   "q": "A <code>SubjectImpl</code> holds <code>state</code> with <code>getState</code>/<code>setState</code>, and also <code>observers</code> with <code>addObserver</code>, <code>removeObserver</code> and a <code>notifyObservers</code> loop calling <code>o.update(this)</code>. Which principle does it contradict?"
+  },
+  {
+   "id": "story-recap",
+   "fp": "6|Review|Explain Observer, then check the chain|",
+   "s": 6,
+   "t": "Review",
+   "h": "Explain Observer, then check the chain",
+   "q": ""
+  },
+  {
+   "id": "summary",
+   "fp": "6|Review|Summary on one screen|",
+   "s": 6,
+   "t": "Review",
+   "h": "Summary on one screen",
+   "q": ""
+  },
+  {
+   "id": "concept-index",
+   "fp": "6|Review|Where each idea is explained|",
+   "s": 6,
+   "t": "Review",
+   "h": "Where each idea is explained",
+   "q": ""
+  },
+  {
+   "id": "check-mixed-b",
+   "fp": "6|Check · Mixed review|Predict the output|<pre class=\"code\">poll.attach(bars);\npoll.attach(new AlertView(poll));\npoll.setVotes(20, 30, 50);</pre>What is printed? (BarChartView and AlertView as in the chapter.)",
+   "s": 6,
+   "t": "Check · Mixed review",
+   "h": "Predict the output",
+   "q": "<pre class=\"code\">poll.attach(bars);\npoll.attach(new AlertView(poll));\npoll.setVotes(20, 30, 50);</pre>What is printed? (BarChartView and AlertView as in the chapter.)"
+  },
+  {
+   "id": "finish",
+   "fp": "6|Finish||",
+   "s": 6,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-14"
+  },
+  {
+   "id": "check-new-view",
+   "fp": "2|Check · Views subscribe|Which classes change?|You add a new observer (a LogView) to the poll system. Which classes are added or modified?",
+   "s": 2,
+   "t": "Check · Views subscribe",
+   "h": "Which classes change?",
+   "q": "You add a new observer (a LogView) to the poll system. Which classes are added or modified?",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-runtime",
+   "fp": "3|Check · The pattern|True or false|True or false: [Observer] One advantage of the Observer pattern is that observers can be added or removed at runtime.",
+   "s": 3,
+   "t": "Check · The pattern",
+   "h": "True or false",
+   "q": "True or false: [Observer] One advantage of the Observer pattern is that observers can be added or removed at runtime.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-mixed-a",
+   "fp": "6|Check · Mixed review|One swapped word|Which statement about the poll design is true?",
+   "s": 6,
+   "t": "Check · Mixed review",
+   "h": "One swapped word",
+   "q": "Which statement about the poll design is true?",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-practice-1a",
+   "fp": "6|Check · Mixed review|True or false|[Observer Pattern] The subject must know the concrete class of each observer in order to notify it.",
+   "s": 6,
+   "t": "Check · Mixed review",
+   "h": "True or false",
+   "q": "[Observer Pattern] The subject must know the concrete class of each observer in order to notify it.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-practice-2f",
+   "fp": "6|Check · Mixed review|Subject and observers|In the Observer pattern, the relationship between the subject and its observers is:",
+   "s": 6,
+   "t": "Check · Mixed review",
+   "h": "Subject and observers",
+   "q": "In the Observer pattern, the relationship between the subject and its observers is:",
+   "retired": "2026-12-15"
+  }
+ ]
+}

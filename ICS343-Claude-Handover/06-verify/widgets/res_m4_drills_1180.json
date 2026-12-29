@@ -1,0 +1,20 @@
+[
+ {
+  "mod": 4,
+  "slide": 23,
+  "hook": "m4_dra",
+  "vp": 1180,
+  "what": "70 fresh problems (61 distinct) by type {'vuln': 23, 'thru': 23, 'max': 13, 'boff': 11}, each solved independently from the on-screen text: wrong answers rejected with hints, correct accepted (button and Enter), alternative formats, shown working re-checked",
+  "ok": true,
+  "details": "NOTE: clicking Check with every box empty prints \"Not quite.\" plus the complete worked solution (seen on every problem tried)"
+ },
+ {
+  "mod": 4,
+  "slide": 48,
+  "hook": "m4_drc",
+  "vp": 1180,
+  "what": "70 fresh problems (57 distinct) by type {'fmin': 12, 'detect': 6, 'who': 19, 'scale': 12, 'may': 9, 'follow': 12}, each solved independently from the on-screen text: wrong answers rejected with hints, correct accepted (button and Enter), alternative formats, shown working re-checked",
+  "ok": true,
+  "details": "NOTE: clicking Check with every box empty prints \"Not quite.\" plus the complete worked solution (seen on every problem tried)"
+ }
+]

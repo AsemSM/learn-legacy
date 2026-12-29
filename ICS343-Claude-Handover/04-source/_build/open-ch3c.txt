@@ -1,0 +1,1877 @@
+=== Slide 1 (ch3c-start) ===
+ICS 343, Chapter 3C
+Sharing the channel
+
+Frames are cut correctly now, and a damaged one is noticed. All of that assumed one sender at one end of the wire and one receiver at the other.
+
+Put twenty phones in one room. They share the same air. If two of them send at the same moment, the signals mix and neither message can be read.
+
+This chapter is about one question: when many stations share one channel, who may send, and when?
+
+People solved it in three ways. They let the stations compete, they made them take turns, or they split the channel so that nobody meets.
+
+Remember
+One channel, many stations. Compete, take turns, or split it.
+
+=== Slide 2 (ch3c-shared-room) ===
+Send when you like
+Notes
+Mark for review
+The rules of a meeting
+Start
+Send when you like
+Listen first
+Ask first
+A channel of your own
+
+A shared link works like a meeting. Everyone may speak, but two people must not speak at once. On a link, two signals at the same time are a collision: both frames are destroyed. Everything that sends on the link, a computer or a phone, is called a station.
+
+The rules that prevent this are called multiple-access protocols, and they live in the MAC half of the data-link layer.
+
+In the first family, random access, each station decides alone when to send. Collisions happen and have to be repaired. In the second, controlled access, a station sends only after it got permission. In the third, channelization, each station has a part of the channel for itself.
+
+Only in the first family can frames collide, and most of this chapter is about making that rare.
+
+Sharing one channel
+Random access
+each decides alone
+ALOHA
+CSMA
+CSMA/CD
+CSMA/CA
+Controlled access
+permission first
+Reservation
+Polling
+Token passing
+Channelization
+a part for each
+FDMA
+TDMA
+CDMA
+
+Remember
+Random access competes, controlled access asks first, channelization splits the channel.
+
+=== Slide 3 (ch3c-pure-aloha) ===
+Send when you like
+Notes
+Mark for review
+Just send, and see what happens
+
+In 1970 the University of Hawaii had to connect its islands by radio. Its first protocol, ALOHA, has the simplest rule possible: a station that has a frame sends it at once.
+
+The figure shows four stations sharing one radio channel, with two frames each. Look straight up and down: where two bars stand above each other in time, the frames overlap. Even one shared bit is enough to destroy both. Of eight frames, two get through.
+
+A station cannot see the collision. It waits for an acknowledgment from the receiver. If none arrives, it assumes the frame was lost and sends it again.
+
+This first version is called pure ALOHA. Two questions are open: when exactly to send again, and how bad this really is.
+
+Station 1
+Station 2
+Station 3
+Station 4
+ok
+ok
+time
+
+Remember
+Pure ALOHA: send at any time. Any overlap, even one bit, destroys both frames.
+[Figure labels: Station 1 Station 2 Station 3 Station 4 ok ok time]
+
+=== Slide 4 (ch3c-backoff) ===
+Send when you like
+Notes
+Mark for review
+Do not come back at the same time
+
+Two frames have just collided. Both stations wait for an ACK. It can take a trip to the farthest station and back, so they wait 2 × Tp, twice the propagation delay between the two most distant stations. With 600 km and signals at 3 × 10^8 m/s, Tp is 2 ms.
+
+Nothing arrives. If both now send again at once, they collide again, forever. So each waits an extra random time, the backoff time TB. Let K count the failed attempts. The station picks a random whole number R from 0 to 2^K − 1 and waits
+
+TB = R × Tp
+
+After the second failure, R is 0, 1, 2 or 3, so the wait is 0, 2, 4 or 6 ms. Each failure doubles the choices, so two stations rarely pick the same one twice. After 15 attempts a station gives up.
+
+After failure 1, K = 1: R from 0 to 1
+R = 0
+0 ms
+R = 1
+2 ms
+After failure 2, K = 2: R from 0 to 3
+R = 0
+0 ms
+R = 1
+2 ms
+R = 2
+4 ms
+R = 3
+6 ms
+After failure 3, K = 3: R from 0 to 7
+R = 0
+0 ms
+R = 1
+2 ms
+R = 2
+4 ms
+R = 3
+6 ms
+R = 4
+8 ms
+R = 5
+10 ms
+R = 6
+12 ms
+R = 7
+14 ms
+
+Remember
+After failure K: R random from 0 to 2^K − 1, wait R × Tp. At most 15 attempts.
+
+=== Slide 5 (ch3c-danger-time) ===
+Send when you like
+Notes
+Mark for review
+How long is a frame in danger?
+
+Station B sends a frame at time t. The frame has 200 bits and the channel carries 200 kbps, so sending it takes 200 / 200,000 s = 1 ms. This is the frame time, Tfr, the transmission delay of one frame.
+
+Whose frame can destroy it? Anyone who starts while B is sending: C hits its end. But also somebody who started up to 1 ms earlier: A is still on the air when B begins, and hits its start.
+
+So no other station may start in the 1 ms before B, nor in the 1 ms during B. This stretch is the vulnerable time: in pure ALOHA it is two frame times.
+
+vulnerable time = 2 × Tfr = 2 ms
+
+t − Tfr
+t
+t + Tfr
+A
+our frame B
+C
+vulnerable time = 2 × Tfr
+
+Remember
+Pure ALOHA: a frame is in danger for one frame time before its start and one during it.
+[Figure labels: t − Tfr t t + Tfr A our frame B C vulnerable time = 2 × Tfr]
+
+=== Slide 6 (ch3c-slotted) ===
+Send when you like
+Notes
+Mark for review
+Start on the beat
+
+Half of the danger comes from frames that started a little earlier and are still running. If everybody started only at fixed moments, there would be no "a little earlier".
+
+So cut time into slots, each one Tfr long, and let a station start only at the beginning of a slot. A station that gets a frame in the middle waits for the next slot. This is slotted ALOHA.
+
+A frame from the slot before is finished when ours begins. It can only be hit by a frame that starts in the same slot. The vulnerable time is cut in half:
+
+vulnerable time = Tfr
+
+Collisions have not gone away. In the figure slots 2 and 3 are lost, because two stations picked each of them.
+
+slot 1
+slot 2
+slot 3
+slot 4
+slot 5
+slot 6
+Station 1
+Station 2
+Station 3
+Station 4
+ok
+ok
+ok
+ok
+time
+
+Remember
+Slotted ALOHA: start only at a slot. Vulnerable time Tfr, half of pure ALOHA.
+[Figure labels: slot 1 slot 2 slot 3 slot 4 slot 5 slot 6 Station 1 Station 2 Station 3 Station 4 ok ok ok ok time]
+
+=== Slide 7 (ch3c-check-danger) ===
+Quick check 1 of 6, Send when you like
+Notes
+
+Frames last 2 ms in a pure ALOHA network. One station starts sending at 10 ms. Which other start destroys its frame?
+
+A
+A start at 7 ms
+B
+A start at 13 ms
+C
+A start at 8.5 ms
+D
+A start at 12.5 ms
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 8 (ch3c-load) ===
+Send when you like
+Notes
+Mark for review
+More frames, less traffic
+
+How much of the channel does useful work? Measure in frame times. Let G be the average number of frames that all stations together start in one frame time, the load. Let S be the average number that get through in one frame time, the throughput.
+
+Few frames: the channel is mostly empty. Many frames: they destroy each other. In between there is a best load.
+
+A frame survives only if nobody else starts in its vulnerable time. That chance is e^−G for one frame time (e is 2.718) and e^−2G for two. Load times chance gives what gets through:
+
+pure: S = G × e^−2G   slotted: S = G × e^−G
+
+At its best, pure ALOHA reaches 0.184, at G = ½. Slotted ALOHA reaches 0.368, at G = 1. More than 60% of the time is lost even then. Try other loads in the figure.
+
+G =
+¼
+½
+1
+2
+0.0
+0.1
+0.2
+0.3
+0.4
+0
+1
+2
+3
+G, frames started per frame time
+S, frames that get through per frame time
+slotted
+pure
+G = ½	S	 Frames through in 1000 frame times
+Pure, dashed	0.184	184
+Slotted, solid	0.303	303
+
+Remember
+Pure: at most 18.4% at G = ½. Slotted: at most 36.8% at G = 1.
+[Figure labels: 0.0 0.1 0.2 0.3 0.4 0 1 2 3 G, frames started per frame time S, frames that get through per frame time slotted pure]
+
+=== Slide 9 (ch3c-aloha-work) ===
+Send when you like
+Notes
+Mark for review
+How many frames get through, on paper
+
+Frame time
+
+Frames of 200 bits on a channel of 200 kbps. All stations together start 500 frames per second. First the frame time: Tfr = 200 / 200,000 s = 1 ms. So one second holds 1000 frame times.
+
+Load
+
+500 frames spread over 1000 frame times: G = 500 / 1000 = ½.
+
+Throughput
+
+Pure ALOHA: S = ½ × e^−1 = 0.184. Slotted: S = ½ × e^−½ = 0.303. These are frames per frame time.
+
+Back to seconds
+
+One second has 1000 frame times, so 0.184 × 1000 = 184 frames per second survive in pure ALOHA, and 303 in slotted. Multiply by the 1000 frame times, not by the 500 frames. The course table prints 500 × 0.184 = 92 here, which counts the 500 twice: they are already inside S through G. If an answer list offers 92 but not 184, it follows that table.
+
+The best case
+
+If a question asks for the most frames possible, use 0.184 or 0.368 directly. At 10 Mbps with 1000-bit frames a second has 10,000 frame times: 1840 or 3680 frames.
+
+Step through
+	1000 frames/s	500 frames/s	250 frames/s
+Frame times per second	1000	1000	1000
+Load G	1	½	¼
+Pure: S	0.135	0.184	0.152
+Pure: survive per second	135	184	152
+Slotted: S	0.368	0.303	0.195
+Slotted: survive per second	368	303	195
+
+Remember
+Tfr, then G, then S, then S × (frame times per second).
+
+=== Slide 10 (ch3c-check-load) ===
+Quick check 2 of 6, Send when you like
+Notes
+
+A slotted ALOHA network sends 500-bit frames at 1 Mbps. All stations together start 2000 frames per second. About how many get through each second? (e^−1 = 0.368)
+
+A
+368
+B
+270
+C
+1000
+D
+736
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 11 (ch3c-practice-s1) ===
+Practice, Send when you like
+Notes
+Mark for review
+Practice questions
+
+4 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 5
+KEY
+Frames of 1000 bits on a channel of 500 kbps. All stations together start 250 frames per second. Take e−1 = 0.368 and e−0.5 = 0.607. Round S to three…
+Question 13
+KEY
+The figure shows frames sent in a pure ALOHA network. Each lasts 1 ms, and the starts are at 0.2, 0.8, 2.7, 3.3, 4.9, 5.4, 7.0 and 9.2 ms. Even a…
+Question 23
+KEY
+A pure ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 500 frames per second. About how many frames survive each…
+Question 47
+KEY
+Three stations A, B and C share a slotted ALOHA network and send in a slot with probabilities 0.2, 0.3 and 0.4. What is the throughput of station B?
+Start these questions
+All 52 questions on this section
+
+=== Slide 12 (ch3c-listen-first) ===
+Listen first
+Notes
+Mark for review
+Listening helps, but news travels
+Start
+Send when you like
+Listen first
+Ask first
+A channel of your own
+
+ALOHA stations talk even while somebody else is talking. On a cable that is easy to avoid: check first whether there is a signal. This is carrier sense multiple access (CSMA), listen before you talk.
+
+The figure shows four stations along one cable. Distance runs across and time runs down. B hears nothing and sends. Its signal spreads both ways, so it reaches each station a little later.
+
+C listens too. The signal from B has not arrived there yet, so C hears nothing either, and sends. In the dark area both signals are on the cable. Both frames are destroyed.
+
+Silence at your place does not mean silence everywhere. Listening makes collisions rare. It cannot remove them, because signals need time to travel.
+
+from B
+from C
+A
+B
+C
+D
+B starts
+C starts
+
+Remember
+CSMA: sense before you send. It still collides, because a signal needs time to arrive.
+[Figure labels: from B from C A B C D B starts C starts]
+
+=== Slide 13 (ch3c-first-bit) ===
+Listen first
+Notes
+Mark for review
+Until the first bit has arrived
+
+How long is a CSMA frame in danger? Take the worst case, two stations at the ends of the cable. The propagation delay between them, Tp, is 5 μs, and a frame takes Tfr = 10 μs.
+
+A starts. For 5 μs D hears nothing and might start as well. Then the first bit arrives, and from that moment D hears the signal and waits. Every station in between heard it even earlier.
+
+So the vulnerable time of CSMA is Tp, however long the frame is.
+
+Follow the same frame to its end. The last bit comes 10 μs after the first, because it left 10 μs after it. Some part of the cable carries this frame from 0 to 15 μs, that is Tfr + Tp.
+
+frame
+nothing heard yet
+A
+D
+sending
+10 μs
+danger
+5 μs
+frame arrives
+10 μs
+15 μs
+
+Remember
+CSMA vulnerable time: Tp. The cable is in use for Tfr + Tp.
+[Figure labels: frame nothing heard yet A D sending 10 μs danger 5 μs frame arrives 10 μs 15 μs]
+
+=== Slide 14 (ch3c-patience) ===
+Listen first
+Notes
+Mark for review
+The line is busy. What now?
+
+A station wants to send and hears a signal. It has to wait, but how?
+
+The impatient way: keep listening and send the instant the line goes quiet. This is 1-persistent, and traditional Ethernet did it. No time is wasted. But if two stations were waiting, both send at that same instant and collide for sure.
+
+The relaxed way, nonpersistent: go away, come back after a random time and listen again. Two stations rarely come back together. The price is that the line may be quiet for a while although somebody has a frame.
+
+These rules are called persistence methods. Each gives up something: the first is prone to collisions, the second wastes time. Is there a way between?
+
+1-persistent: keep listening
+busy
+send
+quiet: send at once
+Nonpersistent: come back later
+busy
+random
+random
+send
+quiet, but unused
+
+Remember
+1-persistent: send as soon as the line is quiet. Nonpersistent: come back after a random time.
+[Figure labels: 1-persistent: keep listening busy send quiet: send at once Nonpersistent: come back later busy random random send quiet, but unused]
+
+=== Slide 15 (ch3c-p-persistent) ===
+Listen first
+Notes
+Mark for review
+Throw a die in every slot
+
+The way between needs slots again, each at least Tp long, so that everybody hears what was decided in the last one. The station listens until the line is quiet, as before. Then it does not simply send. It sends with probability p and waits for the next slot otherwise.
+
+Say p = 0.3. The station draws a random number between 0 and 1. 0.62 is more than 0.3: wait one slot. The line is still quiet, draw again. 0.21 is less: send.
+
+If the line is busy in that next slot, somebody else was faster. The station then behaves as if it had collided and waits a random backoff time.
+
+This is p-persistent CSMA. Two waiting stations seldom send in the same slot, and the line is not left quiet for long.
+
+busy
+0.62
+wait
+0.21
+send the frame
+slot
+slot
+draw
+draw
+p = 0.3: send if the number is below 0.3
+
+Remember
+p-persistent: in each quiet slot send with probability p, otherwise wait a slot.
+[Figure labels: busy 0.62 wait 0.21 send the frame slot slot draw draw p = 0.3: send if the number is below 0.3]
+
+=== Slide 16 (ch3c-check-start) ===
+Quick check 3 of 6, Listen first
+Notes
+
+A and B are 2000 m apart on one cable, and signals travel at 2 × 10^8 m/s. A starts sending at time 0. B gets a frame at 8 μs and listens. What happens?
+
+A
+B hears A and waits until A has finished
+B
+B hears nothing and sends, and the frames collide
+C
+B hears nothing and sends, and the frames pass each other
+D
+B waits 2 μs more, because A may have started
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 17 (ch3c-detect) ===
+Listen first
+Notes
+Mark for review
+Stop as soon as you hear trouble
+
+With CSMA alone, two stations that collide go on sending until their frames are finished. All of that time is wasted.
+
+Better: keep listening while you send. If you hear another signal besides your own, stop. This is CSMA/CD, with collision detection.
+
+In the figure A and C are 10 μs apart. A starts at 0. C starts at 4 μs, since it hears nothing yet. At 10 μs A's first bit reaches C: C has sent for 10 − 4 = 6 μs and stops. At 4 + 10 = 14 μs C's first bit reaches A: A stops after 14 μs.
+
+Each of them notices when the other's first bit arrives. A station that notices sends a short jamming signal before it goes silent, so that all the others notice the collision too.
+
+A
+C
+starts, 0 μs
+starts, 4 μs
+notices, 10 μs
+notices, 14 μs
+
+Remember
+CSMA/CD: listen while sending, stop at a collision, send a short jam.
+[Figure labels: A C starts, 0 μs starts, 4 μs notices, 10 μs notices, 14 μs]
+
+=== Slide 18 (ch3c-energy) ===
+Listen first
+Notes
+Mark for review
+What a collision sounds like
+
+How can a station on a cable tell that a second signal is there? It measures how strong the signal is, the energy level.
+
+In P there is nothing on the cable: zero. In Q one station sends: the normal level. In R two signals add up, and the level is about twice the normal one. Double energy means a collision. In S one station is sending again.
+
+Stopping early pays off. ALOHA got 18 or 37% of the channel to do useful work. CSMA/CD in its 1-persistent form reaches about 50%, at a load of G = 1. The nonpersistent form reaches up to 90% when G is between 3 and 8.
+
+0
+E
+2E
+time
+P
+Q
+R
+S
+
+Remember
+Zero: idle. Normal: one frame. Double: collision.
+[Figure labels: 0 E 2E time P Q R S]
+
+=== Slide 19 (ch3c-min-frame) ===
+Listen first
+Notes
+Mark for review
+Why a frame must not be too short
+
+A station listens only while it is sending. Once the last bit is out, it throws its copy away and stops listening. What if the bad news comes after that?
+
+Take the worst case: A and B at the two ends, Tp apart. A starts. Just before its first bit arrives, B starts too. The signals meet right at B, and the news has the whole way back to go. It reaches A after almost a whole round trip.
+
+A must still be sending then. So the frame must last at least a full trip there and back:
+
+Tfr ≥ 2 × Tp
+
+With Tp = 25.6 μs that is 51.2 μs. Press the second button: a frame of 30 μs is over too early. A believes that all went well, and the frame is lost.
+
+Tfr = 51.2 μs
+Tfr = 30 μs
+A
+B
+starts
+starts just
+before A arrives
+notices
+at 51 μs
+
+A is still sending when the news comes.
+
+Remember
+CSMA/CD works only if Tfr is at least 2 × Tp.
+[Figure labels: A B starts starts just before A arrives notices at 51 μs]
+
+=== Slide 20 (ch3c-min-frame-work) ===
+Listen first
+Notes
+Mark for review
+From a distance to a number of bits
+
+One way
+
+A 10 Mbps network is as long as Tp = 25.6 μs. If a question gives a distance, find Tp first: distance / speed.
+
+There and back
+
+The shortest allowed frame time is 2 × Tp = 51.2 μs.
+
+Into bits
+
+At 10 Mbps, 10 bits leave in every microsecond. 10 × 51.2 = 512 bits, which is 64 bytes.
+
+Faster, same length
+
+Now speed up the network and keep the cable. The trip still takes 51.2 μs, but ten times more bits leave in that time. The minimum frame grows with the rate: 5120 bits at 100 Mbps, 51,200 at 1 Gbps, 512,000 at 10 Gbps.
+
+Step through
+Rate	One way	There and back	Minimum frame
+10 Mbps	25.6 μs	51.2 μs	512 bits
+100 Mbps	25.6 μs	51.2 μs	5,120 bits
+1 Gbps	25.6 μs	51.2 μs	51,200 bits
+10 Gbps	25.6 μs	51.2 μs	512,000 bits
+
+Remember
+Minimum frame = rate × 2 × Tp. At 10 Mbps and 25.6 μs: 512 bits = 64 bytes.
+
+=== Slide 21 (ch3c-cd-work) ===
+Listen first
+Notes
+Mark for review
+Who notices the collision, on paper
+
+Write down the ends
+
+Tfr = 40 μs, Tp = 25 μs. A starts at 0, B at 23 μs. A is finished at 0 + 40 = 40. B would be finished at 23 + 40 = 63.
+
+Do they collide?
+
+A's first bit reaches B at 0 + 25 = 25 μs. B starts at 23, before that. It heard nothing, so it sends: yes, they collide.
+
+Does B notice?
+
+The news reaches B at 25 μs. B is sending until 63. 25 is before 63, so B notices. It has sent for 2 μs.
+
+Does A notice?
+
+B's first bit reaches A at 23 + 25 = 48 μs. A was finished at 40. 48 is after 40, so A does not notice. It believes that its frame arrived.
+
+Why it failed
+
+The frame is too short for this cable: 40 μs is less than 2 × 25 = 50 μs.
+
+Step through
+A
+B
+starts, 0 μs
+starts, 23 μs
+notices, 25 μs
+too late, 48 μs
+done, 40 μs
+
+Remember
+News arrives at the other start + Tp. Compare it with your own end.
+[Figure labels: A B starts, 0 μs starts, 23 μs notices, 25 μs too late, 48 μs done, 40 μs]
+
+=== Slide 22 (ch3c-check-cd) ===
+Quick check 4 of 6, Listen first
+Notes
+
+Two stations are 12 μs apart on a CSMA/CD cable, with frames of 100 μs. A starts at 0 and B at 5 μs. How long does A send before it stops?
+
+A
+7 μs
+B
+12 μs
+C
+24 μs
+D
+17 μs
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 23 (ch3c-cd-procedure) ===
+Listen first
+Notes
+Mark for review
+The whole life of one frame
+
+Put the pieces together and follow one frame through the figure. The counter K starts at 0.
+
+The station listens, with one of the persistence methods, then sends and listens together. No collision until the last bit: done.
+
+At a collision it stops and sends the jam, and adds 1 to K. After 15 failures it gives up. Otherwise it backs off as in ALOHA: R random from 0 to 2^K − 1, then wait, here with frame times: TB = R × Tfr. After the fourth collision R is between 0 and 15.
+
+Compared with ALOHA three things are new: it listens first, it listens while sending instead of waiting for an ACK, and it sends a jam.
+
+K = 0
+Listen
+Send + listen
+Done
+Stop, jam
+K = K + 1
+Give up
+Wait R × Tfr
+no collision
+collision
+K = 15
+K below 15
+again
+R: 0 to 2K − 1
+
+Remember
+Listen, send and listen, jam, count, back off with R × Tfr, listen again.
+[Figure labels: K = 0 Listen Send + listen Done Stop, jam K = K + 1 Give up Wait R × Tfr no collision collision K = 15 K below 15 again R: 0 to 2K − 1]
+
+=== Slide 24 (ch3c-avoid) ===
+Listen first
+Notes
+Mark for review
+In the air you cannot hear a collision
+
+On a wireless LAN, detecting does not work. While a station sends, its own signal is so strong at its own antenna that it drowns every other. So wireless LANs use CSMA/CA: collision avoidance. They spend time beforehand to make a collision unlikely.
+
+When the channel is quiet, the station still waits a short fixed gap, then a random number of slots. Like a backoff, this range grows after each failure.
+
+Then it asks with a tiny frame: RTS, request to send. The receiver answers CTS, clear to send. Everybody near either of them now knows that the air is taken. Only then the data goes out.
+
+Because the sender could not hear a collision, the receiver must confirm with an ACK.
+
+RTS
+CTS
+data
+ACK
+Sender
+Receiver
+air is quiet:
+short gap
+random
+slots
+
+Remember
+CSMA/CA: gap, random slots, RTS, CTS, data, ACK. For wireless, where detection fails.
+[Figure labels: RTS CTS data ACK Sender Receiver air is quiet: short gap random slots]
+
+=== Slide 25 (ch3c-practice-s2) ===
+Practice, Listen first
+Notes
+Mark for review
+Practice questions
+
+6 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 4
+KEY
+Three CSMA/CD networks. Signals travel at 2 × 108 m/s. Find the shortest frame that always lets a sender notice a collision.
+Question 5
+KEY
+A and B are at the two ends of a CSMA/CD cable. Tp = 30 μs, Tfr = 50 μs. A starts at 0, B at 18 μs.
+Question 11
+KEY
+What is the vulnerable time of CSMA?
+Question 30
+KEY
+A CSMA/CD network runs at 10 Mbps, and the maximum propagation time is 25.6 μs. What is the minimum frame size?
+Question 33
+KEY
+Stations A and B are 2000 m apart on a CSMA/CD bus (2 × 10⁸ m/s). A starts at t1. Can B start at t1 + 8 μs?
+Question 35
+KEY
+On a CSMA/CD bus, Tfr = 40 μs and Tp = 25 μs. A starts at 0 μs and B starts at 23 μs. Which statement is correct?
+Start these questions
+All 54 questions on this section
+
+=== Slide 26 (ch3c-reservation) ===
+Ask first
+Notes
+Mark for review
+Raise your hand before you speak
+Start
+Send when you like
+Listen first
+Ask first
+A channel of your own
+
+When many stations always have something to send, competing wastes most of the channel. The second family never collides, because a station sends only with permission.
+
+The first method is reservation. Time runs in rounds. Each round opens with a reservation frame: a short row of tiny slots, minislots, one for each station. Five stations, five minislots. A station that has a frame writes a 1 in its own.
+
+Everybody reads the row. In the first round it is 1 0 1 1 0, so stations 1, 3 and 4 send, one after the other. In the second only station 1 does.
+
+Two stations never write in the same minislot, so nothing collides. The price is the row itself: it is sent every round, even when nobody has anything to say.
+
+Round 1
+1
+1
+2
+0
+3
+1
+4
+1
+5
+0
+data of station 1
+data of station 3
+data of station 4
+Round 2
+1
+1
+2
+0
+3
+0
+4
+0
+5
+0
+data of station 1
+Round 3
+1
+0
+2
+0
+3
+0
+4
+0
+5
+0
+nothing to send
+
+Remember
+Reservation: one minislot per station. A 1 reserves a place in this round.
+
+=== Slide 27 (ch3c-polling) ===
+Ask first
+Notes
+Mark for review
+One station asks all the others
+
+In polling one station is the boss, called the primary. The others, the secondaries, speak only when spoken to. All data goes through the primary.
+
+When it is ready to receive, the primary asks each station in turn: a poll frame. A has nothing and answers NAK, a "no". B has something and answers with its data. The primary confirms with an ACK.
+
+When the primary itself has data for a station, it first has to know that the station is ready. It sends a select frame, waits for the ACK, then sends the data. Press Select.
+
+Nobody sends without being asked, so nothing collides. But everything depends on one station: if the primary fails, the network is silent.
+
+Poll
+Select
+poll A
+NAK
+poll B
+data
+ACK
+Primary
+A
+B
+
+Remember
+Poll: the primary asks for data. Select: it announces data. If the primary fails, all stops.
+[Figure labels: poll A NAK poll B data ACK Primary A B]
+
+=== Slide 28 (ch3c-token) ===
+Ask first
+Notes
+Mark for review
+Only the one with the token speaks
+
+Can stations take turns without a boss? Let them form a ring, in which each knows who comes next, its successor. A special small frame, the token, goes around.
+
+Only the station that holds the token may send. In the figure station 1 has it and sends its frame. When it has finished, it passes the token to its successor, station 2. A station with nothing to send passes it on at once. This is token passing.
+
+The token needs care. A station must not keep it too long. If its holder breaks down, the token is gone, and somebody has to notice and make a new one. And stations with urgent data may be given priority over others.
+
+1
+2
+3
+4
+token
+frame
+then the token
+successor
+of 1
+may send
+
+Remember
+Holding the token is the right to send. Then it goes to the successor.
+[Figure labels: 1 2 3 4 token frame then the token successor of 1 may send]
+
+=== Slide 29 (ch3c-rings) ===
+Ask first
+Notes
+Mark for review
+A ring does not have to look like one
+
+What counts is the order of the stations, not the shape of the cables. In a physical ring every station is wired to the next. One broken cable and the token cannot come around: everything stops.
+
+A dual ring adds a second ring in the other direction, like a spare tire. It is used only after a break, when the two are joined into one. FDDI networks worked this way.
+
+Stations on one shared cable can be a bus ring, the Token Bus. Everybody hears everything there, so the token has to carry the address of the successor.
+
+In a star ring, as in IBM's Token Ring, the ring runs inside a box in the middle, a hub. If one cable fails, the hub goes past it and the others carry on.
+
+1
+2
+3
+4
+Physical ring
+1
+2
+3
+4
+Dual ring
+1
+2
+3
+4
+Bus ring
+hub
+1
+2
+3
+4
+Star ring
+
+Remember
+Physical ring: one break stops all. Dual ring: a spare. Bus ring: token with an address. Star ring: the hub skips a broken link.
+[Figure labels: 1 2 3 4 | 1 2 3 4 | 1 2 3 4 | hub 1 2 3 4]
+
+=== Slide 30 (ch3c-check-turns) ===
+Quick check 5 of 6, Ask first
+Notes
+
+Four stations use reservation. The reservation frame of this round is 0 1 0 1, for stations 1 to 4. During the round station 3 gets a frame to send. When may it go out?
+
+A
+At once, if it hears that the channel is quiet
+B
+After station 4, at the end of this round
+C
+In the next round, after marking its minislot
+D
+As soon as station 2 hands over the right to send
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 31 (ch3c-practice-s3) ===
+Practice, Ask first
+Notes
+Mark for review
+Practice questions
+
+15 questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 1
+Six stations use reservation, with minislots for stations 1 to 6 in this order. Write the reservation frame, or the stations that send.
+Question 2
+The primary has data for station C. Put the frames in order.
+Question 3
+Which ring is it?
+Question 4
+A reservation system has 8 stations. How many minislots does each reservation frame contain?
+Question 5
+The reservation frame of one round, with the minislots of stations 1 to 5 in this order, is 0 1 1 0 1. Which stations send data in this round?
+Question 6
+Which reservation frame, with the minislots of stations 1 to 5 in this order, lets only stations 2 and 5 send?
+Question 7
+In polling, the primary has data for a secondary. What does it send first?
+Question 8
+In a polling network these frames are exchanged: the primary sends Poll to A, A answers NAK. The primary sends Poll to B, B answers with a data…
+Question 9
+What is the main drawback of the polling method?
+Question 10
+In token passing, when may a station send data?
+Question 11
+Which is a job of token management?
+Question 12
+Four stations pass a token. Which wiring is a star ring, in which a broken cable can be bypassed?
+Question 13
+What is the main weakness of a physical ring in token passing?
+Question 14
+In the dual-ring topology used by FDDI, what is the second ring for?
+Question 15
+In a bus ring (token bus), how does the token reach the right station?
+Start these questions
+Open this section in Practice
+
+=== Slide 32 (ch3c-own-channel) ===
+A channel of your own
+Notes
+Mark for review
+Split the channel and never meet
+Start
+Send when you like
+Listen first
+Ask first
+A channel of your own
+
+The third family gives every station a part of the channel for itself. Four stations share a channel of 12 MHz that carries 8 Mbps.
+
+Split the frequencies: FDMA. Each station gets its own band and may use it all the time. Between neighbors stays an empty strip, a guard band, so that they do not disturb each other. Four bands have three gaps. With 0.5 MHz each, 12 − 1.5 = 10.5 MHz are left, so each station has 10.5 / 4 = 2.625 MHz.
+
+Or split the time: TDMA. Each station gets the whole band, but only in its own slot. In a round of 20 ms a slot lasts 5 ms, and at 8 Mbps that is 40,000 bits.
+
+Nothing collides, but an empty band or slot is wasted when its owner is silent.
+
+FDMA
+TDMA
+time
+frequency
+station 1: 2.625 MHz, all the time
+station 2: 2.625 MHz, all the time
+station 3: 2.625 MHz, all the time
+station 4: 2.625 MHz, all the time
+
+Remember
+FDMA: own band, all the time. TDMA: whole band, own slot.
+[Figure labels: time frequency station 1: 2.625 MHz, all the time station 2: 2.625 MHz, all the time station 3: 2.625 MHz, all the time station 4: 2.625 MHz, all the time]
+
+=== Slide 33 (ch3c-chips) ===
+A channel of your own
+Notes
+Mark for review
+All at once, in different languages
+
+In one room four pairs talk at the same time, each in its own language. You follow yours, and the rest is noise. CDMA does this with numbers: all stations send at once, over the whole band, each with its own code.
+
+A code is a row of numbers, each +1 or −1, called chips. Station 3 has c3 = [+1 +1 −1 −1], station 1 has c1 = [+1 +1 +1 +1].
+
+What makes them different languages? Multiply two codes place by place and add up the four results. With two different codes the sum is 0. Press the second button: a code with itself gives 4, the number of chips.
+
+Different codes cancel, the same code adds up. Codes like these are called orthogonal, and this is all the receiver will need.
+
+c3 with c1
+c3 with itself
+c3	+1	+1	−1	−1
+c1	+1	+1	+1	+1
+multiplied	+1	+1	−1	−1
+
+Added up: +1 +1 −1 −1 = 0
+
+Remember
+Same code: the sum is the number of chips. Two different codes: the sum is 0.
+
+=== Slide 34 (ch3c-walsh) ===
+A channel of your own
+Notes
+Mark for review
+Where the codes come from
+
+Codes that cancel each other cannot be picked by hand for many stations. A Walsh table builds them. Every row is the code of one station.
+
+Start with a single +1, the table W1. To double a table, copy it three times and write the fourth copy, at the bottom right, with every sign turned.
+
+So W2 has the rows +1 +1 and +1 −1. And W4, in the figure, is made of four copies of W2: three as they are and one turned. Its rows are the codes c1 to c4 of the next pages.
+
+Doubling gives only 1, 2, 4, 8, 16 and so on. For five stations you need the table with 8 rows, and every bit then costs 8 chips. With 8 million chips per second, each station sends 1 Mbps.
+
+W1
+W2
+W4
+W8
+c1	+1	+1	+1	+1
+c2	+1	−1	+1	−1
+c3	+1	+1	−1	−1
+c4	+1	−1	−1	+1
+
+Three copies of W2. The outlined quarter has every sign turned.
+
+Remember
+Double a Walsh table: three copies, and the fourth with every sign turned.
+
+=== Slide 35 (ch3c-cdma-send) ===
+A channel of your own
+Notes
+Mark for review
+Sending with CDMA, on paper
+
+A bit becomes a number
+
+Bit 1 is sent as +1, bit 0 as −1, and a silent station counts as 0. Call this number d. Here station 1 sends 1, station 2 sends 0, station 3 is silent and station 4 sends 1: +1, −1, 0, +1. Bit 0 and silence are not the same.
+
+Multiply by the code
+
+Each station multiplies its code by its d. A 1 sends the code as it is, a 0 sends it with every sign turned. Look at station 2: +1 −1 +1 −1 becomes −1 +1 −1 +1.
+
+Add the columns
+
+On the channel the signals add up. First column: +1 −1 + 0 + 1 = +1. All four columns: +1 +1 −1 +3. This one row carries the bits of all stations at once.
+
+Step through
+Station	sends	d	d × its chips
+1	1	+1	+1	+1	+1	+1
+2	0	−1	−1	+1	−1	+1
+3	silent	0	0	0	0	0
+4	1	+1	+1	−1	−1	+1
+on the channel	+1	+1	−1	+3
+
+Remember
+1 is +1, 0 is −1, silent is 0. Multiply by the code, then add column by column.
+
+=== Slide 36 (ch3c-cdma-read) ===
+A channel of your own
+Notes
+Mark for review
+Reading one station out of the sum
+
+Take the code of the one you want
+
+A receiver gets +1 +1 −1 +3 and wants station 2. It uses c2 = [+1 −1 +1 −1].
+
+Multiply and add
+
+Place by place: +1, −1, −1, −3. Added up: −4.
+
+Divide by the number of chips
+
+−4 / 4 = −1, and −1 stands for bit 0. That is what station 2 sent. The others disappeared, because their codes cancel against c2.
+
+A silent station
+
+With c3 the sum is +1 +1 +1 −3 = 0. So station 3 was silent. The result can only be +1, −1 or 0. Anything else means a slip in the arithmetic.
+
+Step through
+station 1
+station 2
+station 3
+station 4
+channel	+1	+1	−1	+3
+c2	+1	−1	+1	−1
+multiplied	+1	−1	−1	−3
+
+Sum −4, divided by 4 is −1: bit 0
+
+Remember
+Channel × code, add up, divide by the number of chips: +1 is bit 1, −1 is bit 0, 0 is silent.
+
+=== Slide 37 (ch3c-check-cdma) ===
+Quick check 6 of 6, A channel of your own
+Notes
+
+The channel carries [−1 −1 −3 +1]. Station 4 has the code [+1 −1 −1 +1]. What did station 4 send?
+
+A
+Bit 1
+B
+Bit 0
+C
+Nothing, it was silent
+D
+Two bits, because the sum is 4
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 38 (ch3c-families) ===
+A channel of your own
+Notes
+Mark for review
+Which way for which network?
+
+No family is the best one. It depends on how the stations talk.
+
+In an office most computers are quiet most of the time and then send a burst. Competing fits: a lone sender gets the channel at once, with nobody to ask. The price is collisions, and they get worse with the load.
+
+If many stations send all the time, or if each must get its turn within a known time, asking first pays. The price is the asking.
+
+If each needs a steady share all the time, as in a phone call, a channel of its own is simplest. The price is the part that its owner leaves unused.
+
+The next chapter takes the first case, an office cable with 1-persistent CSMA/CD at 10 Mbps, and follows what happened when it had to get faster.
+
+Family	Who decides	Collisions	The price
+Random access	each station alone	yes	frames sent again
+Controlled access	a reservation, the primary or the token	no	time spent asking
+Channelization	fixed in advance	no	unused parts
+
+Remember
+Compete for rare bursts, ask first under heavy load, own a channel for steady traffic.
+
+=== Slide 39 (ch3c-practice-s4) ===
+Practice, A channel of your own
+Notes
+Mark for review
+Practice questions
+
+3 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 1
+KEY
+Four stations use the rows of W4: c1 = [+1 +1 +1 +1], c2 = [+1 −1 +1 −1], c3 = [+1 +1 −1 −1], c4 = [+1 −1 −1 +1]. Station 1 sends 0, station 2 sends…
+Question 4
+KEY
+A 12-MHz channel is shared by 4 stations using FDMA, with a 0.5-MHz guard band between adjacent bands. What bandwidth does each station get?
+Question 7
+KEY
+Four stations use the chips c1 = [+1 +1 +1 +1], c2 = [+1 −1 +1 −1], c3 = [+1 +1 −1 −1], c4 = [+1 −1 −1 +1]. Station 1 sends 0, stations 2 and 3 send…
+Start these questions
+All 9 questions on this section
+
+=== Slide 40 (ch3c-finish) ===
+End of Chapter 3C
+You haven't tried the checks yet.
+0/6
+0 of 6 right first try
+Answer the quick checks to see what to review.
+Start the checks
+Practice Chapter 3C
+Start this chapter again
+That was the last chapter
+Mix the book questions from every chapter, or pick a chapter to go back to.
+Practice every chapter
+All chapters
+Key points
+Vulnerable time: pure ALOHA 2 × Tfr, slotted ALOHA Tfr, CSMA Tp.
+ALOHA: S = G × e^−2G, at most 0.184 at G = 1/2. Slotted: S = G × e^−G, at most 0.368 at G = 1. Survivors per second = S × (frame times per second).
+Backoff: after the K-th failure, R is random from 0 to 2^K − 1. Wait R × Tp or R × Tfr. Give up after 15.
+CSMA listens before sending. Busy: 1-persistent keeps listening, nonpersistent waits a random time, p-persistent decides slot by slot.
+CSMA/CD listens while sending and stops at a collision. It needs Tfr at least 2 × Tp, so minimum frame = rate × 2 × Tp.
+CSMA/CA is for the air, where a sender cannot hear a collision: wait, random slots, RTS, CTS, data, ACK.
+Reservation, polling and token passing give permission first, so nothing collides.
+FDMA: own band. TDMA: own time slot. CDMA: own code, all at once. 0 is sent as −1, 1 as +1, silence as 0.
+CDMA: add d × chips of all stations. To read one station, multiply by its chips, add up, divide by the number of chips.
+Read: Data Communications and Networking with TCP/IP Protocol Suite, 6th edition: section 3.3
+[Figure labels: 0/6]
+
+
+########## QUESTIONS ##########
+
+G3C-11. A 10 Mbps CSMA/CD network works with frames of at least 512 bits. The owner doubles the length of the cable and changes nothing else. What happens?
+   0) Collisions are always noticed, only a little later
+   1) Some collisions go unnoticed by the sender
+   2) No station can hear another any more
+   3) The rate falls to 5 Mbps
+
+G3C-12. On a CSMA/CD cable with Tfr = 60 μs, A and B collide for the first time. A draws R = 1, B draws R = 0. TB = R × Tfr, and Tp = 10 μs. What happens next?
+   0) Both send again at the same time and collide
+   1) A sends first, because its random number is larger
+   2) B sends at once, and A later finds the line busy
+   3) Both wait 60 μs, then they listen again
+
+G3C-18. Which row can be the code of a fourth station, next to [+1 +1 +1 +1], [+1 −1 +1 −1] and [+1 +1 −1 −1]?
+   0) [+1 −1 −1 −1]
+   1) [+1 +1 +1 −1]
+   2) [−1 +1 −1 +1]
+   3) [+1 −1 −1 +1]
+
+Q3C-1. When is a multiple-access protocol needed?
+   0) When several stations share one common (broadcast) link
+   1) When two nodes use a dedicated dial-up line
+   2) When a router forwards packets between networks
+   3) When a host resolves a domain name
+
+Q3C-2. These are the three families of multiple-access protocols. Which one belongs in the place marked "?" Random access Controlled access Channelization ALOHA, CSMA, CSMA/CD, CSMA/CA Reservation, ?, token passing FDMA, TDMA, CDMA
+   0) Polling
+   1) CSMA
+   2) Slotted ALOHA
+   3) Frequency hopping
+
+Q3C-3. Which of the following is a random-access protocol?
+   0) Polling
+   1) TDMA
+   2) Token passing
+   3) CSMA/CD
+
+Q3C-4. Which of the following is a channelization protocol?
+   0) CSMA/CA
+   1) Reservation
+   2) TDMA
+   3) Pure ALOHA
+
+Q3C-5. Why is collision an issue in random-access protocols but not in controlled-access or channelization protocols?
+   0) Random-access protocols use larger frames
+   1) Controlled-access protocols detect and repair every collision
+   2) In random access each station decides on its own when to send, so two may send at once
+   3) Channelization protocols send only one bit at a time
+
+Q3C-6. Random-access methods are also called contention methods. What does “contention” mean here?
+   0) Stations compete with one another for the medium
+   1) A primary station schedules every transmission
+   2) Each station owns a fixed time slot
+   3) Stations pass a token around a ring
+
+Q3C-7 [has a figure you cannot see; skip if it is needed]. The figure shows frames sent in a pure ALOHA network. Each lasts 1 ms, and the starts are at 0.2, 0.8, 2.7, 3.3, 4.9, 5.4, 7.0 and 9.2 ms. Even a 1-bit overlap destroys both frames. How many frames reach their destination?
+   0) 1
+   1) 3
+   2) 2
+   3) 4
+
+Q3C-8 [has a figure you cannot see; skip if it is needed]. The figure shows a slotted ALOHA network. In which slots is a frame sent successfully?
+   0) Slots 1 and 4
+   1) Slots 2 and 6
+   2) Slots 3, 5 and 6
+   3) Slots 3 and 5
+
+Q3C-9. Stations in a pure ALOHA network send 1000-bit frames at 1 Mbps. What is the vulnerable time?
+   0) 1 ms
+   1) 2 ms
+   2) 0.5 ms
+   3) 4 ms
+
+Q3C-10. Stations in a slotted ALOHA network send 1000-bit frames at 1 Mbps. What is the vulnerable time?
+   0) 1 ms
+   1) 2 ms
+   2) 0.5 ms
+   3) 0 ms
+
+Q3C-11. A pure ALOHA network sends 200-bit frames on a 200-kbps channel. What must be true for a frame to be collision-free?
+   0) No other station starts during its 1-ms transmission only
+   1) No other station starts within 2 ms after it ends
+   2) Every station must wait for an acknowledgment first
+   3) No other station starts in the 1 ms before it starts or during its 1-ms transmission
+
+Q3C-12. In pure ALOHA, a frame starts at time t. During which interval can another frame collide with it?
+   0) From t − Tfr to t + Tfr
+   1) From t to t + Tfr
+   2) From t − Tfr to t
+   3) From t + Tfr to t + 2 × Tfr
+
+Q3C-13. Which pair gives the throughput formulas of pure and slotted ALOHA?
+   0) Pure: S = G × e^−G; slotted: S = G × e^−2G
+   1) Pure: S = G × e^−2G; slotted: S = G × e^−G
+   2) Pure: S = e^−2G; slotted: S = e^−G
+   3) Pure: S = 2G × e^−G; slotted: S = G × e^−G
+
+Q3C-14. What is the maximum throughput of pure ALOHA, and at what load?
+   0) 0.368 at G = 1
+   1) 0.184 at G = 1/2
+   2) 0.184 at G = 1
+   3) 0.368 at G = 1/2
+
+Q3C-15. What is the maximum throughput of slotted ALOHA, and at what load?
+   0) 0.368 at G = 1
+   1) 0.184 at G = 1/2
+   2) 0.368 at G = 1/2
+   3) 0.5 at G = 1
+
+Q3C-16. A pure ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 1000 frames per second. About how many frames survive each second?
+   0) 92
+   1) 184
+   2) 368
+   3) 135
+
+Q3C-17. A pure ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 500 frames per second. About how many frames survive each second?
+   0) 92
+   1) 184
+   2) 135
+   3) 368
+
+Q3C-18. A pure ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 250 frames per second. About how many frames survive each second?
+   0) 152
+   1) 38
+   2) 61
+   3) 195
+
+Q3C-19. A pure ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 250 frames per second. What is the throughput S?
+   0) 0.135
+   1) 0.152
+   2) 0.184
+   3) 0.195
+
+Q3C-20. A student solves “pure ALOHA, 200-bit frames, 200 kbps, 500 frames per second” by computing 500 × 0.184 = 92 surviving frames per second. What is wrong?
+   0) Nothing; 92 is the correct answer
+   1) G should be 2, so S = 0.037 and about 18 frames survive
+   2) Slotted ALOHA's formula must be used, giving 500 × 0.303 = 151
+   3) S is already successes per frame time, so the answer is 0.184 × 1000 = 184
+
+Q3C-21. A slotted ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 1000 frames per second. About how many frames survive each second?
+   0) 368
+   1) 135
+   2) 184
+   3) 500
+
+Q3C-22. A slotted ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 500 frames per second. About how many frames survive each second?
+   0) 151
+   1) 184
+   2) 368
+   3) 303
+
+Q3C-23. A slotted ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 250 frames per second. About how many frames survive each second?
+   0) 49
+   1) 195
+   2) 152
+   3) 250
+
+Q3C-24. A slotted ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 500 frames per second. What is the throughput S?
+   0) 0.184
+   1) 0.303
+   2) 0.368
+   3) 0.152
+
+Q3C-25. A slotted ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 250 frames per second. What is the throughput S?
+   0) 0.152
+   1) 0.303
+   2) 0.368
+   3) 0.195
+
+Q3C-26. A pure ALOHA network works at G = 1/2. What happens to the throughput if G rises to 1, and if it falls to 1/4?
+   0) It rises in both cases
+   1) It rises, then falls
+   2) It falls, then rises
+   3) It falls in both cases
+
+Q3C-27. A pure ALOHA network has a data rate of 10 Mbps. What is the maximum number of 1000-bit frames it can deliver successfully per second?
+   0) 1840
+   1) 3680
+   2) 10,000
+   3) 184
+
+Q3C-28. A slotted ALOHA network has a data rate of 10 Mbps. What is the maximum number of 1000-bit frames it can deliver successfully per second?
+   0) 1840
+   1) 3680
+   2) 10,000
+   3) 368
+
+Q3C-29. Moving from pure ALOHA to slotted ALOHA, the maximum throughput increases by about:
+   0) 20%
+   1) 50%
+   2) 100%
+   3) 200%
+
+Q3C-30. Why does slotted ALOHA get a higher throughput than pure ALOHA?
+   0) Sending only at slot starts halves the vulnerable time
+   1) It uses larger frames
+   2) It reduces the propagation delay
+   3) It removes all collisions
+
+Q3C-31. A pure ALOHA network has Tfr = 0.5 ms, and all stations together generate 2000 frames per second. About how many frames get through each second? (e^−2 = 0.1353)
+   0) 271
+   1) 135
+   2) 368
+   3) 736
+
+Q3C-32. Which description fits the curve of throughput S against load G in slotted ALOHA?
+   0) It rises to 0.184 at G = 1/2, then falls
+   1) It rises and stays at 0.368 from G = 1 on
+   2) It rises to 0.368 at G = 1, then falls
+   3) It rises to 1 at G = 1, then falls
+
+Q3C-33. ALOHA stations are at most 600 km apart and signals travel at 3 × 10⁸ m/s. With TB = R × Tp, what backoff times are possible when K = 2?
+   0) 0 or 2 ms
+   1) 0, 1, 2 or 3 ms
+   2) 0, 2, 4 or 6 ms
+   3) 2, 4, 6 or 8 ms
+
+Q3C-34. In an ALOHA network with Tp = 2 ms and TB = R × Tp, what is the largest possible backoff time when K = 3?
+   0) 6 ms
+   1) 14 ms
+   2) 8 ms
+   3) 16 ms
+
+Q3C-35. With Tp = 2 ms, K = 2 and TB = R × Tp, each R of 0, 1, 2, 3 is equally likely. What is the average backoff time?
+   0) 1.5 ms
+   1) 4 ms
+   2) 6 ms
+   3) 3 ms
+
+Q3C-36. A pure ALOHA station uses binary exponential backoff. How many different values of R are possible at K = 4?
+   0) 4
+   1) 16
+   2) 8
+   3) 15
+
+Q3C-37. In pure ALOHA, how long is the time-out period that a station waits for an acknowledgment?
+   0) Tp
+   1) 2 × Tp (the maximum round-trip propagation time)
+   2) Tfr
+   3) 2 × Tfr
+
+Q3C-38. A pure ALOHA station waits a time-out of 2 × Tp and then a backoff TB = R × Tp, with Tp = 2 ms and R = 1. How long after the end of its frame does it resend?
+   0) 2 ms
+   1) 4 ms
+   2) 8 ms
+   3) 6 ms
+
+Q3C-39. A pure ALOHA frame arrives correctly, but its acknowledgment is lost. What does the sender do?
+   0) Resends the frame after the time-out and backoff
+   1) Assumes success and sends nothing
+   2) Asks the receiver for a new ACK
+   3) Stops sending forever
+
+Q3C-40. In ALOHA, Kmax is usually 15. What does this mean?
+   0) At most 15 stations may share the channel
+   1) A station gives up after 15 failed attempts
+   2) The backoff time is fixed at 15 ms
+   3) R is always chosen from 0 to 15
+
+Q3C-41. Three stations A, B and C share a slotted ALOHA network and send in a slot with probabilities 0.2, 0.3 and 0.4. What is the throughput of station B?
+   0) 0.300
+   1) 0.084
+   2) 0.224
+   3) 0.144
+
+Q3C-42. Three stations share a slotted ALOHA network and send in a slot with probabilities pA = 0.2, pB = 0.3 and pC = 0.4. What is the throughput of the whole network?
+   0) 0.900
+   1) 0.452
+   2) 0.224
+   3) 0.024
+
+Q3C-43. Three stations share a slotted ALOHA network and send in a slot with probabilities pA = 0.2, pB = 0.3 and pC = 0.4. What is the probability that station A succeeds for the first time in the second slot?
+   0) 0.077
+   1) 0.084
+   2) 0.168
+   3) 0.160
+
+Q3C-44. A slotted ALOHA network works at its maximum throughput (G = 1). The chance of x frames in a slot is e^−G G^x / x!. What is the probability that a slot is empty?
+   0) 0.184
+   1) 0.500
+   2) 0.368
+   3) 0.632
+
+Q3C-45. With an average of λ frames in some stretch of time, the chance of exactly x frames is e^−λ λ^x / x!. In pure ALOHA with load G, what is the chance of x frames during the vulnerable time?
+   0) e^−G G^x / x!
+   1) e^−G (2G)^x / x!
+   2) e^−2G (2G)^x / x!
+   3) e^−2G G^x / x!
+
+Q3C-46. A slotted ALOHA network has N stations, and each has a frame to send in a slot with probability p. What is the probability that a given station sends successfully?
+   0) p(1 − p)^2(N−1)
+   1) p(1 − p)^N−1
+   2) (1 − p)^N
+   3) N p(1 − p)
+
+Q3C-47. What is the main principle of CSMA?
+   0) Transmit, then wait for an acknowledgment
+   1) Wait for a token before sending
+   2) Sense the medium before transmitting
+   3) Send only in an assigned slot
+
+Q3C-48. Why can CSMA reduce collisions but not remove them?
+   0) Because stations never listen while they send
+   1) Because frames have different sizes
+   2) Because the backoff time is too long
+   3) Because of propagation delay, a station may sense idle before another station's bits arrive
+
+Q3C-49 [has a figure you cannot see; skip if it is needed]. In the figure, stations A to D share one cable and time runs down. B starts sending at t1. Why does C also start sending at t2?
+   0) B's first bit has not reached C yet, so C senses the channel idle
+   1) C has a higher priority than B
+   2) C ignores the channel state in CSMA
+   3) B's frame has already ended
+
+Q3C-50. What is the vulnerable time of CSMA?
+   0) The propagation time Tp
+   1) The frame transmission time Tfr
+   2) 2 × Tfr
+   3) Tfr + Tp
+
+Q3C-51. A CSMA network has a frame transmission time of 8 ms and a propagation delay of 1 ms. What is the vulnerable time?
+   0) 7 ms
+   1) 1 ms
+   2) 8 ms
+   3) 9 ms
+
+Q3C-52. In a broadcast network, the propagation delay is 5 μs and the frame transmission time is 10 μs. How long after the first bit arrives does the last bit arrive?
+   0) 5 μs
+   1) 15 μs
+   2) 10 μs
+   3) 20 μs
+
+Q3C-53. In a broadcast network the propagation delay is 5 μs and the frame transmission time is 10 μs. For how long does the medium carry some part of the frame?
+   0) 5 μs
+   1) 10 μs
+   2) 15 μs
+   3) 20 μs
+
+Q3C-54. A signal travels 200 m in a medium with propagation speed 2 × 10⁸ m/s. What is the propagation time?
+   0) 1 ns
+   1) 1 μs
+   2) 10 μs
+   3) 0.1 ms
+
+Q3C-55. A 100-byte frame is sent on a 1-Mbps channel. What is the transmission time?
+   0) 0.8 ms
+   1) 0.1 ms
+   2) 1 ms
+   3) 8 ms
+
+Q3C-56. The data rate is 100 Mbps and the propagation speed is 2 × 10⁸ m/s. How many bits fit in 1 meter of the medium?
+   0) 0.5 bit
+   1) 2 bits
+   2) 5 bits
+   3) 50 bits
+
+Q3C-57. The data rate is 100 Mbps, the link is 200 m long and the propagation speed is 2 × 10⁸ m/s. How many bits are on the medium when it is full?
+   0) 50 bits
+   1) 200 bits
+   2) 100 bits
+   3) 1000 bits
+
+Q3C-58. A medium holds 100 bits when it is full, and a frame is 1000 bits long. What is a = Tp / Tfr?
+   0) 10
+   1) 0.01
+   2) 0.1
+   3) 1
+
+Q3C-59. In the 1-persistent method, what does a station do after it finds the line idle?
+   0) Sends its frame immediately
+   1) Waits a random time, then senses again
+   2) Sends with probability p
+   3) Waits for one time slot, then sends
+
+Q3C-60. In the nonpersistent method, what does a station do if it finds the line busy?
+   0) Keeps sensing and sends as soon as it is idle
+   1) Waits a random time, then senses the line again
+   2) Sends anyway with probability p
+   3) Sends a jamming signal
+
+Q3C-61. Which persistence method has the highest chance of collision?
+   0) Nonpersistent
+   1) p-persistent with p = 0.1
+   2) 1-persistent
+   3) p-persistent with p = 0.3
+
+Q3C-62. A p-persistent station with p = 0.3 finds the line idle. What is the probability that it defers to the next slot?
+   0) 0.3
+   1) 0.7
+   2) 0.09
+   3) 1.0
+
+Q3C-63. When is the p-persistent method used?
+   0) When the channel has time slots at least as long as the maximum propagation time
+   1) Only on point-to-point links
+   2) When stations cannot sense the channel
+   3) Only in token-passing rings
+
+Q3C-64. A p-persistent station defers to the next slot and then finds the line busy. What does it do?
+   0) Sends at once with probability 1
+   1) Waits for the line to be idle and sends with probability 1
+   2) Drops the frame
+   3) Acts as though a collision occurred and uses the backoff procedure
+
+Q3C-65. Which persistence method was used by traditional 10-Mbps Ethernet?
+   0) Nonpersistent
+   1) p-persistent
+   2) 1-persistent
+   3) Token passing
+
+Q3C-66. A station follows this procedure. Which persistence method is it? 1. Is the channel busy? 2. If yes: wait a random time, then go to 1. 3. If no: send the frame.
+   0) 1-persistent
+   1) p-persistent
+   2) Nonpersistent
+   3) Pure ALOHA
+
+Q3C-67. Which method can reach a throughput of up to about 90% when G is between 3 and 8?
+   0) 1-persistent CSMA/CD
+   1) Nonpersistent CSMA/CD
+   2) Slotted ALOHA
+   3) Pure ALOHA
+
+Q3C-68. A node uses CSMA without collision detection. Two nodes start sending at the same time. When does the sending node learn of the collision from the CSMA procedure itself?
+   0) Immediately
+   1) Never; plain CSMA does not detect collisions
+   2) After one propagation delay
+   3) After one frame time
+
+Q3C-69. A CSMA/CD network runs at 10 Mbps, and the maximum propagation time is 25.6 μs. What is the minimum frame size?
+   0) 256 bits (32 bytes)
+   1) 1024 bits (128 bytes)
+   2) 51.2 bits
+   3) 512 bits (64 bytes)
+
+Q3C-70. In a CSMA/CD network, Tp = 3 μs and Tfr = 5 μs. Can every collision be detected?
+   0) Yes, because Tfr is larger than Tp
+   1) No, because Tfr must be at least 2 × Tp = 6 μs
+   2) Yes, because the jamming signal covers the gap
+   3) No, because Tfr must be at least 4 × Tp
+
+Q3C-71. In a 10-Mbps bus CSMA/CD network, a collision occurs 20 μs after the first bit leaves the sender. What is the minimum frame length that lets the sender detect it?
+   0) 200 bits
+   1) 20 bits
+   2) 800 bits
+   3) 400 bits
+
+Q3C-72. Stations A and B are 2000 m apart on a CSMA/CD bus (2 × 10⁸ m/s). A starts at t1. Can B start at t1 + 8 μs?
+   0) No; the channel is already busy at B
+   1) Yes; no collision happens
+   2) Yes; A's signal has not arrived, so B sends and a collision follows
+   3) No; B must wait for a token
+
+Q3C-73. Stations A and B are 2000 m apart on a CSMA/CD bus (2 × 10⁸ m/s). A starts a long frame at t1. Can B start at t1 + 11 μs?
+   0) Yes; and a collision follows
+   1) No; A's signal reached B at t1 + 10 μs, so B senses busy
+   2) Yes; and no collision happens
+   3) No; B must wait 2 × Tp first
+
+Q3C-74. On a CSMA/CD bus, Tfr = 40 μs and Tp = 25 μs. A starts at 0 μs and B starts at 23 μs. Which statement is correct?
+   0) The frames collide; both A and B detect it
+   1) The frames collide; A detects it, but B does not
+   2) The frames collide; B detects it, but A does not
+   3) The frames do not collide
+
+Q3C-75. On a 1-persistent CSMA/CD bus, Tp = 50 μs and Tfr = 120 μs. A and B collide; then A picks R = 0 and B picks R = 1 (TB = R × Tfr). Do the frames collide again?
+   0) Yes; both resend at the same moment
+   1) Yes; R = 0 always causes another collision
+   2) No; when B is ready to resend, it senses A's frame and waits
+   3) No; B gives up after one try
+
+Q3C-76. A 10-Mbps CSMA/CD network needs a minimum frame of 512 bits. If the network size stays the same and the rate rises to 1 Gbps, what is the minimum frame size?
+   0) 51,200 bits
+   1) 512 bits
+   2) 5120 bits
+   3) 512,000 bits
+
+Q3C-77. A CSMA/CD network runs at 100 Mbps over a 2-km cable (2 × 10⁸ m/s). What is the minimum frame size?
+   0) 1000 bits
+   1) 2000 bits
+   2) 2048 bits
+   3) 4000 bits
+
+Q3C-78. A CSMA/CD network runs at 100 Mbps with a maximum cable length of 240 m (2 × 10⁸ m/s). What is the minimum frame size?
+   0) 30 bytes
+   1) 300 bytes
+   2) 60 bytes
+   3) 15 bytes
+
+Q3C-79. A CSMA/CD network runs at 100 Mbps with a maximum propagation delay of 10 μs. What is the minimum frame size?
+   0) 125 bytes
+   1) 256 bytes
+   2) 250 bytes
+   3) 500 bytes
+
+Q3C-80. A 10-Mbps CSMA/CD network uses a minimum frame of 64 bytes (2 × 10⁸ m/s). What is the maximum cable length?
+   0) 5120 m
+   1) 2560 m
+   2) 10,240 m
+   3) 1280 m
+
+Q3C-81. Two stations on a 1-Gbps CSMA/CD network are 500 m apart (2 × 10⁸ m/s). Is a 500-byte minimum frame enough to detect collisions?
+   0) Yes, 500 bytes is more than enough
+   1) Yes, exactly 500 bytes are needed
+   2) No, at least 5000 bytes are needed
+   3) No, at least 625 bytes are needed
+
+Q3C-82. A station on a 1-Gbps CSMA/CD network detects a collision 2 μs after it starts sending. How many bytes has it sent?
+   0) 200 bytes
+   1) 2000 bytes
+   2) 250 bytes
+   3) 500 bytes
+
+Q3C-83. A 1500-byte frame is sent on a 10-Mbps CSMA/CD network with a propagation delay of 5 μs. What is the total time (transmission + propagation)?
+   0) 1.2 ms
+   1) 1.25 ms
+   2) 1.205 ms
+   3) 1.5 ms
+
+Q3C-84. A 1500-byte packet is sent at 1 Gbps over 2 km (2.5 × 10⁸ m/s). What are the transmission time and the propagation time?
+   0) 12 μs and 4 μs
+   1) 12 μs and 8 μs
+   2) 15 μs and 8 μs
+   3) 12 ms and 8 ms
+
+Q3C-85 [has a figure you cannot see; skip if it is needed]. In the figure, A and C share a CSMA/CD cable, 10 μs apart, and time runs down. A starts at 0 μs and C starts at 4 μs. How long does C send before it detects the collision and stops?
+   0) 4 μs
+   1) 10 μs
+   2) 14 μs
+   3) 6 μs
+
+Q3C-86 [has a figure you cannot see; skip if it is needed]. In the figure, A and C share a CSMA/CD cable, 10 μs apart, and time runs down. A starts at 0 μs and C starts at 4 μs. How long does A send before it detects the collision and stops?
+   0) 6 μs
+   1) 10 μs
+   2) 14 μs
+   3) 4 μs
+
+Q3C-87. A CSMA/CD station has collided for the 4th time (K = 4). From which range is R chosen?
+   0) 0 to 3
+   1) 0 to 7
+   2) 0 to 15
+   3) 1 to 16
+
+Q3C-88. A CSMA/CD backoff slot is 1 μs. What is the largest possible backoff time after the 5th collision?
+   0) 31 μs
+   1) 5 μs
+   2) 16 μs
+   3) 32 μs
+
+Q3C-89. Why does a CSMA/CD station send a short jamming signal after it detects a collision?
+   0) To make sure all other stations learn about the collision
+   1) To reserve the channel for its next frame
+   2) To synchronize the stations' clocks
+   3) To tell the receiver the frame size
+
+Q3C-90 [has a figure you cannot see; skip if it is needed]. The figure shows the energy level on a CSMA/CD channel. E is the level of one signal. Which interval shows a collision?
+   0) Interval P
+   1) Interval Q
+   2) Interval R
+   3) Interval S
+
+Q3C-91. How is CSMA/CD different from ALOHA when sending a frame?
+   0) It sends the whole frame and then waits for an acknowledgment
+   1) It transmits and listens at the same time and stops as soon as it detects a collision
+   2) It never needs a backoff
+   3) It sends only at the start of a time slot
+
+Q3C-92. Why does CSMA/CD need a minimum frame size?
+   0) To keep the backoff time short
+   1) To raise the data rate
+   2) The sender must still be sending when news of a collision comes back
+   3) To fill the channel with jamming bits
+
+Q3C-93. Which access method is used in wireless LANs because stations cannot reliably detect collisions?
+   0) CSMA/CD
+   1) Pure ALOHA
+   2) Polling
+   3) CSMA/CA
+
+Q3C-94. A reservation system has 8 stations. How many minislots does each reservation frame contain?
+   0) 1
+   1) 4
+   2) 16
+   3) 8
+
+Q3C-95. The reservation frame of one round, with the minislots of stations 1 to 5 in this order, is 0 1 1 0 1. Which stations send data in this round?
+   0) Stations 2, 3 and 5
+   1) Stations 1 and 4
+   2) Stations 2 and 3 only
+   3) All five stations
+
+Q3C-96. Which reservation frame, with the minislots of stations 1 to 5 in this order, lets only stations 2 and 5 send?
+   0) 0 1 0 0 1
+   1) 1 0 0 1 0
+   2) 0 1 1 0 1
+   3) 0 0 1 0 1
+
+Q3C-97. In polling, the primary has data for a secondary. What does it send first?
+   0) A poll frame
+   1) A token
+   2) A NAK frame
+   3) A select (SEL) frame
+
+Q3C-98. In a polling network these frames are exchanged: the primary sends Poll to A, A answers NAK. The primary sends Poll to B, B answers with a data frame, the primary answers ACK. Which statement is correct?
+   0) A sent data, but it was lost
+   1) B selected the primary to receive data
+   2) The primary sent data to both A and B
+   3) A had nothing to send; B sent one data frame, which the primary acknowledged
+
+Q3C-99. What is the main drawback of the polling method?
+   0) Collisions happen often
+   1) If the primary station fails, the system goes down
+   2) Every station needs a token
+   3) Stations must sense the channel first
+
+Q3C-100. In token passing, when may a station send data?
+   0) Whenever it senses the line idle
+   1) Only in its own reserved minislot
+   2) Whenever the primary polls it
+   3) Only while it holds the token
+
+Q3C-101. Which is a job of token management?
+   0) Choosing the backoff number R
+   1) Detecting a lost or destroyed token
+   2) Sending jamming signals
+   3) Assigning frequency bands
+
+Q3C-102. Four stations pass a token. Which wiring is a star ring, in which a broken cable can be bypassed?
+   0) Each station is wired to the next one, in a circle
+   1) Two circles run in opposite directions through the stations
+   2) All stations are attached to one shared cable
+   3) Each station is wired to a central hub with the ring inside
+
+Q3C-103. What is the main weakness of a physical ring in token passing?
+   0) The token must carry the successor's address
+   1) Stations need two transmitters
+   2) If one link fails, the whole system fails
+   3) A hub is needed
+
+Q3C-104. In the dual-ring topology used by FDDI, what is the second ring for?
+   0) It doubles the data rate all the time
+   1) It runs in the reverse direction and is used only when a link fails
+   2) It carries only the token
+   3) It connects the stations to a hub
+
+Q3C-105. In a bus ring (token bus), how does the token reach the right station?
+   0) The token follows the physical cable order
+   1) The hub forwards it
+   2) The token carries the address of the successor
+   3) Every station keeps the token in turn by time slot
+
+Q3C-106. A 12-MHz channel is shared by 4 stations using FDMA, with a 0.5-MHz guard band between adjacent bands. What bandwidth does each station get?
+   0) 2.625 MHz
+   1) 3 MHz
+   2) 2.5 MHz
+   3) 2.875 MHz
+
+Q3C-107. Four stations share an 8-Mbps channel by TDMA with a 20-ms frame. How many bits can each station send per frame?
+   0) 160,000
+   1) 20,000
+   2) 40,000
+   3) 80,000
+
+Q3C-108. CDMA uses a chip rate of 8 Mchips/s and 8-chip codes. What is the maximum data rate per station?
+   0) 1 Mbps
+   1) 8 Mbps
+   2) 2 Mbps
+   3) 64 Mbps
+
+Q3C-109. Four stations use the chips c1 = [+1 +1 +1 +1], c2 = [+1 −1 +1 −1], c3 = [+1 +1 −1 −1], c4 = [+1 −1 −1 +1]. Station 1 sends 0, stations 2 and 3 send 1, station 4 is silent. What is on the channel?
+   0) [+1 +1 −1 +3]
+   1) [+1 −1 −1 −3]
+   2) [−1 +1 +1 +3]
+   3) [+1 −1 +1 −3]
+
+Q3C-110. The channel carries [+1 −1 −1 −3]. The four stations use c1 = [+1 +1 +1 +1], c2 = [+1 −1 +1 −1], c3 = [+1 +1 −1 −1], c4 = [+1 −1 −1 +1]. What does the receiver decode for station 3?
+   0) Bit 1
+   1) Bit 0
+   2) Silent
+   3) It cannot be decoded
+
+Q3C-111. Which channelization method lets all stations send at the same time over the whole bandwidth?
+   0) FDMA
+   1) CDMA
+   2) TDMA
+   3) Polling

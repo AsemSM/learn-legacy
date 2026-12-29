@@ -1,0 +1,104 @@
+{
+ "B9-4-2-1": "C",
+ "B9-4-2-2": "A",
+ "B9-4-2-3": "B",
+ "B9-4-8-1": "C",
+ "B9-4-8-2": "C",
+ "B9-4-8-3": "B",
+ "B9-4-8-4": "A",
+ "B9-4-10-1": "C",
+ "B9-4-10-2": "B",
+ "B9-4-10-3": "A",
+ "X9B-1": "C",
+ "X9B-2": "A",
+ "X9B-3": "B",
+ "X9B-4": "D",
+ "X9B-5": "A",
+ "X9B-6": "C",
+ "X9B-7": "B",
+ "X9B-8": "D",
+ "X9B-9": "D",
+ "X9B-10": "A",
+ "X9B-11": "C",
+ "X9B-12": "D",
+ "X9B-13": "B",
+ "X9B-14": "A",
+ "X9B-15": "C",
+ "X9B-16": "B",
+ "X9B-17": "A",
+ "X9B-18": "D",
+ "X9B-19": "C",
+ "X9B-20": "B",
+ "X9B-21": "D",
+ "X9B-22": "C",
+ "X9B-23": "A",
+ "X9B-24": "C",
+ "X9B-25": "B",
+ "X9B-26": "D",
+ "X9B-27": "A",
+ "X9B-28": "C",
+ "X9B-29": "B",
+ "X9B-30": "D",
+ "X9B-31": "A",
+ "B9-4-4-1": "rollback",
+ "B9-4-4-2": "update",
+ "B9-4-4-3": "checkpoint",
+ "B9-4-4-4": "start",
+ "B9-4-4-5": "compensation",
+ "B9-4-4-6": "checkpoint",
+ "B9-4-6-1": [
+  "start T1",
+  "start T2",
+  "update T2, Z . . .",
+  "undo T2, Z . . .",
+  "rollback T2",
+  "update T1, Y . . .",
+  "commit T1"
+ ],
+ "B9-4-C1": [
+  "update T2, Y ID, Y original, Y new",
+  "checkpoint T1, T2",
+  "rollback T2"
+ ],
+ "B9-5-2-1": [
+  "SERIALIZABLE",
+  "READ UNCOMMITTED",
+  "REPEATABLE READ",
+  "READ COMMITTED"
+ ],
+ "B9-5-C1": [
+  "SERIALIZABLE",
+  "READ COMMITTED",
+  "READ COMMITTED",
+  "REPEATABLE READ",
+  "READ COMMITTED"
+ ],
+ "B9-5-4-1": [
+  "start",
+  "end",
+  "neither start nor end",
+  "start"
+ ],
+ "B9-5-6-1": "SAVEPOINT",
+ "B9-5-6-2": "ROLLBACK TO",
+ "B9-5-6-3": "RELEASE SAVEPOINT",
+ "B9-5-6-4": "ROLLBACK",
+ "B9-5-8-1": [
+  "False"
+ ],
+ "B9-5-8-2": [
+  "True"
+ ],
+ "B9-5-8-3": [
+  "False"
+ ],
+ "B9-5-8-4": [
+  "False"
+ ],
+ "B9-6-1-1": "START TRANSACTION; INSERT INTO actor (first_name, last_name) VALUES ('VICTOR','ROBERTS'); SELECT first_name, last_name FROM actor WHERE last_name LIKE 'R%'; SAVEPOINT s; DELETE FROM actor WHERE last_name = 'ROBERTS'; SELECT first_name, last_name FROM actor WHERE last_name LIKE 'R%'; ROLLBACK TO s; SELECT first_name, last_name FROM actor WHERE last_name LIKE 'R%'; COMMIT;",
+ "B9-6-1-2": [
+  "After step 2",
+  "After step 7",
+  "After step 9"
+ ]
+}

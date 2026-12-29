@@ -1,0 +1,377 @@
+{
+ "chapter": "ch7",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 363 · Chapter 7|MongoDB and REST APIs: data that stays|",
+   "s": 0,
+   "t": "SWE 363 · Chapter 7",
+   "h": "MongoDB and REST APIs: data that stays",
+   "q": ""
+  },
+  {
+   "id": "forgets",
+   "fp": "0|The map|The data that forgets|",
+   "s": 0,
+   "t": "The map",
+   "h": "The data that forgets",
+   "q": ""
+  },
+  {
+   "id": "documents",
+   "fp": "1|MongoDB|Documents and collections|",
+   "s": 1,
+   "t": "MongoDB",
+   "h": "Documents and collections",
+   "q": ""
+  },
+  {
+   "id": "mongosh",
+   "fp": "1|MongoDB|Talking to MongoDB: mongosh|",
+   "s": 1,
+   "t": "MongoDB",
+   "h": "Talking to MongoDB: mongosh",
+   "q": ""
+  },
+  {
+   "id": "ids",
+   "fp": "1|MongoDB|Every document has an _id|",
+   "s": 1,
+   "t": "MongoDB",
+   "h": "Every document has an _id",
+   "q": ""
+  },
+  {
+   "id": "check-ids",
+   "fp": "1|Check · _id|Which statement is true?|Which statement about <code>_id</code> is true?",
+   "s": 1,
+   "t": "Check · _id",
+   "h": "Which statement is true?",
+   "q": "Which statement about <code>_id</code> is true?"
+  },
+  {
+   "id": "find-findone",
+   "fp": "1|MongoDB|find or findOne|",
+   "s": 1,
+   "t": "MongoDB",
+   "h": "find or findOne",
+   "q": ""
+  },
+  {
+   "id": "operators",
+   "fp": "1|MongoDB|Asking precise questions: query operators|",
+   "s": 1,
+   "t": "MongoDB",
+   "h": "Asking precise questions: query operators",
+   "q": ""
+  },
+  {
+   "id": "check-operators",
+   "fp": "1|Check · Queries|Only 100 and 400|On the four autos, which query finds exactly autos 100 and 400?",
+   "s": 1,
+   "t": "Check · Queries",
+   "h": "Only 100 and 400",
+   "q": "On the four autos, which query finds exactly autos 100 and 400?"
+  },
+  {
+   "id": "updating",
+   "fp": "1|MongoDB|Changing documents: which autos does updateOne change?|",
+   "s": 1,
+   "t": "MongoDB",
+   "h": "Changing documents: which autos does updateOne change?",
+   "q": ""
+  },
+  {
+   "id": "update-operators",
+   "fp": "1|MongoDB|Update operators|",
+   "s": 1,
+   "t": "MongoDB",
+   "h": "Update operators",
+   "q": ""
+  },
+  {
+   "id": "check-update",
+   "fp": "1|Check · Updates|Auto 100 after $inc|Auto 100 has <code>price: 13500</code> and <code>year: 2014</code>. What does it hold after this command?<pre class=\"code\">db.autos.updateOne({ _id: 100 },\n   { $inc: { price: -500, year: 2 } })</pre>",
+   "s": 1,
+   "t": "Check · Updates",
+   "h": "Auto 100 after $inc",
+   "q": "Auto 100 has <code>price: 13500</code> and <code>year: 2014</code>. What does it hold after this command?<pre class=\"code\">db.autos.updateOne({ _id: 100 },\n   { $inc: { price: -500, year: 2 } })</pre>"
+  },
+  {
+   "id": "deleting",
+   "fp": "1|MongoDB|Deleting documents|",
+   "s": 1,
+   "t": "MongoDB",
+   "h": "Deleting documents",
+   "q": ""
+  },
+  {
+   "id": "anything-goes",
+   "fp": "2|Mongoose|The shell accepts anything|",
+   "s": 2,
+   "t": "Mongoose",
+   "h": "The shell accepts anything",
+   "q": ""
+  },
+  {
+   "id": "schema-model",
+   "fp": "2|Mongoose|Schema and model|",
+   "s": 2,
+   "t": "Mongoose",
+   "h": "Schema and model",
+   "q": ""
+  },
+  {
+   "id": "saving",
+   "fp": "2|Mongoose|Saving Sue Black|",
+   "s": 2,
+   "t": "Mongoose",
+   "h": "Saving Sue Black",
+   "q": ""
+  },
+  {
+   "id": "validation",
+   "fp": "2|Mongoose|When the schema says no|",
+   "s": 2,
+   "t": "Mongoose",
+   "h": "When the schema says no",
+   "q": ""
+  },
+  {
+   "id": "check-validation",
+   "fp": "2|Check · Validation|A student without a name|With the student schema (name required), the route runs <code>await new Student({ gpa: 2.5, interests: [\"chess\"] }).save()</code> inside try/catch. What happens?",
+   "s": 2,
+   "t": "Check · Validation",
+   "h": "A student without a name",
+   "q": "With the student schema (name required), the route runs <code>await new Student({ gpa: 2.5, interests: [\"chess\"] }).save()</code> inside try/catch. What happens?"
+  },
+  {
+   "id": "finding",
+   "fp": "2|Mongoose|Finding with Mongoose|",
+   "s": 2,
+   "t": "Mongoose",
+   "h": "Finding with Mongoose",
+   "q": ""
+  },
+  {
+   "id": "chaining",
+   "fp": "2|Mongoose|Chaining a query: which two students are kept?|",
+   "s": 2,
+   "t": "Mongoose",
+   "h": "Chaining a query: which two students are kept?",
+   "q": ""
+  },
+  {
+   "id": "mongoose-update",
+   "fp": "2|Mongoose|Updating and deleting with Mongoose|",
+   "s": 2,
+   "t": "Mongoose",
+   "h": "Updating and deleting with Mongoose",
+   "q": ""
+  },
+  {
+   "id": "project",
+   "fp": "2|Mongoose|Splitting the project|",
+   "s": 2,
+   "t": "Mongoose",
+   "h": "Splitting the project",
+   "q": ""
+  },
+  {
+   "id": "check-mongoose",
+   "fp": "2|Check · Mongoose|Nobody there|No student is named Nobody. What does <code>await Student.find({ name: \"Nobody\" })</code> resolve to?",
+   "s": 2,
+   "t": "Check · Mongoose",
+   "h": "Nobody there",
+   "q": "No student is named Nobody. What does <code>await Student.find({ name: \"Nobody\" })</code> resolve to?"
+  },
+  {
+   "id": "web-api",
+   "fp": "3|REST APIs|Pages or data? RESTful web APIs|",
+   "s": 3,
+   "t": "REST APIs",
+   "h": "Pages or data? RESTful web APIs",
+   "q": ""
+  },
+  {
+   "id": "verbs",
+   "fp": "3|REST APIs|Verbs, CRUD and status codes|",
+   "s": 3,
+   "t": "REST APIs",
+   "h": "Verbs, CRUD and status codes",
+   "q": ""
+  },
+  {
+   "id": "check-verbs",
+   "fp": "3|Check · Verbs|Which verb answers 201?|In the Music API, which request gets <b>201 Created</b> when it succeeds?",
+   "s": 3,
+   "t": "Check · Verbs",
+   "h": "Which verb answers 201?",
+   "q": "In the Music API, which request gets <b>201 Created</b> when it succeeds?"
+  },
+  {
+   "id": "router",
+   "fp": "3|REST APIs|A router for the API|",
+   "s": 3,
+   "t": "REST APIs",
+   "h": "A router for the API",
+   "q": ""
+  },
+  {
+   "id": "receiving-json",
+   "fp": "3|REST APIs|Receiving JSON|",
+   "s": 3,
+   "t": "REST APIs",
+   "h": "Receiving JSON",
+   "q": ""
+  },
+  {
+   "id": "rest-client",
+   "fp": "3|REST APIs|Testing an API with REST Client|",
+   "s": 3,
+   "t": "REST APIs",
+   "h": "Testing an API with REST Client",
+   "q": ""
+  },
+  {
+   "id": "music-files",
+   "fp": "3|REST APIs|The Music API meets MongoDB|",
+   "s": 3,
+   "t": "REST APIs",
+   "h": "The Music API meets MongoDB",
+   "q": ""
+  },
+  {
+   "id": "searching",
+   "fp": "3|REST APIs|Searching: all songs or one genre|",
+   "s": 3,
+   "t": "REST APIs",
+   "h": "Searching: all songs or one genre",
+   "q": ""
+  },
+  {
+   "id": "three-answers",
+   "fp": "3|REST APIs|GET by id: what comes back for a missing song?|",
+   "s": 3,
+   "t": "REST APIs",
+   "h": "GET by id: what comes back for a missing song?",
+   "q": ""
+  },
+  {
+   "id": "check-three",
+   "fp": "3|Check · GET by id|Not a valid ObjectId|Using the GET <code>/:id</code> route on this slide, what does <code>GET /api/songs/someid</code> get?",
+   "s": 3,
+   "t": "Check · GET by id",
+   "h": "Not a valid ObjectId",
+   "q": "Using the GET <code>/:id</code> route on this slide, what does <code>GET /api/songs/someid</code> get?"
+  },
+  {
+   "id": "put",
+   "fp": "3|REST APIs|Updating a song with PUT|",
+   "s": 3,
+   "t": "REST APIs",
+   "h": "Updating a song with PUT",
+   "q": ""
+  },
+  {
+   "id": "delete-song",
+   "fp": "3|REST APIs|Deleting a song|",
+   "s": 3,
+   "t": "REST APIs",
+   "h": "Deleting a song",
+   "q": ""
+  },
+  {
+   "id": "check-put",
+   "fp": "3|Check · PUT|Which PUT requests get 204?|Using the PUT route on the slide above, which request gets <b>204</b>?",
+   "s": 3,
+   "t": "Check · PUT",
+   "h": "Which PUT requests get 204?",
+   "q": "Using the PUT route on the slide above, which request gets <b>204</b>?"
+  },
+  {
+   "id": "fetch-get",
+   "fp": "4|fetch|The page asks: fetch GET|",
+   "s": 4,
+   "t": "fetch",
+   "h": "The page asks: fetch GET",
+   "q": ""
+  },
+  {
+   "id": "fetch-post",
+   "fp": "4|fetch|Sending a song: fetch POST|",
+   "s": 4,
+   "t": "fetch",
+   "h": "Sending a song: fetch POST",
+   "q": ""
+  },
+  {
+   "id": "check-fetch-post",
+   "fp": "4|Check · fetch POST|Which call creates the song?|The Music API uses <code>express.json()</code>. Which call makes it create the song?",
+   "s": 4,
+   "t": "Check · fetch POST",
+   "h": "Which call creates the song?",
+   "q": "The Music API uses <code>express.json()</code>. Which call makes it create the song?"
+  },
+  {
+   "id": "fetch-ok",
+   "fp": "4|fetch|fetch and a 404: what does try/catch catch?|",
+   "s": 4,
+   "t": "fetch",
+   "h": "fetch and a 404: what does try/catch catch?",
+   "q": ""
+  },
+  {
+   "id": "pages",
+   "fp": "4|fetch|PUT and DELETE from the page|",
+   "s": 4,
+   "t": "fetch",
+   "h": "PUT and DELETE from the page",
+   "q": ""
+  },
+  {
+   "id": "whole-loop",
+   "fp": "5|Mixed review|The whole loop, and every status code|",
+   "s": 5,
+   "t": "Mixed review",
+   "h": "The whole loop, and every status code",
+   "q": ""
+  },
+  {
+   "id": "who-returns",
+   "fp": "5|Mixed review|Who returns null, who returns [], who throws|",
+   "s": 5,
+   "t": "Mixed review",
+   "h": "Who returns null, who returns [], who throws",
+   "q": ""
+  },
+  {
+   "id": "concept-index",
+   "fp": "5|Concept index|Jump to the slide that explains each idea|",
+   "s": 5,
+   "t": "Concept index",
+   "h": "Jump to the slide that explains each idea",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "5|Finish||",
+   "s": 5,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-16"
+  }
+ ]
+}

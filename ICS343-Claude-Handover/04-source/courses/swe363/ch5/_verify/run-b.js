@@ -1,0 +1,12 @@
+const {chromium}=require('playwright-core');const fs=require('fs');
+(async()=>{const br=await chromium.launch({executablePath:process.env.LOCALAPPDATA+'/ms-playwright/chromium-1259/chrome-win64/chrome.exe'});const p=await br.newPage();
+p.on('console',m=>console.log('['+m.type()+']',m.text().slice(0,170)));p.on('pageerror',e=>console.log('PAGEERROR',e.message.slice(0,150)));
+await p.setContent('<div id="root"></div>');await p.addScriptTag({content:fs.readFileSync('b.out.js','utf8')});await p.waitForTimeout(300);
+console.log('== reg1 typed');await p.fill('#username','fangirl202');await p.click('#f1 input[type=submit]');
+console.log('== reg1 empty');await p.fill('#username','');await p.click('#f1 input[type=submit]');
+console.log('== ctl');await p.type('#u2','fan girl');console.log('ctl shows',await p.inputValue('#u2'));await p.click('#s2');
+console.log('== fixed');await p.type('#fixed','abc');console.log('fixed shows',await p.inputValue('#fixed'));
+console.log('== multi');console.log(await p.evaluate(()=>snap()));await p.type('#mu','snoopy');console.log(await p.evaluate(()=>snap()));await p.click('#s3');
+console.log('== bio');await p.type('#bio','hi');
+console.log('== stale');await p.click('#stale');console.log('button shows',await p.textContent('#stale'));
+await br.close();})();

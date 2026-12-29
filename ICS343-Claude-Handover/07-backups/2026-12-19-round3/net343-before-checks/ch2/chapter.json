@@ -1,0 +1,23 @@
+{
+ "id": "ch2",
+ "num": 2,
+ "short": "Physical layer",
+ "title": "The physical layer",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE",
+  "ops": "OPS"
+ },
+ "tutor": {
+  "focus": "Chapter 2: The physical layer. The student is learning it from these slides for a quiz (multiple choice and short answers).",
+  "numbers": "every computed value must come from the calc tool (ops ch2.*) when it is available. Never do arithmetic in your head.",
+  "calcTopics": "line codes, 4B/5B, TDM, FDM, Nyquist, Shannon"
+ }
+}

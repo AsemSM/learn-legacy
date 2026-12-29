@@ -1,0 +1,14 @@
+{
+ "id": "ch4:P4-1",
+ "num": "P4-1",
+ "section": "s3",
+ "key": false,
+ "keyNote": "",
+ "book": "",
+ "explanation": "Split each byte into two 4-bit groups: `0101 1010` is **5A**, `0001 0001` is **11**, and so on. Answer: **5A:11:55:18:AA:0F**.",
+ "note": "",
+ "src": "Book (Forouzan 6e), Ch. 4, P4-1",
+ "prompt": "What is the hexadecimal equivalent of this Ethernet address?\n\n```\n01011010 00010001 01010101 00011000 10101010 00001111\n```",
+ "kind": "short",
+ "answer": "5A:11:55:18:AA:0F"
+}

@@ -1,0 +1,6 @@
+{
+ "id": "net-route",
+ "title": "Routing engine and figures (computer networks)",
+ "files": ["engine.js", "figures.js", "main.js"],
+ "registers": {"kinds": []}
+}

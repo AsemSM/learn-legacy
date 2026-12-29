@@ -1,0 +1,12 @@
+{"kinds":{},"symbols":[],"synonyms":{"b+-tree":"b+tree","fanout":"fan-out"},"terms":{
+"multi-level index":{"name":"multi-level index","def":"An index with levels. Each level points into the one below, and the top level is one block.","home":"ch8b:multi-level"},
+"fan-out":{"name":"fan-out","def":"The number of index entries in one block.","home":"ch8b:fan-out"},
+"branch":{"name":"branch","def":"A path from the top block of an index to a bottom block.","home":"ch8b:grow"},
+"balanced":{"name":"balanced","def":"All branches of the index have the same length.","home":"ch8b:grow"},
+"B-tree":{"name":"B-tree","def":"A multi-level index in which no value is repeated. Table pointers can be at any level.","home":"ch8b:b-trees"},
+"B+tree":{"name":"B+tree","def":"A multi-level index with all values and all table pointers in the bottom level.","home":"ch8b:b-trees"},
+"physical design":{"name":"physical design","def":"Choosing table structures, indexes and partitions. It changes speed, never results.","home":"ch8b:physical"},
+"storage engine":{"name":"storage engine","def":"The part of a database system that reads and writes the storage media.","home":"ch8b:physical"},
+"composite index":{"name":"composite index","def":"One index over several columns.","home":"ch8b:create-index"},
+"partition":{"name":"partition","def":"A part of a table that is stored separately.","home":"ch8b:tuning"}
+}}

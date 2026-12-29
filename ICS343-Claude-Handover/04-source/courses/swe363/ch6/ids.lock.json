@@ -1,0 +1,321 @@
+{
+ "chapter": "ch6",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 363 · Chapter 6|Node.js and Express: JavaScript that answers requests|",
+   "s": 0,
+   "t": "SWE 363 · Chapter 6",
+   "h": "Node.js and Express: JavaScript that answers requests",
+   "q": ""
+  },
+  {
+   "id": "journey",
+   "fp": "0|The map|Front end, back end, database|",
+   "s": 0,
+   "t": "The map",
+   "h": "Front end, back end, database",
+   "q": ""
+  },
+  {
+   "id": "libraries-frameworks",
+   "fp": "1|Full stack and Node.js|Libraries and frameworks|",
+   "s": 1,
+   "t": "Full stack and Node.js",
+   "h": "Libraries and frameworks",
+   "q": ""
+  },
+  {
+   "id": "pages-and-apis",
+   "fp": "1|Full stack and Node.js|Dynamic pages and web APIs|",
+   "s": 1,
+   "t": "Full stack and Node.js",
+   "h": "Dynamic pages and web APIs",
+   "q": ""
+  },
+  {
+   "id": "databases",
+   "fp": "1|Full stack and Node.js|Where the data sits|",
+   "s": 1,
+   "t": "Full stack and Node.js",
+   "h": "Where the data sits",
+   "q": ""
+  },
+  {
+   "id": "node-runtime",
+   "fp": "1|Full stack and Node.js|Node.js: JavaScript outside the browser|",
+   "s": 1,
+   "t": "Full stack and Node.js",
+   "h": "Node.js: JavaScript outside the browser",
+   "q": ""
+  },
+  {
+   "id": "http-server",
+   "fp": "1|Full stack and Node.js|A web server in six lines|",
+   "s": 1,
+   "t": "Full stack and Node.js",
+   "h": "A web server in six lines",
+   "q": ""
+  },
+  {
+   "id": "bare-server",
+   "fp": "1|Full stack and Node.js|What the bare server cannot do|",
+   "s": 1,
+   "t": "Full stack and Node.js",
+   "h": "What the bare server cannot do",
+   "q": ""
+  },
+  {
+   "id": "check-http",
+   "fp": "1|Check · The http server|Starting to listen|In the http server, which call makes the server start accepting requests on port 3000?",
+   "s": 1,
+   "t": "Check · The http server",
+   "h": "Starting to listen",
+   "q": "In the http server, which call makes the server start accepting requests on port 3000?"
+  },
+  {
+   "id": "npm-local-global",
+   "fp": "2|npm and packages|Projects, packages and npm|",
+   "s": 2,
+   "t": "npm and packages",
+   "h": "Projects, packages and npm",
+   "q": ""
+  },
+  {
+   "id": "npm-commands",
+   "fp": "2|npm and packages|npm commands and require|",
+   "s": 2,
+   "t": "npm and packages",
+   "h": "npm commands and require",
+   "q": ""
+  },
+  {
+   "id": "package-json",
+   "fp": "2|npm and packages|package.json and the caret|",
+   "s": 2,
+   "t": "npm and packages",
+   "h": "package.json and the caret",
+   "q": ""
+  },
+  {
+   "id": "check-npm",
+   "fp": "2|Check · npm|Where a global install goes|Where does <code>npm install grunt -g</code> put the grunt package?",
+   "s": 2,
+   "t": "Check · npm",
+   "h": "Where a global install goes",
+   "q": "Where does <code>npm install grunt -g</code> put the grunt package?"
+  },
+  {
+   "id": "why-modules",
+   "fp": "3|Modules|Two files, one name|",
+   "s": 3,
+   "t": "Modules",
+   "h": "Two files, one name",
+   "q": ""
+  },
+  {
+   "id": "exporting",
+   "fp": "3|Modules|Exporting: named and default|",
+   "s": 3,
+   "t": "Modules",
+   "h": "Exporting: named and default",
+   "q": ""
+  },
+  {
+   "id": "importing",
+   "fp": "3|Modules|Importing in the page|",
+   "s": 3,
+   "t": "Modules",
+   "h": "Importing in the page",
+   "q": ""
+  },
+  {
+   "id": "module-breaks",
+   "fp": "3|Modules|Which alerts survive a broken module?|",
+   "s": 3,
+   "t": "Modules",
+   "h": "Which alerts survive a broken module?",
+   "q": ""
+  },
+  {
+   "id": "check-modules",
+   "fp": "3|Check · Modules|Importing the default|Which line imports the default export of <code>goodbye.js</code> in the module demo page?",
+   "s": 3,
+   "t": "Check · Modules",
+   "h": "Importing the default",
+   "q": "Which line imports the default export of <code>goodbye.js</code> in the module demo page?"
+  },
+  {
+   "id": "express-static",
+   "fp": "4|Express|Express: a server from a folder|",
+   "s": 4,
+   "t": "Express",
+   "h": "Express: a server from a folder",
+   "q": ""
+  },
+  {
+   "id": "routes",
+   "fp": "4|Express|Routes: a method and a path|",
+   "s": 4,
+   "t": "Express",
+   "h": "Routes: a method and a path",
+   "q": ""
+  },
+  {
+   "id": "check-routes",
+   "fp": "4|Check · Routes|Which URL reaches the droids?|The app runs on port 3000. Which URL gets the droids message?<pre class=\"code\">app.get(\"/droids\", function(req, res) {\n   res.send(\"These aren't the droids you're looking for.\");\n});</pre>",
+   "s": 4,
+   "t": "Check · Routes",
+   "h": "Which URL reaches the droids?",
+   "q": "The app runs on port 3000. Which URL gets the droids message?<pre class=\"code\">app.get(\"/droids\", function(req, res) {\n   res.send(\"These aren't the droids you're looking for.\");\n});</pre>"
+  },
+  {
+   "id": "sending",
+   "fp": "4|Express|What a route sends back|",
+   "s": 4,
+   "t": "Express",
+   "h": "What a route sends back",
+   "q": ""
+  },
+  {
+   "id": "middleware",
+   "fp": "4|Express|Middleware: a stop on the way in|",
+   "s": 4,
+   "t": "Express",
+   "h": "Middleware: a stop on the way in",
+   "q": ""
+  },
+  {
+   "id": "order-rule",
+   "fp": "4|Express|What if the logger moves below the route?|",
+   "s": 4,
+   "t": "Express",
+   "h": "What if the logger moves below the route?",
+   "q": ""
+  },
+  {
+   "id": "check-middleware",
+   "fp": "4|Check · Middleware|Logging a request nobody handles|logRequest is enabled with <code>app.use</code> above <code>app.get(\"/hello\", ...)</code>. What does a GET request for <code>/</code> print in the terminal?",
+   "s": 4,
+   "t": "Check · Middleware",
+   "h": "Logging a request nobody handles",
+   "q": "logRequest is enabled with <code>app.use</code> above <code>app.get(\"/hello\", ...)</code>. What does a GET request for <code>/</code> print in the terminal?"
+  },
+  {
+   "id": "forgetting-next",
+   "fp": "4|Express|Forgetting next(): what does the browser get?|",
+   "s": 4,
+   "t": "Express",
+   "h": "Forgetting next(): what does the browser get?",
+   "q": ""
+  },
+  {
+   "id": "morgan",
+   "fp": "4|Express|Ready-made middleware|",
+   "s": 4,
+   "t": "Express",
+   "h": "Ready-made middleware",
+   "q": ""
+  },
+  {
+   "id": "query",
+   "fp": "5|Request data|Data in the URL: what reaches req.query?|",
+   "s": 5,
+   "t": "Request data",
+   "h": "Data in the URL: what reaches req.query?",
+   "q": ""
+  },
+  {
+   "id": "check-query",
+   "fp": "5|Check · Query strings|Reading the city|The URL is <code>/weather?city=Dallas</code>. How does the route callback read the city?",
+   "s": 5,
+   "t": "Check · Query strings",
+   "h": "Reading the city",
+   "q": "The URL is <code>/weather?city=Dallas</code>. How does the route callback read the city?"
+  },
+  {
+   "id": "form-post",
+   "fp": "5|Request data|Data in a form: req.body|",
+   "s": 5,
+   "t": "Request data",
+   "h": "Data in a form: req.body",
+   "q": ""
+  },
+  {
+   "id": "no-parser",
+   "fp": "5|Request data|Two requests, and one missing line|",
+   "s": 5,
+   "t": "Request data",
+   "h": "Two requests, and one missing line",
+   "q": ""
+  },
+  {
+   "id": "params",
+   "fp": "5|Request data|Data in the path: req.params|",
+   "s": 5,
+   "t": "Request data",
+   "h": "Data in the path: req.params",
+   "q": ""
+  },
+  {
+   "id": "check-params",
+   "fp": "5|Check · Route parameters|An empty username|With <code>app.get(\"/users/:username\", ...)</code> sending <code>\"&lt;h1&gt;Profile for \" + username + \"&lt;/h1&gt;\"</code>, what does a request for <code>/users/</code> get?",
+   "s": 5,
+   "t": "Check · Route parameters",
+   "h": "An empty username",
+   "q": "With <code>app.get(\"/users/:username\", ...)</code> sending <code>\"&lt;h1&gt;Profile for \" + username + \"&lt;/h1&gt;\"</code>, what does a request for <code>/users/</code> get?"
+  },
+  {
+   "id": "app-param",
+   "fp": "5|Request data|app.param and a JSON answer|",
+   "s": 5,
+   "t": "Request data",
+   "h": "app.param and a JSON answer",
+   "q": ""
+  },
+  {
+   "id": "myproject",
+   "fp": "6|Mixed review|The whole myproject server|",
+   "s": 6,
+   "t": "Mixed review",
+   "h": "The whole myproject server",
+   "q": ""
+  },
+  {
+   "id": "summary",
+   "fp": "6|Mixed review|Where does the data live?|",
+   "s": 6,
+   "t": "Mixed review",
+   "h": "Where does the data live?",
+   "q": ""
+  },
+  {
+   "id": "concept-index",
+   "fp": "6|Concept index|Jump to the slide that explains each idea|",
+   "s": 6,
+   "t": "Concept index",
+   "h": "Jump to the slide that explains each idea",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "6|Finish||",
+   "s": 6,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-16"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "chapter": "two",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|Chapter 7|Functional dependence and normal forms|",
+   "s": 0,
+   "t": "Chapter 7",
+   "h": "Functional dependence and normal forms",
+   "q": ""
+  },
+  {
+   "id": "dep",
+   "fp": "1|Dependence|One column decides another|",
+   "s": 1,
+   "t": "Dependence",
+   "h": "One column decides another",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "1|Finish||",
+   "s": 1,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": []
+}

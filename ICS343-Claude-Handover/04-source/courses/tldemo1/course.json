@@ -1,0 +1,14 @@
+{
+ "id": "tldemo1",
+ "code": "TLDEMO 1",
+ "title": "logic lab demo",
+ "school": "KFUPM",
+ "chapters": ["ch1"],
+ "dirs": {"ch1": "ch1"},
+ "tutor": "tutor.md",
+ "synonyms": "synonyms.json",
+ "systems": ["test-logic"],
+ "search": "An interactive course on logic lab demo (TLDEMO 1): a throwaway demo of the test-logic system: truth tables, determination, active clause pairs, the XOR derivation and the code trace kit.",
+ "layout": "wide",
+ "lang": "Java"
+}

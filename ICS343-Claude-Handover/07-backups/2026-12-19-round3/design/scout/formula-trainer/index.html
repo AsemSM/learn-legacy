@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Formula trainer (scout prototype)</title>
+<link rel="stylesheet" href="../scout.css">
+<style>
+.fx{font-family:var(--f-read);font-size:18px;color:var(--ink);background:var(--accent-soft);border-radius:8px;padding:8px 12px;display:inline-block;line-height:1.6}
+.opt .fxo{font-family:var(--f-read);color:var(--ink)}
+.kind{font-size:13px;font-weight:650;color:var(--accent);letter-spacing:.02em}
+.dots{display:inline-flex;gap:4px}.dots i{width:9px;height:9px;border-radius:50%;background:var(--track)}.dots i.k{background:var(--good)}.dots i.n{background:var(--bad)}
+.cat{display:grid;grid-template-columns:1fr;gap:10px}
+.fcard h3{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.fcard .when{margin:8px 0 0;font-family:var(--f-read)}
+.syms{margin:8px 0 0;padding-left:18px;color:var(--text);font-size:15px}
+.prog{display:flex;align-items:center;gap:12px;margin:6px 0 16px}.prog .bar{flex:1}
+.src{font-size:13px;color:var(--muted);margin-top:8px}
+.fb{margin-top:14px}
+.secthead{display:flex;justify-content:space-between;align-items:baseline;margin:22px 0 8px}
+</style>
+</head>
+<body>
+<div class="top"><div class="crumb">ICS 343 / <b id="crumb">Formulas</b></div><button class="btn theme" id="themeBtn" aria-label="Switch light or dark">&#9680;</button></div>
+<main class="wrap" id="app"></main>
+<script src="../data/formulas.js"></script>
+<script>
+/* Formula trainer prototype. Storage key u1:ics343:formulas  {id:{h:[1,0,1...last 6], t}}. */
+(function(){
+var F=window.FORMULAS,KEY='u1:ics343:formulas',app=document.getElementById('app');
+var CHN={ch3:'Chapter 3, Data link',ch4:'Chapter 4, LANs',ch6:'Chapter 6, Devices and VLANs'};
+var BY={};F.forEach(function(f){BY[f.id]=f});
+var H;try{H=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){H={}}
+function save(){localStorage.setItem(KEY,JSON.stringify(H))}
+function hist(id){return (H[id]&&H[id].h)||[]}
+function rec(id,ok){var h=H[id]=H[id]||{h:[]};h.h.push(ok?1:0);h.h=h.h.slice(-6);h.t=Date.now();save()}
+function dots(id){var h=hist(id).slice(-3);while(h.length<3)h.unshift(-1);return '<span class="dots" aria-label="Last three tries">'+h.map(function(x){return '<i class="'+(x===1?'k':x===0?'n':'')+'"></i>'}).join('')+'</span>'}
+function strength(id){var h=hist(id);if(!h.length)return 0;var s=0;h.slice(-3).forEach(function(x){s+=x});return s/Math.min(3,h.length)*(h.length>=2?1:0.6)}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function r(arr){return arr[Math.floor(Math.random()*arr.length)]}
+function plain(s){var d=document.createElement('div');d.innerHTML=s;return d.textContent}
+/* ---------- question makers (all from the catalogue; no AI text) ---------- */
+function mkWhich(f){var sit=r(f.sit);var others=shuffle(F.filter(function(g){return g.id!==f.id&&plain(g.expr)!==plain(f.expr)}));
+  var pool=(f.conf||[]).map(function(id){return BY[id]}).filter(Boolean);others.forEach(function(g){if(pool.indexOf(g)<0)pool.push(g)});
+  var opts=shuffle([f].concat(pool.slice(0,3)));
+  return {kind:'Which formula?',f:f,q:'<div class="q">'+sit.t+'</div><p class="muted" style="margin:8px 0 0">Which formula do you need?</p>',src:sit.src,o:opts.map(function(g){return '<span class="fxo">'+g.expr+'</span>'}),a:opts.indexOf(f)}}
+function mkCloze(f){var c=r(f.cloze);var idx=shuffle(c.o.map(function(_,k){return k}));
+  return {kind:'Complete it',f:f,q:'<div class="q">'+f.name+'</div><div class="fx" style="margin-top:10px">'+c.x+'</div><p class="muted" style="margin:8px 0 0">What goes in the box?</p>',o:idx.map(function(k){return c.o[k]}),a:idx.indexOf(c.a)}}
+function mkSym(f){var s=r(f.syms);var wrong=shuffle(F.filter(function(g){return g.id!==f.id}).reduce(function(a,g){return a.concat(g.syms.map(function(x){return x[1]}))},[]).filter(function(m){return m!==s[1]})).slice(0,3);
+  var o=shuffle([s[1]].concat(wrong));
+  return {kind:'What does it mean?',f:f,q:'<div class="fx">'+f.expr+'</div><div class="q" style="margin-top:10px">What is <b>'+s[0]+'</b> here?</div>',o:o,a:o.indexOf(s[1])}}
+function mkUse(f){var g=f.gen(r);return {kind:'Use it',f:f,q:'<div class="q">'+g.q+'</div>',num:g}}
+function makers(f){var m=[mkWhich,mkCloze];if(f.syms.length)m.push(mkSym);if(f.gen)m.push(mkUse);return m}
+/* ---------- a session: mixed across chapters, weakest first, misses come back 3 items later ---------- */
+var SES=null;
+function start(chs,n,only){
+  var pool=F.filter(function(f){return chs.indexOf(f.ch)>=0&&(!only||only.indexOf(f.id)>=0)});
+  pool=shuffle(pool).sort(function(a,b){return strength(a.id)-strength(b.id)});
+  var pick=pool.slice(0,Math.min(n,pool.length)),q=[],kinds=0;
+  pick.forEach(function(f){var m=makers(f);q.push(m[(kinds++)%m.length](f))});
+  q=shuffle(q);
+  for(var i=1;i<q.length;i++)if(q[i].f.ch===q[i-1].f.ch)for(var j=i+1;j<q.length;j++)if(q[j].f.ch!==q[i-1].f.ch){var t=q[i];q[i]=q[j];q[j]=t;break}
+  SES={q:q,i:0,done:0,total:q.length,res:{},back:{},chs:chs};view()}
+function view(){
+  if(!SES)return home();
+  var it=SES.q[SES.i];if(!it)return summary();
+  document.getElementById('crumb').textContent='Formula session';
+  var L='ABCD',body=it.num?'<div class="row" style="margin-top:12px"><input class="ans" id="num" inputmode="decimal" autocomplete="off" placeholder="Your answer'+(it.num.u?' in '+plain(it.num.u):'')+'"><button class="btn primary" id="chk">Check</button></div>'
+    :'<div role="radiogroup" style="margin-top:6px">'+it.o.map(function(o,k){return '<button class="opt" role="radio" aria-checked="false" data-k="'+k+'"><span class="k">'+L[k]+'</span><span>'+o+'</span></button>'}).join('')+'</div>';
+  var left=SES.q.length-SES.i;
+  app.innerHTML='<div class="prog"><span class="muted">'+SES.done+' done</span><div class="bar"><i style="width:'+Math.round(100*SES.done/(SES.done+left))+'%"></i></div><span class="muted">'+left+' to go</span></div>'+
+   '<div class="card"><div class="row" style="justify-content:space-between"><span class="kind">'+it.kind+(it.again?' &middot; again':'')+'</span><span class="muted" style="font-size:13px">'+CHN[it.f.ch].split(',')[0]+'</span></div><div style="margin-top:8px">'+it.q+'</div>'+body+'<div id="fb"></div></div>';
+  if(it.num){var inp=document.getElementById('num');inp.focus();var go=function(){if(!inp.value.trim())return;var v=parseFloat(inp.value.replace(/,/g,'').replace(/\s/g,''));var a=it.num.a,tol=it.num.tol!=null?it.num.tol:Math.max(Math.abs(a)*0.01,1e-9);answer(isFinite(v)&&Math.abs(v-a)<=tol,'Answer: <b>'+fmtN(a)+(it.num.u?' '+it.num.u:'')+'</b>. Working: '+it.num.w)};
+    document.getElementById('chk').onclick=go;inp.onkeydown=function(e){if(e.key==='Enter')go()}}
+  else app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){if(app.querySelector('.opt.ok'))return;var k=+b.dataset.k;b.setAttribute('aria-checked','true');
+    app.querySelectorAll('.opt')[it.a].classList.add('ok');if(k!==it.a)b.classList.add('no');answer(k===it.a,'')}});
+}
+function answer(ok,extra){
+  var it=SES.q[SES.i],f=it.f;rec(f.id,ok);
+  if(!ok&&!it.again){var again=makers(f).map(function(m){return m(f)});var nx=again.filter(function(x){return x.kind!==it.kind});var a2=(nx.length?r(nx):again[0]);a2.again=true;SES.q.splice(Math.min(SES.i+4,SES.q.length),0,a2)}
+  SES.res[f.id]=SES.res[f.id]==null?ok:SES.res[f.id]&&ok;
+  document.getElementById('fb').innerHTML='<div class="fb"><span class="tag '+(ok?'good':'bad')+'">'+(ok?'Right':'Not yet'+(it.again?'':', it comes back in a few questions'))+'</span>'+(extra?'<div class="why">'+extra+'</div>':'')+
+   '<div class="why"><b>'+f.name+'</b><div class="fx" style="margin:8px 0;font-size:16.5px">'+f.expr+'</div><div>Use it when: '+f.when+'</div><ul class="syms">'+f.syms.map(function(s){return '<li><b>'+s[0]+'</b>: '+s[1]+'</li>'}).join('')+'</ul></div>'+
+   '<div class="row" style="margin-top:12px;justify-content:space-between"><a class="btn quiet" style="display:inline-flex;align-items:center;text-decoration:none" href="#'+f.ch+'-'+f.sl+'">Open the slide</a>'+
+   '<button class="btn quiet" id="note" title="Opens your Notes margin on this slide with a Formula note">Write my formula note</button><button class="btn primary" id="nx">Next</button></div></div>';
+  var inp=document.getElementById('num');if(inp)inp.disabled=true;var c=document.getElementById('chk');if(c)c.disabled=true;
+  document.getElementById('note').onclick=function(){this.textContent='In the app: opens a Formula note on that slide';this.disabled=true};
+  var nb=document.getElementById('nx');nb.focus();nb.onclick=function(){SES.i++;SES.done++;view();window.scrollTo(0,0)};
+}
+function summary(){
+  document.getElementById('crumb').textContent='Session done';
+  var ids=Object.keys(SES.res),miss=ids.filter(function(id){return !SES.res[id]}),firstOk=ids.length-miss.length;
+  app.innerHTML='<h1>'+firstOk+' of '+ids.length+' formulas right the first time</h1><p class="sub">Each miss came back once more inside the session. These are the ones still worth a look:</p>'+
+   (miss.length?miss.map(function(id){var f=BY[id];return '<div class="card fcard"><h3>'+f.name+dots(id)+'</h3><div class="fx" style="margin-top:8px">'+f.expr+'</div><p class="when">'+f.when+'</p></div>'}).join(''):'<div class="card">None. Every formula was right the first time.</div>')+
+   '<div class="row" style="margin-top:18px">'+(miss.length?'<button class="btn primary" id="again">Again, only these '+miss.length+'</button>':'')+'<button class="btn" id="home">All formulas</button></div>';
+  var a=document.getElementById('again');if(a)a.onclick=function(){start(SES.chs,miss.length,miss)};
+  document.getElementById('home').onclick=function(){SES=null;home()};
+}
+/* ---------- the catalogue ---------- */
+var chs=['ch3','ch4'];
+function home(){
+  document.getElementById('crumb').textContent='Formulas';
+  var weak=F.filter(function(f){return hist(f.id).length&&strength(f.id)<0.67}).length,tried=F.filter(function(f){return hist(f.id).length}).length;
+  var html='<h1>Formulas</h1><p class="sub">Every formula on your slides, and what each one is for. No formula sheet in the exam, so practise choosing the formula from the situation, not only using it.</p>'+
+   '<div class="card" style="margin-top:20px"><h2>Train</h2><p class="sub">12 questions mixed across chapters: which formula for this situation, complete it, what a symbol means, and use it with new numbers. Weakest formulas first.</p>'+
+   '<div class="row" style="margin-top:12px" id="chs">'+['ch3','ch4'].map(function(c){return '<button class="chip" data-ch="'+c+'" aria-pressed="'+(chs.indexOf(c)>=0)+'">'+CHN[c]+'</button>'}).join('')+'<span class="muted" style="font-size:14px">Chapter 6 has no formulas on its slides.</span></div>'+
+   '<div class="row" style="margin-top:14px"><button class="btn primary" id="go">Start 12 questions</button>'+(weak?'<button class="btn" id="weak">Only my '+weak+' shaky ones</button>':'')+'</div>'+
+   '<p class="src">'+tried+' of '+F.length+' tried so far.</p></div>';
+  ['ch3','ch4'].forEach(function(c){var list=F.filter(function(f){return f.ch===c});
+    html+='<div class="secthead"><h2>'+CHN[c]+'</h2><span class="muted">'+list.length+' formulas</span></div><div class="cat">'+list.map(function(f){
+      return '<div class="card fcard"><h3><span>'+f.name+'</span>'+dots(f.id)+'</h3><div class="fx" style="margin-top:8px">'+f.expr+'</div><p class="when">Use it when: '+f.when+'</p><div class="row" style="margin-top:6px"><a class="btn quiet" style="display:inline-flex;align-items:center;text-decoration:none;padding:0 6px" href="#'+f.ch+'-'+f.sl+'">Open the slide</a><button class="btn quiet" data-one="'+f.id+'" style="padding:0 6px">Practise this one</button></div></div>'}).join('')+'</div>'});
+  app.innerHTML=html;
+  app.querySelectorAll('[data-ch]').forEach(function(b){b.onclick=function(){var c=b.dataset.ch,i=chs.indexOf(c);if(i>=0){if(chs.length>1)chs.splice(i,1)}else chs.push(c);home()}});
+  document.getElementById('go').onclick=function(){start(chs,12)};
+  var w=document.getElementById('weak');if(w)w.onclick=function(){start(['ch3','ch4'],12,F.filter(function(f){return hist(f.id).length&&strength(f.id)<0.67}).map(function(f){return f.id}))};
+  app.querySelectorAll('[data-one]').forEach(function(b){b.onclick=function(){var f=BY[b.dataset.one];SES={q:makers(f).map(function(m){return m(f)}),i:0,done:0,res:{},chs:[f.ch]};view()}});
+}
+window.addEventListener('hashchange',function(){var h=location.hash;if(/^#ch\d/.test(h)){app.innerHTML='<div class="card"><h2>In the course this opens '+h+'</h2><p class="sub">The prototype has no slides. In the app the link opens the slide, and Back returns here.</p><button class="btn" onclick="history.back()">Back</button></div>'}else view()});
+var th=new URLSearchParams(location.search).get('theme');if(th)document.documentElement.dataset.theme=th;
+document.getElementById('themeBtn').onclick=function(){var r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'};
+window.__scout={F:F,H:H,start:start,get SES(){return SES}};
+home();
+})();
+</script>
+</body>
+</html>

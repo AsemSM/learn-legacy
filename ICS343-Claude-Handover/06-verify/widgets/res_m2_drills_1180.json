@@ -1,0 +1,56 @@
+[
+ {
+  "mod": 2,
+  "slide": 4,
+  "hook": "m2_dburst",
+  "vp": 1180,
+  "what": "drill: 16 fresh problems solved independently (16 distinct); empty check, 78 wrong answers rejected (30 hints verified), correct accepted, 48 alt-format checks, working verified",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 16,
+  "hook": "m2_dhd",
+  "vp": 1180,
+  "what": "pair: 16 fresh problems solved independently (16 distinct); empty check, 46 wrong answers rejected (14 hints verified), correct accepted, 16 alt-format checks, working verified; code: 16 fresh problems solved independently (16 distinct); empty check, 48 wrong answers rejected (32 hints verified), correct accepted, 0 alt-format checks, working verified",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 25,
+  "hook": "m2_dpar",
+  "vp": 1180,
+  "what": "bit: 16 fresh problems solved independently (16 distinct); empty check, 48 wrong answers rejected (16 hints verified), correct accepted, 16 alt-format checks, working verified; rx: 16 fresh problems solved independently (16 distinct); empty check, 16 wrong answers rejected (0 hints verified), correct accepted, 0 alt-format checks, working verified",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 34,
+  "hook": "m2_dcrc",
+  "vp": 1180,
+  "what": "tx: 16 fresh problems solved independently (16 distinct); empty check, 55 wrong answers rejected (20 hints verified), correct accepted, 16 alt-format checks, working verified; rx: 16 fresh problems solved independently (16 distinct); empty check, 48 wrong answers rejected (16 hints verified), correct accepted, 0 alt-format checks, working verified",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 46,
+  "hook": "m2_dck",
+  "vp": 1180,
+  "what": "c4: 16 fresh problems solved independently (16 distinct); empty check, 77 wrong answers rejected (29 hints verified), correct accepted, 32 alt-format checks, working verified; c16: 16 fresh problems solved independently (16 distinct); empty check, 64 wrong answers rejected (16 hints verified), correct accepted, 48 alt-format checks, working verified; rx: 16 fresh problems solved independently (16 distinct); empty check, 48 wrong answers rejected (16 hints verified), correct accepted, 16 alt-format checks, working verified",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 57,
+  "hook": "m2_dham",
+  "vp": 1180,
+  "what": "size: 16 fresh problems solved independently (14 distinct); empty check, 48 wrong answers rejected (16 hints verified), correct accepted, 16 alt-format checks, working verified; fix: 16 fresh problems solved independently (16 distinct); empty check, 56 wrong answers rejected (8 hints verified), correct accepted, 16 alt-format checks, working verified",
+  "ok": true,
+  "details": ""
+ }
+]

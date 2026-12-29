@@ -1,0 +1,169 @@
+{
+ "chapter": "ch3a",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 343 · Chapter 3A|Framing and flow control: where one frame ends and the next begins|",
+   "s": 0,
+   "t": "ICS 343 · Chapter 3A",
+   "h": "Framing and flow control: where one frame ends and the next begins",
+   "q": ""
+  },
+  {
+   "id": "one-hop",
+   "fp": "1|One link at a time|A route is a row of separate links|",
+   "s": 1,
+   "t": "One link at a time",
+   "h": "A route is a row of separate links",
+   "q": ""
+  },
+  {
+   "id": "new-frame",
+   "fp": "1|One link at a time|The same packet, a new envelope on every link|",
+   "s": 1,
+   "t": "One link at a time",
+   "h": "The same packet, a new envelope on every link",
+   "q": ""
+  },
+  {
+   "id": "two-links",
+   "fp": "1|One link at a time|A private line or a shared room|",
+   "s": 1,
+   "t": "One link at a time",
+   "h": "A private line or a shared room",
+   "q": ""
+  },
+  {
+   "id": "check-links",
+   "fp": "1|Check · Kinds of links|Which link needs MAC?|<p>Four links are set up. Which one needs a MAC sublayer?</p>",
+   "s": 1,
+   "t": "Check · Kinds of links",
+   "h": "Which link needs MAC?",
+   "q": "<p>Four links are set up. Which one needs a MAC sublayer?</p>"
+  },
+  {
+   "id": "why-frames",
+   "fp": "2|Where a frame ends|One wrong bit, and how much goes again|",
+   "s": 2,
+   "t": "Where a frame ends",
+   "h": "One wrong bit, and how much goes again",
+   "q": ""
+  },
+  {
+   "id": "where-ends",
+   "fp": "2|Where a frame ends|Count the bytes, or mark the ends|",
+   "s": 2,
+   "t": "Where a frame ends",
+   "h": "Count the bytes, or mark the ends",
+   "q": ""
+  },
+  {
+   "id": "byte-flag",
+   "fp": "2|Where a frame ends|When the photo contains the flag|",
+   "s": 2,
+   "t": "Where a frame ends",
+   "h": "When the photo contains the flag",
+   "q": ""
+  },
+  {
+   "id": "byte-work",
+   "fp": "2|Where a frame ends|Byte stuffing, worked on paper|",
+   "s": 2,
+   "t": "Where a frame ends",
+   "h": "Byte stuffing, worked on paper",
+   "q": ""
+  },
+  {
+   "id": "byte-undo",
+   "fp": "2|Where a frame ends|Reading it back, from the left|",
+   "s": 2,
+   "t": "Where a frame ends",
+   "h": "Reading it back, from the left",
+   "q": ""
+  },
+  {
+   "id": "check-bytes",
+   "fp": "2|Check · Byte stuffing|Stuff these bytes yourself|<p>The data is F E D E. E is the escape byte and F the flag. Write what stands between the two flags.</p>",
+   "s": 2,
+   "t": "Check · Byte stuffing",
+   "h": "Stuff these bytes yourself",
+   "q": "<p>The data is F E D E. E is the escape byte and F the flag. Write what stands between the two flags.</p>"
+  },
+  {
+   "id": "bit-flag",
+   "fp": "2|Where a frame ends|A flag made of bits|",
+   "s": 2,
+   "t": "Where a frame ends",
+   "h": "A flag made of bits",
+   "q": ""
+  },
+  {
+   "id": "bit-work",
+   "fp": "2|Where a frame ends|Bit stuffing, worked on paper|",
+   "s": 2,
+   "t": "Where a frame ends",
+   "h": "Bit stuffing, worked on paper",
+   "q": ""
+  },
+  {
+   "id": "check-bits",
+   "fp": "2|Check · Bit stuffing|Undo the stuffing|<p>Between two flags a receiver finds <b>0111110111110001</b>. Which data does it hand up?</p>",
+   "s": 2,
+   "t": "Check · Bit stuffing",
+   "h": "Undo the stuffing",
+   "q": "<p>Between two flags a receiver finds <b>0111110111110001</b>. Which data does it hand up?</p>"
+  },
+  {
+   "id": "flow-error",
+   "fp": "3|A slow receiver|Perfect frames, and no room for them|",
+   "s": 3,
+   "t": "A slow receiver",
+   "h": "Perfect frames, and no room for them",
+   "q": ""
+  },
+  {
+   "id": "stop-wait",
+   "fp": "3|A slow receiver|One frame, then wait|",
+   "s": 3,
+   "t": "A slow receiver",
+   "h": "One frame, then wait",
+   "q": ""
+  },
+  {
+   "id": "lost-frames",
+   "fp": "3|A slow receiver|When the ACK never comes|",
+   "s": 3,
+   "t": "A slow receiver",
+   "h": "When the ACK never comes",
+   "q": ""
+  },
+  {
+   "id": "check-loss",
+   "fp": "3|Check · Stop-and-Wait|Silence on the line|<p>A sender using Stop-and-Wait sends a frame. Its timer runs out and no ACK has come. What does the sender know?</p>",
+   "s": 3,
+   "t": "Check · Stop-and-Wait",
+   "h": "Silence on the line",
+   "q": "<p>A sender using Stop-and-Wait sends a frame. Its timer runs out and no ACK has come. What does the sender know?</p>"
+  },
+  {
+   "id": "finish",
+   "fp": "3|Finish||",
+   "s": 3,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-19"
+  }
+ ]
+}

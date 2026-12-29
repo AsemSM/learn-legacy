@@ -1,0 +1,338 @@
+{
+ "chapter": "ch9",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 316 · Chapter 9|Composite: treat one object and a group the same way|",
+   "s": 0,
+   "t": "SWE 316 · Chapter 9",
+   "h": "Composite: treat one object and a group the same way",
+   "q": ""
+  },
+  {
+   "id": "journey",
+   "fp": "0|The whole pattern as one story|The SWE316 folder prints itself|",
+   "s": 0,
+   "t": "The whole pattern as one story",
+   "h": "The SWE316 folder prints itself",
+   "q": ""
+  },
+  {
+   "id": "widgets-problem",
+   "fp": "1|The problem|A window full of widgets must update()|",
+   "s": 1,
+   "t": "The problem",
+   "h": "A window full of widgets must update()",
+   "q": ""
+  },
+  {
+   "id": "three-choices",
+   "fp": "1|The problem|Three ways to write Window.update()|",
+   "s": 1,
+   "t": "The problem",
+   "h": "Three ways to write Window.update()",
+   "q": ""
+  },
+  {
+   "id": "check-choice1",
+   "fp": "1|Check · The problem|Which principle does Choice 1 break?|In Choice 1, <code>Window.update()</code> has one array and one loop for each widget class (buttons, menus, text areas, containers). A new widget, Slider, is added to the GUI library. Which principle does this design violate? Choose the correct answer.",
+   "s": 1,
+   "t": "Check · The problem",
+   "h": "Which principle does Choice 1 break?",
+   "q": "In Choice 1, <code>Window.update()</code> has one array and one loop for each widget class (buttons, menus, text areas, containers). A new widget, Slider, is added to the GUI library. Which principle does this design violate? Choose the correct answer."
+  },
+  {
+   "id": "intent",
+   "fp": "2|Structure|The intent, word for word|",
+   "s": 2,
+   "t": "Structure",
+   "h": "The intent, word for word",
+   "q": ""
+  },
+  {
+   "id": "check-intent",
+   "fp": "2|Check · Intent|True or false|[Composite] Compose objects into tree structures to represent part-whole hierarchies. Composite lets clients treat individual objects and compositions of objects differently.",
+   "s": 2,
+   "t": "Check · Intent",
+   "h": "True or false",
+   "q": "[Composite] Compose objects into tree structures to represent part-whole hierarchies. Composite lets clients treat individual objects and compositions of objects differently."
+  },
+  {
+   "id": "structure",
+   "fp": "2|Structure|Is a Component, has Components|",
+   "s": 2,
+   "t": "Structure",
+   "h": "Is a Component, has Components",
+   "q": ""
+  },
+  {
+   "id": "object-tree",
+   "fp": "2|Structure|At run time: a tree of objects|",
+   "s": 2,
+   "t": "Structure",
+   "h": "At run time: a tree of objects",
+   "q": ""
+  },
+  {
+   "id": "participants",
+   "fp": "2|Structure|What each participant does|",
+   "s": 2,
+   "t": "Structure",
+   "h": "What each participant does",
+   "q": ""
+  },
+  {
+   "id": "check-past-p02d",
+   "fp": "2|Check · Structure|The Folder diagram|Consider the diagram below. Which statement is true?<svg class='uml' viewBox='0 0 470 212' role='img' aria-label='Class diagram: abstract EDocument with name and print(); File and Folder inherit from EDocument; Folder holds docs, a list of EDocument (aggregation, many)' style='display:block;width:100%;max-width:470px;height:auto;margin:8px 0'><title>Class diagram: abstract EDocument with name and print(); File and Folder inherit from EDocument; Folder holds docs, a list of EDocument (aggregation, many)</title><rect class='cls' x='150' y='8' width='99' height='80'/><text class='cn abs' x='199.5' y='27'>EDocument</text><line class='u-ln' x1='150' y1='36' x2='249' y2='36'/><text class='u-mono' x='158' y='52'>name</text><line class='u-ln' x1='150' y1='62' x2='249' y2='62'/><text class='u-mono' x='158' y='78'>print()</text><rect class='cls' x='52' y='148' width='56' height='28'/><text class='cn' x='80' y='167'>File</text><rect class='cls' x='205' y='148' width='190' height='54'/><text class='cn' x='300' y='167'>Folder</text><line class='u-ln' x1='205' y1='176' x2='395' y2='176'/><text class='u-mono' x='213' y='192'>docs : List&lt;EDocument&gt;</text><path class='u-ln' d='M80 148 V110 H199.5'/><path class='u-ln' d='M300 148 V110 H199.5'/><path class='u-ln' d='M199.5 110 V88'/><path class='mk-hollow' d='M205.0 99.0 L199.5 88.0 L194.0 99.0Z'/><path class='u-ln' d='M395 162 H409 V22 H249'/><path class='mk-open' d='M258.0 17.5 L249.0 22.0 L258.0 26.5'/><path class='mk-hollow' d='M395.0 162.0 L402.0 157.0 L409.0 162.0 L402.0 167.0Z'/><text class='u-lbl' x='255' y='18' text-anchor='start'>*</text></svg>",
+   "s": 2,
+   "t": "Check · Structure",
+   "h": "The Folder diagram",
+   "q": "Consider the diagram below. Which statement is true?<svg class='uml' viewBox='0 0 470 212' role='img' aria-label='Class diagram: abstract EDocument with name and print(); File and Folder inherit from EDocument; Folder holds docs, a list of EDocument (aggregation, many)' style='display:block;width:100%;max-width:470px;height:auto;margin:8px 0'><title>Class diagram: abstract EDocument with name and print(); File and Folder inherit from EDocument; Folder holds docs, a list of EDocument (aggregation, many)</title><rect class='cls' x='150' y='8' width='99' height='80'/><text class='cn abs' x='199.5' y='27'>EDocument</text><line class='u-ln' x1='150' y1='36' x2='249' y2='36'/><text class='u-mono' x='158' y='52'>name</text><line class='u-ln' x1='150' y1='62' x2='249' y2='62'/><text class='u-mono' x='158' y='78'>print()</text><rect class='cls' x='52' y='148' width='56' height='28'/><text class='cn' x='80' y='167'>File</text><rect class='cls' x='205' y='148' width='190' height='54'/><text class='cn' x='300' y='167'>Folder</text><line class='u-ln' x1='205' y1='176' x2='395' y2='176'/><text class='u-mono' x='213' y='192'>docs : List&lt;EDocument&gt;</text><path class='u-ln' d='M80 148 V110 H199.5'/><path class='u-ln' d='M300 148 V110 H199.5'/><path class='u-ln' d='M199.5 110 V88'/><path class='mk-hollow' d='M205.0 99.0 L199.5 88.0 L194.0 99.0Z'/><path class='u-ln' d='M395 162 H409 V22 H249'/><path class='mk-open' d='M258.0 17.5 L249.0 22.0 L258.0 26.5'/><path class='mk-hollow' d='M395.0 162.0 L402.0 157.0 L409.0 162.0 L402.0 167.0Z'/><text class='u-lbl' x='255' y='18' text-anchor='start'>*</text></svg>"
+  },
+  {
+   "id": "check-practice-6a",
+   "fp": "2|Check · Roles|Developer and Manager|<p>A company models its staff as a tree. Every employee has a name and a salary. A Manager also has a team, which can contain developers and other managers. The cost of a manager is his own salary plus the cost of everyone in his team. The company uses the composite design pattern, as shown in the class diagram.</p><p><svg class='uml' viewBox='0 0 500 338' role='img' aria-label='Class diagram: interface Employee with getSalary and print; Developer and Manager implement it; Manager holds its team, a list of Employees (aggregation)' style='display:block;width:100%;max-width:500px;height:auto;margin:8px 0'><title>Class diagram: interface Employee with getSalary and print; Developer and Manager implement it; Manager holds its team, a list of Employees (aggregation)</title><rect class='cls' x='194' y='8' width='113' height='86'/><text class='st' x='250.5' y='24'>&lt;&lt;interface&gt;&gt;</text><text class='cn abs' x='250.5' y='41'>Employee</text><line class='u-ln' x1='194' y1='50' x2='307' y2='50'/><text class='u-mono' x='202' y='66'>getSalary()</text><text class='u-mono' x='202' y='84'>print()</text><rect class='cls' x='38' y='158' width='103' height='116'/><text class='cn' x='89.5' y='177'>Developer</text><line class='u-ln' x1='38' y1='186' x2='141' y2='186'/><text class='u-mono' x='46' y='202'>name</text><text class='u-mono' x='46' y='220'>salary</text><line class='u-ln' x1='38' y1='230' x2='141' y2='230'/><text class='u-mono' x='46' y='246'>getSalary()</text><text class='u-mono' x='46' y='264'>print()</text><rect class='cls' x='259' y='158' width='182' height='170'/><text class='cn' x='350' y='177'>Manager</text><line class='u-ln' x1='259' y1='186' x2='441' y2='186'/><text class='u-mono' x='267' y='202'>name</text><text class='u-mono' x='267' y='220'>salary</text><text class='u-mono' x='267' y='238'>team : List&lt;Employee&gt;</text><line class='u-ln' x1='259' y1='248' x2='441' y2='248'/><text class='u-mono' x='267' y='264'>add(Employee)</text><text class='u-mono' x='267' y='282'>remove(Employee)</text><text class='u-mono' x='267' y='300'>getSalary()</text><text class='u-mono' x='267' y='318'>print()</text><path class='u-ln u-dash' d='M89.5 158 V120 H250.5'/><path class='u-ln u-dash' d='M350 158 V120 H250.5'/><path class='u-ln u-dash' d='M250.5 120 V94'/><path class='mk-hollow' d='M256.0 105.0 L250.5 94.0 L245.0 105.0Z'/><path class='u-ln' d='M441 172 H451 V22 H307'/><path class='mk-open' d='M316.0 17.5 L307.0 22.0 L316.0 26.5'/><path class='mk-hollow' d='M441.0 172.0 L448.0 167.0 L455.0 172.0 L448.0 177.0Z'/><text class='u-lbl' x='313' y='18' text-anchor='start'>*</text></svg></p>a. In this design, Developer plays the role of ______________ and Manager plays the role of ______________. Choose the correct answer.",
+   "s": 2,
+   "t": "Check · Roles",
+   "h": "Developer and Manager",
+   "q": "<p>A company models its staff as a tree. Every employee has a name and a salary. A Manager also has a team, which can contain developers and other managers. The cost of a manager is his own salary plus the cost of everyone in his team. The company uses the composite design pattern, as shown in the class diagram.</p><p><svg class='uml' viewBox='0 0 500 338' role='img' aria-label='Class diagram: interface Employee with getSalary and print; Developer and Manager implement it; Manager holds its team, a list of Employees (aggregation)' style='display:block;width:100%;max-width:500px;height:auto;margin:8px 0'><title>Class diagram: interface Employee with getSalary and print; Developer and Manager implement it; Manager holds its team, a list of Employees (aggregation)</title><rect class='cls' x='194' y='8' width='113' height='86'/><text class='st' x='250.5' y='24'>&lt;&lt;interface&gt;&gt;</text><text class='cn abs' x='250.5' y='41'>Employee</text><line class='u-ln' x1='194' y1='50' x2='307' y2='50'/><text class='u-mono' x='202' y='66'>getSalary()</text><text class='u-mono' x='202' y='84'>print()</text><rect class='cls' x='38' y='158' width='103' height='116'/><text class='cn' x='89.5' y='177'>Developer</text><line class='u-ln' x1='38' y1='186' x2='141' y2='186'/><text class='u-mono' x='46' y='202'>name</text><text class='u-mono' x='46' y='220'>salary</text><line class='u-ln' x1='38' y1='230' x2='141' y2='230'/><text class='u-mono' x='46' y='246'>getSalary()</text><text class='u-mono' x='46' y='264'>print()</text><rect class='cls' x='259' y='158' width='182' height='170'/><text class='cn' x='350' y='177'>Manager</text><line class='u-ln' x1='259' y1='186' x2='441' y2='186'/><text class='u-mono' x='267' y='202'>name</text><text class='u-mono' x='267' y='220'>salary</text><text class='u-mono' x='267' y='238'>team : List&lt;Employee&gt;</text><line class='u-ln' x1='259' y1='248' x2='441' y2='248'/><text class='u-mono' x='267' y='264'>add(Employee)</text><text class='u-mono' x='267' y='282'>remove(Employee)</text><text class='u-mono' x='267' y='300'>getSalary()</text><text class='u-mono' x='267' y='318'>print()</text><path class='u-ln u-dash' d='M89.5 158 V120 H250.5'/><path class='u-ln u-dash' d='M350 158 V120 H250.5'/><path class='u-ln u-dash' d='M250.5 120 V94'/><path class='mk-hollow' d='M256.0 105.0 L250.5 94.0 L245.0 105.0Z'/><path class='u-ln' d='M441 172 H451 V22 H307'/><path class='mk-open' d='M316.0 17.5 L307.0 22.0 L316.0 26.5'/><path class='mk-hollow' d='M441.0 172.0 L448.0 167.0 L455.0 172.0 L448.0 177.0Z'/><text class='u-lbl' x='313' y='18' text-anchor='start'>*</text></svg></p>a. In this design, Developer plays the role of ______________ and Manager plays the role of ______________. Choose the correct answer."
+  },
+  {
+   "id": "collaborations",
+   "fp": "3|Call path|Leaves handle, composites forward|",
+   "s": 3,
+   "t": "Call path",
+   "h": "Leaves handle, composites forward",
+   "q": ""
+  },
+  {
+   "id": "display-trace",
+   "fp": "3|Call path|Trace root.display(1)|",
+   "s": 3,
+   "t": "Call path",
+   "h": "Trace root.display(1)",
+   "q": ""
+  },
+  {
+   "id": "check-trace",
+   "fp": "3|Check · Trace|Which line is in the output?|In the sample <code>Main</code>, root holds Leaf A, Leaf B, Composite X (with Leaf XA and Leaf XB) and Leaf C. <code>Leaf D</code> is added to root and then removed, and <code>root.display(1)</code> is called. Each level adds two dashes. Which line appears in the output?",
+   "s": 3,
+   "t": "Check · Trace",
+   "h": "Which line is in the output?",
+   "q": "In the sample <code>Main</code>, root holds Leaf A, Leaf B, Composite X (with Leaf XA and Leaf XB) and Leaf C. <code>Leaf D</code> is added to root and then removed, and <code>root.display(1)</code> is called. Each level adds two dashes. Which line appears in the output?"
+  },
+  {
+   "id": "issue-where",
+   "fp": "4|Where add() lives|The question: where do add and remove go?|",
+   "s": 4,
+   "t": "Where add() lives",
+   "h": "The question: where do add and remove go?",
+   "q": ""
+  },
+  {
+   "id": "transparent-vs-safe",
+   "fp": "4|Where add() lives|Transparent or safe: pick one|",
+   "s": 4,
+   "t": "Where add() lives",
+   "h": "Transparent or safe: pick one",
+   "q": ""
+  },
+  {
+   "id": "leaf-add",
+   "fp": "4|Where add() lives|What a leaf does with add()|",
+   "s": 4,
+   "t": "Where add() lives",
+   "h": "What a leaf does with add()",
+   "q": ""
+  },
+  {
+   "id": "check-safe",
+   "fp": "4|Check · Transparent or safe|True or false|[Composite] If add() and remove() are declared in the Component class, attempts to add or remove objects from leaves will be caught at compile-time.",
+   "s": 4,
+   "t": "Check · Transparent or safe",
+   "h": "True or false",
+   "q": "[Composite] If add() and remove() are declared in the Component class, attempts to add or remove objects from leaves will be caught at compile-time."
+  },
+  {
+   "id": "sample-code",
+   "fp": "5|Right and wrong|The three classes in code|",
+   "s": 5,
+   "t": "Right and wrong",
+   "h": "The three classes in code",
+   "q": ""
+  },
+  {
+   "id": "check-past-p10",
+   "fp": "5|Check · The code|The Folder print()|Files and folders are different types of electronic documents. A file has a name, size and extension. A folder has similar attributes plus a list of files or other folders. Clients must treat files and folders uniformly, so the Composite pattern is the best pattern here.<p><svg class='uml' viewBox='0 0 470 238' role='img' aria-label='Class diagram: abstract EDocument with name and print(); File and Folder inherit from EDocument; Folder holds docs, a list of EDocument (aggregation, many)' style='display:block;width:100%;max-width:470px;height:auto;margin:8px 0'><title>Class diagram: abstract EDocument with name and print(); File and Folder inherit from EDocument; Folder holds docs, a list of EDocument (aggregation, many)</title><rect class='cls' x='150' y='8' width='99' height='80'/><text class='cn abs' x='199.5' y='27'>EDocument</text><line class='u-ln' x1='150' y1='36' x2='249' y2='36'/><text class='u-mono' x='158' y='52'>name</text><line class='u-ln' x1='150' y1='62' x2='249' y2='62'/><text class='u-mono' x='158' y='78'>print()</text><rect class='cls' x='44' y='148' width='71' height='54'/><text class='cn' x='79.5' y='167'>File</text><line class='u-ln' x1='44' y1='176' x2='115' y2='176'/><text class='u-mono' x='52' y='192'>print()</text><rect class='cls' x='205' y='148' width='190' height='80'/><text class='cn' x='300' y='167'>Folder</text><line class='u-ln' x1='205' y1='176' x2='395' y2='176'/><text class='u-mono' x='213' y='192'>docs : List&lt;EDocument&gt;</text><line class='u-ln' x1='205' y1='202' x2='395' y2='202'/><text class='u-mono' x='213' y='218'>print()</text><path class='u-ln' d='M79.5 148 V110 H199.5'/><path class='u-ln' d='M300 148 V110 H199.5'/><path class='u-ln' d='M199.5 110 V88'/><path class='mk-hollow' d='M205.0 99.0 L199.5 88.0 L194.0 99.0Z'/><path class='u-ln' d='M395 162 H409 V22 H249'/><path class='mk-open' d='M258.0 17.5 L249.0 22.0 L258.0 26.5'/><path class='mk-hollow' d='M395.0 162.0 L402.0 157.0 L409.0 162.0 L402.0 167.0Z'/><text class='u-lbl' x='255' y='18' text-anchor='start'>*</text></svg></p>For a folder, <code>print</code> should print the folder name between square brackets, then everything inside it. Indentation is not required:<pre class=\"code\">[SWE316]\n[Homeworks]\nHW1.doc\nHW2.doc</pre>(a) Implement the Folder class completely. Here, write its <code>print()</code> method. Choose the correct answer.",
+   "s": 5,
+   "t": "Check · The code",
+   "h": "The Folder print()",
+   "q": "Files and folders are different types of electronic documents. A file has a name, size and extension. A folder has similar attributes plus a list of files or other folders. Clients must treat files and folders uniformly, so the Composite pattern is the best pattern here.<p><svg class='uml' viewBox='0 0 470 238' role='img' aria-label='Class diagram: abstract EDocument with name and print(); File and Folder inherit from EDocument; Folder holds docs, a list of EDocument (aggregation, many)' style='display:block;width:100%;max-width:470px;height:auto;margin:8px 0'><title>Class diagram: abstract EDocument with name and print(); File and Folder inherit from EDocument; Folder holds docs, a list of EDocument (aggregation, many)</title><rect class='cls' x='150' y='8' width='99' height='80'/><text class='cn abs' x='199.5' y='27'>EDocument</text><line class='u-ln' x1='150' y1='36' x2='249' y2='36'/><text class='u-mono' x='158' y='52'>name</text><line class='u-ln' x1='150' y1='62' x2='249' y2='62'/><text class='u-mono' x='158' y='78'>print()</text><rect class='cls' x='44' y='148' width='71' height='54'/><text class='cn' x='79.5' y='167'>File</text><line class='u-ln' x1='44' y1='176' x2='115' y2='176'/><text class='u-mono' x='52' y='192'>print()</text><rect class='cls' x='205' y='148' width='190' height='80'/><text class='cn' x='300' y='167'>Folder</text><line class='u-ln' x1='205' y1='176' x2='395' y2='176'/><text class='u-mono' x='213' y='192'>docs : List&lt;EDocument&gt;</text><line class='u-ln' x1='205' y1='202' x2='395' y2='202'/><text class='u-mono' x='213' y='218'>print()</text><path class='u-ln' d='M79.5 148 V110 H199.5'/><path class='u-ln' d='M300 148 V110 H199.5'/><path class='u-ln' d='M199.5 110 V88'/><path class='mk-hollow' d='M205.0 99.0 L199.5 88.0 L194.0 99.0Z'/><path class='u-ln' d='M395 162 H409 V22 H249'/><path class='mk-open' d='M258.0 17.5 L249.0 22.0 L258.0 26.5'/><path class='mk-hollow' d='M395.0 162.0 L402.0 157.0 L409.0 162.0 L402.0 167.0Z'/><text class='u-lbl' x='255' y='18' text-anchor='start'>*</text></svg></p>For a folder, <code>print</code> should print the folder name between square brackets, then everything inside it. Indentation is not required:<pre class=\"code\">[SWE316]\n[Homeworks]\nHW1.doc\nHW2.doc</pre>(a) Implement the Folder class completely. Here, write its <code>print()</code> method. Choose the correct answer."
+  },
+  {
+   "id": "activity-improper",
+   "fp": "5|Right and wrong|A display() that asks every child its type|",
+   "s": 5,
+   "t": "Right and wrong",
+   "h": "A display() that asks every child its type",
+   "q": ""
+  },
+  {
+   "id": "check-past-p18b",
+   "fp": "5|Check · Flawed code|Find the mistake in Folder|The developer is trying to follow the Composite pattern:<pre class=\"code\">/* 01 */ interface FileSystemComponent {\n/* 02 */     void showDetails();\n/* 03 */ }\n/* 04 */ class Folder implements FileSystemComponent {\n/* 05 */     private List&lt;FileSystemComponent&gt; children = new ArrayList&lt;&gt;();\n/* 06 */     private String name;\n/* 07 */     public Folder(String name) { this.name = name; }\n/* 08 */     public void add(FileSystemComponent c) { children.add(c); }\n/* 09 */     public void remove(FileSystemComponent c) { children.remove(c); }\n/* 10 */     public void showDetails() {\n/* 11 */         System.out.println(\"Folder: \" + name);\n/* 12 */         for (int i = 0; i &lt; children.size(); ++i) {\n/* 13 */             FileSystemComponent obj = children.get(i);\n/* 14 */             if (obj.getClass().getName().equals(\"Folder\")) {\n/* 15 */                 ((Folder) obj).showDetails();\n/* 16 */             } else {\n/* 17 */                 ((File) obj).showDetails();\n/* 18 */             }\n/* 19 */         }\n/* 20 */     }\n/* 21 */ }\n</pre>(b) Identify the mistake: give the line number and the issue. Choose the correct answer.",
+   "s": 5,
+   "t": "Check · Flawed code",
+   "h": "Find the mistake in Folder",
+   "q": "The developer is trying to follow the Composite pattern:<pre class=\"code\">/* 01 */ interface FileSystemComponent {\n/* 02 */     void showDetails();\n/* 03 */ }\n/* 04 */ class Folder implements FileSystemComponent {\n/* 05 */     private List&lt;FileSystemComponent&gt; children = new ArrayList&lt;&gt;();\n/* 06 */     private String name;\n/* 07 */     public Folder(String name) { this.name = name; }\n/* 08 */     public void add(FileSystemComponent c) { children.add(c); }\n/* 09 */     public void remove(FileSystemComponent c) { children.remove(c); }\n/* 10 */     public void showDetails() {\n/* 11 */         System.out.println(\"Folder: \" + name);\n/* 12 */         for (int i = 0; i &lt; children.size(); ++i) {\n/* 13 */             FileSystemComponent obj = children.get(i);\n/* 14 */             if (obj.getClass().getName().equals(\"Folder\")) {\n/* 15 */                 ((Folder) obj).showDetails();\n/* 16 */             } else {\n/* 17 */                 ((File) obj).showDetails();\n/* 18 */             }\n/* 19 */         }\n/* 20 */     }\n/* 21 */ }\n</pre>(b) Identify the mistake: give the line number and the issue. Choose the correct answer."
+  },
+  {
+   "id": "consequences",
+   "fp": "6|Consequences|What Composite gives you|",
+   "s": 6,
+   "t": "Consequences",
+   "h": "What Composite gives you",
+   "q": ""
+  },
+  {
+   "id": "check-lookalike",
+   "fp": "6|Check · Look-alikes|Which pattern fits?|To create a \"Family Tree\" application (father-son relationship), the most appropriate design pattern is:",
+   "s": 6,
+   "t": "Check · Look-alikes",
+   "h": "Which pattern fits?",
+   "q": "To create a \"Family Tree\" application (father-son relationship), the most appropriate design pattern is:"
+  },
+  {
+   "id": "story-recap",
+   "fp": "6|Consequences|Explain it, then check the chain|",
+   "s": 6,
+   "t": "Consequences",
+   "h": "Explain it, then check the chain",
+   "q": ""
+  },
+  {
+   "id": "summary",
+   "fp": "6|Consequences|Summary on one screen|",
+   "s": 6,
+   "t": "Consequences",
+   "h": "Summary on one screen",
+   "q": ""
+  },
+  {
+   "id": "check-mixed-b",
+   "fp": "7|Check · Mixed review|add() on a File|<pre class=\"code\">abstract class FileSystemComponent {\n    public void add(FileSystemComponent child) {\n        throw new UnsupportedOperationException(\n            \"This component cannot contain children\");\n    }\n    public abstract void display();\n}\nclass File extends FileSystemComponent { ... }  // does not override add\n\nFileSystemComponent item = new File(\"a.txt\");\nitem.add(new File(\"readme.txt\"));</pre>What happens?",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "add() on a File",
+   "q": "<pre class=\"code\">abstract class FileSystemComponent {\n    public void add(FileSystemComponent child) {\n        throw new UnsupportedOperationException(\n            \"This component cannot contain children\");\n    }\n    public abstract void display();\n}\nclass File extends FileSystemComponent { ... }  // does not override add\n\nFileSystemComponent item = new File(\"a.txt\");\nitem.add(new File(\"readme.txt\"));</pre>What happens?"
+  },
+  {
+   "id": "concept-index",
+   "fp": "7|Concept index|Jump to the slide that explains each idea|",
+   "s": 7,
+   "t": "Concept index",
+   "h": "Jump to the slide that explains each idea",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "7|Finish||",
+   "s": 7,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-14"
+  },
+  {
+   "id": "check-roles",
+   "fp": "2|Check · Roles|Map the activity onto the roles|In the class activity, <code>abstract class FileSystemComponent</code> has <code>display()</code>, <code>add</code> and <code>remove</code>; <code>File</code> extends it and only overrides <code>display()</code>; <code>Folder</code> extends it and keeps <code>List&lt;FileSystemComponent&gt; children</code>. Which mapping is right?",
+   "s": 2,
+   "t": "Check · Roles",
+   "h": "Map the activity onto the roles",
+   "q": "In the class activity, <code>abstract class FileSystemComponent</code> has <code>display()</code>, <code>add</code> and <code>remove</code>; <code>File</code> extends it and only overrides <code>display()</code>; <code>Folder</code> extends it and keeps <code>List&lt;FileSystemComponent&gt; children</code>. Which mapping is right?",
+   "retired": "2026-12-14"
+  },
+  {
+   "id": "check-activity",
+   "fp": "5|Check · Activity|What should line 4 to 8 become?|In the activity's <code>Folder.display()</code>, lines 4 to 8 check <code>instanceof Folder</code> / <code>instanceof File</code> and cast. What is the correct replacement inside the loop?",
+   "s": 5,
+   "t": "Check · Activity",
+   "h": "What should line 4 to 8 become?",
+   "q": "In the activity's <code>Folder.display()</code>, lines 4 to 8 check <code>instanceof Folder</code> / <code>instanceof File</code> and cast. What is the correct replacement inside the loop?",
+   "retired": "2026-12-14"
+  },
+  {
+   "id": "check-mixed-a",
+   "fp": "7|Check · Mixed review|One swapped word|Which statement is true?",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "One swapped word",
+   "q": "Which statement is true?",
+   "retired": "2026-12-14"
+  },
+  {
+   "id": "check-past-p16c",
+   "fp": "2|Check · Roles|True or false|In the composite design pattern, a leaf is a subclass of the component and it can have its own children.",
+   "s": 2,
+   "t": "Check · Roles",
+   "h": "True or false",
+   "q": "In the composite design pattern, a leaf is a subclass of the component and it can have its own children.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-past-p18a",
+   "fp": "2|Check · Roles|True or false|In the composite design pattern, a composite is a subclass of the component and it can contain several components.",
+   "s": 2,
+   "t": "Check · Roles",
+   "h": "True or false",
+   "q": "In the composite design pattern, a composite is a subclass of the component and it can contain several components.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-practice-1e",
+   "fp": "3|Check · How a call travels|True or false|[Composite Pattern] The client must check whether an object is a leaf or a composite before calling its operation.",
+   "s": 3,
+   "t": "Check · How a call travels",
+   "h": "True or false",
+   "q": "[Composite Pattern] The client must check whether an object is a leaf or a composite before calling its operation.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-practice-6b",
+   "fp": "5|Check · The code|The Manager getSalary()|<p>A company models its staff as a tree. Every employee has a name and a salary. A Manager also has a team, which can contain developers and other managers. The cost of a manager is his own salary plus the cost of everyone in his team. The company uses the composite design pattern, as shown in the class diagram.</p><p><svg class='uml' viewBox='0 0 500 338' role='img' aria-label='Class diagram: interface Employee with getSalary and print; Developer and Manager implement it; Manager holds its team, a list of Employees (aggregation)' style='display:block;width:100%;max-width:500px;height:auto;margin:8px 0'><title>Class diagram: interface Employee with getSalary and print; Developer and Manager implement it; Manager holds its team, a list of Employees (aggregation)</title><rect class='cls' x='194' y='8' width='113' height='86'/><text class='st' x='250.5' y='24'>&lt;&lt;interface&gt;&gt;</text><text class='cn abs' x='250.5' y='41'>Employee</text><line class='u-ln' x1='194' y1='50' x2='307' y2='50'/><text class='u-mono' x='202' y='66'>getSalary()</text><text class='u-mono' x='202' y='84'>print()</text><rect class='cls' x='38' y='158' width='103' height='116'/><text class='cn' x='89.5' y='177'>Developer</text><line class='u-ln' x1='38' y1='186' x2='141' y2='186'/><text class='u-mono' x='46' y='202'>name</text><text class='u-mono' x='46' y='220'>salary</text><line class='u-ln' x1='38' y1='230' x2='141' y2='230'/><text class='u-mono' x='46' y='246'>getSalary()</text><text class='u-mono' x='46' y='264'>print()</text><rect class='cls' x='259' y='158' width='182' height='170'/><text class='cn' x='350' y='177'>Manager</text><line class='u-ln' x1='259' y1='186' x2='441' y2='186'/><text class='u-mono' x='267' y='202'>name</text><text class='u-mono' x='267' y='220'>salary</text><text class='u-mono' x='267' y='238'>team : List&lt;Employee&gt;</text><line class='u-ln' x1='259' y1='248' x2='441' y2='248'/><text class='u-mono' x='267' y='264'>add(Employee)</text><text class='u-mono' x='267' y='282'>remove(Employee)</text><text class='u-mono' x='267' y='300'>getSalary()</text><text class='u-mono' x='267' y='318'>print()</text><path class='u-ln u-dash' d='M89.5 158 V120 H250.5'/><path class='u-ln u-dash' d='M350 158 V120 H250.5'/><path class='u-ln u-dash' d='M250.5 120 V94'/><path class='mk-hollow' d='M256.0 105.0 L250.5 94.0 L245.0 105.0Z'/><path class='u-ln' d='M441 172 H451 V22 H307'/><path class='mk-open' d='M316.0 17.5 L307.0 22.0 L316.0 26.5'/><path class='mk-hollow' d='M441.0 172.0 L448.0 167.0 L455.0 172.0 L448.0 177.0Z'/><text class='u-lbl' x='313' y='18' text-anchor='start'>*</text></svg></p>b. Implement the Manager class completely (constructor, add, remove, getSalary, print). Here, write its <code>getSalary()</code> method.",
+   "s": 5,
+   "t": "Check · The code",
+   "h": "The Manager getSalary()",
+   "q": "<p>A company models its staff as a tree. Every employee has a name and a salary. A Manager also has a team, which can contain developers and other managers. The cost of a manager is his own salary plus the cost of everyone in his team. The company uses the composite design pattern, as shown in the class diagram.</p><p><svg class='uml' viewBox='0 0 500 338' role='img' aria-label='Class diagram: interface Employee with getSalary and print; Developer and Manager implement it; Manager holds its team, a list of Employees (aggregation)' style='display:block;width:100%;max-width:500px;height:auto;margin:8px 0'><title>Class diagram: interface Employee with getSalary and print; Developer and Manager implement it; Manager holds its team, a list of Employees (aggregation)</title><rect class='cls' x='194' y='8' width='113' height='86'/><text class='st' x='250.5' y='24'>&lt;&lt;interface&gt;&gt;</text><text class='cn abs' x='250.5' y='41'>Employee</text><line class='u-ln' x1='194' y1='50' x2='307' y2='50'/><text class='u-mono' x='202' y='66'>getSalary()</text><text class='u-mono' x='202' y='84'>print()</text><rect class='cls' x='38' y='158' width='103' height='116'/><text class='cn' x='89.5' y='177'>Developer</text><line class='u-ln' x1='38' y1='186' x2='141' y2='186'/><text class='u-mono' x='46' y='202'>name</text><text class='u-mono' x='46' y='220'>salary</text><line class='u-ln' x1='38' y1='230' x2='141' y2='230'/><text class='u-mono' x='46' y='246'>getSalary()</text><text class='u-mono' x='46' y='264'>print()</text><rect class='cls' x='259' y='158' width='182' height='170'/><text class='cn' x='350' y='177'>Manager</text><line class='u-ln' x1='259' y1='186' x2='441' y2='186'/><text class='u-mono' x='267' y='202'>name</text><text class='u-mono' x='267' y='220'>salary</text><text class='u-mono' x='267' y='238'>team : List&lt;Employee&gt;</text><line class='u-ln' x1='259' y1='248' x2='441' y2='248'/><text class='u-mono' x='267' y='264'>add(Employee)</text><text class='u-mono' x='267' y='282'>remove(Employee)</text><text class='u-mono' x='267' y='300'>getSalary()</text><text class='u-mono' x='267' y='318'>print()</text><path class='u-ln u-dash' d='M89.5 158 V120 H250.5'/><path class='u-ln u-dash' d='M350 158 V120 H250.5'/><path class='u-ln u-dash' d='M250.5 120 V94'/><path class='mk-hollow' d='M256.0 105.0 L250.5 94.0 L245.0 105.0Z'/><path class='u-ln' d='M441 172 H451 V22 H307'/><path class='mk-open' d='M316.0 17.5 L307.0 22.0 L316.0 26.5'/><path class='mk-hollow' d='M441.0 172.0 L448.0 167.0 L455.0 172.0 L448.0 177.0Z'/><text class='u-lbl' x='313' y='18' text-anchor='start'>*</text></svg></p>b. Implement the Manager class completely (constructor, add, remove, getSalary, print). Here, write its <code>getSalary()</code> method.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-past-p18c",
+   "fp": "5|Check · Flawed code|Fix the Folder code|The developer is trying to follow the Composite pattern:<pre class=\"code\">/* 01 */ interface FileSystemComponent {\n/* 02 */     void showDetails();\n/* 03 */ }\n/* 04 */ class Folder implements FileSystemComponent {\n/* 05 */     private List&lt;FileSystemComponent&gt; children = new ArrayList&lt;&gt;();\n/* 06 */     private String name;\n/* 07 */     public Folder(String name) { this.name = name; }\n/* 08 */     public void add(FileSystemComponent c) { children.add(c); }\n/* 09 */     public void remove(FileSystemComponent c) { children.remove(c); }\n/* 10 */     public void showDetails() {\n/* 11 */         System.out.println(\"Folder: \" + name);\n/* 12 */         for (int i = 0; i &lt; children.size(); ++i) {\n/* 13 */             FileSystemComponent obj = children.get(i);\n/* 14 */             if (obj.getClass().getName().equals(\"Folder\")) {\n/* 15 */                 ((Folder) obj).showDetails();\n/* 16 */             } else {\n/* 17 */                 ((File) obj).showDetails();\n/* 18 */             }\n/* 19 */         }\n/* 20 */     }\n/* 21 */ }\n</pre>(c) Fix the code. Write the code that replaces lines 12 to 19.",
+   "s": 5,
+   "t": "Check · Flawed code",
+   "h": "Fix the Folder code",
+   "q": "The developer is trying to follow the Composite pattern:<pre class=\"code\">/* 01 */ interface FileSystemComponent {\n/* 02 */     void showDetails();\n/* 03 */ }\n/* 04 */ class Folder implements FileSystemComponent {\n/* 05 */     private List&lt;FileSystemComponent&gt; children = new ArrayList&lt;&gt;();\n/* 06 */     private String name;\n/* 07 */     public Folder(String name) { this.name = name; }\n/* 08 */     public void add(FileSystemComponent c) { children.add(c); }\n/* 09 */     public void remove(FileSystemComponent c) { children.remove(c); }\n/* 10 */     public void showDetails() {\n/* 11 */         System.out.println(\"Folder: \" + name);\n/* 12 */         for (int i = 0; i &lt; children.size(); ++i) {\n/* 13 */             FileSystemComponent obj = children.get(i);\n/* 14 */             if (obj.getClass().getName().equals(\"Folder\")) {\n/* 15 */                 ((Folder) obj).showDetails();\n/* 16 */             } else {\n/* 17 */                 ((File) obj).showDetails();\n/* 18 */             }\n/* 19 */         }\n/* 20 */     }\n/* 21 */ }\n</pre>(c) Fix the code. Write the code that replaces lines 12 to 19.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "vs-decorator",
+   "fp": "6|Consequences|Composite or Decorator?|",
+   "s": 6,
+   "t": "Consequences",
+   "h": "Composite or Decorator?",
+   "q": "",
+   "retired": "2026-12-15"
+  }
+ ]
+}

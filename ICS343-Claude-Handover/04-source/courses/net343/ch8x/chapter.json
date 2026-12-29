@@ -1,0 +1,22 @@
+{
+ "id": "ch8x",
+ "num": "8 cut",
+ "short": "8 cutted",
+ "title": "Chapter 8 cutted: the short version",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "The short version of Chapter 8, Routing (8.1 to 8.3), for students with little time: distance vector, link failure, Dijkstra, path vector, RIP, OSPF, BGP.",
+  "numbers": "Use the method of Chapter 8 and its calc ops (ch8.dijkstra, ch8.rounds). Show each step.",
+  "calcTopics": ""
+ },
+ "exam": "Final material"
+}

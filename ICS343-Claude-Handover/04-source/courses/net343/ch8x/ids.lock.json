@@ -1,0 +1,191 @@
+{
+ "chapter": "ch8x",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 343 · Chapter 8, short|Chapter 8 cutted: every idea, fewer slides|",
+   "s": 0,
+   "t": "ICS 343 · Chapter 8, short",
+   "h": "Chapter 8 cutted: every idea, fewer slides",
+   "q": ""
+  },
+  {
+   "id": "tables",
+   "fp": "1|The best route|From a path to a line in the forwarding table|",
+   "s": 1,
+   "t": "The best route",
+   "h": "From a path to a line in the forwarding table",
+   "q": ""
+  },
+  {
+   "id": "vector",
+   "fp": "2|Distance vector|Solve it: the first vector and one update|",
+   "s": 2,
+   "t": "Distance vector",
+   "h": "Solve it: the first vector and one update",
+   "q": ""
+  },
+  {
+   "id": "check-dv-update",
+   "fp": "2|Check · One update|E hears from F|<p><span class=\"nt\" data-k=\"node\" data-ln=\"node:E\">E</span> still has its boot vector when <span class=\"nt\" data-k=\"node\" data-ln=\"node:F\">F</span>’s boot vector arrives. The link between them costs <span class=\"nt\" data-k=\"val\">2</span>. What changes at E?</p><table class=\"plain ch8-qt\"><tr><th>To</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr><tr><td>E’s vector</td><td>∞</td><td>4</td><td>∞</td><td>5</td><td>0</td><td>2</td><td>∞</td></tr><tr><td>F’s vector</td><td>∞</td><td>∞</td><td>4</td><td>∞</td><td>2</td><td>0</td><td>1</td></tr></table>",
+   "s": 2,
+   "t": "Check · One update",
+   "h": "E hears from F",
+   "q": "<p><span class=\"nt\" data-k=\"node\" data-ln=\"node:E\">E</span> still has its boot vector when <span class=\"nt\" data-k=\"node\" data-ln=\"node:F\">F</span>’s boot vector arrives. The link between them costs <span class=\"nt\" data-k=\"val\">2</span>. What changes at E?</p><table class=\"plain ch8-qt\"><tr><th>To</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr><tr><td>E’s vector</td><td>∞</td><td>4</td><td>∞</td><td>5</td><td>0</td><td>2</td><td>∞</td></tr><tr><td>F’s vector</td><td>∞</td><td>∞</td><td>4</td><td>∞</td><td>2</td><td>0</td><td>1</td></tr></table>"
+  },
+  {
+   "id": "rounds",
+   "fp": "2|Distance vector|Several rounds, until nothing changes|",
+   "s": 2,
+   "t": "Distance vector",
+   "h": "Several rounds, until nothing changes",
+   "q": ""
+  },
+  {
+   "id": "failure",
+   "fp": "3|When a link fails|Solve it: the table after a link breaks|",
+   "s": 3,
+   "t": "When a link fails",
+   "h": "Solve it: the table after a link breaks",
+   "q": ""
+  },
+  {
+   "id": "check-first-round",
+   "fp": "3|Check · After a failure|What does B record first?|<p>The network below is stable: A reaches C at cost 5, through B. B reaches C at cost 2, and D reaches C at cost 4, each by its own link. Then the link between <span class=\"nt\" data-k=\"node\" data-ln=\"node:B\">B</span> and <span class=\"nt\" data-k=\"node\" data-ln=\"node:C\">C</span> fails. In round 1 of plain distance vector, what does B record for C?</p>",
+   "s": 3,
+   "t": "Check · After a failure",
+   "h": "What does B record first?",
+   "q": "<p>The network below is stable: A reaches C at cost 5, through B. B reaches C at cost 2, and D reaches C at cost 4, each by its own link. Then the link between <span class=\"nt\" data-k=\"node\" data-ln=\"node:B\">B</span> and <span class=\"nt\" data-k=\"node\" data-ln=\"node:C\">C</span> fails. In round 1 of plain distance vector, what does B record for C?</p>"
+  },
+  {
+   "id": "infinity",
+   "fp": "3|When a link fails|Count to infinity, and the two cures|",
+   "s": 3,
+   "t": "When a link fails",
+   "h": "Count to infinity, and the two cures",
+   "q": ""
+  },
+  {
+   "id": "link-state",
+   "fp": "4|Link state|One map for everybody|",
+   "s": 4,
+   "t": "Link state",
+   "h": "One map for everybody",
+   "q": ""
+  },
+  {
+   "id": "dijkstra",
+   "fp": "4|Link state|Solve it: Dijkstra, row by row|",
+   "s": 4,
+   "t": "Link state",
+   "h": "Solve it: Dijkstra, row by row",
+   "q": ""
+  },
+  {
+   "id": "letters",
+   "fp": "4|Link state|From the letters to the forwarding table|",
+   "s": 4,
+   "t": "Link state",
+   "h": "From the letters to the forwarding table",
+   "q": ""
+  },
+  {
+   "id": "check-dijkstra",
+   "fp": "4|Check · Dijkstra|Which router joins next?|<p>Dijkstra runs at <span class=\"nt\" data-k=\"node\" data-ln=\"node:S\">S</span> in the network below. A has joined at 3, then R at 4. Which line describes the table now, and the next step?</p>",
+   "s": 4,
+   "t": "Check · Dijkstra",
+   "h": "Which router joins next?",
+   "q": "<p>Dijkstra runs at <span class=\"nt\" data-k=\"node\" data-ln=\"node:S\">S</span> in the network below. A has joined at 3, then R at 4. Which line describes the table now, and the next step?</p>"
+  },
+  {
+   "id": "path-vector",
+   "fp": "5|Path vector|Send the whole path, and allow a policy|",
+   "s": 5,
+   "t": "Path vector",
+   "h": "Send the whole path, and allow a policy",
+   "q": ""
+  },
+  {
+   "id": "systems",
+   "fp": "6|RIP and OSPF|Autonomous systems: who runs what|",
+   "s": 6,
+   "t": "RIP and OSPF",
+   "h": "Autonomous systems: who runs what",
+   "q": ""
+  },
+  {
+   "id": "rip",
+   "fp": "6|RIP and OSPF|Solve it: a RIP message arrives|",
+   "s": 6,
+   "t": "RIP and OSPF",
+   "h": "Solve it: a RIP message arrives",
+   "q": ""
+  },
+  {
+   "id": "check-rip",
+   "fp": "6|Check · RIP|Which lines does R1 change?|<p><span class=\"nt\" data-k=\"node\" data-ln=\"node:R1\">R1</span> receives this table from its neighbor <span class=\"nt\" data-k=\"node\" data-ln=\"node:R2\">R2</span>:</p><table class=\"plain ch8-qt\"><tr><th>Network</th><th>R1 now has</th><th>R2 sends</th></tr><tr><td>N6</td><td>cost 4, next R3</td><td>3</td></tr><tr><td>N7</td><td>cost 2, next R2</td><td>4</td></tr><tr><td>N8</td><td>cost 5, next R3</td><td>2</td></tr></table><p>Which lines change?</p>",
+   "s": 6,
+   "t": "Check · RIP",
+   "h": "Which lines does R1 change?",
+   "q": "<p><span class=\"nt\" data-k=\"node\" data-ln=\"node:R1\">R1</span> receives this table from its neighbor <span class=\"nt\" data-k=\"node\" data-ln=\"node:R2\">R2</span>:</p><table class=\"plain ch8-qt\"><tr><th>Network</th><th>R1 now has</th><th>R2 sends</th></tr><tr><td>N6</td><td>cost 4, next R3</td><td>3</td></tr><tr><td>N7</td><td>cost 2, next R2</td><td>4</td></tr><tr><td>N8</td><td>cost 5, next R3</td><td>2</td></tr></table><p>Which lines change?</p>"
+  },
+  {
+   "id": "rip-timers",
+   "fp": "6|RIP and OSPF|RIP’s three timers, and how to count them|",
+   "s": 6,
+   "t": "RIP and OSPF",
+   "h": "RIP’s three timers, and how to count them",
+   "q": ""
+  },
+  {
+   "id": "ospf",
+   "fp": "6|RIP and OSPF|OSPF: real costs, areas and five messages|",
+   "s": 6,
+   "t": "RIP and OSPF",
+   "h": "OSPF: real costs, areas and five messages",
+   "q": ""
+  },
+  {
+   "id": "bgp",
+   "fp": "7|BGP|eBGP, iBGP and the path table|",
+   "s": 7,
+   "t": "BGP",
+   "h": "eBGP, iBGP and the path table",
+   "q": ""
+  },
+  {
+   "id": "choice",
+   "fp": "7|BGP|Which route BGP takes, and where it is written|",
+   "s": 7,
+   "t": "BGP",
+   "h": "Which route BGP takes, and where it is written",
+   "q": ""
+  },
+  {
+   "id": "check-choice",
+   "fp": "7|Check · Route choice|AS7 has four offers|<p>A router in AS7 has four routes to the same network. Which one does BGP use?</p><table class=\"plain ch8-qt\"><tr><th>Route</th><th>LOCAL-PREF</th><th>AS path</th></tr><tr><td>W</td><td>200</td><td>AS4, AS9</td></tr><tr><td>X</td><td>300</td><td>AS2, AS3, AS9</td></tr><tr><td>Y</td><td>300</td><td>AS5, AS3, AS6, AS9</td></tr><tr><td>Z</td><td>500</td><td>AS8, AS7, AS9</td></tr></table>",
+   "s": 7,
+   "t": "Check · Route choice",
+   "h": "AS7 has four offers",
+   "q": "<p>A router in AS7 has four routes to the same network. Which one does BGP use?</p><table class=\"plain ch8-qt\"><tr><th>Route</th><th>LOCAL-PREF</th><th>AS path</th></tr><tr><td>W</td><td>200</td><td>AS4, AS9</td></tr><tr><td>X</td><td>300</td><td>AS2, AS3, AS9</td></tr><tr><td>Y</td><td>300</td><td>AS5, AS3, AS6, AS9</td></tr><tr><td>Z</td><td>500</td><td>AS8, AS7, AS9</td></tr></table>"
+  },
+  {
+   "id": "compare",
+   "fp": "7|BGP|The three protocols side by side|",
+   "s": 7,
+   "t": "BGP",
+   "h": "The three protocols side by side",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "7|Finish||",
+   "s": 7,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": []
+}

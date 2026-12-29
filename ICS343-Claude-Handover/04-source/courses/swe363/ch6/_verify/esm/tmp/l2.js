@@ -1,0 +1,2 @@
+function sayHi() {}
+export sayHi;

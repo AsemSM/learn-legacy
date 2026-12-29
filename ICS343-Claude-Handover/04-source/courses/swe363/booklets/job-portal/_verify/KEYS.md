@@ -1,0 +1,42 @@
+# Job Portal: keys checked on Node v24.13.0, Express 5.3.0, Mongoose 9.13.6 (mongodb-memory-server), React 18.3.1 in Chromium (playwright-core 1.66.0)
+
+- first screen: Job Portal | 3 jobs listed | Junior Web Developer | Dhahran Tech | Apply | Node.js Trainee | Jubail Soft | Applied | React Intern | Khobar Labs | Apply
+- Apply Junior (signed in): route saw: [{"id":"6b23c4ec40de720ab60981a0","idType":"string","body":{"applied":true}}]
+- Apply Junior: database calls in order: ["updateOne","findById"]
+- Apply Junior: network: ["PUT /api/jobs/<id> 200 {\"_id\":\"6b23c4ec40de720ab60981a0\",\"title\":\"Junior Web Developer\",\"company\":\"Dhah"]
+- Apply Junior: server console: ["Docs updated: 1"]
+- Apply Junior: screen: Job Portal | 3 jobs listed | Junior Web Developer | Dhahran Tech | Applied | Node.js Trainee | Jubail Soft | Applied | React Intern | Khobar Labs | Apply
+- Apply Junior: database: ["Junior Web Developer:true","Node.js Trainee:true","React Intern:false"]
+- Q7 after refresh: Job Portal | 3 jobs listed | Junior Web Developer | Dhahran Tech | Applied | Node.js Trainee | Jubail Soft | Applied | React Intern | Khobar Labs | Apply
+- Q8 click Applied on Node.js Trainee: network: ["PUT /api/jobs/<id> 200 {\"_id\":\"6b23c4ec40de720ab60981a1\",\"title\":\"Node.js Trainee\",\"company\":\"Jubail So"]
+- Q8 server console: ["Docs updated: 0"]
+- Q8 screen: Job Portal | 3 jobs listed | Junior Web Developer | Dhahran Tech | Applied | Node.js Trainee | Jubail Soft | Applied | React Intern | Khobar Labs | Apply
+- Q3 Apply on deleted React Intern: network: ["PUT /api/jobs/<id> 200 null"]
+- Q3 server console: ["Docs updated: 0"]
+- Q3 screen: Job Portal | 3 jobs listed | Junior Web Developer | Dhahran Tech | Apply | Node.js Trainee | Jubail Soft | Applied | React Intern | Khobar Labs | Apply | Could not apply
+- Q3 page errors: []
+- Q3 database after the click: ["Junior Web Developer:false","Node.js Trainee:true"]
+- Q12 PUT /api/jobs/7 raw: 400 text/html; charset=utf-8 "Cast to ObjectId failed for value \"7\" (type string) at path \"_id\" for model \"Job\""
+- Q12 server console: []
+- Q2 signed out, Apply Junior: network: ["PUT /api/jobs/<id> 401 {\"error\":\"Please sign in\"}"]
+- Q2 route handler ran: false, database calls []
+- Q2 screen: Job Portal | 3 jobs listed | Junior Web Developer | Dhahran Tech | Apply | Node.js Trainee | Jubail Soft | Applied | React Intern | Khobar Labs | Apply, error elements 0
+- Q2 database: ["Junior Web Developer:false","Node.js Trainee:true","React Intern:false"]
+- Q4 A check response.ok (key), signed out: Junior Web Developer | Dhahran Tech | Apply | Please sign in
+- Q4 A check response.ok (key), signed in: Junior Web Developer | Dhahran Tech | Applied
+- Q4 B check !data, signed out: Junior Web Developer | Dhahran Tech | Apply
+- Q4 B check !data, signed in: Junior Web Developer | Dhahran Tech | Applied
+- Q4 C err.status in catch, signed out: Junior Web Developer | Dhahran Tech | Apply
+- Q4 C err.status in catch, signed in: Junior Web Developer | Dhahran Tech | Applied
+- Q4 D data.applied === true, signed out: Junior Web Developer | Dhahran Tech | Apply
+- Q4 D data.applied === true, signed in: Junior Web Developer | Dhahran Tech | Applied
+- Q5 without next(), signed in: network after 3 s: [], route handler ran false
+- Q5 screen: Job Portal | 3 jobs listed | Junior Web Developer | Dhahran Tech | Apply | Node.js Trainee | Jubail Soft | Applied | React Intern | Khobar Labs | Apply
+- Q5 database: ["Junior Web Developer:false","Node.js Trainee:true","React Intern:false"]
+- Q9 updateOne({}, req.body), Apply React Intern: network: ["PUT /api/jobs/<id> 200 {\"_id\":\"6b23c50040de720ab60981c6\",\"title\":\"React Intern\",\"company\":\"Khobar Labs\""]
+- Q9 server console: ["Docs updated: 1"]
+- Q9 screen: Job Portal | 3 jobs listed | Junior Web Developer | Dhahran Tech | Apply | Node.js Trainee | Jubail Soft | Applied | React Intern | Khobar Labs | Apply
+- Q9 database: ["Junior Web Developer:true","Node.js Trainee:true","React Intern:false"]
+- Q11 server stopped: screen: Job Portal | 0 jobs listed
+- Q11 network: ["failed"]
+- Q11 page errors: ["Failed to load resource: net::ERR_CONNECTION_REFUSED","Failed to fetch"]

@@ -1,0 +1,31 @@
+reduced motion transitions: 0
+[1, '14.5px', '5', False] TD. < net-route-later
+[1, '13px', 'A', False] I.net-route-p < TD
+[1, '14.5px', '6', False] TD.net-route-ch < net-route-later
+[1, '13px', 'R', False] I.net-route-p < net-route-ch
+[1, '14.5px', '3', False] SPAN.net-route-min < TD
+[1, '13px', 'A', False] I.net-route-p < net-route-min
+[1, '14.5px', '∞', False] TD.net-route-inf < net-route-later
+[1, '14.5px', '9', False] SPAN.net-route-min < net-route-ch
+[1.28, '15px', '0', False] SPAN.net-addr-c p < net-addr-cells
+[1.28, '15px', '1', False] SPAN.net-addr-c s edge < net-addr-cells
+[1.28, '15px', '1', False] SPAN.net-addr-c s < net-addr-cells
+[1.32, '14.5px', 'First: suffix all 0', False] TH. < rule rd-ghost
+[1.32, '14.5px', 'Last: suffix all 1', False] TH. < rd-ghost
+[1.33, '15.5px', 'Byte', False] TD. < rd-ghost
+[1.4, '15.5px', '170', False] SPAN.by < TD
+[1.42, '17px', '= 64', False] TD.r < rule rd-ghost
+[1.42, '17px', '= 95', False] TD.r < rd-ghost
+[1.47, '14.5px', 'The third byte, 0 to 255, in s', False] DIV.net-addr-cap < net-addr-row
+[1.47, '14.5px', '0 to 63', False] SPAN. < net-addr-seg1 a rd-ghost
+[1.47, '14.5px', '16 is here', False] SPAN. < DIV
+[3.02, '16px', '0', False] SPAN.net-code-c net-code-gone < DIV
+[3.02, '16px', '0', False] SPAN.net-code-c net-code-gone < net-code-aft
+[3.34, '17px', '0', False] SPAN.net-code-c net-code-nil < net-code-sp
+[3.58, '16.5px', 'x³ + x + 1', False] SPAN.net-code-g rd-on < net-code-c
+[3.68, '15.5px', '15', False] I. < hit
+[3.69, '16px', '0', False] SPAN.net-code-c net-code-drop < net-code-r
+[3.71, '16.5px', '/', False] SPAN.u1-sl < u1-crumbs
+[4.54, '16px', '0', False] I.h < r
+[6.29, '14.85px', ',', False] SPAN.nt-pu < nt
+NO FOCUS RING set()

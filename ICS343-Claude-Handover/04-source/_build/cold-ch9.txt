@@ -1,0 +1,900 @@
+=== Slide 1 (ch9-start) ===
+SWE 326, Chapter 9
+Graphs from use cases: testing from the requirements
+
+The last chapter took its graphs from design specifications. This one goes earlier still, to the requirements, which are written before any design or code.
+
+Requirements are often written as use cases: what a user does with the software, step by step, and what can go differently. Their text hides a graph.
+
+You will turn the text of one use case, taking cash from an ATM, into that graph, sentence by sentence. Then you will cover it with criteria you already know, turn its paths into test cases, and see why one path in it can never run.
+
+Section	What you will be able to do
+Use cases	Read a use case diagram and its written text: steps, alternatives, pre- and postconditions
+From text to graph	Draw the activity graph of a use case: action states, branches, guards
+Covering the graph	Give test paths for node and edge coverage, turn them into test cases, spot infeasible paths
+Scenarios	Count the scenarios of a use case and use them for specified path coverage
+
+Remember
+A use case's text becomes an activity graph; node coverage, edge coverage and scenarios cover it.
+
+=== Slide 2 (ch9-use-cases) ===
+Use cases
+Notes
+Mark for review
+A use case diagram is a graph, but a thin one
+Start
+Use cases
+From text to graph
+Covering the graph
+Scenarios
+
+UML use cases are often used to express software requirements. They describe the workflow of an application: what happens, and in which order, as a user works with it.
+
+The diagram on the right has two kinds of element. An actor is a human or a software component that uses the software being modelled; it is drawn as a stick figure. Here the actor is the ATM user.
+
+Each use case is one thing the actor does with the software, drawn as an oval. This ATM has three: Withdraw Funds, Get Balance and Transfer Funds.
+
+The diagram is a graph, so a tester could ask for node coverage: tests that visit every node at least once. Here that means "try each use case once": three tests, and nothing about what can go wrong inside one. Use case diagrams by themselves are not useful for testing.
+
+ATM User
+ATM
+Withdraw Funds
+Get Balance
+Transfer Funds
+
+Remember
+Actors (stick figures) and use cases (ovals). Node coverage on the diagram is only "try each use case once".
+[Figure labels: ATM User ATM Withdraw Funds Get Balance Transfer Funds]
+
+=== Slide 3 (ch9-elaboration) ===
+Use cases
+Notes
+Mark for review
+The text behind a use case
+
+Use cases are usually elaborated: documented in text, first of all, with the details of operation. On the right is the elaboration of Withdraw Funds.
+
+It opens with a name, a one-line summary and the actor. A precondition says what must hold before it starts: the ATM shows its welcome message. A postcondition closes it: funds have been withdrawn.
+
+The description is the main run, 14 numbered steps. The first eight are shared by all three ATM use cases; steps 9 to 14 belong to Withdraw Funds alone. The select on the right shows each part.
+
+The alternatives, the select's last choice, model the choices and conditions during execution: a card the ATM cannot read, a wrong PIN, an empty ATM. The steps and the alternatives together are what we turn into a graph.
+
+Show 
+Steps 1 to 8 (shared)
+Steps 9 to 14 (withdraw only)
+Alternatives
+
+Use Case Name: Withdraw Funds. Summary: Customer uses a valid card to withdraw funds from a valid bank account.
+
+Actor: ATM Customer. Precondition: ATM is displaying the idle welcome message.
+
+Description:
+
+Customer inserts an ATM Card into the ATM Card Reader.
+If the system can recognize the card, it reads the card number.
+System prompts the customer for a PIN.
+Customer enters PIN.
+System checks the card's expiration date and whether the card has been stolen or lost.
+If the card is valid, the system checks whether the PIN entered matches the card PIN.
+If the PINs match, the system finds out what accounts the card can access.
+System displays customer accounts and prompts the customer to choose a type of transaction: Withdraw Funds, Get Balance or Transfer Funds.
+
+Postcondition: Funds have been withdrawn from the customer's account.
+
+Remember
+Elaboration: numbered steps (description) plus alternatives (choices and conditions), with pre- and postconditions.
+
+=== Slide 4 (ch9-practice-s1) ===
+Practice, Use cases
+Notes
+Mark for review
+Practice questions
+
+2 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 1
+An ATM's use case diagram shows one actor, the ATM user, linked to three use cases: Withdraw Funds, Get Balance and Transfer Funds. What does node…
+Question 2
+In an elaborated use case, which part models the choices and conditions that take a run off its main steps, such as "the PIN entered does not match"?
+Start these questions
+Open this section in Practice
+
+=== Slide 5 (ch9-find-graph) ===
+From text to graph
+Notes
+Mark for review
+Find a graph, then cover it
+Start
+Use cases
+From text to graph
+Covering the graph
+Scenarios
+
+What does a page of text have to do with graphs? Testers follow a rule of thumb: find a graph, then cover it. Here the graph is an activity diagram, a UML diagram of the flow among activities. For a use case, each activity is a step the user sees.
+
+It has two kinds of node, and the text says which is which. Each step of the description becomes an action state, a rounded box such as Insert ATM Card. Each alternative becomes a sequential branch, a diamond that picks one way out. The flow from one step to the next is an edge.
+
+Each edge out of a diamond carries a guard, the condition for taking it, written in brackets. This diamond has two:
+
+[card recognized] [card not recognized]
+
+Steps become boxes, alternatives become diamonds with guards. The table under the figure matches the first two sentences of Withdraw Funds to what they add.
+
+[cardrecognized]
+[card notrecognized]
+1
+Insert ATM Card
+2
+3
+Eject Card
+4
+Prompt for PIN
+Step 1 gives the box; step 2 and its alternative give the diamond and its two guarded edges. The small numbers name the nodes.
+In the use case text	In the activity graph
+1. Customer inserts an ATM Card into the ATM Card Reader.	the action state Insert ATM Card
+2. If the system can recognize the card, it reads the card number. Alternative: if not, it is ejected.	a branch: one guard goes on, the other to Eject Card
+The order of the steps	an edge from each node to the next
+
+Remember
+Description steps become action states (boxes); alternatives become sequential branches (diamonds) with guards; the flow becomes edges.
+[Figure labels: [cardrecognized] [card notrecognized] 1 Insert ATM Card 2 3 Eject Card 4 Prompt for PIN]
+
+=== Slide 6 (ch9-build-graph) ===
+From text to graph
+Notes
+Mark for review
+The ATM text becomes a graph, sentence by sentence
+
+On the right is the whole use case drawn as an activity graph. The buttons above it go back through the text: each shows a sentence and, in blue, what it adds.
+
+The method is the same at every sentence:
+
+A step the actor or the system performs: add an action box.
+An "if" with alternatives: add a diamond, with one guarded edge per outcome.
+Connect it to the step before.
+
+The text and the graph do not match one to one. Steps 7 and 8 merge into one box. Step 5 checks two things, so it gives two diamonds; step 10 checks four and gives four.
+
+The small numbers in the nodes are not part of UML. We number the nodes so that paths can be written: a run whose card is not recognized passes nodes 1, 2 and 3, written [1, 2, 3].
+
+1
+2
+3, 4
+5
+6
+PIN
+7, 8
+9
+10
+11 to 14
+Steps 11 to 14. Dispenses the cash; prints a receipt; ejects the card; displays the idle welcome message.
+[select balanceor transfer]
+[cardrecognized]
+[card notrecognized]
+[cardexpired]
+[card notexpired]
+[cardlost]
+[card notlost]
+[valid PIN]
+[invalid PIN]
+[< 3 tries]
+[>= 3 tries]
+[selectwithdraw]
+[validaccount]
+[notexceeded]
+[sufficientfunds]
+[invalidaccount]
+[dailyamountexceeded]
+[insufficientfunds]
+[ATM outof funds]
+[not outof funds]
+1
+Insert ATM Card
+2
+3
+Eject Card
+4
+Prompt for PIN
+5
+Enter PIN
+6
+7
+8
+Confiscate Card
+9
+Check PIN
+10
+11
+12
+Prompt for Transaction
+13
+14
+Select Acct #
+15
+16
+17
+18
+19
+Eject Card
+20
+Dispense Cash
+21
+Print Receipt
+22
+Eject Card
+23
+Print WelcomeMessage
+
+Four plain steps, four boxes in a row, then the end. Complete: 23 nodes and 28 edges. Cancel, which can happen at any step, is not drawn.
+
+Remember
+Read the text in order: a step adds a box, an alternative adds a diamond with guards; number the nodes to write paths.
+[Figure labels: [select balanceor transfer] [cardrecognized] [card notrecognized] [cardexpired] [card notexpired] [cardlost] [card notlost] [valid PIN] [invalid PIN] [< 3 tries] [>= 3 tries] [selectwithdraw] [validaccount] [notexceeded] [sufficientfunds] [invalidaccount] [dailyamountexceeded] [insufficientfunds] [ATM outof funds] [not outof funds] 1 Insert ATM Card 2 3 Eject Card 4 Prompt for PIN 5 Enter PIN 6 7 8 Confiscate Card 9 Check PIN 10 11 12 Prompt for Transaction 13 14 Select Acct # 15 16 17 18 19 Eject Card 20 Dispense Cash 21 Print Receipt 22 Eject Card 23 Print WelcomeMessage]
+
+=== Slide 7 (ch9-graph-traits) ===
+From text to graph
+Notes
+Mark for review
+What a use case graph looks like, and what that rules out
+
+Activity graphs built from use cases usually share three traits, and each one decides which criteria are worth using.
+
+Few loops, and those tightly bounded. The ATM graph has one: a wrong PIN goes back to Prompt for PIN, at most three times. So the number of complete paths, the paths from the start to an end, is often finite, and complete path coverage (CPC), which asks for every one of them, is often feasible.
+
+Simple predicates. Each guard is one condition in the users' words, such as [card expired], so the logic criteria of later chapters add little.
+
+No du-pairs. The nodes are user steps; no variable is defined in one and used in another, so data flow criteria do not apply.
+
+What is left is node coverage and edge coverage, plus scenarios. Switch between the loop and the predicates on the right.
+
+Show 
+the only loop
+the branches' predicates
+[select balanceor transfer]
+[cardrecognized]
+[card notrecognized]
+[cardexpired]
+[card notexpired]
+[cardlost]
+[card notlost]
+[valid PIN]
+[invalid PIN]
+[< 3 tries]
+[>= 3 tries]
+[selectwithdraw]
+[validaccount]
+[notexceeded]
+[sufficientfunds]
+[invalidaccount]
+[dailyamountexceeded]
+[insufficientfunds]
+[ATM outof funds]
+[not outof funds]
+1
+Insert ATM Card
+2
+3
+Eject Card
+4
+Prompt for PIN
+5
+Enter PIN
+6
+7
+8
+Confiscate Card
+9
+Check PIN
+10
+11
+12
+Prompt for Transaction
+13
+14
+Select Acct #
+15
+16
+17
+18
+19
+Eject Card
+20
+Dispense Cash
+21
+Print Receipt
+22
+Eject Card
+23
+Print WelcomeMessage
+The one loop: a wrong PIN goes back from branch 11 to Prompt for PIN. The guard [< 3 tries] lets it run at most three times.
+
+Remember
+Few, bounded loops; one-condition guards; no du-pairs. So node and edge coverage (and scenarios) apply; logic and data flow do not.
+[Figure labels: [select balanceor transfer] [cardrecognized] [card notrecognized] [cardexpired] [card notexpired] [cardlost] [card notlost] [valid PIN] [invalid PIN] [< 3 tries] [>= 3 tries] [selectwithdraw] [validaccount] [notexceeded] [sufficientfunds] [invalidaccount] [dailyamountexceeded] [insufficientfunds] [ATM outof funds] [not outof funds] 1 Insert ATM Card 2 3 Eject Card 4 Prompt for PIN 5 Enter PIN 6 7 8 Confiscate Card 9 Check PIN 10 11 12 Prompt for Transaction 13 14 Select Acct # 15 16 17 18 19 Eject Card 20 Dispense Cash 21 Print Receipt 22 Eject Card 23 Print WelcomeMessage]
+
+=== Slide 8 (ch9-check-build) ===
+Quick check 1 of 4, From text to graph
+Notes
+
+A use case for a ticket machine has the step "5. System checks that the ticket is valid." and the alternative "If the ticket has expired, the system displays an error and returns the ticket." How does this go into the activity graph?
+
+A
+One action box for step 5 and another action box for the alternative, joined by one edge
+B
+An action box for the check, then a diamond with [ticket valid] and [ticket expired] edges
+C
+A diamond only, since an alternative is the same thing as a step
+D
+Nothing new: alternatives stay in the text and only the steps are drawn
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 9 (ch9-practice-s2) ===
+Practice, From text to graph
+Notes
+Mark for review
+Practice questions
+
+3 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 1
+A tester turns a use case's text into an activity diagram. What does each numbered step of the description become?
+Question 2
+Why are data flow criteria (all-defs, all-uses, all-du-paths) not used on activity graphs built from use cases?
+Question 3
+On most graphs with a loop, complete path coverage is impossible. On activity graphs built from use cases it is often feasible. Why?
+Start these questions
+Open this section in Practice
+
+=== Slide 10 (ch9-node-cov) ===
+Covering the graph
+Notes
+Mark for review
+Node coverage: one test per way the run can end
+Start
+Use cases
+From text to graph
+Covering the graph
+Scenarios
+
+Node coverage (NC) asks for test paths that visit every node. A test path starts at the initial node, Insert ATM Card, and ends at a final node. This graph has four, the nodes with no way out: 3, 8, 19 and 23.
+
+A test path ends at exactly one of them, so node coverage needs at least four tests. The four on the right are enough. Three are short. The fourth, t4, must also pass branch 11, so it enters one wrong PIN before the right one:
+
+t4 = [1, 2, 4, 5, 6, 7, 9, 10, 11, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15, 16, 17, 18, 20, 21, 22, 23]
+
+Node coverage on a use case graph: one test per final node, routed so that every box and diamond is passed.
+
+Leave a test out on the right: the nodes only it reaches turn red.
+
+t1 not recognized
+t2 expired
+t3 bad account
+t4 cash after wrong PIN
+[select balanceor transfer]
+[cardrecognized]
+[card notrecognized]
+[cardexpired]
+[card notexpired]
+[cardlost]
+[card notlost]
+[valid PIN]
+[invalid PIN]
+[< 3 tries]
+[>= 3 tries]
+[selectwithdraw]
+[validaccount]
+[notexceeded]
+[sufficientfunds]
+[invalidaccount]
+[dailyamountexceeded]
+[insufficientfunds]
+[ATM outof funds]
+[not outof funds]
+1
+Insert ATM Card
+2
+3
+Eject Card
+4
+Prompt for PIN
+5
+Enter PIN
+6
+7
+8
+Confiscate Card
+9
+Check PIN
+10
+11
+12
+Prompt for Transaction
+13
+14
+Select Acct #
+15
+16
+17
+18
+19
+Eject Card
+20
+Dispense Cash
+21
+Print Receipt
+22
+Eject Card
+23
+Print WelcomeMessage
+4 tests cover 23 of 23 nodes. Press a test to leave it out.
+
+Remember
+NC on the ATM graph: four final nodes, so at least four tests; t4 takes the wrong-PIN loop once to pass node 11.
+[Figure labels: [select balanceor transfer] [cardrecognized] [card notrecognized] [cardexpired] [card notexpired] [cardlost] [card notlost] [valid PIN] [invalid PIN] [< 3 tries] [>= 3 tries] [selectwithdraw] [validaccount] [notexceeded] [sufficientfunds] [invalidaccount] [dailyamountexceeded] [insufficientfunds] [ATM outof funds] [not outof funds] 1 Insert ATM Card 2 3 Eject Card 4 Prompt for PIN 5 Enter PIN 6 7 8 Confiscate Card 9 Check PIN 10 11 12 Prompt for Transaction 13 14 Select Acct # 15 16 17 18 19 Eject Card 20 Dispense Cash 21 Print Receipt 22 Eject Card 23 Print WelcomeMessage]
+
+=== Slide 11 (ch9-edge-cov) ===
+Covering the graph
+Notes
+Mark for review
+Edge coverage: the main path plus one test per alternative
+
+Count the ends
+
+Edge coverage (EC) asks for test paths that take every one of the 28 edges. Start with the edges that end at a final node: one into 3, three into 8, four into 19, one into 23. A test path ends with exactly one of them, so
+
+1 + 3 + 4 + 1 = 9 tests at least
+
+Nine tests are enough
+
+The nine tests on the right cover all 28 edges. Read their names: one is the main success path (t9, cash), and every other one is an alternative from the use case text, such as a lost card or an empty ATM.
+
+The loop edge rides along
+
+The wrong-PIN edge (11, 4) needs no test of its own: t4, three wrong PINs, takes it twice on its way to Confiscate Card.
+
+What node coverage missed
+
+On a use case graph, edge coverage means testing every alternative at least once. Node coverage did not: its four tests never tried a lost card or an empty ATM. Leave out t6 on the right and see which edge only it covers.
+
+Step through
+t1 not recognized
+t2 expired
+t3 lost
+t4 3 wrong PINs
+t5 bad account
+t6 daily limit
+t7 account funds
+t8 ATM empty
+t9 cash
+[select balanceor transfer]
+[cardrecognized]
+[card notrecognized]
+[cardexpired]
+[card notexpired]
+[cardlost]
+[card notlost]
+[valid PIN]
+[invalid PIN]
+[< 3 tries]
+[>= 3 tries]
+[selectwithdraw]
+[validaccount]
+[notexceeded]
+[sufficientfunds]
+[invalidaccount]
+[dailyamountexceeded]
+[insufficientfunds]
+[ATM outof funds]
+[not outof funds]
+1
+Insert ATM Card
+2
+3
+Eject Card
+4
+Prompt for PIN
+5
+Enter PIN
+6
+7
+8
+Confiscate Card
+9
+Check PIN
+10
+11
+12
+Prompt for Transaction
+13
+14
+Select Acct #
+15
+16
+17
+18
+19
+Eject Card
+20
+Dispense Cash
+21
+Print Receipt
+22
+Eject Card
+23
+Print WelcomeMessage
+9 tests cover 28 of 28 edges. Press a test to leave it out.
+
+Remember
+EC on the ATM graph: 9 edges end at final nodes, so 9 tests: the main path plus one per alternative.
+[Figure labels: [select balanceor transfer] [cardrecognized] [card notrecognized] [cardexpired] [card notexpired] [cardlost] [card notlost] [valid PIN] [invalid PIN] [< 3 tries] [>= 3 tries] [selectwithdraw] [validaccount] [notexceeded] [sufficientfunds] [invalidaccount] [dailyamountexceeded] [insufficientfunds] [ATM outof funds] [not outof funds] 1 Insert ATM Card 2 3 Eject Card 4 Prompt for PIN 5 Enter PIN 6 7 8 Confiscate Card 9 Check PIN 10 11 12 Prompt for Transaction 13 14 Select Acct # 15 16 17 18 19 Eject Card 20 Dispense Cash 21 Print Receipt 22 Eject Card 23 Print WelcomeMessage]
+
+=== Slide 12 (ch9-test-values) ===
+Covering the graph
+Notes
+Mark for review
+From a test path to a test case
+
+A test path is a route on paper. To run it, a tester needs a test case: the inputs to give the ATM, and the results to expect.
+
+Test case values come from interpreting the nodes and the guards as inputs. Start from the precondition, the ATM showing its welcome message, and walk the path. At each node, ask what the user does there; at each guard, ask which input makes it true. The table on the right does this for t6 of the edge coverage set, the path that ends at the daily limit.
+
+The guard [daily amount exceeded] needs an amount above the limit, such as 600 when the limit is 500. The amounts are our own illustration; any amount above the limit works.
+
+The expected result comes from the use case text: this alternative says the ATM shows an apology, ejects the card and shows the welcome message. Pick the other tests to see their cases.
+
+Test 
+t6 daily limit
+t4 three wrong PINs
+t9 cash
+
+1, 2, 4, 5, 6, 7, 9, 10, 12, 13, 14, 15, 16, 19
+
+Nodes	On the path	Test input, or expected result
+1, 2	Insert ATM Card, [card recognized]	insert a card the ATM can read
+6, 7	[card not expired], [card not lost]	a card that expires next year and is not reported lost
+5, 10	Enter PIN, [valid PIN]	enter the card's PIN
+13	[select withdraw]	choose Withdraw Funds
+14, 15	Select Acct #, [valid account]	pick an account the card can access
+16	[daily amount exceeded]	ask for 600 (daily limit 500)
+19	Eject Card	expect an apology, the card ejected, the welcome message; no cash
+
+Remember
+Test case: walk the path; each node and guard gives an input; the use case text gives the expected result.
+
+=== Slide 13 (ch9-pin-limit) ===
+Covering the graph
+Notes
+Mark for review
+The 3-PIN limit: a path the ATM never runs
+
+For the three-wrong-PINs alternative, the shortest test path in the graph seems to be
+
+[1, 2, 4, 5, 6, 7, 9, 10, 11, 8]
+
+Every edge on it exists, so it is a test path. But branch 11 decides with [< 3 tries] and [>= 3 tries], and the number of tries is a variable inside the ATM, not something the graph records. On the first visit it is 1, so the edge (11, 8) cannot be taken.
+
+The path is infeasible: no input makes the software follow it. A path in the graph is not always a run of the software. The feasible test goes round the loop three times, which is why t4 for edge coverage is so long.
+
+Switch to the run on the right to see the count go up at each visit.
+
+Path 
+[1, 2, 4, 5, 6, 7, 9, 10, 11, 8] in the graph
+three wrong PINs, as the ATM runs
+[cardrecognized]
+[card notrecognized]
+[cardexpired]
+[card notexpired]
+[cardlost]
+[card notlost]
+[valid PIN]
+[invalid PIN]
+[< 3 tries]
+[>= 3 tries]
+1
+Insert ATM Card
+2
+3
+Eject Card
+4
+Prompt for PIN
+5
+Enter PIN
+6
+7
+8
+Confiscate Card
+9
+Check PIN
+10
+11
+12
+Prompt for Transaction
+Amber: the path. The try count is a variable inside the ATM; no node or edge of the graph records it.
+
+1→2→4→5→6→7→9→10→11 (try 1)→8: needs try 3
+
+The graph allows this test path: the first wrong PIN goes straight to Confiscate Card. But at node 11 the try count is 1, so the guard [>= 3 tries] is false: the edge (11, 8) cannot be taken here. Infeasible.
+
+Remember
+A test path in the graph can be infeasible: the try count is not in the graph, so reaching node 8 from node 11 needs three visits to 11.
+[Figure labels: [cardrecognized] [card notrecognized] [cardexpired] [card notexpired] [cardlost] [card notlost] [valid PIN] [invalid PIN] [< 3 tries] [>= 3 tries] 1 Insert ATM Card 2 3 Eject Card 4 Prompt for PIN 5 Enter PIN 6 7 8 Confiscate Card 9 Check PIN 10 11 12 Prompt for Transaction]
+
+=== Slide 14 (ch9-check-ec) ===
+Quick check 2 of 4, Covering the graph
+Notes
+
+A use case graph has one initial node and three final nodes. Two edges end at the first final node, three at the second and one at the third. What is the fewest test paths that can meet edge coverage?
+
+A
+3
+B
+4
+C
+6
+D
+5
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 15 (ch9-check-feas) ===
+Quick check 3 of 4, Covering the graph
+Notes
+
+In the ATM graph, branch 11 has the guards [< 3 tries] back to Prompt for PIN and [>= 3 tries] to Confiscate Card (node 8). Why is the test path [1, 2, 4, 5, 6, 7, 9, 10, 11, 8] infeasible?
+
+A
+There is no edge from 11 to 8 in the graph
+B
+A test path may not end at Confiscate Card, which is not a final node
+C
+At node 11 the try count is 1, so [>= 3 tries] is false
+D
+It skips Check PIN, so the PIN is never checked
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 16 (ch9-practice-s3) ===
+Practice, Covering the graph
+Notes
+Mark for review
+Practice questions
+
+5 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 1
+Below is the activity graph of the ATM Withdraw Funds use case, with its nodes numbered. What is the fewest test paths that achieve node coverage?…
+Question 2
+For the same ATM activity graph, shown below, what is the fewest test paths that achieve edge coverage? [select balance or transfer] [card…
+Question 3
+Below is the PIN part of the ATM activity graph. Branch 11 sends a wrong PIN back to Prompt for PIN while there have been fewer than 3 tries, and to…
+Question 4
+A test path of the ATM activity graph below ends [..., 14, 15, 16, 19]: branch 15 checks the account, branch 16 the daily limit, and the edge (16,…
+Question 5
+A tester turns a test path through a use case's activity diagram into a test case. Where does the expected result come from?
+Start these questions
+Open this section in Practice
+
+=== Slide 17 (ch9-scenarios) ===
+Scenarios
+Notes
+Mark for review
+Scenarios: complete paths that make sense to users
+Start
+Use cases
+From text to graph
+Covering the graph
+Scenarios
+
+The definition
+
+Use case scenario: an instance of a use case: a complete path through the use case graph. It should make sense to the users, and it is often written down when the use case is.
+
+Why they can be listed
+
+Without the 3-try rule the wrong-PIN loop could run for ever, and the complete paths could not be counted. With it, branch 11 is passed at most three times, so the list is finite: the run takes 0, 1 or 2 wrong PINs before a right one, or 3 and loses the card.
+
+Count by how the run ends
+
+The table on the right groups the paths by their end. The five ways a withdrawal can end after a right PIN each come with 0, 1 or 2 wrong PINs first:
+
+1 + 2 + 4 + 1 + 5 × 3 = 23 complete paths
+
+Domain knowledge
+
+Domain knowledge drops the paths that make no sense to users. Four of the 23 have the card turn expired or lost between two PIN tries. That leaves 19 scenarios. These counts are worked out here, not given by the use case.
+
+Step through
+How the run ends	Wrong PINs first	Paths
+Card not recognized	none	1
+Card expired, or card lost	none	2
+Card expired, or card lost, on try 2 or 3	1 or 2	4, dropped
+Three wrong PINs, card confiscated	3	1
+Invalid account, daily limit, account funds, ATM funds, or cash dispensed	0, 1 or 2	5 × 3 = 15
+All complete paths		23
+Scenarios		19
+
+Remember
+Scenario: a complete path through the use case graph that makes sense to users. ATM: 23 complete paths, 19 scenarios.
+
+=== Slide 18 (ch9-spc) ===
+Scenarios
+Notes
+Mark for review
+Specified path coverage, with the scenarios as S
+
+Recall specified path coverage (SPC). Its test requirements, TR, the list of things the tests must do, are a given set of paths, S. For a use case, that set is simply the set of scenarios:
+
+SPC: TR = S = the scenarios
+
+If the tester takes every complete path as a scenario, SPC is the same as complete path coverage.
+
+But people choose scenarios. On the right are the three that people name first: cash with the right PIN, cash after one wrong PIN, and a card the ATM cannot read. They miss seven edges, every failed check. So SPC does not necessarily subsume edge coverage: a test set can meet SPC and still miss edges. Nor does it subsume node coverage.
+
+Choosing scenarios that skip edges would probably be a mistake; in practice they are chosen so that they cover every edge. Put the others back on the right.
+
+t1 cash
+t2 cash after wrong PIN
+t3 not recognized
+t4 expired
+t5 lost
+t6 3 wrong PINs
+t7 bad account
+t8 daily limit
+t9 account funds
+t10 ATM empty
+[select balanceor transfer]
+[cardrecognized]
+[card notrecognized]
+[cardexpired]
+[card notexpired]
+[cardlost]
+[card notlost]
+[valid PIN]
+[invalid PIN]
+[< 3 tries]
+[>= 3 tries]
+[selectwithdraw]
+[validaccount]
+[notexceeded]
+[sufficientfunds]
+[invalidaccount]
+[dailyamountexceeded]
+[insufficientfunds]
+[ATM outof funds]
+[not outof funds]
+1
+Insert ATM Card
+2
+3
+Eject Card
+4
+Prompt for PIN
+5
+Enter PIN
+6
+7
+8
+Confiscate Card
+9
+Check PIN
+10
+11
+12
+Prompt for Transaction
+13
+14
+Select Acct #
+15
+16
+17
+18
+19
+Eject Card
+20
+Dispense Cash
+21
+Print Receipt
+22
+Eject Card
+23
+Print WelcomeMessage
+3 tests cover 21 of 28 edges. Missed, in red: (6, 8) (7, 8) (11, 8) (15, 19) (16, 19) (17, 19) (18, 19).
+
+Remember
+SPC with S = the scenarios; every complete path as a scenario gives CPC. SPC need not subsume edge coverage, but scenarios should be chosen so that it does.
+[Figure labels: [select balanceor transfer] [cardrecognized] [card notrecognized] [cardexpired] [card notexpired] [cardlost] [card notlost] [valid PIN] [invalid PIN] [< 3 tries] [>= 3 tries] [selectwithdraw] [validaccount] [notexceeded] [sufficientfunds] [invalidaccount] [dailyamountexceeded] [insufficientfunds] [ATM outof funds] [not outof funds] 1 Insert ATM Card 2 3 Eject Card 4 Prompt for PIN 5 Enter PIN 6 7 8 Confiscate Card 9 Check PIN 10 11 12 Prompt for Transaction 13 14 Select Acct # 15 16 17 18 19 Eject Card 20 Dispense Cash 21 Print Receipt 22 Eject Card 23 Print WelcomeMessage]
+
+=== Slide 19 (ch9-levels) ===
+Scenarios
+Notes
+Mark for review
+Where each graph of the course sits
+
+Use case graphs close a series. Every graph so far comes from one level of software design, and each level's graph feeds the test level that checks it.
+
+Read each row of the table on the right from the left. Requirements analysis writes the use cases, and their activity graphs drive acceptance tests: does the software do what its users asked?
+
+At the other end, implementation writes the code, and its control flow graphs drive unit tests.
+
+The criteria never changed: nodes, edges, paths. Only the source of the graph did.
+
+Design level	Test level	Graph coverage on
+Requirements analysis	Acceptance test	activity diagrams (this chapter)
+Architectural design	System test	finite state machines
+Subsystem design	Integration test	specifications
+Detailed design	Module test	call graphs
+Implementation	Unit test	control flow graphs
+
+Remember
+Activity diagrams for acceptance tests, state machines for system tests, specifications for integration tests, call graphs for module tests, control flow graphs for unit tests.
+
+=== Slide 20 (ch9-check-spc) ===
+Quick check 4 of 4, Scenarios
+Notes
+
+A tester meets specified path coverage on a use case graph, with S = the scenarios the users wrote. Does the test set also meet edge coverage?
+
+A
+Yes, because SPC subsumes edge coverage, as complete path coverage does
+B
+Yes, because every scenario is a complete path through the graph
+C
+No, because scenarios never include the alternatives
+D
+Only if the chosen scenarios together take every edge
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 21 (ch9-practice-s4) ===
+Practice, Scenarios
+Notes
+Mark for review
+Practice questions
+
+4 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 1
+What is a use case scenario?
+Question 2
+In the ATM activity graph below, a run may enter up to two wrong PINs and still continue with the right one; a third wrong PIN loses the card. How…
+Question 3
+Specified path coverage on a use case's activity diagram takes the scenarios as its set of paths S. When is it the same as complete path coverage?
+Question 4
+Each level of software design gives a model that feeds one level of testing. Which test level does activity diagram coverage, built from use cases at…
+Start these questions
+Open this section in Practice
+
+=== Slide 22 (ch9-finish) ===
+End of Chapter 9
+You haven't tried the checks yet.
+0/4
+0 of 4 right first try
+Answer the quick checks to see what to review.
+Start the checks
+Practice Chapter 9
+Start this chapter again
+That was the last chapter
+Mix the book questions from every chapter, or pick a chapter to go back to.
+Practice every chapter
+All chapters
+Key points
+A use case diagram (actors and ovals) is a graph, but node coverage on it only means "try each use case once".
+A use case is elaborated in text: numbered steps (the description) and alternatives (choices and conditions during execution), with a precondition and a postcondition.
+Find a graph, then cover it: description steps become action states, alternatives become sequential branches with guards, the flow between steps becomes edges.
+Activity graphs from use cases have few loops (tightly bounded), simple predicates and no du-pairs, so node and edge coverage are the criteria that apply.
+Test values come from the node labels and the guards on the path, read as inputs; the expected result comes from the use case text.
+A test path in the graph may be infeasible: [1, 2, 4, 5, 6, 7, 9, 10, 11, 8] confiscates the card after one wrong PIN, which the 3-try rule forbids.
+A scenario is a complete path through the use case graph that makes sense to users. Specified path coverage with S = the scenarios; all paths as scenarios is complete path coverage.
+Specified path coverage does not necessarily subsume edge coverage, but scenarios should be chosen so that it does.
+Read: Introduction to Software Testing, 2nd edition: section 7.6
+[Figure labels: 0/4]

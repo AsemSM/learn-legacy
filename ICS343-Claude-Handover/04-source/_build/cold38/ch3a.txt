@@ -1,0 +1,145 @@
+## start | Framing and flow control: where one frame ends and the next begins
+You can now find a route from one network to another. Follow a photo along that route and look at a single step of it: one router, one wire, the next router.
+On that wire there is only a long row of bits. The neighbor has to find where one piece ends and the next begins, and the photo may contain any bits at all, even the ones chosen to mean "the end".
+This chapter is about that one step: cutting the stream into pieces that can always be told apart, and not sending them faster than the neighbor can take them.
+[figure] 
+[remember] One link, two questions: where does a piece end, and is the other side ready for the next one?
+
+## one-hop | A route is a row of separate links
+Alice sends data to Bob. Routing has chosen the way: through four routers. Hosts and routers on such a way are called nodes, and whatever joins two neighbors, a cable or a whole local network, counts as one link.
+Six nodes in a row are joined by five links. The network layer, which does the routing, thinks end to end: from Alice to Bob.
+Below the network layer sits the data-link layer, the second of the five layers: physical, data link, network, transport, application. It carries data node to node, over one link, and then its job is done. So this trip uses five data-link connections. A router has a data-link layer on each side: one for the link a packet comes in on, one for the link it leaves by.
+Each layer has one job. The physical layer turns bits into signals and back; it knows nothing about frames. The data-link layer puts packets into frames, with the addresses of the two ends of the link in the header. Both work only from one node to the next.
+[figure] Start One link at a time Where a frame ends A slow receiver | network layer and above: end to end 1 2 3 4 5 Alice R2 R4 R5 R7 Bob data-link layer: node to node, five times
+[remember] The network layer works end to end, the data-link layer node to node: six nodes, five links.
+
+## new-frame | The same packet, a new envelope on every link
+The packet that the network layer hands down is a datagram. Before it goes onto the wire, the data-link layer puts it in an envelope: some bytes in front, the header, and some behind, the trailer, which hold a check for errors. The whole package is called a frame, and the wrapping encapsulation.
+At the router the envelope has served its purpose. The router opens it, takes out the datagram, chooses the next link, and wraps the same datagram in a new frame.
+Why not simply pass the old frame on? Because the next link may be of another kind. The first may be an office network, the second a long fiber line, and each has its own frame format. The datagram travels from Alice to Bob. A frame travels over one link.
+[figure] Alice router Bob header trailer datagram frame on link 1 header trailer datagram frame on link 2 link 1 link 2 datagram unwrap wrap again
+[remember] Every router unwraps the datagram and wraps it again for the next link. The frame is new, the datagram is the same.
+
+## two-links | A private line or a shared room
+Two friends talk on old home phones. The line between them carries only their call. This is a point-to-point link: it belongs to two devices, and they use all of it.
+The same friends talk on cell phones. Now the air carries their call and those of everybody around them. This is a broadcast link: many devices share it, and each pair gets only part of it.
+On both kinds the data must be put in frames and checked for errors. So the data-link layer is split into two halves, called sublayers. The common work is done by data-link control (DLC). On a shared link two devices may also talk at once. Deciding whose turn it is belongs to the other sublayer, media access control (MAC). A point-to-point link has no MAC: nobody else is there.
+DLC sits on top of MAC, as in the figure. This chapter stays with DLC.
+[figure] Point-to-point link DLC frames, errors, speed no MAC only two devices a home phone line, a leased line between two routers Broadcast link DLC frames, errors, speed MAC whose turn is it? cell phones, Wi-Fi, a cable shared by many PCs
+[remember] DLC: what every link needs. MAC: whose turn it is, needed on broadcast links only.
+
+## practice-s1 | Practice questions
+One key question from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## why-frames | One wrong bit, and how much goes again
+A 20 MB photo could travel as one enormous frame. Suppose noise on the wire flips a single bit of it, somewhere in the middle.
+The check in the trailer tells the receiver that a frame is damaged, but usually not where. All it can do is throw the frame away and get it again. With one huge frame that means all 20 MB, for one bit.
+Cut the photo into many small frames and the same flipped bit spoils just one of them. Only that one goes again. An error costs the frame it falls in, so frames are kept small.
+Small frames also give the receiver a chance to say "wait" in between. But now the wire carries one frame after another, and the receiver has to see where each one stops.
+[figure] Start One link at a time Where a frame ends A slow receiver | One huge frame: all 20 MB go again the same flipped bit Small frames: one of them goes again
+[remember] A damaged frame is sent again as a whole. Small frames make that cheap.
+
+## where-ends | Count the bytes, or mark the ends
+If every frame has the same size, the receiver only has to count. A network technology called ATM works this way: each of its small frames, called cells, is 5 bytes of header and 48 bytes of data. After 53 bytes the next cell begins. The size itself is the border.
+Most networks let frames vary, because packets do. One may have 80 bytes and the next 1500. Counting no longer helps, since the receiver does not know what to count to.
+So the sender marks the border. It puts a special pattern, the flag, in front of the frame and behind it. The receiver reads along and looks for flags: one opens a frame, the next one closes it.
+That works as long as the pattern appears nowhere else.
+[figure] Fixed size: after 53 bytes a new cell begins 5 48 bytes 5 48 bytes 5 48 bytes Variable size: a flag at both ends flag 80 flag flag 1500 bytes flag
+[remember] Fixed size: count. Variable size: a flag at both ends.
+
+## byte-flag | When the photo contains the flag
+Early networks carried text, and text is made of characters of 8 bits. Frames were built from whole characters too: character-oriented framing. The flag was one byte that never occurs in text.
+Then people sent photos. In a photo any byte can occur, also the flag byte. In the figure F is the flag byte and D is any ordinary byte. The receiver meets the F inside the data and takes it for the end of the frame. The rest of the photo is lost.
+The cure is a warning in front of it: a second special byte, the escape, written E. It means: the next byte is data, whatever it looks like. Press "With an escape". The sender adds the escape, the receiver removes it, and the photo arrives whole.
+[figure] Without an escape With an escape On the link F D D F D D D F What the receiver hands up D D It stops at the F in the data. That F and the three bytes behind it are missing.
+[remember] An escape byte before a flag in the data says: this one is not the end.
+
+## byte-work | Byte stuffing, worked on paper
+The escape can be data too
+A photo can also contain the byte E itself. If it is sent as it is, the receiver takes it for a warning and drops it. So an E in the data needs a warning as well. Rule: one extra E before every F and every E in the data. This is byte stuffing.
+Mark the special bytes
+Take the 12 bytes D E D D F D D E E D F D. Go through them and underline each E and F: E, F, E, E, F. That is five.
+Write the line
+Copy the bytes again and write an extra E in front of each underlined one. Two E in a row become four, because each has its own warning.
+Check the length
+12 bytes and 5 extra ones make 17. If your line has another length, one is missing or too many. Tap a byte in the figure to try other data. Practice has a problem set that stuffs and undoes a new frame.
+[figure] Data, 12 bytes (tap to change one) D E D D F D D E E D F D On the link, 17 bytes D E E D D E F D D E E E E D E F D 5 added: 12 + 5 = 17 bytes Play Step back From the start 5 extra bytes in all.
+[remember] One extra E for every E and every F in the data: 12 + 5 = 17 bytes.
+
+## four-cases | Four short cases, and the one that fools people
+The rule for escape bytes is short, and it still costs many students a mark. A and B are ordinary bytes, F is the flag and E is the escape. Four small pieces of data show everything that can happen. In each one, read from the left and ask about every byte: is it an F or an E? If yes, write an extra E in front of it.
+A F B. The F needs a warning: A E F B. One extra byte.
+A E B. The E needs a warning too: A E E B. One extra byte.
+A E F B. Here people stop too early. It looks as if the F already has its warning. But this E is data, part of the photo. So the E gets its own warning, and the F gets its own: A E E E F B. Two extra bytes.
+A E E B. Two data bytes, two warnings: A E E E E B. Two extra bytes.
+[figure] Data On the link Extra A F B A E F B 1 A E B A E E B 1 A E F B A E E E F B 2 A E E B A E E E E B 2
+[remember] One extra E for each F and each E of the data. An E in the data never counts as a warning.
+
+## byte-undo | Reading it back, from the left
+Now be the receiver. Between the flags arrive the bytes D E E E F D. Three E stand in a row. Which of them are warnings?
+You cannot tell by looking at the middle one alone. Start at the left and follow one rule: when you meet an E, drop it and keep the next byte, without judging it.
+D is kept. Then comes an E: drop it and keep the byte after it, which is an E and is data. Go on behind that pair. Another E: drop it and keep the F. Last comes a D. The data is D E F D.
+This is called unstuffing. The receiver never confuses the two kinds of E, because a byte behind a warning is used up together with it. And an F with no warning in front can only be the real end.
+[figure] On the link D E E E F D Handed up, 4 bytes D E F D Crossed out: the 2 escapes the receiver removes. Play Step back From the start The 2 warnings are gone, and every data byte is back.
+[remember] Unstuff from the left: drop an E, keep the next byte, go on behind it.
+
+## bit-flag | A flag made of bits
+Sound, video and modern text are not made of 8-bit characters. Unicode, the standard that covers every alphabet, also has characters of 16 and 32 bits. So newer protocols treat the data as a plain row of bits: bit-oriented framing.
+The flag is then a pattern of bits, 01111110: a 0, six 1s, a 0. And the old problem is back, since the data can contain these eight bits too.
+Here one extra bit is enough. After five 1s in a row in the data, the sender always adds a 0. Then six 1s in a row never occur there, and only a real flag has them. The data 01111110 leaves as 011111010.
+This is bit stuffing. The flags themselves are not stuffed. Why not use it in character-oriented frames too? One extra bit would shift every character behind it.
+[figure] Data, 8 bits 0 1 1 1 1 1 1 0 On the link, 9 bits 01111110 header 0 1 1 1 2 1 3 1 4 1 5 0 1 1 0 trailer 01111110 Handed up by the receiver 0 1 1 1 1 1 1 0 Below each 1: how many 1s in a row. 1 added: 8 + 1 = 9 bits
+[remember] Flag 01111110. A 0 after every five 1s keeps six 1s out of the data.
+
+## bit-work | Bit stuffing, worked on paper
+Count the 1s
+The data has 40 bits. Walk along it and count the 1s in a row. Any 0 sets the count back to nothing. The small numbers in the figure are this count.
+At five, add a 0
+The moment the count reaches 5, write an extra 0 and start counting again. Do not look at the next bit first. The first run has seven 1s and gets one extra 0, after its fifth 1.
+Also when a 0 follows
+The second run has exactly five 1s, and a 0 comes next anyway. It still gets its extra 0. The receiver removes a 0 after every five 1s. Had the sender skipped it, a real bit of data would be removed.
+Long runs get more than one
+In the run of eleven 1s the count reaches five twice, so two zeros are added. Four in all: 40 + 4 = 44 bits. The framing drill in Practice gives you new bits for this as often as you like.
+The receiver undoes it from the left. It counts the 1s, and after five 1s it simply drops the next bit, which is always a stuffed 0, and starts counting again. The 22 bits 0111110111110101111100 lose three 0s and become 19 bits of data.
+[figure] Data, 40 bits 0 0 0 1 1 1 1 1 1 1 0 0 1 1 1 1 1 0 1 0 0 0 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 1 1 1 On the link, 44 bits 0 0 0 1 1 1 2 1 3 1 4 1 5 0 1 1 1 2 0 0 1 1 1 2 1 3 1 4 1 5 0 0 1 1 0 0 0 1 1 1 2 1 3 1 4 1 5 0 1 1 1 2 1 3 1 4 1 5 0 1 1 0 0 0 0 1 1 1 2 1 3 Below each 1: how many 1s in a row. 4 added: 40 + 4 = 44 bits Play Step back From the start 4 extra bits in all.
+[remember] Count to five, add a 0, count from the start again: 40 + 4 = 44 bits.
+
+## practice-s2 | Practice questions
+6 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## flow-error | Perfect frames, and no room for them
+The receiver now finds every border. But it also has to check each frame, unwrap it and hand the datagram up, and meanwhile the next frames keep coming. They wait in a small piece of memory, a buffer. If the sending node is faster for long enough, the buffer is full and good frames are thrown away.
+So the receiver must be able to slow the sender down. You know the name: flow control. Flow control protects the receiver's speed and memory.
+A second problem looks similar from outside. A frame can be lost or damaged by noise on the way, however fast the receiver is. Noticing that and sending the frame again is error control. The data-link layer does it by itself, without asking the layers above, and calls it automatic repeat request (ARQ).
+[figure] Start One link at a time Where a frame ends A slow receiver | Sending node pushes frames Receiving node buffer full flow control: "wait"
+[remember] Flow control: the receiver is too slow. Error control: the frame was lost or damaged.
+
+## stop-wait | One frame, then wait
+The simplest way to never flood the receiver: send one frame and stop. The receiver takes its time. When it is ready for more, it answers with a very short frame, an acknowledgment (ACK). Only then does the sender send the next one. This is Stop-and-Wait.
+Play the figure. It is the diagram you know from delays: time runs down. The frame slopes to the right while it travels, the ACK slopes back. From the end of the frame until the ACK is in, the sender is idle.
+At any moment at most one frame is on its way, so a buffer for one frame is enough. The price is the waiting: on a long link the sender sits idle for a whole trip there and back, for every single frame.
+[figure] frame ACK Sender Receiver one frame, then wait next frame Play Step back From the start One frame, then a wait for its ACK, for every single frame.
+[remember] Stop-and-Wait: send one frame, stop, wait for its ACK, then send the next.
+
+## lost-frames | When the ACK never comes
+What if the frame is lost on the way? The receiver does not know that it should have got something, so it says nothing. The sender would wait forever.
+So the sender starts a timer with every frame and keeps a copy. If the time runs out without an ACK, it sends the same frame again. A damaged frame ends the same way: the receiver sees that the check in the trailer fails, drops the frame and stays silent.
+Now press "ACK lost" and play it. The frame did arrive, only the answer disappeared. The sender cannot see the difference, so it sends again, and the receiver gets a copy of what it already has. It must recognize the copy (frames can carry a number for that), drop it, and send the ACK once more.
+How can a check at the end of a frame notice one flipped bit? That is the next chapter.
+[figure] Frame lost ACK lost lost same frame again ACK Sender Receiver timer runs out next frame Play Step back From the start The same silence, the same answer: send the frame again.
+[remember] No ACK before the timer runs out: send the same frame again. After a lost ACK the receiver gets a copy.
+
+## practice-s3 | Practice questions
+2 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## finish | 
+
+[figure] 
+[remember] 
+

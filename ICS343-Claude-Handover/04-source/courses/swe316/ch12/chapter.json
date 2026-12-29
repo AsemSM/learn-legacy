@@ -1,0 +1,23 @@
+{
+ "id": "ch12",
+ "num": 12,
+ "short": "Strategy Pattern",
+ "title": "Strategy Pattern",
+ "files": [
+  "content.js",
+  "origfigs.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 12: Strategy Pattern (Lecture 12, Swing borders: JComponent, Border, LineBorder, EtchedBorder, TitledBorder, DashedBorder; Weapon activity). The student is learning it for the final exam: true/false, multiple choice (which pattern fits, Strategy with Factory or Facade), code completion and short answers (State vs Strategy, consequences).",
+  "numbers": "This chapter has no calculations. Quote code and names exactly as on the slides (JComponent, setBorder, paintBorder, Border, LineBorder, contextInterface, algorithmInterface).",
+  "calcTopics": ""
+ }
+}

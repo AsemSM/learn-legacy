@@ -1,0 +1,244 @@
+{
+ "module": "1",
+ "checks": [
+  {
+   "id": "m1-c4",
+   "a": 1,
+   "why": "3 routers between two hosts make <b>4 links</b>, and every link gets its own frame. The source builds frame 1, and each of the 3 routers builds a new one, so 1 + 3 = <b>4 frames</b>.",
+   "whyNot": {
+    "0": "That counts routers. The number of links is one more than the number of routers in a chain.",
+    "2": "One frame would only be true if the frame went end to end. Frames live on one link, and each router builds a new one.",
+    "3": "That counts every encapsulation and decapsulation as a separate frame. Each frame is built once and opened once."
+   },
+   "hint": "Count the links, not the routers. Each link carries its own frame."
+  },
+  {
+   "id": "m1-c8",
+   "a": 0,
+   "why": "A leased line is <b>point-to-point</b>: two devices, nobody else to compete with. It still needs framing, flow and error control, which is <b>DLC</b>. It doesn't need <b>MAC</b>, because there's no shared medium to arbitrate.",
+   "whyNot": {
+    "1": "MAC is the optional sublayer, not the essential one. Framing and error control are DLC jobs, and every link needs them.",
+    "2": "MAC is only for broadcast links. Two routers on a dedicated line never compete for the medium.",
+    "3": "The physical layer only moves bits. Something still has to build frames and handle errors, and that is the data-link layer."
+   },
+   "hint": "Is the line shared? And which sublayer handles framing?"
+  },
+  {
+   "id": "m1-c12",
+   "a": 0,
+   "why": "Fixed-size framing: the <b>size is the delimiter</b>. Every cell is 5 + 48 = 53 bytes, so the receiver cuts the stream every 53 bytes.",
+   "whyNot": {
+    "1": "Bit stuffing exists to protect flags. A fixed-size scheme has no flags to protect.",
+    "2": "An ATM cell does have a header: 5 bytes. It just doesn't need flags around it.",
+    "3": "The header holds control information, not a boundary pattern. The boundaries come from counting."
+   },
+   "hint": "What is special about the size of every ATM cell?"
+  },
+  {
+   "id": "m1-c17",
+   "a": 1,
+   "why": "One extra ESC for every flag <b>and</b> every ESC: 3 + 2 = 5 extra bytes, so 20 + 5 = <b>25</b>.",
+   "whyNot": {
+    "0": "That stuffs only the flags. ESC bytes in the data need an ESC in front of them too.",
+    "2": "That stuffs only the ESCs. The flags are the reason stuffing exists.",
+    "3": "Each special byte gets one ESC, not two extra bytes."
+   },
+   "hint": "Which bytes get an ESC in front of them?"
+  },
+  {
+   "id": "m1-c24",
+   "a": 1,
+   "why": "Count to five, stuff, restart: 1s number 5, 10 and 15 each complete a group of five, so <b>3</b> zeros are stuffed. The last one goes in even though no data bit follows, because the rule doesn't care what comes next.",
+   "whyNot": {
+    "0": "That forgets the third group. After the 15th 1 the count is five again, and a 0 is stuffed even though the payload ends there.",
+    "2": "Stuffing doesn't happen once per run. The count restarts after each stuffed 0.",
+    "3": "Fifteen 1s make three complete groups of five. There is no fourth."
+   },
+   "hint": "Each complete group of five 1s gets one 0. How many groups are in fifteen?"
+  },
+  {
+   "id": "m1-c25",
+   "a": 1,
+   "why": "The receiver removes <b>the 0 after every five 1s</b>. It has no way to know the sender skipped stuffing, so it deletes the real data 0 and delivers <b>011111</b>. That's why the slide says stuff a 0 <b>whatever the next bit is</b>.",
+   "whyNot": {
+    "0": "The receiver doesn't know what the sender decided. It always removes a 0 after five 1s.",
+    "2": "Unstuffing only removes bits. It never adds any.",
+    "3": "A flag needs six 1s. Here there are only five, followed by a 0."
+   },
+   "hint": "What does the receiver always do right after five 1s?"
+  },
+  {
+   "id": "m1-c28",
+   "a": 0,
+   "why": "The frames aren't damaged or lost by the link. The receiver is just too slow or its buffer too small. Keeping the sender from <b>overwhelming the receiver</b> is <b>flow control</b>.",
+   "whyNot": {
+    "1": "Error control fixes frames that are lost or damaged. Here the problem is speed, even if overflowing frames end up dropped.",
+    "2": "Stuffing keeps the flag out of the data. It has nothing to do with speed.",
+    "3": "MAC decides who may use a shared medium. This is one sender and one receiver."
+   },
+   "hint": "Is the problem the link, or the receiver's speed and buffer?"
+  },
+  {
+   "id": "m1-c29",
+   "a": 0,
+   "why": "A failed CRC means the frame is damaged, so the receiver throws it away and acknowledges nothing. The sender is still waiting; its <b>timer expires</b> and it <b>resends</b>. Damage ends up handled exactly like loss.",
+   "whyNot": {
+    "1": "A CRC <b>detects</b> errors. It can't say which bits are wrong. Correction is a different idea (Module 2).",
+    "2": "Stop-and-wait never moves on without an ACK. That's the \"wait\" part.",
+    "3": "The data-link layer doesn't hand damaged frames up. It discards them, and ARQ gets a clean copy."
+   },
+   "hint": "Can a CRC repair bits, or only notice that something is wrong?"
+  }
+ ],
+ "book": [
+  {
+   "id": "Q3-1",
+   "parts": [
+    {
+     "label": "At the physical layer, adjacent nodes exchange ______.",
+     "sel": [
+      "bits",
+      "frames",
+      "datagrams",
+      "messages"
+     ],
+     "a": 0
+    },
+    {
+     "label": "At the data-link layer, adjacent nodes exchange ______.",
+     "sel": [
+      "bits",
+      "frames",
+      "datagrams",
+      "segments"
+     ],
+     "a": 1
+    },
+    {
+     "label": "Both kinds of communication are ______.",
+     "sel": [
+      "node-to-node (one link at a time)",
+      "end-to-end (source host to destination host)",
+      "process-to-process"
+     ],
+     "a": 0
+    }
+   ],
+   "why": "Both layers work <b>node-to-node</b>, over one link. The difference is the unit: the physical layer moves <b>bits</b> as signals, while the data-link layer moves <b>frames</b>: bits packed with flags, addresses and error-detection bits. End-to-end communication starts at the network layer."
+  },
+  {
+   "id": "Q3-2",
+   "st": [
+    {
+     "t": "A point-to-point link is dedicated to two devices and they use its whole capacity.",
+     "a": true,
+     "why": "That is exactly the slide's definition."
+    },
+    {
+     "t": "On a broadcast link, every pair of devices gets the whole capacity of the medium.",
+     "a": false,
+     "why": "The link is shared, so each pair only gets part of the capacity."
+    },
+    {
+     "t": "Wi-Fi is a point-to-point link because each laptop talks to one access point.",
+     "a": false,
+     "why": "The air is shared by everyone in range, which makes it a broadcast link."
+    },
+    {
+     "t": "Only broadcast links need the MAC sublayer.",
+     "a": true,
+     "why": "MAC decides who uses a shared medium. A point-to-point link has nothing to share."
+    }
+   ],
+   "why": "A point-to-point link is dedicated to two devices, using the whole capacity (home phone). A broadcast link is shared between several pairs, each using part of the capacity (cellular phones sharing the air)."
+  },
+  {
+   "id": "Q3-3",
+   "model": "<p>With fixed-size frames the size itself is the delimiter: the receiver just counts (like 53-byte ATM cells). With variable-size frames the receiver has no way to know how long a frame is, so the sender has to <b>mark where each frame starts and ends</b>. A flag, a special byte or the bit pattern 01111110, at the beginning and end of the frame does that, and separates one frame from the next.</p>",
+   "points": [
+    "Variable-size frames have no fixed length the receiver could count",
+    "So the start and the end of each frame must be marked",
+    "A flag (special byte, or 01111110) at both ends marks the boundaries and separates frames"
+   ],
+   "why": "Contrast it with ATM: when every frame is the same size, no flags are needed."
+  },
+  {
+   "id": "Q3-4",
+   "a": 0,
+   "why": "In character-oriented framing everything (flag, header, data, trailer) is a whole number of bytes, and the receiver reads it character by character. One stuffed bit shifts every following bit, so the receiver would no longer see the right characters. The unit you insert has to be the unit the protocol works in: a byte, the <b>ESC</b> character.",
+   "whyNot": {
+    "1": "A character flag is one byte, 8 bits. The problem isn't its length.",
+    "2": "Stuffing never touches the header or trailer. That isn't the issue.",
+    "3": "Character-oriented frames have a flag byte at each end. That's why stuffing is needed at all."
+   }
+  },
+  {
+   "id": "Q3-24",
+   "a": 0,
+   "why": "Data-link communication is <b>node-to-node</b>. A frame lives on one link, and each router decapsulates it and builds a new frame with new addresses for the next link. So a link-layer address only has to be unique on its own link, and two hosts on different networks never see each other's link-layer address.",
+   "whyNot": {
+    "1": "Frames never leave their own link, so a host on another network can't receive them.",
+    "2": "That's the trap: frames don't go end to end. Each router builds a new one.",
+    "3": "Frame format has nothing to do with it. Each link's addresses are local to that link."
+   },
+   "note": "In practice Ethernet MAC addresses are assigned to be globally unique, so this rarely happens. The question is about whether it is allowed to, and the slides' hop-by-hop idea answers it."
+  },
+  {
+   "id": "P3-1",
+   "parts": [
+    {
+     "label": "How many bytes in the payload are E or F?",
+     "num": 5,
+     "ph": "count"
+    },
+    {
+     "label": "The stuffed payload",
+     "ans": [
+      "DEEDDEFDDEEEEDEFD"
+     ],
+     "norm": "hex",
+     "ph": "letters, spaces optional",
+     "hints": [
+      {
+       "match": "^DEDDEF",
+       "msg": "An E in the data also needs an extra E in front of it."
+      },
+      {
+       "match": "^DEEDDFE",
+       "msg": "The extra E goes in front of the special byte, not after it."
+      }
+     ]
+    },
+    {
+     "label": "Length of the stuffed payload, in bytes",
+     "num": 17,
+     "ph": "bytes"
+    }
+   ],
+   "why": "Five special bytes (E, F, E, E, F), so five extra E's: 12 + 5 = <b>17 bytes</b>. Stuffed: <b>D E E D D E F D D E E E E D E F D</b>.",
+   "note": "Same payload as Activity A2 on your slides."
+  },
+  {
+   "id": "P3-2",
+   "answers": [
+    "00011111011001111100100011111011111010000111"
+   ],
+   "hints": [
+    {
+     "match": "^0001111111",
+     "msg": "The first run has seven 1s. Insert a 0 after the fifth one."
+    },
+    {
+     "match": "^0001111101100111110100",
+     "msg": "The run of exactly five 1s still gets a stuffed 0, even though the next bit is 0."
+    },
+    {
+     "match": "^000111110110011111001000111110111111",
+     "msg": "The run of eleven 1s needs a second stuffed 0, after the tenth 1."
+    }
+   ],
+   "why": "Count 1s, stuff a 0 at five, restart. Runs: seven 1s (1 stuffed), five 1s (1 stuffed), eleven 1s (2 stuffed). <b>4 bits added</b>, 40 → 44: <b>00011111011001111100100011111011111010000111</b>.",
+   "note": "Same payload as Activity A3 on your slides."
+  }
+ ]
+}

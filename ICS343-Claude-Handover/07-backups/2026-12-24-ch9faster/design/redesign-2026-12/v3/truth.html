@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v3: truth-table slide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..800;1,7..72,400..500&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="v3.css"><script src="v3.js"></script></head>
+<body>
+<div class="app" data-rail="ch11" data-mode="learn" data-crumb="<span class='hide-s'>SWE 326</span><span class='sep hide-s'>/</span><span class='hide-s'>Logic coverage</span><span class='sep hide-s'>/</span><b>Row pairs</b><span>1 of 5</span>" data-prog="35 of 39" data-progw="90%" data-next="The whole written procedure, done once">
+<main class="main"><div class="sheet"><article class="slide">
+  <h1>The tabular shortcut: read determination off the truth table</h1>
+  <div class="cols">
+    <div class="prose">
+      <p>The XOR method works for every predicate, but the truth table offers a shortcut. Write the complete table with a column for <i class="mv">p</i>. <span class="key">For a major clause, pair the rows whose minor clauses are identical and whose major clause differs. If <i class="mv">p</i> differs between the two rows, the major clause determines <i class="mv">p</i> in both.</span></p>
+      <p>For <span class="ntx">a ∧ (b ∨ c)</span> and clause <i class="mv">a</i>, the pairs are:</p>
+      <div class="disp"><div>(1, 5)  (2, 6)  (3, 7)  (4, 8)</div></div>
+      <p><i class="mv">p</i> differs in the first three and not in the last, where <i class="mv">b</i> and <i class="mv">c</i> are both false. So <i class="mv">a</i> determines <i class="mv">p</i> in rows 1, 2, 3, 5, 6 and 7, matching <span class="ntx">p<sub>a</sub> = b ∨ c</span>.</p>
+      <p>For <i class="mv">b</i>, only the pair <span class="ntx">(2, 4)</span> changes <i class="mv">p</i>; for <i class="mv">c</i>, only <span class="ntx">(3, 4)</span>. Choose each clause on the right to see its column.</p>
+      <aside class="remember"><span class="label">Remember</span><p>Pair rows with equal minor clauses and a different major clause; where <i class="mv">p</i> differs, the major clause determines <i class="mv">p</i>.</p></aside>
+    </div>
+    <figure class="fig">
+      <div style="display:flex;align-items:center;gap:24px;margin-bottom:24px;font-family:var(--f-ui)">
+        <span style="font:500 22px/1 var(--f-nt);color:var(--ink);word-spacing:-.18em">p = a ∧ (b ∨ c)</span>
+        <span style="flex:1"></span>
+        <span class="label">Major clause</span>
+        <span class="seg" role="group"><button aria-pressed="true">a</button><button aria-pressed="false">b</button><button aria-pressed="false">c</button></span>
+      </div>
+      <table class="tt" aria-label="Truth table of p = a and (b or c), with p_a">
+        <thead><tr><th></th><th class="maj">a</th><th>b</th><th>c</th><th class="vr">p</th><th class="vr"><span class="mv">p<sub>a</sub></span></th><th class="vr">pairs with</th></tr></thead>
+        <tbody>
+          <tr class="on"><td class="r">1</td><td class="maj">T</td><td>T</td><td>T</td><td class="vr">T</td><td class="vr pc">T</td><td class="vr pair">row 5</td></tr>
+          <tr class="on"><td class="r">2</td><td class="maj">T</td><td>T</td><td class="f">F</td><td class="vr">T</td><td class="vr pc">T</td><td class="vr pair">row 6</td></tr>
+          <tr class="on"><td class="r">3</td><td class="maj">T</td><td class="f">F</td><td>T</td><td class="vr">T</td><td class="vr pc">T</td><td class="vr pair">row 7</td></tr>
+          <tr class="q4"><td class="r">4</td><td class="maj">T</td><td class="f">F</td><td class="f">F</td><td class="vr f">F</td><td class="vr f">F</td><td class="vr pair">row 8, p the same</td></tr>
+          <tr class="on"><td class="r">5</td><td class="maj f">F</td><td>T</td><td>T</td><td class="vr f">F</td><td class="vr pc">T</td><td class="vr pair">row 1</td></tr>
+          <tr class="on"><td class="r">6</td><td class="maj f">F</td><td>T</td><td class="f">F</td><td class="vr f">F</td><td class="vr pc">T</td><td class="vr pair">row 2</td></tr>
+          <tr class="on"><td class="r">7</td><td class="maj f">F</td><td class="f">F</td><td>T</td><td class="vr f">F</td><td class="vr pc">T</td><td class="vr pair">row 3</td></tr>
+          <tr><td class="r">8</td><td class="maj f">F</td><td class="f">F</td><td class="f">F</td><td class="vr f">F</td><td class="vr f">F</td><td class="vr pair">row 4, p the same</td></tr>
+        </tbody>
+      </table>
+      <figcaption><b>a</b> determines <i class="mv">p</i> in the tinted rows: 1, 2, 3, 5, 6 and 7, so <span class="ntx">p<sub>a</sub> = b ∨ c</span>.</figcaption>
+    </figure>
+  </div>
+</article></div></main>
+</div>
+</body></html>

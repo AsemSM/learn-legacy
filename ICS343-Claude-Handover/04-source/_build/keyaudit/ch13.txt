@@ -1,0 +1,547 @@
+ERR widgets.js document.head.appendChild is not a function
+##### ch13 CHECKS (13)
+
+[check-polling] The main issue with a timer
+Q: One solution is to put a timer in the observer that checks the subject every 500 milliseconds to see if it changed. What is the main issue?
+  0) It wastes work checking when nothing changed, and changes are seen late
+  1) The observer must know every other observer
+  2) The subject must name every observer class
+  3) It cannot work in Java
+ANS: 0
+WHY: Polling: unneeded checks and updates, and a change waits up to one interval to show. Observer flips it: the subject tells observers the moment it changes.
+WHYNOT: {"1":"Observers never know each other in either design.","2":"That was the first attempt; the timer removes it.","3":"It works; it is just wasteful."}
+
+[check-attach] Who calls attach?
+Q: In the Observer class diagram (Subject with Attach, Detach, Notify; Observer with Update; ConcreteSubject; ConcreteObserver), which class is responsible for calling the Attach and Detach methods?
+  0) ConcreteObserver
+  1) ConcreteSubject
+  2) Client (or MainApp) code
+  3) Observer interface
+ANS: 2
+WHY: the client creates the subject and the observers and calls poll.attach(table). The subject only stores the list.
+WHYNOT: {"0":"In the lecture the observers do not sign themselves up; PollDemo does it.","1":"The subject provides attach; it does not choose its observers.","3":"An interface calls nothing."}
+
+[check-new-view] Which classes change?
+Q: You add a new observer (a LogView) to the poll system. Which classes are added or modified?
+  0) Add LogView; modify only the client (one attach line)
+  1) Modify Subject, Observer and PollData
+  2) Add LogView; modify PollData to call it
+  3) Modify every existing view
+ANS: 0
+WHY: Subject, Observer, PollData and other views need no change; one new class plus one new line in the client.
+WHYNOT: {"1":"None of them change; that is the Open-Closed payoff.","2":"PollData only knows Observer; it never names a view.","3":"Views are independent of each other."}
+
+[check-notify] When does Notify run?
+Q: When should the Notify() method be invoked?
+  0) After the observer calls Update()
+  1) Whenever the Subject's state changes
+  2) Only when a new observer is attached
+  3) Only when the program starts
+ANS: 1
+WHY: setVotes() changes the state, then calls notifyObservers(), which calls update() on each observer.
+WHYNOT: {"0":"Backwards: Notify calls Update().","2":"Attaching changes the list, not the state the observers care about.","3":"It runs every time the state changes."}
+
+[check-runtime] True or false
+Q: True or false: [Observer] One advantage of the Observer pattern is that observers can be added or removed at runtime.
+  0) True
+  1) False
+ANS: 0
+WHY: Attach and detach work while the program runs, and the subject never needs to change.
+WHYNOT: {"1":"The client detaches the table while running."}
+
+[check-push-large] Push with large data
+Q: True or false: [Observer Pattern] The push model is more efficient when the Subject has a large amount of data.
+  0) True
+  1) False
+ANS: 1
+WHY: Push sends all the data with every update, which is costly when it is large and mostly unused. With pull, each observer fetches only what it needs.
+WHYNOT: {"0":"The push minus points list \"costly if the data is large and unused\" as a push liability."}
+
+[check-seq-pull] Push or pull from a sequence diagram
+Q: aConcreteObserver -> aConcreteSubject : SetState()
+aConcreteSubject  -> aConcreteSubject : Notify()
+aConcreteSubject  -> aConcreteObserver : Update()
+aConcreteObserver -> aConcreteSubject : GetState()
+aConcreteSubject  -> anotherConcreteObserver : Update()
+anotherConcreteObserver -> aConcreteSubject : GetState()
+Which type of notification method have you used?
+  0) Push
+  1) Pull
+  2) Both of them
+  3) None of them
+ANS: 1
+WHY: Update() carries no data; after each Update() the observer calls GetState() to fetch what it needs.
+WHYNOT: {"0":"With push the data travels inside Update(...) and there are no GetState() calls back.","2":"Nothing is pushed.","3":"It is the pull model."}
+
+[check-detach] A view never detaches
+Q: A closed view never calls detach. What happens?
+  0) It stays in the list: it can't be garbage collected and keeps getting updates
+  1) Java detaches it automatically when the window closes
+  2) The subject throws an exception at the next notify
+  3) Nothing; closed views are skipped
+ANS: 0
+WHY: Lapsed observers stay referenced by the list (memory leak) and keep receiving updates. Detach when done.
+WHYNOT: {"1":"Nothing removes it except detach().","2":"Notify just calls update() on it as usual.","3":"The subject does not know the view is closed."}
+
+[check-srp] The principle SubjectImpl contradicts
+Q: A SubjectImpl holds state with getState/setState, and also observers with addObserver, removeObserver and a notifyObservers loop calling o.update(this). Which principle does it contradict?
+  0) Single responsibility
+  1) Least Knowledge
+  2) Hollywood Principle
+ANS: 0
+WHY: Two reasons to change: its state, and managing and notifying observers. (Answer by our reading of the paper.)
+WHYNOT: {"1":"update(this) only talks to objects passed in or held, which the principle allows.","2":"Observer follows Hollywood: the subject calls the observers."}
+
+[check-mixed-a] One swapped word
+Q: Which statement about the poll design is true?
+  0) PollData knows only the Observer interface, never a concrete view.
+  1) A subject must know the concrete class of each of its observers.
+  2) Observers are always notified in attach order, so they may rely on it.
+  3) A view must call notifyObservers() to get new data.
+ANS: 0
+WHY: The subject knows only the Observer interface (abstract coupling).
+WHYNOT: {"1":"False: that was the first attempt.","2":"Order isn't part of the pattern; observers shouldn't depend on it.","3":"The subject notifies; the view only pulls with getA() and so on."}
+
+[check-mixed-b] Predict the output
+Q: poll.attach(bars);
+poll.attach(new AlertView(poll));
+poll.setVotes(20, 30, 50);
+What is printed? (BarChartView and AlertView as in the chapter.)
+  0) Bars:  20 | 30 | 50 then Alert: c has overtaken a!
+  1) Only Bars:  20 | 30 | 50
+  2) Only Alert: c has overtaken a!
+  3) Nothing until notifyObservers() is called
+ANS: 0
+WHY: setVotes notifies both attached views in turn; c (50) > a (20), so the alert prints.
+WHYNOT: {"1":"AlertView is attached too, and 50 > 20.","2":"bars is attached first and prints too.","3":"setVotes() itself calls notifyObservers()."}
+
+[check-practice-1a] True or false
+Q: [Observer Pattern] The subject must know the concrete class of each observer in order to notify it.
+  0) True
+  1) False
+ANS: 1
+WHY: The subject only knows the Observer interface, which keeps them loosely coupled.
+WHYNOT: {"0":"It calls update() through the interface."}
+
+[check-practice-2f] Subject and observers
+Q: In the Observer pattern, the relationship between the subject and its observers is:
+  0) one-to-one
+  1) one-to-many
+  2) many-to-one
+  3) many-to-many
+ANS: 1
+WHY: One subject, many observers.
+WHYNOT: {"0":"Many observers can attach.","2":"It is the other way round.","3":"Each observer watches the subject it is attached to; the pattern is one subject, many observers."}
+
+##### ch13 QUESTIONS (31)
+
+[SW13-O1a] tf src=Old exam (in swe316-past-questions.md), question O1 (a) ansFrom=ours
+Q: Mark the statement as true or false.
+  0) [Observer Pattern] The push model is more efficient when the Subject has a large amount of data. => false | Push sends the data to every observer with each update. With a large amount of data that's wasteful, since most observers need only part of it. Pull is better there: the subject just says "I changed" and each observer calls GetState() for what it needs.
+  +imp: 1
+  +keyWhy: Past exam O1
+  +why: Slide 19: push is costly if the data is large and unused.
+
+[SW13-O1b] tf src=Old exam (in swe316-past-questions.md), question O1 (b) ansFrom=ours
+Q: Mark the statement as true or false.
+  0) [Observer] One advantage of the Observer pattern is that observers can be added or removed at runtime. => true | Observers register and unregister through Attach() and Detach() while the program runs, and the subject never needs to change.
+  +imp: 1
+  +keyWhy: Past exam O1
+  +why: Slide 18: change at run time.
+
+[SW13-O1c] mcq src=Old exam (in swe316-past-questions.md), question O1 (c) ansFrom=ours
+Q: The following diagram shows the class diagram of the Observer design pattern:
+  Subject (abstract)     observers      Observer
+  + Attach(Observer)    ----------->    + Update()
+  + Detach(Observer)
+  + Notify()
+        ^                                   ^
+        |                                   |
+  ConcreteSubject       subject       ConcreteObserver
+  - subjectState       <-----------   - observerState
+  + GetState()                        + Update()
+Which class is responsible for calling the Attach and Detach methods in the Observer pattern?
+  0) ConcreteObserver
+  1) ConcreteSubject
+  2) Client (or MainApp) code
+  3) Observer interface
+  +imp: 1
+  +keyWhy: Past exam O1; graded Term 251 quiz
+  +a: 2
+  +whyNot: {"0":"The observers don't sign themselves up in the lecture design.","1":"The subject only stores the list.","3":"An interface calls nothing."}
+  +why: The client (the application) wires them together: it creates the subject and the observers and calls subject.Attach(observer). The subject only stores the list; the observers don't sign themselves up.
+
+[SW13-O1d] mcq src=Old exam (in swe316-past-questions.md), question O1 (d) ansFrom=ours
+Q: When should the Notify() method be invoked?
+  0) After the observer calls Update()
+  1) Whenever the Subject's state changes
+  2) Only when a new observer is attached
+  3) Only when the program starts
+  +imp: 1
+  +keyWhy: Past exam O1
+  +a: 1
+  +whyNot: {"0":"Backwards: Notify calls Update.","2":"Attaching does not change the state.","3":"It runs on every state change."}
+  +why: Notify runs right after the state changes, typically at the end of setState(). It loops through the attached observers and calls Update() on each.
+
+[SW13-O2a] written src=Old exam (in swe316-past-questions.md), question O2 (a) ansFrom=ours
+Q: One possible solution for the subject-observer problem is to put a timer in the observer to periodically check the subject (e.g., every 500 milliseconds) and see if it has changed or not. What is the main issue of this approach?
+Subject              Observer
++ getState()  <----  timer: every 500 ms, check the subject
+  +imp: 1
+  +keyWhy: Past exam O2
+  +model: Polling wastes resources and reacts late. The observer keeps asking even when nothing changed (wasted CPU and calls), and a change that happens between two checks is only seen up to 500 ms later; a value that changes twice between checks can be missed entirely. Observer flips it: the subject tells observers the moment it changes.
+  +points: ["Unneeded checks/updates when nothing changed (slide 7: 24 of 30 redraws wasted)","Late updates: up to one interval of delay","No good interval: shorter wastes more, longer is staler","Fix: the subject notifies when it changes"]
+  +why: Slide 7 and the Timers handout, Step 4.
+
+[SW13-O2b] mcq src=Old exam (in swe316-past-questions.md), question O2 (b) ansFrom=ours
+Q: Consider the following class diagram of the subject-observer pattern:
+  Subject (abstract)     observers      Observer
+  + Attach(Observer)    ----------->    + Update()
+  + Detach(Observer)
+  + Notify()
+        ^                                   ^
+        |                                   |
+  ConcreteSubject       subject       ConcreteObserver
+  - subjectState       <-----------   - observerState
+  + GetState()                        + Update()
+Which class is responsible for connecting subject objects to observer objects?
+  0) Concrete Observer
+  1) Concrete subject
+  2) Application class
+  3) None of the above
+  +imp: 1
+  +keyWhy: Past exam O2
+  +a: 2
+  +whyNot: {"0":"Observers don't attach themselves in this design.","1":"It provides Attach but does not choose its observers.","3":"The application class does it."}
+  +why: The application class creates the objects and calls Attach() to connect them. This matches the graded Term 251 quiz, where "Client (or MainApp) code" was the marked answer.
+
+[SW13-O2c] written src=Old exam (in swe316-past-questions.md), question O2 (c) ansFrom=ours
+Q: Consider the class diagram above. Maintenance scenario: I need to add a new observer to my system. Specify the classes to be added and/or modified.
+  +imp: 1
+  +keyWhy: Past exam O2
+  +model: Add: one new ConcreteObserver class that implements Observer and its Update(). Modify: only the application class, to create the new observer and attach it to the subject. The Subject, ConcreteSubject and existing observers don't change, which is the open-closed payoff of Observer.
+  +points: ["Add one ConcreteObserver implementing Observer/Update()","Modify only the application (client): create and attach it","Subject, ConcreteSubject, Observer, other observers unchanged","Open-Closed Principle"]
+  +why: Slide 12: AlertView is a new class; the client gets one new line.
+
+[SW13-O3a] mcq src=Old exam (in swe316-past-questions.md), question O3 (a) ansFrom=ours
+Q: According to the observer design pattern, the subject can be implemented as shown in the code below. Although this implementation has many advantages, it contradicts one principle.
+/* 01 */ class SubjectImpl implements Subject {
+/* 02 */     private List observers = new ArrayList();
+/* 03 */     private String state = "";
+/* 04 */
+/* 05 */     public String getState() { return state; }
+/* 06 */     public void setState(String state) {
+/* 07 */         this.state = state;
+/* 08 */         notifyObservers();
+/* 09 */     }
+/* 10 */     public void addObserver(Observer o) { observers.add(o); }
+/* 11 */     public void removeObserver(Observer o) { observers.remove(o); }
+/* 12 */
+/* 13 */     public void notifyObservers() {
+/* 14 */         Iterator i = observers.iterator();
+/* 15 */         while (i.hasNext()) {
+/* 16 */             Observer o = (Observer) i.next();
+/* 17 */             o.update(this);
+/* 18 */         }
+/* 19 */     }
+/* 20 */ }
+This principle is:
+  0) Single responsibility
+  1) Least Knowledge
+  2) Hollywood Principle
+  +imp: 1
+  +keyWhy: Past exam O3
+  +a: 0
+  +whyNot: {"1":"Least Knowledge isn't broken: update(this) only talks to an object passed in, which the principle allows.","2":"Hollywood is what Observer follows (\"don't call us, we'll call you\": the subject calls the observers)."}
+  +why: Single responsibility. (My reading; no marking was visible on this paper.)
+
+[SW13-O3b] written src=Old exam (in swe316-past-questions.md), question O3 (b) ansFrom=ours
+Q: /* 01 */ class SubjectImpl implements Subject {
+/* 02 */     private List observers = new ArrayList();
+/* 03 */     private String state = "";
+/* 04 */
+/* 05 */     public String getState() { return state; }
+/* 06 */     public void setState(String state) {
+/* 07 */         this.state = state;
+/* 08 */         notifyObservers();
+/* 09 */     }
+/* 10 */     public void addObserver(Observer o) { observers.add(o); }
+/* 11 */     public void removeObserver(Observer o) { observers.remove(o); }
+/* 12 */
+/* 13 */     public void notifyObservers() {
+/* 14 */         Iterator i = observers.iterator();
+/* 15 */         while (i.hasNext()) {
+/* 16 */             Observer o = (Observer) i.next();
+/* 17 */             o.update(this);
+/* 18 */         }
+/* 19 */     }
+/* 20 */ }
+Explain how it is violating the principle you selected. Mentioning the principle without explanation earns zero.
+  +imp: 1
+  +keyWhy: Past exam O3
+  +model: SubjectImpl has two reasons to change. Lines 3 and 5-7 hold and manage its own state (its real job). Lines 2 and 10-19 manage the observer list and the notification loop, a second job about who to tell and how. A change to how notification works (ordering, filtering, async delivery) means editing the same class that holds the business state. The usual fix is to move registration and notification into a separate class the subject uses.
+  +points: ["Name SRP: two reasons to change","Job 1: the state (lines 3, 5-7)","Job 2: observer list + notify loop (lines 2, 10-19)","Fix: move registration and notification to a separate class"]
+  +why: Answer by our reading of the paper.
+
+[SW13-O4a] mcq src=Old exam (in swe316-past-questions.md), question O4 (a) ansFrom=ours
+Q: You have implemented the observer design pattern as shown in the diagram. Which type of notification method have you used?
+aConcreteObserver -> aConcreteSubject : SetState()
+aConcreteSubject  -> aConcreteSubject : Notify()
+aConcreteSubject  -> aConcreteObserver : Update()
+aConcreteObserver -> aConcreteSubject : GetState()
+aConcreteSubject  -> anotherConcreteObserver : Update()
+anotherConcreteObserver -> aConcreteSubject : GetState()
+  0) Push
+  1) Pull
+  2) Both of them
+  3) None of them
+  +imp: 1
+  +keyWhy: Past exam O4
+  +a: 1
+  +whyNot: {"0":"In push, the data would travel inside the Update(...) call and there would be no GetState() calls back.","2":"Nothing is pushed.","3":"It is pull."}
+  +why: Pull. Update() carries no data; after each Update(), the observer calls GetState() to fetch what it needs.
+
+[CA13-ACT1] written src=Ch13 slides (Lecture-13 - Observer Design Pattern.pptx), slide 22 ansFrom=ours
+Q: (1) Identify the main features of the Observer pattern. What makes it work? (2) Identify a problem or disadvantage. Are we violating any design principle? (3) Identify other patterns used in, or related to, the Observer pattern.
+  +act: Observer activity
+  +label: Activity
+  +slideId: activity
+  +hint: Look at Subject and PollData; check what BarChartView depends on.
+  +model: (1) One-to-many; the subject holds a list of objects behind an interface; attach/detach at run time; the subject doesn't know concrete observers; one notify loop. (2) Strength: OCP on the subject side and loose coupling. Issues: BarChartView holds a concrete PollData reference (DIP on the observer side); update() with no parameters tells nothing about what changed; PollData extends Subject uses up Java's single inheritance (prefer an interface plus composition). (3) Iterator (the for-each over the observers); Mediator (ChangeManager) and Singleton (one ChangeManager); compare Strategy: one chosen behaviour vs broadcast to many.
+  +points: ["Interface-typed list + one notify loop","Concrete PollData reference: DIP issue","Data-less update(); single inheritance used up","Iterator; Mediator/Singleton; contrast with Strategy"]
+  +why: Slide 22 notes.
+
+[SW13-N1] fill src=Written for this deck from Ch13 slides (Lecture-13 - Observer Design Pattern.pptx), slide 16 ansFrom=ours
+Q: Map the poll classes onto the Observer roles.
+  +parts: [{"label":"PollData","sel":["Subject","Observer","ConcreteSubject","ConcreteObserver","Client"],"a":2},{"label":"BarChartView","sel":["Subject","Observer","ConcreteSubject","ConcreteObserver","Client"],"a":3},{"label":"The interface with update()","sel":["Subject","Observer","ConcreteSubject","ConcreteObserver","Client"],"a":1},{"label":"The abstract class with attach, detach, notifyObservers","sel":["Subject","Observer","ConcreteSubject","ConcreteObserver","Client"],"a":0},{"label":"PollDemo (calls poll.attach(bars))","sel":["Subject","Observer","ConcreteSubject","ConcreteObserver","Client"],"a":4}]
+  +why: Slides 15 and 16: Subject stays Subject, ConcreteSubject = PollData, ConcreteObserver = the views.
+
+[SW13-N2] tf src=Written for this deck from Ch13 slides (Lecture-13 - Observer Design Pattern.pptx), slides 13, 16, 18 and 23 ansFrom=ours
+Q: Mark each statement as true or false.
+  0) A subject must know the concrete class of each of its observers. => false | Self-check 1: it knows only the Observer interface.
+  1) Observer is also known as Publish-Subscribe. => true | Slide 13: also known as Dependents, Publish-Subscribe.
+  2) The ConcreteSubject keeps a reference to each ConcreteObserver's state. => false | Swapped: the ConcreteObserver keeps a reference to the ConcreteSubject (slide 16).
+  3) Observers should never depend on the order in which they are notified. => true | Slide 21: notification order isn't part of the pattern.
+  4) The poll example uses the push model. => false | Self-check 2: pull. update() carries no data, and each view reads it from PollData.
+  +why: Watch for swapped roles and over-general words.
+
+[SW13-N3] written src=Written for this deck from Ch13 slides (Lecture-13 - Observer Design Pattern.pptx), slide 9 ansFrom=ours
+Q: public abstract class Subject {
+    ____                                   // (a) the list
+    public void attach(Observer o) { observers.add(o); }
+    public void detach(Observer o) { observers.remove(o); }
+    protected void notifyObservers() {
+        ____                               // (b)
+    }
+}
+Fill in (a) and (b).
+  +imp: 1
+  +keyWhy: Slide example (Subject)
+  +model: (a) private final List<Observer> observers = new ArrayList<>();
+(b) for (Observer o : observers) { o.update(); }
+  +points: ["List typed by the Observer interface","Loop over every attached observer","Call update() on each"]
+  +why: Slide 9, lines 6 and 16-20.
+
+[SW13-N4] written src=Written for this deck from Ch13 slides (Lecture-13 - Observer Design Pattern.pptx), slides 10 and 12 ansFrom=ours
+Q: Write a class TableView that observes PollData (pull model) and prints Table: a=50 b=30 c=20. Then write the client line that subscribes it to poll.
+  +model: public class TableView implements Observer {
+    private final PollData poll;
+    public TableView(PollData poll) { this.poll = poll; }
+    @Override
+    public void update() {
+        System.out.println("Table: a=" + poll.getA() + " b=" + poll.getB()
+                + " c=" + poll.getC());
+    }
+}
+poll.attach(new TableView(poll));   // in the client
+  +points: ["implements Observer","keeps a PollData reference (to pull)","update() reads getA(), getB(), getC()","the client calls attach"]
+  +why: Slide 11: TableView is written like BarChartView.
+
+[SW13-N5] written src=Written for this deck from Ch13 slides (Lecture-13 - Observer Design Pattern.pptx), slides 9 and 10 ansFrom=ours
+Q: public class PollData extends Subject {
+    private int a, b, c;
+    private BarChartView bars;
+    public void setVotes(int a, int b, int c) {
+        notifyObservers();
+        this.a = a; this.b = b; this.c = c;
+        bars.update();
+    }
+}
+This "Observer" subject has two mistakes. Find and fix them.
+  +model: 1. notifyObservers() runs before the state changes, so observers pull the old votes: move it after the assignments (state must be consistent before notifying).
+2. PollData names a concrete view (BarChartView bars, bars.update()): remove it; the client attaches bars and notifyObservers() reaches it.
+  +points: ["Notify after changing state","Remove the concrete view field and direct call","PollData should know only Observer"]
+  +why: Slides 10 and 20.
+
+[SW13-N6] fill src=Written for this deck from Ch13 slides (Lecture-13 - Observer Design Pattern.pptx), slide 18 ansFrom=ours
+Q: Is each item a benefit or a liability of Observer?
+  +parts: [{"label":"Abstract coupling","sel":["Benefit","Liability"],"a":0},{"label":"Unexpected updates","sel":["Benefit","Liability"],"a":1},{"label":"Broadcast communication","sel":["Benefit","Liability"],"a":0},{"label":"Observers that are never detached stay in memory","sel":["Benefit","Liability"],"a":1},{"label":"Control flow is not visible in the code","sel":["Benefit","Liability"],"a":1},{"label":"Attach and detach at any time","sel":["Benefit","Liability"],"a":0}]
+  +why: Slide 18 lists both columns.
+
+[SW13-N7] order src=Written for this deck from Ch13 slides (Lecture-13 - Observer Design Pattern.pptx), slide 17 ansFrom=ours
+Q: Put the calls of slide 17 in order.
+  +items: ["client: poll.setVotes(50, 30, 20)","poll: notifyObservers()","poll: table.update()","table: poll.getA(), getB(), ...","poll: bars.update()","bars: poll.getA(), getB(), ..."]
+  +why: Change state, notify, then each observer is told and pulls.
+
+[SW13-N8] mcq src=Written for this deck from Ch13 slides (Lecture-13 - Observer Design Pattern.pptx), slide 13 ansFrom=ours
+Q: Which is the intent of the Observer pattern?
+  0) Define a one-to-many dependency between objects so that when one object changes state, all its dependents are notified and updated automatically.
+  1) Define a family of algorithms, encapsulate each one, and make them interchangeable.
+  2) Allow an object to alter its behavior when its internal state changes.
+  3) Ensure a class has only one instance, and provide a global point of access to it.
+  +a: 0
+  +whyNot: {"1":"That is Strategy.","2":"That is State.","3":"That is Singleton."}
+  +why: Slide 13, word for word.
+
+[SW13-N9] mcq src=Written for this deck from Ch13 slides (Lecture-13 - Observer Design Pattern.pptx), slide 21 ansFrom=ours
+Q: With two attached observers, the first one calls poll.detach(this) inside its update(). What happens, and what is the fix?
+  0) The second observer is skipped; loop over a copy of the list
+  1) Both observers are updated twice; use a Set
+  2) Nothing; detach waits until the loop ends
+  3) The subject throws NullPointerException; check for null
+  +a: 0
+  +whyNot: {"1":"The list shrinks mid-loop, it does not repeat.","2":"ArrayList changes immediately.","3":"With three observers it is ConcurrentModificationException, not NPE."}
+  +why: Slide 21: tested on the slides; iterate over new ArrayList<>(observers).
+
+[SW13-N10] fill src=Written for this deck from Ch13 slides (Lecture-13 - Observer Design Pattern.pptx), slide 19 ansFrom=ours
+Q: Push or pull?
+  +parts: [{"label":"Observer needs no reference to the subject","sel":["Push","Pull"],"a":0},{"label":"A second call for each observer","sel":["Push","Pull"],"a":1},{"label":"Costly if the data is large and unused","sel":["Push","Pull"],"a":0},{"label":"Each observer takes only what it needs","sel":["Push","Pull"],"a":1},{"label":"Interface is shaped by what observers need","sel":["Push","Pull"],"a":0}]
+  +why: Slide 19 lists the pros and cons of each.
+
+[SW13-N11] mcq src=Written for this deck from Ch13 slides (Lecture-13 - Observer Design Pattern.pptx), slide 7 and the Timers handout ansFrom=ours
+Q: The timer version runs for 3.1 s with a 300 ms timer and three views. The votes are set at the start and change once at 1.35 s. How many of the 30 redraws drew votes that had not changed?
+  0) 24
+  1) 28
+  2) 6
+  3) 0
+  +a: 0
+  +whyNot: {"1":"Two ticks (tick 1 and tick 5) showed new data: 2 × 3 = 6 needed.","2":"6 is the number needed, not wasted.","3":"Most redraws repeated old data."}
+  +why: 10 ticks × 3 views = 30; only ticks 1 and 5 had new data (6 redraws), so 24 were wasted. The change waited 150 ms (1.35 s to 1.5 s).
+
+[SW13-PQ1ab] tf src=Practice quiz (Term 251), question 1 (a) and (b) ansFrom=sol
+Q: Classify the following statements as True or False.
+  0) [Observer Pattern] The subject must know the concrete class of each observer in order to notify it. => false | The subject only knows the Observer interface, which keeps them loosely coupled.
+  1) [Observer Pattern] Observers can be added or removed at runtime without changing the subject's code. => true | They register and unregister through the subject's register and remove methods while the program runs.
+  +why: Practice quiz, Q1.
+
+[SW13-PQ2a] mcq src=Practice quiz (Term 251), question 2 (a) ansFrom=sol
+Q: In the Observer pattern, the subject informs each observer by calling its:
+  0) notify()
+  1) update()
+  2) register()
+  3) execute()
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"update()\".","2":"Not the best answer: the correct one is \"update()\".","3":"Not the best answer: the correct one is \"update()\"."}
+  +why: The subject calls update() on each observer. notify belongs to the subject, register is how observers sign up, execute is Command.
+
+[SW13-PQ3a] written src=Practice quiz (Term 251), question 3 (a) ansFrom=sol
+Q: Consider the following code:
+1 public class NewsAgency implements Subject {
+2     private List<Observer> channels = new ArrayList<>();
+3     private String news;
+4     public void registerObserver(Observer o) {
+5         channels.add(o);
+6     }
+7     public void removeObserver(Observer o) {
+8         channels.add(o);
+9     }
+10     public void notifyObservers() {
+11         for (Observer o : channels) {
+12             o.update(news);
+13         }
+14     }
+15     public void setNews(String news) {
+16         this.news = news;
+17     }
+18 }
+19 // =================================================================
+20 class SmsChannel implements Observer {
+21     public void update(String news) {
+22         System.out.println("SMS: " + news);
+23     }
+24 }
+(a) Identify two mistakes in the above code. Specify the line number, issue, and fix the code. [2 marks]
+  +model: Line 8: removeObserver() adds the observer again instead of removing it. Fix: channels.remove(o);
+Line 16: setNews() changes the state but never notifies the observers. Fix: add notifyObservers(); after line 16.
+  +points: ["Line 8: channels.remove(o)","Line 16: call notifyObservers() after changing the state"]
+  +why: Practice quiz, Q3 (a).
+
+[SW13-PQ3b] written src=Practice quiz (Term 251), question 3 (b) ansFrom=sol
+Q: Same NewsAgency code as the previous question. (b) The code uses the push model. Rewrite the Observer interface and the SmsChannel class so that they use the pull model. Assume NewsAgency has a getNews() method. [2 marks]
+  +model: In the pull model the subject sends itself; each observer then asks for the data it needs (and notifyObservers() now calls o.update(this)):
+interface Observer {
+    void update(Subject s);
+}
+class SmsChannel implements Observer {
+    public void update(Subject s) {
+        String news = ((NewsAgency) s).getNews();
+        System.out.println("SMS: " + news);
+    }
+}
+  +points: ["update takes the Subject","SmsChannel calls getNews() on it","notifyObservers calls o.update(this)"]
+  +why: Practice quiz, Q3 (b).
+
+[SW13-PQ3c] written src=Practice quiz (Term 251), question 3 (c) ansFrom=sol
+Q: Mention one situation where using the Observer pattern can be a disadvantage. [1 mark]
+  +model: When only a few of the observers actually need to react to a change, notifying all of them on every update wastes resources (time and processing). Other accepted answers: notification order is not guaranteed; frequent changes can flood the observers with updates.
+  +points: ["Notifying everyone when few need it wastes time","Order of notification is not guaranteed","Frequent changes flood observers"]
+  +why: Practice quiz, Q3 (c).
+
+[SW13-PF1g] tf src=Practice final exam (Term 251), question 1 (g) ansFrom=sol
+Q: Classify the following statement as True or False.
+  0) [Observer Pattern] In the push model, the subject sends the changed data to the observers as arguments of the update method. => true | Yes: update(price) carries the data. In pull, update receives the subject and the observer asks for what it needs.
+  +why: Practice final, Q1 (g).
+
+[SW13-PF2f] mcq src=Practice final exam (Term 251), question 2 (f) ansFrom=sol
+Q: In the Observer pattern, the relationship between the subject and its observers is:
+  0) one-to-one
+  1) one-to-many
+  2) many-to-one
+  3) many-to-many
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"one-to-many\".","2":"Not the best answer: the correct one is \"one-to-many\".","3":"Not the best answer: the correct one is \"one-to-many\"."}
+  +why: One subject, many observers.
+
+[SW13-PF9a] written src=Practice final exam (Term 251), question 9 (a) ansFrom=sol
+Q: A stock notifies all registered investors whenever its price changes. The interfaces are:
+1 interface Subject {
+2     void registerObserver(Observer o);
+3     void removeObserver(Observer o);
+4     void notifyObservers();
+5 }
+6 interface Observer {
+7     void update(double price);
+8 }
+1 public class Stock implements Subject {
+2     private List<Observer> investors = new ArrayList<>();
+3     private double price;
+4
+5     public void registerObserver(Observer o) {
+6         ____
+7     }
+8     public void removeObserver(Observer o) {
+9         ____
+10     }
+11     public void notifyObservers() {
+12         ____
+13         ____
+14     }
+15     public void setPrice(double price) {
+16         this.price = price;
+17         ____
+18     }
+19 }
+(a) Complete the missing parts. [4 marks]
+  +model: investors.add(o);                    // registerObserver
+investors.remove(o);                 // removeObserver
+for (Observer o : investors)         // notifyObservers
+    o.update(price);
+notifyObservers();                   // setPrice
+  +points: ["add to the list","remove from the list","loop calling o.update(price)","setPrice calls notifyObservers()"]
+  +why: Practice final, Q9 (a).
+
+[SW13-PF9b] written src=Practice final exam (Term 251), question 9 (b) ansFrom=sol
+Q: Same Stock code as the previous question. (b) This implementation uses the push model or the pull model? Justify your answer, and state what would change to use the other model. [2 marks]
+  +model: Push model. The subject sends the data itself (update(price)) to every observer. For the pull model, update would receive the subject (update(Subject s) or update(this)) and each observer would call getPrice() to fetch only what it needs.
+  +points: ["Push: update(price) carries the data","Pull: update(this), observer calls getPrice()"]
+  +why: Practice final, Q9 (b).

@@ -1,0 +1,357 @@
+{
+ "chapter": "ch15",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 316 · Chapter 15|Command: a switch that never knows what it switches on|",
+   "s": 0,
+   "t": "SWE 316 · Chapter 15",
+   "h": "Command: a switch that never knows what it switches on",
+   "q": ""
+  },
+  {
+   "id": "journey",
+   "fp": "0|The whole pattern as one story|One flip, three objects|",
+   "s": 0,
+   "t": "The whole pattern as one story",
+   "h": "One flip, three objects",
+   "q": ""
+  },
+  {
+   "id": "final-use",
+   "fp": "0|The whole pattern as one story|The final product, in use|",
+   "s": 0,
+   "t": "The whole pattern as one story",
+   "h": "The final product, in use",
+   "q": ""
+  },
+  {
+   "id": "first-attempt",
+   "fp": "1|The problem|First attempt: the switch knows the light|",
+   "s": 1,
+   "t": "The problem",
+   "h": "First attempt: the switch knows the light",
+   "q": ""
+  },
+  {
+   "id": "change-request",
+   "fp": "1|The problem|A change request: one switch for any device|",
+   "s": 1,
+   "t": "The problem",
+   "h": "A change request: one switch for any device",
+   "q": ""
+  },
+  {
+   "id": "what-went-wrong",
+   "fp": "1|The problem|What went wrong|",
+   "s": 1,
+   "t": "The problem",
+   "h": "What went wrong",
+   "q": ""
+  },
+  {
+   "id": "before-after",
+   "fp": "2|The redesign|The request becomes an object|",
+   "s": 2,
+   "t": "The redesign",
+   "h": "The request becomes an object",
+   "q": ""
+  },
+  {
+   "id": "command-code",
+   "fp": "2|The redesign|The Command interface and a concrete command|",
+   "s": 2,
+   "t": "The redesign",
+   "h": "The Command interface and a concrete command",
+   "q": ""
+  },
+  {
+   "id": "light-flow",
+   "fp": "2|The redesign|Flip up, flip down: follow the call|",
+   "s": 2,
+   "t": "The redesign",
+   "h": "Flip up, flip down: follow the call",
+   "q": ""
+  },
+  {
+   "id": "switch-client",
+   "fp": "2|The redesign|The switch and the client|",
+   "s": 2,
+   "t": "The redesign",
+   "h": "The switch and the client",
+   "q": ""
+  },
+  {
+   "id": "garage-door",
+   "fp": "2|The redesign|The payoff: adding a garage door|",
+   "s": 2,
+   "t": "The redesign",
+   "h": "The payoff: adding a garage door",
+   "q": ""
+  },
+  {
+   "id": "check-new-device",
+   "fp": "2|Check · The redesign|Which classes change?|We add a TV with <code>on()</code> and <code>off()</code> to the command-based design. Which existing classes must be edited?",
+   "s": 2,
+   "t": "Check · The redesign",
+   "h": "Which classes change?",
+   "q": "We add a TV with <code>on()</code> and <code>off()</code> to the command-based design. Which existing classes must be edited?"
+  },
+  {
+   "id": "intent",
+   "fp": "3|The pattern|The intent, word for word|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "The intent, word for word",
+   "q": ""
+  },
+  {
+   "id": "check-intent",
+   "fp": "3|Check · Intent|Name the pattern|Which pattern wraps a request in an object so it can be queued, logged, or undone?",
+   "s": 3,
+   "t": "Check · Intent",
+   "h": "Name the pattern",
+   "q": "Which pattern wraps a request in an object so it can be queued, logged, or undone?"
+  },
+  {
+   "id": "structure",
+   "fp": "3|The pattern|The structure and the five roles|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "The structure and the five roles",
+   "q": ""
+  },
+  {
+   "id": "participants",
+   "fp": "3|The pattern|Who does what: the participants|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "Who does what: the participants",
+   "q": ""
+  },
+  {
+   "id": "collaborations",
+   "fp": "3|The pattern|Collaborations: set up now, run later|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "Collaborations: set up now, run later",
+   "q": ""
+  },
+  {
+   "id": "check-invoker-knows",
+   "fp": "3|Check · Roles|True or false|[Command Pattern] The invoker must know which receiver will carry out the request.",
+   "s": 3,
+   "t": "Check · Roles",
+   "h": "True or false",
+   "q": "[Command Pattern] The invoker must know which receiver will carry out the request."
+  },
+  {
+   "id": "applicability",
+   "fp": "3|The pattern|When to use Command|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "When to use Command",
+   "q": ""
+  },
+  {
+   "id": "swing",
+   "fp": "4|Where you used it|A Swing button is an invoker|",
+   "s": 4,
+   "t": "Where you used it",
+   "h": "A Swing button is an invoker",
+   "q": ""
+  },
+  {
+   "id": "check-fc3",
+   "fp": "4|Check · Roles in code|Find the concrete command|<p>Consider the following code:</p><pre class=\"code\">/* 01 */ public class MyFrame extends Frame {\n/* 02 */     TextField text = new TextField(20);\n/* 03 */     Button b;\n/* 04 */     public static void main(String[] args) {\n/* 05 */         MyFrame myWindow = new MyFrame(\"My first window\");\n/* 06 */         myWindow.setSize(350, 100);\n/* 07 */         myWindow.setVisible(true);\n/* 08 */     }\n/* 09 */     public MyFrame(String title) {\n/* 10 */         super(title);\n/* 11 */         b = new Button(\"Click me\");\n/* 12 */         add(b);\n/* 13 */         add(text);\n/* 14 */         b.addActionListener(new MyActionListener(text));\n/* 15 */     }\n/* 16 */ }\n/* 17 */ class MyActionListener implements ActionListener {\n/* 18 */     TextField t;\n/* 19 */     public MyActionListener(TextField _t) {\n/* 20 */         t = _t;\n/* 21 */     }\n/* 22 */     public void actionPerformed(ActionEvent e) {\n/* 23 */         t.setText(\"Button Clicked\");\n/* 24 */     }\n/* 25 */ }\n</pre><p>Identify the <b>Concrete Command</b>.</p>",
+   "s": 4,
+   "t": "Check · Roles in code",
+   "h": "Find the concrete command",
+   "q": "<p>Consider the following code:</p><pre class=\"code\">/* 01 */ public class MyFrame extends Frame {\n/* 02 */     TextField text = new TextField(20);\n/* 03 */     Button b;\n/* 04 */     public static void main(String[] args) {\n/* 05 */         MyFrame myWindow = new MyFrame(\"My first window\");\n/* 06 */         myWindow.setSize(350, 100);\n/* 07 */         myWindow.setVisible(true);\n/* 08 */     }\n/* 09 */     public MyFrame(String title) {\n/* 10 */         super(title);\n/* 11 */         b = new Button(\"Click me\");\n/* 12 */         add(b);\n/* 13 */         add(text);\n/* 14 */         b.addActionListener(new MyActionListener(text));\n/* 15 */     }\n/* 16 */ }\n/* 17 */ class MyActionListener implements ActionListener {\n/* 18 */     TextField t;\n/* 19 */     public MyActionListener(TextField _t) {\n/* 20 */         t = _t;\n/* 21 */     }\n/* 22 */     public void actionPerformed(ActionEvent e) {\n/* 23 */         t.setText(\"Button Clicked\");\n/* 24 */     }\n/* 25 */ }\n</pre><p>Identify the <b>Concrete Command</b>.</p>"
+  },
+  {
+   "id": "undo-code",
+   "fp": "5|Undo and macros|Adding undo|",
+   "s": 5,
+   "t": "Undo and macros",
+   "h": "Adding undo",
+   "q": ""
+  },
+  {
+   "id": "undo-run",
+   "fp": "5|Undo and macros|Run it: two flips, two undos|",
+   "s": 5,
+   "t": "Undo and macros",
+   "h": "Run it: two flips, two undos",
+   "q": ""
+  },
+  {
+   "id": "remote-control",
+   "fp": "5|Undo and macros|The same invoker as a remote control|",
+   "s": 5,
+   "t": "Undo and macros",
+   "h": "The same invoker as a remote control",
+   "q": ""
+  },
+  {
+   "id": "check-remote-roles",
+   "fp": "5|Check · Roles|Fill in the roles|In the smart-home design, RemoteControl is the ______ and Light is the ______.",
+   "s": 5,
+   "t": "Check · Roles",
+   "h": "Fill in the roles",
+   "q": "In the smart-home design, RemoteControl is the ______ and Light is the ______."
+  },
+  {
+   "id": "undo-state",
+   "fp": "5|Undo and macros|Some undos need saved state|",
+   "s": 5,
+   "t": "Undo and macros",
+   "h": "Some undos need saved state",
+   "q": ""
+  },
+  {
+   "id": "undo-pitfall",
+   "fp": "5|Undo and macros|Run it, then break it|",
+   "s": 5,
+   "t": "Undo and macros",
+   "h": "Run it, then break it",
+   "q": ""
+  },
+  {
+   "id": "macro",
+   "fp": "5|Undo and macros|Macro commands: many requests as one|",
+   "s": 5,
+   "t": "Undo and macros",
+   "h": "Macro commands: many requests as one",
+   "q": ""
+  },
+  {
+   "id": "check-macro",
+   "fp": "5|Check · Macro|True or false|[Command Pattern] A macro command can execute a list of other commands with a single call to execute().",
+   "s": 5,
+   "t": "Check · Macro",
+   "h": "True or false",
+   "q": "[Command Pattern] A macro command can execute a list of other commands with a single call to execute()."
+  },
+  {
+   "id": "consequences",
+   "fp": "6|Trade-offs|Benefits and liabilities|",
+   "s": 6,
+   "t": "Trade-offs",
+   "h": "Benefits and liabilities",
+   "q": ""
+  },
+  {
+   "id": "design-decisions",
+   "fp": "6|Trade-offs|Four design decisions|",
+   "s": 6,
+   "t": "Trade-offs",
+   "h": "Four design decisions",
+   "q": ""
+  },
+  {
+   "id": "related",
+   "fp": "6|Trade-offs|Command and its look-alikes|",
+   "s": 6,
+   "t": "Trade-offs",
+   "h": "Command and its look-alikes",
+   "q": ""
+  },
+  {
+   "id": "check-lambda",
+   "fp": "7|Check · Mixed review|Find the invoker|In <code>button.addActionListener(e -&gt; label.setText(\"Hi\"))</code>, which object is the invoker?",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "Find the invoker",
+   "q": "In <code>button.addActionListener(e -&gt; label.setText(\"Hi\"))</code>, which object is the invoker?"
+  },
+  {
+   "id": "check-prevspeed",
+   "fp": "7|Check · Mixed review|Why save first?|<p>Why does <code>FanHighCommand</code> save the fan speed in execute(), before changing it? Answer in one sentence.</p> Choose the correct answer.",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "Why save first?",
+   "q": "<p>Why does <code>FanHighCommand</code> save the fan speed in execute(), before changing it? Answer in one sentence.</p> Choose the correct answer."
+  },
+  {
+   "id": "story-recap",
+   "fp": "7|Recap|Explain Command in your own words|",
+   "s": 7,
+   "t": "Recap",
+   "h": "Explain Command in your own words",
+   "q": ""
+  },
+  {
+   "id": "summary",
+   "fp": "7|Summary|Chapter 15 on one page|",
+   "s": 7,
+   "t": "Summary",
+   "h": "Chapter 15 on one page",
+   "q": ""
+  },
+  {
+   "id": "concept-index",
+   "fp": "7|Concept index|Jump to the slide that explains each idea|",
+   "s": 7,
+   "t": "Concept index",
+   "h": "Jump to the slide that explains each idea",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "7|Finish||",
+   "s": 7,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-14"
+  },
+  {
+   "id": "check-holds-receiver",
+   "fp": "2|Check · The redesign|True or false|[Command Pattern] A concrete command holds a reference to its receiver and calls the receiver's methods inside execute().",
+   "s": 2,
+   "t": "Check · The redesign",
+   "h": "True or false",
+   "q": "[Command Pattern] A concrete command holds a reference to its receiver and calls the receiver's methods inside execute().",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-creates",
+   "fp": "3|Check · Roles|True or false|True or false: [Command] The Invoker is responsible for creating Concrete Commands.",
+   "s": 3,
+   "t": "Check · Roles",
+   "h": "True or false",
+   "q": "True or false: [Command] The Invoker is responsible for creating Concrete Commands.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-decouple",
+   "fp": "3|Check · Purpose|What does Command decouple?|The purpose of the command pattern is to decouple:",
+   "s": 3,
+   "t": "Check · Purpose",
+   "h": "What does Command decouple?",
+   "q": "The purpose of the command pattern is to decouple:",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-tv-role",
+   "fp": "7|Check · Mixed review|Name the role|In the TV design (TVOnCommand holds a TV and calls tv.on()), the TV class plays the role of the:",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "Name the role",
+   "q": "In the TV design (TVOnCommand holds a TV and calls tv.on()), the TV class plays the role of the:",
+   "retired": "2026-12-15"
+  }
+ ]
+}

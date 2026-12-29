@@ -1,0 +1,13 @@
+{
+ "id": "ch8a",
+ "num": "8A",
+ "short": "Storage and indexes",
+ "title": "Storage, table structures and single-level indexes",
+ "files": ["content.js", "widgets.js", "tutor.js", "questions.js"],
+ "exports": {"notes": "WIDGET_NOTE", "opdoc": "OPDOC", "scope": "SCOPE"},
+ "tutor": {
+  "focus": "Chapter 8A: Storage, table structures and single-level indexes. The student is learning it from these slides for a quiz (multiple choice and short answers).",
+  "numbers": "every computed value must come from the calc tool (ops ch8a.*) when it is available. Never do arithmetic in your head.",
+  "calcTopics": ""
+ }
+}

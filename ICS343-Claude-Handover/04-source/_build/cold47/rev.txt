@@ -1,0 +1,206 @@
+## start | One click, from a browser to a server and back
+A student opens a laptop, types www.besttoys.com and presses Enter. A second later the page of a toy shop is on the screen.
+This revision follows that one click.
+These three chapters are not on the final. Read this only to bring back an idea that a later chapter leans on.
+The name must become an address. Two programs on two machines must find each other. The page must arrive complete, although the network loses packets, and not faster than the laptop or the network can take.
+Every topic of the first part of the course has its place somewhere on this trip: layers, DNS, UDP, TCP, HTTP, and at the end e-mail, FTP and SSH.
+[figure] 
+[remember] Ask at every step: what is still missing before the page can appear?
+
+## road | No cable runs from you to the shop
+The shop's server is in another country. Communication at a distance is called telecommunication.
+The simplest network has a cable between every two devices, a full mesh. Six devices have five cables each, and every cable is counted at both ends: 6 × 5 / 2 = 15. For n devices:
+links = n × (n − 1) / 2
+For the whole world that is hopeless, so devices share. Inside one building, in a local area network (LAN), they form a star, a ring or a bus. A wide area network (WAN) spans cities and countries.
+A router joins networks and directs data from one to the next. Thousands of networks joined this way are the Internet.
+[figure] Start Across the network Finding the server Connect and ask When a packet is lost Not too fast After the first page | full mesh: 15 links star: 6 links ring: 6 links bus: one shared cable
+[remember] A full mesh of six needs 6 × 5 / 2 = 15 links. Routers join different networks.
+
+## packets | Reserve the road, or share it
+Many users now share the links. There are two ways.
+The old telephone network used circuit switching. Before anyone speaks, one path from end to end is reserved. It belongs to this call until the end, even while both sides are silent.
+A student who reads a page for a minute sends nothing in that minute. A reserved path would be wasted. So the Internet uses packet switching: data is cut into blocks called packets, and every packet travels on its own. One link carries packets of many users in turn.
+The price is waiting. A router receives a whole packet, stores it in a queue, then forwards it. If the queue is full, the packet is lost. Remember that for later.
+[figure] A B switch switch D E circuit: reserved for A and D A B R1 R2 D E packets: every link is shared A B A A B in turn
+[remember] Circuit switching reserves one path for one pair. Packet switching shares every link, packet by packet.
+
+## wrapping | Five layers, each with its own envelope
+The browser should not care about cables. So the work is split into five layers, and each layer uses the one below it.
+From the top: the browser hands down a message. The transport layer puts a header in front with port numbers: which program. The network layer adds IP addresses: which machine. The data-link layer adds link-layer addresses, which device is next on this link, and a trailer for finding errors.
+This wrapping is encapsulation. The receiver unwraps in the opposite order.
+A router opens the packet only up to the network layer. It reads the IP address and makes a new frame for the next link. So the link-layer addresses change on every link, and the IP addresses do not.
+[figure] Application message message Transport H4 message segment port numbers Network H3 H4 message datagram IP addresses Data link H2 H3 H4 message T2 frame link-layer addresses Physical 0100111010110010110 bits H4, H3, H2: the header each layer adds. T2: the trailer. The older OSI model has seven layers. It splits two off the application layer: presentation (translation, encryption, compression) and session (synchronizatio
+[remember] Port: which program. IP address: which machine. Link-layer address: which device is next, new on every link.
+
+## practice-s1 | Practice questions
+29 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## dns-tree | A phone book too big for one machine
+The packet needs an IP address, but the student typed a name. The Domain Name System (DNS) turns one into the other.
+One computer could never answer for all the names. So the names form a tree, and many servers hold a piece each.
+Read www.besttoys.com from the right. At the top is the root, below it com, then besttoys, then the machine www. A domain is a whole branch: com and everything under it.
+A zone is the part that one server is responsible for, a dashed box in the figure. The root server does not know the shop. It only knows which server looks after com. The server of the last zone holds the address itself; it is called authoritative.
+[figure] Start Across the network Finding the server Connect and ask When a packet is lost Not too fast After the first page | zone: root server zone: com server zone: shop's server root com org besttoys www mail
+[remember] Domain: a branch of the name tree. Zone: the part of the tree one server manages.
+
+## ask-around | Who does the asking?
+The laptop asks one machine only: the local server, usually run by the Internet provider. If that one does not know the name, the question climbs the tree. The figure numbers the messages.
+In recursive resolution, each server must bring back the full answer. It asks the next server itself, and the answer returns along the same chain.
+In iterative resolution, a server replies at once with what it knows: "ask that one". This reply is a referral. The local server contacts one server after another itself.
+In practice one lookup uses both: the laptop asks its local server recursively, and the local server goes on iteratively.
+The local server also keeps a copy of the answer, a cache. Its time to live (TTL) says for how many seconds the copy may be used.
+[figure] Recursive Iterative laptop local root com shop 1, 8 2, 7 3, 6 4, 5 The laptop asks the local server The local server asks the root server The root server asks the com server The com server asks the shop's server The shop's server answers com with the address com passes the answer to the root server The root server passes it to the local server The local server tells the laptop
+[remember] Recursive: find it for me. Iterative: tell me whom to ask next.
+
+## udp | One short question, one datagram
+The DNS question is tiny, and so is the answer. Arranging a connection first would take longer than asking. So it travels with UDP, the simplest transport protocol.
+UDP puts 8 bytes in front of the data and sends the result, a user datagram. The 8 bytes are four numbers of 2 bytes each, shown here in hexadecimal. 0035 is 53, the port of DNS. 002A is 42 bytes for header and data, so the question itself has 42 − 8 = 34 bytes.
+The checksum lets the receiver notice damage: a damaged datagram is dropped, and nobody is told. It is optional: all zeros means it was not computed.
+There is nothing else: no connection, no acknowledgment, no resending, no "slow down". If no answer comes, the program asks again. Live video uses UDP too, because a picture that arrives late is useless.
+[figure] field hex meaning source port CB84 52100 destination port 0035 53 total length 002A 42 bytes checksum 9C3F used data: 42 − 8 = 34 bytes, client to server
+[remember] UDP header: source port, destination port, total length, checksum; always 8 bytes. Data = length − 8.
+
+## practice-s2 | Practice questions
+3 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## sockets | Which program on that machine?
+DNS answered: the shop is at 203.0.113.80. That finds the machine, but several programs run on it. A port number, 16 bits long, picks one.
+The shop's web server waits at port 80. Servers sit at well-known ports, so every client knows where to knock. The browser starts the conversation, so nobody needs to know its port in advance. The operating system lends it a free one, here 52100, for this one session: an ephemeral port.
+An IP address together with a port is a socket address. A program gets its end of the line by creating a socket. In the code, AF_INET means IPv4 addresses. SOCK_STREAM means the protocol TCP, our next step; SOCK_DGRAM would mean UDP.
+[figure] Start Across the network Finding the server Connect and ask When a packet is lost Not too fast After the first page | Laptop (client) 192.0.2.15 browser 52100 mail program 52733 Shop (server) 203.0.113.80 web server 80 mail server 25 In Python, the browser would create its socket like this s = socket.socket(socket.AF_INET, socket.SOCK_STREAM) The three ranges of port numbers well-known 0 to 1023 registered 1024 to 49
+[remember] Ports 0 to 1023 well-known, 1024 to 49,151 registered, 49,152 to 65,535 dynamic. The client gets a dynamic one.
+
+## handshake | Three segments open, four close
+A page is long, and no byte of it may be missing. That needs TCP, which numbers every byte, confirms what arrived and sends again what did not. Its packets are called segments.
+First both sides agree where their numbers start: this is the connection. The laptop sends a start signal, SYN, with number 8000. A SYN uses up one number, as if it were one byte. So the server's acknowledgment, ACK, says 8001: "I expect 8001 next". The same segment carries the server's own SYN, 15,000, and the last ACK answers 15,001.
+An ACK number is always the next number expected.
+Press Close. The end signal, FIN, also uses up one number. Each direction is closed alone, because the other may still be sending: FIN, ACK, FIN, ACK. A server with nothing left to send puts its ACK and FIN into one segment, and three are enough.
+[figure] Open Close Laptop Server starts SYN seq 8000 was waiting SYN + ACK seq 15,000, ack 8001 open ACK seq 8001, ack 15,001 open seq: the number of this segment. ack: the number expected next.
+[remember] Open: SYN, SYN + ACK, ACK. Close: FIN in each direction. SYN and FIN each use up one number.
+
+## http-message | Asking for the page
+The connection is open. Now the browser speaks HTTP, the language of the Web: the client sends a request, the server returns a response. Both begin with lines of plain text.
+The first line of the request holds a method, a path and a version. The method GET reads a page. POST sends data, such as a filled form. PUT replaces something on the server, DELETE removes it. Header lines follow, each a name and a value. An empty line ends them.
+The first line of the response has a status code. Its first digit says how it went: 2 all is well, 3 look elsewhere, 4 the client made a mistake, such as 404 for a missing page, 5 the server failed. After the headers and an empty line comes the body, the page itself.
+[figure] Request, from the browser GET /index.html HTTP/1.1 Host: www.besttoys.com Accept: text/html (empty line) Response, from the server HTTP/1.1 200 OK Content-Type: text/html Content-Length: 2048 (empty line) the page: 2048 bytes of HTML
+[remember] Request: method, path, version. Response: version, status code, phrase. 2xx good, 3xx elsewhere, 4xx client, 5xx server.
+
+## connections | One connection, or one for each picture?
+The page arrives, and the browser finds that it needs a picture as well. That is a second request. Does the connection still exist?
+With HTTP/1.0 it does not: the server closes after every response. This is a nonpersistent connection. The picture needs a new connection with a new handshake. A page with three pictures makes 4 objects, so 4 connections.
+HTTP/1.1 made the persistent connection the default. The server leaves the connection open until the client asks to close it or nothing happens for a while. All objects from one server can use one connection, and only one handshake is paid.
+Switch the figure between the two and count the handshakes.
+[figure] Nonpersistent Persistent Browser Server connection 1: handshake GET the page response the server closes connection 2: handshake GET the picture response the server closes
+[remember] Nonpersistent (HTTP/1.0): one connection per object. Persistent (HTTP/1.1): one connection for many.
+
+## practice-s3 | Practice questions
+One key question from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## window | Sending ahead without losing track
+The response is cut into packets, and any of them may get lost. So the receiver acknowledges with an ACK, and the sender keeps a copy until the ACK comes.
+Waiting after each packet would leave the line idle most of the time. Instead the sender may send a few packets ahead. How many is set by its window, 4 in the figure.
+Packets 2, 3 and 4 are sent and not yet acknowledged. The oldest of them is marked Sf, the next one to send Sn. The window covers 2 to 5, so only packet 5 may still go out.
+When the ACK for packet 2 arrives, the window slides one place to the right, and packet 6 may go too.
+The numbers here have 3 bits: after 7 they start again at 0. There must be more numbers than the window is wide, or an old packet could pass for a new one.
+[figure] Start Across the network Finding the server Connect and ask When a packet is lost Not too fast After the first page | 0 1 Sf 2 3 4 Sn 5 6 7 0 1 the window, 4 packets wide 0 and 1: acknowledged, copies thrown away 2, 3, 4: sent, waiting for an ACK 5: may be sent now 6, 7, then 0, 1: wait until the window slides Sf: the first packet without an ACK, here 2. Sn: the next packet to send, here 5.
+[remember] The window starts at the oldest unacknowledged packet. It slides when that packet is acknowledged.
+
+## go-back-n | Packet 1 is lost: go back and repeat
+The sender has a window of 4 and sends packets 0 to 3. Packet 1 gets lost. What should the receiver do with 2 and 3?
+The first answer keeps the receiver simple. It accepts only the packet it expects, so its own window is 1. Packets 2 and 3 are dropped, although they arrived well. Each time it sends ACK 1: "I still expect 1".
+Such an ACK is cumulative: ACK 1 says that everything before 1 has arrived. So one ACK can confirm many packets and slide the window by several places.
+ACK 2 never comes, and the sender's timer runs out. It goes back to packet 1 and sends 1, 2 and 3 again. That is why the method is called Go-Back-N.
+[figure] Sender Receiver packet 0 timer runs packet 1 ✕ lost ACK 1 0 accepted packet 2 2 dropped ACK 1 packet 3 3 dropped ACK 1 time-out packets 1, 2, 3 all accepted ACK 4
+[remember] Go-Back-N: receiver window 1, cumulative ACKs, everything from the lost packet on is sent again.
+
+## selective-repeat | The same loss, but nothing is thrown away
+Sending 2 and 3 twice is a waste. Selective Repeat avoids it with more memory at the receiver.
+Packet 1 is lost again. This time the receiver's window is as wide as the sender's, so it keeps 2 and 3 in a buffer and acknowledges each one. Here ACK 2 means something else than before: packet 2 itself has arrived, and nothing about the others.
+Only packet 1 stays without an ACK. Its timer runs out, and only packet 1 is sent again. When it arrives, the receiver delivers 1, 2 and 3 in order.
+If packet 1 is lost once more, the receiver waits with 2 and 3 in the buffer. If an ACK is lost, the timer of that packet runs out too, and the packet is sent again.
+[figure] Sender Receiver packet 0 timer of 1 runs packet 1 ✕ lost ACK 0 0 accepted packet 2 2 kept ACK 2 packet 3 3 kept ACK 3 time-out of 1 packet 1 delivers 1, 2, 3 ACK 1
+[remember] Selective Repeat: the receiver buffers, an ACK confirms one packet alone, only the lost packet is repeated.
+
+## tcp-bytes | TCP takes something from both
+Our page travels with TCP, and TCP numbers bytes, not packets. The number of a segment is the number of its first byte.
+In the figure each segment carries 100 bytes. Bytes 701 to 800 are lost. The next segment, 801 to 900, arrives and is kept, as in Selective Repeat. But the ACK says 701 again: cumulative, as in Go-Back-N.
+After the time-out only 701 to 800 is sent again. It fills the gap, and the ACK jumps to 901.
+There is a faster sign of loss. If three more ACKs repeat the same number, the sender resends at once, without waiting for the timer. This is fast retransmission.
+Both ends need buffers: for the copies, and because one program writes faster than the other reads.
+[figure] Sender Receiver 501 to 600 601 to 700 ACK 701 all in order timer runs 701 to 800 ✕ lost 801 to 900 kept, after a gap ACK 701 the same number again time-out 701 to 800 gap filled ACK 901
+[remember] TCP = cumulative ACKs (Go-Back-N) + buffering (Selective Repeat), counted in bytes.
+
+## practice-s4 | Practice questions
+4 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## flow-control | When the laptop reads too slowly
+The server is fast. The laptop is busy, and its browser reads slowly. Bytes pile up in the receiving buffer, 800 bytes in the figure. When it is full, new ones would be lost.
+So the laptop writes into every segment it sends how many bytes it can still take: the receive window, rwnd.
+Follow the rows. 200 bytes arrive, and rwnd falls from 800 to 600. Then 300 arrive, while the browser reads 100: 400. It reads 200 more, and rwnd grows to 600.
+The sender never has more unacknowledged bytes on the way than rwnd. With rwnd = 0 it stops, and only sends one byte now and then to ask whether there is room again.
+This is flow control. It protects the receiver.
+[figure] Start Across the network Finding the server Connect and ask When a packet is lost Not too fast After the first page | 1. empty at the start rwnd = 800 800 free 2. 200 bytes arrive rwnd = 600 200 waiting 600 free 3. 300 arrive, 100 are read rwnd = 400 400 waiting 400 free 4. 200 are read rwnd = 600 200 waiting 600 free The receiving buffer of the laptop, 800 bytes, after each event
+[remember] rwnd = free space in the receiver's buffer. Flow control keeps the sender from flooding the receiver.
+
+## congestion | When the network itself is full
+The laptop has room, but a router on the way does not, and no router tells TCP. So the sender keeps a limit of its own, the congestion window, cwnd. It obeys the smaller of rwnd and cwnd.
+cwnd starts at one full segment, 1 MSS. Each round trip, out with the data and back with the ACKs, doubles it: 1, 2, 4, 8. This is slow start. Once cwnd reaches a limit called ssthresh, it grows by only 1 per round trip: congestion avoidance.
+When a loss is noticed, ssthresh is set to half of the cwnd of that moment. After a time-out at cwnd 8 it is 4, and cwnd itself goes back to 1.
+After three repeated ACKs the case is milder, since segments still arrive. The older TCP, Tahoe, falls to 1 anyway. The newer one, Reno, goes on from about half.
+[figure] Tahoe Reno 0 4 8 12 16 0 2 4 6 8 10 12 14 16 18 20 round trips cwnd (MSS) ssthresh 16 ssthresh 4 ssthresh 6 time-out 3 repeated ACKs Tahoe, round 13: ssthresh = 12 / 2 = 6 and cwnd = 1, the same as after a time-out.
+[remember] The sender obeys the smaller of rwnd and cwnd. Time-out: cwnd = 1. Three repeated ACKs: Tahoe 1, Reno about half.
+
+## practice-s5 | Practice questions
+6 questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## second-visit | The shop remembers, the browser too
+The student puts a toy in the cart. But HTTP is stateless: the server treats each request as if it were the first. How can it know whose cart this is?
+In its first response the shop adds a line: Set-Cookie: 12343. The browser stores this small cookie and returns it with every later request. With Max-Age=3600 it would live for 3600 seconds.
+The browser also keeps a copy of the picture, a cache. The next day it asks for the picture only if it has changed since then. It has not, so the answer is 304, with no body, and the copy is used.
+A proxy server keeps such copies for a whole company. If it has the page, it answers itself (a hit). If not (a miss), it fetches the page, stores it and passes it on.
+[figure] Start Across the network Finding the server Connect and ask When a packet is lost Not too fast After the first page | Browser Shop GET the first page stores 12343 200 OK Set-Cookie: 12343 opens a file for 12343 GET the picture Cookie: 12343 the same customer keeps a copy 200 OK, the picture the next day GET the picture If-Modified-Since: (date of the copy) uses its copy 304 Not Modified no body
+[remember] Cookies give the stateless Web a memory. Caches save fetching the same thing twice.
+
+## email | A letter for someone who is offline
+The shop sends a confirmation by e-mail. The pattern of the Web does not fit here: the student's laptop may be switched off, so it cannot wait for mail like a server.
+Therefore two mail servers stand in between, and they are always on. The shop's mail program gives the message to its own server, which passes it to the student's server. Both steps use SMTP, and in both the sender pushes.
+There the message waits in a mailbox. The last step is turned around: the student's laptop pulls it when it is ready, with POP3 or IMAP4.
+POP3 simply downloads. IMAP4 keeps the mail on the server, with folders and search, so a phone and a laptop show the same.
+[figure] SMTP SMTP POP3, IMAP4 shop mail server of the shop mail server of the student student push push pull
+[remember] SMTP pushes, twice. POP3 or IMAP4 pulls, at the end.
+
+## base64 | A picture in a system built for letters
+The confirmation has a small picture. But SMTP was made for plain English text and carries only 7-bit characters. An addition called MIME turns other data into such text before sending, and back after arrival.
+One way is Base64. Take three bytes, 24 bits, and cut them into four groups of 6. Six bits are a value from 0 to 63, and a table gives one safe character for each: A to Z are 0 to 25, a to z are 26 to 51, the digits 0 to 9 are 52 to 61, then + and /.
+So 3 bytes become 4 characters.
+If only two bytes or one are left, the last group is filled up with zeros, and a sign = stands for each missing group. Press the other two cases.
+[figure] Three bytes Two bytes One byte the bytes 11001100 10000001 00111001 cut into groups of 6 110011 001000 000100 111001 value of each group 51 8 4 57 character from the table z I E 5
+[remember] 3 bytes = 24 bits = 4 groups of 6 = 4 characters. Two bytes left: one =. One byte left: two.
+
+## ftp | Two connections for one file
+The shop's owner uploads new pictures with FTP, the File Transfer Protocol. Commands go over the control connection to port 21, open for the whole session. Each file gets its own data connection, so commands and files can move at the same time.
+Who opens the data connection? In active mode the client names a port of its own, and the server connects to it from port 20. Firewalls, which guard a network, often block such a visitor from outside. In passive mode the server names a port, and the client opens both connections.
+FTP sends even the password as plain text. So does TELNET, the old way to log in to a distant machine. SSH, on port 22, replaced it: it encrypts the login, and file transfers too.
+[figure] Active mode Passive mode Client FTP server control, from 6120 PORT 6121 to port 21 OK port 21 port 6121 data connection to port 6121 port 20 opens it OK, then the file
+[remember] FTP control: port 21. Active: the server opens the data connection, from port 20. Passive: the client opens it.
+
+## practice-s6 | Practice questions
+One key question from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## finish | 
+
+[figure] 
+[remember] 
+

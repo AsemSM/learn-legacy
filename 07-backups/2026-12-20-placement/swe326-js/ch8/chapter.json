@@ -1,0 +1,23 @@
+{
+ "id": "ch8",
+ "num": 8,
+ "short": "Graphs from specifications",
+ "title": "Graphs from specifications: sequencing constraints and state machines",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 8: graph coverage for specifications (deck 8, book 7.5): sequencing constraints (FileADT, must vs should), static checking on client graphs and dynamic test requirements, finite state machines (states, transitions, guards, triggers), covering FSMs, and deriving an FSM for Watch four ways. The final asks written problems (violating paths, drawing FSMs, counting states, covering FSMs) and MCQ.",
+  "numbers": "Counts (states, transitions, tests) follow the slides' examples: 1440 x 1440 x 1440 x 3, 3 x 3 x 3 x 3 = 81, 3 + 3 + 3 = 9; show the arithmetic.",
+  "calcTopics": ""
+ },
+ "exam": "Final material"
+}

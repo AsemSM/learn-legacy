@@ -1,0 +1,249 @@
+{
+ "chapter": "ch7",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 326 · Chapter 7|Graph coverage for design elements: testing the connections between units|",
+   "s": 0,
+   "t": "SWE 326 · Chapter 7",
+   "h": "Graph coverage for design elements: testing the connections between units",
+   "q": ""
+  },
+  {
+   "id": "cfg-not-enough",
+   "fp": "1|Call graphs|Why one control flow graph per unit is not enough|",
+   "s": 1,
+   "t": "Call graphs",
+   "h": "Why one control flow graph per unit is not enough",
+   "q": ""
+  },
+  {
+   "id": "call-graph",
+   "fp": "1|Call graphs|The call graph: units as nodes, calls as edges|",
+   "s": 1,
+   "t": "Call graphs",
+   "h": "The call graph: units as nodes, calls as edges",
+   "q": ""
+  },
+  {
+   "id": "draw-call-graph",
+   "fp": "1|Call graphs|Drawing a call graph from code|",
+   "s": 1,
+   "t": "Call graphs",
+   "h": "Drawing a call graph from code",
+   "q": ""
+  },
+  {
+   "id": "trace-tests",
+   "fp": "1|Call graphs|Following a test through the call graph|",
+   "s": 1,
+   "t": "Call graphs",
+   "h": "Following a test through the call graph",
+   "q": ""
+  },
+  {
+   "id": "cg-minimal",
+   "fp": "1|Call graphs|Minimal test sets for Node and Edge Coverage|",
+   "s": 1,
+   "t": "Call graphs",
+   "h": "Minimal test sets for Node and Edge Coverage",
+   "q": ""
+  },
+  {
+   "id": "cg-prime",
+   "fp": "1|Call graphs|Prime paths of a call graph, and the one no test takes|",
+   "s": 1,
+   "t": "Call graphs",
+   "h": "Prime paths of a call graph, and the one no test takes",
+   "q": ""
+  },
+  {
+   "id": "cg-loses",
+   "fp": "1|Call graphs|What the call graph cannot see|",
+   "s": 1,
+   "t": "Call graphs",
+   "h": "What the call graph cannot see",
+   "q": ""
+  },
+  {
+   "id": "check-call-coverage",
+   "fp": "1|Check · Call coverage|Is Edge Coverage met?|<p>In the call graph where A calls B, C and D, C calls E and F, and D also calls F, a test set runs every unit, but F is only ever called from C. Which statement is right?</p>",
+   "s": 1,
+   "t": "Check · Call coverage",
+   "h": "Is Edge Coverage met?",
+   "q": "<p>In the call graph where A calls B, C and D, C calls E and F, and D also calls F, a test set runs every unit, but F is only ever called from C. Which statement is right?</p>"
+  },
+  {
+   "id": "stack",
+   "fp": "1|Call graphs|Where call graphs fall short: a Stack|",
+   "s": 1,
+   "t": "Call graphs",
+   "h": "Where call graphs fall short: a Stack",
+   "q": ""
+  },
+  {
+   "id": "cg-hard",
+   "fp": "1|Call graphs|Calls whose target is chosen at run time|",
+   "s": 1,
+   "t": "Call graphs",
+   "h": "Calls whose target is chosen at run time",
+   "q": ""
+  },
+  {
+   "id": "design-data-flow",
+   "fp": "2|Data between units|Data flow at the design level: three kinds of coupling|",
+   "s": 2,
+   "t": "Data between units",
+   "h": "Data flow at the design level: three kinds of coupling",
+   "q": ""
+  },
+  {
+   "id": "call-words",
+   "fp": "2|Data between units|Caller, callee, call site, and two kinds of parameter|",
+   "s": 2,
+   "t": "Data between units",
+   "h": "Caller, callee, call site, and two kinds of parameter",
+   "q": ""
+  },
+  {
+   "id": "check-actual-formal",
+   "fp": "2|Check · Parameters|Which word fits?|<p>Inside <code>main</code>, the statement <code>ok = Root (X, Y, Z);</code> calls the method <code>boolean Root (int A, int B, int C)</code>. Which statement is right?</p>",
+   "s": 2,
+   "t": "Check · Parameters",
+   "h": "Which word fits?",
+   "q": "<p>Inside <code>main</code>, the statement <code>ok = Root (X, Y, Z);</code> calls the method <code>boolean Root (int A, int B, int C)</code>. Which statement is right?</p>"
+  },
+  {
+   "id": "last-def-first-use",
+   "fp": "3|Last-defs and first-uses|Last-defs and first-uses: the defs and uses next to a call|",
+   "s": 3,
+   "t": "Last-defs and first-uses",
+   "h": "Last-defs and first-uses: the defs and uses next to a call",
+   "q": ""
+  },
+  {
+   "id": "example-2",
+   "fp": "3|Last-defs and first-uses|Finding last-defs and first-uses on two graphs|",
+   "s": 3,
+   "t": "Last-defs and first-uses",
+   "h": "Finding last-defs and first-uses on two graphs",
+   "q": ""
+  },
+  {
+   "id": "coupling-criteria",
+   "fp": "3|Last-defs and first-uses|Coupling du-pairs and the three coupling criteria|",
+   "s": 3,
+   "t": "Last-defs and first-uses",
+   "h": "Coupling du-pairs and the three coupling criteria",
+   "q": ""
+  },
+  {
+   "id": "check-transfer",
+   "fp": "3|Check · First-use|Where is the returned value first used?|<p>In F, the lines run <code>X = 14;</code> ... <code>y = G (x);</code> ... <code>print (y);</code>, and G ends with <code>return (b);</code>. Where is the first-use of the value G returns?</p>",
+   "s": 3,
+   "t": "Check · First-use",
+   "h": "Where is the returned value first used?",
+   "q": "<p>In F, the lines run <code>X = 14;</code> ... <code>y = G (x);</code> ... <code>print (y);</code>, and G ends with <code>return (b);</code>. Where is the first-use of the value G returns?</p>"
+  },
+  {
+   "id": "quadratic-params",
+   "fp": "4|Quadratic|A whole program: Quadratic and its parameters|",
+   "s": 4,
+   "t": "Quadratic",
+   "h": "A whole program: Quadratic and its parameters",
+   "q": ""
+  },
+  {
+   "id": "quadratic-shared-return",
+   "fp": "4|Quadratic|Quadratic: shared variables and the return value|",
+   "s": 4,
+   "t": "Quadratic",
+   "h": "Quadratic: shared variables and the return value",
+   "q": ""
+  },
+  {
+   "id": "coupling-cautions",
+   "fp": "4|Quadratic|Four things to remember about coupling data flow|",
+   "s": 4,
+   "t": "Quadratic",
+   "h": "Four things to remember about coupling data flow",
+   "q": ""
+  },
+  {
+   "id": "check-transitive",
+   "fp": "4|Check · Coupling pairs|Does the value travel two calls?|<p>Unit A sets <code>k = 5</code> and calls <code>B (k)</code>; B passes its formal parameter on with <code>C (p)</code>, and C uses its own formal parameter <code>q</code> first at line 70. Which coupling du-pairs come from these calls?</p>",
+   "s": 4,
+   "t": "Check · Coupling pairs",
+   "h": "Does the value travel two calls?",
+   "q": "<p>Unit A sets <code>k = 5</code> and calls <code>B (k)</code>; B passes its formal parameter on with <code>C (p)</code>, and C uses its own formal parameter <code>q</code> first at line 70. Which coupling du-pairs come from these calls?</p>"
+  },
+  {
+   "id": "trash-cfgs",
+   "fp": "5|trash and takeOut|trash and takeOut: two units and one call site|",
+   "s": 5,
+   "t": "trash and takeOut",
+   "h": "trash and takeOut: two units and one call site",
+   "q": ""
+  },
+  {
+   "id": "trash-pairs",
+   "fp": "5|trash and takeOut|Last-defs and first-uses in trash and takeOut|",
+   "s": 5,
+   "t": "trash and takeOut",
+   "h": "Last-defs and first-uses in trash and takeOut",
+   "q": ""
+  },
+  {
+   "id": "trash-trace",
+   "fp": "5|trash and takeOut|Running the pairs: which input tours which pair|",
+   "s": 5,
+   "t": "trash and takeOut",
+   "h": "Running the pairs: which input tours which pair",
+   "q": ""
+  },
+  {
+   "id": "trash-infeasible",
+   "fp": "5|trash and takeOut|The pair no input can reach|",
+   "s": 5,
+   "t": "trash and takeOut",
+   "h": "The pair no input can reach",
+   "q": ""
+  },
+  {
+   "id": "check-infeasible",
+   "fp": "5|Check · Infeasible pair|Can a different x reach the last pair?|<p>A classmate wants to tour (trash(), n, 9) → (takeOut(), b, 23) and tries one more value of x. What happens?</p>",
+   "s": 5,
+   "t": "Check · Infeasible pair",
+   "h": "Can a different x reach the last pair?",
+   "q": "<p>A classmate wants to tour (trash(), n, 9) → (takeOut(), b, 23) and tries one more value of x. What happens?</p>"
+  },
+  {
+   "id": "inheritance",
+   "fp": "6|Objects|Inheritance and polymorphism hide more connections|",
+   "s": 6,
+   "t": "Objects",
+   "h": "Inheritance and polymorphism hide more connections",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "6|Finish||",
+   "s": 6,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-18"
+  }
+ ]
+}

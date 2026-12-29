@@ -1,0 +1,16 @@
+{
+ "predicate": {"name": "predicate", "def": "An expression that evaluates to a boolean value, true or false.", "home": "ch11:predicate-clause"},
+ "clause": {"name": "clause", "def": "A predicate with no logical operators: a boolean variable, a comparison or a boolean function call.", "home": "ch11:predicate-clause"},
+ "guard": {"name": "guard", "def": "The condition written on a state machine transition. The transition fires only when its guard is true.", "home": "ch11:where-logic"},
+ "precondition": {"name": "precondition", "def": "What must be true before an operation runs, as the specification states it.", "home": "ch11:where-logic"},
+ "truth assignment": {"name": "truth assignment", "def": "One choice of true or false for every clause of a predicate: one row of its truth table.", "home": "ch11:where-logic"},
+ "P": {"name": "P, the predicates under test", "def": "The set of predicates the tests must cover. One slide often tests just one predicate, p.", "home": "ch11:pc"},
+ "p": {"name": "p, one predicate", "def": "A single predicate taken from P.", "home": "ch11:pc"},
+ "TR": {"name": "TR, the test requirements", "def": "What a coverage criterion says the tests must make happen. Each requirement is met by some test, or not.", "home": "rev:criteria-structures"},
+ "PC": {"name": "Predicate Coverage (PC)", "def": "For each p in P, TR has two requirements: p evaluates to true, and p evaluates to false.", "home": "ch11:pc"},
+ "simple path": {"name": "simple path", "def": "A path in which no node appears twice, except that the first and the last node may be the same.", "home": "rev:loops-prime"},
+ "prime path": {"name": "prime path", "def": "A simple path that is not a proper subpath of any other simple path: it cannot be made longer and stay simple.", "home": "rev:loops-prime"},
+ "subpath": {"name": "subpath", "def": "A stretch of a path: some of its nodes, in order, with no gaps.", "home": "rev:paths-reach"},
+ "CPC": {"name": "Complete Path Coverage (CPC)", "def": "TR contains every path in the graph. A loop gives infinitely many paths, so CPC is then infeasible.", "home": "rev:structural-example"},
+ "SPC": {"name": "Specified Path Coverage (SPC)", "def": "TR contains a set of paths that someone lists, such as each loop run zero times and once. Which paths is a judgement call.", "home": "rev:structural-example"}
+}

@@ -1,0 +1,547 @@
+{
+ "chapter": "ch13",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 343 · Chapter 13|Network security: what can Bob still be sure of?|",
+   "s": 0,
+   "t": "ICS 343 · Chapter 13",
+   "h": "Network security: what can Bob still be sure of?",
+   "q": ""
+  },
+  {
+   "id": "goals",
+   "fp": "1|Attacks|Three things Eve can do to one order|",
+   "s": 1,
+   "t": "Attacks",
+   "h": "Three things Eve can do to one order",
+   "q": ""
+  },
+  {
+   "id": "attacks",
+   "fp": "1|Attacks|Seven attacks, sorted by the goal they break|",
+   "s": 1,
+   "t": "Attacks",
+   "h": "Seven attacks, sorted by the goal they break",
+   "q": ""
+  },
+  {
+   "id": "hide-or-cover",
+   "fp": "1|Attacks|Hide the meaning, or hide the message|",
+   "s": 1,
+   "t": "Attacks",
+   "h": "Hide the meaning, or hide the message",
+   "q": ""
+  },
+  {
+   "id": "check-replay",
+   "fp": "1|Check · Attacks|Which attack is this?|<p>Eve records an encrypted payment order from Alice to Bob. She cannot read it or change it. Next week she sends the identical bits to Bob, and Bob pays a second time. Which attack is this, and which goal does it break?</p>",
+   "s": 1,
+   "t": "Check · Attacks",
+   "h": "Which attack is this?",
+   "q": "<p>Eve records an encrypted payment order from Alice to Bob. She cannot read it or change it. Next week she sends the identical bits to Bob, and Bob pays a second time. Which attack is this, and which goal does it break?</p>"
+  },
+  {
+   "id": "symmetric-key",
+   "fp": "2|Ciphers by hand|One secret key, used at both ends|",
+   "s": 2,
+   "t": "Ciphers by hand",
+   "h": "One secret key, used at both ends",
+   "q": ""
+  },
+  {
+   "id": "additive",
+   "fp": "2|Ciphers by hand|The additive cipher: shift every letter|",
+   "s": 2,
+   "t": "Ciphers by hand",
+   "h": "The additive cipher: shift every letter",
+   "q": ""
+  },
+  {
+   "id": "break-additive",
+   "fp": "2|Ciphers by hand|Going back, with the key and without it|",
+   "s": 2,
+   "t": "Ciphers by hand",
+   "h": "Going back, with the key and without it",
+   "q": ""
+  },
+  {
+   "id": "autokey",
+   "fp": "2|Ciphers by hand|The autokey cipher: a key that changes at every letter|",
+   "s": 2,
+   "t": "Ciphers by hand",
+   "h": "The autokey cipher: a key that changes at every letter",
+   "q": ""
+  },
+  {
+   "id": "transposition",
+   "fp": "2|Ciphers by hand|Transposition: keep the letters, move them|",
+   "s": 2,
+   "t": "Ciphers by hand",
+   "h": "Transposition: keep the letters, move them",
+   "q": ""
+  },
+  {
+   "id": "check-autokey",
+   "fp": "2|Check · Autokey|Encrypt three letters|<p>Alice uses the autokey cipher with first subkey 3 to encrypt <b>tea</b> (t = 19, e = 4, a = 0). What does she send?</p>",
+   "s": 2,
+   "t": "Check · Autokey",
+   "h": "Encrypt three letters",
+   "q": "<p>Alice uses the autokey cipher with first subkey 3 to encrypt <b>tea</b> (t = 19, e = 4, a = 0). What does she send?</p>"
+  },
+  {
+   "id": "one-time-pad",
+   "fp": "3|Modern ciphers|The one-time pad: perfect, and almost useless|",
+   "s": 3,
+   "t": "Modern ciphers",
+   "h": "The one-time pad: perfect, and almost useless",
+   "q": ""
+  },
+  {
+   "id": "block-cipher",
+   "fp": "3|Modern ciphers|Block ciphers: a short key for a long message|",
+   "s": 3,
+   "t": "Modern ciphers",
+   "h": "Block ciphers: a short key for a long message",
+   "q": ""
+  },
+  {
+   "id": "components",
+   "fp": "3|Modern ciphers|What a block cipher is built from|",
+   "s": 3,
+   "t": "Modern ciphers",
+   "h": "What a block cipher is built from",
+   "q": ""
+  },
+  {
+   "id": "des",
+   "fp": "3|Modern ciphers|DES: the same small step, sixteen times|",
+   "s": 3,
+   "t": "Modern ciphers",
+   "h": "DES: the same small step, sixteen times",
+   "q": ""
+  },
+  {
+   "id": "des-function",
+   "fp": "3|Modern ciphers|Inside one DES round: 32 bits in, 32 bits out|",
+   "s": 3,
+   "t": "Modern ciphers",
+   "h": "Inside one DES round: 32 bits in, 32 bits out",
+   "q": ""
+  },
+  {
+   "id": "aes",
+   "fp": "3|Modern ciphers|When 56 bits became too few: 3DES, then AES|",
+   "s": 3,
+   "t": "Modern ciphers",
+   "h": "When 56 bits became too few: 3DES, then AES",
+   "q": ""
+  },
+  {
+   "id": "ecb-cbc",
+   "fp": "3|Modern ciphers|Equal blocks must not look equal|",
+   "s": 3,
+   "t": "Modern ciphers",
+   "h": "Equal blocks must not look equal",
+   "q": ""
+  },
+  {
+   "id": "check-ecb",
+   "fp": "3|Check · Modes|What does Eve see?|<p>A message is encrypted with AES. Plaintext blocks 2 and 5 are identical. Looking only at the ciphertext, Eve notices that blocks 2 and 5 are identical too. What can she conclude?</p>",
+   "s": 3,
+   "t": "Check · Modes",
+   "h": "What does Eve see?",
+   "q": "<p>A message is encrypted with AES. Plaintext blocks 2 and 5 are identical. Looking only at the ciphertext, Eve notices that blocks 2 and 5 are identical too. What can she conclude?</p>"
+  },
+  {
+   "id": "key-count",
+   "fp": "4|Public keys and RSA|A shared key for every pair runs out of hand|",
+   "s": 4,
+   "t": "Public keys and RSA",
+   "h": "A shared key for every pair runs out of hand",
+   "q": ""
+  },
+  {
+   "id": "two-keys",
+   "fp": "4|Public keys and RSA|Two keys: one to lock, another to unlock|",
+   "s": 4,
+   "t": "Public keys and RSA",
+   "h": "Two keys: one to lock, another to unlock",
+   "q": ""
+  },
+  {
+   "id": "rsa-keys",
+   "fp": "4|Public keys and RSA|RSA: how Bob makes his two keys|",
+   "s": 4,
+   "t": "Public keys and RSA",
+   "h": "RSA: how Bob makes his two keys",
+   "q": ""
+  },
+  {
+   "id": "rsa-find-d",
+   "fp": "4|Public keys and RSA|Finding d on paper|",
+   "s": 4,
+   "t": "Public keys and RSA",
+   "h": "Finding d on paper",
+   "q": ""
+  },
+  {
+   "id": "rsa-encrypt",
+   "fp": "4|Public keys and RSA|RSA at work: one number out, the same number back|",
+   "s": 4,
+   "t": "Public keys and RSA",
+   "h": "RSA at work: one number out, the same number back",
+   "q": ""
+  },
+  {
+   "id": "rsa-why",
+   "fp": "4|Public keys and RSA|Why 37 undoes 13|",
+   "s": 4,
+   "t": "Public keys and RSA",
+   "h": "Why 37 undoes 13",
+   "q": ""
+  },
+  {
+   "id": "fast-powers",
+   "fp": "4|Public keys and RSA|Computing 26 to the power 37 without a giant number|",
+   "s": 4,
+   "t": "Public keys and RSA",
+   "h": "Computing 26 to the power 37 without a giant number",
+   "q": ""
+  },
+  {
+   "id": "check-rsa-e",
+   "fp": "4|Check · RSA|Which exponent is not allowed?|<p>Bob chooses the primes 7 and 11. Which value can he <b>not</b> use as the public exponent e?</p>",
+   "s": 4,
+   "t": "Check · RSA",
+   "h": "Which exponent is not allowed?",
+   "q": "<p>Bob chooses the primes 7 and 11. Which value can he <b>not</b> use as the public exponent e?</p>"
+  },
+  {
+   "id": "two-families",
+   "fp": "4|Public keys and RSA|Why both families are still in use|",
+   "s": 4,
+   "t": "Public keys and RSA",
+   "h": "Why both families are still in use",
+   "q": ""
+  },
+  {
+   "id": "check-which-key",
+   "fp": "4|Check · Keys|Which key does Alice use?|<p>Alice and Bob each have a public and a private key. Alice wants to send Bob a short number that only Bob can read. Which key does she encrypt with?</p>",
+   "s": 4,
+   "t": "Check · Keys",
+   "h": "Which key does Alice use?",
+   "q": "<p>Alice and Bob each have a public and a private key. Alice wants to send Bob a short number that only Bob can read. Which key does she encrypt with?</p>"
+  },
+  {
+   "id": "hash",
+   "fp": "5|Proving a message|A fingerprint for a message|",
+   "s": 5,
+   "t": "Proving a message",
+   "h": "A fingerprint for a message",
+   "q": ""
+  },
+  {
+   "id": "hash-properties",
+   "fp": "5|Proving a message|Three searches that must be hopeless|",
+   "s": 5,
+   "t": "Proving a message",
+   "h": "Three searches that must be hopeless",
+   "q": ""
+  },
+  {
+   "id": "digest-path",
+   "fp": "5|Proving a message|A digest helps only if Eve cannot reach it|",
+   "s": 5,
+   "t": "Proving a message",
+   "h": "A digest helps only if Eve cannot reach it",
+   "q": ""
+  },
+  {
+   "id": "mac",
+   "fp": "5|Proving a message|Put a secret into the digest: the MAC|",
+   "s": 5,
+   "t": "Proving a message",
+   "h": "Put a secret into the digest: the MAC",
+   "q": ""
+  },
+  {
+   "id": "signature",
+   "fp": "5|Proving a message|When Alice denies it: the digital signature|",
+   "s": 5,
+   "t": "Proving a message",
+   "h": "When Alice denies it: the digital signature",
+   "q": ""
+  },
+  {
+   "id": "sign-digest",
+   "fp": "5|Proving a message|Sign the digest, not the document|",
+   "s": 5,
+   "t": "Proving a message",
+   "h": "Sign the digest, not the document",
+   "q": ""
+  },
+  {
+   "id": "trusted-center",
+   "fp": "5|Proving a message|A witness for later|",
+   "s": 5,
+   "t": "Proving a message",
+   "h": "A witness for later",
+   "q": ""
+  },
+  {
+   "id": "three-tools",
+   "fp": "5|Proving a message|Hash, MAC or signature: who could have made it?|",
+   "s": 5,
+   "t": "Proving a message",
+   "h": "Hash, MAC or signature: who could have made it?",
+   "q": ""
+  },
+  {
+   "id": "check-court",
+   "fp": "5|Check · Proof|What will the judge accept?|<p>Two companies share a secret key and protect every order with a MAC. One order is now in dispute: the buyer denies having sent it. Why does the MAC not settle the case?</p>",
+   "s": 5,
+   "t": "Check · Proof",
+   "h": "What will the judge accept?",
+   "q": "<p>Two companies share a secret key and protect every order with a MAC. One order is now in dispute: the buyer denies having sent it. Why does the MAC not settle the case?</p>"
+  },
+  {
+   "id": "who-is-there",
+   "fp": "6|Proving who is there|Proving who is at the other end|",
+   "s": 6,
+   "t": "Proving who is there",
+   "h": "Proving who is at the other end",
+   "q": ""
+  },
+  {
+   "id": "challenge",
+   "fp": "6|Proving who is there|Ask a question that was never asked before|",
+   "s": 6,
+   "t": "Proving who is there",
+   "h": "Ask a question that was never asked before",
+   "q": ""
+  },
+  {
+   "id": "check-nonce",
+   "fp": "6|Check · Nonce|A lazy verifier|<p>Bob authenticates Alice with a nonce that she encrypts with their shared key. To save effort, his program sends the nonce 4821 every time. Eve records one login. What can she do?</p>",
+   "s": 6,
+   "t": "Check · Nonce",
+   "h": "A lazy verifier",
+   "q": "<p>Bob authenticates Alice with a nonce that she encrypts with their shared key. To save effort, his program sends the nonce 4821 every time. Eve records one login. What can she do?</p>"
+  },
+  {
+   "id": "kdc-ticket",
+   "fp": "6|Proving who is there|A key center instead of a key for every pair|",
+   "s": 6,
+   "t": "Proving who is there",
+   "h": "A key center instead of a key for every pair",
+   "q": ""
+  },
+  {
+   "id": "diffie-hellman",
+   "fp": "6|Proving who is there|Agreeing on a secret in public|",
+   "s": 6,
+   "t": "Proving who is there",
+   "h": "Agreeing on a secret in public",
+   "q": ""
+  },
+  {
+   "id": "certificate",
+   "fp": "6|Proving who is there|Whose public key is it? The certificate|",
+   "s": 6,
+   "t": "Proving who is there",
+   "h": "Whose public key is it? The certificate",
+   "q": ""
+  },
+  {
+   "id": "check-ca",
+   "fp": "6|Check · Certificates|Checking a certificate|<p>Alice downloads Bob's certificate from an untrusted website. Which key does she need to check that the certificate is genuine?</p>",
+   "s": 6,
+   "t": "Check · Certificates",
+   "h": "Checking a certificate",
+   "q": "<p>Alice downloads Bob's certificate from an untrusted website. Which key does she need to check that the certificate is genuine?</p>"
+  },
+  {
+   "id": "which-tool",
+   "fp": "6|Proving who is there|Six moves, six tools|",
+   "s": 6,
+   "t": "Proving who is there",
+   "h": "Six moves, six tools",
+   "q": ""
+  },
+  {
+   "id": "boundaries",
+   "fp": "7|Inside the Internet|Where along the way do you put the lock?|",
+   "s": 7,
+   "t": "Inside the Internet",
+   "h": "Where along the way do you put the lock?",
+   "q": ""
+  },
+  {
+   "id": "ipsec-modes",
+   "fp": "7|Inside the Internet|IPSec: wrap the payload, or the whole packet|",
+   "s": 7,
+   "t": "Inside the Internet",
+   "h": "IPSec: wrap the payload, or the whole packet",
+   "q": ""
+  },
+  {
+   "id": "ah-esp",
+   "fp": "7|Inside the Internet|AH proves, ESP proves and hides|",
+   "s": 7,
+   "t": "Inside the Internet",
+   "h": "AH proves, ESP proves and hides",
+   "q": ""
+  },
+  {
+   "id": "vpn",
+   "fp": "7|Inside the Internet|A private network over public cables: the VPN|",
+   "s": 7,
+   "t": "Inside the Internet",
+   "h": "A private network over public cables: the VPN",
+   "q": ""
+  },
+  {
+   "id": "check-tunnel",
+   "fp": "7|Check · IPSec|What is on the wire?|<p>Host 100 at site A sends a packet to host 200 at site B. Routers R1 and R2 connect the sites with a VPN that uses ESP in tunnel mode. Which addresses can someone on the Internet read?</p>",
+   "s": 7,
+   "t": "Check · IPSec",
+   "h": "What is on the wire?",
+   "q": "<p>Host 100 at site A sends a packet to host 200 at site B. Routers R1 and R2 connect the sites with a VPN that uses ESP in tunnel mode. Which addresses can someone on the Internet read?</p>"
+  },
+  {
+   "id": "tls-place",
+   "fp": "7|Inside the Internet|Protecting one connection: SSL and TLS|",
+   "s": 7,
+   "t": "Inside the Internet",
+   "h": "Protecting one connection: SSL and TLS",
+   "q": ""
+  },
+  {
+   "id": "tls-handshake",
+   "fp": "7|Inside the Internet|The handshake: from strangers to six shared keys|",
+   "s": 7,
+   "t": "Inside the Internet",
+   "h": "The handshake: from strangers to six shared keys",
+   "q": ""
+  },
+  {
+   "id": "tls-record",
+   "fp": "7|Inside the Internet|What happens to the data: the Record Protocol|",
+   "s": 7,
+   "t": "Inside the Internet",
+   "h": "What happens to the data: the Record Protocol",
+   "q": ""
+  },
+  {
+   "id": "check-record",
+   "fp": "7|Check · SSL|Match the protocol to the moment|<p>A browser and a server have agreed on their algorithms and keys. One of them now tells the other: everything I send after this message uses the new secrets. Which SSL protocol carries that message?</p>",
+   "s": 7,
+   "t": "Check · SSL",
+   "h": "Match the protocol to the moment",
+   "q": "<p>A browser and a server have agreed on their algorithms and keys. One of them now tells the other: everything I send after this message uses the new secrets. Which SSL protocol carries that message?</p>"
+  },
+  {
+   "id": "email-pgp",
+   "fp": "7|Inside the Internet|An e-mail cannot negotiate|",
+   "s": 7,
+   "t": "Inside the Internet",
+   "h": "An e-mail cannot negotiate",
+   "q": ""
+  },
+  {
+   "id": "pgp-smime",
+   "fp": "7|Inside the Internet|Two ways to trust a public key: PGP and S/MIME|",
+   "s": 7,
+   "t": "Inside the Internet",
+   "h": "Two ways to trust a public key: PGP and S/MIME",
+   "q": ""
+  },
+  {
+   "id": "smime-objects",
+   "fp": "7|Inside the Internet|Two envelopes in S/MIME|",
+   "s": 7,
+   "t": "Inside the Internet",
+   "h": "Two envelopes in S/MIME",
+   "q": ""
+  },
+  {
+   "id": "check-session-key",
+   "fp": "7|Check · E-mail|One e-mail, three readers|<p>Alice sends one confidential S/MIME e-mail with a 4 MB attachment to three people. How often is the attachment encrypted, and how often is the session key encrypted?</p>",
+   "s": 7,
+   "t": "Check · E-mail",
+   "h": "One e-mail, three readers",
+   "q": "<p>Alice sends one confidential S/MIME e-mail with a 4 MB attachment to three people. How often is the attachment encrypted, and how often is the session key encrypted?</p>"
+  },
+  {
+   "id": "packet-filter",
+   "fp": "8|Firewalls|Keeping packets out: the packet-filter firewall|",
+   "s": 8,
+   "t": "Firewalls",
+   "h": "Keeping packets out: the packet-filter firewall",
+   "q": ""
+  },
+  {
+   "id": "proxy-firewall",
+   "fp": "8|Firewalls|Reading the message: the proxy firewall|",
+   "s": 8,
+   "t": "Firewalls",
+   "h": "Reading the message: the proxy firewall",
+   "q": ""
+  },
+  {
+   "id": "check-firewall",
+   "fp": "8|Check · Firewalls|Can the filter do it?|<p>A company wants to block requests for <code>/salaries</code> on its web server but allow every other page. The server has one IP address and listens on port 80. Which firewall can do this?</p>",
+   "s": 8,
+   "t": "Check · Firewalls",
+   "h": "Can the filter do it?",
+   "q": "<p>A company wants to block requests for <code>/salaries</code> on its web server but allow every other page. The server has one IP address and listens on port 80. Which firewall can do this?</p>"
+  },
+  {
+   "id": "story",
+   "fp": "8|Review|Can you stop Eve without the slides?|",
+   "s": 8,
+   "t": "Review",
+   "h": "Can you stop Eve without the slides?",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "8|Finish||",
+   "s": 8,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-19"
+  },
+  {
+   "id": "kdc",
+   "fp": "6|Identity and keys|A key center instead of a key for every pair|",
+   "s": 6,
+   "t": "Identity and keys",
+   "h": "A key center instead of a key for every pair",
+   "q": "",
+   "retired": "2026-12-19"
+  },
+  {
+   "id": "tls-secrets",
+   "fp": "8|SSL and TLS|From one shared secret to six|",
+   "s": 8,
+   "t": "SSL and TLS",
+   "h": "From one shared secret to six",
+   "q": "",
+   "retired": "2026-12-19"
+  }
+ ]
+}

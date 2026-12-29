@@ -1,0 +1,2693 @@
+{
+ "sec": {
+  "1-46": 1,
+  "47-93": 2,
+  "94-105": 3,
+  "106-111": 4
+ },
+ "imp": "7,17,41,50,69,72,74,106,109",
+ "fix": {
+  "1": {
+   "prompt": "<p>When is a multiple-access protocol needed?</p>",
+   "why": "A multiple-access protocol decides who may use a shared medium and when. A dedicated link has only two users and needs no access control.",
+   "o": [
+    "When several stations share one common (broadcast) link",
+    "When two nodes use a dedicated dial-up line",
+    "When a router forwards packets between networks",
+    "When a host resolves a domain name"
+   ],
+   "miss": {
+    "1": {
+     "why": "Two nodes on a private line have nobody to share with.",
+     "tag": "p2p-vs-broadcast"
+    },
+    "2": {
+     "why": "That is routing, a job of the network layer.",
+     "tag": "layer-mixup"
+    },
+    "3": {
+     "why": "That is a job of the application layer.",
+     "tag": "layer-mixup"
+    }
+   }
+  },
+  "2": {
+   "prompt": "<p>These are the three families of multiple-access protocols. Which one belongs in the place marked \"?\"</p><table class=\"plain\"><tr><th>Random access</th><th>Controlled access</th><th>Channelization</th></tr><tr><td>ALOHA, CSMA, CSMA/CD, CSMA/CA</td><td>Reservation, <b>?</b>, token passing</td><td>FDMA, TDMA, CDMA</td></tr></table>",
+   "why": "Controlled access has three members: reservation, polling and token passing. CSMA and ALOHA are random access.",
+   "o": [
+    "Polling",
+    "CSMA",
+    "Slotted ALOHA",
+    "Frequency hopping"
+   ],
+   "miss": {
+    "1": {
+     "why": "CSMA is in the first family: stations compete.",
+     "tag": "family-mix"
+    },
+    "2": {
+     "why": "ALOHA is in the first family.",
+     "tag": "family-mix"
+    },
+    "3": {
+     "why": "That is not a method of this chapter. The missing one gives permission in turn.",
+     "tag": "family-mix"
+    }
+   }
+  },
+  "3": {
+   "prompt": "<p>Which of the following is a random-access protocol?</p>",
+   "why": "Random access = ALOHA, CSMA, CSMA/CD, CSMA/CA. Polling and token passing are controlled access; TDMA is channelization.",
+   "o": [
+    "Polling",
+    "TDMA",
+    "Token passing",
+    "CSMA/CD"
+   ],
+   "miss": {
+    "0": {
+     "why": "A primary gives permission, so it is controlled access.",
+     "tag": "family-mix"
+    },
+    "1": {
+     "why": "Each station has its own time slot: channelization.",
+     "tag": "family-mix"
+    },
+    "2": {
+     "why": "Only the holder of the token sends: controlled access.",
+     "tag": "family-mix"
+    }
+   }
+  },
+  "4": {
+   "prompt": "<p>Which of the following is a channelization protocol?</p>",
+   "why": "Channelization divides the link by frequency, time or code: FDMA, TDMA, CDMA.",
+   "o": [
+    "CSMA/CA",
+    "Reservation",
+    "TDMA",
+    "Pure ALOHA"
+   ],
+   "miss": {
+    "0": {
+     "why": "Stations compete, so it is random access.",
+     "tag": "family-mix"
+    },
+    "1": {
+     "why": "Permission first: controlled access.",
+     "tag": "family-mix"
+    },
+    "3": {
+     "why": "Stations send when they like: random access.",
+     "tag": "family-mix"
+    }
+   }
+  },
+  "5": {
+   "prompt": "<p>Why is collision an issue in random-access protocols but not in controlled-access or channelization protocols?</p>",
+   "why": "In controlled access only the authorized station sends; in channelization each station has its own band, slot or code. Random access has no such coordination.",
+   "o": [
+    "Random-access protocols use larger frames",
+    "Controlled-access protocols detect and repair every collision",
+    "In random access each station decides on its own when to send, so two may send at once",
+    "Channelization protocols send only one bit at a time"
+   ],
+   "miss": {
+    "0": {
+     "why": "The size of a frame does not decide who sends.",
+     "tag": "collision-why"
+    },
+    "1": {
+     "why": "They need no repair: nobody sends without permission.",
+     "tag": "collision-why"
+    },
+    "3": {
+     "why": "Channels are separate in frequency, time or code. How many bits go at a time does not matter.",
+     "tag": "collision-why"
+    }
+   }
+  },
+  "6": {
+   "prompt": "<p>Random-access methods are also called contention methods. What does “contention” mean here?</p>",
+   "why": "No station is superior and none is given permission; each one competes (contends) for the medium.",
+   "o": [
+    "Stations compete with one another for the medium",
+    "A primary station schedules every transmission",
+    "Each station owns a fixed time slot",
+    "Stations pass a token around a ring"
+   ],
+   "miss": {
+    "1": {
+     "why": "That is polling.",
+     "tag": "family-mix"
+    },
+    "2": {
+     "why": "That is TDMA.",
+     "tag": "family-mix"
+    },
+    "3": {
+     "why": "That is token passing.",
+     "tag": "family-mix"
+    }
+   }
+  },
+  "7": {
+   "prompt": "<p>The figure shows frames sent in a pure ALOHA network. Each lasts 1 ms, and the starts are at 0.2, 0.8, 2.7, 3.3, 4.9, 5.4, 7.0 and 9.2 ms. Even a 1-bit overlap destroys both frames. How many frames reach their destination?</p>",
+   "why": "Frames starting at 0.2 and 0.8 ms overlap, as do 2.7 and 3.3 ms, and 4.9 and 5.4 ms. Only the frames starting at 7.0 ms and 9.2 ms have no other frame within 1 ms, so 2 survive.",
+   "o": [
+    "1",
+    "3",
+    "2",
+    "4"
+   ],
+   "figjs": "{sys:'net-time',type:'lanes',n:4,mark:false,len:1,tmax:10.6,ticks:[0,2,4,6,8,10],frames:[{s:1,t:.2},{s:2,t:.8},{s:3,t:2.7},{s:1,t:3.3},{s:4,t:4.9},{s:2,t:5.4},{s:3,t:7},{s:1,t:9.2}]}",
+   "keyWhy": "The picture question of this topic: find the overlaps",
+   "miss": {
+    "0": {
+     "why": "Look at the two frames on the right: neither overlaps with anything.",
+     "tag": "count-survivors"
+    },
+    "1": {
+     "why": "Frames last 1 ms, so two starts less than 1 ms apart collide. Check the pairs again.",
+     "tag": "count-survivors"
+    },
+    "3": {
+     "why": "Check each pair of starts: less than 1 ms apart means both are lost.",
+     "tag": "count-survivors"
+    }
+   }
+  },
+  "8": {
+   "prompt": "<p>The figure shows a slotted ALOHA network. In which slots is a frame sent successfully?</p>",
+   "why": "A slot succeeds when exactly one station uses it. Slots 1, 4 and 6 each have two frames (collision); slot 2 is empty; slots 3 and 5 have one frame each.",
+   "o": [
+    "Slots 1 and 4",
+    "Slots 2 and 6",
+    "Slots 3, 5 and 6",
+    "Slots 3 and 5"
+   ],
+   "figjs": "{sys:'net-time',type:'lanes',n:4,slots:6,mark:false,len:1,tmax:6.15,frames:[{s:1,t:0},{s:3,t:0},{s:2,t:2},{s:1,t:3},{s:4,t:3},{s:3,t:4},{s:2,t:5},{s:4,t:5}]}",
+   "miss": {
+    "0": {
+     "why": "In slots 1 and 4 two stations send, so both frames are lost.",
+     "tag": "slot-success"
+    },
+    "1": {
+     "why": "Slot 2 is empty and slot 6 has two frames.",
+     "tag": "slot-success"
+    },
+    "2": {
+     "why": "Slot 6 has two frames.",
+     "tag": "slot-success"
+    }
+   }
+  },
+  "9": {
+   "prompt": "<p>Stations in a pure ALOHA network send 1000-bit frames at 1 Mbps. What is the vulnerable time?</p>",
+   "why": "T<sub>fr</sub> = 1000 / 10⁶ = 1 ms. Pure ALOHA vulnerable time = 2 × T<sub>fr</sub> = 2 ms.",
+   "o": [
+    "1 ms",
+    "2 ms",
+    "0.5 ms",
+    "4 ms"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is one frame time. A frame that started before ours can also hit it.",
+     "tag": "vulnerable-half"
+    },
+    "2": {
+     "why": "That is half a frame time.",
+     "tag": "vulnerable-half"
+    },
+    "3": {
+     "why": "Two frame times are enough: one before and one during.",
+     "tag": "vulnerable-double"
+    }
+   }
+  },
+  "10": {
+   "prompt": "<p>Stations in a slotted ALOHA network send 1000-bit frames at 1 Mbps. What is the vulnerable time?</p>",
+   "why": "T<sub>fr</sub> = 1 ms. Slotted ALOHA vulnerable time = T<sub>fr</sub> = 1 ms (half of pure ALOHA).",
+   "o": [
+    "1 ms",
+    "2 ms",
+    "0.5 ms",
+    "0 ms"
+   ],
+   "miss": {
+    "1": {
+     "why": "That is pure ALOHA. With slots, only the same slot is dangerous.",
+     "tag": "pure-vs-slotted"
+    },
+    "2": {
+     "why": "A slot lasts a whole frame time.",
+     "tag": "vulnerable-half"
+    },
+    "3": {
+     "why": "Two stations can still pick the same slot.",
+     "tag": "pure-vs-slotted"
+    }
+   }
+  },
+  "11": {
+   "prompt": "<p>A pure ALOHA network sends 200-bit frames on a 200-kbps channel. What must be true for a frame to be collision-free?</p>",
+   "why": "T<sub>fr</sub> = 200 / 200,000 = 1 ms. A frame started up to 1 ms earlier would still be on the air, so the vulnerable time is 2 ms: 1 ms before and 1 ms during.",
+   "o": [
+    "No other station starts during its 1-ms transmission only",
+    "No other station starts within 2 ms after it ends",
+    "Every station must wait for an acknowledgment first",
+    "No other station starts in the 1 ms before it starts or during its 1-ms transmission"
+   ],
+   "miss": {
+    "0": {
+     "why": "A frame that started just before is still on the air.",
+     "tag": "vulnerable-before"
+    },
+    "1": {
+     "why": "After it ends nothing can hit it any more. The other dangerous part lies before its start.",
+     "tag": "vulnerable-after"
+    },
+    "2": {
+     "why": "An ACK tells what happened. It does not prevent a collision.",
+     "tag": "ack-prevents"
+    }
+   }
+  },
+  "12": {
+   "prompt": "<p>In pure ALOHA, a frame starts at time t. During which interval can another frame collide with it?</p>",
+   "why": "A frame that starts after t − T<sub>fr</sub> overlaps our start; one that starts before t + T<sub>fr</sub> overlaps our end. The window is 2 × T<sub>fr</sub> wide.",
+   "o": [
+    "From t − T<sub>fr</sub> to t + T<sub>fr</sub>",
+    "From t to t + T<sub>fr</sub>",
+    "From t − T<sub>fr</sub> to t",
+    "From t + T<sub>fr</sub> to t + 2 × T<sub>fr</sub>"
+   ],
+   "miss": {
+    "1": {
+     "why": "This misses the frames that started a little earlier.",
+     "tag": "vulnerable-before"
+    },
+    "2": {
+     "why": "This misses the frames that start while ours is sent.",
+     "tag": "vulnerable-after"
+    },
+    "3": {
+     "why": "At t + T<sub>fr</sub> our frame is over.",
+     "tag": "vulnerable-after"
+    }
+   }
+  },
+  "13": {
+   "prompt": "<p>Which pair gives the throughput formulas of pure and slotted ALOHA?</p>",
+   "why": "S = G × (chance that no other frame starts in the vulnerable time). That time is 2 × T<sub>fr</sub> in pure ALOHA, giving e<sup>−2G</sup>, and T<sub>fr</sub> in slotted ALOHA, giving e<sup>−G</sup>.",
+   "o": [
+    "Pure: S = G × e<sup>−G</sup>; slotted: S = G × e<sup>−2G</sup>",
+    "Pure: S = G × e<sup>−2G</sup>; slotted: S = G × e<sup>−G</sup>",
+    "Pure: S = e<sup>−2G</sup>; slotted: S = e<sup>−G</sup>",
+    "Pure: S = 2G × e<sup>−G</sup>; slotted: S = G × e<sup>−G</sup>"
+   ],
+   "miss": {
+    "0": {
+     "why": "The two are swapped. Pure ALOHA has the double vulnerable time, so it has the 2.",
+     "tag": "pure-vs-slotted"
+    },
+    "2": {
+     "why": "That is only the chance to survive. It has to be multiplied by the load.",
+     "tag": "s-formula"
+    },
+    "3": {
+     "why": "The 2 belongs in the exponent.",
+     "tag": "s-formula"
+    }
+   }
+  },
+  "14": {
+   "prompt": "<p>What is the maximum throughput of pure ALOHA, and at what load?</p>",
+   "why": "S = G × e<sup>−2G</sup> is largest at G = 1/2: S = 0.5 × e<sup>−1</sup> = 0.184.",
+   "o": [
+    "0.368 at G = 1",
+    "0.184 at G = 1/2",
+    "0.184 at G = 1",
+    "0.368 at G = 1/2"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is slotted ALOHA.",
+     "tag": "pure-vs-slotted"
+    },
+    "2": {
+     "why": "At G = 1 pure ALOHA gets only 0.135.",
+     "tag": "aloha-max"
+    },
+    "3": {
+     "why": "The value belongs to slotted ALOHA, the load to pure.",
+     "tag": "pure-vs-slotted"
+    }
+   }
+  },
+  "15": {
+   "prompt": "<p>What is the maximum throughput of slotted ALOHA, and at what load?</p>",
+   "why": "S = G × e<sup>−G</sup> is largest at G = 1: S = e<sup>−1</sup> = 0.368.",
+   "o": [
+    "0.368 at G = 1",
+    "0.184 at G = 1/2",
+    "0.368 at G = 1/2",
+    "0.5 at G = 1"
+   ],
+   "miss": {
+    "1": {
+     "why": "That is pure ALOHA.",
+     "tag": "pure-vs-slotted"
+    },
+    "2": {
+     "why": "At G = 1/2 slotted ALOHA gets 0.303.",
+     "tag": "aloha-max"
+    },
+    "3": {
+     "why": "S cannot reach 0.5: at G = 1 it is e<sup>−1</sup>.",
+     "tag": "aloha-max"
+    }
+   }
+  },
+  "16": {
+   "prompt": "<p>A pure ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 1000 frames per second. About how many frames survive each second?</p>",
+   "why": "T<sub>fr</sub> = 1 ms, so a second has 1000 frame times and G = 1. S = 1 × e<sup>−2</sup> = 0.135, and 0.135 × 1000 = 135.",
+   "o": [
+    "92",
+    "184",
+    "368",
+    "135"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is 500 × 0.184. Here the load is G = 1.",
+     "tag": "load-twice"
+    },
+    "1": {
+     "why": "That is the best case, at G = 1/2. Here G = 1.",
+     "tag": "aloha-max"
+    },
+    "2": {
+     "why": "That is slotted ALOHA.",
+     "tag": "pure-vs-slotted"
+    }
+   }
+  },
+  "17": {
+   "prompt": "<p>A pure ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 500 frames per second. About how many frames survive each second?</p>",
+   "why": "T<sub>fr</sub> = 1 ms, so a second has 1000 frame times and G = 0.5. S = 0.5 × e<sup>−1</sup> = 0.184, and 0.184 × 1000 = 184. Check: each frame survives with the chance 0.368, and 500 × 0.368 = 184.",
+   "o": [
+    "92",
+    "184",
+    "135",
+    "368"
+   ],
+   "keyWhy": "The worked example on the slides, with the common mistake (92) among the answers",
+   "miss": {
+    "0": {
+     "why": "That is 500 × 0.184. S counts frames per frame time, and a second has 1000 of them.",
+     "tag": "load-twice"
+    },
+    "2": {
+     "why": "That is the result for 1000 frames per second.",
+     "tag": "aloha-g"
+    },
+    "3": {
+     "why": "That is e<sup>−1</sup> × 1000: the chance to survive, not yet times the load 1/2.",
+     "tag": "s-formula"
+    }
+   }
+  },
+  "18": {
+   "prompt": "<p>A pure ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 250 frames per second. About how many frames survive each second?</p>",
+   "why": "G = 0.25. S = 0.25 × e<sup>−0.5</sup> = 0.152, and 0.152 × 1000 frame times = 152. Check: 250 × e<sup>−0.5</sup> = 152.",
+   "o": [
+    "152",
+    "38",
+    "61",
+    "195"
+   ],
+   "miss": {
+    "1": {
+     "why": "That is 250 × 0.152. Multiply by the 1000 frame times of a second.",
+     "tag": "load-twice"
+    },
+    "2": {
+     "why": "Use G = 0.25 in both places: 0.25 × e<sup>−0.5</sup> = 0.152.",
+     "tag": "s-formula"
+    },
+    "3": {
+     "why": "That is slotted ALOHA.",
+     "tag": "pure-vs-slotted"
+    }
+   }
+  },
+  "19": {
+   "prompt": "<p>A pure ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 250 frames per second. What is the throughput S?</p>",
+   "why": "T<sub>fr</sub> = 1 ms, so 250 frames per second are 0.25 per frame time: G = 0.25. S = 0.25 × e<sup>−0.5</sup> = 0.152.",
+   "o": [
+    "0.135",
+    "0.152",
+    "0.184",
+    "0.195"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is S at G = 1.",
+     "tag": "aloha-g"
+    },
+    "2": {
+     "why": "That is S at G = 1/2.",
+     "tag": "aloha-g"
+    },
+    "3": {
+     "why": "That is slotted ALOHA.",
+     "tag": "pure-vs-slotted"
+    }
+   }
+  },
+  "20": {
+   "prompt": "<p>A student solves “pure ALOHA, 200-bit frames, 200 kbps, 500 frames per second” by computing 500 × 0.184 = 92 surviving frames per second. What is wrong?</p>",
+   "why": "S counts the frames that get through per frame time, here per 1 ms. A second has 1000 of them: 0.184 × 1000 = 184 frames per second. Multiplying by 500 uses the load twice.",
+   "o": [
+    "Nothing; 92 is the correct answer",
+    "G should be 2, so S = 0.037 and about 18 frames survive",
+    "Slotted ALOHA's formula must be used, giving 500 × 0.303 = 151",
+    "S is already successes per frame time, so the answer is 0.184 × 1000 = 184"
+   ],
+   "miss": {
+    "0": {
+     "why": "S already contains the load. 500 × S uses it a second time.",
+     "tag": "load-twice"
+    },
+    "1": {
+     "why": "500 frames in 1000 frame times are G = 1/2, not 2.",
+     "tag": "aloha-g"
+    },
+    "2": {
+     "why": "The question says pure ALOHA. And 500 × 0.303 repeats the same mistake.",
+     "tag": "pure-vs-slotted"
+    }
+   }
+  },
+  "21": {
+   "prompt": "<p>A slotted ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 1000 frames per second. About how many frames survive each second?</p>",
+   "why": "G = 1, S = e<sup>−1</sup> = 0.368 per slot. 0.368 × 1000 slots per second = 368.",
+   "o": [
+    "368",
+    "135",
+    "184",
+    "500"
+   ],
+   "miss": {
+    "1": {
+     "why": "That is pure ALOHA.",
+     "tag": "pure-vs-slotted"
+    },
+    "2": {
+     "why": "That is pure ALOHA at its best load.",
+     "tag": "pure-vs-slotted"
+    },
+    "3": {
+     "why": "The best possible is 0.368 per slot.",
+     "tag": "aloha-max"
+    }
+   }
+  },
+  "22": {
+   "prompt": "<p>A slotted ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 500 frames per second. About how many frames survive each second?</p>",
+   "why": "G = 0.5, S = 0.5 × e<sup>−0.5</sup> = 0.303 per slot. 0.303 × 1000 slots = 303. Check: 500 × e<sup>−0.5</sup> = 303.",
+   "o": [
+    "151",
+    "184",
+    "368",
+    "303"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is 500 × 0.303. Multiply by the 1000 slots of a second.",
+     "tag": "load-twice"
+    },
+    "1": {
+     "why": "That is pure ALOHA.",
+     "tag": "pure-vs-slotted"
+    },
+    "2": {
+     "why": "That is the best case, at G = 1.",
+     "tag": "aloha-max"
+    }
+   }
+  },
+  "23": {
+   "prompt": "<p>A slotted ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 250 frames per second. About how many frames survive each second?</p>",
+   "why": "G = 0.25, S = 0.25 × e<sup>−0.25</sup> = 0.195 per slot. 0.195 × 1000 slots = 195. Check: 250 × e<sup>−0.25</sup> = 195.",
+   "o": [
+    "49",
+    "195",
+    "152",
+    "250"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is 250 × 0.195. Multiply by the 1000 slots of a second.",
+     "tag": "load-twice"
+    },
+    "2": {
+     "why": "That is pure ALOHA.",
+     "tag": "pure-vs-slotted"
+    },
+    "3": {
+     "why": "Some slots are still picked twice.",
+     "tag": "aloha-max"
+    }
+   }
+  },
+  "24": {
+   "prompt": "<p>A slotted ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 500 frames per second. What is the throughput S?</p>",
+   "why": "G = 500 frames per second × 1 ms = 0.5. S = 0.5 × e<sup>−0.5</sup> = 0.303.",
+   "o": [
+    "0.184",
+    "0.303",
+    "0.368",
+    "0.152"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is pure ALOHA.",
+     "tag": "pure-vs-slotted"
+    },
+    "2": {
+     "why": "That is S at G = 1.",
+     "tag": "aloha-g"
+    },
+    "3": {
+     "why": "That is pure ALOHA at G = 1/4.",
+     "tag": "pure-vs-slotted"
+    }
+   }
+  },
+  "25": {
+   "prompt": "<p>A slotted ALOHA network sends 200-bit frames on a 200-kbps channel, and the system produces 250 frames per second. What is the throughput S?</p>",
+   "why": "G = 0.25. S = 0.25 × e<sup>−0.25</sup> = 0.195.",
+   "o": [
+    "0.152",
+    "0.303",
+    "0.368",
+    "0.195"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is pure ALOHA.",
+     "tag": "pure-vs-slotted"
+    },
+    "1": {
+     "why": "That is S at G = 1/2.",
+     "tag": "aloha-g"
+    },
+    "2": {
+     "why": "That is S at G = 1.",
+     "tag": "aloha-g"
+    }
+   }
+  },
+  "26": {
+   "prompt": "<p>A pure ALOHA network works at G = 1/2. What happens to the throughput if G rises to 1, and if it falls to 1/4?</p>",
+   "why": "G = 1/2 is the peak of pure ALOHA (S = 0.184). At G = 1, S = 0.135 (more collisions); at G = 1/4, S = 0.152 (the channel is idle more). Both are lower.",
+   "o": [
+    "It rises in both cases",
+    "It rises, then falls",
+    "It falls, then rises",
+    "It falls in both cases"
+   ],
+   "miss": {
+    "0": {
+     "why": "G = 1/2 is the top of the curve. Nothing beats it.",
+     "tag": "aloha-max"
+    },
+    "1": {
+     "why": "More load at G = 1 means more collisions, not more throughput.",
+     "tag": "aloha-max"
+    },
+    "2": {
+     "why": "At G = 1/4 the channel is mostly empty, so less gets through.",
+     "tag": "aloha-max"
+    }
+   }
+  },
+  "27": {
+   "prompt": "<p>A pure ALOHA network has a data rate of 10 Mbps. What is the maximum number of 1000-bit frames it can deliver successfully per second?</p>",
+   "why": "T<sub>fr</sub> = 1000 bits / 10 Mbps = 0.1 ms, so a second has 10,000 frame times. The best S is 0.184, and 0.184 × 10,000 = 1840.",
+   "o": [
+    "1840",
+    "3680",
+    "10,000",
+    "184"
+   ],
+   "miss": {
+    "1": {
+     "why": "That is slotted ALOHA.",
+     "tag": "pure-vs-slotted"
+    },
+    "2": {
+     "why": "That is the number of frame times in a second. Pure ALOHA uses at most 18.4% of them.",
+     "tag": "aloha-max"
+    },
+    "3": {
+     "why": "A second has 10,000 frame times here, not 1000.",
+     "tag": "frame-times-per-second"
+    }
+   }
+  },
+  "28": {
+   "prompt": "<p>A slotted ALOHA network has a data rate of 10 Mbps. What is the maximum number of 1000-bit frames it can deliver successfully per second?</p>",
+   "why": "10,000 slots per second × maximum S = 0.368 → 3680 frames per second.",
+   "o": [
+    "1840",
+    "3680",
+    "10,000",
+    "368"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is pure ALOHA.",
+     "tag": "pure-vs-slotted"
+    },
+    "2": {
+     "why": "That is the number of slots. At best 36.8% of them carry one frame.",
+     "tag": "aloha-max"
+    },
+    "3": {
+     "why": "A second has 10,000 slots here, not 1000.",
+     "tag": "frame-times-per-second"
+    }
+   }
+  },
+  "29": {
+   "prompt": "<p>Moving from pure ALOHA to slotted ALOHA, the maximum throughput increases by about:</p>",
+   "why": "0.368 / 0.184 = 2, so the maximum throughput doubles: a 100% increase.",
+   "o": [
+    "20%",
+    "50%",
+    "100%",
+    "200%"
+   ],
+   "miss": {
+    "0": {
+     "why": "18.4% is the gain in points. The question asks for the change compared with the old value.",
+     "tag": "percent-change"
+    },
+    "1": {
+     "why": "The new value is twice the old one. That is an increase of 100%.",
+     "tag": "percent-change"
+    },
+    "3": {
+     "why": "Twice as much is 100% more.",
+     "tag": "percent-change"
+    }
+   }
+  },
+  "30": {
+   "prompt": "<p>Why does slotted ALOHA get a higher throughput than pure ALOHA?</p>",
+   "why": "Frames can now collide only if they start in the same slot, so the vulnerable time drops from 2 × T<sub>fr</sub> to T<sub>fr</sub>. Collisions still happen.",
+   "o": [
+    "Sending only at slot starts halves the vulnerable time",
+    "It uses larger frames",
+    "It reduces the propagation delay",
+    "It removes all collisions"
+   ],
+   "miss": {
+    "1": {
+     "why": "The frames are the same.",
+     "tag": "slotted-why"
+    },
+    "2": {
+     "why": "Signals travel as fast as before.",
+     "tag": "slotted-why"
+    },
+    "3": {
+     "why": "Two stations can still pick the same slot.",
+     "tag": "slotted-why"
+    }
+   }
+  },
+  "31": {
+   "prompt": "<p>A pure ALOHA network has T<sub>fr</sub> = 0.5 ms, and all stations together generate 2000 frames per second. About how many frames get through each second? (e<sup>−2</sup> = 0.1353)</p>",
+   "why": "G = 2000 × 0.0005 = 1, so S = e<sup>−2</sup> = 0.1353 per frame time. A second has 2000 frame times: 0.1353 × 2000 = 271.",
+   "o": [
+    "271",
+    "135",
+    "368",
+    "736"
+   ],
+   "miss": {
+    "1": {
+     "why": "A second has 2000 frame times of 0.5 ms, not 1000.",
+     "tag": "frame-times-per-second"
+    },
+    "2": {
+     "why": "That would be slotted ALOHA with 1000 frame times.",
+     "tag": "pure-vs-slotted"
+    },
+    "3": {
+     "why": "That is slotted ALOHA.",
+     "tag": "pure-vs-slotted"
+    }
+   }
+  },
+  "32": {
+   "prompt": "<p>Which description fits the curve of throughput S against load G in <b>slotted</b> ALOHA?</p>",
+   "why": "S = G × e<sup>−G</sup> rises, has its top of 0.368 at G = 1, then falls because of collisions. The top 0.184 at G = 1/2 belongs to pure ALOHA.",
+   "o": [
+    "It rises to 0.184 at G = 1/2, then falls",
+    "It rises and stays at 0.368 from G = 1 on",
+    "It rises to 0.368 at G = 1, then falls",
+    "It rises to 1 at G = 1, then falls"
+   ],
+   "a": 2,
+   "miss": {
+    "0": {
+     "why": "That is pure ALOHA.",
+     "tag": "pure-vs-slotted"
+    },
+    "1": {
+     "why": "The curve falls again when collisions take over.",
+     "tag": "aloha-max"
+    },
+    "3": {
+     "why": "The throughput cannot come near 1: many slots are empty or picked twice.",
+     "tag": "aloha-max"
+    }
+   }
+  },
+  "33": {
+   "prompt": "<p>ALOHA stations are at most 600 km apart and signals travel at 3 × 10⁸ m/s. With T<sub>B</sub> = R × T<sub>p</sub>, what backoff times are possible when K = 2?</p>",
+   "why": "T<sub>p</sub> = 600,000 / (3 × 10⁸) = 2 ms. For K = 2, R is from 0 to 2<sup>2</sup> − 1 = 3, so T<sub>B</sub> = 0, 2, 4 or 6 ms.",
+   "o": [
+    "0 or 2 ms",
+    "0, 1, 2 or 3 ms",
+    "0, 2, 4 or 6 ms",
+    "2, 4, 6 or 8 ms"
+   ],
+   "miss": {
+    "0": {
+     "why": "Those are the choices for K = 1.",
+     "tag": "backoff-range"
+    },
+    "1": {
+     "why": "Those are the values of R. Each is multiplied by T<sub>p</sub> = 2 ms.",
+     "tag": "backoff-unit"
+    },
+    "3": {
+     "why": "R starts at 0 and ends at 2<sup>K</sup> − 1 = 3.",
+     "tag": "backoff-range"
+    }
+   }
+  },
+  "34": {
+   "prompt": "<p>In an ALOHA network with T<sub>p</sub> = 2 ms and T<sub>B</sub> = R × T<sub>p</sub>, what is the largest possible backoff time when K = 3?</p>",
+   "why": "R goes up to 2<sup>3</sup> − 1 = 7, so the longest T<sub>B</sub> is 7 × 2 ms = 14 ms.",
+   "o": [
+    "6 ms",
+    "14 ms",
+    "8 ms",
+    "16 ms"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is the longest for K = 2.",
+     "tag": "backoff-range"
+    },
+    "2": {
+     "why": "8 is the number of choices. The largest R is 7, and it is multiplied by 2 ms.",
+     "tag": "backoff-unit"
+    },
+    "3": {
+     "why": "The largest R is 2<sup>3</sup> − 1 = 7, not 8.",
+     "tag": "backoff-minus-one"
+    }
+   }
+  },
+  "35": {
+   "prompt": "<p>With T<sub>p</sub> = 2 ms, K = 2 and T<sub>B</sub> = R × T<sub>p</sub>, each R of 0, 1, 2, 3 is equally likely. What is the average backoff time?</p>",
+   "why": "Average R = (0 + 1 + 2 + 3) / 4 = 1.5, so the average T<sub>B</sub> = 1.5 × 2 ms = 3 ms.",
+   "o": [
+    "1.5 ms",
+    "4 ms",
+    "6 ms",
+    "3 ms"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is the average of R. Multiply by 2 ms.",
+     "tag": "backoff-unit"
+    },
+    "1": {
+     "why": "The average of 0, 1, 2, 3 is 1.5, not 2.",
+     "tag": "backoff-average"
+    },
+    "2": {
+     "why": "That is the longest wait.",
+     "tag": "backoff-average"
+    }
+   }
+  },
+  "36": {
+   "prompt": "<p>A pure ALOHA station uses binary exponential backoff. How many different values of R are possible at K = 4?</p>",
+   "why": "R is from 0 to 2<sup>4</sup> − 1 = 15, which is 16 values.",
+   "o": [
+    "4",
+    "16",
+    "8",
+    "15"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is K itself.",
+     "tag": "backoff-range"
+    },
+    "2": {
+     "why": "That is the number for K = 3.",
+     "tag": "backoff-range"
+    },
+    "3": {
+     "why": "15 is the largest R. With 0 there are 16 values.",
+     "tag": "backoff-minus-one"
+    }
+   }
+  },
+  "37": {
+   "prompt": "<p>In pure ALOHA, how long is the time-out period that a station waits for an acknowledgment?</p>",
+   "why": "The frame needs up to T<sub>p</sub> to reach the farthest station, and the ACK needs up to T<sub>p</sub> to come back.",
+   "o": [
+    "T<sub>p</sub>",
+    "2 × T<sub>p</sub> (the maximum round-trip propagation time)",
+    "T<sub>fr</sub>",
+    "2 × T<sub>fr</sub>"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is only the way to the receiver. The ACK has to come back.",
+     "tag": "round-trip-or-one-way"
+    },
+    "2": {
+     "why": "The wait is for the trip there and back, not for the length of a frame.",
+     "tag": "timeout-vs-vulnerable"
+    },
+    "3": {
+     "why": "That is the vulnerable time.",
+     "tag": "timeout-vs-vulnerable"
+    }
+   }
+  },
+  "38": {
+   "prompt": "<p>A pure ALOHA station waits a time-out of 2 × T<sub>p</sub> and then a backoff T<sub>B</sub> = R × T<sub>p</sub>, with T<sub>p</sub> = 2 ms and R = 1. How long after the end of its frame does it resend?</p>",
+   "why": "Time-out = 2 × 2 = 4 ms, backoff = 1 × 2 = 2 ms, total = 6 ms.",
+   "o": [
+    "2 ms",
+    "4 ms",
+    "8 ms",
+    "6 ms"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is the backoff alone.",
+     "tag": "timeout-plus-backoff"
+    },
+    "1": {
+     "why": "That is the time-out alone.",
+     "tag": "timeout-plus-backoff"
+    },
+    "2": {
+     "why": "The backoff is R × T<sub>p</sub> = 2 ms, not 4.",
+     "tag": "backoff-unit"
+    }
+   }
+  },
+  "39": {
+   "prompt": "<p>A pure ALOHA frame arrives correctly, but its acknowledgment is lost. What does the sender do?</p>",
+   "why": "The sender cannot tell a lost ACK from a lost frame. No ACK within the time-out means it backs off and resends (the receiver gets a duplicate).",
+   "o": [
+    "Resends the frame after the time-out and backoff",
+    "Assumes success and sends nothing",
+    "Asks the receiver for a new ACK",
+    "Stops sending forever"
+   ],
+   "miss": {
+    "1": {
+     "why": "Without an ACK it cannot know that the frame arrived.",
+     "tag": "lost-ack"
+    },
+    "2": {
+     "why": "It has no such message. Silence is all it gets.",
+     "tag": "lost-ack"
+    },
+    "3": {
+     "why": "It tries again, up to 15 times.",
+     "tag": "lost-ack"
+    }
+   }
+  },
+  "40": {
+   "prompt": "<p>In ALOHA, K<sub>max</sub> is usually 15. What does this mean?</p>",
+   "why": "K counts the attempts. When K passes K<sub>max</sub> the station aborts and tries again later.",
+   "o": [
+    "At most 15 stations may share the channel",
+    "A station gives up after 15 failed attempts",
+    "The backoff time is fixed at 15 ms",
+    "R is always chosen from 0 to 15"
+   ],
+   "miss": {
+    "0": {
+     "why": "K counts attempts, not stations.",
+     "tag": "k-meaning"
+    },
+    "2": {
+     "why": "The backoff is random and grows with K.",
+     "tag": "k-meaning"
+    },
+    "3": {
+     "why": "The range of R changes with K: 0 to 2<sup>K</sup> − 1.",
+     "tag": "k-meaning"
+    }
+   }
+  },
+  "41": {
+   "prompt": "<p>Three stations A, B and C share a slotted ALOHA network and send in a slot with probabilities 0.2, 0.3 and 0.4. What is the throughput of station B?</p>",
+   "why": "B succeeds when B sends and A and C do not: 0.3 × (1 − 0.2) × (1 − 0.4) = 0.3 × 0.8 × 0.6 = 0.144.",
+   "o": [
+    "0.300",
+    "0.084",
+    "0.224",
+    "0.144"
+   ],
+   "keyWhy": "One sends, the others are silent: the idea behind a group of questions here",
+   "miss": {
+    "0": {
+     "why": "That is the chance that B sends. A and C must also be silent.",
+     "tag": "few-others"
+    },
+    "1": {
+     "why": "That is station A.",
+     "tag": "few-others"
+    },
+    "2": {
+     "why": "That is station C.",
+     "tag": "few-others"
+    }
+   }
+  },
+  "42": {
+   "prompt": "<p>Three stations share a slotted ALOHA network and send in a slot with probabilities p<sub>A</sub> = 0.2, p<sub>B</sub> = 0.3 and p<sub>C</sub> = 0.4. What is the throughput of the whole network?</p>",
+   "why": "Add each station's success: A 0.2 × 0.7 × 0.6 = 0.084, B 0.144, C 0.4 × 0.8 × 0.7 = 0.224. Total = 0.452.",
+   "o": [
+    "0.900",
+    "0.452",
+    "0.224",
+    "0.024"
+   ],
+   "miss": {
+    "0": {
+     "why": "That adds the sending chances, collisions included.",
+     "tag": "few-others"
+    },
+    "2": {
+     "why": "That is station C alone.",
+     "tag": "few-others"
+    },
+    "3": {
+     "why": "That multiplies the three: all send at once, a collision.",
+     "tag": "few-others"
+    }
+   }
+  },
+  "43": {
+   "prompt": "<p>Three stations share a slotted ALOHA network and send in a slot with probabilities p<sub>A</sub> = 0.2, p<sub>B</sub> = 0.3 and p<sub>C</sub> = 0.4. What is the probability that station A succeeds for the first time in the second slot?</p>",
+   "why": "A succeeds in a slot with p = 0.2 × 0.7 × 0.6 = 0.084. It must fail in slot 1 and succeed in slot 2: (1 − 0.084) × 0.084 = 0.077.",
+   "o": [
+    "0.077",
+    "0.084",
+    "0.168",
+    "0.160"
+   ],
+   "miss": {
+    "1": {
+     "why": "That is success in one given slot. Slot 1 must also fail.",
+     "tag": "first-success"
+    },
+    "2": {
+     "why": "That adds two slots.",
+     "tag": "first-success"
+    },
+    "3": {
+     "why": "That uses 0.2 instead of 0.084. A also needs B and C to be silent.",
+     "tag": "few-others"
+    }
+   }
+  },
+  "44": {
+   "prompt": "<p>A slotted ALOHA network works at its maximum throughput (G = 1). The chance of x frames in a slot is e<sup>−G</sup> G<sup>x</sup> / x!. What is the probability that a slot is empty?</p>",
+   "why": "For x = 0 the formula gives e<sup>−G</sup> = e<sup>−1</sup> = 0.368.",
+   "o": [
+    "0.184",
+    "0.500",
+    "0.368",
+    "0.632"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is the best throughput of pure ALOHA.",
+     "tag": "empty-slot"
+    },
+    "1": {
+     "why": "Empty and used slots are not equally likely.",
+     "tag": "empty-slot"
+    },
+    "3": {
+     "why": "That is the chance that a slot is <b>not</b> empty.",
+     "tag": "empty-slot"
+    }
+   }
+  },
+  "45": {
+   "prompt": "<p>With an average of λ frames in some stretch of time, the chance of exactly x frames is e<sup>−λ</sup> λ<sup>x</sup> / x!. In pure ALOHA with load G, what is the chance of x frames during the <b>vulnerable time</b>?</p>",
+   "why": "The vulnerable time is two frame times, so the average number of frames in it is λ = 2G. Put 2G in both places.",
+   "o": [
+    "e<sup>−G</sup> G<sup>x</sup> / x!",
+    "e<sup>−G</sup> (2G)<sup>x</sup> / x!",
+    "e<sup>−2G</sup> (2G)<sup>x</sup> / x!",
+    "e<sup>−2G</sup> G<sup>x</sup> / x!"
+   ],
+   "miss": {
+    "0": {
+     "why": "That counts one frame time. The vulnerable time of pure ALOHA is two.",
+     "tag": "pure-vs-slotted"
+    },
+    "1": {
+     "why": "The average in two frame times is 2G in both places.",
+     "tag": "poisson-mean"
+    },
+    "3": {
+     "why": "The average in two frame times is 2G in both places.",
+     "tag": "poisson-mean"
+    }
+   }
+  },
+  "46": {
+   "prompt": "<p>A slotted ALOHA network has N stations, and each has a frame to send in a slot with probability p. What is the probability that a given station sends successfully?</p>",
+   "why": "The station sends (p), and each of the other N − 1 stations stays silent (1 − p each).",
+   "o": [
+    "p(1 − p)<sup>2(N−1)</sup>",
+    "p(1 − p)<sup>N−1</sup>",
+    "(1 − p)<sup>N</sup>",
+    "N p(1 − p)"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is pure ALOHA: the others must be silent for two frame times.",
+     "tag": "pure-vs-slotted"
+    },
+    "2": {
+     "why": "That is the chance that nobody sends.",
+     "tag": "few-others"
+    },
+    "3": {
+     "why": "Every one of the N − 1 others must be silent, not just one.",
+     "tag": "few-others"
+    }
+   }
+  },
+  "47": {
+   "prompt": "<p>What is the main principle of CSMA?</p>",
+   "why": "CSMA = carrier sense multiple access: “listen before talk”.",
+   "o": [
+    "Transmit, then wait for an acknowledgment",
+    "Wait for a token before sending",
+    "Sense the medium before transmitting",
+    "Send only in an assigned slot"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is ALOHA.",
+     "tag": "family-mix"
+    },
+    "1": {
+     "why": "That is token passing.",
+     "tag": "family-mix"
+    },
+    "3": {
+     "why": "That is TDMA.",
+     "tag": "family-mix"
+    }
+   }
+  },
+  "48": {
+   "prompt": "<p>Why can CSMA reduce collisions but not remove them?</p>",
+   "why": "A frame takes time to travel. During that time a distant station still senses an idle line and may start sending.",
+   "o": [
+    "Because stations never listen while they send",
+    "Because frames have different sizes",
+    "Because the backoff time is too long",
+    "Because of propagation delay, a station may sense idle before another station's bits arrive"
+   ],
+   "miss": {
+    "0": {
+     "why": "Listening before sending is the idea of CSMA. The problem is what has not arrived yet.",
+     "tag": "csma-why-collide"
+    },
+    "1": {
+     "why": "The size does not matter for this.",
+     "tag": "csma-why-collide"
+    },
+    "2": {
+     "why": "The backoff comes after a collision.",
+     "tag": "csma-why-collide"
+    }
+   }
+  },
+  "49": {
+   "prompt": "<p>In the figure, stations A to D share one cable and time runs down. B starts sending at t1. Why does C also start sending at t2?</p>",
+   "why": "t2 comes before the point where B's first bit reaches C. At t2, C hears nothing, so it sends, and the two frames collide.",
+   "o": [
+    "B's first bit has not reached C yet, so C senses the channel idle",
+    "C has a higher priority than B",
+    "C ignores the channel state in CSMA",
+    "B's frame has already ended"
+   ],
+   "figjs": "{sys:'net-time',type:'cable',stations:[{n:'A',x:0},{n:'B',x:.27},{n:'C',x:.75},{n:'D',x:1}],tp:1,tmax:2.35,height:360,padL:30,padR:30,tx:[{at:1,t0:.12,t1:1.12,tone:'a',label:'from B',lx:.12},{at:2,t0:.4,t1:1.4,tone:'b',label:'from C',lx:.9}],marks:[{at:1,t:.12,label:'t1',side:'l',dy:-12},{at:2,t:.4,label:'t2',side:'l',dy:-14}]}",
+   "miss": {
+    "1": {
+     "why": "There are no priorities in CSMA.",
+     "tag": "csma-why-collide"
+    },
+    "2": {
+     "why": "C did listen. It heard nothing.",
+     "tag": "sense-is-local"
+    },
+    "3": {
+     "why": "B is still sending. Its signal is just not there yet.",
+     "tag": "sense-is-local"
+    }
+   }
+  },
+  "50": {
+   "prompt": "<p>What is the vulnerable time of CSMA?</p>",
+   "why": "Once the first bit has reached every station (after T<sub>p</sub>), all of them sense busy. Collisions can only start within T<sub>p</sub>.",
+   "o": [
+    "The propagation time T<sub>p</sub>",
+    "The frame transmission time T<sub>fr</sub>",
+    "2 × T<sub>fr</sub>",
+    "T<sub>fr</sub> + T<sub>p</sub>"
+   ],
+   "keyWhy": "One of the three vulnerable times that every comparison question uses",
+   "miss": {
+    "1": {
+     "why": "The length of the frame does not matter once everybody has heard it.",
+     "tag": "vulnerable-csma"
+    },
+    "2": {
+     "why": "That is pure ALOHA.",
+     "tag": "vulnerable-csma"
+    },
+    "3": {
+     "why": "That is how long the medium carries the frame.",
+     "tag": "vulnerable-csma"
+    }
+   }
+  },
+  "51": {
+   "prompt": "<p>A CSMA network has a frame transmission time of 8 ms and a propagation delay of 1 ms. What is the vulnerable time?</p>",
+   "why": "The CSMA vulnerable time is T<sub>p</sub> = 1 ms; the frame length does not matter.",
+   "o": [
+    "7 ms",
+    "1 ms",
+    "8 ms",
+    "9 ms"
+   ],
+   "miss": {
+    "0": {
+     "why": "Nothing is subtracted. Only the propagation delay counts.",
+     "tag": "vulnerable-csma"
+    },
+    "2": {
+     "why": "That is slotted ALOHA.",
+     "tag": "vulnerable-csma"
+    },
+    "3": {
+     "why": "That is how long the medium is in use.",
+     "tag": "vulnerable-csma"
+    }
+   }
+  },
+  "52": {
+   "prompt": "<p>In a broadcast network, the propagation delay is 5 μs and the frame transmission time is 10 μs. How long after the first bit arrives does the last bit arrive?</p>",
+   "why": "Every bit has the same 5-μs delay, so the last bit arrives T<sub>fr</sub> = 10 μs after the first.",
+   "o": [
+    "5 μs",
+    "15 μs",
+    "10 μs",
+    "20 μs"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is when the first bit arrives after it was sent.",
+     "tag": "last-bit"
+    },
+    "1": {
+     "why": "That is counted from the start of sending.",
+     "tag": "last-bit"
+    },
+    "3": {
+     "why": "Every bit has the same delay on the way, so it is not added twice.",
+     "tag": "last-bit"
+    }
+   }
+  },
+  "53": {
+   "prompt": "<p>In a broadcast network the propagation delay is 5 μs and the frame transmission time is 10 μs. For how long does the medium carry some part of the frame?</p>",
+   "why": "From the first bit leaving (0) to the last bit arriving (T<sub>fr</sub> + T<sub>p</sub>): 10 + 5 = 15 μs.",
+   "o": [
+    "5 μs",
+    "10 μs",
+    "15 μs",
+    "20 μs"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is only the way of one bit.",
+     "tag": "last-bit"
+    },
+    "1": {
+     "why": "That is how long the sender is busy.",
+     "tag": "last-bit"
+    },
+    "3": {
+     "why": "The delay counts once: the last bit leaves at 10 and arrives at 15.",
+     "tag": "last-bit"
+    }
+   }
+  },
+  "54": {
+   "prompt": "<p>A signal travels 200 m in a medium with propagation speed 2 × 10⁸ m/s. What is the propagation time?</p>",
+   "why": "T<sub>p</sub> = distance / speed = 200 / (2 × 10⁸) = 10⁻⁶ s = 1 μs.",
+   "o": [
+    "1 ns",
+    "1 μs",
+    "10 μs",
+    "0.1 ms"
+   ],
+   "miss": {
+    "0": {
+     "why": "Check the powers of ten: 200 / (2 × 10⁸) = 10⁻⁶.",
+     "tag": "units"
+    },
+    "2": {
+     "why": "200 / 2 is 100, and 100 / 10⁸ = 10⁻⁶.",
+     "tag": "units"
+    },
+    "3": {
+     "why": "Check the powers of ten.",
+     "tag": "units"
+    }
+   }
+  },
+  "55": {
+   "prompt": "<p>A 100-byte frame is sent on a 1-Mbps channel. What is the transmission time?</p>",
+   "why": "T<sub>fr</sub> = 800 bits / 10⁶ bps = 0.8 ms. (Do not forget 1 byte = 8 bits.)",
+   "o": [
+    "0.8 ms",
+    "0.1 ms",
+    "1 ms",
+    "8 ms"
+   ],
+   "miss": {
+    "1": {
+     "why": "That takes 100 bytes as 100 bits.",
+     "tag": "bits-bytes"
+    },
+    "2": {
+     "why": "100 bytes are 800 bits, not 1000.",
+     "tag": "bits-bytes"
+    },
+    "3": {
+     "why": "800 / 10⁶ is 0.0008 s.",
+     "tag": "units"
+    }
+   }
+  },
+  "56": {
+   "prompt": "<p>The data rate is 100 Mbps and the propagation speed is 2 × 10⁸ m/s. How many bits fit in 1 meter of the medium?</p>",
+   "why": "One bit lasts 10⁻⁸ s and in that time the signal travels 2 m. So 1 m holds 1/2 bit.",
+   "o": [
+    "0.5 bit",
+    "2 bits",
+    "5 bits",
+    "50 bits"
+   ],
+   "miss": {
+    "1": {
+     "why": "That is the length of one bit in meters. One meter holds half a bit.",
+     "tag": "bit-length"
+    },
+    "2": {
+     "why": "Divide the rate by the speed: 10⁸ / (2 × 10⁸).",
+     "tag": "bit-length"
+    },
+    "3": {
+     "why": "Divide the rate by the speed: 10⁸ / (2 × 10⁸).",
+     "tag": "bit-length"
+    }
+   }
+  },
+  "57": {
+   "prompt": "<p>The data rate is 100 Mbps, the link is 200 m long and the propagation speed is 2 × 10⁸ m/s. How many bits are on the medium when it is full?</p>",
+   "why": "T<sub>p</sub> = 200 / (2 × 10⁸) = 1 μs. Bits on the line = 10⁸ × 10⁻⁶ = 100 bits (= 200 m × 0.5 bit/m).",
+   "o": [
+    "50 bits",
+    "200 bits",
+    "100 bits",
+    "1000 bits"
+   ],
+   "miss": {
+    "0": {
+     "why": "T<sub>p</sub> is 1 μs, and 100 bits leave in each microsecond.",
+     "tag": "bit-length"
+    },
+    "1": {
+     "why": "That is the number of meters. Each meter holds half a bit.",
+     "tag": "bit-length"
+    },
+    "3": {
+     "why": "Check the powers of ten: T<sub>p</sub> = 1 μs.",
+     "tag": "units"
+    }
+   }
+  },
+  "58": {
+   "prompt": "<p>A medium holds 100 bits when it is full, and a frame is 1000 bits long. What is a = T<sub>p</sub> / T<sub>fr</sub>?</p>",
+   "why": "T<sub>p</sub> and T<sub>fr</sub> are both proportional to their bit counts at the same rate: a = 100 / 1000 = 0.1.",
+   "o": [
+    "10",
+    "0.01",
+    "0.1",
+    "1"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is upside down.",
+     "tag": "a-ratio"
+    },
+    "1": {
+     "why": "100 / 1000 is 0.1.",
+     "tag": "a-ratio"
+    },
+    "3": {
+     "why": "They would be equal only if the frame just filled the medium.",
+     "tag": "a-ratio"
+    }
+   }
+  },
+  "59": {
+   "prompt": "<p>In the 1-persistent method, what does a station do after it finds the line idle?</p>",
+   "why": "1-persistent: sense continuously and send with probability 1 as soon as the line is idle.",
+   "o": [
+    "Sends its frame immediately",
+    "Waits a random time, then senses again",
+    "Sends with probability p",
+    "Waits for one time slot, then sends"
+   ],
+   "miss": {
+    "1": {
+     "why": "That is nonpersistent, and only when the line is busy.",
+     "tag": "persistence-mix"
+    },
+    "2": {
+     "why": "That is p-persistent.",
+     "tag": "persistence-mix"
+    },
+    "3": {
+     "why": "That is p-persistent when the draw says wait.",
+     "tag": "persistence-mix"
+    }
+   }
+  },
+  "60": {
+   "prompt": "<p>In the nonpersistent method, what does a station do if it finds the line busy?</p>",
+   "why": "Nonpersistent stations do not keep sensing; the random wait spreads them out and lowers collisions.",
+   "o": [
+    "Keeps sensing and sends as soon as it is idle",
+    "Waits a random time, then senses the line again",
+    "Sends anyway with probability p",
+    "Sends a jamming signal"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is 1-persistent.",
+     "tag": "persistence-mix"
+    },
+    "2": {
+     "why": "Sending with probability p belongs to p-persistent, and only on an idle line.",
+     "tag": "persistence-mix"
+    },
+    "3": {
+     "why": "A jam is sent after a collision in CSMA/CD.",
+     "tag": "persistence-mix"
+    }
+   }
+  },
+  "61": {
+   "prompt": "<p>Which persistence method has the highest chance of collision?</p>",
+   "why": "With 1-persistent, every waiting station sends the moment the line goes idle, so two waiting stations almost surely collide.",
+   "o": [
+    "Nonpersistent",
+    "p-persistent with p = 0.1",
+    "1-persistent",
+    "p-persistent with p = 0.3"
+   ],
+   "miss": {
+    "0": {
+     "why": "Random waits spread the stations out.",
+     "tag": "persistence-mix"
+    },
+    "1": {
+     "why": "With p = 0.1 two waiting stations seldom send in the same slot.",
+     "tag": "persistence-mix"
+    },
+    "3": {
+     "why": "Higher than with 0.1, but still far below \"always\".",
+     "tag": "persistence-mix"
+    }
+   }
+  },
+  "62": {
+   "prompt": "<p>A p-persistent station with p = 0.3 finds the line idle. What is the probability that it defers to the next slot?</p>",
+   "why": "It sends with probability p = 0.3 and waits for the next slot with probability q = 1 − p = 0.7.",
+   "o": [
+    "0.3",
+    "0.7",
+    "0.09",
+    "1.0"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is the probability that it sends.",
+     "tag": "p-or-q"
+    },
+    "2": {
+     "why": "That is 0.3 × 0.3.",
+     "tag": "p-or-q"
+    },
+    "3": {
+     "why": "It sends in 3 of 10 cases.",
+     "tag": "p-or-q"
+    }
+   }
+  },
+  "63": {
+   "prompt": "<p>When is the p-persistent method used?</p>",
+   "why": "p-persistent works slot by slot; each slot must be ≥ T<sub>p</sub> so a station's decision is heard by all before the next slot.",
+   "o": [
+    "When the channel has time slots at least as long as the maximum propagation time",
+    "Only on point-to-point links",
+    "When stations cannot sense the channel",
+    "Only in token-passing rings"
+   ],
+   "miss": {
+    "1": {
+     "why": "A point-to-point link needs no such rule.",
+     "tag": "mac-when"
+    },
+    "2": {
+     "why": "It must sense the channel in every slot.",
+     "tag": "persistence-mix"
+    },
+    "3": {
+     "why": "A ring uses its token.",
+     "tag": "family-mix"
+    }
+   }
+  },
+  "64": {
+   "prompt": "<p>A p-persistent station defers to the next slot and then finds the line busy. What does it do?</p>",
+   "why": "Busy in the next slot means that somebody else was faster. The station behaves as if it had collided and uses the backoff procedure.",
+   "o": [
+    "Sends at once with probability 1",
+    "Waits for the line to be idle and sends with probability 1",
+    "Drops the frame",
+    "Acts as though a collision occurred and uses the backoff procedure"
+   ],
+   "miss": {
+    "0": {
+     "why": "Somebody else is sending. That would be a certain collision.",
+     "tag": "persistence-mix"
+    },
+    "1": {
+     "why": "That is 1-persistent.",
+     "tag": "persistence-mix"
+    },
+    "2": {
+     "why": "It keeps the frame and tries later.",
+     "tag": "persistence-mix"
+    }
+   }
+  },
+  "65": {
+   "prompt": "<p>Which persistence method was used by traditional 10-Mbps Ethernet?</p>",
+   "why": "Standard Ethernet uses 1-persistent CSMA/CD.",
+   "o": [
+    "Nonpersistent",
+    "p-persistent",
+    "1-persistent",
+    "Token passing"
+   ],
+   "miss": {
+    "0": {
+     "why": "It wastes less on collisions, but Ethernet chose the one that sends at once.",
+     "tag": "persistence-mix"
+    },
+    "1": {
+     "why": "Ethernet has no slots for a p.",
+     "tag": "persistence-mix"
+    },
+    "3": {
+     "why": "That was Token Ring.",
+     "tag": "family-mix"
+    }
+   }
+  },
+  "66": {
+   "prompt": "<p>A station follows this procedure. Which persistence method is it?</p><p>1. Is the channel busy?<br>2. If yes: wait a random time, then go to 1.<br>3. If no: send the frame.</p>",
+   "why": "If the channel is busy, the station waits a random time and then senses again; if idle, it sends at once. That is nonpersistent (1-persistent would keep sensing).",
+   "o": [
+    "1-persistent",
+    "p-persistent",
+    "Nonpersistent",
+    "Pure ALOHA"
+   ],
+   "miss": {
+    "0": {
+     "why": "A 1-persistent station would go on listening instead of waiting a random time.",
+     "tag": "persistence-mix"
+    },
+    "1": {
+     "why": "There is no random number to compare with p.",
+     "tag": "persistence-mix"
+    },
+    "3": {
+     "why": "ALOHA does not check the channel at all.",
+     "tag": "persistence-mix"
+    }
+   }
+  },
+  "67": {
+   "prompt": "<p>Which method can reach a throughput of up to about 90% when G is between 3 and 8?</p>",
+   "why": "1-persistent CSMA/CD reaches about 50% (G = 1), nonpersistent up to 90% for G from 3 to 8. ALOHA reaches 36.8% at most.",
+   "o": [
+    "1-persistent CSMA/CD",
+    "Nonpersistent CSMA/CD",
+    "Slotted ALOHA",
+    "Pure ALOHA"
+   ],
+   "miss": {
+    "0": {
+     "why": "That one reaches about 50%, at G = 1.",
+     "tag": "cd-throughput"
+    },
+    "2": {
+     "why": "At most 36.8%.",
+     "tag": "cd-throughput"
+    },
+    "3": {
+     "why": "At most 18.4%.",
+     "tag": "cd-throughput"
+    }
+   }
+  },
+  "68": {
+   "prompt": "<p>A node uses CSMA without collision detection. Two nodes start sending at the same time. When does the sending node learn of the collision from the CSMA procedure itself?</p>",
+   "why": "Plain CSMA only senses before sending. The collision is found only later, by a missing acknowledgment, not by CSMA.",
+   "o": [
+    "Immediately",
+    "Never; plain CSMA does not detect collisions",
+    "After one propagation delay",
+    "After one frame time"
+   ],
+   "miss": {
+    "0": {
+     "why": "It does not listen while it sends.",
+     "tag": "csma-vs-cd"
+    },
+    "2": {
+     "why": "The signal arrives then, but a plain CSMA station is not listening.",
+     "tag": "csma-vs-cd"
+    },
+    "3": {
+     "why": "It stops listening after it started. Only a missing ACK tells it later.",
+     "tag": "csma-vs-cd"
+    }
+   }
+  },
+  "69": {
+   "prompt": "<p>A CSMA/CD network runs at 10 Mbps, and the maximum propagation time is 25.6 μs. What is the minimum frame size?</p>",
+   "why": "T<sub>fr</sub> ≥ 2 × T<sub>p</sub> = 51.2 μs. At 10 Mbps that is 10 × 51.2 = 512 bits = 64 bytes.",
+   "o": [
+    "256 bits (32 bytes)",
+    "1024 bits (128 bytes)",
+    "51.2 bits",
+    "512 bits (64 bytes)"
+   ],
+   "keyWhy": "The worked example on the slides and the minimum of real Ethernet",
+   "miss": {
+    "0": {
+     "why": "That covers one way only. The news must also come back.",
+     "tag": "round-trip-or-one-way"
+    },
+    "1": {
+     "why": "That doubles twice.",
+     "tag": "round-trip-or-one-way"
+    },
+    "2": {
+     "why": "51.2 is the time in μs. At 10 Mbps, 10 bits leave in each μs.",
+     "tag": "units"
+    }
+   }
+  },
+  "70": {
+   "prompt": "<p>In a CSMA/CD network, T<sub>p</sub> = 3 μs and T<sub>fr</sub> = 5 μs. Can every collision be detected?</p>",
+   "why": "In the worst case the collision news needs 2 × T<sub>p</sub> = 6 μs to return. The sender stops after 5 μs, so it may miss it.",
+   "o": [
+    "Yes, because T<sub>fr</sub> is larger than T<sub>p</sub>",
+    "No, because T<sub>fr</sub> must be at least 2 × T<sub>p</sub> = 6 μs",
+    "Yes, because the jamming signal covers the gap",
+    "No, because T<sub>fr</sub> must be at least 4 × T<sub>p</sub>"
+   ],
+   "miss": {
+    "0": {
+     "why": "It must be larger than the way there <b>and back</b>.",
+     "tag": "round-trip-or-one-way"
+    },
+    "2": {
+     "why": "The jam is sent only after a collision was noticed.",
+     "tag": "jam-purpose"
+    },
+    "3": {
+     "why": "Twice is enough: there and back.",
+     "tag": "round-trip-or-one-way"
+    }
+   }
+  },
+  "71": {
+   "prompt": "<p>In a 10-Mbps bus CSMA/CD network, a collision can occur as late as 20 μs after the first bit leaves the sender. What is the minimum frame length that still lets the sender detect it?</p>",
+   "why": "The news needs up to another 20 μs to come back, so the sender must still be sending at 40 μs. At 10 Mbps that is 400 bits.",
+   "o": [
+    "200 bits",
+    "20 bits",
+    "800 bits",
+    "400 bits"
+   ],
+   "miss": {
+    "0": {
+     "why": "That covers only the first 20 μs. The news must come back.",
+     "tag": "round-trip-or-one-way"
+    },
+    "1": {
+     "why": "20 is the number of microseconds.",
+     "tag": "units"
+    },
+    "2": {
+     "why": "That doubles twice.",
+     "tag": "round-trip-or-one-way"
+    }
+   }
+  },
+  "72": {
+   "prompt": "<p>Stations A and B are 2000 m apart on a CSMA/CD bus (2 × 10⁸ m/s). A starts at t1. Can B start at t1 + 8 μs?</p>",
+   "why": "T<sub>p</sub> = 2000 / (2 × 10⁸) = 10 μs. At t1 + 8 μs, A's first bit has not reached B, so B senses idle and sends; the frames then collide.",
+   "o": [
+    "No; the channel is already busy at B",
+    "Yes; no collision happens",
+    "Yes; A's signal has not arrived, so B sends and a collision follows",
+    "No; B must wait for a token"
+   ],
+   "keyWhy": "What B hears decides, not what A does: the idea behind all timing questions",
+   "miss": {
+    "0": {
+     "why": "A's signal needs 10 μs to reach B. At 8 μs B hears nothing.",
+     "tag": "sense-is-local"
+    },
+    "1": {
+     "why": "A's signal is already on its way, so the two meet.",
+     "tag": "signals-pass"
+    },
+    "3": {
+     "why": "There is no token here.",
+     "tag": "family-mix"
+    }
+   }
+  },
+  "73": {
+   "prompt": "<p>Stations A and B are 2000 m apart on a CSMA/CD bus (2 × 10⁸ m/s). A starts a long frame at t1. Can B start at t1 + 11 μs?</p>",
+   "why": "T<sub>p</sub> = 10 μs. From t1 + 10 μs on, B hears A's signal, so at t1 + 11 μs it senses busy and does not send.",
+   "o": [
+    "Yes; and a collision follows",
+    "No; A's signal reached B at t1 + 10 μs, so B senses busy",
+    "Yes; and no collision happens",
+    "No; B must wait 2 × T<sub>p</sub> first"
+   ],
+   "miss": {
+    "0": {
+     "why": "From 10 μs on B hears A and waits.",
+     "tag": "sense-is-local"
+    },
+    "2": {
+     "why": "A is still sending. B must wait.",
+     "tag": "sense-is-local"
+    },
+    "3": {
+     "why": "B only has to hear that the channel is free.",
+     "tag": "round-trip-or-one-way"
+    }
+   }
+  },
+  "74": {
+   "prompt": "<p>On a CSMA/CD bus, T<sub>fr</sub> = 40 μs and T<sub>p</sub> = 25 μs. A starts at 0 μs and B starts at 23 μs. Which statement is correct?</p>",
+   "why": "A's first bit reaches B at 25 μs, while B is sending (23–63 μs): B detects. B's first bit reaches A at 23 + 25 = 48 μs, but A finished at 40 μs: A does not detect.",
+   "o": [
+    "The frames collide; both A and B detect it",
+    "The frames collide; A detects it, but B does not",
+    "The frames collide; B detects it, but A does not",
+    "The frames do not collide"
+   ],
+   "keyWhy": "The timing problem worked on the slides",
+   "miss": {
+    "0": {
+     "why": "B's bit reaches A at 48 μs. A had finished at 40.",
+     "tag": "cd-who-detects"
+    },
+    "1": {
+     "why": "It is the other way round. Compare each arrival with the end of the listener.",
+     "tag": "cd-who-detects"
+    },
+    "3": {
+     "why": "B starts at 23, before A's bit arrives at 25.",
+     "tag": "cd-who-detects"
+    }
+   }
+  },
+  "75": {
+   "prompt": "<p>On a 1-persistent CSMA/CD bus, T<sub>p</sub> = 50 μs and T<sub>fr</sub> = 120 μs. A and B collide; then A picks R = 0 and B picks R = 1 (T<sub>B</sub> = R × T<sub>fr</sub>). Do the frames collide again?</p>",
+   "why": "A resends at once (T<sub>B</sub> = 0). B waits 120 μs, but A's signal reaches B after only 50 μs. When B is ready the line is busy, so B (1-persistent) waits until A's frame has passed.",
+   "o": [
+    "Yes; both resend at the same moment",
+    "Yes; R = 0 always causes another collision",
+    "No; when B is ready to resend, it senses A's frame and waits",
+    "No; B gives up after one try"
+   ],
+   "miss": {
+    "0": {
+     "why": "A starts 120 μs earlier than B would.",
+     "tag": "backoff-then-sense"
+    },
+    "1": {
+     "why": "Two stations with R = 0 would collide. B has R = 1.",
+     "tag": "backoff-then-sense"
+    },
+    "3": {
+     "why": "B tries again, up to 15 times.",
+     "tag": "k-meaning"
+    }
+   }
+  },
+  "76": {
+   "prompt": "<p>A 10-Mbps CSMA/CD network needs a minimum frame of 512 bits. If the network size stays the same and the rate rises to 1 Gbps, what is the minimum frame size?</p>",
+   "why": "2 × T<sub>p</sub> is unchanged, and minimum frame = rate × 2 × T<sub>p</sub>. The rate is 100 times higher, so 512 × 100 = 51,200 bits.",
+   "o": [
+    "51,200 bits",
+    "512 bits",
+    "5120 bits",
+    "512,000 bits"
+   ],
+   "miss": {
+    "1": {
+     "why": "The trip takes as long as before, but more bits leave in that time.",
+     "tag": "min-frame-rate"
+    },
+    "2": {
+     "why": "That is for 100 Mbps.",
+     "tag": "min-frame-rate"
+    },
+    "3": {
+     "why": "That is for 10 Gbps.",
+     "tag": "min-frame-rate"
+    }
+   }
+  },
+  "77": {
+   "prompt": "<p>A CSMA/CD network runs at 100 Mbps over a 2-km cable (2 × 10⁸ m/s). What is the minimum frame size?</p>",
+   "why": "T<sub>p</sub> = 2000 / (2 × 10⁸) = 10 μs, and 2 × T<sub>p</sub> = 20 μs. At 100 Mbps that is 100 × 20 = 2000 bits.",
+   "o": [
+    "1000 bits",
+    "2000 bits",
+    "2048 bits",
+    "4000 bits"
+   ],
+   "miss": {
+    "0": {
+     "why": "That covers one way only.",
+     "tag": "round-trip-or-one-way"
+    },
+    "2": {
+     "why": "Nothing is rounded to a power of 2.",
+     "tag": "min-frame-rounding"
+    },
+    "3": {
+     "why": "That doubles twice.",
+     "tag": "round-trip-or-one-way"
+    }
+   }
+  },
+  "78": {
+   "prompt": "<p>A CSMA/CD network runs at 100 Mbps with a maximum cable length of 240 m (2 × 10⁸ m/s). What is the minimum frame size?</p>",
+   "why": "T<sub>p</sub> = 240 / (2 × 10⁸) = 1.2 μs; 2 × T<sub>p</sub> = 2.4 μs; 10⁸ × 2.4 × 10⁻⁶ = 240 bits = 30 bytes.",
+   "o": [
+    "30 bytes",
+    "300 bytes",
+    "60 bytes",
+    "15 bytes"
+   ],
+   "miss": {
+    "1": {
+     "why": "Check the decimal point: 240 bits are 30 bytes.",
+     "tag": "units"
+    },
+    "2": {
+     "why": "That doubles twice.",
+     "tag": "round-trip-or-one-way"
+    },
+    "3": {
+     "why": "That covers one way only.",
+     "tag": "round-trip-or-one-way"
+    }
+   }
+  },
+  "79": {
+   "prompt": "<p>A CSMA/CD network runs at 100 Mbps with a maximum propagation delay of 10 μs. What is the minimum frame size?</p>",
+   "why": "2 × T<sub>p</sub> = 20 μs; 10⁸ × 20 × 10⁻⁶ = 2000 bits = 250 bytes.",
+   "o": [
+    "125 bytes",
+    "256 bytes",
+    "250 bytes",
+    "500 bytes"
+   ],
+   "miss": {
+    "0": {
+     "why": "That covers one way only.",
+     "tag": "round-trip-or-one-way"
+    },
+    "1": {
+     "why": "Nothing is rounded to a power of 2.",
+     "tag": "min-frame-rounding"
+    },
+    "3": {
+     "why": "That doubles twice.",
+     "tag": "round-trip-or-one-way"
+    }
+   }
+  },
+  "80": {
+   "prompt": "<p>A 10-Mbps CSMA/CD network uses a minimum frame of 64 bytes (2 × 10⁸ m/s). What is the maximum cable length?</p>",
+   "why": "T<sub>fr</sub> = 512 bits / 10⁷ = 51.2 μs = 2 × T<sub>p</sub>, so T<sub>p</sub> = 25.6 μs. Length = 2 × 10⁸ × 25.6 × 10⁻⁶ = 5120 m. (Real Ethernet allows much less because of repeater and other delays.)",
+   "o": [
+    "5120 m",
+    "2560 m",
+    "10,240 m",
+    "1280 m"
+   ],
+   "miss": {
+    "1": {
+     "why": "That halves twice.",
+     "tag": "round-trip-or-one-way"
+    },
+    "2": {
+     "why": "That is the whole trip there and back. The cable is half of it.",
+     "tag": "round-trip-or-one-way"
+    },
+    "3": {
+     "why": "Divide by 2 only once.",
+     "tag": "round-trip-or-one-way"
+    }
+   }
+  },
+  "81": {
+   "prompt": "<p>Two stations on a 1-Gbps CSMA/CD network are 500 m apart (2 × 10⁸ m/s). Is a 500-byte minimum frame enough to detect collisions?</p>",
+   "why": "T<sub>p</sub> = 500 / (2 × 10⁸) = 2.5 μs; 2 × T<sub>p</sub> = 5 μs; 10⁹ × 5 × 10⁻⁶ = 5000 bits = 625 bytes &gt; 500 bytes.",
+   "o": [
+    "Yes, 500 bytes is more than enough",
+    "Yes, exactly 500 bytes are needed",
+    "No, at least 5000 bytes are needed",
+    "No, at least 625 bytes are needed"
+   ],
+   "miss": {
+    "0": {
+     "why": "Compare with rate × 2 × T<sub>p</sub> = 5000 bits.",
+     "tag": "round-trip-or-one-way"
+    },
+    "1": {
+     "why": "500 is the length of the cable in meters.",
+     "tag": "units"
+    },
+    "2": {
+     "why": "5000 is the number of bits.",
+     "tag": "bits-bytes"
+    }
+   }
+  },
+  "82": {
+   "prompt": "<p>A station on a 1-Gbps CSMA/CD network detects a collision 2 μs after it starts sending. How many bytes has it sent?</p>",
+   "why": "10⁹ bps × 2 × 10⁻⁶ s = 2000 bits = 250 bytes.",
+   "o": [
+    "200 bytes",
+    "2000 bytes",
+    "250 bytes",
+    "500 bytes"
+   ],
+   "miss": {
+    "0": {
+     "why": "2 μs × 1000 bits per μs = 2000 bits. Divide by 8.",
+     "tag": "bits-bytes"
+    },
+    "1": {
+     "why": "That is the number of bits.",
+     "tag": "bits-bytes"
+    },
+    "3": {
+     "why": "It has sent for 2 μs, not 4.",
+     "tag": "round-trip-or-one-way"
+    }
+   }
+  },
+  "83": {
+   "prompt": "<p>A 1500-byte frame is sent on a 10-Mbps CSMA/CD network with a propagation delay of 5 μs. What is the total time (transmission + propagation)?</p>",
+   "why": "T<sub>fr</sub> = 12,000 bits / 10⁷ = 1.2 ms. Total = 1.2 ms + 0.005 ms = 1.205 ms.",
+   "o": [
+    "1.2 ms",
+    "1.25 ms",
+    "1.205 ms",
+    "1.5 ms"
+   ],
+   "miss": {
+    "0": {
+     "why": "That leaves out the propagation delay.",
+     "tag": "forgot-delay"
+    },
+    "1": {
+     "why": "5 μs are 0.005 ms.",
+     "tag": "units"
+    },
+    "3": {
+     "why": "1500 bytes are 12,000 bits, so T<sub>fr</sub> = 1.2 ms.",
+     "tag": "bits-bytes"
+    }
+   }
+  },
+  "84": {
+   "prompt": "<p>A 1500-byte packet is sent at 1 Gbps over 2 km (2.5 × 10⁸ m/s). What are the transmission time and the propagation time?</p>",
+   "why": "T<sub>fr</sub> = 12,000 / 10⁹ = 12 μs. T<sub>p</sub> = 2000 / (2.5 × 10⁸) = 8 μs.",
+   "o": [
+    "12 μs and 4 μs",
+    "12 μs and 8 μs",
+    "15 μs and 8 μs",
+    "12 ms and 8 ms"
+   ],
+   "miss": {
+    "0": {
+     "why": "2000 / (2.5 × 10⁸) is 8 μs.",
+     "tag": "units"
+    },
+    "2": {
+     "why": "12,000 bits at 1000 bits per μs take 12 μs.",
+     "tag": "bits-bytes"
+    },
+    "3": {
+     "why": "The unit is μs.",
+     "tag": "units"
+    }
+   }
+  },
+  "85": {
+   "prompt": "<p>In the figure, A and C share a CSMA/CD cable, 10 μs apart, and time runs down. A starts at 0 μs and C starts at 4 μs. How long does C send before it detects the collision and stops?</p>",
+   "why": "A's first bit reaches C at 0 + 10 = 10 μs. C started at 4 μs, so it sent for 10 − 4 = 6 μs.",
+   "o": [
+    "4 μs",
+    "10 μs",
+    "14 μs",
+    "6 μs"
+   ],
+   "figjs": "{sys:'net-time',type:'pair',tp:10,tfr:40,b:4,names:['A','C'],height:340,padL:104,padR:104,tmax:26,marks:false}",
+   "miss": {
+    "0": {
+     "why": "That is when C started.",
+     "tag": "cd-whose-time"
+    },
+    "1": {
+     "why": "That is the moment it stops. It started at 4.",
+     "tag": "cd-whose-time"
+    },
+    "2": {
+     "why": "That is how long A sends.",
+     "tag": "cd-whose-time"
+    }
+   }
+  },
+  "86": {
+   "prompt": "<p>In the figure, A and C share a CSMA/CD cable, 10 μs apart, and time runs down. A starts at 0 μs and C starts at 4 μs. How long does A send before it detects the collision and stops?</p>",
+   "why": "C's first bit reaches A at 4 + 10 = 14 μs. A started at 0, so it sent for 14 μs.",
+   "o": [
+    "6 μs",
+    "10 μs",
+    "14 μs",
+    "4 μs"
+   ],
+   "figjs": "{sys:'net-time',type:'pair',tp:10,tfr:40,b:4,names:['A','C'],height:340,padL:104,padR:104,tmax:26,marks:false}",
+   "miss": {
+    "0": {
+     "why": "That is how long C sends.",
+     "tag": "cd-whose-time"
+    },
+    "1": {
+     "why": "At 10 μs A's bit reaches C. The news reaches A later.",
+     "tag": "cd-whose-time"
+    },
+    "3": {
+     "why": "That is when C started.",
+     "tag": "cd-whose-time"
+    }
+   }
+  },
+  "87": {
+   "prompt": "<p>A CSMA/CD station has collided for the 4th time (K = 4). From which range is R chosen?</p>",
+   "why": "R is chosen from 0 to 2<sup>K</sup> − 1 = 2<sup>4</sup> − 1 = 15.",
+   "o": [
+    "0 to 3",
+    "0 to 7",
+    "0 to 15",
+    "1 to 16"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is for K = 2.",
+     "tag": "backoff-range"
+    },
+    "1": {
+     "why": "That is for K = 3.",
+     "tag": "backoff-range"
+    },
+    "3": {
+     "why": "R starts at 0.",
+     "tag": "backoff-minus-one"
+    }
+   }
+  },
+  "88": {
+   "prompt": "<p>A CSMA/CD backoff slot is 1 μs. What is the largest possible backoff time after the 5th collision?</p>",
+   "why": "R is at most 2<sup>5</sup> − 1 = 31, so the longest backoff is 31 × 1 μs = 31 μs.",
+   "o": [
+    "31 μs",
+    "5 μs",
+    "16 μs",
+    "32 μs"
+   ],
+   "miss": {
+    "1": {
+     "why": "That takes K as R.",
+     "tag": "k-meaning"
+    },
+    "2": {
+     "why": "That is 2<sup>4</sup>.",
+     "tag": "backoff-range"
+    },
+    "3": {
+     "why": "R ends at 2<sup>5</sup> − 1 = 31.",
+     "tag": "backoff-minus-one"
+    }
+   }
+  },
+  "89": {
+   "prompt": "<p>Why does a CSMA/CD station send a short jamming signal after it detects a collision?</p>",
+   "why": "With the jam every station, also the other sender, notices the collision and drops the damaged frame.",
+   "o": [
+    "To make sure all other stations learn about the collision",
+    "To reserve the channel for its next frame",
+    "To synchronize the stations' clocks",
+    "To tell the receiver the frame size"
+   ],
+   "miss": {
+    "1": {
+     "why": "After a collision nobody has the channel.",
+     "tag": "jam-purpose"
+    },
+    "2": {
+     "why": "It warns the others. It is not a clock.",
+     "tag": "jam-purpose"
+    },
+    "3": {
+     "why": "The frame is lost. Its size does not matter any more.",
+     "tag": "jam-purpose"
+    }
+   }
+  },
+  "90": {
+   "prompt": "<p>The figure shows the energy level on a CSMA/CD channel. E is the level of one signal. Which interval shows a collision?</p>",
+   "why": "Zero energy (P) = idle; normal energy E (Q, S) = one transmission; abnormal energy 2E (R) = two signals at once, a collision.",
+   "o": [
+    "Interval P",
+    "Interval Q",
+    "Interval R",
+    "Interval S"
+   ],
+   "figjs": "{sys:'net-time',type:'energy'}",
+   "miss": {
+    "0": {
+     "why": "Zero energy: nobody is sending.",
+     "tag": "energy"
+    },
+    "1": {
+     "why": "Normal energy: one station is sending.",
+     "tag": "energy"
+    },
+    "3": {
+     "why": "Normal energy: one station is sending.",
+     "tag": "energy"
+    }
+   }
+  },
+  "91": {
+   "prompt": "<p>How is CSMA/CD different from ALOHA when sending a frame?</p>",
+   "why": "ALOHA sends the whole frame and learns of a collision only from a missing ACK. CSMA/CD senses first and keeps monitoring while sending, aborting early.",
+   "o": [
+    "It sends the whole frame and then waits for an acknowledgment",
+    "It transmits and listens at the same time and stops as soon as it detects a collision",
+    "It never needs a backoff",
+    "It sends only at the start of a time slot"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is ALOHA.",
+     "tag": "csma-vs-cd"
+    },
+    "2": {
+     "why": "It backs off after every collision.",
+     "tag": "csma-vs-cd"
+    },
+    "3": {
+     "why": "That is slotted ALOHA.",
+     "tag": "csma-vs-cd"
+    }
+   }
+  },
+  "92": {
+   "prompt": "<p>Why does CSMA/CD need a minimum frame size?</p>",
+   "why": "A station notices a collision only while it is sending. So T<sub>fr</sub> must be at least 2 × T<sub>p</sub>, or the frame is over before the news arrives.",
+   "o": [
+    "To keep the backoff time short",
+    "To raise the data rate",
+    "The sender must still be sending when news of a collision comes back",
+    "To fill the channel with jamming bits"
+   ],
+   "miss": {
+    "0": {
+     "why": "The backoff has nothing to do with the length of a frame.",
+     "tag": "min-frame-why"
+    },
+    "1": {
+     "why": "The rate is fixed by the network.",
+     "tag": "min-frame-why"
+    },
+    "3": {
+     "why": "The jam is a separate signal after a collision.",
+     "tag": "jam-purpose"
+    }
+   }
+  },
+  "93": {
+   "prompt": "<p>Which access method is used in wireless LANs because stations cannot reliably detect collisions?</p>",
+   "why": "A wireless station cannot hear a collision while it is sending (its own signal is too strong), so it avoids collisions (CA) instead of detecting them (CD).",
+   "o": [
+    "CSMA/CD",
+    "Pure ALOHA",
+    "Polling",
+    "CSMA/CA"
+   ],
+   "miss": {
+    "0": {
+     "why": "It needs a station that can hear a collision while sending.",
+     "tag": "cd-vs-ca"
+    },
+    "1": {
+     "why": "It was the first wireless method, but wireless LANs listen first.",
+     "tag": "cd-vs-ca"
+    },
+    "2": {
+     "why": "The stations compete. No primary asks each of them.",
+     "tag": "family-mix"
+    }
+   }
+  },
+  "94": {
+   "prompt": "<p>A reservation system has 8 stations. How many minislots does each reservation frame contain?</p>",
+   "why": "There is one minislot per station, so 8 stations need 8.",
+   "o": [
+    "1",
+    "4",
+    "16",
+    "8"
+   ],
+   "miss": {
+    "0": {
+     "why": "Every station needs its own.",
+     "tag": "minislot"
+    },
+    "1": {
+     "why": "Half of the stations could not reserve.",
+     "tag": "minislot"
+    },
+    "2": {
+     "why": "One per station is enough.",
+     "tag": "minislot"
+    }
+   }
+  },
+  "95": {
+   "prompt": "<p>The reservation frame of one round, with the minislots of stations 1 to 5 in this order, is <b>0 1 1 0 1</b>. Which stations send data in this round?</p>",
+   "why": "A 1 in minislot k means station k has reserved a slot. The frame is 0 1 1 0 1, so stations 2, 3, 5 send.",
+   "o": [
+    "Stations 2, 3 and 5",
+    "Stations 1 and 4",
+    "Stations 2 and 3 only",
+    "All five stations"
+   ],
+   "miss": {
+    "1": {
+     "why": "A 0 means no reservation.",
+     "tag": "minislot"
+    },
+    "2": {
+     "why": "Minislot 5 holds a 1 too.",
+     "tag": "minislot"
+    },
+    "3": {
+     "why": "Two minislots hold a 0.",
+     "tag": "minislot"
+    }
+   }
+  },
+  "96": {
+   "prompt": "<p>Which reservation frame, with the minislots of stations 1 to 5 in this order, lets only stations 2 and 5 send?</p>",
+   "why": "Only minislots 2 and 5 may hold a 1: 0 1 0 0 1.",
+   "o": [
+    "0 1 0 0 1",
+    "1 0 0 1 0",
+    "0 1 1 0 1",
+    "0 0 1 0 1"
+   ],
+   "a": 0,
+   "miss": {
+    "1": {
+     "why": "That reserves for stations 1 and 4.",
+     "tag": "minislot"
+    },
+    "2": {
+     "why": "Station 3 has a 1 as well.",
+     "tag": "minislot"
+    },
+    "3": {
+     "why": "That reserves for stations 3 and 5.",
+     "tag": "minislot"
+    }
+   }
+  },
+  "97": {
+   "prompt": "<p>In polling, the primary has data for a secondary. What does it send first?</p>",
+   "why": "Select (primary → secondary) tells the secondary to get ready to receive. Poll is used when the primary wants to receive.",
+   "o": [
+    "A poll frame",
+    "A token",
+    "A NAK frame",
+    "A select (SEL) frame"
+   ],
+   "miss": {
+    "0": {
+     "why": "A poll asks the secondary for data.",
+     "tag": "poll-select"
+    },
+    "1": {
+     "why": "That is token passing.",
+     "tag": "family-mix"
+    },
+    "2": {
+     "why": "A NAK is the answer \"nothing to send\".",
+     "tag": "poll-select"
+    }
+   }
+  },
+  "98": {
+   "prompt": "<p>In a polling network these frames are exchanged: the primary sends Poll to A, A answers NAK. The primary sends Poll to B, B answers with a data frame, the primary answers ACK. Which statement is correct?</p>",
+   "why": "A answers the poll with NAK (nothing to send). B answers with a data frame, and the primary replies with ACK.",
+   "o": [
+    "A sent data, but it was lost",
+    "B selected the primary to receive data",
+    "The primary sent data to both A and B",
+    "A had nothing to send; B sent one data frame, which the primary acknowledged"
+   ],
+   "miss": {
+    "0": {
+     "why": "NAK means: nothing to send.",
+     "tag": "poll-select"
+    },
+    "1": {
+     "why": "Only the primary selects.",
+     "tag": "poll-select"
+    },
+    "2": {
+     "why": "B sent the data, after it was polled.",
+     "tag": "poll-select"
+    }
+   }
+  },
+  "99": {
+   "prompt": "<p>What is the main drawback of the polling method?</p>",
+   "why": "All traffic goes through the primary, so it is a single point of failure. Polling has no collisions.",
+   "o": [
+    "Collisions happen often",
+    "If the primary station fails, the system goes down",
+    "Every station needs a token",
+    "Stations must sense the channel first"
+   ],
+   "miss": {
+    "0": {
+     "why": "Nobody sends without being asked.",
+     "tag": "collision-why"
+    },
+    "2": {
+     "why": "That is token passing.",
+     "tag": "family-mix"
+    },
+    "3": {
+     "why": "That is CSMA.",
+     "tag": "family-mix"
+    }
+   }
+  },
+  "100": {
+   "prompt": "<p>In token passing, when may a station send data?</p>",
+   "why": "The token is the right to send. A station sends while it holds the token, then passes it to its successor.",
+   "o": [
+    "Whenever it senses the line idle",
+    "Only in its own reserved minislot",
+    "Whenever the primary polls it",
+    "Only while it holds the token"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is CSMA.",
+     "tag": "family-mix"
+    },
+    "1": {
+     "why": "That is reservation.",
+     "tag": "family-mix"
+    },
+    "2": {
+     "why": "That is polling.",
+     "tag": "family-mix"
+    }
+   }
+  },
+  "101": {
+   "prompt": "<p>Which is a job of token management?</p>",
+   "why": "Token management limits holding time, monitors the token, regenerates it if it is lost, and handles priorities.",
+   "o": [
+    "Choosing the backoff number R",
+    "Detecting a lost or destroyed token",
+    "Sending jamming signals",
+    "Assigning frequency bands"
+   ],
+   "miss": {
+    "0": {
+     "why": "That belongs to ALOHA and CSMA/CD.",
+     "tag": "family-mix"
+    },
+    "2": {
+     "why": "That belongs to CSMA/CD.",
+     "tag": "family-mix"
+    },
+    "3": {
+     "why": "That belongs to FDMA.",
+     "tag": "family-mix"
+    }
+   }
+  },
+  "102": {
+   "prompt": "<p>Four stations pass a token. Which wiring is a star ring, in which a broken cable can be bypassed?</p>",
+   "why": "In a star ring the ring runs through a hub, which can go past a failed cable. The others are the physical ring, the dual ring and the bus ring.",
+   "o": [
+    "Each station is wired to the next one, in a circle",
+    "Two circles run in opposite directions through the stations",
+    "All stations are attached to one shared cable",
+    "Each station is wired to a central hub with the ring inside"
+   ],
+   "a": 3,
+   "miss": {
+    "0": {
+     "why": "One broken cable stops this one.",
+     "tag": "ring-shape"
+    },
+    "1": {
+     "why": "It survives with a second ring, not with a box in the middle.",
+     "tag": "ring-shape"
+    },
+    "2": {
+     "why": "Here all stations share one cable and the token carries an address.",
+     "tag": "ring-shape"
+    }
+   }
+  },
+  "103": {
+   "prompt": "<p>What is the main weakness of a physical ring in token passing?</p>",
+   "why": "The token must go round every link. One broken link stops the token, so the ring stops.",
+   "o": [
+    "The token must carry the successor's address",
+    "Stations need two transmitters",
+    "If one link fails, the whole system fails",
+    "A hub is needed"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is the bus ring.",
+     "tag": "ring-shape"
+    },
+    "1": {
+     "why": "That is the price of the dual ring.",
+     "tag": "ring-shape"
+    },
+    "3": {
+     "why": "That is the star ring.",
+     "tag": "ring-shape"
+    }
+   }
+  },
+  "104": {
+   "prompt": "<p>In the dual-ring topology used by FDDI, what is the second ring for?</p>",
+   "why": "The secondary ring is a backup in the opposite direction. On a link failure the rings join to form a temporary single ring.",
+   "o": [
+    "It doubles the data rate all the time",
+    "It runs in the reverse direction and is used only when a link fails",
+    "It carries only the token",
+    "It connects the stations to a hub"
+   ],
+   "miss": {
+    "0": {
+     "why": "It is idle as long as all is well.",
+     "tag": "ring-shape"
+    },
+    "2": {
+     "why": "Token and data run on the first ring.",
+     "tag": "ring-shape"
+    },
+    "3": {
+     "why": "That is the star ring.",
+     "tag": "ring-shape"
+    }
+   }
+  },
+  "105": {
+   "prompt": "<p>In a bus ring (token bus), how does the token reach the right station?</p>",
+   "why": "On a bus every station hears every frame, so the logical ring is made by addressing the token to the next station.",
+   "o": [
+    "The token follows the physical cable order",
+    "The hub forwards it",
+    "The token carries the address of the successor",
+    "Every station keeps the token in turn by time slot"
+   ],
+   "miss": {
+    "0": {
+     "why": "On a shared cable everybody hears the token, so the order of the cable says nothing.",
+     "tag": "ring-shape"
+    },
+    "1": {
+     "why": "That is the star ring.",
+     "tag": "ring-shape"
+    },
+    "3": {
+     "why": "That would be TDMA.",
+     "tag": "family-mix"
+    }
+   }
+  },
+  "106": {
+   "prompt": "<p>A 12-MHz channel is shared by 4 stations using FDMA, with a 0.5-MHz guard band between adjacent bands. What bandwidth does each station get?</p>",
+   "why": "4 bands need 3 guard bands between them: 3 × 0.5 = 1.5 MHz. (12 − 1.5) / 4 = 2.625 MHz.",
+   "o": [
+    "2.625 MHz",
+    "3 MHz",
+    "2.5 MHz",
+    "2.875 MHz"
+   ],
+   "keyWhy": "The take-home problem of the slides; counting the gaps is the trap",
+   "miss": {
+    "1": {
+     "why": "That forgets the guard bands.",
+     "tag": "guard-bands"
+    },
+    "2": {
+     "why": "That counts four guard bands. Four bands have three gaps between them.",
+     "tag": "guard-bands"
+    },
+    "3": {
+     "why": "That takes off only one guard band.",
+     "tag": "guard-bands"
+    }
+   }
+  },
+  "107": {
+   "prompt": "<p>Four stations share an 8-Mbps channel by TDMA with a 20-ms frame. How many bits can each station send per frame?</p>",
+   "why": "Each station gets one slot of 20 / 4 = 5 ms per frame at the full 8 Mbps: 8 × 10⁶ × 0.005 = 40,000 bits.",
+   "o": [
+    "160,000",
+    "20,000",
+    "40,000",
+    "80,000"
+   ],
+   "miss": {
+    "0": {
+     "why": "That is what all four send together in one round.",
+     "tag": "tdma-slot"
+    },
+    "1": {
+     "why": "That uses 2.5 ms. 20 / 4 is 5 ms.",
+     "tag": "tdma-slot"
+    },
+    "3": {
+     "why": "That is two slots.",
+     "tag": "tdma-slot"
+    }
+   }
+  },
+  "108": {
+   "prompt": "<p>CDMA uses a chip rate of 8 Mchips/s and 8-chip codes. What is the maximum data rate per station?</p>",
+   "why": "Each data bit is sent as 8 chips, so 8 × 10⁶ / 8 = 1 × 10⁶ bits per second.",
+   "o": [
+    "1 Mbps",
+    "8 Mbps",
+    "2 Mbps",
+    "64 Mbps"
+   ],
+   "miss": {
+    "1": {
+     "why": "That is the rate of the chips. Each bit needs 8 of them.",
+     "tag": "chip-rate"
+    },
+    "2": {
+     "why": "Divide by the 8 chips of a code, not by 4 stations.",
+     "tag": "chip-rate"
+    },
+    "3": {
+     "why": "Divide, do not multiply.",
+     "tag": "chip-rate"
+    }
+   }
+  },
+  "109": {
+   "prompt": "<p>Four stations use the chips c<sub>1</sub> = [+1 +1 +1 +1], c<sub>2</sub> = [+1 −1 +1 −1], c<sub>3</sub> = [+1 +1 −1 −1], c<sub>4</sub> = [+1 −1 −1 +1]. Station 1 sends 0, stations 2 and 3 send 1, station 4 is silent. What is on the channel?</p>",
+   "why": "Bit 0 is −1, bit 1 is +1, silent is 0. Channel = −c<sub>1</sub> + c<sub>2</sub> + c<sub>3</sub> = [+1 −1 −1 −3], added place by place.",
+   "o": [
+    "[+1 +1 −1 +3]",
+    "[+1 −1 −1 −3]",
+    "[−1 +1 +1 +3]",
+    "[+1 −1 +1 −3]"
+   ],
+   "keyWhy": "Encoding, as worked on the slides: turn bits into +1, −1, 0, multiply, add the columns",
+   "miss": {
+    "0": {
+     "why": "That is the channel when station 1 sends 1, station 2 sends 0 and station 4 sends 1.",
+     "tag": "cdma-bit-sign"
+    },
+    "2": {
+     "why": "Every sign is turned. Bit 1 is +1 and bit 0 is −1.",
+     "tag": "cdma-bit-sign"
+    },
+    "3": {
+     "why": "Add the third column again: −1 + 1 − 1 = −1.",
+     "tag": "cdma-add"
+    }
+   }
+  },
+  "110": {
+   "prompt": "<p>The channel carries [+1 −1 −1 −3]. The four stations use c<sub>1</sub> = [+1 +1 +1 +1], c<sub>2</sub> = [+1 −1 +1 −1], c<sub>3</sub> = [+1 +1 −1 −1], c<sub>4</sub> = [+1 −1 −1 +1]. What does the receiver decode for station 3?</p>",
+   "why": "Multiply by c<sub>3</sub> = [+1 +1 −1 −1] and add: (+1)(+1) + (−1)(+1) + (−1)(−1) + (−3)(−1) = 4. Divide by 4: +1 → bit 1.",
+   "o": [
+    "Bit 1",
+    "Bit 0",
+    "Silent",
+    "It cannot be decoded"
+   ],
+   "miss": {
+    "1": {
+     "why": "The sum is +4, not −4: (−1)(−1) and (−3)(−1) are positive.",
+     "tag": "cdma-sign"
+    },
+    "2": {
+     "why": "A silent station gives the sum 0.",
+     "tag": "cdma-silence"
+    },
+    "3": {
+     "why": "Orthogonal codes let you decode every station.",
+     "tag": "cdma-silence"
+    }
+   }
+  },
+  "111": {
+   "prompt": "<p>Which channelization method lets all stations send at the same time over the whole bandwidth?</p>",
+   "why": "FDMA splits the bandwidth and TDMA splits the time; CDMA separates stations by orthogonal codes, so all share the whole band all the time.",
+   "o": [
+    "FDMA",
+    "CDMA",
+    "TDMA",
+    "Polling"
+   ],
+   "miss": {
+    "0": {
+     "why": "Each station has only its own band.",
+     "tag": "family-mix"
+    },
+    "2": {
+     "why": "Each station waits for its slot.",
+     "tag": "family-mix"
+    },
+    "3": {
+     "why": "Only the polled station sends.",
+     "tag": "family-mix"
+    }
+   }
+  }
+ }
+}

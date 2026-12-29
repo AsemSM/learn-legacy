@@ -1,0 +1,146 @@
+{
+ "chapter": "rev",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 321 · Revision|Fast revision|",
+   "s": 0,
+   "t": "ICS 321 · Revision",
+   "h": "Fast revision",
+   "q": ""
+  },
+  {
+   "id": "four-marks",
+   "fp": "1|Chapter 6|Relationship to tables|",
+   "s": 1,
+   "t": "Chapter 6",
+   "h": "Relationship to tables",
+   "q": ""
+  },
+  {
+   "id": "fk-in-key",
+   "fp": "1|Chapter 6|The foreign key is in the primary key|",
+   "s": 1,
+   "t": "Chapter 6",
+   "h": "The foreign key is in the primary key",
+   "q": ""
+  },
+  {
+   "id": "delete-parent",
+   "fp": "1|Chapter 6|The parent row is deleted|",
+   "s": 1,
+   "t": "Chapter 6",
+   "h": "The parent row is deleted",
+   "q": ""
+  },
+  {
+   "id": "three-questions",
+   "fp": "2|Chapter 7|Normal forms|",
+   "s": 2,
+   "t": "Chapter 7",
+   "h": "Normal forms",
+   "q": ""
+  },
+  {
+   "id": "unique-minimal",
+   "fp": "2|Chapter 7|Words for keys|",
+   "s": 2,
+   "t": "Chapter 7",
+   "h": "Words for keys",
+   "q": ""
+  },
+  {
+   "id": "structures",
+   "fp": "3|Chapter 8|Table structures|",
+   "s": 3,
+   "t": "Chapter 8",
+   "h": "Table structures",
+   "q": ""
+  },
+  {
+   "id": "three-axes",
+   "fp": "3|Chapter 8|Kinds of index|",
+   "s": 3,
+   "t": "Chapter 8",
+   "h": "Kinds of index",
+   "q": ""
+  },
+  {
+   "id": "primary-word",
+   "fp": "3|Chapter 8|SHOW INDEX or EXPLAIN|",
+   "s": 3,
+   "t": "Chapter 8",
+   "h": "SHOW INDEX or EXPLAIN",
+   "q": ""
+  },
+  {
+   "id": "one-timeline",
+   "fp": "4|Chapter 9|Reads, levels and rollback|",
+   "s": 4,
+   "t": "Chapter 9",
+   "h": "Reads, levels and rollback",
+   "q": ""
+  },
+  {
+   "id": "levels-locks",
+   "fp": "4|Chapter 9|Locks, deadlock, snapshots|",
+   "s": 4,
+   "t": "Chapter 9",
+   "h": "Locks, deadlock, snapshots",
+   "q": ""
+  },
+  {
+   "id": "going-back",
+   "fp": "4|Chapter 9|Recovery and SQL|",
+   "s": 4,
+   "t": "Chapter 9",
+   "h": "Recovery and SQL",
+   "q": ""
+  },
+  {
+   "id": "two-meanings",
+   "fp": "5|Traps|Words that look alike|",
+   "s": 5,
+   "t": "Traps",
+   "h": "Words that look alike",
+   "q": ""
+  },
+  {
+   "id": "always-never",
+   "fp": "5|Traps|Always and never|",
+   "s": 5,
+   "t": "Traps",
+   "h": "Always and never",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "5|Finish||",
+   "s": 5,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "one-calculation",
+   "fp": "3|Disk and indexes|Five formulas, or one idea used five times?|",
+   "s": 3,
+   "t": "Disk and indexes",
+   "h": "Five formulas, or one idea used five times?",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "numbers",
+   "fp": "5|Words and numbers|The few numbers worth knowing by heart|",
+   "s": 5,
+   "t": "Words and numbers",
+   "h": "The few numbers worth knowing by heart",
+   "q": "",
+   "retired": "2026-12-24"
+  }
+ ]
+}

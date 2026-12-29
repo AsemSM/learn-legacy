@@ -1,0 +1,475 @@
+{
+ "sec": {
+  "1-9": 1,
+  "10-26": 2
+ },
+ "imp": "15,21,25",
+ "fix": {
+  "1": {
+   "prompt": "<p>A packet from Alice to Bob passes these nodes in order: Alice, R2, R4, R5, R7, Bob. How many separate node-to-node (data-link) connections does it use on its way?</p>",
+   "miss": {
+    "0": {
+     "why": "That counts the routers. Links are the gaps between neighbors.",
+     "tag": "nodes-vs-links"
+    },
+    "1": {
+     "why": "That counts the nodes. Six nodes in a row have five gaps.",
+     "tag": "nodes-vs-links"
+    },
+    "3": {
+     "why": "There are only five pairs of neighbors in the row.",
+     "tag": "nodes-vs-links"
+    }
+   }
+  },
+  "2": {
+   "prompt": "<p>On the path Alice, R2, R4, R5, R7, Bob, how many data-link layers take part at router R4 while it forwards the packet?</p>",
+   "miss": {
+    "1": {
+     "why": "The two links are separate and may even use different protocols, so each has its own data-link layer.",
+     "tag": "hop-by-hop"
+    },
+    "2": {
+     "why": "LAN and WAN are kinds of networks. What counts is the number of links this packet uses at R4: one in, one out.",
+     "tag": "hop-by-hop"
+    },
+    "3": {
+     "why": "A router has to receive and send frames, so it needs the data-link layer on both sides.",
+     "tag": "hop-by-hop"
+    }
+   }
+  },
+  "3": {
+   "miss": {
+    "1": {
+     "why": "That is the view of the network layer and above. A frame never leaves its link.",
+     "tag": "end-to-end-vs-hop"
+    },
+    "2": {
+     "why": "That is the transport layer.",
+     "tag": "end-to-end-vs-hop"
+    },
+    "3": {
+     "why": "Routers take part too: every hop has its own data-link connection.",
+     "tag": "end-to-end-vs-hop"
+    }
+   }
+  },
+  "4": {
+   "prompt": "<p>Which statement best tells communication at the data-link layer from communication at the physical layer?</p>",
+   "miss": {
+    "0": {
+     "why": "The two are swapped. Signals belong to the physical layer, frames to the data-link layer.",
+     "tag": "bits-vs-frames"
+    },
+    "1": {
+     "why": "Both work between neighbors. End to end starts at the network layer.",
+     "tag": "end-to-end-vs-hop"
+    },
+    "3": {
+     "why": "The physical layer adds no addresses. Addresses are in the frame header.",
+     "tag": "bits-vs-frames"
+    }
+   }
+  },
+  "5": {
+   "prompt": "<p>Two friends talk on their cell phones. What kind of link are they using?</p>",
+   "miss": {
+    "1": {
+     "why": "The call is between two people, but the link is the air, and many phones use it.",
+     "tag": "p2p-vs-broadcast"
+    },
+    "2": {
+     "why": "There is no wire. All phones near the tower share one medium.",
+     "tag": "p2p-vs-broadcast"
+    },
+    "3": {
+     "why": "Many devices do share the medium, but the name asked for is the kind of link: broadcast.",
+     "tag": "p2p-vs-broadcast"
+    }
+   }
+  },
+  "6": {
+   "miss": {
+    "0": {
+     "why": "MAC decides whose turn it is. With two routers on a private line there is nobody else.",
+     "tag": "mac-when"
+    },
+    "1": {
+     "why": "Framing and error control are needed, taking turns is not.",
+     "tag": "mac-when"
+    },
+    "2": {
+     "why": "Bits still have to be put in frames and checked.",
+     "tag": "mac-when"
+    }
+   }
+  },
+  "7": {
+   "miss": {
+    "0": {
+     "why": "One switch at each end: two devices, no sharing.",
+     "tag": "mac-when"
+    },
+    "1": {
+     "why": "Two routers only: no sharing.",
+     "tag": "mac-when"
+    },
+    "2": {
+     "why": "A dial-up line belongs to the two modems while the call lasts.",
+     "tag": "mac-when"
+    }
+   }
+  },
+  "8": {
+   "prompt": "<p>The data-link layer sits between the network layer (above) and the physical layer (below). Which order, from top to bottom, is right for a <b>broadcast</b> link?</p>",
+   "o": [
+    "Network, MAC, DLC, physical",
+    "Network, DLC, MAC, physical",
+    "Network, DLC, physical",
+    "Network, MAC, physical"
+   ],
+   "a": 1,
+   "why": "A broadcast link needs both halves: DLC on top, MAC below it, next to the physical layer. DLC alone is the point-to-point case.",
+   "miss": {
+    "0": {
+     "why": "MAC is the part next to the physical layer, because it decides when bits may go onto the medium.",
+     "tag": "dlc-mac-order"
+    },
+    "2": {
+     "why": "DLC alone is the point-to-point case.",
+     "tag": "mac-when"
+    },
+    "3": {
+     "why": "Framing and error control would be missing.",
+     "tag": "mac-when"
+    }
+   }
+  },
+  "9": {
+   "o": [
+    "Issues common to point-to-point and broadcast links",
+    "Routing of packets between networks",
+    "Keeping sender and receiver in step bit by bit",
+    "Issues specific to broadcast (shared) links only"
+   ],
+   "miss": {
+    "0": {
+     "why": "That describes DLC.",
+     "tag": "dlc-vs-mac"
+    },
+    "1": {
+     "why": "Routing belongs to the network layer.",
+     "tag": "layer-mixup"
+    },
+    "2": {
+     "why": "Keeping the bits in step is done by the physical layer.",
+     "tag": "layer-mixup"
+    }
+   }
+  },
+  "10": {
+   "miss": {
+    "0": {
+     "why": "A frame carries its addresses in the header, whatever its size.",
+     "tag": "why-small-frames"
+    },
+    "1": {
+     "why": "Stuffing works on data of any length.",
+     "tag": "why-small-frames"
+    },
+    "2": {
+     "why": "The physical layer sends bits one after another and does not see frames.",
+     "tag": "why-small-frames"
+    }
+   }
+  },
+  "11": {
+   "miss": {
+    "0": {
+     "why": "All cells have the same size, so a length field would say the same thing every time.",
+     "tag": "fixed-size"
+    },
+    "1": {
+     "why": "Bit stuffing protects a flag. Here there is no flag to protect.",
+     "tag": "fixed-size"
+    },
+    "3": {
+     "why": "Errors have nothing to do with finding the border.",
+     "tag": "fixed-size"
+    }
+   }
+  },
+  "12": {
+   "prompt": "<p>Why are flags needed when frames have different sizes?</p>",
+   "miss": {
+    "0": {
+     "why": "Addresses are in the header.",
+     "tag": "flag-purpose"
+    },
+    "1": {
+     "why": "That is done by the check in the trailer.",
+     "tag": "flag-purpose"
+    },
+    "3": {
+     "why": "A flag is always the same pattern and carries no information of that kind.",
+     "tag": "flag-purpose"
+    }
+   }
+  },
+  "13": {
+   "prompt": "<p>In character-oriented framing a flag byte may appear in the text. Why can it not be changed by stuffing one extra <b>bit</b>?</p>",
+   "miss": {
+    "1": {
+     "why": "One bit is less than one byte. The trouble is where the next character starts.",
+     "tag": "bit-in-bytes"
+    },
+    "2": {
+     "why": "They do have a flag: one special byte.",
+     "tag": "bit-in-bytes"
+    },
+    "3": {
+     "why": "It is a whole byte.",
+     "tag": "flag-size"
+    }
+   }
+  },
+  "14": {
+   "miss": {
+    "0": {
+     "why": "A single bit could not be told apart from data.",
+     "tag": "flag-size"
+    },
+    "1": {
+     "why": "One special character is enough.",
+     "tag": "flag-size"
+    },
+    "3": {
+     "why": "The flag is a fixed pattern, always the same.",
+     "tag": "flag-size"
+    }
+   }
+  },
+  "15": {
+   "prompt": "<p>In a character-oriented protocol E is the escape byte, F the flag byte and D any other data byte. Byte-stuff this payload:<br>D E D D F D D E E D F D</p>",
+   "miss": {
+    "1": {
+     "why": "The E at the second place has no extra E in front of it.",
+     "tag": "escape-forgotten"
+    },
+    "2": {
+     "why": "Both E in the pair need an extra one: E E becomes E E E E.",
+     "tag": "escape-reused"
+    },
+    "3": {
+     "why": "The extra byte goes before the special byte. Here some come in front of ordinary bytes.",
+     "tag": "escape-position"
+    }
+   },
+   "keyWhy": "The payload worked in class, also problem 3-1 of the textbook"
+  },
+  "16": {
+   "prompt": "<p>The payload D E D D F D D E E D F D has 12 bytes (E = escape, F = flag). How many bytes does it have after byte stuffing?</p>",
+   "miss": {
+    "0": {
+     "why": "That is the length before stuffing.",
+     "tag": "escape-count"
+    },
+    "1": {
+     "why": "That counts only the three E. The two F need an escape as well.",
+     "tag": "escape-forgotten"
+    },
+    "3": {
+     "why": "That adds seven bytes. Only five of the twelve are special.",
+     "tag": "escape-count"
+    }
+   }
+  },
+  "17": {
+   "miss": {
+    "0": {
+     "why": "One of the three E is a warning for the F and must go as well.",
+     "tag": "unstuff-skipped"
+    },
+    "1": {
+     "why": "The first pair E E stands for one E of data. Only one of the two is dropped.",
+     "tag": "unstuff-count"
+    },
+    "2": {
+     "why": "Nothing was removed.",
+     "tag": "unstuff-skipped"
+    }
+   }
+  },
+  "18": {
+   "prompt": "<p>A sender must send the data D F D E D (E = escape, F = flag). What stands between the two flags of the frame?</p>",
+   "o": [
+    "D E F D E D",
+    "D F E D E E D",
+    "D E F D E E E D",
+    "D E F D E E D"
+   ],
+   "a": 3,
+   "why": "An E goes in front of the F and in front of the E: D, E F, D, E E, D.",
+   "miss": {
+    "0": {
+     "why": "The E in the data has no warning of its own.",
+     "tag": "escape-forgotten"
+    },
+    "1": {
+     "why": "The escape is behind the F. It must be in front.",
+     "tag": "escape-after"
+    },
+    "2": {
+     "why": "One E too many. One warning per special byte.",
+     "tag": "escape-count"
+    }
+   }
+  },
+  "19": {
+   "miss": {
+    "0": {
+     "why": "An escape in the data also needs a warning, or the receiver would drop it.",
+     "tag": "escape-forgotten"
+    },
+    "2": {
+     "why": "A flag in the data needs a warning too.",
+     "tag": "escape-forgotten"
+    },
+    "3": {
+     "why": "Only two bytes are special. The size of a byte does not matter.",
+     "tag": "escape-count"
+    }
+   }
+  },
+  "20": {
+   "miss": {
+    "0": {
+     "why": "It has a flag at both ends, 01111110.",
+     "tag": "bit-vs-char"
+    },
+    "1": {
+     "why": "The header can carry addresses in both.",
+     "tag": "bit-vs-char"
+    },
+    "3": {
+     "why": "It adds a 0 after every five 1s.",
+     "tag": "bit-vs-char"
+    }
+   }
+  },
+  "21": {
+   "prompt": "<p>Bit-stuff this payload:<br>0001111111001111101000111111111110000111</p>",
+   "o": [
+    "00011111011001111100100011111011111010000111",
+    "0001111111001111100100011111011111010000111",
+    "0001111101100111110100011111011111010000111",
+    "0001111101100111110100011111111111010000111"
+   ],
+   "miss": {
+    "1": {
+     "why": "The run of seven 1s has no 0 after its fifth 1.",
+     "tag": "stuff-missed"
+    },
+    "2": {
+     "why": "In the second run a 0 is missing: exactly five 1s get one too, also when a 0 follows.",
+     "tag": "stuff-lookahead"
+    },
+    "3": {
+     "why": "The second run has exactly five 1s and gets an extra 0 as well.",
+     "tag": "stuff-lookahead"
+    }
+   },
+   "keyWhy": "The payload worked in class, also problem 3-2 of the textbook"
+  },
+  "22": {
+   "miss": {
+    "0": {
+     "why": "Count again: the run of eleven 1s alone gets two.",
+     "tag": "stuff-count"
+    },
+    "1": {
+     "why": "One of two things was missed: the run with exactly five 1s, or the second 0 in the run of eleven.",
+     "tag": "stuff-lookahead"
+    },
+    "2": {
+     "why": "The count starts again after each added 0. Eleven 1s reach five twice, not three times.",
+     "tag": "stuff-count"
+    }
+   }
+  },
+  "23": {
+   "miss": {
+    "0": {
+     "why": "This is the flag itself. The receiver would end the frame here.",
+     "tag": "stuff-skipped"
+    },
+    "1": {
+     "why": "The 0 comes right after the fifth 1, not after the pattern.",
+     "tag": "stuff-position"
+    },
+    "3": {
+     "why": "An extra 0 in front changes nothing: six 1s in a row are still there.",
+     "tag": "stuff-position"
+    }
+   }
+  },
+  "24": {
+   "miss": {
+    "0": {
+     "why": "Six 1s in a row must never appear. The 0 comes after the fifth.",
+     "tag": "stuff-six"
+    },
+    "2": {
+     "why": "The sender does not look ahead. The receiver removes a 0 after every five 1s, so it must always be there.",
+     "tag": "stuff-lookahead"
+    },
+    "3": {
+     "why": "The 0 goes inside the pattern, after the fifth 1.",
+     "tag": "stuff-position"
+    }
+   }
+  },
+  "25": {
+   "prompt": "<p>A bit-oriented frame arrives. Between header and trailer stands<br><b>0111110111110101111100</b><br>Which data goes up to the next layer after unstuffing?</p>",
+   "o": [
+    "0111111111110111110",
+    "0111110111110101111100",
+    "0111111110111110",
+    "011111111110101111100"
+   ],
+   "why": "Remove the 0 behind each run of five 1s. Three zeros go, and 22 − 3 = 19 bits are left: 0111111111110111110.",
+   "miss": {
+    "1": {
+     "why": "Nothing was removed.",
+     "tag": "unstuff-skipped"
+    },
+    "2": {
+     "why": "Too many 1s are gone. Only the 0 after each run of five goes.",
+     "tag": "unstuff-count"
+    },
+    "3": {
+     "why": "Only one 0 was removed. There are three runs of five.",
+     "tag": "unstuff-count"
+    }
+   },
+   "keyWhy": "Unstuffing is the reverse step of the worked example"
+  },
+  "26": {
+   "miss": {
+    "1": {
+     "why": "The flag is made of the same bits as everything else.",
+     "tag": "flag-purpose"
+    },
+    "2": {
+     "why": "The header comes after the flag. The receiver must find the flag first.",
+     "tag": "flag-purpose"
+    },
+    "3": {
+     "why": "Frames have different lengths, so counting does not help.",
+     "tag": "fixed-size"
+    }
+   }
+  }
+ }
+}

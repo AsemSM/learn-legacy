@@ -1,0 +1,633 @@
+{
+ "chapter": "ch2",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 343 · Chapter 2|The physical layer: how bits travel on a wire, and how many users can share it|",
+   "s": 0,
+   "t": "ICS 343 · Chapter 2",
+   "h": "The physical layer: how bits travel on a wire, and how many users can share it",
+   "q": ""
+  },
+  {
+   "id": "bits-to-signals",
+   "fp": "1|Signals|The layer that turns bits into something physical|",
+   "s": 1,
+   "t": "Signals",
+   "h": "The layer that turns bits into something physical",
+   "q": ""
+  },
+  {
+   "id": "analog-digital",
+   "fp": "1|Signals|Smooth or stepped: analog and digital|",
+   "s": 1,
+   "t": "Signals",
+   "h": "Smooth or stepped: analog and digital",
+   "q": ""
+  },
+  {
+   "id": "periodic",
+   "fp": "1|Signals|Does the pattern repeat?|",
+   "s": 1,
+   "t": "Signals",
+   "h": "Does the pattern repeat?",
+   "q": ""
+  },
+  {
+   "id": "sine",
+   "fp": "1|Signals|The sine wave: how high and how often|",
+   "s": 1,
+   "t": "Signals",
+   "h": "The sine wave: how high and how often",
+   "q": ""
+  },
+  {
+   "id": "phase",
+   "fp": "1|Signals|Phase: where the wave stands at time 0|",
+   "s": 1,
+   "t": "Signals",
+   "h": "Phase: where the wave stands at time 0",
+   "q": ""
+  },
+  {
+   "id": "wavelength",
+   "fp": "1|Signals|Wavelength: the same wave measured with a ruler|",
+   "s": 1,
+   "t": "Signals",
+   "h": "Wavelength: the same wave measured with a ruler",
+   "q": ""
+  },
+  {
+   "id": "check-period",
+   "fp": "1|Check · Period|A wave on the screen|One cycle of a sine wave takes 20 ms. What is its frequency?",
+   "s": 1,
+   "t": "Check · Period",
+   "h": "A wave on the screen",
+   "q": "One cycle of a sine wave takes 20 ms. What is its frequency?"
+  },
+  {
+   "id": "check-lambda",
+   "fp": "1|Check · Wavelength|The same wave, another medium|A 10 MHz wave passes from a cable (2 × 10⁸ m/s) into air (3 × 10⁸ m/s). What happens to it?",
+   "s": 1,
+   "t": "Check · Wavelength",
+   "h": "The same wave, another medium",
+   "q": "A 10 MHz wave passes from a cable (2 × 10⁸ m/s) into air (3 × 10⁸ m/s). What happens to it?"
+  },
+  {
+   "id": "domains",
+   "fp": "2|Frequency and bandwidth|From a wave to a single spike|",
+   "s": 2,
+   "t": "Frequency and bandwidth",
+   "h": "From a wave to a single spike",
+   "q": ""
+  },
+  {
+   "id": "composite",
+   "fp": "2|Frequency and bandwidth|One sine wave carries no message|",
+   "s": 2,
+   "t": "Frequency and bandwidth",
+   "h": "One sine wave carries no message",
+   "q": ""
+  },
+  {
+   "id": "bandwidth",
+   "fp": "2|Frequency and bandwidth|Bandwidth: how wide the spectrum is|",
+   "s": 2,
+   "t": "Frequency and bandwidth",
+   "h": "Bandwidth: how wide the spectrum is",
+   "q": ""
+  },
+  {
+   "id": "bandwidth-worked",
+   "fp": "2|Frequency and bandwidth|Three bandwidth problems, worked|",
+   "s": 2,
+   "t": "Frequency and bandwidth",
+   "h": "Three bandwidth problems, worked",
+   "q": ""
+  },
+  {
+   "id": "check-bandwidth",
+   "fp": "2|Check · Bandwidth|Read the range|A composite signal has a bandwidth of 60 kHz and its middle frequency is 150 kHz. What is its highest frequency?",
+   "s": 2,
+   "t": "Check · Bandwidth",
+   "h": "Read the range",
+   "q": "A composite signal has a bandwidth of 60 kHz and its middle frequency is 150 kHz. What is its highest frequency?"
+  },
+  {
+   "id": "check-spectrum",
+   "fp": "2|Check · Spectrum|What kind of signal is it?|The spectrum of a signal is a filled, continuous shape from 300 Hz to 3400 Hz. What can you say about the signal?",
+   "s": 2,
+   "t": "Check · Spectrum",
+   "h": "What kind of signal is it?",
+   "q": "The spectrum of a signal is a filled, continuous shape from 300 Hz to 3400 Hz. What can you say about the signal?"
+  },
+  {
+   "id": "attenuation",
+   "fp": "3|Damage and speed limits|Attenuation: the signal gets weaker|",
+   "s": 3,
+   "t": "Damage and speed limits",
+   "h": "Attenuation: the signal gets weaker",
+   "q": ""
+  },
+  {
+   "id": "distortion",
+   "fp": "3|Damage and speed limits|Distortion: the parts arrive out of step|",
+   "s": 3,
+   "t": "Damage and speed limits",
+   "h": "Distortion: the parts arrive out of step",
+   "q": ""
+  },
+  {
+   "id": "noise",
+   "fp": "3|Damage and speed limits|Noise: something nobody sent|",
+   "s": 3,
+   "t": "Damage and speed limits",
+   "h": "Noise: something nobody sent",
+   "q": ""
+  },
+  {
+   "id": "check-impairment",
+   "fp": "3|Check · Damage|Which damage is it?|A signal built from three frequencies arrives at full strength, with nothing added, yet its shape is different because one frequency came late. What happened?",
+   "s": 3,
+   "t": "Check · Damage",
+   "h": "Which damage is it?",
+   "q": "A signal built from three frequencies arrives at full strength, with nothing added, yet its shape is different because one frequency came late. What happened?"
+  },
+  {
+   "id": "levels",
+   "fp": "3|Damage and speed limits|More levels, more bits in every step|",
+   "s": 3,
+   "t": "Damage and speed limits",
+   "h": "More levels, more bits in every step",
+   "q": ""
+  },
+  {
+   "id": "bit-length",
+   "fp": "3|Damage and speed limits|How long is one bit on the cable?|",
+   "s": 3,
+   "t": "Damage and speed limits",
+   "h": "How long is one bit on the cable?",
+   "q": ""
+  },
+  {
+   "id": "nyquist",
+   "fp": "3|Damage and speed limits|Bandwidth limits how often the signal can step|",
+   "s": 3,
+   "t": "Damage and speed limits",
+   "h": "Bandwidth limits how often the signal can step",
+   "q": ""
+  },
+  {
+   "id": "noise-levels",
+   "fp": "3|Damage and speed limits|Noise limits how many levels you can tell apart|",
+   "s": 3,
+   "t": "Damage and speed limits",
+   "h": "Noise limits how many levels you can tell apart",
+   "q": ""
+  },
+  {
+   "id": "shannon",
+   "fp": "3|Damage and speed limits|Noise sets a ceiling|",
+   "s": 3,
+   "t": "Damage and speed limits",
+   "h": "Noise sets a ceiling",
+   "q": ""
+  },
+  {
+   "id": "which-limit",
+   "fp": "3|Damage and speed limits|Nyquist or Shannon? Look for the noise|",
+   "s": 3,
+   "t": "Damage and speed limits",
+   "h": "Nyquist or Shannon? Look for the noise",
+   "q": ""
+  },
+  {
+   "id": "tell-limits",
+   "fp": "3|Check · Nyquist or Shannon|Which limit answers it?|<p>Choose the formula for each question, then answer the last one.</p>",
+   "s": 3,
+   "t": "Check · Nyquist or Shannon",
+   "h": "Which limit answers it?",
+   "q": "<p>Choose the formula for each question, then answer the last one.</p>"
+  },
+  {
+   "id": "check-capacity",
+   "fp": "3|Check · Capacity|A noisy line|A line has a bandwidth of 3 kHz and an SNR of 15. You raise the signal from 4 levels to 16. What happens to the highest rate the line can carry reliably?",
+   "s": 3,
+   "t": "Check · Capacity",
+   "h": "A noisy line",
+   "q": "A line has a bandwidth of 3 kHz and an SNR of 15. You raise the signal from 4 levels to 16. What happens to the highest rate the line can carry reliably?"
+  },
+  {
+   "id": "line-coding",
+   "fp": "4|Line codes|Choosing a voltage for 0 and for 1|",
+   "s": 4,
+   "t": "Line codes",
+   "h": "Choosing a voltage for 0 and for 1",
+   "q": ""
+  },
+  {
+   "id": "sync",
+   "fp": "4|Line codes|The wire stayed high. How many 1s was that?|",
+   "s": 4,
+   "t": "Line codes",
+   "h": "The wire stayed high. How many 1s was that?",
+   "q": ""
+  },
+  {
+   "id": "baseline",
+   "fp": "4|Line codes|What counts as high? The moving baseline|",
+   "s": 4,
+   "t": "Line codes",
+   "h": "What counts as high? The moving baseline",
+   "q": ""
+  },
+  {
+   "id": "nrz",
+   "fp": "4|Line codes|NRZ-L looks at the level, NRZ-I looks for a change|",
+   "s": 4,
+   "t": "Line codes",
+   "h": "NRZ-L looks at the level, NRZ-I looks for a change",
+   "q": ""
+  },
+  {
+   "id": "step-nrzi",
+   "fp": "4|Check · NRZ-I|Draw four bits|<p>The line was low (−) just before bit 1. Give the level of each bit in <span class=\"ch2-nb\">NRZ-I</span>.</p>",
+   "s": 4,
+   "t": "Check · NRZ-I",
+   "h": "Draw four bits",
+   "q": "<p>The line was low (−) just before bit 1. Give the level of each bit in <span class=\"ch2-nb\">NRZ-I</span>.</p>"
+  },
+  {
+   "id": "rz-manchester",
+   "fp": "4|Line codes|Put a change inside every bit|",
+   "s": 4,
+   "t": "Line codes",
+   "h": "Put a change inside every bit",
+   "q": ""
+  },
+  {
+   "id": "diff-manchester",
+   "fp": "4|Line codes|Differential Manchester: ask about the start|",
+   "s": 4,
+   "t": "Line codes",
+   "h": "Differential Manchester: ask about the start",
+   "q": ""
+  },
+  {
+   "id": "tell-manchester",
+   "fp": "4|Check · The two Manchesters|Is there a change at the start?|<p>Both codes change in the middle of every bit. Is there also a change at the start of this bit? Manchester: 0 goes high to low, 1 goes low to high.</p>",
+   "s": 4,
+   "t": "Check · The two Manchesters",
+   "h": "Is there a change at the start?",
+   "q": "<p>Both codes change in the middle of every bit. Is there also a change at the start of this bit? Manchester: 0 goes high to low, 1 goes low to high.</p>"
+  },
+  {
+   "id": "signal-elements",
+   "fp": "4|Line codes|What do the extra changes cost?|",
+   "s": 4,
+   "t": "Line codes",
+   "h": "What do the extra changes cost?",
+   "q": ""
+  },
+  {
+   "id": "bipolar",
+   "fp": "4|Line codes|AMI: silence and alternating pulses|",
+   "s": 4,
+   "t": "Line codes",
+   "h": "AMI: silence and alternating pulses",
+   "q": ""
+  },
+  {
+   "id": "check-nrzi",
+   "fp": "4|Check · NRZ-I|Read a waveform|<p>This <span class=\"ch2-nb\">NRZ-I</span> signal was low just before bit 1. Which bits does it carry?</p><span class=\"ch2-qw\"><svg viewBox=\"0 0 266 76\" width=\"266\" role=\"img\" aria-label=\"Waveform, levels positive, positive, negative, negative, negative, positive\"><path d=\"M26 46H262\" stroke=\"currentColor\" stroke-opacity=\".5\"/><text x=\"45\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"83\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">2</text><text x=\"121\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">3</text><text x=\"159\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">4</text><text x=\"197\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">5</text><text x=\"235\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">6</text><path d=\"M26 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M64 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M102 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M140 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M178 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M216 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M254 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M12 64H26V28H64H102V64H140H178H216V28H254\" stroke=\"currentColor\" stroke-width=\"2.8\" fill=\"none\"/></svg></span>",
+   "s": 4,
+   "t": "Check · NRZ-I",
+   "h": "Read a waveform",
+   "q": "<p>This <span class=\"ch2-nb\">NRZ-I</span> signal was low just before bit 1. Which bits does it carry?</p><span class=\"ch2-qw\"><svg viewBox=\"0 0 266 76\" width=\"266\" role=\"img\" aria-label=\"Waveform, levels positive, positive, negative, negative, negative, positive\"><path d=\"M26 46H262\" stroke=\"currentColor\" stroke-opacity=\".5\"/><text x=\"45\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"83\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">2</text><text x=\"121\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">3</text><text x=\"159\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">4</text><text x=\"197\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">5</text><text x=\"235\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">6</text><path d=\"M26 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M64 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M102 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M140 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M178 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M216 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M254 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M12 64H26V28H64H102V64H140H178H216V28H254\" stroke=\"currentColor\" stroke-width=\"2.8\" fill=\"none\"/></svg></span>"
+  },
+  {
+   "id": "check-dm",
+   "fp": "4|Check · Two Manchesters|A run of 1s|Which description fits a long run of 1s in Differential Manchester?",
+   "s": 4,
+   "t": "Check · Two Manchesters",
+   "h": "A run of 1s",
+   "q": "Which description fits a long run of 1s in Differential Manchester?"
+  },
+  {
+   "id": "all-codes",
+   "fp": "4|Line codes|One row of bits, five answers|",
+   "s": 4,
+   "t": "Line codes",
+   "h": "One row of bits, five answers",
+   "q": ""
+  },
+  {
+   "id": "code-families",
+   "fp": "4|Line codes|What each family pays and gets|",
+   "s": 4,
+   "t": "Line codes",
+   "h": "What each family pays and gets",
+   "q": ""
+  },
+  {
+   "id": "draw-code",
+   "fp": "4|Line codes|On paper: draw a code bit by bit|",
+   "s": 4,
+   "t": "Line codes",
+   "h": "On paper: draw a code bit by bit",
+   "q": ""
+  },
+  {
+   "id": "decode",
+   "fp": "4|Line codes|From a waveform back to the bits|",
+   "s": 4,
+   "t": "Line codes",
+   "h": "From a waveform back to the bits",
+   "q": ""
+  },
+  {
+   "id": "check-identify",
+   "fp": "4|Check · Which code?|Name the code|<p>The bits 0 1 0 1 0 1 1 0 0 1 were sent as this signal. Which line code is it?</p><span class=\"ch2-qw\"><svg viewBox=\"0 0 338 76\" width=\"338\" role=\"img\" aria-label=\"Waveform, levels zero, positive, zero, negative, zero, positive, negative, zero, zero, positive\"><path d=\"M26 46H334\" stroke=\"currentColor\" stroke-opacity=\".5\"/><text x=\"41\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">0</text><text x=\"71\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"101\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">0</text><text x=\"131\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"161\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">0</text><text x=\"191\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"221\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"251\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">0</text><text x=\"281\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">0</text><text x=\"311\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">1</text><path d=\"M26 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M56 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M86 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M116 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M146 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M176 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M206 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M236 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M266 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M296 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M326 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M26 46H56V28H86V46H116V64H146V46H176V28H206V64H236V46H266H296V28H326\" stroke=\"currentColor\" stroke-width=\"2.8\" fill=\"none\"/></svg></span>",
+   "s": 4,
+   "t": "Check · Which code?",
+   "h": "Name the code",
+   "q": "<p>The bits 0 1 0 1 0 1 1 0 0 1 were sent as this signal. Which line code is it?</p><span class=\"ch2-qw\"><svg viewBox=\"0 0 338 76\" width=\"338\" role=\"img\" aria-label=\"Waveform, levels zero, positive, zero, negative, zero, positive, negative, zero, zero, positive\"><path d=\"M26 46H334\" stroke=\"currentColor\" stroke-opacity=\".5\"/><text x=\"41\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">0</text><text x=\"71\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"101\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">0</text><text x=\"131\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"161\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">0</text><text x=\"191\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"221\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">1</text><text x=\"251\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">0</text><text x=\"281\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">0</text><text x=\"311\" y=\"14\" text-anchor=\"middle\" font-size=\"14\">1</text><path d=\"M26 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M56 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M86 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M116 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M146 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M176 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M206 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M236 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M266 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M296 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M326 20V72\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"3 3\" fill=\"none\"/><path d=\"M26 46H56V28H86V46H116V64H146V46H176V28H206V64H236V46H266H296V28H326\" stroke=\"currentColor\" stroke-width=\"2.8\" fill=\"none\"/></svg></span>"
+  },
+  {
+   "id": "block-coding",
+   "fp": "5|Block codes and devices|4B/5B: remove the long runs before they reach the wire|",
+   "s": 5,
+   "t": "Block codes and devices",
+   "h": "4B/5B: remove the long runs before they reach the wire",
+   "q": ""
+  },
+  {
+   "id": "control-codes",
+   "fp": "5|Block codes and devices|The codes that are not data|",
+   "s": 5,
+   "t": "Block codes and devices",
+   "h": "The codes that are not data",
+   "q": ""
+  },
+  {
+   "id": "check-4b5b",
+   "fp": "5|Check · 4B/5B|What does the line see?|An application sends 40 Mbps. The network uses <span class=\"ch2-nb\">4B/5B</span> and then <span class=\"ch2-nb\">NRZ-I</span>. At what rate do bits reach the <span class=\"ch2-nb\">NRZ-I</span> encoder?",
+   "s": 5,
+   "t": "Check · 4B/5B",
+   "h": "What does the line see?",
+   "q": "An application sends 40 Mbps. The network uses <span class=\"ch2-nb\">4B/5B</span> and then <span class=\"ch2-nb\">NRZ-I</span>. At what rate do bits reach the <span class=\"ch2-nb\">NRZ-I</span> encoder?"
+  },
+  {
+   "id": "modem",
+   "fp": "5|Block codes and devices|Modem: digital data over a telephone line|",
+   "s": 5,
+   "t": "Block codes and devices",
+   "h": "Modem: digital data over a telephone line",
+   "q": ""
+  },
+  {
+   "id": "devices",
+   "fp": "5|Block codes and devices|Walking along a link: the devices that only see signals|",
+   "s": 5,
+   "t": "Block codes and devices",
+   "h": "Walking along a link: the devices that only see signals",
+   "q": ""
+  },
+  {
+   "id": "check-repeater",
+   "fp": "5|Check · Devices|Pick the device|A copper segment has reached its length limit. The signal is weak and a little noisy, and the next segment is copper too. Which device belongs there?",
+   "s": 5,
+   "t": "Check · Devices",
+   "h": "Pick the device",
+   "q": "A copper segment has reached its length limit. The signal is weak and a little noisy, and the next segment is copper too. Which device belongs there?"
+  },
+  {
+   "id": "multiplexing",
+   "fp": "6|Sharing by frequency|One wire for four conversations|",
+   "s": 6,
+   "t": "Sharing by frequency",
+   "h": "One wire for four conversations",
+   "q": ""
+  },
+  {
+   "id": "fdm",
+   "fp": "6|Sharing by frequency|FDM: move each voice to its own band|",
+   "s": 6,
+   "t": "Sharing by frequency",
+   "h": "FDM: move each voice to its own band",
+   "q": ""
+  },
+  {
+   "id": "guard-bands",
+   "fp": "6|Sharing by frequency|Leave a gap between neighbours|",
+   "s": 6,
+   "t": "Sharing by frequency",
+   "h": "Leave a gap between neighbours",
+   "q": ""
+  },
+  {
+   "id": "analog-hierarchy",
+   "fp": "6|Sharing by frequency|Telephone companies did it again and again|",
+   "s": 6,
+   "t": "Sharing by frequency",
+   "h": "Telephone companies did it again and again",
+   "q": ""
+  },
+  {
+   "id": "wdm",
+   "fp": "6|Sharing by frequency|WDM: the same idea with colours|",
+   "s": 6,
+   "t": "Sharing by frequency",
+   "h": "WDM: the same idea with colours",
+   "q": ""
+  },
+  {
+   "id": "check-guard",
+   "fp": "6|Check · Guard bands|Count the gaps|Eight channels of 50 kHz each are multiplexed with FDM, with guard bands of 2 kHz. What is the smallest bandwidth the link can have?",
+   "s": 6,
+   "t": "Check · Guard bands",
+   "h": "Count the gaps",
+   "q": "Eight channels of 50 kHz each are multiplexed with FDM, with guard bands of 2 kHz. What is the smallest bandwidth the link can have?"
+  },
+  {
+   "id": "tdm",
+   "fp": "7|Sharing by time|TDM: take turns, very quickly|",
+   "s": 7,
+   "t": "Sharing by time",
+   "h": "TDM: take turns, very quickly",
+   "q": ""
+  },
+  {
+   "id": "tdm-numbers",
+   "fp": "7|Sharing by time|TDM on paper: zoom from a second to a bit|",
+   "s": 7,
+   "t": "Sharing by time",
+   "h": "TDM on paper: zoom from a second to a bit",
+   "q": ""
+  },
+  {
+   "id": "step-tdm",
+   "fp": "7|Check · TDM numbers|Work from the unit to the link|<p>Three inputs send 60 kbps each. A frame takes 2 bits from every input.</p>",
+   "s": 7,
+   "t": "Check · TDM numbers",
+   "h": "Work from the unit to the link",
+   "q": "<p>Three inputs send 60 kbps each. A frame takes 2 bits from every input.</p>"
+  },
+  {
+   "id": "framing-bits",
+   "fp": "7|Sharing by time|Which slot is mine?|",
+   "s": 7,
+   "t": "Sharing by time",
+   "h": "Which slot is mine?",
+   "q": ""
+  },
+  {
+   "id": "check-tdm",
+   "fp": "7|Check · TDM|Add a framing bit|Three inputs send 64 kbps each. TDM takes 8 bits from each input per frame and adds 1 framing bit. What is the link rate?",
+   "s": 7,
+   "t": "Check · TDM",
+   "h": "Add a framing bit",
+   "q": "Three inputs send 64 kbps each. TDM takes 8 bits from each input per frame and adds 1 framing bit. What is the link rate?"
+  },
+  {
+   "id": "t1",
+   "fp": "7|Sharing by time|The T-1 line, bit by bit|",
+   "s": 7,
+   "t": "Sharing by time",
+   "h": "The T-1 line, bit by bit",
+   "q": ""
+  },
+  {
+   "id": "ds-hierarchy",
+   "fp": "7|Sharing by time|The digital ladder: DS services and T lines|",
+   "s": 7,
+   "t": "Sharing by time",
+   "h": "The digital ladder: DS services and T lines",
+   "q": ""
+  },
+  {
+   "id": "unequal-rates",
+   "fp": "7|Sharing by time|When the inputs have different speeds|",
+   "s": 7,
+   "t": "Sharing by time",
+   "h": "When the inputs have different speeds",
+   "q": ""
+  },
+  {
+   "id": "statistical",
+   "fp": "7|Sharing by time|Empty slots, and how to avoid them|",
+   "s": 7,
+   "t": "Sharing by time",
+   "h": "Empty slots, and how to avoid them",
+   "q": ""
+  },
+  {
+   "id": "check-stat",
+   "fp": "7|Check · Which TDM?|Ten quiet terminals|Ten terminals share a link, and on average two of them have data at any moment. Which choice uses the link best, and what does it cost?",
+   "s": 7,
+   "t": "Check · Which TDM?",
+   "h": "Ten quiet terminals",
+   "q": "Ten terminals share a link, and on average two of them have data at any moment. Which choice uses the link best, and what does it cost?"
+  },
+  {
+   "id": "box-or-rule",
+   "fp": "7|Sharing by time|One box joins them, or they share by a rule|",
+   "s": 7,
+   "t": "Sharing by time",
+   "h": "One box joins them, or they share by a rule",
+   "q": ""
+  },
+  {
+   "id": "tell-multiplex",
+   "fp": "7|Check · Multiplexing or multiple access|One device, or many stations?|<p>Choose the name for each case.</p>",
+   "s": 7,
+   "t": "Check · Multiplexing or multiple access",
+   "h": "One device, or many stations?",
+   "q": "<p>Choose the name for each case.</p>"
+  },
+  {
+   "id": "fhss",
+   "fp": "8|Spreading and switching|Frequency hopping: never stay in one place|",
+   "s": 8,
+   "t": "Spreading and switching",
+   "h": "Frequency hopping: never stay in one place",
+   "q": ""
+  },
+  {
+   "id": "dsss",
+   "fp": "8|Spreading and switching|Direct sequence: spread each bit over many chips|",
+   "s": 8,
+   "t": "Spreading and switching",
+   "h": "Direct sequence: spread each bit over many chips",
+   "q": ""
+  },
+  {
+   "id": "packet-switch",
+   "fp": "8|Spreading and switching|Inside a packet switch|",
+   "s": 8,
+   "t": "Spreading and switching",
+   "h": "Inside a packet switch",
+   "q": ""
+  },
+  {
+   "id": "check-spread",
+   "fp": "8|Check · Spreading|Two ways to spread|A 100 kbps signal is sent with DSSS using an 8-chip code. What changes on the air?",
+   "s": 8,
+   "t": "Check · Spreading",
+   "h": "Two ways to spread",
+   "q": "A 100 kbps signal is sent with DSSS using an 8-chip code. What changes on the air?"
+  },
+  {
+   "id": "check-review-power",
+   "fp": "9|Check · Decibels|Along the path|A signal loses 3 dB on a cable, passes an amplifier of +7 dB, then loses 4 dB on a second cable. How does the final power compare with the power sent?",
+   "s": 9,
+   "t": "Check · Decibels",
+   "h": "Along the path",
+   "q": "A signal loses 3 dB on a cable, passes an amplifier of +7 dB, then loses 4 dB on a second cable. How does the final power compare with the power sent?"
+  },
+  {
+   "id": "check-review-cost",
+   "fp": "9|Check · Signal rate|The price of a clock|You must send 10 Mbps. How do the average signal rates of <span class=\"ch2-nb\">NRZ-I</span> and Manchester compare?",
+   "s": 9,
+   "t": "Check · Signal rate",
+   "h": "The price of a clock",
+   "q": "You must send 10 Mbps. How do the average signal rates of <span class=\"ch2-nb\">NRZ-I</span> and Manchester compare?"
+  },
+  {
+   "id": "check-review-t1",
+   "fp": "9|Check · T-1|A shorter T-1|A company builds a line like <span class=\"ch2-nb\">T-1</span> with 10 voice channels: 8 bits per channel and 1 framing bit in each frame, 8000 frames per second. What is its rate?",
+   "s": 9,
+   "t": "Check · T-1",
+   "h": "A shorter T-1",
+   "q": "A company builds a line like <span class=\"ch2-nb\">T-1</span> with 10 voice channels: 8 bits per channel and 1 framing bit in each frame, 8000 frames per second. What is its rate?"
+  },
+  {
+   "id": "story",
+   "fp": "9|Review|Can you tell the story without the slides?|",
+   "s": 9,
+   "t": "Review",
+   "h": "Can you tell the story without the slides?",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "9|Finish||",
+   "s": 9,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-19"
+  }
+ ]
+}

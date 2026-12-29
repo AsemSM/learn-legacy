@@ -1,0 +1,13 @@
+warning: Markdown export not embedded (the Copy / Download links stay hidden): public build: the Markdown export carries the private origin record, so it is left out
+systems: none (course.json "systems" is empty)
+ch4 {"slides": 21, "sections": 5, "checks": 6, "book": 15, "ops": 0, "notes": 6, "calc_desc_bytes": 425, "css_classes": 5, "restyles_shared": []}
+ch8 {"slides": 32, "sections": 8, "checks": 9, "book": 11, "ops": 0, "notes": 10, "calc_desc_bytes": 408, "css_classes": 8, "restyles_shared": []}
+ch9 {"slides": 30, "sections": 8, "checks": 10, "book": 10, "ops": 0, "notes": 9, "calc_desc_bytes": 408, "css_classes": 5, "restyles_shared": []}
+ch11 {"slides": 30, "sections": 8, "checks": 8, "book": 9, "ops": 0, "notes": 9, "calc_desc_bytes": 406, "css_classes": 5, "restyles_shared": []}
+ch12 {"slides": 34, "sections": 8, "checks": 8, "book": 8, "ops": 0, "notes": 13, "calc_desc_bytes": 409, "css_classes": 3, "restyles_shared": []}
+ch13 {"slides": 35, "sections": 7, "checks": 8, "book": 19, "ops": 0, "notes": 12, "calc_desc_bytes": 409, "css_classes": 4, "restyles_shared": []}
+ch14 {"slides": 40, "sections": 8, "checks": 9, "book": 15, "ops": 0, "notes": 15, "calc_desc_bytes": 407, "css_classes": 6, "restyles_shared": ["uml"]}
+ch15 {"slides": 38, "sections": 8, "checks": 8, "book": 14, "ops": 0, "notes": 8, "calc_desc_bytes": 408, "css_classes": 4, "restyles_shared": []}
+ch16 {"slides": 34, "sections": 7, "checks": 9, "book": 13, "ops": 0, "notes": 13, "calc_desc_bytes": 416, "css_classes": 7, "restyles_shared": ["fk"]}
+review {"slides": 16, "sections": 8, "checks": 3, "book": 0, "ops": 0, "notes": 1, "calc_desc_bytes": 412, "css_classes": 3, "restyles_shared": []}
+built C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\_build\swe316\index.html 1657 KB

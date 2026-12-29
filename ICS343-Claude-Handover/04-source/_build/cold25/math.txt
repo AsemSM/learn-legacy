@@ -1,0 +1,698 @@
+## ch7:two-delays | Sent, and still not arrived
+How long does the trip take? There are two delays in it, with different causes. To see both, take one cable and stop the clock at 150 µs. Alice's computer has finished sending, and the other end has not seen the first bit.
+Above is the cable at that moment. Below, time runs downward from sender to receiver, and the shaded band is the packet. Move the time, or press Play.
+A sender puts bits on the line one after another. The time from the first bit to the last is the transmission delay, here 100 µs. (µs is a microsecond, a millionth of a second.)
+Each bit then crosses the cable, 40 km long. That time is the propagation delay, here 200 µs.
+Transmission is about how fast bits are put on the line. Propagation is about how far each one travels. The receiver has the whole packet after both, 300 µs.
+[figure] Start Moving a packet Delay, rate and loss Addresses and blocks Subnetting | Time 150 µs Play 0% still to send 0% arrived the cable the packet Sender Receiver transmission 100 µs propagation 200 µs last bit leaves first bit arrives The sender has finished, and nothing has arrived. All 10,000 bits are on the cable.
+[remember] Transmission delay: first bit out to last bit out. Propagation delay: one bit, from one end to the other.
+
+## ch7:which-knob | Which delay did you change?
+Somebody wants to buy a faster link. Will packets arrive sooner? That depends on which of the two delays is the large one, so work out both. The packet has 10,000 bits, and the sender puts 100 million bits on the line each second, a rate written 100 Mbps. (1 µs is a millionth of a second.) The rate says how many bits leave in one second. So the time to push the whole packet out is its length divided by the rate:
+transmission = length ÷ rate= 10,000 ÷ 100,000,000 s= 0.0001 s = 100 µs
+The cable is 2,000 m long, and a signal in it covers 2 × 108 m each second. The time one bit needs for the trip is the distance divided by this speed:
+propagation = distance ÷ speed= 2,000 ÷ 200,000,000 s= 0.00001 s = 10 µs
+Pushing the packet out takes 100 µs, and the trip only 10 µs. The first is the large one, so here a faster link does help. Ten times the rate cuts only the transmission. A cable of 5,000 m stretches only the propagation, to 25 µs.
+Buying a faster link never makes the distance shorter. Watch the units too: a byte is 8 bits.
+[figure] As given 10 × the rate 5,000 m cable Double the packet the packet Sender Receiver transmission 100 µs propagation 10 µs Transmission 10,000 bits ÷ 100 Mbps 100 µs Propagation 2,000 m ÷ 2 × 108 m/s 10 µs
+[remember] Length and rate set transmission. Distance and signal speed set propagation. Turn bytes into bits first.
+
+## ch7:total-delay | Adding it up from end to end
+To find out when a packet reaches its destination, add up all four delays over the whole path. The only question is how often each one occurs. The figure has two routers, so three links. On each link, transmission takes 100 µs and propagation 200 µs. Processing a packet takes 20 µs, and it waits 50 µs in each router. Play it.
+Every link ends at a machine that processes the packet, and the last of these is the destination. So transmission, propagation and processing occur three times.
+Queuing is counted only in the routers, so it occurs twice.
+3 × (100 + 200 + 20) + 2 × 50 = 1,060 µs
+In general, n routers make n + 1 links:
+total = (n + 1) × (transmission + propagation + processing) + n × queuing
+Three of the delays count links. Queuing counts routers. Practice: “Delay from end to end”.
+[figure] Time 1,060 µs Play link 1 link 2 link 3 Source R1 R2 Dest. processing queue processing queue processing The packet has been delivered. Delay Each Finished Time so far Transmission 100 µs 3 of 3 300 µs Propagation 200 µs 3 of 3 600 µs Processing 20 µs 3 of 3 60 µs Queuing 50 µs 2 of 2 100 µs Total 1,060 µs
+[remember] n routers make n + 1 links: n + 1 of transmission, propagation and processing, but n of queuing.
+
+## ch7:throughput | The narrowest pipe decides
+A long download raises another question: how many bits get through each second? That number is the throughput.
+The path in the figure has three links, drawn as pipes. Link 1 brings 200 kbps, 200,000 bits each second, into router R1, but link 2 takes only 100 kbps, so the rest has to wait. Link 3 could carry 150 kbps, but only 100 ever reach it.
+throughput = smallest of 200, 100, 150 = 100 kbps
+That slowest link is the bottleneck. Widen it, and another link takes its place.
+On the Internet, the long middle part, the backbone, runs at gigabits per second. The bottleneck is usually one of the two links at the ends: a server on 100 Mbps and a user on a 40 kbps telephone line give 40 kbps.
+Never average the rates. The slowest link sets the pace.
+[figure] Link 2 100 kbps 120 kbps 170 kbps → 200 kbps R1 100 kbps R2 150 kbps → link 1 link 2 bottleneck link 3 Throughput = minimum of 200, 100, 150 = 100 kbps
+[remember] Throughput of a path = the rate of its slowest link, the bottleneck.
+
+## ch7:notations | Three ways to write 32 bits
+The figure shows one address written three ways. Routers work on the 32 bits. People find those hard to read, so the bits are cut into four bytes of 8.
+In dotted decimal each byte is written as an ordinary number from 0 to 255, with dots between. In hexadecimal each byte becomes two digits, one for every 4 bits. Four bits reach 15, so after 9 the digits go on as letters: A is 10, B is 11, up to F, 15. 0000 1011 is 0 and 11, written 0B. (Octal uses 3 bits per digit.)
+To turn a byte into decimal, add the weights above its ones. Take the second byte, 00001011:
+8 + 2 + 1 = 11
+To go back, subtract the largest weight that still fits, again and again: 31 = 16 + 8 + 4 + 2 + 1, so 00011111.
+The dots are only for the eye. The address is one 32-bit number. Click any bit to flip it.
+[figure] 128 64 32 16 8 4 2 1 1 0 0 0 0 0 0 0 128 80 128 64 32 16 8 4 2 1 0 0 0 0 1 0 1 1 11 0B 128 64 32 16 8 4 2 1 0 0 0 0 0 0 1 1 3 03 128 64 32 16 8 4 2 1 0 0 0 1 1 1 1 1 31 1F Dotted decimal 128.11.3.31 Hexadecimal 80 0B 03 1F
+[remember] Byte weights: 128, 64, 32, 16, 8, 4, 2, 1. One byte is two hexadecimal digits.
+
+## ch7:prefix-suffix | First the network, then the machine
+A router cannot keep a line for each of four billion addresses. A post office has the same problem and solves it with order: first the country, then the city, then the street.
+An IPv4 address has two levels. The bits on the left, the prefix, name the network. The bits that remain, the suffix, name one connection inside it.
+All addresses in a network share the same prefix. The figure shows 128.11.3.31 with a prefix of 16 bits: 128.11 is the network, and 3.31 is the machine's place in it.
+The length of the prefix is called n. The suffix has the other 32 − n bits.
+A router far away needs only the prefix. The suffix matters once the packet has reached its network.
+Where should the line between them be drawn? The first answer was a fixed one.
+[figure] prefix, 16 bits suffix, 16 bits 1 0 0 0 0 0 0 0 128 0 0 0 0 1 0 1 1 11 0 0 0 0 0 0 1 1 3 0 0 0 1 1 1 1 1 31
+[remember] Prefix, n bits: the network. Suffix, 32 − n bits: the connection inside it.
+
+## ch7:slash | The prefix length is written after a slash
+Without classes, the first byte no longer tells you where the prefix ends. Somebody has to say it.
+So the prefix length is written after the address, behind a slash. 230.8.24.56/26 means that the first 26 bits are the prefix. This is slash notation, or CIDR.
+All the addresses that share those 26 bits form a block. The suffix has 6 bits left. Each bit can be 0 or 1, so six bits can be filled in 2 × 2 × 2 × 2 × 2 × 2 = 64 ways, and each way is one address. The size of the block, called N, is
+N = 232 − n = 26 = 64 addresses
+Move the slider. The address stays the same while its block grows or shrinks. One bit less in the prefix doubles the block. One bit more halves it.
+An address alone never tells you its block. You need the prefix length as well.
+[figure] Prefix length /26 prefix, 26 bits suffix, 6 bits 1 1 1 0 0 1 1 0 230 0 0 0 0 1 0 0 0 8 0 0 0 1 1 0 0 0 24 0 0 1 1 1 0 0 0 56 Written 230.8.24.56/26 Block 230.8.24.0 to 230.8.24.63 Size 26 = 64 addresses
+[remember] /n: the first n bits are the prefix. The block has 232 − n addresses, so a larger n means a smaller block.
+
+## ch7:first-last | From one address to its whole block
+The question
+You are given one address, 167.199.170.82/27. How many addresses are in its block, and what are the first and the last? The figure lays the answer out as you would on paper.
+How many
+The suffix has 32 − 27 = 5 bits, so
+N = 25 = 32 addresses
+Find the byte to open
+Three bytes make 24 bits, so a 27-bit prefix covers them and goes 3 bits into the fourth. Only that byte needs binary: 82 = 64 + 16 + 2, so 01010010. Its first 3 bits, 010, belong to the prefix. The other 5, 10010, are the suffix.
+First address: suffix all 0
+Keep the prefix and set every suffix bit to 0. 01000000 is 64, so the first address is 167.199.170.64/27.
+Last address: suffix all 1
+Set every suffix bit to 1. 01011111 is 95, so the last address is 167.199.170.95/27.
+Check: from 64 to 95 is 32 addresses, the count you started with.
+[figure] Address 167 199 170 0 1 0 1 0 0 1 0 = 82 First: suffix all 0 167 199 170 0 1 0 0 0 0 0 0 = 64 Last: suffix all 1 167 199 170 0 1 0 1 1 1 1 1 = 95
+[remember] Keep the prefix bits. Suffix all 0: first address. Suffix all 1: last address. Count: 232 − n.
+
+## ch7:mask | How a computer does the same thing
+Ones for the prefix, zeros for the suffix
+A program cannot see "/27". It is given a second 32-bit number, the mask: a 1 wherever the prefix is, a 0 wherever the suffix is. For /27 that is 27 ones and then 5 zeros.
+Cut it into bytes. Three are all ones, 255 each. The last is 11100000 = 128 + 64 + 32 = 224. So the mask is 255.255.255.224.
+AND gives the first address
+AND compares two bits and gives 1 only if both are 1. So under a 1 of the mask the bit stays, and under a 0 it becomes 0. The prefix is kept and the suffix is cleared. In the last byte:
+01010010 AND 11100000= 01000000 = 64
+NOT turns the mask around
+NOT flips every bit, so now the ones sit on the suffix:
+NOT 11100000 = 00011111 = 31
+The suffix can be anything from 0 to 31. That is 31 + 1 = 32 addresses.
+OR gives the last address
+OR gives 1 if at least one of the two bits is 1. With the flipped mask, every suffix bit becomes 1 and the prefix stays:
+01010010 OR 00011111= 01011111 = 95
+Is it a mask?
+The ones always come first, so a mask byte is 0, 128, 192, 224, 240, 248, 252, 254 or 255. 255.225.0.0 is not a mask: 225 is 11100001, with a 1 after zeros.
+The mask and the /27 say the same thing. AND with the mask gives the first address.
+[figure] Address 167 199 170 0 1 0 1 0 0 1 0 = 82 Mask 255 255 255 1 1 1 0 0 0 0 0 = 224 AND: first 167 199 170 0 1 0 0 0 0 0 0 = 64 NOT mask 0 0 0 0 0 0 1 1 1 1 1 = 31 Address OR NOT mask: last 167 199 170 0 1 0 1 1 1 1 1 = 95
+[remember] Mask: n ones, then zeros. Address AND mask: first. Address OR NOT mask: last. NOT mask + 1: count.
+
+## ch7:fast-byte | The fast way on paper: one byte, one step
+The question
+Find the first and last address of the block that contains 200.107.16.17/18. Writing 32 bits works, but one byte is enough.
+Which byte
+The prefix covers two whole bytes, 16 bits, and 2 bits of the third. Copy the bytes before it. The bytes after it are 0 in the first address and 255 in the last.
+The mask in that byte
+Two ones, then six zeros: 11000000, which is 128 + 64 = 192.
+The step between blocks
+The six suffix bits of this byte can count 64 values, and 256 − 192 = 64 gives that at once. So blocks start every 64 in this byte: at 0, 64, 128 and 192.
+Where the address falls
+The third byte is 16. The start at or below it is 0. The next block starts at 64, so this one ends at 63:
+200.107.0.0 to 200.107.63.255
+The step is 256 minus the mask byte, and every block starts at a multiple of the step. Practice: “First and last address”.
+[figure] Given 200.107.16.17/18 Byte 18 = 8 + 8 + 2: the third Mask there 11000000 = 192 Step 256 − 192 = 64 First 200.107.0.0 Last 200.107.63.255 The third byte, 0 to 255, in steps of 64 0 to 63 64 to 127 128 to 191 192 to 255 16 is here
+[remember] Step = 256 − mask byte. First: the multiple of the step at or below your byte. Last: one before the next multiple.
+
+## ch7:usable | Addresses or hosts? Read the question
+A block of 64 addresses cannot serve 64 computers. The first address is the network's own name. The last one is the broadcast address, which means "every machine in this network". Neither may be given to a computer.
+What remains is for usable hosts. A host is a computer at the edge of the network, like Alice's or Bob's.
+usable = N − 2 = 64 − 2 = 62
+The words of a question tell you which count it wants. "A subnet of 64 addresses" is a /26. "A network for 63 hosts" needs 63 + 2 = 65 addresses. 64 is too few, so it takes 128, a /25.
+In this course, sizes are counted in addresses unless the question says hosts.
+If it says hosts, add 2 before you round up.
+[figure] Hosts needed 30 62 63 network .0 62 usable hosts .1 to .62 broadcast .63 62 + 2 = 64, already a power of 2. The block is 14.24.74.0/26.
+[remember] Usable hosts = N − 2: the first address names the network, the last one is the broadcast address.
+
+## ch7:block-size | How large must the block be?
+You can now read any block. The job that is left is to make them, so that everyone who asks gets enough addresses. Start with one request.
+A company that connects others to the Internet, an ISP, asks for 1,000 addresses. A block is everything that shares a prefix, and each bit the suffix gains doubles it. So the sizes are 256, 512, 1,024, 2,048, with nothing between them.
+512 is too few. 1,024 is the first size that is enough, so the ISP gets that, and 24 addresses are spare. To write the block down, we also need its prefix length. Since 1,024 = 210, the suffix has 10 bits, and the prefix has the rest of the 32. In the formula N is the number of addresses and n is the length of the prefix:
+n = 32 − log2 N = 32 − 10 = 22
+The logarithm only asks which power of 2 the size is. For 1,024 the answer is 10. So the ISP gets a /22.
+Round the request up to a power of 2. The power gives the prefix.
+[figure] Start Moving a packet Delay, rate and loss Addresses and blocks Subnetting | Addresses asked for 300 1,000 1,024 1,025 1,000 asked /23 512 /22 1,024 /21 2,048 512 is too few. 1,024 = 210 is the first size that is enough, with 24 to spare. n = 32 − 10 = 22.
+[remember] Round up to a power of 2, N. Then n = 32 − log2 N.
+
+## ch7:block-rules | A block cannot start just anywhere
+In 14.24.74.0/24, a department needs 64 addresses, and the next free one is .16. May its block run from .16 to .79? That is 64 addresses, the right number.
+Look at the bits. A block of 64 has 6 suffix bits, so all its addresses must share the other 26. In the last byte, the first address is 16, 00010000, and the last is 79, 01001111. One begins with 00, the other with 01. They do not share a prefix, so no /26 covers this run.
+Now choose .64 in the figure. The suffix counts from all 0 to all 1 while the prefix stays 01. It works because 64 itself ends in six zeros: it is a multiple of the size.
+Larger blocks obey the same rule, one byte further left. 1,024 addresses are 1,024 ÷ 256 = 4 steps of the third byte, so that byte must be a multiple of 4. 18.14.12.0/22 is a block. A /22 cannot start at 18.14.13.0.
+The first address must be a multiple of the size.
+[figure] First address 14.24.74.16 14.24.74.64 14.24.74.96 14.24.74.128 Runs of 64 addresses that share their first 26 bits /26 /26 /26 /26 .0 .64 .128 .192 A block of 64 placed at 14.24.74.16 no .16 .79 Not a block. The first addresses belong to 14.24.74.0/26 and the rest to 14.24.74.64/26. First address 14 24 74 0 0 0 1 0 0 0 0 = 16 Last address 14 24 74 0 1 0 0 1 1 1 1 = 79
+[remember] A block of N addresses starts at a multiple of N. Anywhere else, its addresses do not share one prefix.
+
+## ch7:equal-subnets | Splitting a block into equal parts
+An organization rarely wants one large network. It wants one for each department, carved out of the block it already has. Each part is a subnet.
+Each part needs a prefix of its own, so that routers can tell the parts apart. So we make the prefix longer. Take 14.24.74.0/24 and move 2 bits from the suffix to the prefix. Two bits have 22 = 4 values, so there are four subnets, each a /26 with 64 addresses.
+These 2 bits are the number of the subnet. So an address now has three parts: network, subnet and host. The rest of the Internet looks only at the first.
+A large case works the same way. To split 130.56.0.0/16 into 1,024 = 210 subnets, add 10: 16 + 10 = 26. Each is a /26 with 64 addresses. The last one ends where the whole block ends, so it is 130.56.255.192 to 130.56.255.255.
+Each borrowed bit doubles the number of subnets and halves their size. Practice: “Equal subnets, small and very many”.
+[figure] Number of subnets 2 4 8 16 14.24.74.0/24: 256 addresses n = 24 4 subnets, /26: 64 addresses each 1 /26 2 /26 3 /26 4 /26 .0 .64 .128 .192 The 32 bits of an address network 24 bits subnet 2 bits host 6 bits
+[remember] 4 = 22 subnets: add 2 to the prefix length. 1,024 = 210: add 10. Want 5? Make 8, the next power of 2.
+
+## ch7:vlsm | Unequal subnets: the full procedure
+The request
+An organization owns 14.24.74.0/24, 256 addresses. Its departments A, B and C need 120, 60 and 10. Equal parts of 64 would be too small for the 120, so each gets its own prefix length. This is called VLSM. Write the needs down from large to small.
+Round every need up
+A block is a power of 2, so 120 takes 128, 60 takes 64, and 10 takes 16. The striped ends are addresses that go unused. Each size gives a prefix: 128 = 27, so 32 − 7 = 25. Check the sum before placing anything: 128 + 64 + 16 = 208, not more than 256.
+Place the 128
+Start at the lowest address, .0. A block of 128 covers .0 to .127. The last address is the first plus 128, minus 1, because .0 itself counts.
+Place the 64
+The next free address is .128. Ask the question from before: is 128 a multiple of 64? It is, twice. So B starts right there.
+Place the 16
+The next free address is .192, and 192 = 12 × 16. C takes .192 to .207.
+Write what is left
+The 48 addresses from .208 to .255 stay in reserve. A full answer lists them too. Practice has this with new numbers: “Unequal subnets, with the steps”.
+[figure] Needs Round up Place A Place B Place C What is left Addresses needed, drawn to scale A 120 B 60 C 14.24.74.0/24, 256 addresses free 256 next free: .0 Subnet Needs Gets Prefix First Last A 120 B 60 C 10 14.24.74.0/24 has 256 addresses, and all of them are free.
+[remember] Round up, add up, place large to small. First = next free address. Last = first + size − 1.
+
+## ch7:leftovers | What is left over, written as blocks
+The plan left 48 addresses free, .208 to .255. Can they be given out later as one subnet? No: 48 is not a power of 2. They have to be cut into blocks, and the same two rules decide where.
+Start at the low end, .208, and try sizes from large to small. 64 is more than what is left. 32 would fit, but 208 ÷ 32 = 6.5, so a block of 32 may not start here. 208 ÷ 16 = 13, so take a block of 16, 14.24.74.208/28.
+The next free address is .224, and 32 are left. 224 ÷ 32 = 7, a whole number, so a block of 32 takes the rest: 14.24.74.224/27.
+So the organization can still add a department that needs 32 addresses, but not one that needs 40, even though 48 are free.
+Free addresses are useful only as blocks that obey both rules.
+[figure] First block, at .208 Second block, at .224 The end of the block: subnet C, then 48 free addresses C 16 /28 16 /27 32 .192 .208 .224 .255 Size Enough left? Start ÷ size Result 64 no, only 32 left too large 32 yes 224 ÷ 32 = 7 take .224/27
+[remember] From the low end, take the largest block that still fits and whose size divides the start. Repeat.
+
+## ch7:aggregation | Many blocks, one line for the world
+Cutting a block up has a price: every piece is one more line in somebody's table. Joining blocks again keeps the tables of distant routers short.
+An ISP has given four customers a /26 each, side by side from 160.70.14.0. It could announce four blocks to the rest of the world, and every distant router would store four lines that all lead to the same ISP.
+Instead it joins them. Two neighbouring /26 blocks are the two halves of a /25, and the two /25 blocks are the halves of one /24. The ISP announces only 160.70.14.0/24. This is address aggregation.
+A packet for any of the four reaches the ISP by that one line. The ISP's own router knows the four smaller blocks and sends the packet to the right customer.
+Two halves of one larger block merge, and the prefix gets one bit shorter. Take the third customer away, and the fourth block has no partner.
+[figure] Customers All four Without the third The blocks /26 /26 /26 /26 .0 .64 .128 .192 Merge the halves /25 /25 .0 .128 One block /24 .0 One advertisement: 160.70.14.0/24
+[remember] Merging 2 equal halves: n − 1. Merging 4: n − 2. The world stores one line; the ISP sorts out the rest.
+
+## ch8:weighted-graph | Give every link a cost, and “best” becomes a sum
+Which way from A to E is best? Draw the network as a weighted graph. Each circle (a node) is a router. Each line (an edge) is the network joining two routers. The number on it is its cost, chosen by the people who run it: a slow or expensive link gets a larger number.
+Now the question is arithmetic. Add the costs along each route:
+A → B → E costs 2 + 4 = 6A → D → E costs 3 + 5 = 8
+The best route is the one with the smallest total cost. It need not have the fewest links. From B to G, the two-link route through C costs 8, and the three-link route through E and F costs 7.
+[figure] A → B → E A → D → E B → C → G B → E → F → G 2 3 5 4 4 3 5 2 1 A B C D E F G 2 + 4 = 6
+[remember] Routers are nodes, the networks between them are edges with costs. Best means least total cost.
+
+## ch8:bellman-ford | What a neighbor’s claim is worth to you
+So the neighbors send their costs. Those are costs from where they stand, so a router has to turn them into its own. B wants the cost to F. Its three neighbors each claim a cost: A says 8, C says 4, E says 2. To use a claim, B must first get to that neighbor, so it adds the cost of its own link. That gives three totals, one for each neighbor. It keeps the smallest, which is what min means:
+min(2 + 8, 5 + 4, 4 + 2) = min(10, 9, 6) = 6
+B records cost 6 and next hop E. Write cBE for the link cost 4, and DEF for E’s claim 2. The same line for any router x and destination y, with neighbors a, b and c, is the Bellman-Ford equation:
+Dxy = min( cxa + Day, cxb + Dby, cxc + Dcy )
+Add the link, then take the smallest total. The smallest claim alone decides nothing.
+[figure] 2 3 5 4 4 3 5 2 1 A 8 B C 4 D E 2 F G Neighbor Link Claim for F Total A 2 8 2 + 8 = 10 C 5 4 5 + 4 = 9 E 4 2 4 + 2 = 6
+[remember] New cost = link to the neighbor + the neighbor’s claim. The neighbor with the smallest total becomes the next hop.
+
+## ch8:dv-update | One update: B hears from A, then from E
+Before any message
+You know the rule for one destination. A real message carries a whole vector, so the rule is used once in every row. B starts with its boot vector, the column Old B. The small letter is the next hop: 2 A means “cost 2, send to A”.
+A’s vector arrives
+A sends its whole vector, the column A says. These are costs measured from A. B is not at A, so it cannot use them yet.
+Add the link
+To use a route of A, a packet must first cross the link from B to A, cost 2. So B adds 2 to every entry. ∞ plus 2 is still ∞.
+Keep the smaller, row by row
+Now each row holds two real routes: the one B had, and the one through A. B may choose, so it keeps the cheaper (ringed). Only D improves, from ∞ to 5, and its next hop becomes A.
+The same with E’s vector
+Old B is now the result of the first update. This link costs 4. F goes from ∞ to 4 + 2 = 6, by E. D stays at 5, because 4 + 5 = 9 is worse. G is still ∞: neither A nor E knew a way.
+B’s vector changed, so B tells all its neighbors.
+[figure] B alone A’s vector arrives Add the link Keep the smaller E’s vector arrives 2 3 5 4 4 3 5 2 1 A B C D E F G To Old B A says 2 + A says New B A 2A B 0 C 5C D ∞ E 4E F ∞ G ∞ 
+[remember] In each row: the smaller of the old cost and (link + neighbor’s cost). No change, no message.
+
+## ch8:dv-rounds | Repeat until no vector changes
+One update made B’s vector better. If every router keeps doing this, do all of them end up with the best costs? Let all seven do it at once. Real routers do not wait for each other (they are asynchronous), and that makes a messy story on paper.
+So on paper we work in rounds. In each round every router sends its vector, and everyone calculates only with the vectors of the round before. Nothing found during a round may be used until the next one.
+Follow A’s cost to G through the buttons. The last line repeats what everyone said in the round before, with A’s two neighbors ringed. Press Round 2: in round 1 B had reached 8, so A gets 2 + 8 = 10. In the same round B improves to 7, but A hears that only in round 3: 2 + 7 = 9. News travels one link in each round, and A’s cheapest way to G has four links.
+In round 4 nothing would change, and that is how the routers know they are done. The vectors have converged: they are the costs of the seven least-cost trees. Practice: “Good news travels fast”.
+[figure] 2 3 5 4 4 3 5 2 1 A B C D E F G At boot Round 1 Round 2 Round 3 To A B C D E F G A 0 2 7 3 6 8 9 B 2 0 5 5 4 6 7 C 7 5 0 10 6 4 3 D 3 5 10 0 5 7 8 E 6 4 6 5 0 2 3 F 8 6 4 7 2 0 1 G 9 7 3 8 3 1 0 to G, round 2 10 7 3 8 3 1 0 A to G: B said 7, D said 8 in the round before. min(2 + 7, 3 + 8) = 9, through B
+[remember] In round k, use only the vectors of round k − 1. A round with no change means you are done.
+
+## ch8:dijkstra | Dijkstra: grow the tree from the cheapest node
+Step 0: the root’s own links
+With the map in hand, A grows its own tree by Dijkstra’s algorithm. D(y) is the best cost to y found so far. Row 0 holds A’s links. The small letter is the router just before: 2 A means “cost 2, coming from A”. A cost of ∞ means no way is known yet.
+Step 1: choose, then try its links
+Choose the smallest cost outside the tree, ringed in row 0: B at 2. It joins, its cost is final, and its column stays empty from now on. B opens new ways. Add B’s 2 to each of its links, and write the sum if it is smaller than the cell above: C becomes 2 + 5 = 7, and E becomes 2 + 4 = 6. The letter in both is B. Copy the other cells down.
+Step 2: no improvement is fine
+The smallest is now D at 3. Through D, E would cost 3 + 5 = 8, worse than 6. The cell keeps 6 B.
+Steps 3 and 4: E, then C
+E joins at 6 and gives F a cost of 6 + 2 = 8. C joins at 7 and gives G a cost of 7 + 3 = 10.
+Step 5: a cost improves twice
+F joins at 8 and lowers G to 8 + 1 = 9. The letter changes with the cost, from C to F.
+Step 6: the tree is complete
+Order: A, B, D, E, C, F, G. With n routers: about n steps, each over up to n costs, so n × n searches. Practice: “Dijkstra, with the first rows filled”.
+[figure] 2 3 5 4 4 3 5 2 1 A 0 B 2 C ∞ D 3 E ∞ F ∞ G ∞ Step Added B C D E F G 0 A 2A ∞ 3A ∞ ∞ ∞ 1 B 7 6 ∞ ∞ 2 D 7 ∞ ∞ 3 E 8 ∞ 4 C 10 5 F 6 G A knows its own links. Every other cost is ∞.
+[remember] Two moves, repeated: the cheapest node outside joins, then each of its links is tried.
+
+## ch8:predecessors | Read the routes backwards
+The finished table gives a cost and a “from” letter for each router. The letter is the predecessor, the router just before it on the best path. But a forwarding table needs the next hop, the first router on the path. How do we get it from the letters?
+Here is a busier network, with the last cost and letter of each router. Take F: 7 B. It comes from B, and B comes from A. Reading back gives A → B → F, so the next hop is B.
+Follow the letters back to the root. The last router before the root is the next hop. E is 6 D, and D comes from A, so its next hop is D. For a direct neighbor such as C this table repeats its name; many tables write a dash there instead.
+Sometimes two routers outside the tree tie for the smallest cost. Either may join first. The costs come out the same, so take them in alphabetical order.
+[figure] 4 5 3 2 3 4 6 4 4 3 2 5 A 0 B 4 C 5 D 3 E 6 F 7 G 8 To Cost, from Path read back Next hop B 4A B ← A B C 5A C ← A C D 3A D ← A D E 6D E ← D ← A D F 7B F ← B ← A B G 8B G ← B ← A B
+[remember] The letter in the table is the previous router. Trace the letters back to the root to find the next hop.
+
+## ch8:rip-update | A RIP message arrives: add one, then three cases
+A message from a neighbor arrives. Which of its routes should a router take over? A RIP router always sends its whole table. R2’s table reaches R1, who adds one hop to each cost and writes R2 as the next router. Then each received route meets the old one. R1 keeps the old one, except in three cases.
+1. The network is new. N4 and N5 are added at cost 2.
+2. The received cost is lower. Not so for N3: 2 is no better than 1.
+3. The next router is the same. Press “N4 is lost”. R2 now reports N4 at 16. That is worse than 2, yet R1 must accept it, because the old route came from R2 too. The one who gave you the route has just told you it changed. Practice: “RIP tables by hand”.
+[figure] First message N4 is lost Network Old R1 R2 sends Received (+1) New R1 Why N1 1 1 not mentioned: keep N2 1 1 not mentioned: keep N3 1 1 2, by R2 1 not lower: keep N4 1 2, by R2 2, by R2 new: add N5 1 2, by R2 2, by R2 new: add
+[remember] Add 1 hop. Take the received route if it is new, cheaper, or from the same next router (even when worse).
+
+## ch8:ospf-cost | OSPF: the same road, with real costs
+RIP thinks a fast fiber and an old slow line are equal: one hop each. OSPF, Open Shortest Path First, gives every network a cost of its own, from its throughput, delay or reliability. The cost can even differ by the type of service a packet asks for.
+Same chain, now with costs. From R1 to N4 the packet crosses N2, N3 and N4:
+5 + 3 + 4 = 12
+N1 is not counted: R1 is already past it. Compare the table with RIP’s. The next routers are the same; only the costs changed.
+OSPF is link state. Each router floods its links, builds the LSDB and runs Dijkstra. So a broken router harms less than in RIP, where its errors are passed on from table to table.
+[figure] N1 cost 4 N2 cost 5 N3 cost 3 N4 cost 4 R1 R2 R3 4 3 + 4 = 7 5 + 3 + 4 = 12 Table of R1 Network Next router OSPF cost RIP hops N1 direct 4 1 N2 direct 5 1 N3 R2 8 2 N4 R2 12 3
+[remember] OSPF cost = sum of the costs of the networks crossed, from the first router to the destination network.
+
+## ch3b:burst | Noise rarely changes only one bit
+The last chapter left a question open: how can a check at the end of a frame notice a flipped bit? First we must know what damage to expect.
+Noise bends the signal, and the receiver reads a 0 as a 1 or a 1 as a 0. That wrong bit is an error. One wrong bit in a frame is a single-bit error. Two or more are a burst error.
+To say how big a burst is, we measure its length, from the first wrong bit to the last, both included. On the right, the 4th, the 5th and the 8th bit are wrong:
+8 − 4 + 1 = 5 bits
+Why 5, when only 3 bits are wrong? Because the noise was there the whole time. Bits 6 and 7 came through by luck. We will need this length again: it decides whether a CRC is sure to catch the burst.
+[figure] Start Errors and spare bits Distance Parity CRC What a CRC catches Checksum Hamming code | 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 sent 0 1 0 0 0 1 0 0 0 1 0 0 0 0 1 1 ↓ ↓ ↓ received 0 1 0 1 1 1 0 1 0 1 0 0 0 0 1 1 burst, 5 bits long Sixteen bits as sent and as received.
+[remember] Burst length = last wrong bit − first wrong bit + 1, good bits in between included.
+
+## ch3b:noise-rate | The same noise hits more bits on a faster link
+Should we prepare for single wrong bits or for bursts? That depends on how many bits pass while the noise lasts, because every one of them can be damaged. So count them. The data rate says how many bits pass in one second, and the noise lasts only a part of that second. Multiply the two:
+bits hit = data rate × duration of the noise
+The duration must be in seconds, because the rate counts bits per second. Take noise that lasts 1/100 of a second. A link of 1 kbps sends 1,000 bits per second, so 10 bits pass during the noise. On a link of 1 Mbps it is 10,000 bits. The noise is the same. The faster link loses more.
+Could noise hit just one bit? Only if it is as short as that bit. At 1 Mbps a bit lasts a millionth of a second, and noise almost always lasts longer.
+So bursts are the usual case, and single wrong bits are the exception. When we compare methods later, the important question will be: does it catch bursts?
+[figure] Noise of 1/100 s Noise of 2 ms 1 kbps the noise covers 10 bits 1 Mbps the same noise covers 10,000 bits data rate bits hit by 1/100 s of noise 1500 bps 15 12 kbps 120 100 kbps 1,000 100 Mbps 1,000,000 Time runs to the right. One cell is one bit.
+[remember] Bits hit = rate × duration. Noise outlasts one bit, so bursts are the usual case.
+
+## ch3b:distance | Counting the bits that differ
+On the cube, we counted edges to see whether an error could be missed. Real words are longer, and nobody can draw their cube. But an edge was only one changed bit, so we can count without a picture: in how many places do the two words differ?
+That number is the Hamming distance, written d(x, y). To find it, put the two words under each other and take the XOR of each column, written ⊕. XOR gives 1 where the bits differ and 0 where they are the same. So the number of 1s in the result is the distance:
+10101 ⊕ 11110 = 01011d(10101, 11110) = 3
+What does this 3 mean? If 10101 was sent and 11110 arrived, then exactly 3 bits are wrong. The distance between what was sent and what arrived is the number of wrong bits.
+[figure] Start Errors and spare bits Distance Parity CRC What a CRC catches Checksum Hamming code | Two 5-bit words Two codewords of the 3-bit code x 1 0 1 0 1 y 1 1 1 1 0 x ⊕ y 0 1 0 1 1 3 ones, so the words differ in 3 positions: d = 3. A 1 in the last row marks a position where the two words differ.
+[remember] XOR the two words and count the 1s: that is the Hamming distance.
+
+## ch3b:dmin | The two closest codewords decide
+Now we can say how many wrong bits a code is sure to catch. Call that number s.
+A codeword x is sent and up to s bits go wrong. Each one is a step away from x, so the word that arrives lies inside the circle around x.
+The error is missed only if another codeword lies in there too. So even the nearest one, y, must be at least one step further than s. This must hold for every pair, so the closest pair decides. Its distance is the minimum Hamming distance, dmin:
+dmin = s + 1
+Our 3-bit code has dmin = 2, so s = 1: it is sure to catch one wrong bit, as the cube showed. To be sure of 3, you need dmin = 4.
+With more wrong bits than s, some errors are still caught, but nobody can promise it.
+[figure] s = 1 s = 2 s = 3 x y distance 2 radius s Detect 1 error: the distance must be 1 + 1 = 2. Black squares are two codewords. Rings on the line are the words between them, one flipped bit apart.
+[remember] Guaranteed detection of s errors needs a minimum distance of s + 1.
+
+## ch3b:take-off | The recipe: erase the 1s from the left
+Make three empty places
+The data is 1001. Write three zeros behind it: 1001000. They are empty places that the check bits will fill. Why three? 1011 has four bits. You will stop when fewer than four places are left, so at most three bits remain, and they need three places. It is always one fewer than the bits of the divisor.
+Put 1011 under the first 1
+Find the first 1 from the left. Write 1011 so that it starts exactly under that 1.
+XOR the columns
+Four columns have two bits: 1 and 1 give 0, 0 and 0 give 0, 0 and 1 give 1, 1 and 1 give 0. The last three have nothing under them, so copy them down. The first 1 is erased.
+Do the same again
+The first 1 is now in the third place. Write 1011 under it and XOR again. That 1 is erased too.
+Stop when 1011 no longer fits
+The next 1 has only three places left, and 1011 needs four. So stop. The last three places hold 110. These are the check bits.
+On paper this recipe is called a division. 1011 is the divisor, and what is left at the end is the remainder.
+[figure] start 1 0 0 1 0 0 0 data and 3 empty places ⊕ 1 0 1 1 1011 under the first 1 = 0 0 1 0 0 0 0 the first 1 is erased ⊕ 1 0 1 1 1011 under the next 1 = 0 0 0 0 1 1 0 that 1 is erased too Data 1001, divisor 1011.
+[remember] Add the zeros. Put the divisor under the first 1, XOR, repeat. When it no longer fits, the last places are the remainder.
+
+## ch3b:crc-sender | The same recipe, as you write it on paper
+Set it up
+Same numbers as before: data 1001, divisor 1011, and r = 4 − 1 = 3 zeros. The steps are the same too. But on paper you look at only four bits at a time and move along one place at a time, where the recipe jumped straight to the next 1.
+The first four bits
+Take 1001. It starts with 1, so write the divisor 1011 under it, and a 1 on top, in the row called the quotient. XOR gives 0010.
+Move one place to the right
+The first bit of 0010 is 0: it is done, so cross it out. 010 is left. Now you have three bits and need four, so copy the next bit of the word down to the end. This is called bringing down a bit. It is a 0: 0100.
+It starts with 0
+0100 starts with 0, so there is no 1 to erase. Write 0 on top and a row of zeros underneath. XOR changes nothing. Move on as before: cross out the first bit, bring down the next. That gives 1000.
+It starts with 1
+Write 1 on top and 1011 under 1000. XOR gives 0011. Cross out the first bit and bring down the last one: 0110.
+The last round
+0110 starts with 0: write 0 on top and a row of zeros underneath. Cross out the first bit. Nothing is left to bring down, so stop. The three bits left, 110, are the remainder.
+Build the codeword
+It is the same 110 as before. Put it where the zeros were. The quotient is not used.
+codeword = 1001 110
+The dataword followed by the remainder is sent: 1001110. Practice has this division with new numbers, at both ends.
+[figure] 1 0 1 0 quotient, not sent 1 0 1 1 1 0 0 1 0 0 0 the data, then 3 zeros 1 0 1 1 leading bit 1: write the divisor 0 0 1 0 0 0 0 0 0 leading bit 0: write zeros 0 1 0 0 0 1 0 1 1 0 0 1 1 0 0 0 0 0 leading bit 0: write zeros 0 1 1 0 remainder Dataword 1001, divisor 1011. Green bits are the ones brought down.
+[remember] Append r zeros, divide with XOR, then replace the zeros by the remainder.
+
+## ch3b:checksum-idea | Higher up, add instead of dividing
+A check made by adding
+The CRC guards a frame on one link, and hardware does the work. The network and transport layers check for errors too, but in software, where adding is easier than dividing. Their redundant bits are a checksum.
+Take five numbers of 4 bits each: 7, 11, 12, 0 and 6.
+Sender: add
+7 + 11 + 12 + 0 + 6 = 36. In binary, 36 = 32 + 4, so 100100. That is six bits. But the checksum must be a 4-bit number like the others.
+Sender: wrap
+So cut off the two extra bits on the left, 10, and add them to the four that remain: 10 + 0100 = 0110, which is 6. This is called wrapping. Nothing is thrown away, and the result fits in four bits.
+Sender: flip
+Turn every 0 into 1 and every 1 into 0: 0110 becomes 1001. This is the complement. It is 9, and 9 is the checksum. The sender sends 7, 11, 12, 0, 6 and 9.
+Receiver: add all six
+36 + 9 = 45, in binary 101101. Wrap: 10 + 1101 = 1111.
+Why all 1s? The data gives 0110 and the checksum is its opposite, 1001. In every column one of them has the 1.
+Receiver: flip, and expect 0
+Flip 1111 and you get 0000: accept. Anything else means an error.
+Sender: add, wrap, flip. Receiver: the same over everything, and expect 0.
+[figure] Start Errors and spare bits Distance Parity CRC What a CRC catches Checksum Hamming code | 7 11 12 0 6 9 Sender sum 36 = 100100 wrap 10 + 0100 = 0110 (6) flip = 1001 (9) 9 is the checksum Receiver sum 45 = 101101 wrap 10 + 1101 = 1111 (15) flip = 0000 (0) complement 0: accept Play Step back From the start Five 4-bit numbers and their checksum, the last box.
+[remember] Checksum = complement of the wrapped sum. At the receiver the complement must be 0.
+
+## ch3b:checksum-hex | A 16-bit checksum, worked in hexadecimal
+The right column
+The real Internet checksum works the same way, with words of 16 bits: four hexadecimal digits each. (A is 10, B 11, C 12, D 13, E 14, F 15.) Here they are 3456, ABCC, 02BC and EEEE. Start on the right: 6 + C + C + E is 6 + 12 + 12 + 14 = 44. On paper you carry when a column passes 9. In hexadecimal you carry when it passes 15, and each carry is worth 16. 44 = 2 × 16 + 12, so write C, which is 12, and carry 2.
+The other columns
+Second column, with the carry first: 2 + 5 + 12 + 11 + 14 = 44, write C, carry 2. Third: 2 + 4 + 11 + 2 + 14 = 33, write 1, carry 2. Fourth: 2 + 3 + 10 + 0 + 14 = 29, write D, and 1 is left over. The sum is 1D1CC.
+Wrap the carry
+The sum has five digits and the word only four. Add the extra 1 back at the right end: D1CC + 1 = D1CD.
+Complement
+Flip every bit. For a hexadecimal digit that is the same as 15 minus the digit: D is 13, and 15 − 13 = 2. So D gives 2, 1 gives E, C gives 3, D gives 2.
+checksum = 0x2E32
+The four words and 0x2E32 are sent. The drill in Practice has new words.
+[figure] carries 2 2 2 item 1 3 4 5 6 item 2 A B C C item 3 0 2 B C item 4 E E E E sum 1 D 1 C C add the overflow back 1 wrapped sum D 1 C D checksum 2 E 3 2 Four 16-bit words in hexadecimal. The small red digits are the carries.
+[remember] Add column by column in base 16, add the overflow back, then take 15 minus each digit.
+
+## ch3b:correct-distance | Repairing means choosing the nearest codeword
+To repair a word, the receiver must guess which codeword was sent. Few wrong bits are more likely than many, so the best guess is the closest codeword. This works only if there is just one.
+Our 3-bit code fails here. 111 is one step from 011, from 101 and from 110, so the receiver cannot choose.
+How far apart must codewords be? Suppose up to t bits go wrong. Draw a circle of radius t around every codeword: it holds every word that can arrive from it. If the circles do not touch, a received word lies in only one, and the guess is right. That takes t steps in each circle and one between them:
+dmin = 2 × t + 1
+So detecting needs s + 1, and correcting needs 2t + 1. To correct 1 bit the distance must be 3. To correct 10 it must be 21, which usually costs too many redundant bits.
+[figure] t = 1 t = 2 t = 3 x y distance 3 radius t Correct 1 error: the distance must be 2 × 1 + 1 = 3. Black squares are codewords. Rings on the line are the words between them, one flipped bit apart.
+[remember] To correct t errors the minimum distance must be 2t + 1.
+
+## ch3b:parity-places | Four parity bits, and where they go
+One parity bit tells the receiver only that some bit is wrong. To repair the word, the receiver must know which bit. So the sender adds several parity bits, and each parity bit checks different positions. This is a Hamming code.
+Take the data 1001101. It has 7 bits, and the sender adds 4 parity bits. (Why 4 are enough comes at the end of this section.) Together they fill 11 positions, numbered from the right.
+The rows on the right show which positions each parity bit checks. r4 checks the positions that need a 4 when you build their number from 8, 4, 2 and 1: 4, 5 = 4 + 1, 6 = 4 + 2 and 7 = 4 + 2 + 1. The other rows work the same way.
+Now look for a position that stands in one row only. Position 5 stands in two rows, so a parity bit there would change two checks at once. Positions 1, 2, 4 and 8 stand in one row each. So the parity bits go to positions 1, 2, 4 and 8, and each can be set without changing another check.
+The data bits, marked d, fill the other positions from left to right:
+1 0 0 r8 1 1 0 r4 1 r2 r1
+On the next slide, the sender works out the four missing bits.
+[figure] position 11 10 9 8 7 6 5 4 3 2 1 bit d d d r8 d d d r4 d r2 r1 r1 11 9 7 5 3 1 r2 11 10 7 6 3 2 r4 7 6 5 4 r8 11 10 9 8 An 11-bit codeword. Each lower row shows the positions that one parity bit looks after.
+[remember] Parity bits sit at 1, 2, 4, 8, where a bit belongs to one check only. All other positions hold data.
+
+## ch3b:ham-sender | Hamming code at the sender, worked in full
+Place the data
+The sender wants every row to have an even number of 1s, so that a wrong bit will show as an odd row. The data 1001101 is already in its places: from left to right at positions 11, 10, 9, 7, 6, 5 and 3. Positions 8, 4, 2 and 1 are still empty.
+The first group
+r1 looks after the positions with a 1 in their sum, which are the odd ones. Count the 1s in the data there: positions 3, 5, 7, 9 and 11 hold 1, 0, 1, 0, 1. That is three 1s, an odd number. One more is needed, so r1 = 1 makes the group even.
+The groups of 2 and 4
+Do the same for the next two groups. Positions 3, 6, 7, 10 and 11 hold four 1s, already even, so r2 = 0. Positions 5, 6 and 7 hold two 1s, also even, so r4 = 0.
+The last group
+Positions 9, 10 and 11 hold one 1. That is odd, so one more is needed: r8 = 1.
+Read the codeword
+Every place is filled, so this is the word that is sent. Read it from position 11 down to 1.
+codeword = 10011100101
+Each parity bit makes its own group even, and each is computed from data bits only.
+[figure] position 11 10 9 8 7 6 5 4 3 2 1 codeword 1 0 0 1 1 1 0 0 1 0 1 r1 1 0 1 0 1 1 3 ones, so 1 r2 1 0 1 1 1 0 4 ones, so 0 r4 1 1 0 0 2 ones, so 0 r8 1 0 0 1 1 one, so 1 Data 1001101. The parity bit of each group is the shaded cell in its row.
+[remember] Place the data around positions 8, 4, 2, 1, then make every group even.
+
+## ch3b:overlap | Find the wrong bit with four counts
+One bit changes on the way
+The sender has sent 10011100101, the word you just built. Noise changes one bit, and 10010100101 arrives. The receiver sees only this word and does not know which bit is wrong.
+The receiver could compare the word with every valid codeword and take the nearest. But this code has 128 valid codewords, so comparing takes too long. Four counts give the same answer.
+Check 1
+Every bit has a position: 11 on the left, 1 on the right. Check 1 counts the 1s at positions 11, 9, 7, 5, 3 and 1. The bits there are 1, 0, 0, 0, 1, 1. That is three 1s, an odd number.
+The sender made the number of 1s even in every check. So an odd number means: one of these six bits is wrong.
+Check 2
+Check 2 counts the same word again, but at positions 11, 10, 7, 6, 3 and 2. The bits there are 1, 0, 0, 1, 1, 0. Three 1s: odd. So the wrong bit is one of these six bits too.
+Check 4 and check 8
+Check 4 counts positions 7, 6, 5 and 4. The bits are 0, 1, 0, 0. One 1: odd.
+Check 8 counts positions 11, 10, 9 and 8. The bits are 1, 0, 0, 1. Two 1s: even. So none of these four bits is wrong.
+Add the numbers of the odd checks
+Checks 4, 2 and 1 are odd:
+4 + 2 + 1 = 7
+So bit 7 is wrong. Bit 7 is 0, so the receiver flips bit 7 to 1. The repaired word is 10011100101. That is exactly the word the sender sent, and the nearest valid codeword, found without the list.
+Why adding gives the position
+Every position was put into the checks whose numbers add up to that position. 7 = 4 + 2 + 1, so position 7 is counted in checks 4, 2 and 1. 5 = 4 + 1, so position 5 is counted in checks 4 and 1.
+That is also why the checks are called 1, 2, 4 and 8. With these four numbers you can add up to every position from 1 to 11, and to each position in only one way.
+[figure] position 11 10 9 8 7 6 5 4 3 2 1 word 1 0 0 1 0 1 0 0 1 0 1 check 1 1 0 0 0 1 1 3 ones: odd check 2 1 0 0 1 1 0 3 ones: odd check 4 0 1 0 0 1 one: odd check 8 1 0 0 1 2 ones: even The top row is the word that arrived. Each check counts only the bits shown in its row.
+[remember] Count the 1s in each check. Add the numbers of the odd checks: the sum is the position of the wrong bit.
+
+## ch3b:ham-size | How many parity bits are enough?
+For 7 data bits the sender added 4 parity bits. Why 4? Parity bits cost space, so we want as few as possible, but enough to name every position that can be wrong.
+Each check passes or fails, so r checks give 2r different results. We need one result for every position that can be wrong, and one more for "no error". With m data bits there are m + r positions, and with the result for "no error" that makes m + r + 1. The checks must give at least that many results:
+2r ≥ m + r + 1
+Try values of r, from small to large. For m = 7 data bits, 3 gives 8 ≥ 11, which is false: too few results. 4 gives 16 ≥ 12, which is true. So 7 data bits need 4 parity bits, 11 bits in all.
+For 4 data bits, 3 are exactly enough: 8 ≥ 8. This is the well-known Hamming (7, 4) code.
+Every Hamming code has dmin = 3. By the rule 2t + 1, it corrects one wrong bit.
+[figure] data bits m parity bits r codeword m + r 2r and m + r + 1 1 2 3 4 ≥ 4 2 3 5 8 ≥ 6 3 3 6 8 ≥ 7 4 3 7 8 ≥ 8 5 4 9 16 ≥ 10 6 4 10 16 ≥ 11 7 4 11 16 ≥ 12 10 4 14 16 ≥ 15 The smallest r that satisfies the rule, for a few sizes.
+[remember] Take the smallest r with 2 to the power r at least m + r + 1.
+
+## ch3c:danger-time | How long is a frame in danger?
+To find out how well ALOHA works, we first need to know how easily a frame is hit. Station B sends a frame at time t. The frame has 200 bits and the channel carries 200 kbps, so sending it takes 200 / 200,000 s = 1 ms. This is the frame time, Tfr, the transmission delay of one frame.
+Whose frame can destroy it? Move the other frame and look for the overlap. If it starts less than 1 ms before B, it is still on the air when B begins. If it starts in the 1 ms after t, B is still sending. Any other start misses B.
+So no other station may start in the 1 ms before B, nor in the 1 ms during B. This stretch is the vulnerable time: in pure ALOHA it is two frame times.
+vulnerable time = 2 × Tfr = 2 ms
+[figure] t − 1 ms t t + 1 ms A our frame B a start in here hits B: 2 × Tfr The other frame starts A starts 0.6 ms before B and is still on the air when B begins. Both frames are lost.
+[remember] Pure ALOHA: a frame is in danger for one frame time before its start and one during it.
+
+## ch3c:quiet-window | When must everybody else be quiet?
+Make the vulnerable time concrete. Frames have 1000 bits and the channel carries 1 Mbps. Your station starts to send at exactly 10 ms. When may no other station start?
+First, how long is a frame on the air? Tfr = 1000 bits ÷ 1,000,000 bits per second = 0.001 s = 1 ms. So your frame is on the air from 10 ms to 11 ms.
+Pure ALOHA. Somebody who started at 9.5 ms is still sending when you begin. Somebody who starts at 10.5 ms begins while you are sending. Both hit you. Only a start before 9 ms or after 11 ms is safe. So the dangerous stretch runs from 9 to 11 ms: 2 ms.
+Slotted ALOHA. Everybody starts on the beat, at 9, 10 or 11 ms. A frame from 9 ms ends exactly when yours begins. Only another start at 10 ms hits you, so the dangerous stretch is one slot: 1 ms.
+[figure] Another station starts at Pure ALOHA Slotted ALOHA 8.5 ms safe: it ends at 9.5 ms waits for the slot at 9 ms: safe 9.5 ms hits you until 10.5 ms waits for the slot at 10 ms: hits you 10.5 ms hits you from 10.5 ms waits for the slot at 11 ms: safe 11.5 ms safe: you ended at 11 ms waits for the slot at 12 ms: safe
+[remember] Frame time first. Pure: one frame time before and one during. Slotted: only the same slot.
+
+## ch3c:load | More frames, less traffic
+Is ALOHA any good? To judge it, ask how much of the channel does useful work. Measure in frame times, so that the speed of the channel does not matter. Let G be the average number of frames that all stations together start in one frame time, the load. Let S be the average number that get through in one frame time, the throughput.
+Few frames: the channel is mostly empty. Many frames: they destroy each other. In between there is a best load.
+A frame survives only if nobody else starts in its vulnerable time. Frames start at random moments, and for such moments probability theory gives the chance that nobody starts: e−G for one frame time and e−2G for two. Here e is the fixed number 2.718. You use this result, you do not have to derive it. Load times chance gives what gets through:
+pure: S = G × e−2G   slotted: S = G × e−G
+What does such a number mean? Take pure ALOHA with G = ½, one frame in every two frame times. The chance that nobody else starts in those two frame times is e−1 = 0.368. So of the ½ frame that is sent, the part 0.368 survives: ½ × 0.368 = 0.184. In 100 frame times, about 18 frames arrive.
+At its best, pure ALOHA reaches 0.184, at G = ½. Slotted ALOHA reaches 0.368, at G = 1. So even in the best case more than 60% of the time is lost, and that is why people looked for something better. Try other loads in the figure.
+[figure] G = ¼ ½ 1 2 0.0 0.1 0.2 0.3 0.4 0 1 2 3 G, frames started per frame time S, frames that get through per frame time slotted pure G = ½ S Frames through in 1000 frame times Pure, dashed 0.184 184 Slotted, solid 0.303 303
+[remember] Pure: at most 18.4% at G = ½. Slotted: at most 36.8% at G = 1.
+
+## ch3c:aloha-work | How many frames get through, on paper
+Frame time
+A question usually gives bits and seconds and asks how many frames arrive each second. The formulas work in frame times, so we change to frame times first, and back to seconds at the end. Frames of 200 bits on a channel of 200 kbps. All stations together start 500 frames per second. First the frame time: Tfr = 200 / 200,000 s = 1 ms. So one second holds 1000 frame times.
+Load
+500 frames spread over 1000 frame times: G = 500 / 1000 = ½.
+Throughput
+Pure ALOHA: S = ½ × e−1 = 0.184. Slotted: S = ½ × e−½ = 0.303. These are frames per frame time.
+Back to seconds
+One second has 1000 frame times, so 0.184 × 1000 = 184 frames per second survive in pure ALOHA, and 303 in slotted. Multiply by the 1000 frame times, not by the 500 frames. 
+You may also meet the number 92
+The course table multiplies differently: 0.184 × the 500 frames that were sent = 92. It reads 0.184 as "18.4% of the frames sent". But S counts frames per frame time, so 184 is the number that fits the formula.
+For you this means: work out 184. If the answers on the paper offer 92 and not 184, the question follows the course table, so choose 92.
+The best case
+If a question asks for the most frames possible, use 0.184 or 0.368 directly. At 10 Mbps with 1000-bit frames a second has 10,000 frame times: 1840 or 3680 frames.
+[figure]  1000 frames/s 500 frames/s 250 frames/s Frame times per second 1000 1000 1000 Load G 1 ½ ¼ Pure: S 0.135 0.184 0.152 Pure: survive per second 135 184 152 Slotted: S 0.368 0.303 0.195 Slotted: survive per second 368 303 195
+[remember] Tfr, then G, then S, then S × (frame times per second).
+
+## ch3c:stations | Three stations, one slot
+Sometimes the load is not given as G. Instead each station has its own habit. In every slot A sends with probability 0.2, B with 0.3 and C with 0.4.
+When does B succeed? B must send, and both others must stay silent. A is silent with probability 1 − 0.2 = 0.8, C with 1 − 0.4 = 0.6. Three things must happen together, so multiply:
+0.3 × 0.8 × 0.6 = 0.144
+So B gets a frame through in about 14 of 100 slots.
+One sends, all the others stay silent: multiply. Only one station can win a slot, so the whole network gets the sum of the three.
+Waiting multiplies too. B wins for the first time in slot 2 if it fails once and then succeeds: (1 − 0.144) × 0.144 = 0.123.
+With N equal stations, each sending with probability p, one given station succeeds with probability p × (1 − p)N − 1.
+The first factor is the station that sends. The second is there once for each of the others, because all of them must be silent.
+That is ALOHA: very simple, but most of the time is lost. One small change makes it much better.
+[figure] Station It sends The others are silent It succeeds A 0.2 0.7 × 0.6 0.084 B 0.3 0.8 × 0.6 0.144 C 0.4 0.8 × 0.7 0.224 Network 0.452
+[remember] Success of one station = it sends × every other one is silent. Network = the sum over the stations.
+
+## ch3c:first-bit | Until the first bit has arrived
+How long is a CSMA frame in danger? Take the worst case, two stations at the ends of the cable. The propagation delay between them, Tp, is 5 μs, and a frame takes Tfr = 10 μs.
+A starts. For 5 μs D hears nothing and might start as well. Then the first bit arrives, and from that moment D hears the signal and waits. Every station in between heard it even earlier.
+So the vulnerable time of CSMA is Tp, however long the frame is.
+Follow the same frame to its end. The last bit comes 10 μs after the first, because it left 10 μs after it. Some part of the cable carries this frame from 0 to 15 μs, that is Tfr + Tp.
+[figure] frame nothing heard yet A D sending 10 μs danger 5 μs frame arrives 10 μs 15 μs
+[remember] CSMA vulnerable time: Tp. The cable is in use for Tfr + Tp.
+
+## ch3c:bad-news | How late can the bad news come?
+A station can only notice a collision while it is sending. So how long must it keep sending before it can be sure that nobody hit its frame? As long as bad news can still arrive.
+A and B are at the two ends, Tp = 25.6 μs apart, and A starts at 0. B starts at 5 μs, and A hears it one trip later, at 5 + 25.6 = 30.6. The later B starts, the later A hears the news. Try 15.
+How late can B start? Try 30. A's first bit has reached B at 25.6, so B hears it and stays silent. The last dangerous moment is just before 25.6. Then the news needs another 25.6 to travel back:
+latest bad news = Tp + Tp = 2 × Tp = 51.2 μs
+After one round trip without trouble, A is safe: its signal has reached everybody, and nobody new will start.
+[figure] B starts at 5 μs 15 μs just before 25.6 30 μs A B starts, 0 starts hears B, 30.6 μs B starts at 5, the news reaches A at 30.6 μs.
+[remember] A hears B at (B's start + Tp). B can start until Tp, so the latest news comes at 2 × Tp.
+
+## ch3c:min-frame | Why a frame must not be too short
+Bad news can come as late as 51.2 μs on this cable. But once A's last bit is out, A throws its copy of the frame away and stops listening for collisions.
+The figure shows the worst case: B starts just before A's first bit arrives, and the news reaches A after almost a whole round trip.
+A must still be sending then. So the frame must last at least a full trip there and back:
+Tfr ≥ 2 × Tp
+Use the rule as a test. Say one trip takes 3 μs and a frame lasts 5 μs. The full trip takes 2 × 3 = 6 μs, longer than the frame. So some collisions would go unnoticed.
+Press the second button to see this happen: a frame of 30 μs is over too early. The news arrives, but A has stopped listening. It believes that all went well, so it never sends the lost frame again.
+[figure] Tfr = 51.2 μs Tfr = 30 μs A B starts starts just before A arrives notices at 51 μs A is still sending when the news comes.
+[remember] CSMA/CD works only if Tfr is at least 2 × Tp.
+
+## ch3c:min-frame-work | From a distance to a number of bits
+One way
+The rule gives a time, but a frame is measured in bits. So we turn the shortest allowed time into a number of bits. On a 10 Mbps network a signal needs Tp = 25.6 μs from one end to the other. If a question gives a distance, find Tp first: distance / speed.
+There and back
+The shortest allowed frame time is 2 × Tp = 51.2 μs.
+Into bits
+At 10 Mbps, 10 bits leave in every microsecond. 10 × 51.2 = 512 bits, which is 64 bytes.
+Faster, same length
+Now speed up the network and keep the cable. The trip still takes 51.2 μs, but ten times more bits leave in that time. The minimum frame grows with the rate: 5120 bits at 100 Mbps, 51,200 at 1 Gbps, 512,000 at 10 Gbps. The drill in Practice has new cables.
+[figure] Rate One way There and back Minimum frame 10 Mbps 25.6 μs 51.2 μs 512 bits 100 Mbps 25.6 μs 51.2 μs 5,120 bits 1 Gbps 25.6 μs 51.2 μs 51,200 bits 10 Gbps 25.6 μs 51.2 μs 512,000 bits
+[remember] Minimum frame = rate × 2 × Tp. At 10 Mbps and 25.6 μs: 512 bits = 64 bytes.
+
+## ch3c:cd-work | Who notices the collision, on paper
+Write down the ends
+Two stations send on the same cable. We want to know if their frames collide, and which of the two notices. Tfr = 40 μs, Tp = 25 μs. A starts at 0, B at 23 μs. A is finished at 0 + 40 = 40. B would be finished at 23 + 40 = 63.
+Do they collide?
+A's first bit reaches B at 0 + 25 = 25 μs. B starts at 23, before that. It heard nothing, so it sends: yes, they collide.
+Does B notice?
+The news reaches B at 25 μs. B is sending until 63. 25 is before 63, so B notices. It has sent for 2 μs.
+Does A notice?
+B's first bit reaches A at 23 + 25 = 48 μs. A was finished at 40. 48 is after 40, so A does not notice. It believes that its frame arrived.
+Why it failed
+A will never send this frame again, so it is lost. The reason is the rule from before: a frame must last a full trip there and back. 40 μs is less than 2 × 25 = 50 μs, so this frame is too short for the cable.
+[figure] A B starts, 0 μs starts, 23 μs notices, 25 μs too late, 48 μs done, 40 μs
+[remember] News arrives at the other start + Tp. Compare it with your own end.
+
+## ch3c:own-channel | Split the channel and never meet
+The third family gives every station a part of the channel for itself. Nobody competes and nobody has to ask. Four stations share a channel that is 12 MHz wide and carries 8 Mbps. (MHz measures how wide a range of frequencies is. Picture a road 12 meters wide that can be cut into lanes.)
+Split the frequencies: FDMA. Each station gets its own band and may use it all the time. Between neighbors stays an empty strip, a guard band, so that they do not disturb each other. Four bands have three gaps. With 0.5 MHz each, 12 − 1.5 = 10.5 MHz are left, so each station has 10.5 / 4 = 2.625 MHz.
+Or split the time: TDMA. Each station gets the whole band, but only in its own slot. In a round of 20 ms each of the four slots lasts 20 / 4 = 5 ms. At 8 Mbps that is 8,000,000 × 0.005 = 40,000 bits.
+Nothing collides, but an empty band or slot is wasted when its owner is silent.
+[figure] Start Send when you like Listen first Ask first A channel of your own | FDMA TDMA time frequency station 1: 2.625 MHz, all the time station 2: 2.625 MHz, all the time station 3: 2.625 MHz, all the time station 4: 2.625 MHz, all the time
+[remember] FDMA: own band, all the time. TDMA: whole band, own slot.
+
+## ch4:why-limits | Why a frame needs 64 bytes
+The minimum of 64 bytes was not chosen at random. It comes from the rule you know from CSMA/CD. A station notices a collision only while it is still sending. Once its last bit is out, it stops checking. So how long can the news of a collision take?
+Take the worst case on the largest 10 Mbps network, and step through the moments in the figure. On that network the signal of A needs at most 25.6 μs to reach D. That is a limit set by the standard: the time in the cable plus the delay in the equipment on the way. Just before it arrives, D starts to send, and the two signals collide. The garbled signal needs another 25.6 μs to run back. A hears of it after 51.2 μs.
+10 Mbps is 10 bits in every microsecond. So in 51.2 μs a card sends 51.2 × 10 = 512 bits, which is 64 bytes. The 64-byte frame is only now finished, so A notices. A 32-byte frame was over after 25.6 μs. Its sender believes that all went well, and the frame is lost.
+The minimum is a time, written as a number of bits. It will matter again when the bits go faster.
+[figure] 13 μs 25.6 μs 38 μs 51.2 μs A frame of 64 bytes A D 512 of 512 bits sent A was sending until now, so it notices the collision. A frame of 32 bytes A D 256 of 256 bits sent A finished long ago. It notices nothing.
+[remember] A sender must still be sending when the news of a collision returns: 51.2 μs at 10 Mbps, which is 512 bits or 64 bytes.
+
+## ch4:efficiency | How much of 10 Mbps is really used
+One frame at a time
+On a shared cable only one frame should travel at a time, and stations lose time to collisions and waiting. How much is left depends on the length of the cable. Take 2500 m of cable alone, with a signal at 2 × 108 m/s. A bit needs 2500 / (2 × 108) = 12.5 μs from end to end.
+Time to send a frame
+A frame of 512 bits at 10 Mbps takes 512 / 10 = 51.2 μs to send.
+How full is the cable?
+While the signal crosses the cable, the sender cannot know about a collision. So what matters is how long this time is compared with the frame. Divide the first by the second: a = 12.5 / 51.2 = 0.244. This number a says how many frames fit on the cable at once. Here it is about a quarter of one.
+The formula
+Measurements on standard Ethernet give this rule for the useful share of the time:Efficiency = 1 / (1 + 6.4 × a)
+With a = 0.244 that gives 1 / (1 + 1.56) = 1 / 2.56 = 0.39. Only 39% of the 10 Mbps carries frames.
+Longer frames help
+The longest frame has 1518 bytes, 1518 × 8 = 12,144 bits. Sending it takes 1214.4 μs, so a = 12.5 / 1214.4 = 0.01. The efficiency is 1 / (1 + 0.064) = 94%. Long frames and short cables waste less.
+[figure] 512 bits 12,144 bits Propagation delay 2500 / (2 × 108) 12.5 μs Transmission delay 512 / 10 51.2 μs a 12.5 / 51.2 0.244 Efficiency 1 / (1 + 6.4 × a) 39% Share of the 10 Mbps that carries frames
+[remember] a = propagation delay / transmission delay. Efficiency = 1 / (1 + 6.4 a): 39% for 512-bit frames on 2500 m.
+
+## ch4:bridge | Cut the cable in two with a bridge
+Twelve stations share one 10 Mbps cable. Any two of them can collide, so all twelve form one collision domain. If they take equal turns, each gets 10 / 12 = 0.83 Mbps.
+A bridge divides the cable into separate segments. It passes a frame to another segment only when the receiver is there. Two stations talking inside one segment no longer disturb the others.
+With one bridge and two segments, there are two collision domains of six stations. Each segment has the full 10 Mbps for itself, so a station gets 10 / 6 = 1.67 Mbps. With four segments of three, it gets 10 / 3 = 3.33 Mbps.
+Nothing became faster. Fewer stations share each cable. The gain is twofold: fewer collisions, and more bandwidth for each station.
+[figure] No bridge Two segments Four segments Bridge 2 collision domains of 6 stations. Each station: 10 / 6 = 1.67 Mbps.
+[remember] A bridge splits the collision domain. Bandwidth per station = 10 Mbps / stations in its segment.
+
+## ch4:ten-times | The same frame, ten times faster
+By the 1990s rivals ran at 100 Mbps. Ethernet followed, with the same addresses, the same frame and the same minimum of 512 bits. The result is Fast Ethernet.
+Then the old rule bites: a sender must still be sending when the news of a collision returns. But at 100 Mbps, 100 bits leave in every microsecond, so 512 bits last only 512 / 100 = 5.12 μs. Look at the middle cable. The last bit is out, and the signal is only a fifth of the way. Any news will come too late. Signals cannot travel faster, so the network must be ten times shorter: 250 m instead of 2500 m.
+Fast Ethernet came with two ways out. Keep the hub and CSMA/CD, and accept 250 m. Or use a full-duplex switch, where nothing collides and the limit is gone.
+Old cards still fit new ports: with autonegotiation two devices agree on the best rate both have.
+[figure] Start One shared cable The frame Addresses From a cable to a switch Ten times faster | Half of the bits sent Last bit sent 10 Mbps, 2500 m: after 51.2 μs A D 512 of 512 bits sent A was sending until now, so it notices the collision. 100 Mbps, 2500 m: after 5.12 μs A D 512 of 512 bits sent A has finished. The signal is only a fifth of the way. 100 Mbps, 250 m: after 5.12 μs A D 512 of 512 bits sent A was sending until
+[remember] Same 512 bits, ten times faster: 51.2 μs becomes 5.12 μs, so 2500 m becomes 250 m.
+
+## ch13:additive | The additive cipher: shift every letter
+The oldest way to scramble a text is to replace each letter by another, a substitution cipher. To do it with arithmetic, number the letters: a = 0, b = 1, up to z = 25.
+Alice and Bob agree on the key 15, and Alice encrypts hello. She adds 15 to every letter's number. In the formula P is the number of the plain letter, k is the key, and C is the number of the encrypted letter:
+C = (P + k) mod 26
+Here mod 26 is the remainder after dividing by 26, so counting past z starts again at a. The letter h gives 7 + 15 = 22, W. The letter l gives 11 + 15 = 26, which wraps to 0, A.
+Both l's became A: a letter always gets the same substitute, wherever it stands. Such a cipher is monoalphabetic.
+[figure] key = 15 plaintext value + 15 mod 26 ciphertext h 07 22 22 W e 04 19 19 T l 11 26 00 − 26 A l 11 26 00 − 26 A o 14 29 03 − 26 D hello becomes WTAAD Drag the key. Every letter moves by the same amount.
+[remember] Additive cipher: C = (P + k) mod 26, with a = 0 to z = 25. Equal letters stay equal.
+
+## ch13:break-additive | Going back, with the key and without it
+Encrypting added the key, so decrypting must take it away again. Bob receives WTAAD. He knows the key 15, so he subtracts it:
+P = (C − k) mod 26
+W gives 22 − 15 = 7, h. A gives 0 − 15 = −15; a negative result needs 26 added, and −15 + 26 = 11 is l.
+Eve has no key, but only 25 keys change anything, since key 0 and key 26 leave every letter in place. She tries them all, a brute-force attack, until one line makes sense.
+With a long text she can skip the list. E is the most common letter in English, so the most common ciphertext letter probably stands for e, and the distance between the two is the key.
+The additive cipher fails twice: too few keys, and equal letters still look equal.
+[figure] 1vszzc 2uryyb 3tqxxa 4spwwz 5rovvy 6qnuux 7pmttw 8olssv 9nkrru 10mjqqt 11lipps 12khoor 13jgnnq 14ifmmp 15hello 16gdkkn 17fcjjm 18ebiil 19dahhk 20czggj 21byffi 22axeeh 23zwddg 24yvccf 25xubbe WTAAD decrypted with every key from 1 to 25.
+[remember] Decrypt with P = (C − k) mod 26, adding 26 to a negative result. Eve needs at most 25 tries.
+
+## ch13:key-count | A shared key for every pair runs out of hand
+AES is strong and fast, and it leaves one problem untouched: Alice and Bob must already share a key. Now let more people join.
+Take n people. Each shares a key with each of the other n − 1. That counts every pair twice, so divide by 2:
+n(n − 1)/2 shared keys
+Move the slider; every line is a key. For 100 people it is 100 × 99 / 2 = 4950, and each one must be delivered over a channel Eve cannot tap.
+What if nobody had to share a secret? Give each person one secret of their own and something public to go with it. Then 100 people need 100 secrets, and no secret ever travels.
+[figure] Start Attacks Ciphers by hand Modern ciphers Public keys and RSA Proving a message Proving who is there Inside the Internet Firewalls | people = 6 shared keys 6 × 5 / 2 = 15 with one key pair each 6 secrets people shared keys personal secrets 10 45 10 100 4950 100 1000 499 500 1000
+[remember] Symmetric keys for n people: n(n&nbsp;−&nbsp;1)/2 shared secrets. With asymmetric keys: n personal secrets.
+
+## ch13:rsa-keys | RSA: how Bob makes his two keys
+Two primes
+The best-known asymmetric cipher is RSA, published in 1977 by Rivest, Shamir and Adleman. Bob picks two different prime numbers, 7 and 11, called p and q, and multiplies them: n = 77.
+A second number
+To find a pair of keys that undo each other, Bob needs one more number. He subtracts 1 from each prime and multiplies again: 6 × 10 = 60. This number is written φ(n), read "phi of 77". He tells nobody. Why this number matters becomes clear once RSA has run.
+The public exponent
+He chooses a number e between 1 and 60 that shares no factor with 60. 13 is fine; 15 would fail: 5 divides both, and then no partner d exists. 1 would be useless: a number to the power 1 is itself, so nothing is hidden.
+The private exponent
+Now he needs the partner of e, the key that undoes it. He finds the number d for which e × d mod φ(n) = 1. It is 37: 13 × 37 = 481 = 8 × 60 + 1.
+Publish one, keep one
+The public key is (13, 77). The private key is (37, 77).
+Eve knows 77 but needs 60, and for that she must split 77 into its primes. With 77 it is easy. Real RSA uses numbers of more than 300 digits.
+[figure] step Bob's numbers two primes p = 7, q = 11 secret n = p × q 7 × 11 = 77 published φ(n) = (p − 1)(q − 1) 6 × 10 = 60 secret e, no common factor with φ(n) 13 published d, with e × d mod φ(n) = 1 37 secret public key (13, 77) private key (37, 77)
+[remember] n&nbsp;=&nbsp;p&nbsp;×&nbsp;q; φ(n) = (p − 1)(q − 1); e shares no factor with φ(n); e × d mod φ(n) = 1. Public (e, n), private (d, n).
+
+## ch13:rsa-find-d | Finding d on paper
+What is wanted
+Bob has published 13. Now he needs the private number that undoes it. A number d with 13 × d mod 60 = 1. With small numbers you can test: 61, 121, 181 and so on, until 13 divides one, 481 / 13 = 37. The table, called the extended Euclid method, always gets there. You do not have to see why it works. Every row does the same three things.
+Row 1: divide
+Start with the two numbers 60 and 13. Divide 60 by 13: 60 = 4 × 13 + 8. Write the quotient 4 and the remainder 8.
+Row 1: the t columns
+Beside the division run three t columns. The first two always start as t1 = 0 and t2 = 1. The third is worked out with the quotient, q, of the same row: t = t1 − q × t2, here 0 − 4 × 1 = −4.
+Slide left
+For the next row, everything moves one place to the left. Divided now are 13 and 8. The two t values are now 1 and −4. Row 2: 13 = 1 × 8 + 5, so the quotient is 1 and the remainder 5. And t = 1 − 1 × (−4) = 5.
+Repeat until the remainder is 1
+Row 3: 8 = 1 × 5 + 3, t = −4 − 1 × 5 = −9.
+Row 4: 5 = 1 × 3 + 2, t = 5 − 1 × (−9) = 14.
+Row 5: 3 = 1 × 2 + 1, t = −9 − 1 × 14 = −23. The remainder is 1, so this t is the answer, −23.
+Make it positive
+−23 + 60 = 37. If the answer is negative, add φ(n) once. Then check it: 13 × 37 = 481 = 8 × 60 + 1.
+Practice has this with new numbers: "Finding d by Euclid, then signing a digest".
+[figure] q r1 r2 r t1 t2 t 4 60 13 8 0 1 −4 1 13 8 5 1 −4 5 1 8 5 3 −4 5 −9 1 5 3 2 5 −9 14 1 3 2 1 −9 14 −23 2 2 1 0 14 −23 60 −23 + 60 = 37 and 13 × 37 mod 60 = 1 Each row: q and r come from dividing r1 by r2. The last row only shows that the remainder reaches 0; you may stop one row earlier.
+[remember] Divide until the remainder is 1; the t in that row is d. If it is negative, add φ(n).
+
+## ch13:rsa-encrypt | RSA at work: one number out, the same number back
+RSA encrypts numbers, so a text is first turned into numbers smaller than n. Alice wants to send 5. Both directions are the same operation, a power and a remainder. P is the number Alice wants to send, and C is the number that travels over the cable:
+C = Pe mod n   with Bob's public keyP = Cd mod n   with Bob's private key
+Alice looks up (13, 77), computes 513 mod 77 = 26 and sends 26. Bob uses 37, which only he knows: 2637 mod 77 = 5. The number is back; the next slide shows why.
+Eve saw 13, 77 and 26. Without 37 they are no use to her.
+Encrypt with the public exponent, decrypt with the private one; n is in both keys. Numbers this small are for learning the steps. They protect nothing.
+[figure] Alice Bob published (13, 77) secret (37, 77) 513 mod 77 encrypt 2637 mod 77 decrypt 26 P = 5 P = 5 Eve sees 13, 77 and 26
+[remember] C = Pe mod n with the receiver's public key; P = Cd mod n with the receiver's private key.
+
+## ch13:fast-powers | Computing 26 to the power 37 without a giant number
+Exponent in binary
+The number 2637 has more than 50 digits, but Bob needs only its remainder by 77. Write the exponent in binary: 37 is 100101, so 37 = 32 + 4 + 1.
+37 factors of 26 are 32 of them, times 4 of them, times 1. So he needs only 2632 × 264 × 261.
+Square and reduce
+Squaring doubles the exponent: 26² times 26² is 26⁴. So each line squares the result above it, and takes the remainder by 77 at once to keep it small: 26² = 676, remainder 60; 60² = 3600, remainder 58; and so on down to 2632.
+Remainders by hand
+For 676, divide: 676 / 77 = 8.7... Keep the whole part: 8 × 77 = 616, and 676 − 616 = 60.
+Multiply the used lines
+Take only the powers that appear in 37 and reduce after each product: 60 × 58 = 3480, remainder 15; 15 × 26 = 390, remainder 5.
+The answer is 5, the number Alice sent, and nothing larger than 3600 was ever written down.
+Practice has the whole way with new numbers: "RSA from the primes to the message".
+[figure] 37 = 100101 in binary = 32 + 4 + 1 power square the one above mod 77 261 26 26 262 26² = 676 60 264 60² = 3600 58 268 58² = 3364 53 2616 53² = 2809 37 2632 37² = 1369 60 60 × 58 = 3480 mod 77 = 15 15 × 26 = 390 mod 77 = 5
+[remember] Exponent in binary, square down the table with mod at every line, multiply only the powers you need.
+
+## ch13:diffie-hellman | Agreeing on a secret in public
+Suppose Alice and Bob trust no center and share nothing. With Diffie-Hellman they still get a shared key, although Eve hears every word.
+They agree openly on a prime, p = 23, and a number, g = 5. Alice picks a secret x = 6, Bob a secret y = 15. Now each raises 5 to the own secret and sends only the remainder after dividing by 23. Alice sends 56 mod 23 = 8; Bob sends 515 mod 23 = 19. Each raises what arrived to their own secret:
+Alice: 196 mod 23 = 2Bob: 815 mod 23 = 2
+Bob had already raised 5 to 15, and Alice raised that to 6. That is 15 × 6 = 90 fives multiplied. On the other side it is 6 × 15 = 90 fives, the same number. Both have gxy mod p. Eve has 23, 5, 8 and 19. Getting the secret 6 back from 8 is easy here and hopeless when the prime is large.
+Neither sends the key. Each sends a half that is useless without a secret. The set "Diffie-Hellman by hand" has new numbers.
+[figure] Alice’s secret x = 6 Alice secret x = 6 sends 56 mod 23 = 8 K = 196 mod 23 = 2 on the wire, seen by Eve p = 23, g = 5 8 → ← 19 Bob secret y = 15 sends 515 mod 23 = 19 K = 815 mod 23 = 2 Move Alice's secret. The numbers on the wire change, and both sides still end on the same K.
+[remember] Send gx mod p and gy mod p; raise what you receive to your own secret; both get gxy mod p.
+

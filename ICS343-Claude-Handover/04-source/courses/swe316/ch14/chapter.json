@@ -1,0 +1,23 @@
+{
+ "id": "ch14",
+ "num": 14,
+ "short": "Facade Pattern",
+ "title": "Facade Pattern",
+ "files": [
+  "content.js",
+  "origfigs.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 14: Facade Pattern. The student is learning it from these slides for a quiz (multiple choice and short answers).",
+  "numbers": "every computed value must come from the calc tool (ops ch14.*) when it is available. Never do arithmetic in your head.",
+  "calcTopics": ""
+ }
+}

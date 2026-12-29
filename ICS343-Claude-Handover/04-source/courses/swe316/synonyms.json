@@ -1,0 +1,20 @@
+{
+ "singleton": "single instance getInstance lazy eager double-checked synchronized private constructor global access thread safe",
+ "ocp": "open closed principle extension modification extend without changing abstraction",
+ "open-closed": "ocp open closed extension modification",
+ "coupling": "dependency loose tight interface decoupling",
+ "cohesion": "single responsibility focused class related methods",
+ "composite": "tree part-whole component leaf recursive uniform treatment children",
+ "state": "context state object behavior changes transitions finite state machine",
+ "strategy": "algorithm family interchangeable encapsulate runtime swap context",
+ "observer": "subject observers notify update publish subscribe push pull listener",
+ "facade": "simplified interface subsystem unified wrapper",
+ "command": "invoker receiver execute undo encapsulate request queue macro",
+ "template method": "skeleton algorithm abstract class hook primitive operations subclass steps",
+ "template": "template method hook skeleton",
+ "uml": "class diagram association aggregation composition inheritance realization dependency",
+ "gof": "gang of four design patterns catalogue creational structural behavioral",
+ "polymorphism": "override interface abstract dynamic dispatch",
+ "inheritance": "extends subclass superclass is-a",
+ "composition": "has-a delegation favor composition over inheritance"
+}

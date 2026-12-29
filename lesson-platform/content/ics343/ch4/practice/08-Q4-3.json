@@ -1,0 +1,26 @@
+{
+ "id": "ch4:Q4-3",
+ "num": "Q4-3",
+ "section": "s5",
+ "key": false,
+ "keyNote": "",
+ "book": "What are the common Fast Ethernet implementations?",
+ "explanation": "Fast Ethernet is 100 Mbps: **100Base-TX**, **100Base-FX** and **100Base-T4**. **1000Base-T4** starts with 1000, so it's Gigabit Ethernet (your slide's table labels 1000Base-T that way).",
+ "note": "",
+ "src": "Book (Forouzan 6e), Ch. 4, Q4-3",
+ "prompt": "Three of these are the common **Fast Ethernet** implementations. Which one is **not**?",
+ "options": [
+  "100Base-TX",
+  "100Base-FX",
+  "100Base-T4",
+  "1000Base-T4"
+ ],
+ "kind": "mcq",
+ "answer": 3,
+ "whyNot": [
+  "100Base-TX is Fast Ethernet. It uses two pairs with 4B5B and MLT-3.",
+  "100Base-FX is Fast Ethernet over fiber. It uses 4B5B and NRZ-I.",
+  "100Base-T4 is Fast Ethernet over four pairs of Cat 3 UTP.",
+  ""
+ ]
+}

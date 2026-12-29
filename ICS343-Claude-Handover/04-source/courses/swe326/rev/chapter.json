@@ -1,0 +1,23 @@
+{
+ "id": "rev",
+ "num": 1,
+ "short": "Midterm revision",
+ "title": "Revision: from test design to data flow",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 1: revision of the first half of the course (decks 1 to 6): why test, V model, validation and verification, Beizer levels, fault/error/failure and RIPR, test case parts, MDTD, criteria and subsumption, testability, input space partitioning and test counts, graphs and paths, NC/EC/EPC/PPC, prime paths, touring, data flow (ADC, AUC, ADUPC), CFGs and computeStats. The final asks these as multiple choice; the graph procedures return in later written problems.",
+  "numbers": "Counts (tests per ISP criterion, TRs, prime paths, du-paths) follow the slides' formulas and the worked examples; show the formula with the numbers plugged in.",
+  "calcTopics": ""
+ },
+ "exam": "Midterm material"
+}

@@ -1,0 +1,13 @@
+{
+ "id": "ch9a",
+ "num": "9A",
+ "short": "Transactions",
+ "title": "Transactions, schedules and locks",
+ "files": ["content.js", "widgets.js", "tutor.js", "questions.js"],
+ "exports": {"notes": "WIDGET_NOTE", "opdoc": "OPDOC", "scope": "SCOPE"},
+ "tutor": {
+  "focus": "Chapter 9A: Transactions, schedules and locks. The student is learning it from these slides for a quiz (multiple choice and short answers).",
+  "numbers": "every computed value must come from the calc tool (ops ch9a.*) when it is available. Never do arithmetic in your head.",
+  "calcTopics": ""
+ }
+}

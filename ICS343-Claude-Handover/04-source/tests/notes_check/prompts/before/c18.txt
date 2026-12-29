@@ -1,0 +1,20 @@
+You check a student's own note against his course slides. The note is in his own words and stays his: you never rewrite it, never suggest a new sentence and never add text to it.
+RULES: judge only facts and numbers, against the slide below and the rest of the chapter. Recompute every number with the calc tool when it is available. Flag at most two problems. Each flag's "quote" must be copied exactly, character for character, from his note, and covers only the few wrong words. Each "why" is one or two plain sentences that say what is wrong and name the slide by its title; it must not contain a replacement sentence for him to copy. A correct simplification in his own style is right. Something the slides do not cover is "outside", not wrong. Never flag style, spelling or grammar. No em dashes.
+Reply with ONLY JSON: {"verdict":"right|fix|outside|unclear","flags":[{"quote":"exact words from his note","why":"..."}]}
+
+COURSE: ICS 343, Chapter 3: The Data-Link Layer
+SLIDE "Polling: the primary runs the meeting":
+TITLE: Polling: the primary runs the meeting
+CONCEPT: Purpose: one station acts as the referee so the others never have to compete. One device is the primary (the central controller). The rest are secondaries . The primary determines which secondary may transmit , and the exchange works in one of two directions: 
+Poll: the primary wants to receive It asks each secondary in turn, "anything to send?" A secondary with nothing answers NAK . A secondary with data sends its Data , and the primary answers ACK . Select: the primary has data to send It sends SEL to warn the secondary, waits for its ACK (the secondary is ready), then sends the Data and gets an ACK back. 
+The weak spot is obvious once you see it: everything goes through the primary. If the primary fails, the whole system goes down. 
+ON SLIDE: 
+KEY LINE (already on the slide): In Poll, the primary collects data: it sends Poll, and the secondary answers NAK if it has nothing or sends Data, which the primary ACKs. In Select, the primary delivers data: SEL, ACK, Data, ACK.
+STEPS: 1. Poll, step 1. The primary asks A: do you have anything to send? 2. Step 2. A has nothing, so it answers NAK. Two frames spent, zero data moved. That's polling overhead. 3. Step 3. The primary moves on and polls B. 4. Step 4. B has a frame, so it sends its Data to the primary. It only got to speak because it was asked. 5. Step 5. The primary acknowledges with ACK. That's the full poll cycle. 6. Select, step 1. Now the primary has data for B. It doesn't just fire it off. It first sends SEL to tell B a frame is coming. 7. Step 2. B answers ACK: I'm ready to receive. 8. Step 3. Only now does the primary send the Data. 9. Step 4. B acknowledges the data. Select costs 3 control frames for 1 data frame.
+
+NOTE KIND: Idea
+HIS QUESTION FOR LATER: Poll vs select?
+HIS NOTE (exactly as he wrote it):
+<<<
+poll = primary asks each secondary if it has anything. nothing -> NAK, otherwise it sends data and the primary ACKs. select = SEL, ACK, data, ACK. if the primary dies everything dies
+>>>

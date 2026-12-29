@@ -1,0 +1,13 @@
+{
+ "id": "ch6",
+ "num": 6,
+ "short": "Node.js and Express",
+ "title": "Node.js and Express",
+ "files": ["content.js", "widgets.js", "tutor.js", "questions.js"],
+ "exports": {"notes": "WIDGET_NOTE", "opdoc": "OPDOC", "scope": "SCOPE"},
+ "tutor": {
+  "focus": "Chapter 6: Node.js and Express. The student is learning it from these slides for a quiz (multiple choice and short answers).",
+  "numbers": "every computed value must come from the calc tool (ops ch6.*) when it is available. Never do arithmetic in your head.",
+  "calcTopics": ""
+ }
+}

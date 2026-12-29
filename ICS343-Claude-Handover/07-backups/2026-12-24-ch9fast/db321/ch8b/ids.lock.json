@@ -1,0 +1,205 @@
+{
+ "chapter": "ch8b",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 321 · Chapter 8B|An index for the index|",
+   "s": 0,
+   "t": "ICS 321 · Chapter 8B",
+   "h": "An index for the index",
+   "q": ""
+  },
+  {
+   "id": "multi-level",
+   "fp": "1|Levels of an index|Walk down from the top block|",
+   "s": 1,
+   "t": "Levels of an index",
+   "h": "Walk down from the top block",
+   "q": ""
+  },
+  {
+   "id": "fan-out",
+   "fp": "1|Levels of an index|Each level is hundreds of times smaller|",
+   "s": 1,
+   "t": "Levels of an index",
+   "h": "Each level is hundreds of times smaller",
+   "q": ""
+  },
+  {
+   "id": "q-levels",
+   "fp": "1|Check · Levels of an index|A short column or a long one?|A table gets two dense multi-level indexes with the same block size. One is on a short code, the other on a long email address. What do you know about them?",
+   "s": 1,
+   "t": "Check · Levels of an index",
+   "h": "A short column or a long one?",
+   "q": "A table gets two dense multi-level indexes with the same block size. One is on a short code, the other on a long email address. What do you know about them?"
+  },
+  {
+   "id": "reads",
+   "fp": "2|Blocks a query reads|Four ways to find one row|",
+   "s": 2,
+   "t": "Blocks a query reads",
+   "h": "Four ways to find one row",
+   "q": ""
+  },
+  {
+   "id": "q-reads",
+   "fp": "2|Check · Blocks a query reads|The table grows|A table and its dense single-level index become twice as large. A query looks for one value. How does the largest number of index blocks it reads change?",
+   "s": 2,
+   "t": "Check · Blocks a query reads",
+   "h": "The table grows",
+   "q": "A table and its dense single-level index become twice as large. A query looks for one value. How does the largest number of index blocks it reads change?"
+  },
+  {
+   "id": "grow",
+   "fp": "3|Splits and balance|A split travels upwards|",
+   "s": 3,
+   "t": "Splits and balance",
+   "h": "A split travels upwards",
+   "q": ""
+  },
+  {
+   "id": "q-split",
+   "fp": "3|Check · Splits and balance|An index without free space|A sparse multi-level index has no free space in any of its blocks. A row is inserted into a table block that still has room for two rows. What happens to the index?",
+   "s": 3,
+   "t": "Check · Splits and balance",
+   "h": "An index without free space",
+   "q": "A sparse multi-level index has no free space in any of its blocks. A row is inserted into a table block that still has room for two rows. What happens to the index?"
+  },
+  {
+   "id": "b-trees",
+   "fp": "4|B-tree and B+tree|Is a value stored once or twice?|",
+   "s": 4,
+   "t": "B-tree and B+tree",
+   "h": "Is a value stored once or twice?",
+   "q": ""
+  },
+  {
+   "id": "q-btree",
+   "fp": "4|Check · B-tree and B+tree|All flights in airport order|A report reads all airports in order by moving through the bottom level of the index only. For which index does this give a complete list?",
+   "s": 4,
+   "t": "Check · B-tree and B+tree",
+   "h": "All flights in airport order",
+   "q": "A report reads all airports in order by moving through the bottom level of the index only. For which index does this give a complete list?"
+  },
+  {
+   "id": "physical",
+   "fp": "5|Physical design|Same answers, different speed|",
+   "s": 5,
+   "t": "Physical design",
+   "h": "Same answers, different speed",
+   "q": ""
+  },
+  {
+   "id": "create-index",
+   "fp": "5|Physical design|Which indexes already exist?|",
+   "s": 5,
+   "t": "Physical design",
+   "h": "Which indexes already exist?",
+   "q": ""
+  },
+  {
+   "id": "show-index",
+   "fp": "5|Physical design|Reading the result of SHOW INDEX|",
+   "s": 5,
+   "t": "Physical design",
+   "h": "Reading the result of SHOW INDEX",
+   "q": ""
+  },
+  {
+   "id": "q-show",
+   "fp": "5|Check · Physical design|Counting rows of SHOW INDEX|With InnoDB, Loan has the primary key LoanID and one foreign key, MemberID. Somebody runs CREATE INDEX DateIndex ON Loan (LoanDate, BranchCode). How many rows does SHOW INDEX FROM Loan return?",
+   "s": 5,
+   "t": "Check · Physical design",
+   "h": "Counting rows of SHOW INDEX",
+   "q": "With InnoDB, Loan has the primary key LoanID and one foreign key, MemberID. Somebody runs CREATE INDEX DateIndex ON Loan (LoanDate, BranchCode). How many rows does SHOW INDEX FROM Loan return?"
+  },
+  {
+   "id": "explain",
+   "fp": "6|EXPLAIN and tuning|Ask the database how it will run a query|",
+   "s": 6,
+   "t": "EXPLAIN and tuning",
+   "h": "Ask the database how it will run a query",
+   "q": ""
+  },
+  {
+   "id": "explain-type",
+   "fp": "6|EXPLAIN and tuning|The columns type and select_type|",
+   "s": 6,
+   "t": "EXPLAIN and tuning",
+   "h": "The columns type and select_type",
+   "q": ""
+  },
+  {
+   "id": "tuning",
+   "fp": "6|EXPLAIN and tuning|From a slow query to a new index|",
+   "s": 6,
+   "t": "EXPLAIN and tuning",
+   "h": "From a slow query to a new index",
+   "q": ""
+  },
+  {
+   "id": "q-explain",
+   "fp": "6|Check · EXPLAIN and tuning|What does this plan say?|The figure shows EXPLAIN for a query on Orders. What is the best conclusion?",
+   "s": 6,
+   "t": "Check · EXPLAIN and tuning",
+   "h": "What does this plan say?",
+   "q": "The figure shows EXPLAIN for a query on Orders. What is the best conclusion?"
+  },
+  {
+   "id": "finish",
+   "fp": "6|Finish||",
+   "s": 6,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-23"
+  },
+  {
+   "id": "few-levels",
+   "fp": "1|Levels of an index|A thousand times more rows, one or two more levels|",
+   "s": 1,
+   "t": "Levels of an index",
+   "h": "A thousand times more rows, one or two more levels",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "balanced",
+   "fp": "3|Splits and balance|Why the new level is at the top|",
+   "s": 3,
+   "t": "Splits and balance",
+   "h": "Why the new level is at the top",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "top-in-memory",
+   "fp": "2|Blocks a query reads|Often only one index block comes from the disk|",
+   "s": 2,
+   "t": "Blocks a query reads",
+   "h": "Often only one index block comes from the disk",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "lab",
+   "fp": "6|EXPLAIN and tuning|An index can help without reading fewer rows|",
+   "s": 6,
+   "t": "EXPLAIN and tuning",
+   "h": "An index can help without reading fewer rows",
+   "q": "",
+   "retired": "2026-12-24"
+  }
+ ]
+}

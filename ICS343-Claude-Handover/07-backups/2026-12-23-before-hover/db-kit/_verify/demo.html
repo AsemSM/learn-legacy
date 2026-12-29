@@ -1,0 +1,10 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>db-kit demo</title>
+<style>:root{color-scheme:light dark;--fk-ink:light-dark(#10242b,#e8f1f3);--fk-ink2:light-dark(#4d626a,#a3b8be);--fk-hair:light-dark(#b9c9ce,#37505a);--fk-paper:light-dark(#fff,#0d181d);--fk-a:light-dark(#0f5c6e,#7cc6d8);--fk-a-fill:light-dark(#d2e2e6,#24434d);--fk-b:light-dark(#2e7d4f,#8bcf9f);--fk-hit:light-dark(#b3261e,#ff9c90);--fk-hit-fill:light-dark(#f8dfdc,#4a2522);--fk-ok:light-dark(#2e7d4f,#8bcf9f);--fk-mark:light-dark(#ffe27a,#6b5f22);--fk-f-label:system-ui;--fk-f-note:system-ui;--fk-f-mono:ui-monospace,Consolas,monospace}
+body{margin:16px;max-width:680px;font:16px/1.5 system-ui;background:var(--fk-paper);color:var(--fk-ink)}h2{font-size:16px;margin:44px 0 12px}</style>
+<body><script>var API</script><script src="../engine.js"></script><script src="../css.js"></script><script src="../figures.js"></script><script src="../main.js"></script>
+<script>
+var F={name:'Flight',attrs:['FlightNumber R','AirlineCode R','DepartureTime'],uniq:[['FlightNumber','AirlineCode']],pk:['FlightNumber','AirlineCode'],types:{DepartureTime:'TIME'}},A={name:'Airport',attrs:['AirportCode R U','AirportName'],pk:['AirportCode']};
+var er={entities:[F,A],rels:[{a:'Flight',b:'Airport',name:'ArrivesAt',am:'many',ar:false,bm:'one',br:true,prefix:'Arrival'}]},data={name:'Seat',cols:['HallCode','SeatNumber','SeatType'],pk:['HallCode','SeatNumber'],rows:[['H1','1','front'],['H1','2','front'],['H2','1','NULL']]};
+[['er',{er:er,read:true}],['tables',{er:er,actions:true}],['rows',{tables:[data]}],['sql',{er:er}],['bridge',{er:er,edit:['ArrivesAt.am','ArrivesAt.ar','ArrivesAt.bm','ArrivesAt.br'],show:['tables','sql']}],
+['steps',{frames:[{er:er,t:'The drawing.'},{tables:API.implement(er).tables,t:'The tables.'}]}],['keytest',Object.assign({keep:['HallCode']},data)]].forEach(function(x){var h=document.createElement('h2'),d=document.createElement('div');h.textContent=x[0];document.body.append(h,d);API.figure(d,Object.assign({kind:x[0]},x[1]))});
+</script></body></html>

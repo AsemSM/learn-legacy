@@ -1,0 +1,489 @@
+Levels: 1 = positive, 0 = zero volts, -1 = negative; perBit:true = one level per bit, otherwise two half-bit levels per bit.
+
+G2-1. Which job belongs to the physical layer?
+   A) Choosing the next router for a packet
+   B) Deciding which station may send on a shared link
+   C) Turning the bits of a frame into a signal on the link
+   D) Checking a frame for errors with a CRC
+
+G2-2. A thermometer needle moves smoothly from 20 to 21 degrees, passing every value between them. What kind of data does the needle show?
+   A) Analog, since every value in between occurs
+   B) Digital, since a temperature is a number
+   C) Digital, since there are two end values
+   D) Periodic, since the day repeats
+
+G2-3. Which pair of signals is most used in data communications?
+   A) Nonperiodic analog and periodic digital
+   B) Periodic analog and periodic digital
+   C) Nonperiodic analog and nonperiodic digital
+   D) Periodic analog and nonperiodic digital
+
+G2-4. The wave below repeats over one second. What are its frequency and its period? [figure: [{"name":"","parts":[{"A":1,"f":4}],"second":"1 second"}]]
+   A) 8 Hz and 8 s
+   B) 4 Hz and 0.25 s
+   C) 4 Hz and 4 s
+   D) 0.25 Hz and 4 s
+
+G2-5. A sine wave starts at time 0 three quarters of a cycle along. What is its phase?
+   A) 270°
+   B) 75°
+   C) 135°
+   D) 90°
+
+G2-6. Two sine waves reach 5 V and repeat 10 times per second. One crosses zero going up at time 0, the other is at its peak at time 0. How do they differ?
+   A) In frequency only
+   B) In peak amplitude only
+   C) In phase only
+   D) In wavelength and phase
+
+G2-7. Red light has a frequency of 4 × 10¹⁴ Hz and travels through air at 3 × 10⁸ m/s. What is its wavelength?
+   A) 1.2 × 10²³ m
+   B) 0.75 µm
+   C) 1.33 µm
+   D) 0.75 mm
+
+G2-8. What is the wavelength of a signal?
+   A) The time that one of its cycles takes
+   B) The number of cycles in one second
+   C) The greatest height that it reaches
+   D) The distance it travels in one period
+
+Q2-15. Which of these measures the value of a signal at any moment?
+   A) Its frequency
+   B) Its amplitude
+   C) Its phase
+
+G2-9. How does a pure sine wave of 50 Hz look in the frequency domain?
+   A) One spike at 50 Hz
+   B) Fifty spikes, one per cycle
+   C) A smooth arc centred on 50 Hz
+   D) A filled area from 0 to 50 Hz
+
+G2-10. In the spectrum below, what is the bandwidth of the signal? [figure: [[200,8],[400,8],[600,8],[800,8]]]
+   A) 4
+   B) 800 Hz
+   C) 600 Hz
+   D) 200 Hz
+
+G2-11. Why can a single sine wave not carry a message?
+   A) Its energy is too small to reach the receiver
+   B) It repeats the same cycle, so nothing new arrives
+   C) It needs two wires, one for each half of the cycle
+   D) Its frequency changes too fast to be measured
+
+G2-12. A signal has the spectrum of a human voice, a continuous range from 0 to 4 kHz. Which statement is right?
+   A) It is a periodic signal with a bandwidth of 4 kHz
+   B) It is a nonperiodic signal with a bandwidth of 2 kHz
+   C) It is one sine wave with a frequency of 4 kHz
+   D) It is a nonperiodic signal with a bandwidth of 4 kHz
+
+P2-4. A signal can be decomposed into five sine waves with frequencies of 0, 20, 50, 100 and 200 Hz. What is its bandwidth? [figure: [[0,1],[20,1],[50,1],[100,1],[200,1]]]
+   A) 200 Hz
+   B) 180 Hz
+   C) 370 Hz
+   D) 40 Hz
+
+P2-47. Which has the wider bandwidth, a sine wave of 100 Hz or a sine wave of 200 Hz?
+   A) The 200 Hz wave, by 100 Hz
+   B) The 100 Hz wave, since its period is longer
+   C) Neither, since a single sine wave has a bandwidth of 0
+
+Q2-10. Can you tell from its frequency domain plot whether a signal is periodic?
+   A) No, only the time domain plot shows repetition
+   B) Yes, separate spikes mean periodic, a continuous shape nonperiodic
+   C) Yes, a wide spectrum means periodic, a narrow one nonperiodic
+   D) No, because both kinds have the same spectrum
+
+G2-13. A signal arrives with exactly its original shape, but only half as high. Which impairment is this, and what helps?
+   A) Distortion, and an amplifier
+   B) Attenuation, and an amplifier
+   C) Noise, and a filter
+   D) Attenuation, and a multiplexer
+
+G2-14. The noise on a telephone wire comes from a conversation on the wire beside it. What is this called?
+   A) Thermal noise
+   B) Induced noise
+   C) Attenuation
+   D) Crosstalk
+
+G2-15. The signal power is 2 W and the noise power is 2 mW. What is the SNR in decibels?
+   A) 30 dB
+   B) 1000 dB
+   C) 3 dB
+   D) 0 dB
+
+G2-16. A cable takes 6 dB from a signal, and an amplifier then adds 10 dB. The signal entered with 1 W. Roughly how much leaves the amplifier?
+   A) 4 W
+   B) 1.6 W
+   C) 2.5 W
+   D) 40 W
+
+G2-17. A digital signal has 8 levels. How many bits does each level carry?
+   A) 8
+   B) 4
+   C) 3
+   D) 2
+
+G2-18. You must download 50 pages per second. A page has 30 lines of 80 characters, and a character takes 8 bits. What bit rate do you need?
+   A) 120 kbps
+   B) 960 kbps
+   C) 19.2 kbps
+   D) 96 Mbps
+
+G2-19. Signals move at 2 × 10⁸ m/s in a cable and the sender transmits at 5 Mbps. How long is one bit on the cable?
+   A) 40 m
+   B) 25 m
+   C) 200 m
+   D) 1000 m
+
+G2-20. A noiseless channel has a bandwidth of 4 kHz and uses 4 signal levels. What is its highest bit rate?
+   A) 32 kbps
+   B) 8 kbps
+   C) 16 kbps
+   D) 12 kbps
+
+G2-21. The SNR of a channel is given as 30 dB. What goes into the Shannon formula as SNR?
+   A) 30
+   B) 3
+   C) 1000
+   D) 31
+
+G2-22. What can you do to raise the Shannon capacity of a channel?
+   A) Use more signal levels
+   B) Choose another line code
+   C) Send shorter frames
+   D) Use a wider bandwidth
+
+G2-23. A 2 MHz channel has an SNR of 255. You want to send at 12 Mbps. Is it possible, and with how many levels?
+   A) Yes, with 8 levels
+   B) Yes, with 6 levels
+   C) Yes, with 64 levels
+   D) No, the ceiling is 8 Mbps
+
+Q2-22. Which one gives the theoretical maximum bit rate of a noiseless channel?
+   A) The Nyquist formula
+   B) The Shannon capacity
+
+P2-32. A noiseless channel has a bandwidth of 200 kHz and uses four levels of digital signaling. What is its highest data rate?
+   A) 400 kbps
+   B) 1.6 Mbps
+   C) 800 kbps
+   D) 200 kbps
+
+P2-24. A channel has a large SNR. Which change raises its capacity more?
+   A) Doubling the SNR, which doubles the capacity
+   B) Doubling the bandwidth, which doubles the capacity
+   C) Either one, since both double the capacity
+   D) Neither one, since capacity depends on the levels
+
+G2-24. What is line coding?
+   A) Adding parity bits to a row of bits
+   B) Turning a row of bits into a digital signal
+   C) Turning an analog signal into bits
+   D) Replacing 4 bits by 5 bits
+
+G2-25. What does self-synchronizing mean for a line code?
+   A) The sender transmits a clock on a second wire
+   B) Every bit has the same voltage, so timing is easy
+   C) The signal changes often enough to keep the receiver's clock in step
+   D) Both ends read the time from the network
+
+G2-26. Which bits does this NRZ-L signal carry? [figure: [{"levels":[1,-1,-1,1,-1],"perBit":true,"name":"NRZ-L"}]]
+   A) 10110
+   B) 01001
+   C) 11101
+   D) 01101
+
+G2-27. The line was high before bit 1. Which bits does this NRZ-I signal carry? [figure: [{"levels":[-1,1,1,1,-1],"perBit":true,"name":"NRZ-I","note":"high before bit 1"}]]
+   A) 11001
+   B) 10110
+   C) 01010
+   D) 00110
+
+G2-28. Which bits does this Manchester signal carry? [figure: [{"levels":[-1,1,1,-1,1,-1,-1,1],"name":"Manchester"}]]
+   A) 0110
+   B) 1001
+   C) 1100
+   D) 0011
+
+G2-29. The line was high before bit 1. Which bits does this Differential Manchester signal carry? [figure: [{"levels":[-1,1,1,-1,1,-1,-1,1],"name":"Differential Manchester","note":"high before bit 1"}]]
+   A) 1010
+   B) 0110
+   C) 1001
+   D) 0101
+
+G2-30. A receiver sees the AMI signal below. What should it conclude? [figure: [{"levels":[1,1,0,-1],"perBit":true,"name":"AMI"}]]
+   A) The bits are 1101, since all three pulses are 1s
+   B) An error happened, since two pulses in a row are positive
+   C) The bits are 0010, and all is well
+   D) An error happened, since bit 3 has no voltage
+
+G2-31. A file contains a long run of 0s. Which code keeps the receiver's clock in step?
+   A) NRZ-L
+   B) NRZ-I
+   C) Pseudoternary
+   D) AMI, after a pulse
+
+G2-32. Why does Manchester need about twice the bandwidth of NRZ?
+   A) It sends every bit twice
+   B) It uses twice as many voltage levels
+   C) It adds one parity bit for every data bit
+   D) It uses two signal elements for every bit
+
+G2-33. A signal sends 3 bits with every signal element, at 1000 baud. What is the bit rate?
+   A) 3000 bps
+   B) 333 bps
+   C) 1000 bps
+   D) 8000 bps
+
+G2-34. Which code is used by classic Ethernet LANs, and which by token ring LANs?
+   A) Ethernet: AMI. Token ring: Manchester
+   B) Ethernet: Manchester. Token ring: Differential Manchester
+   C) Ethernet: Differential Manchester. Token ring: Manchester
+   D) Ethernet: NRZ-L. Token ring: RZ
+
+Q2-35. How does a signal element differ from a data element?
+   A) They are two names for one bit
+   B) A data element is a voltage, a signal element is a bit
+   C) A data element is what we need to send, a signal element is what carries it
+   D) A signal element always carries exactly one data element
+
+G2-39. Why is 4B/5B used together with NRZ-I?
+   A) It gives NRZ-I a negative voltage
+   B) It removes the long runs of 0s that NRZ-I cannot synchronize on
+   C) It halves the number of bits to send
+   D) It removes the long runs of 1s that NRZ-I cannot synchronize on
+
+G2-40. A receiver takes the 5-bit group 00001 out of a 4B/5B stream. No data code and no control code looks like this. What does it know?
+   A) The sender is idle
+   B) A new block of data starts
+   C) The group stands for the data 0001
+   D) At least one bit was damaged on the way
+
+G2-41. In which order does a sender apply 4B/5B and NRZ-I?
+   A) 4B/5B first, since it works on bits, then NRZ-I makes the signal
+   B) NRZ-I first, since the signal must exist before it can be coded
+   C) Either order, since both are reversible
+   D) Both at once, one on the 0s and one on the 1s
+
+G2-42. Why does a computer need a modem on a telephone line?
+   A) The line is too short for the steps of a digital signal
+   B) The line carries light, and a computer sends voltages
+   C) The line passes only about 3 kHz and would distort the steps
+   D) The line carries one bit at a time, and a computer many
+
+G2-44. Why do we multiplex?
+   A) To make each signal travel faster through the cable
+   B) To find errors on a link before they spread
+   C) To let several signals share a single link
+   D) To turn digital signals into analog ones
+
+G2-45. Radio stations in a city send at the same time, each on its own frequency. Which technique is this?
+   A) FDM
+   B) Synchronous TDM
+   C) Statistical TDM
+   D) WDM
+
+G2-46. Four voice channels of 4 kHz share a link that starts at 60 kHz, with no guard bands. Which band does the third channel get? [figure: "four bands"]
+   A) 72 to 76 kHz
+   B) 68 to 72 kHz
+   C) 64 to 68 kHz
+   D) 60 to 72 kHz
+
+G2-47. A link has 1000 kHz. Each channel needs 90 kHz, with guard bands of 10 kHz between neighbours. How many channels fit?
+   A) 9
+   B) 11
+   C) 12
+   D) 10
+
+G2-48. How are WDM and FDM related?
+   A) WDM divides the time, FDM divides the bandwidth
+   B) WDM is FDM applied to light in a fibre
+   C) WDM is digital, FDM is analog
+   D) WDM needs no multiplexer, FDM does
+
+Q2-43. Which techniques combine analog signals, and which combine digital signals?
+   A) Analog: TDM. Digital: FDM and WDM
+   B) Analog: FDM. Digital: WDM and TDM
+   C) Analog: FDM and WDM. Digital: TDM
+   D) Analog: FDM, WDM and TDM. Digital: none
+
+P2-41. Ten voice channels of 4 kHz are multiplexed with FDM, with guard bands of 500 Hz. What bandwidth is required?
+   A) 40.5 kHz
+   B) 45 kHz
+   C) 40 kHz
+   D) 44.5 kHz
+
+G2-49. In synchronous TDM with 5 inputs, how does an output slot compare with the time of one input unit?
+   A) It is equally long
+   B) It is 5 times longer
+   C) It is one fifth as long
+   D) It depends on which inputs have data
+
+G2-50. Six inputs send 2 kbps each and a frame takes 4 bits from each input. What is the frame rate?
+   A) 500 frames per second
+   B) 2000 frames per second
+   C) 3000 frames per second
+   D) 12 000 frames per second
+
+G2-51. What are framing bits for?
+   A) They tell the receiver which input has priority
+   B) They detect damaged bits in the slots
+   C) They fill the slots of silent inputs
+   D) They let the receiver find where each frame starts
+
+G2-52. Two 25 kbps lines and one 50 kbps line share a TDM link. Which method suits them without adding dummy bits?
+   A) Pulse stuffing on the two slow lines
+   B) Two slots per frame for the 50 kbps line
+   C) Statistical TDM without addresses
+   D) A guard band after the fast line
+
+G2-53. Where does the rate of a T-1 line, 1.544 Mbps, come from?
+   A) 24 channels × 64 kbps
+   B) 32 channels × 48 kbps, rounded
+   C) 24 channels × 8 bits × 8000 frames
+   D) 193 bits per frame × 8000 frames per second
+
+G2-54. Why is a voice of 4 kHz measured 8000 times per second in a T-1 system?
+   A) Because each sample has 8 bits
+   B) Because it is twice the highest frequency in the voice
+   C) Because 24 channels share the line
+   D) Because the line sends 8000 bits per second
+
+G2-55. Why must a slot in statistical TDM carry an address?
+   A) Because the frames leave the local network
+   B) Because the slots are shorter than in synchronous TDM
+   C) Because the position of a slot no longer tells whose data it holds
+   D) Because several inputs may share one slot
+
+G2-56. Below, three inputs share a synchronous TDM link. How many slots travel empty in the four frames? [figure: [{"name":"1","units":["A1","A2","A3",null]},{"name":"2","units":["B1","B2",null,"B4"]},{"name":"3","units":["C1",null,"C3","C4"]}]]
+   A) 3
+   B) 12
+   C) 9
+   D) 4
+
+G2-57. What do FHSS and DSSS have in common?
+   A) Both use more bandwidth than the data needs
+   B) Both give each user a fixed band
+   C) Both send several chips for every bit
+   D) Both change the carrier again and again
+
+G2-58. A frequency hopping system uses codes of 4 bits. Among how many frequencies can it choose?
+   A) 4
+   B) 8
+   C) 32
+   D) 16
+
+G2-59. Which part of a packet switch looks up the destination address to find the output port?
+   A) An input port
+   B) The routing processor
+   C) The switching fabric
+   D) An output port
+
+check-period. One cycle of a sine wave takes 20 ms. What is its frequency?
+   A) 20 Hz
+   B) 50 Hz
+   C) 0.05 Hz
+   D) 50 kHz
+
+check-lambda. A 10 MHz wave passes from a cable (2 × 10⁸ m/s) into air (3 × 10⁸ m/s). What happens to it?
+   A) Its frequency rises to 15 MHz and its wavelength stays the same
+   B) Both its frequency and its wavelength rise by half
+   C) Its frequency stays 10 MHz and its wavelength grows from 20 m to 30 m
+   D) Its frequency stays 10 MHz and its wavelength shrinks from 30 m to 20 m
+
+check-bandwidth. A composite signal has a bandwidth of 60 kHz and its middle frequency is 150 kHz. What is its highest frequency?
+   A) 210 kHz
+   B) 180 kHz
+   C) 120 kHz
+   D) 90 kHz
+
+check-spectrum. The spectrum of a signal is a filled, continuous shape from 300 Hz to 3400 Hz. What can you say about the signal?
+   A) It is periodic, because its spectrum has no gaps
+   B) It is one sine wave with a frequency of 3100 Hz
+   C) It is nonperiodic, because it holds every frequency in a range
+   D) It is digital, because its spectrum has two edges
+
+check-impairment. A signal built from three frequencies arrives at full strength, with nothing added, yet its shape is different because one frequency came late. What happened?
+   A) Attenuation
+   B) Crosstalk
+   C) Thermal noise
+   D) Distortion
+
+check-capacity. A line has a bandwidth of 3 kHz and an SNR of 15. You raise the signal from 4 levels to 16. What happens to the highest rate the line can carry reliably?
+   A) It doubles from 12 to 24 kbps, because log2(16) is twice log2(4)
+   B) It stays at 12 kbps, because the noise sets the limit
+   C) It stays at 45 kbps, because 3 kHz is multiplied by 15
+   D) It falls to 6 kbps, because the levels are closer together
+
+check-nrzi. This  NRZ-I  signal was low just before bit 1. Which bits does it carry?  [Waveform, levels positive, positive, negative, negative, negative, positive]
+   A) 001110
+   B) 101001
+   C) 010110
+   D) 110001
+
+check-dm. Which description fits a long run of 1s in Differential Manchester?
+   A) A change at the start and in the middle of every bit
+   B) A change only at the start of each bit, none in the middle
+   C) No change at all until the next 0 arrives
+   D) A change in the middle of every bit, none at the starts
+
+check-identify. The bits 0 1 0 1 0 1 1 0 0 1 were sent as this signal. Which line code is it?  [Waveform, levels zero, positive, zero, negative, zero, positive, negative, zero, zero, positive]
+   A) Pseudoternary
+   B) RZ
+   C) AMI
+   D) NRZ-I
+
+check-4b5b. An application sends 40 Mbps. The network uses  4B/5B  and then  NRZ-I . At what rate do bits reach the  NRZ-I  encoder?
+   A) 32 Mbps
+   B) 40 Mbps
+   C) 50 Mbps
+   D) 80 Mbps
+
+check-repeater. A copper segment has reached its length limit. The signal is weak and a little noisy, and the next segment is copper too. Which device belongs there?
+   A) A media converter, since the signal must change its form
+   B) An amplifier, since only the height of the signal is wrong
+   C) A modem, since the signal must be made digital again
+   D) A repeater, since the bits must be read and sent afresh
+
+check-guard. Eight channels of 50 kHz each are multiplexed with FDM, with guard bands of 2 kHz. What is the smallest bandwidth the link can have?
+   A) 402 kHz
+   B) 400 kHz
+   C) 414 kHz
+   D) 416 kHz
+
+check-tdm. Three inputs send 64 kbps each. TDM takes 8 bits from each input per frame and adds 1 framing bit. What is the link rate?
+   A) 192 kbps
+   B) 193 kbps
+   C) 216 kbps
+   D) 200 kbps
+
+check-stat. Ten terminals share a link, and on average two of them have data at any moment. Which choice uses the link best, and what does it cost?
+   A) Synchronous TDM, and each slot needs an address
+   B) Statistical TDM, and each slot needs an address
+   C) Synchronous TDM, and the link must run ten times faster
+   D) Statistical TDM, and eight slots in ten travel empty
+
+check-spread. A 100 kbps signal is sent with DSSS using an 8-chip code. What changes on the air?
+   A) The signal jumps between 8 frequencies, one for each chip
+   B) The rate falls to 12.5 kbps, because 8 chips replace one bit
+   C) Eight signals are sent in separate bands, with guard bands
+   D) The chip rate is 800 kbps, so the bandwidth grows 8 times
+
+check-review-power. A signal loses 3 dB on a cable, passes an amplifier of +7 dB, then loses 4 dB on a second cable. How does the final power compare with the power sent?
+   A) It is the same
+   B) It is 14 times as large
+   C) It is 7 times as large
+   D) It is zero, because 0 dB means no power
+
+check-review-cost. You must send 10 Mbps. How do the average signal rates of  NRZ-I  and Manchester compare?
+   A) Both are 10 Mbaud, because the bit rate is the same
+   B) NRZ-I needs 10 Mbaud and Manchester needs 5 Mbaud
+   C) NRZ-I needs 5 Mbaud and Manchester needs 10 Mbaud
+   D) NRZ-I needs 5 Mbaud and Manchester needs 20 Mbaud
+
+check-review-t1. A company builds a line like  T-1  with 10 voice channels: 8 bits per channel and 1 framing bit in each frame, 8000 frames per second. What is its rate?
+   A) 640 kbps
+   B) 648 kbps
+   C) 641 kbps
+   D) 720 kbps

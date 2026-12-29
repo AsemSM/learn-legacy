@@ -1,0 +1,908 @@
+{
+ "sec": {
+  "1-9": 1,
+  "10-15": 2,
+  "23": 2,
+  "22": 2,
+  "16-21": 3,
+  "24-28": 3,
+  "29-40": 4,
+  "41-46": 5,
+  "47-72": 6,
+  "73-88": 7
+ },
+ "drop": {},
+ "imp": "4,10,12,13,24,29,34,37,42,51,53,65,75",
+ "fix": {
+  "4": {
+   "figjs": "{sys:\"net-route\",G:\"G7\",max:380}",
+   "miss": {
+    "0": {
+     "why": "No route from A to F costs 9. Add again: 2 + 4 + 2.",
+     "tag": "sum-slip"
+    },
+    "1": {
+     "why": "That is A, D, E, F = 3 + 5 + 2. Through B it is cheaper.",
+     "tag": "first-link-only"
+    },
+    "2": {
+     "why": "That is A, B, C, F = 2 + 5 + 4. Through E it is cheaper.",
+     "tag": "not-cheapest"
+    }
+   },
+   "keyWhy": "Same network as slide 7 of part 1, where this is asked"
+  },
+  "5": {
+   "figjs": "{sys:\"net-route\",G:\"G7\",max:380}",
+   "prompt": "<p>Which route is the least-cost route from node D to node G in the network below?</p>",
+   "miss": {
+    "1": {
+     "why": "A correct sum, but D, E, F, G costs only 8.",
+     "tag": "not-cheapest"
+    },
+    "2": {
+     "why": "From E this goes back to B and around C. E, F, G is much shorter.",
+     "tag": "not-cheapest"
+    },
+    "3": {
+     "why": "It starts with the cheaper link to A, but the total is 12.",
+     "tag": "first-link-only"
+    }
+   }
+  },
+  "29": {
+   "figjs": "{sys:\"net-route\",G:\"G7\",max:380}",
+   "miss": {
+    "1": {
+     "why": "18 is the number of cells that hold a link cost: 9 links, two cells each.",
+     "tag": "matrix-count"
+    },
+    "2": {
+     "why": "42 is every cell off the diagonal. Subtract the 18 that hold link costs.",
+     "tag": "matrix-count"
+    },
+    "3": {
+     "why": "31 forgets that the 7 diagonal cells hold 0, not ∞.",
+     "tag": "matrix-count"
+    }
+   },
+   "keyWhy": "Slide 22 matrix"
+  },
+  "34": {
+   "figjs": "{sys:\"net-route\",G:\"G7\",max:380}",
+   "miss": {
+    "0": {
+     "why": "C gets its cost 7 in iteration 1, but D at 3 and E at 6 join first.",
+     "tag": "found-not-joined"
+    },
+    "1": {
+     "why": "9 is the final cost of G. C costs 2 + 5 = 7.",
+     "tag": "wrong-node"
+    },
+    "2": {
+     "why": "E is the one that joins third, with cost 6.",
+     "tag": "wrong-node"
+    }
+   },
+   "keyWhy": "Slide 26 worked example"
+  },
+  "35": {
+   "figjs": "{sys:\"net-route\",G:\"G7\",max:380}",
+   "prompt": "<p>In node A’s forwarding table for the network below, which destinations have next hop D?</p>",
+   "miss": {
+    "0": {
+     "why": "E through D costs 8. Through B it costs 6, so its next hop is B.",
+     "tag": "not-cheapest"
+    },
+    "1": {
+     "why": "E and F go through B: 6 and 8.",
+     "tag": "not-cheapest"
+    },
+    "2": {
+     "why": "D itself is reached directly, so its next hop is D.",
+     "tag": "direct-missed"
+    }
+   }
+  },
+  "36": {
+   "figjs": "{sys:\"net-route\",G:\"G7\",max:380}",
+   "prompt": "<p>Which next hops are correct in node B’s forwarding table for the network below?</p>",
+   "miss": {
+    "0": {
+     "why": "Through E, D costs 9. Through A it costs 5.",
+     "tag": "not-cheapest"
+    },
+    "2": {
+     "why": "F through C costs 9, through E only 6.",
+     "tag": "not-cheapest"
+    },
+    "3": {
+     "why": "G through C costs 8, through E and F only 7.",
+     "tag": "not-cheapest"
+    }
+   }
+  },
+  "9": {
+   "prompt": "<p>Which picture is the least-cost tree for node G in the network below? The root is the dark node.</p>",
+   "o": [
+    "Picture 1",
+    "Picture 2",
+    "Picture 3",
+    "Picture 4"
+   ],
+   "figjs": "[{sys:\"net-route\",G:\"G7\",max:380},{sys:\"net-route\",show:\"graphs\",max:620,list:[{label:\"Picture 1\",G:\"G7\",root:\"G\",dim:true,noCost:true,flat:true,tree:[[\"A\", \"B\"], [\"B\", \"C\"], [\"C\", \"G\"], [\"D\", \"E\"], [\"E\", \"F\"], [\"F\", \"G\"]]},{label:\"Picture 2\",G:\"G7\",root:\"G\",dim:true,noCost:true,flat:true,tree:[[\"A\", \"D\"], [\"D\", \"E\"], [\"B\", \"E\"], [\"E\", \"F\"], [\"F\", \"G\"], [\"C\", \"G\"]]},{label:\"Picture 3\",G:\"G7\",root:\"G\",dim:true,noCost:true,flat:true,tree:[[\"A\", \"B\"], [\"B\", \"E\"], [\"D\", \"E\"], [\"E\", \"F\"], [\"F\", \"G\"], [\"C\", \"F\"]]},{label:\"Picture 4\",G:\"G7\",root:\"G\",dim:true,noCost:true,flat:true,tree:[[\"A\", \"B\"], [\"B\", \"E\"], [\"D\", \"E\"], [\"E\", \"F\"], [\"F\", \"G\"], [\"C\", \"G\"]]}]}]",
+   "miss": {
+    "0": {
+     "why": "B hangs from C here, at 3 + 5 = 8. Through E it costs 1 + 2 + 4 = 7.",
+     "tag": "not-cheapest"
+    },
+    "1": {
+     "why": "A hangs from D here, at 8 + 3 = 11. Through B it costs 7 + 2 = 9.",
+     "tag": "not-cheapest"
+    },
+    "2": {
+     "why": "C hangs from F here, at 1 + 4 = 5. The direct link costs 3.",
+     "tag": "not-cheapest"
+    }
+   },
+   "why": "From G: F = 1, C = 3, E = 3 (via F), B = 7 (via E; via C it is 8), D = 8 (via E), A = 9 (via B; via D it is 11). So B and D hang from E, and A hangs from B."
+  },
+  "14": {
+   "figjs": "{sys:\"net-route\",G:\"G4\",max:300,html:ch8_T4()}",
+   "prompt": "<p>The network below is shown with its final tables. Right after booting, before any exchange, what was node C’s distance vector [A, B, C, D]?</p>",
+   "miss": {
+    "0": {
+     "why": "That is the final vector. At boot C has no link to A, so it writes ∞.",
+     "tag": "final-not-boot"
+    },
+    "2": {
+     "why": "5 is the link from B to D. C’s own link to D costs 4.",
+     "tag": "wrong-link"
+    },
+    "3": {
+     "why": "C is 0 only to itself. To A it knows no route yet.",
+     "tag": "zero-not-inf"
+    }
+   }
+  },
+  "15": {
+   "figjs": "{sys:\"net-route\",G:\"G4\",max:300,html:ch8_T4()}",
+   "prompt": "<p>In the network below, C’s first vector [∞, 2, 0, 4] receives B’s first vector [3, 0, 2, 5]. The entries are in the order A, B, C, D. What is C’s new vector?</p>",
+   "miss": {
+    "0": {
+     "why": "3 is B’s own cost to A. Add the link from C to B, 2.",
+     "tag": "forgot-link"
+    },
+    "2": {
+     "why": "2 + 5 = 7 is worse than C’s direct link to D, 4. Keep the smaller.",
+     "tag": "kept-larger"
+    },
+    "3": {
+     "why": "B offers A at 2 + 3 = 5, and that beats ∞.",
+     "tag": "missed-update"
+    }
+   }
+  },
+  "16": {
+   "figjs": "{sys:\"net-route\",G:\"G4\",max:300,html:ch8_T4()}",
+   "prompt": "<p>In the network below, all tables are stable and each node uses poisoned reverse. What vector [A, B, C, D] does node A send to node B?</p>",
+   "why": "Routes whose next hop is B are sent to B with cost ∞. A’s route to C goes through B, so C is sent as ∞. (B’s own entry is sent as it is here; it makes no difference to B.)",
+   "miss": {
+    "1": {
+     "why": "That poisons B’s own entry. The route that goes through B is the one to C.",
+     "tag": "poison-wrong-entry"
+    },
+    "2": {
+     "why": "That is the plain vector. A’s route to C goes through B, so it must be ∞.",
+     "tag": "poison-missed"
+    },
+    "3": {
+     "why": "A reaches D by its own link, not through B.",
+     "tag": "poison-all"
+    }
+   }
+  },
+  "17": {
+   "figjs": "{sys:\"net-route\",G:\"G4\",max:300,html:ch8_T4()}",
+   "prompt": "<p>In the network below, all tables are stable and each node uses poisoned reverse. What vector [A, B, C, D] does node D send to node B?</p>",
+   "miss": {
+    "0": {
+     "why": "That poisons B’s own entry. No route of D to a third router goes through B.",
+     "tag": "poison-wrong-entry"
+    },
+    "2": {
+     "why": "D reaches A by its own link, not through B.",
+     "tag": "poison-all"
+    },
+    "3": {
+     "why": "D reaches C by its own link, not through B.",
+     "tag": "poison-all"
+    }
+   }
+  },
+  "18": {
+   "figjs": "{sys:\"net-route\",G:\"G4\",max:300,html:ch8_T4()}",
+   "prompt": "<p>In the network below, all tables are stable and each node uses poisoned reverse. What does node C send to node A?</p>",
+   "miss": {
+    "0": {
+     "why": "Right numbers, but vectors go only to neighbors, and C has no link to A.",
+     "tag": "not-neighbors"
+    },
+    "1": {
+     "why": "There is no link between C and A, so nothing is sent at all.",
+     "tag": "not-neighbors"
+    },
+    "3": {
+     "why": "There is no link between C and A, so nothing is sent at all.",
+     "tag": "not-neighbors"
+    }
+   }
+  },
+  "19": {
+   "figjs": "{sys:\"net-route\",G:\"G4\",max:300,html:ch8_T4()}",
+   "prompt": "<p>In the network below, all tables are stable and each node uses split horizon. What does node A send to node B?</p>",
+   "miss": {
+    "1": {
+     "why": "That is the full vector. A reaches C through B, so C is left out.",
+     "tag": "poison-missed"
+    },
+    "2": {
+     "why": "The route left out is the one that goes through B. That is the route to C.",
+     "tag": "poison-wrong-entry"
+    },
+    "3": {
+     "why": "That is poisoned reverse. Split horizon leaves the entry out.",
+     "tag": "split-vs-poison"
+    }
+   }
+  },
+  "20": {
+   "figjs": "{sys:\"net-route\",G:\"G4\",max:300,html:ch8_T4()}",
+   "prompt": "<p>In the network below, the cost of link A, D suddenly drops from 6 to 1 (good news). After the network becomes stable again, which entry in B’s vector changes?</p>",
+   "miss": {
+    "1": {
+     "why": "B to A is the direct link, 3. The change is between A and D.",
+     "tag": "wrong-link"
+    },
+    "2": {
+     "why": "B to C is the direct link, 2. Nothing cheaper appeared.",
+     "tag": "wrong-link"
+    },
+    "3": {
+     "why": "B can now go B, A, D for 3 + 1 = 4, less than 5.",
+     "tag": "missed-update"
+    }
+   }
+  },
+  "21": {
+   "figjs": "{sys:\"net-route\",G:\"G4\",max:300,html:ch8_T4()}",
+   "prompt": "<p>In the network below, the link B, C fails (its cost becomes ∞). After the network becomes stable again, what is the least cost from A to C?</p>",
+   "miss": {
+    "0": {
+     "why": "That is A, B, D, C = 3 + 5 + 4. A, D, C is cheaper: 10.",
+     "tag": "not-cheapest"
+    },
+    "1": {
+     "why": "5 was the cost through the link that failed.",
+     "tag": "stale-cost"
+    },
+    "2": {
+     "why": "A still reaches C through D.",
+     "tag": "gave-up"
+    }
+   }
+  },
+  "22": {
+   "figjs": "{sys:\"net-route\",G:\"G4\",max:300,html:ch8_T4()}",
+   "prompt": "<p>In the network below, a new node E is added with a link of cost 1 to node D. What is B’s new forwarding entry for E?</p>",
+   "miss": {
+    "0": {
+     "why": "Through C it is 2 + 4 + 1 = 7. The direct link to D gives 5 + 1 = 6.",
+     "tag": "not-cheapest"
+    },
+    "2": {
+     "why": "Through A it is 3 + 6 + 1 = 10, not 7.",
+     "tag": "sum-slip"
+    },
+    "3": {
+     "why": "5 is B’s cost to D. The new link adds 1.",
+     "tag": "last-net-missed"
+    }
+   }
+  },
+  "10": {
+   "prompt": "<p>The least costs from the neighbors of node x to node y are D<sub>ay</sub> = 5, D<sub>by</sub> = 6, D<sub>cy</sub> = 4, D<sub>dy</sub> = 3. The link costs from x are c<sub>xa</sub> = 2, c<sub>xb</sub> = 1, c<sub>xc</sub> = 3, c<sub>xd</sub> = 1. Using the Bellman-Ford equation, what is D<sub>xy</sub>?</p>",
+   "ansFrom": "sol",
+   "miss": {
+    "0": {
+     "why": "7 is the total through a, b and c. Through d it is 1 + 3 = 4.",
+     "tag": "not-minimum"
+    },
+    "1": {
+     "why": "3 is d’s own cost. Add the link from x to d, 1.",
+     "tag": "forgot-link"
+    },
+    "2": {
+     "why": "6 is b’s own cost without its link, and not the minimum either.",
+     "tag": "forgot-link"
+    }
+   },
+   "keyWhy": "Slide 15 equation"
+  },
+  "11": {
+   "prompt": "<p>Node x has three neighbors a, b and c with link costs c<sub>xa</sub> = 1, c<sub>xb</sub> = 3, c<sub>xc</sub> = 6. They report D<sub>ay</sub> = 7, D<sub>by</sub> = 4, D<sub>cy</sub> = 2. Which neighbor does x choose as the next hop to y?</p>",
+   "o": [
+    "b, with total cost 7",
+    "c, with total cost 8",
+    "a, with total cost 8",
+    "c, because D<sub>cy</sub> is smallest"
+   ],
+   "miss": {
+    "1": {
+     "why": "c claims the smallest cost, but its link is 6: 6 + 2 = 8.",
+     "tag": "smallest-claim"
+    },
+    "2": {
+     "why": "a has the cheapest link, but its claim is 7: 1 + 7 = 8.",
+     "tag": "first-link-only"
+    },
+    "3": {
+     "why": "The claim alone does not decide. Add the link: 6 + 2 = 8.",
+     "tag": "smallest-claim"
+    }
+   }
+  },
+  "23": {
+   "prompt": "<p>A network has N nodes. A node receives one vector from a neighbor and applies the distance-vector update to it. About how many Bellman-Ford updates does it do?</p>"
+  },
+  "25": {
+   "prompt": "<p>Routers A and B both reach X through A. The link from A to X fails, B speaks first, and now packets for X bounce between A and B until both costs reach infinity. What is this problem called?</p>",
+   "why": "The costs grow step by step (3, 4, 5, …) until they reach infinity. This slow spread of bad news is count to infinity; here it is the two-node loop."
+  },
+  "30": {
+   "prompt": "<p>Below is the LSDB of four routers P, Q, R and S. Which picture matches it?</p><table class=\"plain\"><tr><th></th><th>P</th><th>Q</th><th>R</th><th>S</th></tr><tr><td>P</td><td>0</td><td>2</td><td>∞</td><td>5</td></tr><tr><td>Q</td><td>2</td><td>0</td><td>1</td><td>∞</td></tr><tr><td>R</td><td>∞</td><td>1</td><td>0</td><td>4</td></tr><tr><td>S</td><td>5</td><td>∞</td><td>4</td><td>0</td></tr></table>",
+   "o": [
+    "Picture 1",
+    "Picture 2",
+    "Picture 3",
+    "Picture 4"
+   ],
+   "figjs": "{sys:\"net-route\",show:\"graphs\",max:560,list:[{label:\"Picture 1\",G:{edges:\"P-Q 2, P-S 5, Q-R 1, Q-S 4\",pos:{P:[0,0],Q:[110,0],S:[0,90],R:[110,90]}}},{label:\"Picture 2\",G:{edges:\"P-Q 2, P-S 5, Q-R 1, R-S 4\",pos:{P:[0,0],Q:[110,0],S:[0,90],R:[110,90]}}},{label:\"Picture 3\",G:{edges:\"P-Q 2, P-S 5, P-R 1, R-S 4\",pos:{P:[0,0],Q:[110,0],S:[0,90],R:[110,90]}}},{label:\"Picture 4\",G:{edges:\"P-Q 2, P-S 4, Q-R 1, R-S 5\",pos:{P:[0,0],Q:[110,0],S:[0,90],R:[110,90]}}}]}",
+   "miss": {
+    "0": {
+     "why": "This has a link Q, S, but that cell is ∞. The 4 belongs to R, S.",
+     "tag": "matrix-misread"
+    },
+    "2": {
+     "why": "This has a link P, R, but that cell is ∞. The 1 belongs to Q, R.",
+     "tag": "matrix-misread"
+    },
+    "3": {
+     "why": "The links are right, but P, S is 5 and R, S is 4 in the table.",
+     "tag": "matrix-misread"
+    }
+   },
+   "why": "The finite entries are P–Q = 2, Q–R = 1, R–S = 4, and P–S = 5. P–R and Q–S are ∞, so there is no diagonal link. Only the square P–Q–R–S–P with these costs matches."
+  },
+  "37": {
+   "figjs": "{sys:\"net-route\",G:{edges:\"A-B 5, A-C 4, B-D 2, C-D 6\",pos:{A:[0,0],B:[110,0],C:[0,96],D:[110,96]}},max:260}",
+   "miss": {
+    "0": {
+     "why": "B costs 5 and C costs 4. The smallest joins first.",
+     "tag": "not-smallest"
+    },
+    "1": {
+     "why": "D costs 7 through B, more than B’s own 5.",
+     "tag": "not-smallest"
+    },
+    "3": {
+     "why": "C at 4 is the smallest at the start.",
+     "tag": "not-smallest"
+    }
+   },
+   "keyWhy": "Same form as the exercise on slide 22 of part 2"
+  },
+  "38": {
+   "prompt": "<p>Which picture is A’s least-cost tree in the network below? The root is the dark node.</p>",
+   "o": [
+    "Picture 1",
+    "Picture 2",
+    "Picture 3",
+    "Picture 4"
+   ],
+   "figjs": "[{sys:\"net-route\",G:{edges:\"A-B 5, A-C 4, B-D 2, C-D 6\",pos:{A:[0,0],B:[110,0],C:[0,96],D:[110,96]}},max:260},{sys:\"net-route\",show:\"graphs\",max:620,list:[{label:\"Picture 1\",G:{edges:\"A-B 5, A-C 4, B-D 2, C-D 6\",pos:{A:[0,0],B:[110,0],C:[0,96],D:[110,96]}},root:\"A\",dim:true,noCost:true,flat:true,tree:[[\"A\", \"B\"], [\"A\", \"C\"], [\"B\", \"D\"]]},{label:\"Picture 2\",G:{edges:\"A-B 5, A-C 4, B-D 2, C-D 6\",pos:{A:[0,0],B:[110,0],C:[0,96],D:[110,96]}},root:\"A\",dim:true,noCost:true,flat:true,tree:[[\"A\", \"B\"], [\"A\", \"C\"], [\"C\", \"D\"]]},{label:\"Picture 3\",G:{edges:\"A-B 5, A-C 4, B-D 2, C-D 6\",pos:{A:[0,0],B:[110,0],C:[0,96],D:[110,96]}},root:\"A\",dim:true,noCost:true,flat:true,tree:[[\"A\", \"C\"], [\"C\", \"D\"], [\"B\", \"D\"]]},{label:\"Picture 4\",G:{edges:\"A-B 5, A-C 4, B-D 2, C-D 6\",pos:{A:[0,0],B:[110,0],C:[0,96],D:[110,96]}},root:\"A\",dim:true,noCost:true,flat:true,tree:[[\"A\", \"B\"], [\"B\", \"D\"], [\"C\", \"D\"]]}]}]",
+   "miss": {
+    "1": {
+     "why": "D hangs from C here, at 4 + 6 = 10. Through B it costs 5 + 2 = 7.",
+     "tag": "not-cheapest"
+    },
+    "2": {
+     "why": "B hangs from D here, at 12. The direct link costs 5.",
+     "tag": "not-cheapest"
+    },
+    "3": {
+     "why": "C hangs from D here, at 13. The direct link costs 4.",
+     "tag": "not-cheapest"
+    }
+   },
+   "why": "A–C (4) and A–B (5) are direct. D costs 7 through B (5 + 2) and 10 through C (4 + 6), so D hangs from B."
+  },
+  "43": {
+   "figjs": "{sys:\"net-route\",noCost:true,max:340,G:{edges:\"A-B 1, B-C 1, A-D 1, B-E 1, C-E 1\",pos:{A:[0,0],B:[110,0],C:[220,0],D:[0,90],E:[110,90]}}}"
+  },
+  "44": {
+   "figjs": "{sys:\"net-route\",noCost:true,max:340,G:{edges:\"A-B 1, B-C 1, A-D 1, B-E 1, C-E 1\",pos:{A:[0,0],B:[110,0],C:[220,0],D:[0,90],E:[110,90]}}}",
+   "prompt": "<p>In the graph of autonomous systems below, C’s policy says: never use B as a middle node. What is C’s path to A?</p>"
+  },
+  "45": {
+   "prompt": "<p>In the graph below, node A uses two policies: fewest nodes, and never use C as a middle node. Which picture is A’s tree? The root is the dark node.</p>",
+   "o": [
+    "Picture 1",
+    "Picture 2",
+    "Picture 3",
+    "Picture 4"
+   ],
+   "figjs": "[{sys:\"net-route\",noCost:true,max:340,G:{edges:\"A-B 1, A-C 1, B-C 1, B-D 1, C-D 1, C-E 1, D-E 1\",pos:{A:[0,60],B:[100,0],C:[100,120],D:[210,0],E:[210,120]}}},{sys:\"net-route\",show:\"graphs\",max:620,list:[{label:\"Picture 1\",G:{edges:\"A-B 1, A-C 1, B-C 1, B-D 1, C-D 1, C-E 1, D-E 1\",pos:{A:[0,60],B:[100,0],C:[100,120],D:[210,0],E:[210,120]}},root:\"A\",dim:true,noCost:true,flat:true,tree:[[\"A\", \"B\"], [\"A\", \"C\"], [\"C\", \"D\"], [\"C\", \"E\"]]},{label:\"Picture 2\",G:{edges:\"A-B 1, A-C 1, B-C 1, B-D 1, C-D 1, C-E 1, D-E 1\",pos:{A:[0,60],B:[100,0],C:[100,120],D:[210,0],E:[210,120]}},root:\"A\",dim:true,noCost:true,flat:true,tree:[[\"A\", \"B\"], [\"A\", \"C\"], [\"B\", \"D\"], [\"C\", \"E\"]]},{label:\"Picture 3\",G:{edges:\"A-B 1, A-C 1, B-C 1, B-D 1, C-D 1, C-E 1, D-E 1\",pos:{A:[0,60],B:[100,0],C:[100,120],D:[210,0],E:[210,120]}},root:\"A\",dim:true,noCost:true,flat:true,tree:[[\"A\", \"B\"], [\"A\", \"C\"], [\"B\", \"D\"], [\"D\", \"E\"]]},{label:\"Picture 4\",G:{edges:\"A-B 1, A-C 1, B-C 1, B-D 1, C-D 1, C-E 1, D-E 1\",pos:{A:[0,60],B:[100,0],C:[100,120],D:[210,0],E:[210,120]}},root:\"A\",dim:true,noCost:true,flat:true,tree:[[\"A\", \"B\"], [\"B\", \"C\"], [\"B\", \"D\"], [\"D\", \"E\"]]}]}]",
+   "miss": {
+    "0": {
+     "why": "D and E both hang from C, so C is a middle node. The policy forbids it.",
+     "tag": "policy-after-length"
+    },
+    "1": {
+     "why": "E hangs from C, so C is a middle node on that path.",
+     "tag": "policy-after-length"
+    },
+    "3": {
+     "why": "C is reached through B here. The direct link A, C has fewer nodes, and C may be a destination.",
+     "tag": "policy-on-destination"
+    }
+   },
+   "why": "B and C are direct. D: A, B, D (A, C, D uses C as a middle node). E: A, B, D, E (any route through C is not allowed). Tree edges: A–B, A–C, B–D, D–E."
+  },
+  "46": {
+   "prompt": "<p>The path-vector update is written Path(x, y) = best{Path(x, y), [x + Path(v, y)]}, where v is the neighbor that sent its vector. What does the “+” do?</p>"
+  },
+  "52": {
+   "figjs": "{sys:\"net-route\",show:\"chain\",nets:[\"N1\",\"N2\",\"N3\",\"N4\",\"N5\"],max:560}",
+   "miss": {
+    "0": {
+     "why": "That also counts N1, where R1 starts. The packet does not cross it.",
+     "tag": "extra-net"
+    },
+    "1": {
+     "why": "That leaves out N5 itself. The destination network counts.",
+     "tag": "last-net-missed"
+    },
+    "3": {
+     "why": "Count networks only, not routers and networks together.",
+     "tag": "routers-counted"
+    }
+   }
+  },
+  "53": {
+   "figjs": "{sys:\"net-route\",show:\"chain\",nets:[\"N1\",\"N2\",\"N3\",\"N4\",\"N5\"],max:560}",
+   "prompt": "<p>In the RIP network below, what is R3’s forwarding-table entry for N1?</p>",
+   "miss": {
+    "0": {
+     "why": "That leaves out N1 itself: N3, N2, N1 are three.",
+     "tag": "last-net-missed"
+    },
+    "1": {
+     "why": "R1 is the last router, not the first on the way.",
+     "tag": "last-hop"
+    },
+    "2": {
+     "why": "R4 is on the other side, away from N1.",
+     "tag": "wrong-way"
+    }
+   },
+   "keyWhy": "Slide 7 of part 2, same kind of table"
+  },
+  "54": {
+   "figjs": "{sys:\"net-route\",show:\"chain\",nets:[\"N1\",\"N2\",\"N3\",\"N4\",\"N5\"],max:560}",
+   "prompt": "<p>In the RIP network below, R1’s table has only N1 (1) and N2 (1). R2 sends N1 (2), N2 (1), N3 (1), N4 (2), N5 (3). After R1 processes R2’s table, what are R1’s entries for N4 and N5?</p>",
+   "miss": {
+    "0": {
+     "why": "Those are R2’s own costs. R1 is one hop further.",
+     "tag": "forgot-hop"
+    },
+    "1": {
+     "why": "R3 did not send this. The sender, R2, becomes the next router.",
+     "tag": "wrong-next"
+    },
+    "2": {
+     "why": "N4 and N5 are new to R1, so it adds them.",
+     "tag": "missed-update"
+    }
+   }
+  },
+  "60": {
+   "prompt": "<p>A RIP router has 10 entries at time t1, all valid. How many timers of each type (periodic, expiration, garbage-collection) run at t1?</p>",
+   "miss": {
+    "0": {
+     "why": "There is one periodic timer for the router, not one per route.",
+     "tag": "periodic-per-route"
+    },
+    "1": {
+     "why": "The garbage timer starts only when a route expires. None has.",
+     "tag": "timer-kind"
+    },
+    "2": {
+     "why": "The router always runs one periodic timer.",
+     "tag": "periodic-missing"
+    }
+   }
+  },
+  "65": {
+   "figjs": "{sys:\"net-route\",show:\"chain\",costs:[4,2,6,3],max:480}",
+   "miss": {
+    "0": {
+     "why": "That leaves something out. Add N3, N2 and N1: 6 + 2 + 4.",
+     "tag": "sum-slip"
+    },
+    "1": {
+     "why": "3 is the number of networks crossed. OSPF adds their costs.",
+     "tag": "hops-not-cost"
+    },
+    "2": {
+     "why": "That adds N4 too, which is not on the way.",
+     "tag": "extra-net"
+    }
+   },
+   "keyWhy": "Slide 12 of part 2"
+  },
+  "66": {
+   "prompt": "<p>You capture an IP datagram. How can you tell that it carries an OSPF message?</p>",
+   "o": [
+    "The protocol field is 89",
+    "The port number is 520",
+    "The port number is 179",
+    "Only by reading the payload text"
+   ],
+   "why": "OSPF messages go straight into IP datagrams, so they have no port number. The IP protocol field says 89. Port 520 is RIP (over UDP), and port 179 is BGP (over TCP).",
+   "form": "Adapted: multiple choice"
+  },
+  "73": {
+   "figjs": "{sys:\"net-route\",show:\"internet\",max:500}",
+   "miss": {
+    "0": {
+     "why": "9 is the number of iBGP sessions. Add the three between ASs.",
+     "tag": "ebgp-missed"
+    },
+    "1": {
+     "why": "AS2 and AS4 have one router each, so they add no iBGP session.",
+     "tag": "mesh-count"
+    },
+    "3": {
+     "why": "6 is AS1 alone.",
+     "tag": "mesh-count"
+    }
+   }
+  },
+  "75": {
+   "figjs": "{sys:\"net-route\",show:\"internet\",max:500}",
+   "prompt": "<p>Use the internet below. In R1’s BGP path table, what is the next router for networks N10 to N12?</p>",
+   "miss": {
+    "0": {
+     "why": "That is the way to N8 and N9, in AS2.",
+     "tag": "wrong-as"
+    },
+    "1": {
+     "why": "That is the way to N13 to N15, in AS4.",
+     "tag": "wrong-as"
+    },
+    "2": {
+     "why": "R6 is in AS3. From R1, the first router on the way is R2, inside AS1.",
+     "tag": "wrong-next"
+    }
+   },
+   "keyWhy": "Slide 19 of part 2"
+  },
+  "76": {
+   "figjs": "{sys:\"net-route\",show:\"internet\",max:500}",
+   "prompt": "<p>Use the internet below. What does R7 put in its forwarding table to reach networks outside AS3?</p>",
+   "miss": {
+    "0": {
+     "why": "R2 is not a neighbor of R7, and a stub needs one line, not many.",
+     "tag": "stub-full-table"
+    },
+    "2": {
+     "why": "R1 is in AS1. R7’s way out is R6, the border router of AS3.",
+     "tag": "wrong-next"
+    },
+    "3": {
+     "why": "The default route covers every outside network.",
+     "tag": "default-missed"
+    }
+   }
+  },
+  "77": {
+   "figjs": "{sys:\"net-route\",show:\"internet\",max:500}",
+   "prompt": "<p>Use the internet below. Which BGP path does R5 store for networks N13 to N15?</p>",
+   "miss": {
+    "0": {
+     "why": "AS2 and AS4 have no link. AS1 lies between them.",
+     "tag": "transit-missing"
+    },
+    "2": {
+     "why": "That is R4’s or R1’s view. R5 puts its own AS in front.",
+     "tag": "own-as-missing"
+    },
+    "3": {
+     "why": "N13 to N15 are in AS4, not AS3.",
+     "tag": "wrong-as"
+    }
+   }
+  },
+  "2": {
+   "miss": {
+    "1": {
+     "why": "That counts each pair once. A to B and B to A are two paths, one in each router’s table.",
+     "tag": "pairs-halved"
+    },
+    "2": {
+     "why": "That is 12 × 12. A router needs no path to itself.",
+     "tag": "self-counted"
+    },
+    "3": {
+     "why": "That is the number of trees. Each tree holds 11 paths.",
+     "tag": "trees-not-paths"
+    }
+   }
+  },
+  "3": {
+   "miss": {
+    "0": {
+     "why": "11 is the number of other routers. The number of trees is the number of roots.",
+     "tag": "trees-not-paths"
+    },
+    "1": {
+     "why": "132 is the number of paths. One tree holds 11 of them.",
+     "tag": "trees-not-paths"
+    },
+    "3": {
+     "why": "One tree serves one root only.",
+     "tag": "one-tree"
+    }
+   }
+  },
+  "8": {
+   "miss": {
+    "0": {
+     "why": "That doubles it. The way back is the same links once more, not added to the way there.",
+     "tag": "doubled"
+    },
+    "1": {
+     "why": "Nothing is halved: the same links are crossed.",
+     "tag": "halved"
+    },
+    "3": {
+     "why": "Each link costs the same both ways, so the sum is the same too.",
+     "tag": "direction"
+    }
+   }
+  },
+  "12": {
+   "miss": {
+    "0": {
+     "why": "That copies A’s 3 for D. Add the link cost 2.",
+     "tag": "forgot-link"
+    },
+    "1": {
+     "why": "A offers a way to D: 2 + 3 = 5 beats ∞.",
+     "tag": "missed-update"
+    },
+    "3": {
+     "why": "D is right, but A knows nothing about F, so F stays ∞.",
+     "tag": "extra-update"
+    }
+   },
+   "keyWhy": "Slide 18 worked example"
+  },
+  "13": {
+   "miss": {
+    "0": {
+     "why": "4 + 5 = 9 is worse than 5, so D keeps its old cost.",
+     "tag": "kept-larger"
+    },
+    "1": {
+     "why": "2 is E’s own cost to F. Add the link, 4.",
+     "tag": "forgot-link"
+    },
+    "2": {
+     "why": "E offers F at 4 + 2 = 6, and B had ∞.",
+     "tag": "missed-update"
+    }
+   },
+   "keyWhy": "Slide 18 worked example"
+  },
+  "24": {
+   "miss": {
+    "0": {
+     "why": "True in fact, but A has just heard that B knows a way. A cannot tell that the way is its own.",
+     "tag": "true-not-claimed"
+    },
+    "1": {
+     "why": "2 is B’s cost. A adds its link to B, 1.",
+     "tag": "forgot-link"
+    },
+    "3": {
+     "why": "That link is the one that failed.",
+     "tag": "stale-cost"
+    }
+   },
+   "keyWhy": "Slide 20 figure"
+  },
+  "55": {
+   "miss": {
+    "1": {
+     "why": "RIP has no cost 16: that value means unreachable.",
+     "tag": "sixteen-valid"
+    },
+    "2": {
+     "why": "The hop must be added before judging.",
+     "tag": "forgot-hop"
+    },
+    "3": {
+     "why": "RIP decides alone. 15 + 1 = 16 is its infinity.",
+     "tag": "sixteen-valid"
+    }
+   }
+  },
+  "56": {
+   "miss": {
+    "0": {
+     "why": "R2 gave R1 that route, and R2 has just said it changed.",
+     "tag": "same-next-ignored"
+    },
+    "1": {
+     "why": "5 is R2’s own cost. Add one hop.",
+     "tag": "forgot-hop"
+    },
+    "3": {
+     "why": "6 hops is still a valid route.",
+     "tag": "gave-up"
+    }
+   }
+  },
+  "57": {
+   "miss": {
+    "0": {
+     "why": "2 + 1 = 3 is lower than 4, so R1 switches.",
+     "tag": "better-ignored"
+    },
+    "1": {
+     "why": "2 is R2’s own cost. Add one hop.",
+     "tag": "forgot-hop"
+    },
+    "3": {
+     "why": "Nothing came from R3. The offer is R2’s, at 3.",
+     "tag": "wrong-next"
+    }
+   }
+  },
+  "58": {
+   "miss": {
+    "1": {
+     "why": "5 is worse than 2, and it does not come from R3, the current next router.",
+     "tag": "worse-accepted"
+    },
+    "2": {
+     "why": "4 is R2’s own cost, and even 4 is worse than 2.",
+     "tag": "worse-accepted"
+    },
+    "3": {
+     "why": "The route through R3 still works.",
+     "tag": "gave-up"
+    }
+   }
+  },
+  "59": {
+   "miss": {
+    "0": {
+     "why": "The route that expired 210 s ago is past its 120 s and has been removed.",
+     "tag": "garbage-expired"
+    },
+    "1": {
+     "why": "There is one periodic timer for the router, not one per route.",
+     "tag": "periodic-per-route"
+    },
+    "3": {
+     "why": "Expired routes have no expiration timer left. Six routes are valid.",
+     "tag": "timer-kind"
+    }
+   }
+  },
+  "74": {
+   "miss": {
+    "1": {
+     "why": "That counts each pair twice. Divide by 2.",
+     "tag": "mesh-count"
+    },
+    "2": {
+     "why": "6 is the number of routers. Every pair needs a session.",
+     "tag": "mesh-count"
+    },
+    "3": {
+     "why": "5 is the number of sessions of one router.",
+     "tag": "mesh-count"
+    }
+   }
+  },
+  "80": {
+   "miss": {
+    "0": {
+     "why": "A /23 covers only two /24 blocks, 8 and 9.",
+     "tag": "prefix-length"
+    },
+    "2": {
+     "why": "A /20 covers sixteen /24 blocks, twelve of them not yours.",
+     "tag": "prefix-length"
+    },
+    "3": {
+     "why": "Right length, but the block must start at its first address, 200.10.8.0.",
+     "tag": "block-start"
+    }
+   }
+  },
+  "81": {
+   "miss": {
+    "0": {
+     "why": "AS path length is compared only when LOCAL-PREF ties.",
+     "tag": "length-first"
+    },
+    "1": {
+     "why": "BGP takes one route, and LOCAL-PREF already decides.",
+     "tag": "no-decision"
+    },
+    "2": {
+     "why": "The router decides alone. It has all it needs.",
+     "tag": "no-decision"
+    }
+   }
+  },
+  "82": {
+   "miss": {
+    "0": {
+     "why": "Shorter is better, not longer.",
+     "tag": "length-reversed"
+    },
+    "1": {
+     "why": "MULT-EXIT-DISC comes after the AS path, and there the lowest wins.",
+     "tag": "order-of-tests"
+    },
+    "3": {
+     "why": "Arrival time is not one of the tests.",
+     "tag": "order-of-tests"
+    }
+   }
+  },
+  "83": {
+   "miss": {
+    "1": {
+     "why": "Adding AS5 again would accept a path that comes back to AS5.",
+     "tag": "loop-kept"
+    },
+    "2": {
+     "why": "A looping path must not be passed on either.",
+     "tag": "loop-kept"
+    },
+    "3": {
+     "why": "LOCAL-PREF is about taste. A loop is refused outright.",
+     "tag": "loop-kept"
+    }
+   }
+  },
+  "42": {
+   "keyWhy": "Slide 32 algorithm",
+   "why": "If a received path already contains the receiving node, the path is discarded to avoid a loop."
+  },
+  "51": {
+   "keyWhy": "Slide 26 of part 2 asks this"
+  },
+  "6": {
+   "prompt": "<p>In a network, the shortest path from node A to node G is A → B → E → G. What is the shortest path from node G to node A?</p>",
+   "ansFrom": "sol"
+  }
+ }
+}

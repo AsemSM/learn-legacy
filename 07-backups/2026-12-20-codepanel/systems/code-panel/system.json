@@ -1,0 +1,6 @@
+{
+ "id": "code-panel",
+ "title": "Book code listings in web-live's code panel look (no runtime)",
+ "files": ["../web-live/css.js", "list.js"],
+ "registers": {"kinds": []}
+}

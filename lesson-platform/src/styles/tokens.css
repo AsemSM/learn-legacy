@@ -1,0 +1,37 @@
+/* Tokens copied from 04-source/design/lesson.css :root (lines 9-34, 326-328, 338-340, 917). Platform additions at the end. */
+:root{
+  --bg:#FFFFFF; --side:#F7F8F9; --card:#FFFFFF; --soft:#F2F4F6; --ink:#15181C; --text:#2B2F35; --muted:#5F656D; --line:#DDE1E6; --line2:#EBEDF0;
+  --accent:#2E4A66; --accent-ink:#FFFFFF; --accent-soft:#EBF0F5; --accent-line:#B7C6D5; --ar-bg:#F4F6F8; --fill:#2E4A66; --fill-ink:#FFFFFF; --fill-hover:#253D55; --raise:#FFFFFF;
+  --amber:#9A7300; --amber-dot:#D2A82A; --amber-soft:#FAF1CF; --amber-line:#E6D184; --amber-ink:#6B5000;
+  --good:#2A7049; --good-soft:#EEF5F0; --good-line:#B6D5C2; --bad:#B03A2E; --bad-soft:#FBF0EE; --bad-line:#EAC3BC;
+  --track:#E4E7EB; --mark:#FFE36E; --mark-ink:#15181C;
+  --f-head:"Literata",Georgia,"Times New Roman",serif; --f-read:"Literata",Georgia,"Times New Roman",serif; --f-body:"Literata",Georgia,"Times New Roman",serif;
+  --f-ui:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace; --f-ar:"IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --r:12px; --shadow:0 1px 2px rgba(20,20,30,.04),0 6px 24px rgba(20,20,30,.06);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#141518; --side:#16181B; --card:#1B1D21; --soft:#212429; --ink:#E6E7E9; --text:#C8CACD; --muted:#8F949B; --line:#2B2F35; --line2:#22252A;
+  --accent:#A0B4C8; --accent-ink:#F1F4F7; --accent-soft:#1F2731; --accent-line:#3A4B5D; --ar-bg:#1C1F23; --fill:#3E576F; --fill-ink:#F1F4F7; --fill-hover:#486580; --raise:#1C1E22;
+  --amber:#D9B65A; --amber-dot:#C7A23A; --amber-soft:#29241A; --amber-line:#4F4426; --amber-ink:#DCC27A;
+  --good:#86C29C; --good-soft:#18211C; --good-line:#2E4838; --bad:#E39184; --bad-soft:#251B1A; --bad-line:#55322C;
+  --track:#2A2D33; --mark:#DCC04F; --mark-ink:#141518; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35);
+  color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#141518; --side:#16181B; --card:#1B1D21; --soft:#212429; --ink:#E6E7E9; --text:#C8CACD; --muted:#8F949B; --line:#2B2F35; --line2:#22252A;
+  --accent:#A0B4C8; --accent-ink:#F1F4F7; --accent-soft:#1F2731; --accent-line:#3A4B5D; --ar-bg:#1C1F23; --fill:#3E576F; --fill-ink:#F1F4F7; --fill-hover:#486580; --raise:#1C1E22;
+  --amber:#D9B65A; --amber-dot:#C7A23A; --amber-soft:#29241A; --amber-line:#4F4426; --amber-ink:#DCC27A;
+  --good:#86C29C; --good-soft:#18211C; --good-line:#2E4838; --bad:#E39184; --bad-soft:#251B1A; --bad-line:#55322C;
+  --track:#2A2D33; --mark:#DCC04F; --mark-ink:#141518; --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 28px rgba(0,0,0,.35);
+  color-scheme:dark }
+:root{--bold:#0A0C0F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bold:#F0F1F2}}
+:root[data-theme="dark"]{--bold:#F0F1F2}
+:root{--marker:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2020%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M3%203.2C22%201.2%2058%202.8%2097%201.4L99.4%205.6%2097.6%209.8%2099.8%2014.6%2096.4%2018.6C61%2019.6%2026%2017.4%202.2%2019.2L.4%2014.2%202.8%209.4%200%204.6Z%27%20fill%3D%27%23FFE36E%27/%3E%3Cpath%20d%3D%27M3%203.2%209%202.6%208%2019%202.2%2019.2.4%2014.2%202.8%209.4%200%204.6Z%27%20fill%3D%27%23FFD43B%27/%3E%3Cpath%20d%3D%27M91%201.7%2097%201.4%2099.4%205.6%2097.6%209.8%2099.8%2014.6%2096.4%2018.6%2092%2018.8Z%27%20fill%3D%27%23FFD43B%27/%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--marker:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2020%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M3%203.2C22%201.2%2058%202.8%2097%201.4L99.4%205.6%2097.6%209.8%2099.8%2014.6%2096.4%2018.6C61%2019.6%2026%2017.4%202.2%2019.2L.4%2014.2%202.8%209.4%200%204.6Z%27%20fill%3D%27%23DCC04F%27/%3E%3Cpath%20d%3D%27M3%203.2%209%202.6%208%2019%202.2%2019.2.4%2014.2%202.8%209.4%200%204.6Z%27%20fill%3D%27%23C9AA36%27/%3E%3Cpath%20d%3D%27M91%201.7%2097%201.4%2099.4%205.6%2097.6%209.8%2099.8%2014.6%2096.4%2018.6%2092%2018.8Z%27%20fill%3D%27%23C9AA36%27/%3E%3C/svg%3E")}}
+:root[data-theme="dark"]{--marker:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2020%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M3%203.2C22%201.2%2058%202.8%2097%201.4L99.4%205.6%2097.6%209.8%2099.8%2014.6%2096.4%2018.6C61%2019.6%2026%2017.4%202.2%2019.2L.4%2014.2%202.8%209.4%200%204.6Z%27%20fill%3D%27%23DCC04F%27/%3E%3Cpath%20d%3D%27M3%203.2%209%202.6%208%2019%202.2%2019.2.4%2014.2%202.8%209.4%200%204.6Z%27%20fill%3D%27%23C9AA36%27/%3E%3Cpath%20d%3D%27M91%201.7%2097%201.4%2099.4%205.6%2097.6%209.8%2099.8%2014.6%2096.4%2018.6%2092%2018.8Z%27%20fill%3D%27%23C9AA36%27/%3E%3C/svg%3E")}
+:root{--qline:color-mix(in srgb,var(--muted) 34%,var(--line));
+  --ease-out:cubic-bezier(.23,1,.32,1); --ease-io:cubic-bezier(.77,0,.175,1); --t-fast:140ms; --t-med:220ms;
+  --top-h:60px; --rail-w:288px; --bottom-h:72px; --focus:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+@media (prefers-reduced-motion:reduce){:root{--t-fast:0ms;--t-med:0ms}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

@@ -1,0 +1,162 @@
+{
+ "kinds": {},
+ "symbols": [],
+ "synonyms": {},
+ "terms": {
+  "transaction": {
+   "name": "transaction",
+   "def": "A sequence of database operations that is completed or rejected as a whole.",
+   "home": "ch9a:transaction"
+  },
+  "commit": {
+   "name": "commit",
+   "def": "Saving the complete results of a transaction. It cannot be undone.",
+   "home": "ch9a:transaction"
+  },
+  "rollback": {
+   "name": "rollback",
+   "def": "Undoing a transaction and restoring the old values.",
+   "home": "ch9a:transaction"
+  },
+  "concurrency system": {
+   "name": "concurrency system",
+   "def": "The part of a database that manages transactions running at the same time.",
+   "home": "ch9a:two-systems"
+  },
+  "recovery system": {
+   "name": "recovery system",
+   "def": "The part of a database that restores it after a failure.",
+   "home": "ch9a:two-systems"
+  },
+  "dirty read": {
+   "name": "dirty read",
+   "def": "Reading data that another transaction has changed and not yet committed.",
+   "home": "ch9a:dirty"
+  },
+  "nonrepeatable read": {
+   "name": "nonrepeatable read",
+   "def": "Reading the same data twice and finding it changed by another transaction.",
+   "home": "ch9a:nonrepeatable"
+  },
+  "phantom read": {
+   "name": "phantom read",
+   "def": "Rows appear or disappear while a transaction is reading the set they belong to.",
+   "home": "ch9a:phantom"
+  },
+  "action": {
+   "name": "action",
+   "def": "Software operations that affect the database or something outside it, such as email.",
+   "home": "ch9a:outside"
+  },
+  "schedule": {
+   "name": "schedule",
+   "def": "An order of the operations of several transactions.",
+   "home": "ch9a:conflict"
+  },
+  "conflict": {
+   "name": "conflict",
+   "def": "Two operations of different transactions on the same data, with at least one write.",
+   "home": "ch9a:conflict"
+  },
+  "equivalent schedules": {
+   "name": "equivalent schedules",
+   "def": "Schedules with the same transactions and all conflicting operations in the same order.",
+   "home": "ch9a:equivalent"
+  },
+  "conflicting schedules": {
+   "name": "conflicting schedules",
+   "def": "Schedules with the same transactions, but some conflicting operations in a different order.",
+   "home": "ch9a:equivalent"
+  },
+  "serial schedule": {
+   "name": "serial schedule",
+   "def": "Transactions run one after the other.",
+   "home": "ch9a:serializable"
+  },
+  "serializable schedule": {
+   "name": "serializable schedule",
+   "def": "A schedule that is equivalent to a serial one.",
+   "home": "ch9a:serializable"
+  },
+  "isolation level": {
+   "name": "isolation level",
+   "def": "How strictly a transaction is protected from the others.",
+   "home": "ch9a:levels"
+  },
+  "cascading schedule": {
+   "name": "cascading schedule",
+   "def": "The rollback of one transaction forces others to roll back.",
+   "home": "ch9a:recoverable"
+  },
+  "nonrecoverable schedule": {
+   "name": "nonrecoverable schedule",
+   "def": "A transaction cannot be rolled back, because it has committed after reading uncommitted data.",
+   "home": "ch9a:recoverable"
+  },
+  "strict schedule": {
+   "name": "strict schedule",
+   "def": "No transaction can use data written by an uncommitted transaction.",
+   "home": "ch9a:recoverable"
+  },
+  "lock": {
+   "name": "lock",
+   "def": "Permission for one transaction to read or write certain data.",
+   "home": "ch9a:locks"
+  },
+  "shared lock": {
+   "name": "shared lock",
+   "def": "Allows reading. Others may hold shared locks on the same data.",
+   "home": "ch9a:locks"
+  },
+  "exclusive lock": {
+   "name": "exclusive lock",
+   "def": "Allows reading and writing. No other lock on the same data is possible.",
+   "home": "ch9a:locks"
+  },
+  "lock manager": {
+   "name": "lock manager",
+   "def": "The part of the concurrency system that tracks, grants and releases locks.",
+   "home": "ch9a:locks"
+  },
+  "lock scope": {
+   "name": "lock scope",
+   "def": "The data that one lock covers, such as a row, a block or a table.",
+   "home": "ch9a:scope"
+  },
+  "two-phase locking": {
+   "name": "two-phase locking",
+   "def": "First a transaction only takes locks, then it only releases them.",
+   "home": "ch9a:two-phase"
+  },
+  "strict two-phase locking": {
+   "name": "strict two-phase locking",
+   "def": "Exclusive locks are held until commit or rollback.",
+   "home": "ch9a:strict-rigorous"
+  },
+  "Rigorous two-phase locking": {
+   "name": "Rigorous two-phase locking",
+   "def": "All locks are held until commit or rollback.",
+   "home": "ch9a:strict-rigorous"
+  },
+  "deadlock": {
+   "name": "deadlock",
+   "def": "A group of transactions in which each waits for another, so none can go on.",
+   "home": "ch9a:deadlock"
+  },
+  "optimistic technique": {
+   "name": "optimistic technique",
+   "def": "Working without locks and checking for conflicts at the commit.",
+   "home": "ch9a:snapshot"
+  },
+  "snapshot isolation": {
+   "name": "snapshot isolation",
+   "def": "Each transaction works on a private copy, and write conflicts are checked before the commit.",
+   "home": "ch9a:snapshot"
+  },
+  "serializable snapshot isolation": {
+   "name": "serializable snapshot isolation",
+   "def": "Snapshot isolation that also guarantees serializable schedules.",
+   "home": "ch9a:swap"
+  }
+ }
+}

@@ -1,0 +1,409 @@
+{
+ "assessment": [
+  {
+   "item": "QB:Q3-18",
+   "needs": [
+    "hdlc-address"
+   ],
+   "taughtOn": [
+    "why-one-address-is-enough",
+    "reading-hdlc-frames"
+   ]
+  },
+  {
+   "item": "QB:CA3-C1",
+   "needs": [
+    "hdlc-address",
+    "control-field",
+    "s-frame-codes"
+   ],
+   "taughtOn": [
+    "why-one-address-is-enough",
+    "eight-bits-that-run-the-conversation",
+    "four-ways-to-say-got-it-or-send-again",
+    "reading-hdlc-frames"
+   ]
+  },
+  {
+   "item": "QB:CA3-C2",
+   "needs": [
+    "ppp-phases",
+    "ppp-multiplexing",
+    "pap-chap"
+   ],
+   "taughtOn": [
+    "from-no-wire-to-surfing-and-back",
+    "one-link-many-protocols-one-label",
+    "when-the-login-fails"
+   ]
+  },
+  {
+   "item": "EX:hdlc-reply",
+   "needs": [
+    "s-frame-codes",
+    "control-field"
+   ],
+   "taughtOn": [
+    "four-ways-to-say-got-it-or-send-again",
+    "an-error-a-reply-and-goodbye"
+   ]
+  },
+  {
+   "item": "EX:build-control-field",
+   "needs": [
+    "control-field",
+    "s-frame-codes"
+   ],
+   "taughtOn": [
+    "eight-bits-that-run-the-conversation",
+    "opening-the-link-and-sending-data"
+   ]
+  },
+  {
+   "item": "EX:nrm-vs-abm",
+   "needs": [
+    "hdlc-modes"
+   ],
+   "taughtOn": [
+    "who-is-allowed-to-talk-first"
+   ]
+  },
+  {
+   "item": "EX:ppp-frame-size",
+   "needs": [
+    "ppp-frame-size"
+   ],
+   "taughtOn": [
+    "an-hdlc-style-frame-with-a-protocol-label",
+    "size-a-ppp-frame"
+   ]
+  },
+  {
+   "item": "EX:protocol-field",
+   "needs": [
+    "ppp-multiplexing"
+   ],
+   "taughtOn": [
+    "one-link-many-protocols-one-label",
+    "agreeing-the-rules-and-logging-in"
+   ]
+  },
+  {
+   "item": "EX:ppp-not-provided",
+   "needs": [
+    "ppp-services"
+   ],
+   "taughtOn": [
+    "what-ppp-does-and-what-it-leaves-out"
+   ]
+  },
+  {
+   "item": "EX:pap-vs-chap",
+   "needs": [
+    "pap-chap"
+   ],
+   "taughtOn": [
+    "sending-the-password-or-proving-you-know-it"
+   ]
+  },
+  {
+   "item": "EX:multilink",
+   "needs": [
+    "multilink-ppp"
+   ],
+   "taughtOn": [
+    "one-logical-frame-over-several-channels"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "Q3-18",
+   "src": "Book (Forouzan 6e), Ch. 3, Q3-18; also asked as class activity C1, first part on Ch3 slides (261-Ch03-Module3_HDLC_PPP.pdf), slide 9",
+   "imp": 1,
+   "keyWhy": "M3 slide 9 class activity C1",
+   "sec": 3,
+   "kind": "written",
+   "form": "Original: written",
+   "ansFrom": "ours",
+   "prompt": "<p>Explain why there is only one address field (instead of two) in an HDLC frame.</p>",
+   "model": "<p>In HDLC, every frame goes between the <b>primary</b> station and a <b>secondary</b> station. Secondaries never talk to each other, and there is only one primary, so its address carries no information. The only address worth carrying is the <b>secondary's</b>.</p><p>So the single address field always holds the secondary's address. When the primary sends the frame, it is a <b>\"to\" address</b> (which secondary should take it). When a secondary sends the frame, it is a <b>\"from\" address</b> (which secondary is answering).</p>",
+   "points": [
+    "All communication is between the primary and a secondary (never secondary to secondary)",
+    "There is only one primary, so its address is not needed",
+    "The field holds the secondary's address",
+    "It is a \"to\" address when the primary sends and a \"from\" address when the secondary sends"
+   ],
+   "why": "Same field, same value, two meanings depending on the direction. This is also the first part of class question C1."
+  },
+  {
+   "id": "CA3-C1",
+   "label": "C1 b",
+   "act": "C1",
+   "sec": 3,
+   "slideId": "ch3:reading-hdlc-frames",
+   "src": "Ch3 slides (261-Ch03-Module3_HDLC_PPP.pdf), slide 9, class activity C1, second part (first part also book Q3-18)",
+   "kind": "fill",
+   "form": "Class activity: decode",
+   "ansFrom": "slides",
+   "orig": "Decode each control field (first bit on the left): a. 0 010 1 110  b. 10 00 0 011  c. 10 01 0 101",
+   "prompt": "<p>Decode each HDLC control field. The first bit is on the left.</p><pre class=\"code\">a. 0 010 1 110\nb. 10 00 0 011\nc. 10 01 0 101</pre>",
+   "parts": [
+    {
+     "label": "a. Frame type",
+     "sel": [
+      "I-frame",
+      "S-frame",
+      "U-frame"
+     ],
+     "a": 0
+    },
+    {
+     "label": "a. N(S)",
+     "num": 2
+    },
+    {
+     "label": "a. P/F",
+     "num": 1
+    },
+    {
+     "label": "a. N(R)",
+     "num": 6
+    },
+    {
+     "label": "b. Frame type and code",
+     "sel": [
+      "S-frame, RR (00)",
+      "S-frame, REJ (01)",
+      "S-frame, RNR (10)",
+      "S-frame, SREJ (11)",
+      "I-frame"
+     ],
+     "a": 0
+    },
+    {
+     "label": "b. N(R)",
+     "num": 3
+    },
+    {
+     "label": "c. Frame type and code",
+     "sel": [
+      "S-frame, RR (00)",
+      "S-frame, REJ (01)",
+      "S-frame, RNR (10)",
+      "S-frame, SREJ (11)",
+      "I-frame"
+     ],
+     "a": 1
+    },
+    {
+     "label": "c. N(R)",
+     "num": 5
+    }
+   ],
+   "hint": "Read the first bits: 0 means I-frame (then N(S), P/F, N(R)); 10 means S-frame (then a 2-bit code, P/F, N(R)); 11 means U-frame.",
+   "why": "<b>a.</b> Starts with 0: an <b>I-frame</b>. N(S) = 010 = <b>2</b>, P/F = <b>1</b>, N(R) = 110 = <b>6</b>. <b>b.</b> Starts with 10: an <b>S-frame</b>, code 00 = <b>RR</b> (receive ready), P/F = 0, N(R) = 011 = <b>3</b>: it acknowledges everything up to frame 3. <b>c.</b> S-frame, code 01 = <b>REJ</b> (reject), N(R) = 101 = <b>5</b>: resend from frame 5."
+  },
+  {
+   "id": "CA3-C2",
+   "label": "C2",
+   "act": "C2",
+   "sec": 3,
+   "slideId": "ch3:when-the-login-fails",
+   "src": "Ch3 slides (261-Ch03-Module3_HDLC_PPP.pdf), slide 20, class activity C2",
+   "kind": "fill",
+   "form": "Class activity: trace",
+   "ansFrom": "slides",
+   "orig": "A laptop logs in to its ISP over PPP using PAP. The user types the wrong password. List the phases the link goes through, from Dead back to Dead. For each phase, give the protocol-field value in the PPP frames. Which phases never happen?",
+   "prompt": "<p>A laptop logs in to its ISP over <b>PPP</b> using <b>PAP</b>. The user types the <b>wrong password</b>.</p><p>Follow the link from Dead back to Dead. For each phase, give the protocol-field value in its PPP frames.</p>",
+   "parts": [
+    {
+     "label": "Phase after Dead",
+     "sel": [
+      "Establish",
+      "Authenticate",
+      "Network",
+      "Open",
+      "Terminate"
+     ],
+     "a": 0
+    },
+    {
+     "label": "Its protocol field",
+     "sel": [
+      "0xC021 (LCP)",
+      "0xC023 (PAP)",
+      "0x8021 (IPCP)",
+      "0x0021 (IP data)"
+     ],
+     "a": 0
+    },
+    {
+     "label": "Next phase",
+     "sel": [
+      "Establish",
+      "Authenticate",
+      "Network",
+      "Open",
+      "Terminate"
+     ],
+     "a": 1
+    },
+    {
+     "label": "Its protocol field",
+     "sel": [
+      "0xC021 (LCP)",
+      "0xC023 (PAP)",
+      "0x8021 (IPCP)",
+      "0x0021 (IP data)"
+     ],
+     "a": 1
+    },
+    {
+     "label": "Next phase (password rejected)",
+     "sel": [
+      "Establish",
+      "Authenticate",
+      "Network",
+      "Open",
+      "Terminate"
+     ],
+     "a": 4
+    },
+    {
+     "label": "Its protocol field",
+     "sel": [
+      "0xC021 (LCP)",
+      "0xC023 (PAP)",
+      "0x8021 (IPCP)",
+      "0x0021 (IP data)"
+     ],
+     "a": 0
+    },
+    {
+     "label": "Phases never reached",
+     "sel": [
+      "Network and Open",
+      "Open only",
+      "Authenticate and Network",
+      "None: every phase happens"
+     ],
+     "a": 0
+    }
+   ],
+   "hint": "Authentication fails, so the link never gets to the phase that hands out an IP address. Terminate is run by the same protocol that set the link up.",
+   "why": "<b>Dead</b> (no carrier) → <b>Establish</b>: LCP negotiates the link and agrees on PAP, protocol field <b>0xC021</b>. → <b>Authenticate</b>: PAP carries the ID and the wrong password and is rejected, field <b>0xC023</b>. → <b>Terminate</b>: LCP closes the link, field <b>0xC021</b> again. → <b>Dead</b>: carrier dropped. <b>Network</b> (IPCP, so no IP address) and <b>Open</b> (no IP data) are never reached."
+  }
+ ],
+ "shuffled": {
+  "note": "packet option order: map[new index] = original index",
+  "maps": {
+   "CA3-C1": {
+    "parts[0].sel": [
+     0,
+     1,
+     2
+    ],
+    "parts[4].sel": [
+     3,
+     1,
+     4,
+     0,
+     2
+    ],
+    "parts[6].sel": [
+     3,
+     1,
+     4,
+     2,
+     0
+    ]
+   },
+   "CA3-C2": {
+    "parts[0].sel": [
+     2,
+     3,
+     0,
+     4,
+     1
+    ],
+    "parts[1].sel": [
+     3,
+     1,
+     0,
+     2
+    ],
+    "parts[2].sel": [
+     1,
+     0,
+     3,
+     2,
+     4
+    ],
+    "parts[3].sel": [
+     1,
+     0,
+     2,
+     3
+    ],
+    "parts[4].sel": [
+     2,
+     3,
+     0,
+     4,
+     1
+    ],
+    "parts[5].sel": [
+     3,
+     0,
+     2,
+     1
+    ],
+    "parts[6].sel": [
+     1,
+     3,
+     0,
+     2
+    ]
+   }
+  }
+ },
+ "exItems": {
+  "planned": [
+   "EX:hdlc-reply",
+   "EX:build-control-field",
+   "EX:nrm-vs-abm",
+   "EX:ppp-frame-size",
+   "EX:protocol-field",
+   "EX:ppp-not-provided",
+   "EX:pap-vs-chap",
+   "EX:multilink"
+  ],
+  "missing": [
+   "EX:hdlc-reply",
+   "EX:build-control-field",
+   "EX:nrm-vs-abm",
+   "EX:ppp-frame-size",
+   "EX:protocol-field",
+   "EX:ppp-not-provided",
+   "EX:pap-vs-chap",
+   "EX:multilink"
+  ]
+ },
+ "printedSolutions": [
+  "Q3-18 (its values and key are printed together on `why-one-address-is-enough`)",
+  "CA3-C1 (its values and key are printed together on `reading-hdlc-frames`)"
+ ],
+ "slideIds": {
+  "CA3-C1": {
+   "slideId": "ch3:reading-hdlc-frames",
+   "resolved": "ch3:reading-hdlc-frames",
+   "how": "active"
+  },
+  "CA3-C2": {
+   "slideId": "ch3:when-the-login-fails",
+   "resolved": "ch3:when-the-login-fails",
+   "how": "active"
+  }
+ }
+}

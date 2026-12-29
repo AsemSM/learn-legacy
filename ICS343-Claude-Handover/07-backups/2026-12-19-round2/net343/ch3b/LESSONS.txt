@@ -1,0 +1,3 @@
+Write questions and problem sets from a script that calls the engine (ch3b/_verify/make.js), then check the keys with a second method that does not use the engine (keys.js). 117 items and 43 parts came out with no wrong key.
+In a worked procedure show the same sub-steps on every round. The cold reader stopped at the one line that skipped "drop the first 0, bring down the next bit", although the two rounds before it had them.
+On phones never hide a cell of an auto-placed CSS grid with display:none: every later cell moves. Give it zero width.

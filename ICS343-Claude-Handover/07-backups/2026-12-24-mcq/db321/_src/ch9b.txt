@@ -1,0 +1,1021 @@
+9.4 Recovery
+Failure scenarios
+The recovery system supports atomic transactions by ensuring partial transaction results are not saved in a database. The recovery system supports
+durable transactions by ensuring committed transactions are not lost due to hardware or software failures.
+The recovery system must manage three failure scenarios:
+1. A transaction failure results in a rollback. The application program may initiate a rollback due to logical errors. The database system may initiate
+rollback due to deadlock or insufficient disk space. The operating system may initiate rollback if a hardware or software component fails.
+Regardless of the cause, the recovery system restores all data changed by the transaction to the original values.
+2. A system failure includes a variety of events resulting in the loss of main memory. Databases initially write to main memory blocks, which are
+lost when an application, the operating system, or the database system fails. Blocks are subsequently saved on storage media, which normally
+1
+@@9 p49
+survive a system failure. If main memory is lost before blocks are written to storage media, data written by committed transactions might be
+lost. In this event, the recovery system:
+Recovers data written to main memory, but not storage media, by committed transactions.
+Rolls back data written to storage media by uncommitted transactions.
+3. A storage media failure occurs when the database is corrupted or the database connection is lost.
+Many storage systems automatically make redundant copies of data. If one copy of data is corrupted, the storage system automatically
+switches to a backup copy without intervention by the database or operating system. Nevertheless, storage media do fail occasionally.
+Alternatively, the connection between the processor and database server might fail. Either way, the database is unavailable to the application.
+In principle, recovery from storage media failure is similar to recovery from system failure. In both cases, the recovery system must restore committed
+transactions and roll back uncommitted transactions. However, storage media failure may cause massive data loss with lengthy recovery times.
+Consequently, most commercial databases implement special techniques for rapid recovery from storage media failure.
+PARTICIPATION
+ACTIVITY 9.4.1: System failure.
+Schedule
+read X
+read Y
+X = X / 3
+Y = Y + 2
+write Y
+rollback
+write X
+commit
+save main memory
+system failure
+Main Memory Storage Media
+recovery
+X = X / 3
+Y = Y
+@@9 p50
+blocks
+Animation content:
+Static figure:
+A schedule has actions in the following sequence. The schedule has internal captions, shown in parentheses:
+T2: read Y
+T1: read X
+T1: X = X / 3
+T2: Y = Y + 2
+T2: write Y
+( save main memory)
+T2: rollback
+T1: write X
+T1: commit
+(system failure)
+(recovery)
+A main memory diagram contains 8 blocks.
+A storage media diagram contains 33 blocks. One block contains X = X / 3. Another block contains Y = Y original.
+Step 1: The database processes two transactions. The schedule appears without internal captions. Main memory and storage media diagrams
+@@9 p51
+PARTICIPATION
+ACTIVITY 9.4.2: Failure scenarios.
+appear. All blocks are empty.
+Step 2: The database writes a new Y value to a block in main memory. Action T2: write Y is highlighted. Y = Y + 2 appears in a main memory block.
+Step 3: The database saves main memory to storage media. All saved blocks in main memory are released for reuse. The save main memory
+caption appears in the schedule. Y = Y + 2 moves from the main memory block to a storage media block.
+Step 4: The database rolls back T2, restoring Y's original value in main memory. Action T2: rollback is highlighted. Y = Y original appears in a main
+memory block.
+Step 5: The database writes a new X value in main memory and commits T1. Action T1: write X is highlighted. X = X / 3 appears in a main memory
+block.
+Step 6: Before main memory is saved to storage media, the operating system fails, and main memory is lost. The system failure caption appears
+in the schedule. All text in main memory blocks disappears.
+Step 7: The recovery system must restore 'X = X / 3' and roll back 'Y = Y + 2' in storage media. The recovery caption appears in the schedule. Y = Y
+original appears in a storage media block. X = X / 3 appears in another storage media block.
+Animation captions:
+1. The database processes two transactions.
+2. The database writes a new Y value to a block in main memory.
+3. The database saves main memory to storage media. All saved blocks in main memory are released for reuse.
+4. The database rolls back T , restoring Y's original value in main memory.
+5. The database writes a new X value in main memory and commits T .
+6. Before main memory is saved to storage media, the operating system fails, and main memory is lost.
+7. The recovery system must restore 'X = X / 3' and roll back 'Y = Y + 2' in storage media.
+@@9 p52
+Select the failure scenario that best describes the example.
+Recovery log
+A recovery log is a file containing a sequential record of all database operations. The log and database are stored on different storage media so the log
+survives database failures. The recovery system uses the log to restore the database after a failure.
+The log contains transaction and data identifiers. Transaction identifiers are assigned by the database system for internal use by the recovery and
+concurrency systems. Data identifiers correspond to table name, column name, and primary key value, but are compressed or encoded for efficiency.
+1) Application programs run on a client machine. The database runs on
+a separate server machine. The network between client and server
+fails, and the database does not respond to any application requests.
+Transaction failure
+System failure
+Storage media failure
+2) The database detects two deadlocked transactions. To break the
+deadlock, the database rolls back one of the transactions.
+Transaction failure
+System failure
+Storage media failure
+3) Due to a security breach, computer memory is corrupted. After the
+security breach is resolved, the database administrator restarts the
+database.
+Transaction failure
+System failure
+Storage media failure
+@@9 p53
+The recovery log contains four types of records:
+1. An update record indicates a transaction has changed data. Update records include the transaction identifier, the data identifier, the original data
+value, and the new data value. Update records also track insert and delete operations.
+2. A compensation record , also known as an undo record , indicates data has been restored to the original value during a rollback. Compensation
+records include the transaction identifier, the data identifier, and the restored (original) data value. Compensation records are necessary because
+the log must capture every database change, including changes executed by a rollback.
+3. A transaction record indicates a transaction boundary. Three types of transaction records exist: start, commit, and rollback. Transaction records
+include the 'start', 'commit', or 'rollback' indicator and the transaction identifier.
+4. A checkpoint record indicates that all data in main memory has been saved on storage media. When the database executes a checkpoint,
+transaction processing is suspended while all unsaved data and log records are written to storage media. In the event of a system failure, the
+recovery system reads only log records following the last checkpoint, rather than the entire file. Checkpoint records include a 'checkpoint'
+indicator along with the identifiers of all transactions that are active (uncommitted) at the time of the checkpoint.
+The above four record types provide a complete history of database operations and enable recovery from all three failure scenarios.
+PARTICIPATION
+ACTIVITY
+9.4.3: Recovery log records.
+Schedule
+read X
+read Y
+X = X / 3
+Y = Y + 2
+write Y
+rollback
+write X
+commit
+save main memory
+start T
+Recovery Log
+start T
+update T , Y , Y , Y
+checkpoint T , T
+undo T , Y , Y
+rollback T
+update T , X , X , X
+commit T
+@@9 p54
+Animation content:
+Static figure:
+A schedule has actions in the following sequence. The schedule has internal captions, shown in parentheses:
+T2: read Y
+T1: read X
+T1: X = X / 3
+T2: Y = Y + 2
+T2: write Y
+( save main memory)
+T2: rollback
+T1: write X
+T1: commit
+A recovery log has the following records:
+start T2
+start T1
+update T2, Y ID, Y original, Y new
+checkpoint T1, T2
+undo T2, Y ID, Y original
+rollback T2
+update T1, X ID, X original, X new
+commit T1
+Step 1: When the transactions execute, start records are written in the recovery log. The schedule appears. An empty recovery log appears. The
+two read actions are highlighted. The two start records appear in the recovery log.
+Step 2: When T2 writes Y, an update record is written in the log. Action write Y is highlighted. The first update record appears in the recovery log.
+@@9 p55
+PARTICIPATION
+ACTIVITY 9.4.4: Recovery log.
+Step 3: When the system saves all updates from main memory to storage media, a checkpoint record is written in the log. The save main memory
+caption is highlighted. The checkpoint record appears in the recovery log.
+Step 4: When T2 rolls back, compensation and rollback records are written in the log. Action rollback is highlighted. The undo and rollback records
+appear in the recovery log.
+Step 5: When T1 writes X, an update record is written in the log. Action write X is highlighted. The second update record appears in the recovery
+log.
+Step 6: When T1 commits, a commit record is written in the log. Action commit is highlighted. The commit record appears in the recovery log.
+Animation captions:
+1. When the transactions execute, start records are written in the recovery log.
+2. When T writes Y, an update record is written in the log.
+3. When the system saves all updates from main memory to storage media, a checkpoint record is written in the log.
+4. When T rolls back, compensation and rollback records are written in the log.
+5. When T writes X, an update record is written in the log.
+6. When T commits, a commit record is written in the log.
+1) After all updates have been reversed in a rollback, a(n) __________
+record is written in the log.
+@@9 p56
+2) When a transaction deletes a table row, a(n) __________ record is
+written in the log.
+3) A(n) __________ record indicates all data is saved from main memory
+to storage media.
+4) A(n) __________ record always appears in the log at the beginning of a
+transaction.
+5) A(n) __________ record is written in the log whenever an update is
+reversed during a rollback.
+6) A list of active transactions appears in a(n) __________ record.
+@@9 p57
+Recovery from transaction failure
+Recovery from a transaction failure is relatively simple. A database component, such as the concurrency system, instructs the recovery system to roll
+back transaction T. The recovery system reads the recovery log backwards, searching for update records for T. For each update record, the recovery
+system:
+Restores data D to original value V in the update record.
+Writes a compensation record for T, D, and V to the end of the log.
+Eventually, the recovery system reads the 'start T' transaction record and writes a 'rollback T' record to the end of the log. At this point, the rollback is
+complete.
+The recovery system reads the log backwards because data must be restored in reverse order of transaction operations.
+PARTICIPATION
+ACTIVITY
+9.4.5: Recovery from transaction failure.
+Schedule
+read X
+read Y
+X = X / 3
+Y = Y + 2
+write Y
+rollback
+write X
+Recovery Log
+start T
+update T , Y , Y , Y
+undo T , Y , Y
+rollback T
+update T , X , X , X
+undo T , X , X
+blocks
+Main Memory
+Y = Y
+X = X
+@@9 p58
+Animation content:
+Static figure:
+A schedule has one transaction with actions in the following sequence:
+T1: read X
+T1: X = X / 3
+T1: write X
+T1: read Y
+T1: Y = Y + 2
+T1: write Y
+T1: rollback
+A recovery log has these records:
+start T1
+update T1, X ID, X original, X new
+update T1, Y ID, Y original, Y new
+undo T1, Y ID, Y original
+undo T1, X ID, X original
+rollback T1
+A main memory diagram has seven blocks. One block contains X = X original. Another block contains Y = Y original.
+Step 1: As the transaction executes, a start record is written to the recovery log. The schedule, recovery log, and main memory appear. The
+recovery log and main memory are empty. The start record appears in the recovery log.
+Step 2: Write statements generate update records in the log and save data in main memory. Actions write X and write Y are highlighted. The two
+update records appear. X = X / 3 and Y = Y + 2 appear in main memory blocks..
+@@9 p59
+PARTICIPATION
+ACTIVITY
+9.4.6: Recovery from transaction failure.
+Refer to the schedule below :
+T reads X
+T reads Y
+T writes Z
+T writes Y
+T writes X
+deadlock
+Step 3: When the system or programmer initiates rollback, the recovery system reads the log in reverse. Action rollback is highlighted. The second
+update record is highlighted.
+Step 4: Y is restored to original value in main memory, and a compensation record is written to the log. The first undo record appears. In main
+memory, Y = Y original replaces Y = Y + 2.
+Step 5: X is restored to original value in main memory, and a compensation record is written to the log. The first update record is highlighted. The
+second undo record appears. In main memory, X = X original replaces X = X / 3.
+Step 6: The rollback record is written to the log. The rollback is complete. The rollback record appears.
+Animation captions:
+1. As the transaction executes, a start record is written to the recovery log.
+2. Write statements generate update records in the log and save data in main memory.
+3. When the system or programmer initiates rollback, the recovery system reads the log in reverse.
+4. Y is restored to original value in main memory, and a compensation record is written to the log.
+5. X is restored to original value in main memory, and a compensation record is written to the log.
+6. The rollback record is written to the log. The rollback is complete.
+1
+2
+2
+1
+2
+@@9 p60
+Deadlock occurs because T is waiting for an exclusive lock on Y, and T is waiting for an exclusive lock on X. When deadlock occurs, the
+database rolls back T and completes T .
+Order the log records to match the schedule.
+Log record 1
+Log record 2
+Log record 3
+Log record 4
+Log record 5
+Log record 6
+Log record 7
+Recovery from system failure
+Recovery from a system failure has two phases. The redo phase restores all transactions that were committed or rolled back since the last checkpoint.
+The undo phase rolls back transactions that were neither committed nor rolled back.
+1 2
+2 1
+start T2 update T1, Y . . . undo T2, Z . . . rollback T2 update T2, Z . . . start T1 commit T1
+@@9 p61
+In the redo phase, the recovery system reads the recovery log forward from the latest checkpoint record. While reading the log, the recovery system
+maintains a list of active transactions. The list is initialized with active transactions in the checkpoint record. As each log record is read:
+Transactions in a 'start' transaction record are added to the list.
+Transactions in a 'commit' or 'rollback' transaction record are removed from the list.
+Data in an update record is set to the new value.
+Data in a compensation record is restored to the original value.
+The above redo process performs unnecessary work on rolled-back transactions. The process changes data in update records and later restores the
+same data in compensation records. In principle, the recovery system could avoid unnecessary work by ignoring all rolled-back transactions.
+Processing all log records is simpler than ignoring rolled-back transactions, however, and is thus commonly implemented.
+At the end of the redo phase, all transactions remaining on the list have no 'commit' or 'rollback' records. These transactions are rolled back in the undo
+phase.
+During the undo phase, the recovery system reads the recovery log backwards from the last record. While reading the log, the recovery system
+maintains a list of incomplete transactions. The list is initialized with active transactions remaining from the redo phase. Each transaction on the list is
+rolled back:
+When an update record is read, data is restored to the original value, and a compensation record is written at the end of the log.
+When the 'start' transaction record is read, the transaction is removed from the list, and a 'rollback' transaction record is written at the end of the
+log.
+The above process is the same as the rollback process for transaction failures, described above.
+When the transaction list is empty, the undo phase ends, and recovery is complete.
+PARTICIPATION
+ACTIVITY 9.4.7: Recovery from system failure.
+Schedule Recovery Log Main Memory Storage Media
+@@9 p62
+save main memory
+read X
+read Y
+X = X / 3
+Y = Y + 2
+write Y
+commit
+write X
+Z = Y
+write Z
+start T
+update T , Y , Y , Y
+checkpoint T , T
+rollback T
+update T , X , X , X
+undo T , X , X
+commit T
+update T , Z , Z , Z
+start T
+system failure
+Active Transactions
+Y = Y + 2
+Z = Y
+blocks
+X = X
+Animation content:
+Static figure:
+A schedule has actions in the following sequence. The schedule has internal captions, shown in parentheses:
+T2: read Y
+T1: read X
+T1: X = X / 3
+T2: Y = Y + 2
+T2: write Y
+( save main memory)
+@@9 p63
+T2: Z = Y
+T2: write Z
+T1: write X
+T2: commit
+(system failure)
+A recovery log has the following records:
+start T2
+start T1
+update T2, Y ID, Y original, Y new
+checkpoint T1, T2
+update T2, Z ID, Z original, Z new
+update T1, X ID, X original, X new
+commit T2
+undo T1, X ID, X original
+rollback T1
+A red line appears below the commit record. An empty list of active transactions appears under the recovery log.
+A main memory diagram contains 7 blocks. One block contains X = X original. Another block contains Z = Y
+A storage media diagram has 11 blocks. One block contains Y = Y + 2.
+Step 1: The schedule executes normally. The checkpoint record indicates transactions T1 and T2 are active. The schedule, recovery log, main
+memory, and storage media appear. The schedule executes through the commit action. All records through commit appear in the recovery log. X
+= X / 3 and Z = Y appear in main memory blocks. Y = Y + 2 appears in a storage media block.
+Step 2: The system fails, and memory is lost. The caption system failure appears in the schedule. A red line appears under the commit record.
+Main memory blocks are erased.
+Step 3: The recovery system initializes the list of active transactions from the last checkpoint. The checkpoint record is highlighted. T1 and T2
+appear in the active transactions list.
+@@9 p64
+PARTICIPATION
+ACTIVITY
+9.4.8: Recovery from system failure.
+Step 4: During the redo phase, the system reads the log forward from the checkpoint and restores data from update records. The two update
+records are highlighted. X = X / 3 and Z = Y reappear in main memory blocks.
+Step 5: The commit record in the log removes T2 from the transaction list. The commit T2 record is highlighted. T2 disappears from the active
+transactions record.
+Step 6: During the undo phase, the system reads the log backwards and rolls back changes made by transactions in the list. The undo record
+appears. The update T1 record is highlighted. X = X original replaces X = X / 3 in main memory.
+Step 7: The system reads the 'start T1' record in the log, writes a rollback record and deletes T1 from the list. Recovery is complete. The start T1
+record is highlighted. The rollback T1 record appears. T1 disappears from the active transactions record.
+Animation captions:
+1. The schedule executes normally. The checkpoint record indicates transactions T and T are active.
+2. The system fails, and memory is lost.
+3. The recovery system initializes the list of active transactions from the last checkpoint.
+4. During the redo phase, the system reads the log forward from the checkpoint and restores data from update records.
+5. The commit record in the log removes T from the transaction list.
+6. During the undo phase, the system reads the log backwards and rolls back changes made by transactions in the list.
+7. The system reads the 'start T ' record in the log, writes a rollback record and deletes T from the list. Recovery is complete.
+@@9 p65
+CHALLENGE
+ACTIVITY 9.4.1: Recovery.
+1) During the redo phase, what log records remove a transaction from
+the active transaction list?
+Commit records only
+Rollback records only
+Both commit and rollback records
+2) During the redo phase, what log records generate a database write?
+Update records only
+Compensation (undo) records only
+Both update and compensation (undo) records
+3) During the undo phase, the recovery system reads the log in reverse
+and stops at:
+The most recent checkpoint record
+The start record for the last transaction in the active
+transaction list
+The first start record after the most recent checkpoint
+4) During the undo phase, the recovery system writes compensation
+records for:
+Transactions that do not commit or roll back following the
+most recent checkpoint
+All transactions listed in the most recent checkpoint
+All transactions that roll back following the most recent
+checkpoint
+@@9 p66
+2 3 4
+Start
+Given the schedule below, complete the recovery log to match the schedule.
+Schedule
+read Y
+read X
+X = X - 7
+Y = Y + 3
+write Y
+save main memory
+rollback
+write X
+commit
+Recovery Log
+start T
+start T
+(A)
+(B)
+undo T , Y , Y
+(C)
+update T , X , X , X
+commit T
+(B)
+(A)
+(C)
+Pick
+Pick
+Pick
+1
+@@9 p67
+Recovery from storage media failure
+Availability is the percentage of time a system is working from the perspective of the system user. Many databases require high availability, in excess
+of 99% of the time. Ex: A database that manages stock exchange trades must have availability approaching 100%.
+Availability is a primary concern in recovery from storage media failures.
+In principle, recovery from storage media failure might be the same as recovery from system failure, starting at the beginning of the recovery log. The
+log contains all database operations, so the database may be fully restored from scratch. In practice, however, this approach is not feasible. The log of
+all database history is exceedingly large, so recovery time is exceedingly long and availability exceedingly low.
+Two recovery techniques are commonly used: cold backup and hot backup.
+The cold backup technique periodically creates checkpoints and, while transaction processing is paused, copies the database to backup media. The
+backup media might be tapes or disk drives, normally stored in a separate location from the primary database. Typically, checkpoints and backups are
+taken hourly or daily when database activity is low.
+When storage media fails, the recovery system:
+1. Copies the latest backup to the database.
+2. Executes the system failure recovery process beginning at the latest checkpoint.
+Depending on the backup size and period length, recovery might require minutes or hours. The database is unavailable during recovery, so the cold
+backup technique is used when low availability is acceptable.
+The hot backup technique maintains a secondary database that is nearly synchronized with the primary database. As the primary database processes
+transactions, log records are sent to and processed by the secondary database. If the databases share a high-speed connection, the secondary
+database is only moments behind the primary database.
+When storage media for the primary database fails, the secondary database becomes primary. This can be accomplished, for example, by swapping
+the internet addresses of primary and secondary servers. The new primary database is available in a matter of seconds, as soon as outstanding log
+records are processed.
+PARTICIPATION
+ACTIVITY
+9.4.9: Hot backup technique.
+@@9 p68
+read X
+read Y
+X = X / 3
+Y = Y + 2
+write Y
+commit
+write X
+Z = Y
+write Z
+Schedule Recovery Log
+start T
+Primary
+Storage Media
+start T
+storage media failure
+Secondary
+Storage Media
+Y = Y + 2
+X = X / 3
+Z = Y
+update T , Y , Y , Y
+update T , Z , Z , Z
+update T , X , X , X
+commit T
+blocks
+Primary
+Animation content:
+Static figure:
+A schedule has actions in the following sequence. The schedule has internal captions, shown in parentheses:
+T2: read Y
+T1: read X
+T1: X = X / 3
+T2: Y = Y + 2
+T2: write Y
+T2: Z = Y
+T2: write Z
+T1: write X
+@@9 p69
+T2: commit
+(storage media failure)
+A recovery log has the following records:
+start T2
+start T1
+update T2, Y ID, Y original, Y new
+update T2, Z ID, Z original, Z new
+update T1, X ID, X original, X new
+commit T2
+A primary storage media diagram has empty blocks and is faded out.
+A secondary storage media diagram appears. The following actions appear in three blocks:
+X = X / 3
+Z = Y
+Y = Y + 2
+Step 1: As transactions are executed, log records are sent to a secondary database. The schedule appears. Action T2: write Y is highlighted. The
+recovery log appears with only the start records and the first update record. Y = Y + 2 appears in blocks of both primary and secondary storage
+media.
+Step 2: The secondary database may be in a remote location. Updates to the secondary database may be slightly delayed. Actions write Z, write X,
+and commit are highlighted. The remaining records appear in the recovery log. X = X / 3 and Z = Y appear in primary storage media blocks.
+Step 3: The primary database fails. Caption storage media failure is highlighted in the schedule. Primary storage media is erased.
+Step 4: After a momentary delay, the secondary database receives the remaining log records. X = X / 3 and Z = Y appear in secondary storage
+media blocks.
+Step 5: The secondary database is now synchronized and becomes the primary database. The caption of secondary storage media changes to
+primary storage media.
+@@9 p70
+PARTICIPATION
+ACTIVITY
+9.4.10: Recovery from storage media failure.
+Animation captions:
+1. As transactions are executed, log records are sent to a secondary database.
+2. The secondary database may be in a remote location. Updates to the secondary database may be slightly delayed.
+3. The primary database fails.
+4. After a momentary delay, the secondary database receives the remaining log records.
+5. The secondary database is now synchronized and becomes the primary database.
+1) Database availability is:
+The percentage of time that a database is working properly.
+The number of seconds per day that a database is responsive
+to application programs.
+The percentage of time that a database is responsive to
+application programs.
+2) With a cold backup, recovery from storage media failure reads the
+log:
+From the beginning.
+From the latest checkpoint.
+From the latest commit record.
+@@9 p71
+3) With a hot backup, as a transaction executes against the primary
+database:
+Log records are sent to the secondary database.
+The secondary database is updated synchronously, when the
+transaction commits or rolls back.
+The operating system synchronizes the secondary database.
+9.5 Transactions with SQL
+Isolation levels
+Transaction statements are standardized in SQL and implemented in most relational databases. However, transaction statements interact with
+concurrency and recovery systems, which vary significantly. Consequently, most databases offer many nonstandard extensions.
+This section describes transaction statements for MySQL configured with the InnoDB storage engine. The statements are similar for other storage
+engines and databases. MySQL storage engines are described elsewhere in this material.
+The SET TRANSACTION statement sets the isolation level for subsequent transactions:
+Figure 9.5.1: SET TRANSACTION syntax.
+SET [ GLOBAL | SESSION ] TRANSACTION
+ISOLATION LEVEL [ SERIALIZABLE | REPEATABLE READ | READ COMMITTED | READ UNCOMMITTED ];
+The keyword following ISOLATION LEVEL balances isolation of concurrent transactions against performance. SERIALIZABLE provides complete
+isolation with longer transaction duration. READ UNCOMMITTED allows conflicts between concurrent transactions with shorter duration. The four
+isolation levels are described elsewhere in this material.
+@@9 p72
+The GLOBAL and SESSION keywords determine the scope of the isolation level:
+SESSION sets the isolation level for all transactions in the current session. A session is a series of SQL statements submitted to a MySQL server,
+beginning when a user or program connects to the server and ending when the user or program disconnects.
+GLOBAL sets the isolation level for all transactions submitted to the MySQL server for all subsequent sessions. Existing sessions are not
+affected. The GLOBAL setting can be used only by a database administrator with appropriate MySQL privileges.
+When neither keyword is specified, the isolation level applies only to the next transaction in the session.
+PARTICIPATION
+ACTIVITY 9.5.1: SET TRANSACTION statement.
+@@9 p73
+Animation content:
+Static figure:
+A mix of pseudocode and SQL appears. Each transaction has a caption, which appears in parentheses.
+Begin SQL code:
+session begins
+SET GLOBAL TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+session ends
+session begins
+transaction 1 (REPEATABLE READ)
+SET SESSION TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+transaction 2 (SERIALIZABLE)
+transaction 3 (SERIALIZABLE)
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+transaction 4 (READ COMMITTED)
+transaction 5 (SERIALIZABLE)
+session ends
+End SQL code.
+Step 1: The database administrator sets the global isolation level to REPEATABLE READ. The first two code lines appear:
+session begins
+SET GLOBAL TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+Step 2: Global isolation level takes effect in new sessions. Transaction 1 uses REPEATABLE READ isolation level. The next three code lines
+appear:
+session ends
+session begins
+transaction 1 (REPEATABLE READ)
+@@9 p74
+PARTICIPATION
+ACTIVITY 9.5.2: SET TRANSACTION statement.
+Refer to the following sequence:
+Step 3: The programmer sets session isolation level to SERIALIZABLE. The next code line appears:
+SET SESSION TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+Step 4: Session level overrides global level for the remainder of the session. Transactions 2 and 3 use SERIALIZABLE isolation level. The next
+two code lines appear:
+transaction 2 (SERIALIZABLE)
+transaction 3 (SERIALIZABLE)
+Step 5: SET TRANSACTION overrides the session level for the next transaction. Transaction 4 uses READ COMMITTED isolation level. The
+next two code lines appear:
+SET TRANSACTION ISOLATION LEVEL READ COMMITTED;
+transaction 4 (READ COMMITTED)
+Step 6: Subsequent transactions revert to session level. Transaction 5 uses SERIALIZABLE isolation level. The remaining code lines appear:
+transaction 5 (SERIALIZABLE)
+session ends
+Animation captions:
+1. The database administrator sets the global isolation level to REPEATABLE READ.
+2. Global isolation level takes effect in new sessions. Transaction 1 uses REPEATABLE READ isolation level.
+3. The programmer sets session isolation level to SERIALIZABLE.
+4. Session level overrides global level for the remainder of the session. Transactions 2 and 3 use SERIALIZABLE isolation level.
+5. SET TRANSACTION overrides the session level for the next transaction. Transaction 4 uses READ COMMITTED isolation level.
+6. Subsequent transactions revert to session level. Transaction 5 uses SERIALIZABLE isolation level.
+@@9 p75
+session begins
+SET GLOBAL TRANSACTION
+ISOLATION LEVEL READ UNCOMMITTED;
+session ends
+session begins
+SET TRANSACTION
+ISOLATION LEVEL SERIALIZABLE;
+transaction 1
+transaction 2
+SET SESSION TRANSACTION
+ISOLATION LEVEL REPEATABLE READ;
+transaction 3
+transaction 4
+SET TRANSACTION
+ISOLATION LEVEL READ COMMITTED;
+transaction 5
+session ends
+Match the isolation level to the transaction.
+Transaction 1
+SERIALIZABLE READ UNCOMMITTED REPEATABLE READ READ COMMITTED
+@@9 p76
+Transaction 2
+Transaction 4
+Transaction 5
+Transaction boundaries
+A transaction boundary is the first or last statement of a transaction. A transaction boundary is one of three statements:
+The START TRANSACTION statement starts a new transaction.
+The COMMIT statement commits the current transaction.
+The ROLLBACK statement rolls back the current transaction.
+All statements between START TRANSACTION and the following COMMIT or ROLLBACK comprise a single transaction.
+Figure 9.5.2: Transaction statements.
+START TRANSACTION;
+COMMIT;
+ROLLBACK;
+In MySQL with InnoDB, the behavior of statements outside a transaction boundary depends on the autocommit system variable. When autocommit is
+ON, individual statements are separate transactions and immediately commit or roll back. When autocommit is OFF, individual statements do not
+@@9 p77
+commit immediately. Instead, a new transaction begins automatically when a program starts and after each COMMIT and ROLLBACK. The default
+setting is ON.
+System variables like autocommit are assigned a value using a SET statement, as shown in the figure below.
+Figure 9.5.3: SET autocommit.
+SET [ GLOBAL | SESSION ] autocommit = [ OFF | ON ];
+COMMIT and ROLLBACK have optional keywords:
+AND CHAIN overrides the autocommit setting and starts a new transaction, as if a START TRANSACTION were executed. The isolation level of
+the new transaction is the same as the prior transaction.
+RELEASE ends the current session and disconnects from the server.
+Figure 9.5.4: COMMIT and ROLLBACK statements.
+COMMIT [ AND CHAIN ] [ RELEASE ];
+ROLLBACK [ AND CHAIN ] [ RELEASE ];
+Data definition statements such as CREATE TABLE and DROP INDEX, and administrative statements such as ANALYZE TABLE, always commit
+immediately. These statements behave as if a COMMIT were executed before and after the statement.
+BEGIN statement
+The BEGIN statement is identical to START TRANSACTION. However, BEGIN is easily confused with the BEGIN - END statement pair, which has
+different meaning in many programming languages. For this reason, the BEGIN statement is not recommended.
+@@9 p78
+PARTICIPATION
+ACTIVITY
+9.5.3: Transaction boundary statements.
+Animation content:
+Static figure:
+A mix of pseudocode and SQL appears. Some code lines have captions. Captions indicate transaction boundaries and appear in parentheses.
+@@9 p79
+Begin SQL code:
+session begins
+SET GLOBAL autocommit = ON;
+session ends
+session begins
+UPDATE . . . ; (start and end)
+START TRANSACTION; (start)
+INSERT . . . ;
+SELECT . . . ;
+UPDATE . . . ;
+COMMIT AND CHAIN; (end)
+UPDATE . . . ; (start)
+UPDATE . . . ;
+ROLLBACK; (end)
+DELETE . . . ; (start and end)
+session ends
+End SQL code.
+Step 1: The data administrator sets system autocommit to ON. The first three code lines appear:
+session begins
+SET GLOBAL autocommit = ON;
+session ends
+Step 2: Since autocommit is ON, the UPDATE statement commits immediately. The next two code lines appear:
+session begins
+UPDATE . . . ; (start and end)
+Step 3: START TRANSACTION overrides autocommit. The transaction continues until the COMMIT statement.
+The next five code lines appear. Keywords AND CHAIN do not appear in the last line:
+START TRANSACTION; (start)
+INSERT . . . ;
+SELECT . . . ;
+@@9 p80
+PARTICIPATION
+ACTIVITY
+9.5.4: Transaction boundaries.
+Refer to the following sequence:
+session begins
+SET autocommit = OFF;
+session ends
+session begins
+UPDATE . . . ;
+COMMIT; (end)
+Step 4: AND CHAIN starts a new transaction. Keyword AND CHAIN is added to the COMMIT statement. The next three code lines appear:
+UPDATE . . . ; (start)
+UPDATE . . . ;
+ROLLBACK; (end)
+Step 5: Neither AND CHAIN nor START TRANSACTION appear, so the DELETE statement autocommits. The remaining code lines appear:
+DELETE . . . ; (start and end)
+session ends
+Animation captions:
+1. The data administrator sets system autocommit to ON.
+2. Since autocommit is ON, the UPDATE statement commits immediately.
+3. START TRANSACTION overrides autocommit. The transaction continues until the COMMIT statement.
+4. AND CHAIN starts a new transaction.
+5. Neither AND CHAIN nor START TRANSACTION appear, so the DELETE statement autocommits.
+@@9 p81
+statement 1
+statement 2
+statement 3
+START TRANSACTION;
+statement 4
+COMMIT AND CHAIN;
+statement 5
+statement 6
+statement 7
+ROLLBACK;
+statement 8
+session ends
+Match the transaction boundary to the statement.
+Statement 1
+Statement 3
+Statement 6
+Statement 8
+both start and end neither start nor end end start
+@@9 p82
+Savepoints
+A savepoint is a point within a transaction where partial transaction results are saved temporarily. Savepoints prevent redoing work in lengthy
+transactions. If an error occurs within a transaction after a savepoint, the transaction can restart at the savepoint rather than at the beginning.
+Savepoints are managed with three statements using an identifier, the savepoint name:
+The SAVEPOINT statement saves internal transaction data and associates the data with the identifier.
+The RELEASE SAVEPOINT statement discards the identifier and saved data.
+The ROLLBACK TO statement resets transaction data to the savepoint values, restarts processing at the savepoint, and releases all subsequent
+savepoints.
+Savepoints are temporary and internal to a transaction. When the transaction commits, all savepoints are released.
+Figure 9.5.5: Savepoint statements.
+SAVEPOINT identifier;
+ROLLBACK TO identifier;
+RELEASE SAVEPOINT identifier;
+PARTICIPATION
+ACTIVITY
+9.5.5: SAVEPOINT statement.
+@@9 p83
+Animation content:
+Static figure:
+The Employee table has columns ID, Name, and Salary. ID is the primary key. Employee has three rows:
+5384, Sam Snead, 30500
+6381, Maria Rodriguez, 92300
+8820, Jiho Chen, 51000
+A mix of pseudocode and SQL appears.
+Begin SQL code:
+session begins
+START TRANSACTION;
+SELECT * FROM Employee;
+@@9 p84
+DELETE FROM Employee WHERE Name = 'Lisa Ellison';
+SELECT * FROM Employee;
+SAVEPOINT First;
+DELETE FROM Employee WHERE Name = 'Sam Snead';
+DELETE FROM Employee WHERE name = 'Jiho Chen';
+SELECT * FROM Employee;
+SAVEPOINT Second;
+ROLLBACK TO First;
+SELECT * FROM Employee;
+COMMIT;
+session ends
+End SQL code.
+Step 1: When the transaction starts, Employee has four rows. The first three code lines appear:
+session begins
+START TRANSACTION;
+SELECT * FROM Employee;
+The Employee table appears with four rows:
+2538, Lisa Ellison, 45000
+5384, Sam Snead, 30500
+6381, Maria Rodriguez, 92300
+8820, Jiho Chen, 51000
+Step 2: At savepoint First, one row has been deleted from Employee. The next three code lines appear:
+DELETE FROM Employee WHERE Name = 'Lisa Ellison';
+SELECT * FROM Employee;
+SAVEPOINT First;
+The row containing Lisa Ellison disappears from the table.
+Step 3: At savepoint Second, three rows have been deleted from Employee. The next four code lines appear:
+DELETE FROM Employee WHERE Name = 'Sam Snead';
+DELETE FROM Employee WHERE name = 'Jiho Chen';
+@@9 p85
+PARTICIPATION
+ACTIVITY
+9.5.6: Savepoints.
+SELECT * FROM Employee;
+SAVEPOINT Second;
+The rows containing Sam Snead and Jiho Chen disappear from the table.
+Step 4: Rollback restores Employee to savepoint First. All savepoint identifiers and partial transaction data are released. The next two code
+lines appear:
+ROLLBACK TO First;
+SELECT * FROM Employee;
+Rows containing Sam Snead, Maria Rodriguez, and Jiho Chen appear in the table.
+Step 5: Transaction commits. Employee table is saved with three rows. The remaining code lines appear:
+COMMIT;
+session ends
+Animation captions:
+1. When the transaction starts, Employee has four rows.
+2. At savepoint First, one row has been deleted from Employee.
+3. At savepoint Second, three rows have been deleted from Employee.
+4. Rollback restores Employee to savepoint First. All savepoint identifiers and partial transaction data are released.
+5. Transaction commits. Employee table is saved with three rows.
+1) A __________ statement temporarily saves data read and written by a
+transaction.
+@@9 p86
+Checkpoints
+A dirty block is a database block that has been updated in main memory but not yet saved to storage media. To enable recovery from system failure, a
+checkpoint saves all dirty blocks. Specifically, a checkpoint:
+Writes a checkpoint record in the log.
+Writes all unsaved log records to the log file.
+Writes all dirty blocks to storage media.
+Normally, database processing suspends while dirty blocks are saved and resumes when complete. A fuzzy checkpoint continues processing while
+saving dirty blocks. A fuzzy checkpoint improves database availability but complicates recovery if the system fails during checkpoint execution.
+Checkpoint syntax and procedures vary across databases. Most databases execute checkpoints automatically, but also support manual checkpoints.
+Ex: SQL Server and PostgreSQL execute manual checkpoints with the CHECKPOINT statement. MySQL executes fuzzy checkpoints automatically,
+2) A ___________ statement erases saved data for zero, one, or many
+savepoints.
+3) A ___________ statement erases saved data for exactly one savepoint.
+4) A _________ statement reverses all changes made by a transaction.
+@@9 p87
+saving dirty blocks in small batches, and approximates manual checkpoints with the FLUSH statement:
+FLUSH LOGS writes unsaved log records to the log file.
+FLUSH TABLES writes dirty blocks to storage media.
+Unlike a true checkpoint, MySQL FLUSH statements do not write a checkpoint record in the log.
+PARTICIPATION
+ACTIVITY 9.5.7: FLUSH statements.
+@@9 p88
+Animation content:
+Static figure:
+The following SQL code is on the left:
+Begin SQL code:
+START TRANSACTION;
+UPDATE Employee SET Salary = 48000 WHERE ID = 2538;
+UPDATE Employee SET Salary = 62000 WHERE ID = 8820;
+FLUSH LOGS;
+FLUSH TABLES;
+UPDATE Employee SET Salary = 95000 WHERE ID = 6381;
+End SQL code.
+A main memory diagram is on the right of the SQL code. One block contains Salary = 95000. A recovery log appears inside main memory with
+one record:
+update T1 . . . 95000
+A storage media diagram is on the right of the main memory diagram. One block contains Salary = 62000. Another block contains Salary =
+48000. A recovery log appears inside storage media with three records:
+start T1
+update T1 . . . 48000
+update T1 . . . 62000
+The caption "no checkpoint record" points to the recovery log inside storage media.
+Step 1: Updates and log records are written to main memory. Three SQL statements appear:
+START TRANSACTION;
+UPDATE Employee SET Salary = 48000 WHERE ID = 2538;
+@@9 p89
+UPDATE Employee SET Salary = 62000 WHERE ID = 8820;
+In main memory, two dirty blocks appear:
+Salary = 48000
+Salary = 62000
+In the main memory recovery log, three records appear:
+start T1
+update T1 . . . 48000
+update T1 . . . 62000
+Step 2: FLUSH LOGS saves log records to the log file. An SQL statement appears:
+FLUSH LOGS;
+The log file records that appeared in step 1 move to the recovery log file in storage media.
+Step 3: FLUSH TABLES saves dirty blocks to storage media. An SQL statement appears:
+FLUSH TABLES;
+The dirty blocks that appeared in step 1 move to storage media.
+Step 4: Unlike a true checkpoint, FLUSH statements do not write a checkpoint record. The caption "no checkpoint record" appears with an
+arrow pointing to the first empty record of the recovery log in storage media.
+Step 5: The transaction continues writing data to main memory.. The remaining SQL statement appears:
+UPDATE Employee SET Salary = 95000 WHERE ID = 6381;
+In main memory, Salary = 95000 appears in one block. In the main memory recovery log, one record appears:
+update T1 . . . 95000
+Animation captions:
+1. Updates and log records are written to main memory.
+2. FLUSH LOGS saves log records to the log file.
+3. FLUSH TABLES saves dirty blocks to storage media.
+4. Unlike a true checkpoint, FLUSH statements do not write a checkpoint record.
+@@9 p90
+PARTICIPATION
+ACTIVITY 9.5.8: Checkpoints.
+CHALLENGE
+ACTIVITY 9.5.1: Transactions with SQL.
+5. The transaction continues writing data to main memory.
+1) CHECKPOINT statement syntax is specified in the SQL standard.
+True
+False
+2) Checkpoints can be initiated either manually by the database
+administrator or automatically by the database.
+True
+False
+3) A dirty block is a block that has been corrupted and cannot be read.
+True
+False
+4) MySQL suspends processing during a checkpoint and restarts after a
+checkpoint record is written to the log.
+True
+False
+Start
+@@9 p91
+2
+session begins
+SET GLOBAL TRANSACTION
+ISOLATION LEVEL READ UNCOMMITTED;
+session ends
+session begins
+SET TRANSACTION
+ISOLATION LEVEL SERIALIZABLE;
+transaction 1
+SET SESSION TRANSACTION
+ISOLATION LEVEL READ COMMITTED;
+transaction 2
+transaction 3
+SET TRANSACTION
+ISOLATION LEVEL REPEATABLE READ;
+transaction 4
+transaction 5
+session ends
+Select each transaction's isolation level.
+transaction 1
+transaction 2
+transaction 3
+transaction 4
+transaction 5
+Pick
+Pick
+Pick
+Pick
+Pick
+1
+@@9 p92
+Exploring further:
+MySQL transaction statements
+MySQL with InnoDB locking
+MySQL with InnoDB checkpoints
+9.6 LAB - Rollback and savepoint (Sakila)
+LAB
+ACTIVITY 9.6.1: LAB - Rollback and savepoint (Sakila) 0 / 10
+This lab illustrates transactional statements. The lab uses the actor table of the Sakila database.
+Enter and run the following statements:
+1. Start a transaction.
+2. Insert a new actor with first name 'VICTOR' and last name'ROBERTS'.
+3. Execute the following query:
+SELECT first_name, last_name
+FROM actor
+WHERE last_name LIKE 'R%';
+4. Set a savepoint.
+5. Delete the actor with last name 'ROBERTS'.
+6. Execute the query of step 3.
+@@9 p93
+7. Roll back to the savepoint.
+8. Execute the query of step 3.
+9. Commit the transaction.
+The actor Victor Roberts should appear in the result of steps 3 and 8 but not step 6.
+@@9 p94
+1
+2
+3
+4
+5
+-- Initialize database
+source Initialize.sql
+-- Your SQL statements go here
+@@9 p95

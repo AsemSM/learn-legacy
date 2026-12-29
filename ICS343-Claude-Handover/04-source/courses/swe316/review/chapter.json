@@ -1,0 +1,22 @@
+{
+ "id": "review",
+ "num": 17,
+ "short": "Exam-eve review",
+ "title": "Exam-eve review",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 17: Exam-eve review, one screen per topic of the SWE 316 final (OCP, coupling, cohesion, Singleton, Composite, State, Strategy, Observer, Facade and Least Knowledge, Command, Template Method), read in the last hour before the exam. Answer briefly and point back to the chapter that explains the topic.",
+  "numbers": "This chapter has no calculations. Quote intents and names exactly as on the slides.",
+  "calcTopics": ""
+ }
+}

@@ -1,0 +1,394 @@
+## start | Routing: how a router finds a way it cannot see
+Switch on a router. It can see the cables plugged into it, and nothing else. A minute later it can send a packet toward any network in the Internet, by a good way.
+How does a router that sees only its own links find the best way across a network it has never seen?
+There are three answers. Tell your neighbors what you can reach. Tell everybody what you are connected to. Or tell your neighbors the whole path, so they can refuse it.
+Each answer became a protocol that runs today: RIP, OSPF and BGP. You will work the first two by hand, in the tables you fill on paper.
+[figure] What router A sees at power-on 2 3 A B D C E F G What it must work out 2 3 5 4 4 3 5 2 1 A 0 B 2 C 7 D 3 E 6 F 8 G 9
+[remember] Three ways to learn a route: costs from neighbors, a full map, or whole paths.
+
+## hop-by-hop | Every router answers one question: which neighbor next?
+A package from Dhahran to Riyadh is not carried by someone who knows the whole road. At each junction, somebody reads the address and picks the next road.
+Packets move the same way. A laptop hands its packet to its default router, the router of its own network. That router looks up the destination in its forwarding table, a list that gives, for each destination, the neighbor to send to next. The neighbor does the same.
+In the figure, the laptop is in A’s network and the server in F’s. Three routers look up the same destination, and each knows only the next step.
+Only routers need forwarding tables; the two hosts do not. Filling these tables is called routing. Here it is always unicast: one sender, one destination.
+[figure] Start The best route Distance vector When a link fails Link state Path vector RIP and OSPF BGP | A B C D E F G Router Destination Send to A server at F B B server at F E E server at F F F server at F its own network
+[remember] A forwarding table answers one question: for this destination, which neighbor comes next?
+
+## weighted-graph | Give every link a cost, and “best” becomes a sum
+Which way from A to E is best? Draw the network as a weighted graph. Each circle (a node) is a router. Each line (an edge) is the network joining two routers. The number on it is its cost, chosen by the people who run it: a slow or expensive link gets a larger number.
+Now the question is arithmetic. Add the costs along each route:
+A → B → E costs 2 + 4 = 6A → D → E costs 3 + 5 = 8
+The best route is the one with the smallest total cost. It need not have the fewest links. From B to G, the two-link route through C costs 8, and the three-link route through E and F costs 7.
+[figure] A → B → E A → D → E B → C → G B → E → F → G 2 3 5 4 4 3 5 2 1 A B C D E F G 2 + 4 = 6
+[remember] Routers are nodes, the networks between them are edges with costs. Best means least total cost.
+
+## least-cost-tree | One tree holds every best route of a router
+Seven routers, and each needs a best route to the other six: 7 × 6 = 42 routes. For N routers it is N × (N − 1), so 15 routers already need 15 × 14 = 210. Must we store them all?
+Look at A’s six routes together: the ways to E, F and G all begin with A → B → E, so they can share those links. Drawn once, the six routes make a tree: the least-cost tree of A. A is its root, every router is on it, and the path from the root to any router is the cheapest one.
+So seven routers need only seven trees, one per root.
+Pick another root. F’s tree looks different, yet F to A still costs 8: a link costs the same both ways, so the best route back is the best route reversed.
+[figure] Root A B C D E F G 2 3 5 4 4 3 5 2 1 A 0 B 2 C 7 D 3 E 6 F 8 G 9 The number beside each router is its cost from the root.
+[remember] N routers need N least-cost trees. The cost from X to Y equals the cost from Y to X.
+
+## tree-to-table | The forwarding table keeps the first step of each branch
+The tree tells A everything, but the packet leaves A only once. What does A need to write down?
+Read the branch to F: A → B → E → F, cost 8. A writes F, cost 8, next hop B. The next hop is the first router after the root. The rest of the branch is not A’s problem, because B has a table of its own.
+But will B carry the packet on along the same branch? Yes. A → B → E → F is the cheapest way from A, so its tail B → E → F must be the cheapest way from B. Suppose B knew a cheaper way to F. Then A could cross its link to B and take that cheaper way, and the branch in the tree would not have been the cheapest after all.
+So every destination on the same branch has the same next hop. In A’s tree, five of the six destinations sit on the branch that starts at B: B itself, and C, E, F and G below it. All five lines of the table say “next hop B”. Only D has a branch of its own, so its line says D.
+[figure] 2 3 5 4 4 3 5 2 1 A 0 B 2 C 7 D 3 E 6 F 8 G 9 Forwarding table of A To Cost Next hop B 2 B C 7 B D 3 D E 6 B F 8 B G 9 B
+[remember] Follow the branch from the root to the destination. The first router on it is the next hop.
+
+## practice-s1 | Practice questions
+4 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## distance-vector | At power-on, a router knows only its own links
+We drew those trees by looking at the whole network. No router can do that. So start from what each one really has.
+When A is switched on, it finds B at cost 2 and D at cost 3. For every other router it writes ∞, infinity, meaning “no route known”. Its costs, in a fixed order, form its distance vector: one number for each destination. In the table, the top line names the router and each column is its vector: A’s reads 0, 2, ∞, 3, ∞, ∞, ∞.
+It is A’s tree written as a list, with most of the tree still missing. Every router holds one column, and no column is complete.
+But read the row “to C”. A cannot reach C, while its neighbor B can, for 5. They should talk.
+[figure] Start The best route Distance vector When a link fails Link state Path vector RIP and OSPF BGP | 2 3 5 4 4 3 5 2 1 A B C D E F G To A B C D E F G A 0 2 ∞ 3 ∞ ∞ ∞ B 2 0 5 ∞ 4 ∞ ∞ C ∞ 5 0 ∞ ∞ 4 3 D 3 ∞ ∞ 0 5 ∞ ∞ E ∞ 4 ∞ 5 0 2 ∞ F ∞ ∞ 4 ∞ 2 0 1 G ∞ ∞ 3 ∞ ∞ 1 0
+[remember] A distance vector lists one router’s cost to every destination. At boot: 0 for itself, link costs for neighbors, ∞ for the rest.
+
+## bellman-ford | What a neighbor’s claim is worth to you
+Every router tells its neighbors what each destination costs. Those are costs from where they stand, so a router has to turn them into its own. B wants the cost to F. Its three neighbors each claim a cost: A says 8, C says 4, E says 2. To use a claim, B must first get to that neighbor, so it adds the cost of its own link. That gives three totals, one for each neighbor. It keeps the smallest, which is what min means:
+min(2 + 8, 5 + 4, 4 + 2) = min(10, 9, 6) = 6
+B records cost 6 and next hop E. Write cBE for the link cost 4, and DEF for E’s claim 2. The same line for any router x and destination y, with neighbors a, b and c, is the Bellman-Ford equation:
+Dxy = min( cxa + Day, cxb + Dby, cxc + Dcy )
+Add the link, then take the smallest total. The smallest claim alone decides nothing.
+[figure] 2 3 5 4 4 3 5 2 1 A 8 B C 4 D E 2 F G Neighbor Link Claim for F Total A 2 8 2 + 8 = 10 C 5 4 5 + 4 = 9 E 4 2 4 + 2 = 6
+[remember] New cost = link to the neighbor + the neighbor’s claim. The neighbor with the smallest total becomes the next hop.
+
+## dv-update | One update: B hears from A, then from E
+Before any message
+You know the rule for one destination. A real message carries a whole vector, so the rule is used once in every row. B starts with its boot vector, the costs it knows from its own links alone, the column Old B. The small letter is the next hop: 2 A means “cost 2, send to A”.
+A’s vector arrives
+A sends its whole vector, the column A says. These are costs measured from A. B is not at A, so it cannot use them yet.
+Add the link
+To use a route of A, a packet must first cross the link from B to A, cost 2. So B adds 2 to every entry. ∞ plus 2 is still ∞.
+Keep the smaller, row by row
+Now each row holds two real routes: the one B had, and the one through A. B may choose, so it keeps the cheaper (ringed). Only D improves, from ∞ to 5, and its next hop becomes A.
+The same with E’s vector
+Old B is now the result of the first update. This link costs 4. F goes from ∞ to 4 + 2 = 6, by E. D stays at 5, because 4 + 5 = 9 is worse. G is still ∞: neither A nor E knew a way.
+B’s vector changed, so B tells all its neighbors.
+[figure] B alone A’s vector arrives Add the link Keep the smaller E’s vector arrives 2 3 5 4 4 3 5 2 1 A B C D E F G To Old B A says 2 + A says New B A 2A B 0 C 5C D ∞ E 4E F ∞ G ∞ 
+[remember] In each row: the smaller of the old cost and (link + neighbor’s cost). No change, no message.
+
+## dv-rounds | Repeat until no vector changes
+One update made B’s vector better. If every router keeps doing this, do all of them end up with the best costs? Let all seven do it at once. Real routers do not wait for each other (they are asynchronous), and that makes a messy story on paper.
+So on paper we work in rounds. In each round every router sends its vector, and everyone calculates only with the vectors of the round before. Nothing found during a round may be used until the next one.
+To see how the news spreads, follow one number: A’s cost to G. At boot it is ∞, because A has no link to G. A can only learn it from its two neighbors, B (link 2) and D (link 3). The last line of the table repeats what everyone said in the round before, with those two neighbors ringed.
+In round 1, A hears only boot vectors, and neither B nor D has a link to G, so A still has ∞. In the same round B hears C say “G at 3”, the cost of its own link to G. B adds its link to C and records 5 + 3 = 8. Press Round 2: now A may use that 8 and gets 2 + 8 = 10.
+Round 2 also improves B. In round 1, E had learned G at 2 + 1 = 3 through F, and now B adds its link to E: 4 + 3 = 7. But A may use this 7 only in round 3, where it gets 2 + 7 = 9. That is the true cost, along A → B → E → F → G.
+Why three rounds? News moves one link per round. The fact “G is 1 away from F” has to walk back over F – E, E – B and B – A before it reaches A.
+In round 4 nothing would change, and that is how the routers know they are done. The vectors have converged: they are the costs of the seven least-cost trees. Practice: “Good news travels fast”.
+[figure] 2 3 5 4 4 3 5 2 1 A B C D E F G At boot Round 1 Round 2 Round 3 To A B C D E F G A 0 2 7 3 6 8 9 B 2 0 5 5 4 6 7 C 7 5 0 10 6 4 3 D 3 5 10 0 5 7 8 E 6 4 6 5 0 2 3 F 8 6 4 7 2 0 1 G 9 7 3 8 3 1 0 to G, round 2 10 7 3 8 3 1 0 A to G: B said 7, D said 8 in the round before. min(2 + 7, 3 + 8) = 9, through B
+[remember] In each round, use only the vectors of the round before. News moves one link per round. A round with no change means you are done.
+
+## practice-s2 | Practice questions
+7 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## link-fails | A link dies, and the old numbers live on
+Everything is stable
+So far nothing ever broke. Now a link will fail, and we watch what the routers believe after it. Take a new network and one question: what does it cost each router to reach C? Each cell in the table gives a cost and a next hop. Read row 0, the settled costs before the failure: A uses its own link to C, cost 2. S pays 3 to reach A, so 3 + 2 = 5. R pays 2 + 2 = 4, also through A. B has its own link, cost 4.
+Round 1: A loses its link
+The link A – C fails. From now on each round works as before, with one rule: for each neighbor, add the link to that neighbor and the cost that neighbor gave in the row above, then keep the smallest. No one may use the dead link. A gets: through S 3 + 5 = 8, through R 2 + 4 = 6, through B 5 + 4 = 9. It takes 6, through R. But R’s 4 went through A itself, over the link that is now dead. A cannot see that: a claim is only a number.
+S and R do not change in this round. The row above still shows A at 2, so S still gets 3 + 2 = 5 and R still gets 2 + 2 = 4. Now A sends packets for C to R, and R sends them back to A: a loop.
+Round 2: the loop breaks
+Now S and R hear A’s 6. For S, going through A would cost 3 + 6 = 9, so it takes 4 + 4 = 8 through R. For R, going through A would cost 2 + 6 = 8, so R takes 3 + 4 = 7 through B, which really reaches C. A keeps 6, because it still uses R’s old 4 from row 1.
+Round 3: A corrects
+A hears R’s 7: 2 + 7 = 9. That is A’s true cost. S also hears that 7, so through R would now cost 4 + 7 = 11. Through A looks cheaper, 3 + 6 = 9, so S takes it. But that 6 is A’s value from row 2, already out of date.
+Round 4: stable again
+Now S hears A’s 9. Through A costs 3 + 9 = 12, through R 4 + 7 = 11. So S reaches its true cost, 11, and no number changes any more. One broken link gave four rounds of wrong numbers, and every one of them came from a claim made before the news arrived. In an exam, fill the table row by row, and in each row use only the row above. Practice: “Bad news travels slowly”.
+[figure] Start The best route Distance vector When a link fails Link state Path vector RIP and OSPF BGP | 3 4 2 3 5 2 4 S 5 R 4 A 2 B 4 C 0 Round S to C R to C A to C B to C 0 5A 4A 2C 4C 1 5 4 6 4 2 8 7 6 4 3 9 7 9 4 4 11 7 9 4 Before the failure. Each arrow is a next hop toward C.
+[remember] After a failure, recompute every cost from the neighbors’ last claims. A claim may still depend on the dead link.
+
+## count-to-infinity | When there is no other way, the count never stops
+In that network a second way to C existed, so the costs stopped at the right numbers. Take it away, and see what happens. Here X hangs on A alone, by a link of cost 1. The link A – B also costs 1, so B reaches X through A at 1 + 1 = 2.
+The link to X fails. If A speaks first, all is well: B learns that X is gone. Suppose instead B’s message arrives first: “I reach X at 2.” A cannot know this is its own old news. It adds its link to B, cost 1, and records 1 + 2 = 3, through B.
+A tells B “3”. B sends its packets for X to A, so it must believe what A says about that way, even when it got worse: 1 + 3 = 4. Then A must believe B in the same way: 1 + 4 = 5, then 6, and so on. Each step adds one, and nothing in the rule ever stops it. Meanwhile a packet for X bounces between them.
+This is count to infinity, the two-node loop. The only way out is a limit. RIP, the distance-vector protocol you meet later in this chapter, treats 16 as infinity: when the count reaches 16, both routers write ∞ and the loop is over. Good news never does this: a smaller cost wins at the first message.
+[figure] 1 X A 5 B 4 Step What happens A to X B to X 0 Before the failure 1 2 1 The link to X fails ∞ 2 2 B tells A: 2 3 2 3 A tells B: 3 3 4 4 B tells A: 4 5 4 … and so on, one step at a time … … 16 both costs have reached 16 ∞ ∞ A’s next hop is B, so A must accept: 1 + 4 = 5.
+[remember] Good news spreads fast, bad news slowly: A and B keep raising the cost because each trusts what it told the other.
+
+## split-horizon | Do not tell A what A told you
+The trouble began when B offered A a route that runs through A. B could have known: its own table says the next hop to X is A.
+Split horizon says: if your next hop for a destination is A, leave that destination out when you send to A. A keeps ∞, tells B, and it is over.
+One weakness is left. A hears silence about X, and silence could also mean that B’s news is merely late.
+So poisoned reverse says it aloud: send the destination, but with cost ∞. It means “do not use me for X; what I know about it came from you.” To its other neighbors, B still sends the real cost.
+[figure] 1 X A B Rule B sends to A about X A records for X Then Plain cost 2 3, next hop B the count begins Split horizon nothing stays ∞ A tells B, both know Poisoned reverse cost ∞ stays ∞ A tells B, both know
+[remember] Split horizon leaves the route out; poisoned reverse sends it as ∞. Both apply only toward the next hop of that route.
+
+## three-routers | With three routers, the old news goes around
+Both rules watch one neighbor: the one the route came from. Add a third router, C, linked to A and B. Before the failure, B and C both reach X through A at cost 2.
+X is cut off. A’s ∞ reaches B, but the message to C is delayed. Follow the table, where every router obeys poisoned reverse.
+C tells B “2”. It is allowed to: C’s next hop is A, not B. B records 3 and tells A. A records 4 and tells C. The old news has gone round the triangle, and the count begins again.
+No router broke a rule. The loop is simply longer than the rule can see. So stability is guaranteed for two nodes, but not for three.
+Distance vector has no complete cure for this, because a router must believe what it is told. The second method removes that weakness.
+[figure] 1 1 1 X A B C Cost to X at each router Step Message A B C 0 X is cut off ∞ 2 2 1 A tells B: ∞ ∞ ∞ 2 2 C tells B: 2 ∞ 3 2 3 B tells A: 3 4 3 2 4 A tells C: 4 4 3 5 5 C tells B: 5 4 6 5 … and so on … … … C’s next hop is A, so it may tell B. B must accept 1 + 5 = 6.
+[remember] Split horizon with poisoned reverse prevents a two-node loop. A loop of three routers can still happen.
+
+## practice-s3 | Practice questions
+2 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## link-state | Send your own links to everyone, not your guesses to your neighbors
+Distance vector spreads conclusions: “I can reach X at 2”. A wrong conclusion keeps travelling. What if a router sent only what it can check for itself?
+A router can check its own links. So each one writes a link-state packet (LSP): its neighbors and the cost of each link. D’s packet says “A 3, E 5”, and nothing more.
+The packet must reach every router, so it is flooding: each router that receives a new one sends it on through every link except the one it came by. Follow D’s packet with the buttons. The number beside a router says how many links it had crossed to get there.
+Copies also meet copies. Each LSP carries a sequence number, so a router keeps the newer and drops a repeat or an older one. Flooding therefore stops by itself.
+[figure] Start The best route Distance vector When a link fails Link state Path vector RIP and OSPF BGP | D’s packet after Start 1 link 2 links 3 links End 2 3 5 4 4 3 5 2 1 A 1 B 2 C 3 D E 1 F 2 G 3 Router What its packet says A B 2, D 3 B A 2, C 5, E 4 C B 5, F 4, G 3 D A 3, E 5 E B 4, D 5, F 2 F C 4, E 2, G 1 G C 3, F 1 B passes it to C and E, and F to C and G. C keeps one copy, and E has the packet already. Now everyone h
+[remember] Distance vector tells the neighbors about everyone. Link state tells everyone about the neighbors.
+
+## lsdb | Seven packets make one map
+When the seven packets have arrived, a router fits them together into a map of the whole network. It is stored as a table with one row and one column per router: the link-state database (LSDB).
+Each cell is the cost of a link. Row D, column E holds 5, and so does row E, column D, since it is the same link. The diagonal is 0. ∞ means there is no such link, or that it has failed.
+Note what the table is not. A and C show ∞, although a route between them exists. This is a map of links, not a list of routes.
+Every router ends with the same database. If one packet were missing, its routes could be wrong, so a router waits for the full map.
+[figure] 2 3 5 4 4 3 5 2 1 A B C D E F G Link-state database A B C D E F G A 0 2 ∞ 3 ∞ ∞ ∞ B 2 0 5 ∞ 4 ∞ ∞ C ∞ 5 0 ∞ ∞ 4 3 D 3 ∞ ∞ 0 5 ∞ ∞ E ∞ 4 ∞ 5 0 2 ∞ F ∞ ∞ 4 ∞ 2 0 1 G ∞ ∞ 3 ∞ ∞ 1 0
+[remember] The LSDB is the network as a matrix of link costs. All routers hold the same copy.
+
+## dijkstra | Dijkstra: grow the tree from the cheapest node
+Step 0: the root’s own links
+Every router has the same map now, with all links and their costs. With it, A grows its own tree by Dijkstra’s algorithm. D(y) is the best cost to y found so far. Row 0 holds A’s links. The small letter is the router just before: 2 A means “cost 2, coming from A”. A cost of ∞ means no way is known yet.
+Step 1: choose, then try its links
+Choose the smallest cost outside the tree, ringed in row 0: B at 2. It joins, its cost is final, and its column stays empty from now on. B opens new ways. Add B’s 2 to each of its links, and write the sum if it is smaller than the cell above: C becomes 2 + 5 = 7, and E becomes 2 + 4 = 6. The letter in both is B. Copy the other cells down.
+Step 2: no improvement is fine
+The smallest is now D at 3. Through D, E would cost 3 + 5 = 8, worse than 6. The cell keeps 6 B.
+Steps 3 and 4: E, then C
+E joins at 6 and gives F a cost of 6 + 2 = 8. C joins at 7 and gives G a cost of 7 + 3 = 10.
+Step 5: a cost improves twice
+F joins at 8 and lowers G to 8 + 1 = 9. The letter changes with the cost, from C to F.
+Step 6: the tree is complete
+Order: A, B, D, E, C, F, G. With n routers: about n steps, each over up to n costs, so n × n searches. Practice: “Dijkstra, with the first rows filled”.
+[figure] 2 3 5 4 4 3 5 2 1 A 0 B 2 C ∞ D 3 E ∞ F ∞ G ∞ Step Added B C D E F G 0 A 2A ∞ 3A ∞ ∞ ∞ 1 B 7 6 ∞ ∞ 2 D 7 ∞ ∞ 3 E 8 ∞ 4 C 10 5 F 6 G A knows its own links. Every other cost is ∞.
+[remember] Two moves, repeated: the cheapest node outside joins, then each of its links is tried.
+
+## dijkstra-c | The same network, seen from C
+A new root, the same two moves
+Now C wants its own tree. The map is the same, only the starting point changes. Row 0 holds C’s own links: B at 5, F at 4 and G at 3. Everything else is ∞.
+G joins, and a tie appears
+The smallest is G at 3. G has a link to F with cost 1, so F would cost 3 + 1 = 4. The cell already says 4 C. Equal is not smaller, so keep the old one.
+F joins
+F is next, at 4. Through F, E costs 4 + 2 = 6. It was ∞, so write 6 F.
+B joins, then E
+B joins at 5 and gives A a cost of 5 + 2 = 7. For E it offers 5 + 4 = 9, worse than 6. Then E joins at 6 and gives D a cost of 6 + 5 = 11.
+A joins and improves D
+A joins at 7. Through A, D costs 7 + 3 = 10, better than 11. So D changes from 11 E to 10 A. This is why you never stop early: a cost may still fall until its router joins.
+Draw the tree from the letters
+Each letter says which router comes just before. D has A, A has B, B has C: draw those three links. E has F, and F and G have C. Six links for seven routers, and the tree is done.
+[figure] 2 3 5 4 4 3 5 2 1 A ∞ B 5 C 0 D ∞ E ∞ F 4 G 3 Step Added A B D E F G 0 C ∞ 5C ∞ ∞ 4C 3C 1 G ∞ 5 ∞ ∞ 2 F ∞ ∞ 6 3 B 7 ∞ 4 E 11 5 A 6 D C knows its own links. Every other cost is ∞.
+[remember] Another root: start from its own links, then the same two moves. A tie keeps the old letter.
+
+## dijkstra-why | Why the smallest may join, and no other
+A router that joins is never looked at again. That is why its column in the table stays empty from then on. How can A be sure that no cheaper way turns up later?
+Go back to the moment after step 4. Five routers are in the tree. Outside are F at 8 and G at 10.
+Take F. A cheaper way to it would first have to leave the tree to some other router, and the only other one outside is G, which costs 10 already. Links never cost less than zero, so going on from there cannot bring it below 8.
+Now suppose G joined instead. Press it. But F is still outside and closer, and the way through it costs 9. A would have kept 10 for good, and that is wrong.
+The smallest cost outside is final, because every other way begins with something at least as expensive.
+[figure] Let this one join: F, at 8 G, at 10 2 3 5 4 4 3 5 2 1 A 0 B 2 C 7 D 3 E 6 F 8 G 10 A way to F from the tree Cost Straight from E 6 + 2 = 8 First out to G, then back 10 + 1 = 11 8 is final. Every other way to F must first step outside, and the cheapest step costs 10 already.
+[remember] Only the smallest cost outside the tree is safe. A larger one may still fall when a closer router joins.
+
+## predecessors | Read the routes backwards
+The finished table gives a cost and a “from” letter for each router. The letter is the predecessor, the router just before it on the best path. But a forwarding table needs the next hop, the first router on the path. How do we get it from the letters?
+Here is a busier network, with the last cost and letter of each router. Take F: 7 B. It comes from B, and B comes from A. Reading back gives A → B → F, so the next hop is B.
+Follow the letters back to the root. The last router before the root is the next hop. E is 6 D, and D comes from A, so its next hop is D. For a direct neighbor such as C this table repeats its name; many tables write a dash there instead.
+Sometimes two routers outside the tree tie for the smallest cost. Either may join first. The costs come out the same, so take them in alphabetical order.
+[figure] 4 5 3 2 3 4 6 4 4 3 2 5 A 0 B 4 C 5 D 3 E 6 F 7 G 8 To Cost, from Path read back Next hop B 4A B ← A B C 5A C ← A C D 3A D ← A D E 6D E ← D ← A D F 7B F ← B ← A B G 8B G ← B ← A B
+[remember] The letter in the table is the previous router. Trace the letters back to the root to find the next hop.
+
+## map-to-table | From a map to a forwarding table, start to finish
+The whole job
+A typical question gives you only the drawing and asks for A’s forwarding table. Here is the busier network again, this time worked from the beginning. Row 0, A’s own links: 4 A for B, 5 A for C, 3 A for D.
+D joins at 3
+D has links to C and E. C would cost 3 + 6 = 9, worse than 5. E costs 3 + 3 = 6: write 6 D.
+B joins at 4
+B offers C for 4 + 2 = 6, worse than 5. It offers F for 4 + 3 = 7 and G for 4 + 4 = 8. Both are new: 7 B and 8 B.
+The rest changes nothing
+C joins at 5, E at 6, F at 7 and G at 8. Check their links, as you must: E offers F for 6 + 2 = 8, F offers G for 7 + 5 = 12. Nothing is cheaper.
+Write the forwarding table
+Take the cost from the table, and follow the letters back to find the next hop. B 4, C 5 and D 3 are neighbors. E costs 6 through D. F costs 7 and G costs 8, both through B.
+For the three neighbors many tables write a dash as the next hop, because the packet goes there directly.
+[figure] 4 5 3 2 3 4 6 4 4 3 2 5 A 0 B 4 C 5 D 3 E ∞ F ∞ G ∞ Step Added B C D E F G 0 A 4A 5A 3A ∞ ∞ ∞ 1 D 5 6 ∞ ∞ 2 B 6 7 8 3 C 7 8 4 E 8 5 F 6 G A knows its own links. Every other cost is ∞.
+[remember] Map, then Dijkstra row by row, then costs and next hops. The letters lead you back to the first router.
+
+## dv-or-ls | The same failure, heard two ways
+Break the link A – C again. With distance vector it took four rounds, and for a while packets went in a loop. With link state, A and C each flood a new packet: “this link is gone”. Every router corrects its map, runs Dijkstra once, and finds the final costs.
+Link state settles quickly because every router computes from the same facts, not from a neighbor’s conclusion. A faulty router also does less damage, since the others do their own calculation.
+It has a price. Each router stores the whole map and runs a longer calculation, and every change is flooded to everybody. Distance vector stores one line per destination, and talks only to its neighbors.
+Small network, simple routers: distance vector. Large network that must recover fast: link state.
+[figure]  Distance vector Link state Sends its cost to every destination its own links only To its neighbors every router, by flooding Calculates with Bellman-Ford, on claims Dijkstra, on the full map After a failure many rounds, loops possible one flood, one calculation Stores one line per destination every link of the network Work small, at each message larger, at each change
+[remember] Distance vector is light but slow to accept bad news. Link state recovers fast but floods, stores and computes more.
+
+## practice-s4 | Practice questions
+11 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## path-vector | When the cheapest route is not allowed
+So far the smallest cost always won. Now suppose router C belongs to a company whose rival E does not want its packets to pass there. A vector that says “A, cost 3” cannot help E. The number does not say who carries the packet.
+So send the route itself. In path-vector routing, each entry is the list of routers on the way. B’s column at power-on has three paths. The path to A is B, A. The path to itself is just B. The path to C is B, C. An empty cell means “no path yet”.
+This network has no link costs. What makes one path better than another is now up to each router. A common choice is the path with the fewest nodes.
+A path vector lets a router see who is on the way, and say no. Such a rule is called a policy.
+[figure] Start The best route Distance vector When a link fails Link state Path vector RIP and OSPF BGP | A B C D E Path vectors at power-on To A B C D E A A B, A B A, B B C, B D, B C B, C C D, C E, C D B, D C, D D E, D E C, E D, E E
+[remember] A path vector carries the whole path to each destination, so a router can judge who is on it.
+
+## pv-update | Put yourself in front, unless you are already there
+Path vectors are exchanged like distance vectors: with neighbors, again and again. Take B’s vector arriving at C. B offers B, A as a path to A. To use it, C puts itself in front: C, B, A. Its empty cell for A is filled.
+Adding a cost has become adding a name.
+Now B’s path to C itself: B, C. C finds its own name on it. Following it would bring the packet back, so C drops it. A router never accepts a path that already contains it. This one test rules out every loop, whether it has two routers, three or ten.
+When D’s vector arrives, nothing changes. Its paths are no shorter than the ones C has, so C keeps its own.
+The textbook writes this as a formula: the path from x to y becomes the best of the path x already has and x followed by the path its neighbor v sent. "Followed by" means x is put in front. "Best" means the policy decides first, then the fewest nodes.
+[figure] B’s vector arrives D’s vector arrives A B C D E To Old C B C + B New C A B, A C, B, A C, B, A new B C, B B C, B C, B not shorter: keep C C B, C C, B, C C C is on it: drop D C, D B, D C, B, D C, D not shorter: keep E C, E C, E nothing offered
+[remember] Add your own name to the front of the neighbor’s path. If your name is already in it, drop it: that is a loop.
+
+## pv-policy | The same network under three policies
+Give E its wish. Its path to A can go by E, C, B, A or by E, D, B, A. Both have four nodes. With no policy against it, E keeps the first one it heard.
+Now choose “Never through C”. Every path with C in the middle is refused. E still reaches A and B, through D. And it still talks to C itself: the rule is about carrying traffic, not about being a destination.
+Then choose “Never through B”. Every way to A passes B, so E has no acceptable path, and the cell stays empty. A policy can make a place unreachable although the cables are fine.
+Distance vector and link state cannot express such a rule. They compare numbers.
+That makes three ways to find routes: distance vector, link state and path vector.
+[figure] Fewest nodes Never through C Never through B A B C D E To Path from E A E, D, B, A B E, D, B C E, C D E, D E E
+[remember] A policy is checked before length: first throw out the paths you refuse, then take the one with the fewest nodes.
+
+## practice-s5 | Practice questions
+One key question from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## autonomous-systems | Why the Internet does not run one algorithm
+Which of the three runs the Internet? All of them, on two levels. One algorithm for everything would need huge tables and endless updates, and each of the Internet’s thousands of owners wants to run its own part.
+So the Internet is split into autonomous systems (AS), each one the networks under one administration, with a number of its own. Inside an AS, routers use an intradomain protocol such as RIP or OSPF. Between ASs there is one interdomain protocol, BGP. Every AS must understand every other, so outside they need one common language.
+The figure has four. AS2, AS3 and AS4 have one connection each. They are stub ASs: traffic starts or ends there. AS1 also carries traffic between the others: a transient AS. A company with two providers that refuses to carry traffic between them is multihomed.
+Each AS is identified by an AS number, a 16-bit integer, so there can be 2 to the power 16 = 65,536 of them.
+[figure] Start The best route Distance vector When a link fails Link state Path vector RIP and OSPF BGP | AS2 AS1 AS4 AS3 R5 R1 R2 R4 R3 R9 R6 R7 R8 N1 N2 N3 N4 N5 N6 N7 N10 N11 N12 N8 N9 N13 N14 N15
+[remember] RIP or OSPF inside an AS, BGP between ASs. Only a transient AS carries traffic for others.
+
+## rip-hops | RIP: distance vector, counted in networks crossed
+RIP, the Routing Information Protocol, is distance vector made real, with two changes.
+First, a packet is sent to a network, not to a router. So a RIP table lists networks. In the figure, R1’s line for N4 says: next router R2, cost 3.
+Second, every network costs 1. The cost is the number of networks the packet crosses from the router to the destination, counting the last one: from R1 that is N2, N3, N4. This is the hop count. The source’s own network is not counted, because the first router does the choosing.
+A route may have at most 15 hops; 16 means unreachable. That keeps the count to infinity short, and keeps RIP for small systems. The cost column is not used to forward a packet. It is there for the next update.
+[figure] N1 N2 N3 N4 R1 R2 R3 1 hop: N4 2 hops: N3, N4 3 hops: N2, N3, N4 RIP table of R1 Network Next router Cost in hops N1 direct 1 N2 direct 1 N3 R2 2 N4 R2 3
+[remember] RIP cost = networks crossed from the router to the destination network. 16 is infinity.
+
+## rip-update | A RIP message arrives: add one, then three cases
+RIP counts networks crossed, called hops, and 16 means that a network cannot be reached. Now a message from a neighbor arrives. Which of its routes should a router take over? A RIP router always sends its whole table. R2’s table reaches R1, who adds one hop to each cost and writes R2 as the next router. Then each received route meets the old one. R1 keeps the old one, except in three cases.
+1. The network is new. N4 and N5 are added at cost 2.
+2. The received cost is lower. Not so for N3: 2 is no better than 1.
+3. The next router is the same. Press “N4 is lost”. R2 now reports N4 at 16. That is worse than 2, yet R1 must accept it, because the old route came from R2 too. The one who gave you the route has just told you it changed. Practice: “RIP tables by hand”.
+[figure] First message N4 is lost Network Old R1 R2 sends Received (+1) New R1 Why N1 1 1 not mentioned: keep N2 1 1 not mentioned: keep N3 1 1 2, by R2 1 not lower: keep N4 1 2, by R2 2, by R2 new: add N5 1 2, by R2 2, by R2 new: add
+[remember] Add 1 hop. Take the received route if it is new, cheaper, or from the same next router (even when worse).
+
+## rip-timers | What if R2 just goes silent?
+A router that loses power sends no bad news. So RIP treats silence as news, and measures it with timers. Follow R1’s route to N4, learned from R2.
+While all is well, R2 repeats its table about every 30 seconds. The exact time is random, from 25 s to 35 s, so that routers do not all send at once.
+Each message restarts the route’s expiration timer, 180 s. If it runs out, the route is dead: R1 sets its cost to 16.
+R1 does not delete it yet. For another 120 s, the garbage collection timer, it keeps advertising “N4, 16”, so that its neighbors learn too. Then the line is removed.
+An exam often asks how many timers a router is running. Count them from the story above. The periodic timer belongs to the router, so there is always exactly one. Each route that is still valid has its own expiration timer. A route that expired less than 120 s ago has swapped its expiration timer for a garbage-collection timer. A route that expired longer ago has been removed, so it has no timer at all. Say a table has 8 routes: 5 valid, and 3 that expired 30, 90 and 150 s ago. The one at 150 s is gone. That leaves 1 periodic, 5 expiration and 2 garbage-collection timers.
+Last, how the messages travel. RIP uses UDP, a simple service that sends data and does not check whether it arrives. The number 520, the port, tells the receiving router that the data is for RIP. A lost message does little harm, because the next one comes about half a minute later. A router sends each message out of one interface, to the neighbor on that side, with the address of that interface as the source. So a router with two interfaces sends two messages, with two different sources and destinations.
+[figure] R2’s tables, every 25 to 35 s expiration timer: 180 s garbage: 120 s 0 60 240 360 s R2 is silent “N4, cost 2, by R2” still used advertised as 16 line removed
+[remember] One periodic timer per router (25 to 35 s). Per route: 180 s until it expires, then 120 s advertised as 16 before removal.
+
+## ospf-cost | OSPF: the same road, with real costs
+RIP thinks a fast fiber and an old slow line are equal: one hop each. OSPF, Open Shortest Path First, gives every network a cost of its own, from its throughput, delay or reliability. The cost can even differ by the type of service a packet asks for.
+Here are the same routers and networks as in the RIP example, now with costs. From R1 to N4 the packet crosses N2, N3 and N4:
+5 + 3 + 4 = 12
+N1 is not counted: R1 is already past it. Compare the table with RIP’s. The next routers are the same; only the costs changed.
+OSPF is link state. Each router floods its links, builds the LSDB and runs Dijkstra. So a broken router harms less than in RIP, where its errors are passed on from table to table.
+[figure] N1 cost 4 N2 cost 5 N3 cost 3 N4 cost 4 R1 R2 R3 4 3 + 4 = 7 5 + 3 + 4 = 12 Table of R1 Network Next router OSPF cost RIP hops N1 direct 4 1 N2 direct 5 1 N3 R2 8 2 N4 R2 12 3
+[remember] OSPF cost = sum of the costs of the networks crossed, from the first router to the destination network.
+
+## ospf-areas | One link changes: who has to hear about it?
+Flooding has a price: every change reaches every router. In a large AS that is too much traffic. So OSPF cuts the AS into areas, and an LSP is flooded only inside its area. One area, the backbone (area 0), joins the others. A router that stands between two areas is an area border router.
+Follow one change with the buttons. A link in area 1 changes, and the two routers on it flood a router link: “here are my links now”. What about a LAN that several routers share? A LAN is only a network and cannot send messages. So one router on it speaks for it, with a network link: “these routers are on this LAN”.
+At the edge of area 1, the border router does not repeat all this. It sends one summary link into the backbone: “this network, at this cost”. The next border router does the same for area 2.
+Area 1 keeps its map inside. The backbone learns only what is reached, and at what cost. News from other ASs enters at the AS boundary router, the one with a link out of this AS.
+So OSPF has five kinds of advertisement, named by what they describe, and the change you just followed used three of them. The router link that K and L sent lists a router's own links, for example a point-to-point link to a neighbor router. The network link is sent only for a transient network, a LAN with several routers on it, by one of those routers. The summary link to a network is what the area border router sent into the backbone. The last two come from the AS boundary router at the edge of the AS: a summary link to the AS boundary router tells the others the way to other ASs, and an external link announces one network outside the AS.
+[figure] The change Area 1 Backbone Area 2 Other ASs Area 1 Area 2 Area 0, the backbone K L M P Q T U V W changed other ASs area border area border AS boundary router W hears of networks outside the AS and announces them to the backbone. Advertisement Written by Says Router link any router, here K and L my links, and their costs Network link one router of a LAN the routers on this LAN Summary link to network area border route
+[remember] LSPs are flooded within one area. Area border routers pass only summaries through the backbone, area 0.
+
+## ospf-messages | A new router joins and asks for the map
+Hello
+A router is switched on in a running network. Its database is empty, and without the map it cannot calculate a route. It begins by introducing itself: “I am here, and these are the neighbors I know.”
+Database description
+The neighbor has the whole LSDB. It does not send everything at once, but first an outline: which entries exist.
+Link-state request
+The new router compares the outline with what it has, and asks for the entries it is missing. Here that is all seven.
+Link-state update
+Now come the entries themselves, and the map is complete. Every advertisement of the last slide travels in this one kind of message, and one message can mix several kinds.
+Acknowledgment
+“Received.” OSPF messages go straight into IP datagrams, with no UDP or TCP, so nobody below OSPF guarantees delivery. That is why OSPF sends its own acknowledgment. Every datagram also carries a number for what is inside it. Here it is 89, OSPF.
+[figure] Hello Description Request Update Acknowledgment New router Its neighbor 1. Hello The new router’s database: empty From A From B From C From D From E From F From G 
+[remember] Hello, description, request, update, acknowledgment. OSPF runs directly on IP, protocol number 89.
+
+## practice-s6 | Practice questions
+7 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## ebgp | At the border, two routers tell each other what lies behind them
+RIP and OSPF stop at the edge of the AS. R5 knows N8 and N9, and nothing else in the world. Who tells it about the rest?
+Its neighbor across the border does. BGP, the Border Gateway Protocol, is path vector where the names on the path are ASs. Each pair of border routers opens a TCP connection and keeps it open. This is a session. TCP is the service that makes sure everything arrives, complete and in order, and these updates must. Port 179 is the number that says the data is for BGP.
+Between two ASs the session is called external BGP (eBGP), and there are three here. In message 1, R1 tells R5: N1 to N4 are reached through me, path AS1.
+Is that enough? No. R5 still knows nothing of AS3 and AS4. And R3, which has no border, has heard nothing at all.
+[figure] Start The best route Distance vector When a link fails Link state Path vector RIP and OSPF BGP | AS2 AS1 AS4 AS3 R5 R1 R2 R4 R3 R9 R6 R7 R8 N1 N2 N3 N4 N10 N11 N12 N8 N9 N13 N14 N15 From, to Networks Next AS path 1 R1 to R5 N1 to N4 R1 AS1 2 R5 to R1 N8, N9 R5 AS2 3 R2 to R6 N1 to N4 R2 AS1 4 R6 to R2 N10 to N12 R6 AS3 5 R4 to R9 N1 to N4 R4 AS1 6 R9 to R4 N13 to N15 R9 AS4
+[remember] eBGP: a TCP session (port 179) between border routers of two ASs. Each announces its networks with their AS path.
+
+## ibgp | Inside the AS, the news must reach every router
+So the routers of one AS also run BGP with each other. This is internal BGP (iBGP). Every pair has its own session. Each of n routers pairs with n − 1 others, and that counts every pair twice, so there are n × (n − 1) / 2 sessions: 6 in AS1, 3 in AS3, none in an AS with one router. A session is a TCP connection, so the pair needs no direct cable.
+Follow one piece of news: N10 to N12 are in AS3. R6 tells R2 over the border. R2 stores the path with its own AS in front, AS1, AS3, and tells the other routers of AS1. Then R1 tells R5, who stores AS2, AS1, AS3.
+The path grows only when the news enters another AS.
+So eBGP brings the news in, and iBGP hands it around. A border router runs three protocols: RIP or OSPF, eBGP and iBGP. The others run two.
+[figure] R6 tells R2 R2 tells its AS R1 and R4 tell their neighbors AS2 AS1 AS4 AS3 R5 R1 R2 R4 R3 R9 R6 R7 R8 N8 N9 N13 N14 N15 eBGP again: each new AS puts its own name in front. Router Path to N10 to N12 Next router R2 AS1, AS3 R6 R1 AS1, AS3 R2 R3 AS1, AS3 R2 R4 AS1, AS3 R1 R5 AS2, AS1, AS3 R1 R9 AS4, AS1, AS3 R4
+[remember] iBGP: one session between every pair of routers in the AS, n(n − 1) / 2 in all.
+
+## path-tables | When the news has settled: the path tables
+Every other network travels the same way, until each router holds a path table: one line for each group of foreign networks, with the next router and the AS path.
+Read the table of R5. All its lines begin with AS2, its own AS, and all leave through R1, its only exit. To N13 to N15 the path is AS2, AS1, AS4.
+Now pick R3. It has no border at all, yet it knows every foreign network. Its next router is the first step, not the border router: for N8 and N9 that is R2, although R1 is the one with the link to AS2.
+To write such a table, list the ASs on the way, your own first. Then ask which neighbor is the first step. Practice: “Four autonomous systems and their BGP”.
+A path table can stay short for the same reason R5’s table has only three lines: networks that share a path share a line. BGP can go one step further and announce such networks as a single block, the address aggregation of Chapter 7. Say an AS owns the four /24 blocks 200.10.16.0, 200.10.17.0, 200.10.18.0 and 200.10.19.0, all reached by the same path. Four blocks are 2 to the power 2, so two bits of the prefix can go: 24 − 2 = 22. The four third bytes, 16 to 19, differ only in their last two bits, so all four blocks share their first 22 bits. They are announced as one line, 200.10.16.0/22. This works only because the block starts at 16, a multiple of its size 4.
+[figure] Path table of R1 R2 R3 R4 R5 R6 R7 R8 R9 AS2 AS1 AS4 AS3 R5 R1 R2 R4 R3 R9 R6 R7 R8 N1 N2 N3 N4 N5 N6 N7 N10 N11 N12 N8 N9 N13 N14 N15 Path table of R5 Networks Next router AS path N1, N2, N3, N4 R1 AS2, AS1 N10, N11, N12 R1 AS2, AS1, AS3 N13, N14, N15 R1 AS2, AS1, AS4
+[remember] A line of a path table: foreign networks, next router, AS path with your own AS in front.
+
+## bgp-inject | From path tables to forwarding tables
+The news is in. Now send a packet out, from R7 to N14. It is never forwarded with a path table: BGP’s routes are copied into the forwarding table that RIP or OSPF has already built. How many lines that takes depends on the kind of AS.
+A stub AS needs only one line. Everything outside AS3 is reached through R6. So R7 gets a default route to R6, for every destination without a line of its own. The tables write it as 0, the prefix of length 0, which every address matches. R6’s own default is R2.
+A transient AS needs them all. R2 has a different way out for each foreign AS: N8 by R1, N10 by R6, N14 by R3. The ringed line sends our packet on, to R3. The door to AS4 is R4, and R2 can reach it through R1 or through R3, in the same number of hops. R2’s path table happens to name R1 for N13 to N15, while RIP inside AS1 chose R3. Both are correct, and the forwarding table follows RIP.
+Each new line also needs a cost, but a path table has none. So the router writes what it knows: the cost to reach the first foreign AS. Here that is counted in hops, because all four ASs use RIP. For N14, R2 needs 2 hops to reach the network that R4 sits on, as its own N4 line says, and one more to cross into AS4: 2 + 1 = 3.
+[figure] The packet for N14 is at R7 R6 R2 R3 R4 R9 AS2 AS1 AS4 AS3 R5 R1 R2 R4 R3 R9 R6 R7 R8 N1 N2 N3 N4 N5 N6 N7 N10 N11 N12 N8 N9 N13 N14 N15 R2 has a line for N14: to R3. Forwarding table of R2, in a transient AS To Next router Cost Comes from N1 direct 1 RIP N4 R3 2 RIP N8, N9 R1 2 BGP N10, N11, N12 R6 1 BGP N13, N14, N15 R3 3 BGP
+[remember] BGP results are copied into the forwarding tables: one default route in a stub AS, every foreign network in a transient AS.
+
+## bgp-choice | Three ways to the same place: which one does BGP take?
+AS1 hears three routes to a network in AS5 and can use only one. Between companies the shortest is not always the one you want, so BGP looks at more than length. A route carries attributes. Two you know: the AS path, and the next hop. The administrator of AS1 adds a third: LOCAL-PREF, a number that says how much AS1 likes the route.
+The tests run in a fixed order. First the loop test: a path that lists AS1 itself is dropped. Then the highest LOCAL-PREF wins, and only a tie is decided by the shortest AS path. The route through AS2 wins with 400, although the one through AS4 is shorter. The administrator does not trust AS4.
+If these tie too, and two links lead to the same neighbor AS, the neighbor can ask for one of them with a MULT-EXIT-DISC, a number where the lowest wins. It is optional, and is not passed on to further ASs.
+These attributes travel inside BGP’s update message, the message that announces a route. Each attribute carries flag bits that tell a router how to treat it. O, optional: a router that does not know the attribute may ignore it, as with MULT-EXIT-DISC. T, transitive: it must be passed on to the next AS, as the AS path is. E, extended: its length field is 2 bytes instead of 1, for a long attribute.
+Update is one of four BGP messages. The other three look after the session that carries it: open starts the session, keepalive shows from time to time that it still lives, and notification closes it when something goes wrong.
+[figure] AS1’s routes to a network in AS5 AS path LOCAL-PREF Path length AS2, AS6, AS5 400 3 ASs chosen AS3, AS5 300 2 ASs in reserve AS4, AS5 50 2 ASs in reserve How BGP decides Test, in this order Keep 1. Loop only paths without AS1 2. LOCAL-PREF the highest 3. AS path the shortest 4. MULT-EXIT-DISC the lowest
+[remember] BGP order: drop loops, highest LOCAL-PREF, then shortest AS path. Policy comes before length.
+
+## three-protocols | Three routers speak about the same network
+Listen to three messages about network N4, one per protocol. From the words alone you can tell who is speaking.
+“I reach N4 in 2 hops.” A conclusion, sent to a neighbor: RIP. The listener can only add one and believe it.
+“I am R3. I am attached to N4, at cost 4.” A fact about the speaker’s own links, flooded through the area: OSPF. The listener puts it on the map and does its own calculation.
+“N4, by AS3 then AS1, next router R6.” A whole path, with names: BGP. The listener can look for itself on it, and it can refuse it.
+The rest of each column follows from that one choice. If you can say what is sent and to whom, you can rebuild the table.
+[figure]  RIP OSPF BGP Works inside an AS inside an AS between ASs Algorithm distance vector link state path vector Sends its table of costs its own links networks with their AS paths To neighbors its whole area its session partners Best is fewest hops, at most 15 lowest sum of costs policy first, then shortest AS path Loops possible no lasting ones: one shared map no: own AS on the path, drop it Carried in UDP, port 520 IP, 
+[remember] RIP sends distances to neighbors, OSPF sends its own links to its area, BGP sends AS paths over TCP sessions.
+
+## practice-s7 | Practice questions
+12 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## finish | 
+
+[figure] 
+[remember] 
+

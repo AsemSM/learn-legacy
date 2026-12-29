@@ -1,0 +1,3 @@
+A figure that answers a question (figjs) may use only a system: the standalone Practice page does not load a chapter helper reliably.
+For timing questions build the drawing and the key from one function (net-time two and pair), so a wrong label is impossible.
+np-grid slips can equal the key in one row of a generated table (G = 1): let keys.js test every slip against its own blank.

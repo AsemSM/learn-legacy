@@ -1,0 +1,71 @@
+/* Practice-side components for the mockups: problem set, paper mode, step reveal, sketch pad, Practice list, home. Tokens only. */
+.muted{color:var(--muted)}
+.lbl{font:600 var(--t-small)/var(--lh-small) var(--f-ui);color:var(--muted);margin-bottom:var(--s3)}
+.formula{font-family:"Cambria Math",Cambria,"STIX Two Math","Sitka Text",var(--f-read);font-size:18px;color:var(--text);font-variant-numeric:lining-nums}
+.formula.big{font-size:28px;margin-bottom:var(--s7)}
+.back{display:inline-block;color:var(--accent);text-decoration:none;font-weight:600;margin-bottom:var(--s4)}
+.back::before{content:"";display:inline-block;width:7px;height:7px;border-left:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin-right:8px;vertical-align:1px}
+
+/* problem set: artifact left (sticky), parts right */
+.ps{max-width:1360px;margin:0 auto;padding:var(--s7) var(--s9) 96px}
+.ps-head{margin-bottom:var(--s7)}
+.meta{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s4);font-size:var(--t-small)}
+.ps-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s9);align-items:start}
+.artifact{position:sticky;top:80px;background:var(--subtle);border:var(--line);border-radius:var(--r-box);padding:var(--s6)}
+.brief{margin:0 0 var(--s6);padding:0;list-style:none;font:16px/26px var(--f-read);color:var(--body)}
+.brief li+li{margin-top:var(--s3)}
+.paper-mode{display:flex;gap:var(--s4);align-items:flex-start;padding-top:var(--s5);border-top:var(--line);font-size:var(--t-small)}
+.paper-mode b{font-size:var(--t-ui);color:var(--text)}
+.switch{position:relative;width:40px;height:24px;flex:none;margin-top:2px}
+.switch input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.switch span{position:absolute;inset:0;border-radius:12px;background:var(--border-strong);transition:background var(--dur) var(--ease)}
+.switch span::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform var(--dur) var(--ease)}
+.switch input:checked+span{background:var(--accent)}
+:root[data-theme="dark"] .switch input:checked+span{background:var(--accent-fill)}
+.switch input:checked+span::after{transform:translateX(16px)}
+.switch input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+
+.parts{display:flex;flex-direction:column;border-top:1px solid var(--text)}
+.part{border-bottom:var(--line);padding:var(--s4) 0}
+.part header{display:flex;gap:var(--s4);align-items:baseline;min-height:36px;padding:var(--s2) 0}
+.pl{font:600 var(--t-ui)/1 var(--f-ui);color:var(--text);width:2.2em;flex:none}
+.pq{font:var(--t-ui)/var(--lh-ui) var(--f-ui);color:var(--text);flex:1}
+.st{font-size:var(--t-small);color:var(--muted);white-space:nowrap}
+.st.good{color:var(--good);font-weight:600}
+.part.open{padding-bottom:var(--s6)}
+.part.open .pq{font-weight:600}
+.answer{margin:var(--s4) 0 0 2.2em;display:flex;flex-direction:column;gap:var(--s3)}
+.ans-row{display:flex;gap:var(--s3);align-items:center}
+.ans-row .formula{width:3.6em;flex:none}
+.ans-row input{flex:1;min-width:0;height:40px;padding:0 var(--s4);border:1px solid var(--border-strong);border-radius:var(--r-ctl);background:var(--canvas);font-family:var(--f-mono);font-size:15px}
+.ans-row input:focus-visible{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+.ans-row input::placeholder{color:var(--muted)}
+.fb{margin:calc(-1 * var(--s1)) 0 var(--s3) 3.6em;padding-left:var(--s3);font-size:var(--t-small)}
+.fb.good{color:var(--good)}
+.fb.good::before{content:"";display:inline-block;width:10px;height:5px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);margin-right:8px;vertical-align:3px}
+.worked{margin:var(--s6) 0 0 2.2em;padding:var(--s5) var(--s5) var(--s4);background:var(--sunken);border-radius:var(--r-box)}
+.steps{list-style:none;margin:0;padding:0;counter-reset:st}
+.step{display:grid;grid-template-columns:28px 120px 1fr;gap:var(--s3);align-items:baseline;padding:var(--s3) 0;border-bottom:1px dashed var(--border);counter-increment:st}
+.step::before{content:counter(st);font:600 var(--t-small)/1 var(--f-ui);color:var(--muted)}
+.step .why{font-size:var(--t-small);color:var(--muted)}
+.step:not(.shown) .why,.step:not(.shown) .formula{display:none}
+.step:not(.shown)::after{content:"Hidden until you ask";grid-column:2/4;grid-row:1;color:var(--muted);font-size:var(--t-small);font-style:italic}
+.step.shown{animation:in var(--dur) var(--ease)}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.step-ctl{display:flex;gap:var(--s3);align-items:center;margin-top:var(--s4);flex-wrap:wrap;font-size:var(--t-small)}
+.tt-wrap{margin:var(--s4) 0 0 2.2em;overflow-x:auto}
+.tt-note{font-size:var(--t-small);color:var(--muted);margin-top:var(--s4);max-width:56ch}
+
+@media (max-width:1180px){.ps{padding:var(--s6) var(--s7) 96px}.ps-grid{gap:var(--s7)}}
+@media (max-width:760px){
+  .ps{padding:var(--s5) var(--s5) 96px}
+  .ps-grid{grid-template-columns:minmax(0,1fr);gap:var(--s6)}
+  .artifact{position:static;padding:var(--s5)}
+  .formula.big{font-size:24px;margin-bottom:var(--s5)}
+  .answer,.worked,.tt-wrap{margin-left:0}
+  .step{grid-template-columns:22px 1fr}
+  .step .why{grid-column:2}.step .formula{grid-column:2}
+  .step:not(.shown)::after{grid-column:2}
+  .ans-row input{height:44px}
+  .fb{margin-left:0}
+}

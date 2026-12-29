@@ -1,0 +1,27 @@
+0 start h1014 
+1 three-ways h1486 
+2 repeater h1436 
+3 hub h1300 
+4 switch-table h1446 
+5 two-at-once h1429 
+8 who-fills h1750 
+9 learning h1045 
+10 odd-cases h1650 
+13 loop h1670 
+14 block-a-port h1579 
+15 tree-steps h1122 
+16 tree-fails h1526 
+17 tree-lans h1162 
+20 broadcast-domain h1605 
+21 router-rewrites h1602 
+22 three-devices h1567 
+25 regroup h1483 
+26 vlan h1416 
+27 vlan-broadcast h1422 
+28 membership h1400 
+29 configuration h1422 
+31 two-buildings h1564 
+32 trunk h1467 
+33 gains h1394 
+35 finish h1833 
+ERR []

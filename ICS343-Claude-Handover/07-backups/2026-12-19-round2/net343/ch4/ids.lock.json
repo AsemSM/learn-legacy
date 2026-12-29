@@ -1,0 +1,297 @@
+{
+ "chapter": "ch4",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 343 · Chapter 4|Ethernet: one frame, from 10 Mbps to 10 Gbps|",
+   "s": 0,
+   "t": "ICS 343 · Chapter 4",
+   "h": "Ethernet: one frame, from 10 Mbps to 10 Gbps",
+   "q": ""
+  },
+  {
+   "id": "one-cable",
+   "fp": "1|One shared cable|One cable past every desk|",
+   "s": 1,
+   "t": "One shared cable",
+   "h": "One cable past every desk",
+   "q": ""
+  },
+  {
+   "id": "rivals",
+   "fp": "1|One shared cable|Why this LAN outlived the others|",
+   "s": 1,
+   "t": "One shared cable",
+   "h": "Why this LAN outlived the others",
+   "q": ""
+  },
+  {
+   "id": "ieee802",
+   "fp": "1|One shared cable|Where Ethernet sits in the layers|",
+   "s": 1,
+   "t": "One shared cable",
+   "h": "Where Ethernet sits in the layers",
+   "q": ""
+  },
+  {
+   "id": "manchester",
+   "fp": "1|One shared cable|Giving every bit its own tick|",
+   "s": 1,
+   "t": "One shared cable",
+   "h": "Giving every bit its own tick",
+   "q": ""
+  },
+  {
+   "id": "check-manchester",
+   "fp": "1|Check · Manchester|Read the line|<p>The line below carries Manchester bits in the Ethernet convention. Dotted lines separate the bits. Which four bits are sent?</p><span class=\"ch4-qf\"><svg viewBox=\"0 0 264 76\" width=\"264\" role=\"img\" aria-label=\"A line that changes between high and low; the middle of the bits goes up, down, down, up\"><path d=\"M20 6V68\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"2 4\" opacity=\".55\" fill=\"none\"/><path d=\"M76 6V68\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"2 4\" opacity=\".55\" fill=\"none\"/><path d=\"M132 6V68\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"2 4\" opacity=\".55\" fill=\"none\"/><path d=\"M188 6V68\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"2 4\" opacity=\".55\" fill=\"none\"/><path d=\"M244 6V68\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"2 4\" opacity=\".55\" fill=\"none\"/><path d=\"M20 58H48V14H76H104V58H132V14H160V58H188H216V14H244\" stroke=\"currentColor\" stroke-width=\"2.4\" fill=\"none\"/></svg></span>",
+   "s": 1,
+   "t": "Check · Manchester",
+   "h": "Read the line",
+   "q": "<p>The line below carries Manchester bits in the Ethernet convention. Dotted lines separate the bits. Which four bits are sent?</p><span class=\"ch4-qf\"><svg viewBox=\"0 0 264 76\" width=\"264\" role=\"img\" aria-label=\"A line that changes between high and low; the middle of the bits goes up, down, down, up\"><path d=\"M20 6V68\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"2 4\" opacity=\".55\" fill=\"none\"/><path d=\"M76 6V68\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"2 4\" opacity=\".55\" fill=\"none\"/><path d=\"M132 6V68\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"2 4\" opacity=\".55\" fill=\"none\"/><path d=\"M188 6V68\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"2 4\" opacity=\".55\" fill=\"none\"/><path d=\"M244 6V68\" stroke=\"currentColor\" stroke-width=\"1\" stroke-dasharray=\"2 4\" opacity=\".55\" fill=\"none\"/><path d=\"M20 58H48V14H76H104V58H132V14H160V58H188H216V14H244\" stroke=\"currentColor\" stroke-width=\"2.4\" fill=\"none\"/></svg></span>"
+  },
+  {
+   "id": "frame",
+   "fp": "2|The frame|What one frame carries|",
+   "s": 2,
+   "t": "The frame",
+   "h": "What one frame carries",
+   "q": ""
+  },
+  {
+   "id": "frame-size",
+   "fp": "2|The frame|When the data is too short or too long|",
+   "s": 2,
+   "t": "The frame",
+   "h": "When the data is too short or too long",
+   "q": ""
+  },
+  {
+   "id": "why-limits",
+   "fp": "2|The frame|Why 64, and why 1518|",
+   "s": 2,
+   "t": "The frame",
+   "h": "Why 64, and why 1518",
+   "q": ""
+  },
+  {
+   "id": "best-effort",
+   "fp": "2|The frame|A damaged frame simply disappears|",
+   "s": 2,
+   "t": "The frame",
+   "h": "A damaged frame simply disappears",
+   "q": ""
+  },
+  {
+   "id": "check-frame",
+   "fp": "2|Check · The frame|A short message|<p>A program sends a 10-byte message, and the packet handed to Ethernet is 38 bytes long. How long is the frame, without preamble and SFD?</p>",
+   "s": 2,
+   "t": "Check · The frame",
+   "h": "A short message",
+   "q": "<p>A program sends a 10-byte message, and the packet handed to Ethernet is 38 bytes long. How long is the frame, without preamble and SFD?</p>"
+  },
+  {
+   "id": "mac",
+   "fp": "3|Addresses|An address that lives in the card|",
+   "s": 3,
+   "t": "Addresses",
+   "h": "An address that lives in the card",
+   "q": ""
+  },
+  {
+   "id": "line-order",
+   "fp": "3|Addresses|The order the bits leave the card|",
+   "s": 3,
+   "t": "Addresses",
+   "h": "The order the bits leave the card",
+   "q": ""
+  },
+  {
+   "id": "three-types",
+   "fp": "3|Addresses|One station, a group, or everyone|",
+   "s": 3,
+   "t": "Addresses",
+   "h": "One station, a group, or everyone",
+   "q": ""
+  },
+  {
+   "id": "read-hex",
+   "fp": "3|Addresses|Reading a frame from raw bytes|",
+   "s": 3,
+   "t": "Addresses",
+   "h": "Reading a frame from raw bytes",
+   "q": ""
+  },
+  {
+   "id": "check-address",
+   "fp": "3|Check · Addresses|What can you tell from the first byte?|<p>A frame arrives whose destination address is <b>3D:20:1B:2E:08:EE</b>. What kind of address is it, and which bit of it was the first on the cable?</p>",
+   "s": 3,
+   "t": "Check · Addresses",
+   "h": "What can you tell from the first byte?",
+   "q": "<p>A frame arrives whose destination address is <b>3D:20:1B:2E:08:EE</b>. What kind of address is it, and which bit of it was the first on the cable?</p>"
+  },
+  {
+   "id": "two-addresses",
+   "fp": "3|Addresses|Why IP addresses are not enough|",
+   "s": 3,
+   "t": "Addresses",
+   "h": "Why IP addresses are not enough",
+   "q": ""
+  },
+  {
+   "id": "arp",
+   "fp": "3|Addresses|ARP: who has this IP address?|",
+   "s": 3,
+   "t": "Addresses",
+   "h": "ARP: who has this IP address?",
+   "q": ""
+  },
+  {
+   "id": "arp-far",
+   "fp": "3|Addresses|When the server is overseas|",
+   "s": 3,
+   "t": "Addresses",
+   "h": "When the server is overseas",
+   "q": ""
+  },
+  {
+   "id": "check-arp",
+   "fp": "3|Check · Two kinds of address|The first frame of a long trip|<p>Host H (IP 10.1.1.5/24) sends a packet to 10.9.9.9. Its router is R (IP 10.1.1.1). Which addresses are in the first frame?</p>",
+   "s": 3,
+   "t": "Check · Two kinds of address",
+   "h": "The first frame of a long trip",
+   "q": "<p>Host H (IP 10.1.1.5/24) sends a packet to 10.9.9.9. Its router is R (IP 10.1.1.1). Which addresses are in the first frame?</p>"
+  },
+  {
+   "id": "names10",
+   "fp": "4|From a cable to a switch|Four cables, named by one rule|",
+   "s": 4,
+   "t": "From a cable to a switch",
+   "h": "Four cables, named by one rule",
+   "q": ""
+  },
+  {
+   "id": "efficiency",
+   "fp": "4|From a cable to a switch|How much of 10 Mbps is really used|",
+   "s": 4,
+   "t": "From a cable to a switch",
+   "h": "How much of 10 Mbps is really used",
+   "q": ""
+  },
+  {
+   "id": "bridge",
+   "fp": "4|From a cable to a switch|Cut the cable in two with a bridge|",
+   "s": 4,
+   "t": "From a cable to a switch",
+   "h": "Cut the cable in two with a bridge",
+   "q": ""
+  },
+  {
+   "id": "switch-domains",
+   "fp": "4|From a cable to a switch|Cut it until every station is alone|",
+   "s": 4,
+   "t": "From a cable to a switch",
+   "h": "Cut it until every station is alone",
+   "q": ""
+  },
+  {
+   "id": "full-duplex",
+   "fp": "4|From a cable to a switch|Separate roads in and out|",
+   "s": 4,
+   "t": "From a cable to a switch",
+   "h": "Separate roads in and out",
+   "q": ""
+  },
+  {
+   "id": "check-domains",
+   "fp": "4|Check · Collision domains|Count the domains|<p>In the network below every link is half duplex. How many collision domains are there?</p><span class=\"ch4-qf\"><svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"A switch with three cables: to a hub with stations A, B and C, to station D and to station E\"><path d=\"M206 30L110 88\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M230 45L235 129\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M250 45L300 129\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M76 117L40 149\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M92 117L92 149\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M108 117L144 149\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><rect x=\"206\" y=\"15\" width=\"68\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"240\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\" font-weight=\"600\">Switch</text><rect x=\"58\" y=\"87\" width=\"68\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"92\" y=\"107\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\" font-weight=\"600\">Hub</text><rect x=\"26\" y=\"149\" width=\"28\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M31 172h18\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"40\" y=\"188\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\" font-weight=\"600\">A</text><rect x=\"78\" y=\"149\" width=\"28\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M83 172h18\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"92\" y=\"188\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\" font-weight=\"600\">B</text><rect x=\"130\" y=\"149\" width=\"28\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M135 172h18\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"144\" y=\"188\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\" font-weight=\"600\">C</text><rect x=\"221\" y=\"129\" width=\"28\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M226 152h18\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"235\" y=\"168\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\" font-weight=\"600\">D</text><rect x=\"286\" y=\"129\" width=\"28\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M291 152h18\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\" font-weight=\"600\">E</text></svg></span>",
+   "s": 4,
+   "t": "Check · Collision domains",
+   "h": "Count the domains",
+   "q": "<p>In the network below every link is half duplex. How many collision domains are there?</p><span class=\"ch4-qf\"><svg viewBox=\"0 0 340 200\" width=\"340\" role=\"img\" aria-label=\"A switch with three cables: to a hub with stations A, B and C, to station D and to station E\"><path d=\"M206 30L110 88\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M230 45L235 129\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M250 45L300 129\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M76 117L40 149\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M92 117L92 149\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M108 117L144 149\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><rect x=\"206\" y=\"15\" width=\"68\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"240\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\" font-weight=\"600\">Switch</text><rect x=\"58\" y=\"87\" width=\"68\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"92\" y=\"107\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\" font-weight=\"600\">Hub</text><rect x=\"26\" y=\"149\" width=\"28\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M31 172h18\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"40\" y=\"188\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\" font-weight=\"600\">A</text><rect x=\"78\" y=\"149\" width=\"28\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M83 172h18\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"92\" y=\"188\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\" font-weight=\"600\">B</text><rect x=\"130\" y=\"149\" width=\"28\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M135 172h18\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"144\" y=\"188\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\" font-weight=\"600\">C</text><rect x=\"221\" y=\"129\" width=\"28\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M226 152h18\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"235\" y=\"168\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\" font-weight=\"600\">D</text><rect x=\"286\" y=\"129\" width=\"28\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M291 152h18\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"300\" y=\"168\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\" font-weight=\"600\">E</text></svg></span>"
+  },
+  {
+   "id": "ten-times",
+   "fp": "5|Ten times faster|The same frame, ten times faster|",
+   "s": 5,
+   "t": "Ten times faster",
+   "h": "The same frame, ten times faster",
+   "q": ""
+  },
+  {
+   "id": "fast-signal",
+   "fp": "5|Ten times faster|The price of Manchester comes due|",
+   "s": 5,
+   "t": "Ten times faster",
+   "h": "The price of Manchester comes due",
+   "q": ""
+  },
+  {
+   "id": "gigabit-mac",
+   "fp": "5|Ten times faster|At 1 Gbps the network fits in one room|",
+   "s": 5,
+   "t": "Ten times faster",
+   "h": "At 1 Gbps the network fits in one room",
+   "q": ""
+  },
+  {
+   "id": "gigabit-cables",
+   "fp": "5|Ten times faster|Choosing a gigabit cable by distance|",
+   "s": 5,
+   "t": "Ten times faster",
+   "h": "Choosing a gigabit cable by distance",
+   "q": ""
+  },
+  {
+   "id": "ten-gig",
+   "fp": "5|Ten times faster|At 10 Gbps, sharing is gone|",
+   "s": 5,
+   "t": "Ten times faster",
+   "h": "At 10 Gbps, sharing is gone",
+   "q": ""
+  },
+  {
+   "id": "what-survived",
+   "fp": "5|Ten times faster|What was given up, and what never changed|",
+   "s": 5,
+   "t": "Ten times faster",
+   "h": "What was given up, and what never changed",
+   "q": ""
+  },
+  {
+   "id": "check-speed",
+   "fp": "5|Check · Faster Ethernet|A longer gigabit LAN|<p>A company wants a 1 Gbps LAN with 90 m of cable between each station and the center. Which plan works, and why?</p>",
+   "s": 5,
+   "t": "Check · Faster Ethernet",
+   "h": "A longer gigabit LAN",
+   "q": "<p>A company wants a 1 Gbps LAN with 90 m of cable between each station and the center. Which plan works, and why?</p>"
+  },
+  {
+   "id": "topologies",
+   "fp": "5|Ten times faster|Stars joined into larger LANs|",
+   "s": 5,
+   "t": "Ten times faster",
+   "h": "Stars joined into larger LANs",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "5|Finish||",
+   "s": 5,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-19"
+  }
+ ]
+}

@@ -1,0 +1,980 @@
+{
+"1": {
+"0": {
+"why": "Error correction is not what the datagram header adds; IP only checks its own header, and the header's real job is addressing.",
+"tag": "error-at-network"
+},
+"1": {
+"why": "Encryption is a different service. The datagram header carries addresses in the clear, because routers must read the destination to forward."
+},
+"3": {
+"why": "Every segment is encapsulated whatever its size. Size only decides fragmentation, not whether the network layer adds its header."
+}
+},
+"2": {
+"1": {
+"why": "Transport protocols can carry many packets per message. The reason routers cannot route at this layer is that they do not implement it."
+},
+"2": {
+"why": "Transport works end to end across networks, for example TCP between hosts in different LANs. The real obstacle is that routers do not run it."
+},
+"3": {
+"why": "Segments do have header fields, such as ports. The point is that the routers in the middle never look at transport headers."
+}
+},
+"3": {
+"0": {
+"why": "A frame can carry a network-layer packet as its payload. That is exactly what encapsulation does, so payload size is not the obstacle."
+},
+"1": {
+"why": "Data link is implemented in every node on every link, including routers, not only in the destination host."
+},
+"2": {
+"why": "Data link does use addresses, MAC addresses, but only to name the next node on the same link.",
+"tag": "no-address"
+}
+},
+"4": {
+"0": {
+"why": "Both are done by routers along the path. Routing is the planning of paths, forwarding is the per-packet action, and neither is limited to hosts."
+},
+"2": {
+"why": "They are different. Routing builds the paths and tables over time, while forwarding is the lookup applied to each arriving packet."
+},
+"3": {
+"why": "These are swapped. Finding the best path is routing, and moving one packet from an input port to an output port is forwarding."
+}
+},
+"5": {
+"0": {
+"why": "IP does not open the package or check the contents; like a carrier, it only reads the address on the outside."
+},
+"2": {
+"why": "The carrier does not repackage or alter the contents, and neither does IP. It wraps the message and delivers it unchanged."
+},
+"3": {
+"why": "IP is best effort with no promise of timing or order. A carrier that guaranteed both would be a reliable service such as TCP."
+}
+},
+"8": {
+"0": {
+"why": "Errors do occur on links and in routers, so reliability is not assumed. The reason is the cost of checking at every fragmenting router."
+},
+"1": {
+"why": "The data link layer only checks and corrects frame by frame on one link, never end to end across the whole path."
+},
+"2": {
+"why": "Error control does not need virtual circuits. The Internet is connectionless and simply leaves data integrity to the upper layers.",
+"tag": "vc-by-address"
+}
+},
+"10": {
+"1": {
+"why": "Congestion is overload inside the network. Here the network is fine and only the slow receiver cannot keep up.",
+"tag": "flow-vs-congestion"
+},
+"2": {
+"why": "Quality of service is about guarantees such as delay and bandwidth, and it does not need a virtual circuit to cure a slow receiver."
+},
+"3": {
+"why": "A checksum detects corrupted data. The data here is intact, only arriving too fast for the receiver.",
+"tag": "error-at-network"
+}
+},
+"11": {
+"0": {
+"why": "Fragmentation splits a datagram to fit a link's maximum size. It is not about too many datagrams filling router buffers."
+},
+"2": {
+"why": "Flow control concerns one receiver being overwhelmed. Here every receiver is fast and the overload is inside the network.",
+"tag": "flow-vs-congestion"
+},
+"3": {
+"why": "Address depletion means running out of IP addresses. It does not make routers drop datagrams from full buffers."
+}
+},
+"12": {
+"0": {
+"why": "Dropped datagrams are discarded, so they free no buffer space and block nothing. The extra load comes from retransmissions."
+},
+"1": {
+"why": "Routers do not slow down datagrams that remain. The harm is that senders resend lost data and add traffic."
+},
+"3": {
+"why": "A dropped datagram is simply discarded and is not forwarded anywhere. Only the resent copies create new traffic."
+}
+},
+"17": {
+"0": {
+"why": "These are reversed. Network layer serves transport, which is above it, and uses the data link layer below it."
+},
+"1": {
+"why": "The network layer does not serve the application layer directly, and the layer it uses below is data link, not physical."
+},
+"2": {
+"why": "Serving transport is right, but IP hands its datagram to the data link layer, not directly to the physical layer."
+}
+},
+"19": {
+"0": {
+"why": "Circuit switching can run over fiber. The reason packet switching is used here is the unit of data, which is a packet."
+},
+"1": {
+"why": "Routers do keep packets in queues, and queuing delay exists exactly because of that."
+},
+"3": {
+"why": "Packet switching guarantees no delivery. Packets can be dropped when buffers fill."
+}
+},
+"20": {
+"0": {
+"why": "The sequence number within a message is not used by routers, since each datagram is forwarded independently."
+},
+"2": {
+"why": "The source says who sent the packet. Forwarding needs to know where it is going, which is the destination.",
+"tag": "source-vs-destination"
+},
+"3": {
+"why": "A label belongs to virtual-circuit networks. A datagram carries no label and is forwarded by destination address.",
+"tag": "vc-by-address"
+}
+},
+"21": {
+"0": {
+"why": "Destination addresses drive datagram forwarding. In a virtual circuit the switch matches the label set up earlier.",
+"tag": "vc-by-address"
+},
+"1": {
+"why": "Packet length plays no part in choosing the output port. The switch looks up the label in its table."
+},
+"3": {
+"why": "The source address is not what a switch uses to forward. The label identifies the circuit and gives the output.",
+"tag": "source-vs-destination"
+}
+},
+"22": {
+"1": {
+"why": "512 is 2^9, one bit too few. Ten bits give 2^10 labels.",
+"tag": "power-off-by-one"
+},
+"2": {
+"why": "2048 is 2^11, one bit too many. Ten bits give 2^10 labels.",
+"tag": "power-off-by-one"
+},
+"3": {
+"why": "10 is the number of bits, not the number of labels. Raise 2 to the power 10.",
+"tag": "notation"
+}
+},
+"23": {
+"0": {
+"why": "10 bits give 1024 labels, which is fewer than the 3000 circuits needed.",
+"tag": "forgot-round-up"
+},
+"1": {
+"why": "11 bits give 2048 labels, still fewer than 3000. One more bit is needed.",
+"tag": "forgot-round-up"
+},
+"2": {
+"why": "16 bits would work but is not the smallest. 12 bits already give 4096 labels."
+}
+},
+"24": {
+"0": {
+"why": "Request, reply and acknowledgment describe a message exchange, not the three phases of a virtual circuit."
+},
+"2": {
+"why": "Data cannot flow before the circuit exists. Setup must come first and teardown last."
+},
+"3": {
+"why": "These are network-layer functions, not the three phases of a virtual circuit, which are setup, data and teardown."
+}
+},
+"25": {
+"1": {
+"why": "Entries are created once at setup. Data packets just use them, so nothing is created per packet."
+},
+"2": {
+"why": "Teardown removes the entries. They had to exist already for data to flow."
+},
+"3": {
+"why": "During data transfer the entries are only read. They must already have been created at setup."
+}
+},
+"26": {
+"0": {
+"why": "Nothing in a datagram network keeps the order. Packets can take different routes, so a later one may arrive first."
+},
+"1": {
+"why": "A label is used in virtual-circuit networks. Datagrams carry addresses instead.",
+"tag": "vc-by-address"
+},
+"2": {
+"why": "A setup phase belongs to virtual circuits. Datagram networks have none, so each packet may take a different route.",
+"tag": "vc-by-address"
+}
+},
+"27": {
+"0": {
+"why": "Routers choose the next hop from the destination address. The source address plays no part in forwarding.",
+"tag": "source-vs-destination"
+},
+"2": {
+"why": "Labels are used in virtual circuits. In datagram forwarding the source address is just an address.",
+"tag": "vc-by-address"
+},
+"3": {
+"why": "Reordering uses sequence numbers at the transport layer. The IP source address does not do that."
+}
+},
+"28": {
+"0": {
+"why": "The label stays in the packet for the whole transfer. It is not dropped after setup."
+},
+"1": {
+"why": "Labels are set up in the setup phase, not computed from addresses at each switch.",
+"tag": "vc-by-address"
+},
+"3": {
+"why": "Labels identify circuits on a link perfectly well. The addresses are kept for connectionless parts of the path."
+}
+},
+"29": {
+"1": {
+"why": "Queuing delay is one of the four delays, namely the waiting in router buffers.",
+"tag": "forgot-queuing"
+},
+"2": {
+"why": "Propagation delay is one of the four, the travel time of a bit along the medium.",
+"tag": "forgot-propagation"
+},
+"3": {
+"why": "Transmission delay is one of the four, the time to push all the bits onto the link.",
+"tag": "forgot-transmission"
+}
+},
+"33": {
+"1": {
+"why": "The last link does carry a transmission delay, as every link's data must be pushed out. Count links, not routers."
+},
+"2": {
+"why": "Queuing delay occurs at every router, not just on the first link. There are n of them.",
+"tag": "queue-per-link"
+},
+"3": {
+"why": "Neither the source nor the destination has a router queue in this formula. Only the n routers queue, while all n + 1 links transmit."
+}
+},
+"35": {
+"0": {
+"why": "3.2 s uses 10 Mbps, the fastest link. The transfer is limited by the slowest link.",
+"tag": "rate-vs-speed"
+},
+"1": {
+"why": "32 s uses 1 Mbps and misses that 512 kbps is slower still. The bottleneck is 512 kbps.",
+"tag": "max-for-min"
+},
+"3": {
+"why": "16 s uses the first link, 2 Mbps. The bottleneck is the slowest link, not the first.",
+"tag": "first-for-last"
+}
+},
+"37": {
+"0": {
+"why": "Propagation stays the same because distance and signal speed are unchanged. Only the transmission delay falls with the higher rate.",
+"tag": "rate-vs-speed"
+},
+"2": {
+"why": "Only transmission delay shrinks. Propagation depends on distance and signal speed, which the upgrade does not change.",
+"tag": "rate-vs-speed"
+},
+"3": {
+"why": "Router processing is unrelated to link rate. The upgrade affects transmission time on that link."
+}
+},
+"38": {
+"1": {
+"why": "Queuing delay is time waiting in a buffer, before any processing starts."
+},
+"2": {
+"why": "Transmission delay is the time to push the packet's bits onto the link, after processing."
+},
+"3": {
+"why": "Propagation delay is the signal's travel time along the link, not the router's work on the packet."
+}
+},
+"39": {
+"0": {
+"why": "Labels belong to virtual circuits. Packet loss comes from a full buffer when too many packets arrive.",
+"tag": "vc-by-address"
+},
+"1": {
+"why": "Address length has no bearing on loss. Packets are dropped when buffers overflow."
+},
+"2": {
+"why": "Propagation speed affects delay, not loss. Loss happens when a router has no buffer space left.",
+"tag": "rate-vs-speed"
+}
+},
+"40": {
+"0": {
+"why": "Delay does not fall as links fill. Near capacity queues build up, so delay rises."
+},
+"1": {
+"why": "Propagation delay is constant but queuing delay is not. The total therefore grows as the load nears capacity."
+},
+"3": {
+"why": "Routers do not stop queuing. Queues get longest near capacity, which is what makes delay shoot up."
+}
+},
+"41": {
+"0": {
+"why": "That describes delay, the time a bit takes to travel. Throughput is a rate of bits per second."
+},
+"1": {
+"why": "Dividing delay by the number of routers gives nothing named throughput. It is the bits passing a point each second."
+},
+"3": {
+"why": "Packets lost per second measure loss, not throughput. Throughput counts bits that get through."
+}
+},
+"42": {
+"0": {
+"why": "65,536 is 16^4 or 2^16, one hex digit too few. Five hex digits give 16^5.",
+"tag": "base-exponent"
+},
+"2": {
+"why": "524,288 is 2^19, a bit short of 2^20. Five hex digits are 20 bits, so recompute 16^5.",
+"tag": "base-exponent"
+},
+"3": {
+"why": "1,000,000 is a rounded decimal figure. Each hex digit has 16 values, so compute 16^5 exactly.",
+"tag": "power-of-ten"
+}
+},
+"43": {
+"1": {
+"why": "100,000 is 10^5, treating the digits as decimal. Octal digits have 8 values each, so use 8^5.",
+"tag": "power-of-ten"
+},
+"2": {
+"why": "40 is 8 x 5. The space is a power, 8 to the fifth, not a product.",
+"tag": "notation"
+},
+"3": {
+"why": "4096 is 8^4, one digit too few. Five octal digits give 8^5.",
+"tag": "power-off-by-one"
+}
+},
+"44": {
+"0": {
+"why": "8 is the difference of exponents, 24 - 16, taken as a ratio. The ratio is 2 to the power of 8.",
+"tag": "notation"
+},
+"1": {
+"why": "16 is the number of values of one hex digit, not the ratio. Recompute 2^24 divided by 2^16.",
+"tag": "notation"
+},
+"2": {
+"why": "65,536 is the size of A itself, 2^16. B is that many times larger only if the exponent were 32."
+}
+},
+"45": {
+"0": {
+"why": "10010011 is 147, not 201. The bits of the first octet were written in the wrong order.",
+"tag": "notation"
+},
+"2": {
+"why": "The last octet 00010000 is 16, not 32. The single 1 sits one place too far right.",
+"tag": "notation"
+},
+"3": {
+"why": "The second octet 00011100 is 28, not 24. A 1 is in the wrong place, giving 16 + 8 + 4.",
+"tag": "notation"
+}
+},
+"46": {
+"0": {
+"why": "The second octet 00001101 is 13, not 11. The number 11 is written 00001011.",
+"tag": "notation"
+},
+"1": {
+"why": "The first octet 01110110 is 118, not 110. The middle bits of 01101110 were scrambled.",
+"tag": "notation"
+},
+"3": {
+"why": "The last octet 01011100 is 92, not 88. It has an extra 1 at weight 4, while 88 is 01011000.",
+"tag": "notation"
+}
+},
+"47": {
+"1": {
+"why": "The second octet is 176, not 208. 10110000 is 128 + 32 + 16, and 208 would be 11010000.",
+"tag": "notation"
+},
+"2": {
+"why": "The first octet is 94, not 92. 01011110 includes the 2, so 64 + 16 + 8 + 4 + 2 = 94.",
+"tag": "notation"
+},
+"3": {
+"why": "The last octet is 21, not 37. 00010101 is 16 + 4 + 1, and 37 would put the 1 at weight 32.",
+"tag": "notation"
+}
+},
+"48": {
+"0": {
+"why": "The first octet is 137, not 145. 10001001 is 128 + 8 + 1, and 145 would need weight 16 instead of 8.",
+"tag": "notation"
+},
+"1": {
+"why": "The last octet is 49, not 35. 00110001 is 32 + 16 + 1, and 35 would be 00100011.",
+"tag": "notation"
+},
+"2": {
+"why": "The third octet is 208, not 176. 11010000 is 128 + 64 + 16, and 176 would be 10110000.",
+"tag": "notation"
+}
+},
+"49": {
+"0": {
+"why": "The third byte is FE, not EF. 254 is 15 x 16 + 14, so the hex digits come in the order F, E.",
+"tag": "notation"
+},
+"1": {
+"why": "The last byte 10 is 0A, not A0. A0 would be 160, so keep the leading zero in place.",
+"tag": "notation"
+},
+"3": {
+"why": "16 is 10 in hex, not 16. The decimal digits were copied instead of converting 16 to 10.",
+"tag": "notation"
+}
+},
+"51": {
+"0": {
+"why": "Class C starts with 110, but this address starts with 1110, so it is not class C.",
+"tag": "class-limits"
+},
+"1": {
+"why": "Class E starts with 1111. This address starts with 1110, so it is class D, and class D has no prefix and suffix.",
+"tag": "class-limits"
+},
+"2": {
+"why": "Class B starts with 10. This address begins 1110, which is class D.",
+"tag": "class-limits"
+}
+},
+"52": {
+"0": {
+"why": "Class A starts with a 0 bit. This address starts with 110, so it is class C.",
+"tag": "class-limits"
+},
+"2": {
+"why": "Class B starts with 10. This address starts with 110, so it is class C.",
+"tag": "class-limits"
+},
+"3": {
+"why": "Class D starts with 1110. This address starts 1101, so it is class C.",
+"tag": "class-limits"
+}
+},
+"53": {
+"0": {
+"why": "The number of routers has nothing to do with it. The limit comes from the fixed leading bit of the network prefix."
+},
+"1": {
+"why": "Class A uses an 8-bit prefix and a 24-bit suffix. The 7 comes from the prefix, with its first bit fixed at 0.",
+"tag": "prefix-as-suffix"
+},
+"3": {
+"why": "The limit comes from the address format, which fixes the first bit at 0. It does not depend on how many organizations applied."
+}
+},
+"54": {
+"0": {
+"why": "Class C addresses are unicast. Multicast is class D, so this is not a flaw of class C.",
+"tag": "class-limits"
+},
+"2": {
+"why": "More than 16 million addresses describes a class A block. A class C block has 256.",
+"tag": "class-limits"
+},
+"3": {
+"why": "Reserved for future use is class E, not class C. Class C was in ordinary use.",
+"tag": "class-limits"
+}
+},
+"55": {
+"0": {
+"why": "128 is the number of class A networks, 2^7. Class B has 14 free network bits.",
+"tag": "class-limits"
+},
+"1": {
+"why": "65,536 is 2^16, counting all 16 prefix bits. The first two bits are fixed, leaving 14.",
+"tag": "class-limits"
+},
+"2": {
+"why": "2,097,152 is 2^21, the number of class C networks. Class B has 14 variable prefix bits.",
+"tag": "class-limits"
+}
+},
+"56": {
+"1": {
+"why": "A block is written with its first address, which for /0 is 0.0.0.0. So 255.255.255.255/0 is not the way to write the whole space.",
+"tag": "zero-prefix"
+},
+"2": {
+"why": "/32 fixes all bits, so it is one address, not the whole space. Fixing none is /0.",
+"tag": "zero-prefix"
+},
+"3": {
+"why": "/8 fixes eight bits and covers only 1/256 of the space. All 32 bits vary at /0.",
+"tag": "zero-prefix"
+}
+},
+"58": {
+"0": {
+"why": "/32 gives one address, not zero. All 32 bits are fixed but the block still holds a single address.",
+"tag": "zero-prefix"
+},
+"1": {
+"why": "These are swapped. /0 is the whole space of 2^32 addresses, and /32 is the single address.",
+"tag": "zero-prefix"
+},
+"2": {
+"why": "Both are swapped and /0 is not zero addresses. /0 is 2^32 and /32 is one.",
+"tag": "zero-prefix"
+}
+},
+"60": {
+"0": {
+"why": "31 and 1 are off by one at both ends. One address needs all 32 bits fixed, so /32.",
+"tag": "power-off-by-one"
+},
+"1": {
+"why": "These are swapped. One address is /32, and the whole space with 32 free bits is /0.",
+"tag": "zero-prefix"
+},
+"3": {
+"why": "/1 covers half the space and /32 is one address. The whole space is /0.",
+"tag": "zero-prefix"
+}
+},
+"63": {
+"0": {
+"why": "224 is 11100000, three ones, so the first is /11, not /12. Count ones, not the byte's value.",
+"tag": "mask-off-by-one"
+},
+"2": {
+"why": "The 255 bytes count eight ones each. Counting only the partial octets gives /3 and /6, so add the full bytes.",
+"tag": "mask-off-by-one"
+},
+"3": {
+"why": "252 is 11111100, six ones, so the second mask is /22, not /21. Check 8 + 8 + 6.",
+"tag": "mask-off-by-one"
+}
+},
+"64": {
+"1": {
+"why": "225 is 11100001, a 1 after zeros. A valid mask needs all ones before all zeros, as 224 does.",
+"tag": "notation"
+},
+"2": {
+"why": "255.0.255.0 has ones after a run of zeros. Valid masks have all ones first, then all zeros.",
+"tag": "notation"
+},
+"3": {
+"why": "6 is 00000110, ones after zeros at the end. Valid masks end in zeros after the ones.",
+"tag": "notation"
+}
+},
+"67": {
+"0": {
+"why": "That stores 24 bits. A /22 keeps only the first 22 bits, so the last two bits of the third octet are dropped.",
+"tag": "prefix-too-long"
+},
+"1": {
+"why": "That stores only 20 bits. A /22 keeps 22, which means six bits of the third octet.",
+"tag": "prefix-too-short"
+},
+"2": {
+"why": "The second octet is written 00101100, which is 44. 40 is 00101000.",
+"tag": "notation"
+}
+},
+"69": {
+"1": {
+"why": "This swaps the roles. Two bits identify the network, so the prefix is 2 and the six host bits give 64.",
+"tag": "prefix-as-suffix"
+},
+"2": {
+"why": "The prefix 2 is right, but 4 is the number of networks. Each network has 2^6 = 64 addresses.",
+"tag": "power-off-by-one"
+},
+"3": {
+"why": "4 is the number of networks, not the prefix. Two bits are needed, so n = 2 and 64 addresses.",
+"tag": "notation"
+}
+},
+"70": {
+"0": {
+"why": "1280 to 1535 uses 256 addresses per network. With 3-bit prefix on 12 bits each has 512."
+},
+"1": {
+"why": "2560 to 3583 spans 1024 addresses. Each network holds 512, so N5 ends at 3071."
+},
+"2": {
+"why": "2048 to 2559 is network N4. N5 is the next one, starting at 5 x 512 = 2560."
+}
+},
+"71": {
+"0": {
+"why": "A prefix length must be a whole number of bits. log2(192) is not an integer, so there is no single block of 192.",
+"tag": "merge-unequal"
+},
+"1": {
+"why": "It needs 192 addresses and 192 = 128 + 64. Two aligned blocks cover it without wasting the 256 block."
+},
+"3": {
+"why": "Three 64-address blocks do add up to 192, but they are not required. One block of 128 plus one of 64 covers it.",
+"tag": "merge-misaligned"
+}
+},
+"74": {
+"0": {
+"why": "106 is not a multiple of 4, so 10.20.106.0/22 is not a valid aligned /22.",
+"tag": "start-not-multiple"
+},
+"1": {
+"why": "Third octet 112 lies beyond the /20, which ends at 111. The free /22 must be inside.",
+"tag": "past-the-block"
+},
+"2": {
+"why": "10.20.104.0/22 is the small company's block, which is already given away.",
+"tag": "skipped-space"
+}
+},
+"76": {
+"0": {
+"why": "Third octet 79 is the sixteenth /24. The eighth starts at 64 + 7 = 71.",
+"tag": "past-the-block"
+},
+"2": {
+"why": "The block is right, but seven blocks of 256 are 1792. After eight there are 4096 - 2048 = 2048 left.",
+"tag": "miscount"
+},
+"3": {
+"why": "72 is the ninth block. The first block is 64, so the eighth is 64 + 7 = 71.",
+"tag": "miscount"
+}
+},
+"78": {
+"0": {
+"why": "60 is where the 250-address blocks go. The first 50-address block comes after them.",
+"tag": "skipped-space"
+},
+"1": {
+"why": "80.70.62.64/26 is the second 50-address block. The first one starts at 62.0."
+},
+"3": {
+"why": "/27 is 32 addresses. A 50-address request needs 64, which is a /26."
+}
+},
+"80": {
+"0": {
+"why": "/22 gives only 64 subnets, fewer than 200. Borrow 8 bits to get 256.",
+"tag": "prefix-too-short"
+},
+"2": {
+"why": "/23 gives only 128 subnets, fewer than 200. Borrow 8 bits for 256.",
+"tag": "prefix-too-short"
+},
+"3": {
+"why": "/25 gives 512 subnets, more than needed. Subnets would then be smaller than possible.",
+"tag": "prefix-too-long"
+}
+},
+"83": {
+"1": {
+"why": "Classless blocks can share a prefix length. Only the classful system had fixed sizes tied to classes.",
+"tag": "classful-habit"
+},
+"2": {
+"why": "Many blocks can share a length. 10.0.0.0/8 and 11.0.0.0/8 are different blocks of the same size.",
+"tag": "equal-only"
+},
+"3": {
+"why": "Equal prefix lengths mean equal sizes, and distinct blocks of one size never overlap. Overlap is not required."
+}
+},
+"90": {
+"0": {
+"why": "The number of router interfaces does not depend on allocation order. Order protects block alignment."
+},
+"1": {
+"why": "Some addresses may still be left over. Largest first protects alignment, not full use."
+},
+"2": {
+"why": "Smaller subnets have longer prefixes, not shorter. Larger blocks use shorter prefixes.",
+"tag": "prefix-as-suffix"
+}
+},
+"92": {
+"0": {
+"why": "The network address names the block, not a host. Hosts are inside the block."
+},
+"2": {
+"why": "The default router takes any usable address, often the first host. The network address names the whole block."
+},
+"3": {
+"why": "A broadcast has the broadcast address as its destination. The network address is not its source address.",
+"tag": "source-vs-destination"
+}
+},
+"99": {
+"0": {
+"why": "/19 splits /18 into only two subnets. The four listed starts also run past the parent, which ends at 127.",
+"tag": "prefix-too-short"
+},
+"1": {
+"why": "/21 splits /18 into eight subnets. The list gives only the first four, which cover a quarter of the parent.",
+"tag": "prefix-too-long"
+},
+"3": {
+"why": "/22 splits /18 into sixteen subnets. The four listed are only the first, covering a quarter of the parent.",
+"tag": "prefix-too-long"
+}
+},
+"101": {
+"1": {
+"why": "1024 is the total size. Subtract the network and broadcast addresses for usable hosts.",
+"tag": "usable-as-size"
+},
+"2": {
+"why": "2046 is the usable count for /21. A /22 leaves 10 host bits, so 1024 - 2.",
+"tag": "prefix-too-short"
+},
+"3": {
+"why": "510 is the usable count for /23. A /22 leaves 10 host bits, so 1024 - 2.",
+"tag": "prefix-too-long"
+}
+},
+"105": {
+"0": {
+"why": "10.5.15.255 lies inside 10.5.0.0 to 10.5.63.255, so it is in the block. Only the first and last addresses are reserved.",
+"tag": "not-containing"
+},
+"1": {
+"why": "10.5.32.255 has third octet 32, inside 0 to 63, so it belongs to this block and is a valid host.",
+"tag": "not-containing"
+},
+"2": {
+"why": "10.5.1.1 has third octet 1, inside 0 to 63, so it is a perfectly valid host in this block.",
+"tag": "not-containing"
+}
+},
+"107": {
+"0": {
+"why": ".127 is the last address in the block, the broadcast, so it is not a host address.",
+"tag": "last-host"
+},
+"1": {
+"why": ".128 is the first address of the next /26, outside this subnet.",
+"tag": "past-the-block"
+},
+"3": {
+"why": ".63 belongs to the previous /26, 192.168.1.0/26, not to this subnet.",
+"tag": "below-the-block"
+}
+},
+"108": {
+"1": {
+"why": "2 is the usable count for a /30. /29 has three host bits, which leaves 6.",
+"tag": "usable-as-size"
+},
+"2": {
+"why": "4 is the total of a /30. /29 has 8 addresses, so 6 are usable.",
+"tag": "usable-as-size"
+},
+"3": {
+"why": "8 is the total size of the block. Subtract the network and broadcast addresses to get 6.",
+"tag": "usable-as-size"
+}
+},
+"109": {
+"0": {
+"why": "Third-octet blocks of a /21 start at multiples of 8, and 44 is not one. The block starts at 40.",
+"tag": "start-not-multiple"
+},
+"2": {
+"why": "32 to 39 does not hold 45. The block containing 45 starts at 40.",
+"tag": "below-the-block"
+},
+"3": {
+"why": "48 to 55 starts after 45, so it cannot contain 172.16.45.12. Use 40.",
+"tag": "past-the-block"
+}
+},
+"116": {
+"1": {
+"why": ".65 falls in .64 to .127, so the second entry matches. Check each range."
+},
+"2": {
+"why": "The two blocks do not overlap, so .65 matches only one of them."
+},
+"3": {
+"why": "192.168.5.0/26 covers .0 to .63. The destination .65 is above that, so it does not match.",
+"tag": "below-the-block"
+}
+},
+"118": {
+"1": {
+"why": "The /19 block starts at a multiple of 32, and 33 is not one. The block is 32.0.",
+"tag": "start-not-multiple"
+},
+"2": {
+"why": "172.20.35.0 is a /24 boundary. A /19 block begins at 32, so the first host is .32.1.",
+"tag": "prefix-as-24"
+},
+"3": {
+"why": "66 is the host's own last octet. The first usable host is the network address plus one, 32.1.",
+"tag": "first-host"
+}
+},
+"120": {
+"0": {
+"why": ".150 lies between .129 and .190, so it is a usable host in this subnet.",
+"tag": "usable-as-size"
+},
+"1": {
+"why": ".190 is the last usable host. The broadcast is .191, so .190 is valid.",
+"tag": "last-host"
+},
+"3": {
+"why": ".129 is the first usable host after the network address .128, so it is valid.",
+"tag": "first-host"
+}
+},
+"121": {
+"0": {
+"why": "Third octet 150 is beyond 127, the end of 10.0.64.0/18. It is outside the block.",
+"tag": "past-the-block"
+},
+"2": {
+"why": "Third octet 63 is below 64, so it belongs to the previous /18, not this one.",
+"tag": "below-the-block"
+},
+"3": {
+"why": "Third octet 128 begins the next /18, so this address is outside the block.",
+"tag": "past-the-block"
+}
+},
+"123": {
+"1": {
+"why": ".31 is the broadcast address of this /27. The last usable host is .30.",
+"tag": "last-host"
+},
+"2": {
+"why": "The first usable host is .1. Only the network address .0 is excluded at the start.",
+"tag": "first-host"
+},
+"3": {
+"why": ".0 and .31 are the network and broadcast addresses. The usable range is .1 to .30.",
+"tag": "usable-as-size"
+}
+},
+"126": {
+"1": {
+"why": "8 is the third subnet, after 0 and 4. The second subnet starts at 4.",
+"tag": "miscount"
+},
+"2": {
+"why": "A /22 advances by 4 in the third octet, not 2. 2 would be a /23 step."
+},
+"3": {
+"why": "192.168.0.0/22 is the first subnet. The second starts one step later, at 4.",
+"tag": "miscount"
+}
+},
+"130": {
+"0": {
+"why": "172.16.40.0/21 covers 40 to 47, inside 32 to 63, so it does fit in the /19.",
+"tag": "not-containing"
+},
+"1": {
+"why": "172.16.32.0/21 covers 32 to 39, inside 32 to 63, so it does fit in the /19.",
+"tag": "not-containing"
+},
+"3": {
+"why": "172.16.48.0/21 covers 48 to 55, inside 32 to 63, so it does fit in the /19.",
+"tag": "not-containing"
+}
+},
+"132": {
+"0": {
+"why": ".192 is the first address of the next block. The last usable host here is .190.",
+"tag": "last-host"
+},
+"1": {
+"why": "Starting at .130 skips .129 and ending at .193 leaves the block. Usable hosts are .129 to .190."
+},
+"2": {
+"why": ".128 and .191 are the network and broadcast addresses. Hosts are .129 to .190.",
+"tag": "usable-as-size"
+}
+},
+"133": {
+"0": {
+"why": "16,382 is the usable count for /18. A /17 leaves 15 host bits, so 2^15 - 2.",
+"tag": "prefix-too-long"
+},
+"1": {
+"why": "32,768 is the total size. Subtract the network and broadcast addresses to get usable hosts.",
+"tag": "usable-as-size"
+},
+"2": {
+"why": "65,534 is the usable count for /16. A /17 has 15 host bits, so 2^15 - 2.",
+"tag": "prefix-too-short"
+}
+},
+"136": {
+"0": {
+"why": "Third octet 12 is beyond the /23, which covers 10 and 11. It is outside the block.",
+"tag": "past-the-block"
+},
+"2": {
+"why": "192.168.11.255 is the broadcast of this /23, so it is not a valid host.",
+"tag": "last-host"
+},
+"3": {
+"why": "Third octet 9 is below 10, so it falls in the previous block.",
+"tag": "below-the-block"
+}
+},
+"138": {
+"1": {
+"why": "/22 has 10 host bits, fewer than /20's 12. A longer prefix means fewer hosts.",
+"tag": "prefix-too-long"
+},
+"2": {
+"why": "/23 has 9 host bits, fewer than /20's 12. A longer prefix means fewer hosts.",
+"tag": "prefix-too-long"
+},
+"3": {
+"why": "/21 has 11 host bits, one fewer than /20's 12. A longer prefix means fewer hosts.",
+"tag": "prefix-too-long"
+}
+},
+"85": {
+"1": {
+"why": "64 addresses and a start at .128 match a /26. A /27 has 32 addresses and the block holding .163 starts at .160."
+},
+"2": {
+"why": "27 is the prefix length, not the address count. A /27 leaves five host bits, so 2^5 = 32, ending at .191.",
+"tag": "notation"
+},
+"3": {
+"why": "The size 32 is right, but .128 to .159 is the block before. The address .163 lies in .160 to .191.",
+"tag": "start-not-multiple"
+}
+}
+}

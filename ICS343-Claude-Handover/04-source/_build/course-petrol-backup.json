@@ -1,0 +1,20 @@
+{
+ "id": "db321",
+ "code": "ICS 321",
+ "title": "Database Systems",
+ "school": "KFUPM",
+ "chapters": ["ch6", "ch7", "ch8a", "ch8b", "ch9a", "ch9b"],
+ "dirs": {"ch6": "ch6", "ch7": "ch7", "ch8a": "ch8a", "ch8b": "ch8b", "ch9a": "ch9a", "ch9b": "ch9b"},
+ "tutor": "tutor.md",
+ "synonyms": "synonyms.json",
+ "systems": ["test-practice", "ui-palette", "reading", "db-kit", "db-nf"],
+ "search": "An interactive lesson deck for a database course (ICS 321), now with chapter 6: reading entity-relationship diagrams and turning them into tables, primary and foreign keys, weak tables, subtypes and SQL. Slides sit beside diagrams you can press to change, with quick checks, practice questions and a built-in AI tutor. More chapters are added over time.",
+ "layout": "wide",
+ "look": "petrol",
+ "public": true,
+ "glossary": "glossary.json",
+ "notation": [],
+ "qb": {"word": "Book", "guessMark": true, "title": "Practice questions", "setWord": "the book's activities, together with extra ones written for this course,", "words": {"book": "Book activity", "practice": "Practice", "new": "Extra"}, "srcNotes": {"sol": "Checked against the published answer.", "ours": "The book prints no answer. Worked out here and checked a second way.", "book": "Checked against the book section."}, "hideSkipped": true, "setsOneChapter": true, "sure": true, "think": true, "flow": true, "pages": true},
+ "home": {"open": "home", "layout": "split", "lead": "From a diagram to tables, from messy tables to clean ones, then how the disk stores them and how many people share them safely.", "next": true},
+ "lang": "SQL"
+}

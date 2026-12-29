@@ -1,0 +1,848 @@
+=== Slide 8 (ch8-distance-vector) ===
+Distance vector
+Notes
+Mark for review
+At power-on, a router knows only its own links
+Start
+The best route
+Distance vector
+When a link fails
+Link state
+Path vector
+RIP and OSPF
+BGP
+
+We drew those trees by looking at the whole network. No router can do that. So start from what each one really has.
+
+When A is switched on, it finds B at cost 2 and D at cost 3. For every other router it writes ∞, infinity, meaning “no route known”. Its costs, in a fixed order, form its distance vector: one number for each destination. In the table, the top line names the router and each column is its vector: A’s reads 0, 2, ∞, 3, ∞, ∞, ∞.
+
+It is A’s tree written as a list, with most of the tree still missing. Every router holds one column, and no column is complete.
+
+But read the row “to C”. A cannot reach C, while its neighbor B can, for 5. They should talk.
+
+2
+3
+5
+4
+4
+3
+5
+2
+1
+A
+B
+C
+D
+E
+F
+G
+To	A	B	C	D	E	F	G
+A	0	2	∞	3	∞	∞	∞
+B	2	0	5	∞	4	∞	∞
+C	∞	5	0	∞	∞	4	3
+D	3	∞	∞	0	5	∞	∞
+E	∞	4	∞	5	0	2	∞
+F	∞	∞	4	∞	2	0	1
+G	∞	∞	3	∞	∞	1	0
+
+Remember
+A distance vector lists one router’s cost to every destination. At boot: 0 for itself, link costs for neighbors, ∞ for the rest.
+[Figure labels: 2 3 5 4 4 3 5 2 1 A B C D E F G]
+
+=== Slide 9 (ch8-bellman-ford) ===
+Distance vector
+Notes
+Mark for review
+What a neighbor’s claim is worth to you
+
+B wants the cost to F. Its three neighbors each claim a cost: A says 8, C says 4, E says 2. To use a claim, B must first get to that neighbor, so it adds its own link:
+
+min(2 + 8, 5 + 4, 4 + 2) = min(10, 9, 6) = 6
+
+B records cost 6 and next hop E. Write cBE for the link cost 4, and DEF for E’s claim 2. The same line for any router x and destination y, with neighbors a, b and c, is the Bellman-Ford equation:
+
+Dxy = min( cxa + Day, cxb + Dby, cxc + Dcy )
+
+Add the link, then take the smallest total. The smallest claim alone decides nothing.
+
+2
+3
+5
+4
+4
+3
+5
+2
+1
+A
+8
+B
+C
+4
+D
+E
+2
+F
+G
+Neighbor	Link	Claim for F	Total
+A	2	8	2 + 8 = 10
+C	5	4	5 + 4 = 9
+E	4	2	4 + 2 = 6
+
+Remember
+New cost = link to the neighbor + the neighbor’s claim. The neighbor with the smallest total becomes the next hop.
+[Figure labels: 2 3 5 4 4 3 5 2 1 A 8 B C 4 D E 2 F G]
+
+=== Slide 10 (ch8-dv-update) ===
+Distance vector
+Notes
+Mark for review
+One update: B hears from A, then from E
+
+Before any message
+
+B starts with its boot vector, the column Old B. The small letter is the next hop: 2 A means “cost 2, send to A”.
+
+A’s vector arrives
+
+A sends its whole vector, the column A says. These are costs measured from A. B is not at A, so it cannot use them yet.
+
+Add the link
+
+To use a route of A, a packet must first cross the link from B to A, cost 2. So B adds 2 to every entry. ∞ plus 2 is still ∞.
+
+Keep the smaller, row by row
+
+Now each row holds two real routes: the one B had, and the one through A. B may choose, so it keeps the cheaper (ringed). Only D improves, from ∞ to 5, and its next hop becomes A.
+
+The same with E’s vector
+
+This link costs 4. F goes from ∞ to 4 + 2 = 6, by E. D stays at 5, because 4 + 5 = 9 is worse. G is still ∞: neither neighbor knew a way.
+
+B’s vector changed, so B tells all its neighbors.
+
+Step through
+B alone
+A’s vector arrives
+Add the link
+Keep the smaller
+E’s vector arrives
+2
+3
+5
+4
+4
+3
+5
+2
+1
+A
+B
+C
+D
+E
+F
+G
+To	Old B	E says	4 + E says	New B
+A	2A	∞	∞	2A
+B	0	4	–	0
+C	5C	∞	∞	5C
+D	5A	5	9	5A
+E	4E	0	4	4E
+F	∞	2	6	6E
+G	∞	∞	∞	∞
+
+Remember
+In each row: the smaller of the old cost and (link + neighbor’s cost). No change, no message.
+[Figure labels: 2 3 5 4 4 3 5 2 1 A B C D E F G]
+
+=== Slide 11 (ch8-dv-rounds) ===
+Distance vector
+Notes
+Mark for review
+Repeat until no vector changes
+
+Let all seven routers do this at once. Real routers never wait for each other: each one sends when it has news. That is called asynchronous, and it makes a messy story on paper.
+
+So on paper we work in rounds. In each round every router sends its vector, and everyone calculates only with the vectors of the round before. Nothing found during a round may be used until the next one.
+
+Follow A’s cost to G through the buttons. The last line repeats what everyone said in the round before, with A’s two neighbors ringed. In round 2, B had said 8, so A gets 2 + 8 = 10. In the same round B improves to 7, but A hears that only in round 3: 2 + 7 = 9. News travels one link in each round, and A’s cheapest way to G has four links.
+
+In round 4 nothing would change. The vectors have converged: they are the costs of the seven least-cost trees.
+
+2
+3
+5
+4
+4
+3
+5
+2
+1
+A
+B
+C
+D
+E
+F
+G
+At boot
+Round 1
+Round 2
+Round 3
+To	A	B	C	D	E	F	G
+A	0	2	7	3	6	8	9
+B	2	0	5	5	4	6	7
+C	7	5	0	10	6	4	3
+D	3	5	10	0	5	7	8
+E	6	4	6	5	0	2	3
+F	8	6	4	7	2	0	1
+G	9	7	3	8	3	1	0
+to G, round 2	10	7	3	8	3	1	0
+A to G: B said 7, D said 8 in the round before.
+min(2 + 7, 3 + 8) = 9, through B
+
+Remember
+In round k, use only the vectors of round k − 1. A round with no change means you are done.
+[Figure labels: 2 3 5 4 4 3 5 2 1 A B C D E F G]
+
+=== Slide 12 (ch8-check-dv-update) ===
+Quick check 2 of 11, Distance vector
+Notes
+
+E still has its boot vector when F’s boot vector arrives. The link between them costs 2. What changes at E?
+
+To	A	B	C	D	E	F	G
+E’s vector	∞	4	∞	5	0	2	∞
+F’s vector	∞	∞	4	∞	2	0	1
+A
+C becomes 4 and G becomes 1
+B
+Only G changes, to 3, as E has no link to C
+C
+C becomes 6 and G becomes 3
+D
+C becomes 6, G becomes 3 and F becomes 4
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 13 (ch8-practice-s2) ===
+Practice, Distance vector
+Notes
+Mark for review
+Practice questions
+
+3 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 3
+KEY
+The least costs from the neighbors of node x to node y are Day = 5, Dby = 6, Dcy = 4, Ddy = 3. The link costs from x are cxa = 2, cxb = 1, cxc = 3,…
+Question 5
+KEY
+Router B has the vector [A=2, B=0, C=5, D=∞, E=4, F=∞, G=∞]. It receives A’s vector [A=0, B=2, C=∞, D=3, E=∞, F=∞, G=∞]. The link cost B–A is 2. What…
+Question 6
+KEY
+Next, B (now [2, 0, 5, 5, 4, ∞, ∞]) receives E’s vector [A=∞, B=4, C=∞, D=5, E=0, F=2, G=∞]. The link cost B–E is 4. Which entry of B’s vector…
+Start these questions
+All 10 questions on this section
+
+=== Slide 14 (ch8-link-fails) ===
+When a link fails
+Notes
+Mark for review
+A link dies, and the old numbers live on
+Start
+The best route
+Distance vector
+When a link fails
+Link state
+Path vector
+RIP and OSPF
+BGP
+
+Everything is stable
+
+So far nothing ever broke. Take a new network and one question: what does it cost to reach C? Each cell in the table gives a cost and a next hop. S and R both go through A, whose link to C costs 2.
+
+Round 1: A loses its link
+
+The link A – C fails. A adds each link to last round’s claim: through S 3 + 5 = 8, through R 2 + 4 = 6, through B 5 + 4 = 9. It takes 6, through R. But R’s 4 went through A itself.
+
+Round 2: a loop
+
+Now S and R hear A’s 6 and recalculate: 8 and 7. Until this round, A sent packets to R and R sent them back.
+
+Round 3: A corrects
+
+A hears R’s 7 and gets 9. S still uses A’s old 6 and gets 9 too.
+
+Round 4: stable again
+
+S reaches its true cost, 11. One broken link, four rounds of wrong numbers, each computed correctly from old claims.
+
+Step through
+3
+4
+2
+3
+5
+4
+S
+11
+R
+7
+A
+9
+B
+4
+C
+0
+Round	S to C	R to C	A to C	B to C
+0	5A	4A	2C	4C
+1	5A	4A	6R	4C
+2	8R	7B	6R	4C
+3	9A	7B	9R	4C
+4	11R	7B	9R	4C
+S: min(4 + 7, 3 + 9) = 11 via R
+
+Remember
+After a failure, recompute every cost from the neighbors’ last claims. A claim may still depend on the dead link.
+[Figure labels: 3 4 2 3 5 4 S 11 R 7 A 9 B 4 C 0]
+
+=== Slide 15 (ch8-count-to-infinity) ===
+When a link fails
+Notes
+Mark for review
+When there is no other way, the count never stops
+
+In that network a second way to C existed, so the costs stopped at the right numbers. Take it away. Here X hangs on A, and B reaches X through A at cost 2.
+
+The link to X fails. If A speaks first, all is well: B learns that X is gone. Suppose instead B’s message arrives first: “I reach X at 2.” A cannot know this is its own old news. It records 3, through B.
+
+A tells B “3”. B’s next hop is A, so it must accept: 4. Then 5, 6 and so on. Meanwhile a packet for X bounces between them.
+
+This is count to infinity, the two-node loop. RIP ends it by calling 16 infinity. A cost that drops never does this: a smaller number wins at once.
+
+1
+X
+A
+5
+B
+4
+Step	What happens	A to X	B to X
+0	Before the failure	1	2
+1	The link to X fails	∞	2
+2	B tells A: 2	3	2
+3	A tells B: 3	3	4
+4	B tells A: 4	5	4
+…	and so on, one step at a time	…	…
+17	the cost reaches 16	∞	∞
+
+A’s next hop is B, so A must accept: 1 + 4 = 5.
+
+Remember
+Good news spreads fast, bad news slowly: A and B keep raising the cost because each trusts what it told the other.
+[Figure labels: 1 X A 5 B 4]
+
+=== Slide 16 (ch8-split-horizon) ===
+When a link fails
+Notes
+Mark for review
+Do not tell A what A told you
+
+The trouble began when B offered A a route that runs through A. B could have known: its own table says the next hop to X is A.
+
+Split horizon says: if your next hop for a destination is A, leave that destination out when you send to A. A keeps ∞, tells B, and it is over.
+
+One weakness is left. A hears silence about X, and silence could also mean that B’s news is merely late.
+
+So poisoned reverse says it aloud: send the destination, but with cost ∞. It means “do not use me for X; what I know about it came from you.” To its other neighbors, B still sends the real cost.
+
+1
+X
+A
+B
+Rule	B sends to A about X	A records for X	Then
+Plain	cost 2	3, next hop B	the count begins
+Split horizon	nothing	stays ∞	A tells B, both know
+Poisoned reverse	cost ∞	stays ∞	A tells B, both know
+
+Remember
+Split horizon leaves the route out; poisoned reverse sends it as ∞. Both apply only toward the next hop of that route.
+[Figure labels: 1 X A B]
+
+=== Slide 17 (ch8-three-routers) ===
+When a link fails
+Notes
+Mark for review
+With three routers, the old news goes around
+
+Both rules watch one neighbor: the one the route came from. Add a third router, C, linked to A and B. Before the failure, B and C both reach X through A at cost 2.
+
+X is cut off. A’s ∞ reaches B, but the message to C is delayed. Follow the table, where every router obeys poisoned reverse.
+
+C tells B “2”. It is allowed to: C’s next hop is A, not B. B records 3 and tells A. A records 4 and tells C. The old news has gone round the triangle, and the count begins again.
+
+No router broke a rule. The loop is simply longer than the rule can see. So stability is guaranteed for two nodes, but not for three.
+
+1
+1
+1
+X
+A
+B
+C
+
+Cost to X at each router
+
+Step	Message	A	B	C
+0	X is cut off	∞	2	2
+1	A tells B: ∞	∞	∞	2
+2	C tells B: 2	∞	3	2
+3	B tells A: 3	4	3	2
+4	A tells C: 4	4	3	5
+5	C tells B: 5	4	6	5
+…	and so on	…	…	…
+
+C’s next hop is A, so it may tell B. B must accept 1 + 5 = 6.
+
+Remember
+Split horizon with poisoned reverse prevents a two-node loop. A loop of three routers can still happen.
+[Figure labels: 1 1 1 X A B C]
+
+=== Slide 18 (ch8-check-poison) ===
+Quick check 3 of 11, When a link fails
+Notes
+
+The network below is stable, and every router uses poisoned reverse. R reaches C at cost 4 through A. What does R send about C?
+
+3
+4
+2
+3
+5
+2
+4
+S
+R
+A
+B
+C
+A
+∞ to A, and 4 to S and B
+B
+∞ to every neighbor, so that no loop can start
+C
+Nothing to A, and 4 to S and B
+D
+4 to A, and ∞ to S and B
+
+Pick an answer to see the explanation.
+
+Show hint
+[Figure labels: 3 4 2 3 5 2 4 S R A B C]
+
+=== Slide 19 (ch8-check-first-round) ===
+Quick check 4 of 11, When a link fails
+Notes
+
+The network below is stable: A reaches C at cost 5 through B, B at cost 2, and D at cost 4. Then the link between B and C fails. In round 1 of plain distance vector, what does B record for C?
+
+3
+6
+2
+5
+4
+A
+B
+C
+D
+A
+9, through D
+B
+∞, as its only link to C is gone
+C
+5, through A
+D
+8, through A
+
+Pick an answer to see the explanation.
+
+Show hint
+[Figure labels: 3 6 2 5 4 A B C D]
+
+=== Slide 20 (ch8-practice-s3) ===
+Practice, When a link fails
+Notes
+Mark for review
+Practice questions
+
+One key question from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 9
+KEY
+Routers A and B both reach X through A (A–X cost 1, A–B cost 1, B’s cost to X is 2). The A–X link fails. Before A can tell B, B sends its table to A.…
+Start these questions
+All 13 questions on this section
+
+=== Slide 21 (ch8-link-state) ===
+Link state
+Notes
+Mark for review
+Send your own links to everyone, not your guesses to your neighbors
+Start
+The best route
+Distance vector
+When a link fails
+Link state
+Path vector
+RIP and OSPF
+BGP
+
+Distance vector spreads conclusions: “I can reach X at 2”. A wrong conclusion keeps travelling. What if a router sent only what it can check for itself?
+
+A router can check its own links. So each one writes a link-state packet (LSP): its neighbors and the cost of each link. D’s packet says “A 3, E 5”, and nothing more.
+
+The packet must reach every router, so it is flooding: each router that receives a new one sends it on through every link except the one it came by. Follow D’s packet with the buttons. The number beside a router says how many links it had crossed to get there.
+
+Copies also meet copies. Each LSP carries a sequence number, so a router keeps the newer and drops a repeat or an older one. Flooding therefore stops by itself.
+
+D’s packet after
+Start
+1 link
+2 links
+3 links
+End
+2
+3
+5
+4
+4
+3
+5
+2
+1
+A
+1
+B
+2
+C
+3
+D
+E
+1
+F
+2
+G
+3
+Router	What its packet says
+A	B 2, D 3
+B	A 2, C 5, E 4
+C	B 5, F 4, G 3
+D	A 3, E 5
+E	B 4, D 5, F 2
+F	C 4, E 2, G 1
+G	C 3, F 1
+
+B passes it to C, and F to C and G. C keeps one copy. Everyone has the packet.
+
+Remember
+Distance vector tells the neighbors about everyone. Link state tells everyone about the neighbors.
+[Figure labels: 2 3 5 4 4 3 5 2 1 A 1 B 2 C 3 D E 1 F 2 G 3]
+
+=== Slide 22 (ch8-lsdb) ===
+Link state
+Notes
+Mark for review
+Seven packets make one map
+
+When the seven packets have arrived, a router fits them together into a map of the whole network. It is stored as a table with one row and one column per router: the link-state database (LSDB).
+
+Each cell is the cost of a link. Row D, column E holds 5, and so does row E, column D, since it is the same link. The diagonal is 0. ∞ means there is no such link, or that it has failed.
+
+Note what the table is not. A and C show ∞, although a route between them exists. This is a map of links, not a list of routes.
+
+Every router ends with the same database. If one packet were missing, its routes could be wrong, so a router waits for the full map.
+
+2
+3
+5
+4
+4
+3
+5
+2
+1
+A
+B
+C
+D
+E
+F
+G
+
+Link-state database
+
+	A	B	C	D	E	F	G
+A	0	2	∞	3	∞	∞	∞
+B	2	0	5	∞	4	∞	∞
+C	∞	5	0	∞	∞	4	3
+D	3	∞	∞	0	5	∞	∞
+E	∞	4	∞	5	0	2	∞
+F	∞	∞	4	∞	2	0	1
+G	∞	∞	3	∞	∞	1	0
+
+Remember
+The LSDB is the network as a matrix of link costs. All routers hold the same copy.
+[Figure labels: 2 3 5 4 4 3 5 2 1 A B C D E F G]
+
+=== Slide 23 (ch8-dijkstra) ===
+Link state
+Notes
+Mark for review
+Dijkstra: grow the tree from the cheapest node
+
+Step 0: the root’s own links
+
+With the map in hand, A grows its own tree by Dijkstra’s algorithm. D(y) is the best cost to y found so far. Row 0 holds A’s links. The small letter is the router just before: 2 A means “cost 2, coming from A”.
+
+Step 1: choose, then try its links
+
+Choose the smallest cost outside the tree, ringed in row 0: B at 2. It joins. B opens new ways, so try each of its links: C becomes 2 + 5 = 7, and E becomes 2 + 4 = 6. The letter in both is B.
+
+Step 2: no improvement is fine
+
+The smallest is now D at 3. Through D, E would cost 3 + 5 = 8, worse than 6. The cell keeps 6 B.
+
+Steps 3 and 4: E, then C
+
+E joins at 6 and gives F a cost of 8. C joins at 7 and gives G a cost of 10.
+
+Step 5: a cost improves twice
+
+F joins at 8 and lowers G to 8 + 1 = 9. The letter changes with the cost, from C to F.
+
+Step 6: the tree is complete
+
+G joins. Order: A, B, D, E, C, F, G. With n routers there are about n steps, each searching up to n costs: n × n searches in all.
+
+Step through
+2
+3
+5
+4
+4
+3
+5
+2
+1
+A
+0
+B
+2
+C
+7
+D
+3
+E
+6
+F
+8
+G
+9
+Step	Added	B	C	D	E	F	G
+0	A	2A	∞	3A	∞	∞	∞
+1	B		7B	3A	6B	∞	∞
+2	D		7B		6B	∞	∞
+3	E		7B			8E	∞
+4	C					8E	10C
+5	F						9F
+6	G						
+G joins with cost 9. It has no neighbor left outside the tree.
+
+Remember
+Two moves, repeated: the cheapest node outside joins, then each of its links is tried.
+[Figure labels: 2 3 5 4 4 3 5 2 1 A 0 B 2 C 7 D 3 E 6 F 8 G 9]
+
+=== Slide 24 (ch8-dijkstra-why) ===
+Link state
+Notes
+Mark for review
+Why the smallest may join, and no other
+
+A router that joins is never looked at again. Its cell stays empty in every later row. How can A be sure that no cheaper way turns up later?
+
+Go back to the moment after step 4. Five routers are in the tree. Outside are F at 8 and G at 10.
+
+Take F. A cheaper way to it would first have to leave the tree to some other router, and the only other one outside is G, which costs 10 already. Links never cost less than zero, so going on from there cannot bring it below 8.
+
+Now suppose G joined instead. Press it. But F is still outside and closer, and the way through it costs 9. A would have kept 10 for good, and that is wrong.
+
+The smallest cost outside is final, because every other way begins with something at least as expensive.
+
+Let this one join:
+F, at 8
+G, at 10
+2
+3
+5
+4
+4
+3
+5
+2
+1
+A
+0
+B
+2
+C
+7
+D
+3
+E
+6
+F
+8
+G
+10
+A way to F from the tree	Cost
+Straight from E	6 + 2 = 8
+First out to G, then back	10 + 1 = 11
+
+8 is final. Every other way to F must first step outside, and the cheapest step costs 10 already.
+
+Remember
+Only the smallest cost outside the tree is safe. A larger one may still fall when a closer router joins.
+[Figure labels: 2 3 5 4 4 3 5 2 1 A 0 B 2 C 7 D 3 E 6 F 8 G 10]
+
+=== Slide 25 (ch8-predecessors) ===
+Link state
+Notes
+Mark for review
+Read the routes backwards
+
+The finished table gives a cost and a “from” letter for each router. The letter is the predecessor, the router just before it on the best path. Where is the next hop?
+
+Here is a busier network, with the last cost and letter of each router. Take F: 7 B. It comes from B, and B comes from A. Reading back gives A → B → F, so the next hop is B.
+
+Follow the letters back to the root. The last router before the root is the next hop. E is 6 D, and D comes from A, so its next hop is D. Many tables write a dash for a direct neighbor such as C.
+
+Sometimes two routers outside the tree tie for the smallest cost. Either may join first. The costs come out the same, so take them in alphabetical order.
+
+4
+5
+3
+2
+3
+4
+6
+4
+4
+3
+2
+5
+A
+0
+B
+4
+C
+5
+D
+3
+E
+6
+F
+7
+G
+8
+To	Cost, from	Path read back	Next hop
+B	4A	B ← A	B
+C	5A	C ← A	C
+D	3A	D ← A	D
+E	6D	E ← D ← A	D
+F	7B	F ← B ← A	B
+G	8B	G ← B ← A	B
+
+Remember
+The letter in the table is the previous router. Trace the letters back to the root to find the next hop.
+[Figure labels: 4 5 3 2 3 4 6 4 4 3 2 5 A 0 B 4 C 5 D 3 E 6 F 7 G 8]
+
+=== Slide 26 (ch8-check-dijkstra) ===
+Quick check 5 of 11, Link state
+Notes
+
+Dijkstra runs at S in the network below. A has joined at 3, then R at 4. Which line describes the table now, and the next step?
+
+3
+4
+2
+3
+5
+2
+4
+S
+R
+A
+B
+C
+A
+B is 8 from A, C is 5 from A, and C joins next
+B
+B is 7 from R, C is 5 from A, and C joins next
+C
+B is 7 from R, C is 5 from A, and B joins next
+D
+B is 3 from R, C is 2 from A, and C joins next
+
+Pick an answer to see the explanation.
+
+Show hint
+[Figure labels: 3 4 2 3 5 2 4 S R A B C]
+
+=== Slide 27 (ch8-dv-or-ls) ===
+Link state
+Notes
+Mark for review
+The same failure, heard two ways
+
+Break the link A – C again. With distance vector it took four rounds, and for a while packets went in a loop. With link state, A and C each flood a new packet: “this link is gone”. Every router corrects its map, runs Dijkstra once, and finds the final costs.
+
+Link state settles quickly because every router computes from the same facts, not from a neighbor’s conclusion. A faulty router also does less damage, since the others do their own calculation.
+
+It has a price. Each router stores the whole map and runs a longer calculation, and every change is flooded to everybody. Distance vector stores one line per destination, and talks only to its neighbors.
+
+Small network, simple routers: distance vector. Large network that must recover fast: link state.
+
+	Distance vector	Link state
+Sends	its cost to every destination	its own links only
+To	its neighbors	every router, by flooding
+Calculates with	Bellman-Ford, on claims	Dijkstra, on the full map
+After a failure	many rounds, loops possible	one flood, one calculation
+Stores	one line per destination	every link of the network
+Work	small, at each message	larger, at each change
+
+Remember
+Distance vector is light but slow to accept bad news. Link state recovers fast but floods, stores and computes more.
+
+=== Slide 28 (ch8-check-dv-ls) ===
+Quick check 6 of 11, Link state
+Notes
+
+A router in a network of 40 routers receives this message: “I am router K. My links: L, cost 4; M, cost 1.” It has never heard of K. Which algorithm is running, and what does the router do with the message?
+
+A
+Distance vector; it adds its link cost to 4 and 1
+B
+Distance vector; it drops the message, as K is no neighbor
+C
+Link state; it keeps the message, as K is no neighbor
+D
+Link state; it stores the message and sends it on
+
+Pick an answer to see the explanation.
+
+Show hint
+

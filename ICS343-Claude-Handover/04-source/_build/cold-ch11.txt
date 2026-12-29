@@ -1,0 +1,1390 @@
+=== Slide 1 (ch11-start) ===
+SWE 326, Chapter 11
+Logic coverage: testing each clause where it decides the outcome
+
+Every if in a program, every guard on a state machine transition and many requirements hold a logical expression. Each part of it can be wrong: a less-than where less-or-equal was meant, a missing negation, an and that should be an or.
+
+An expression with N parts can set them true or false in 2N ways, far too many to test once N grows. So the chapter asks one question: which few tests show that every part really does its job?
+
+It moves from the simplest criteria to three that test each part where it alone decides the result, then gives two hand methods for finding those places. The written exam asks for these methods, so each is done in full.
+
+Section	What you will be able to do
+Predicates and clauses	Find the clauses of any predicate
+Predicate and clause coverage	Give tests for PC, CC and CoC; show neither PC nor CC subsumes the other
+Active clauses	Say when a clause determines a predicate
+GACC, CACC and RACC	Decide which criteria a pair of rows meets; count the pairs
+Infeasibility and subsumption	Spot impossible rows; read the subsumption graph
+Determination by XOR	Derive and simplify pc line by line
+Row pairs	Write the truth table with pc columns and list every pair
+
+Remember
+Test each clause where it alone decides the predicate; find those places by XOR or by truth table.
+
+=== Slide 2 (ch11-where-logic) ===
+Predicates and clauses
+Notes
+Mark for review
+Logical expressions come from code, state machines and requirements
+Start
+Predicates and clauses
+Predicate and clause coverage
+Active clauses
+GACC, CACC and RACC
+Infeasibility and subsumption
+Determination by XOR
+Row pairs
+
+Wherever software makes a decision, a logical expression decides it. In code, the condition of an if statement decides whether o.m() or o.n() runs. Written with logic symbols (|| as ∨, && as ∧) it is the predicate under the code: an expression that is either true or false.
+
+The guard on a transition: pressing button2 moves to the next state, but only when the gear is in park.
+
+A precondition written in words: the stack is not full and the reference is not null. UML activity graphs and SQL queries are further sources. Remember the kinds of source, not these examples.
+
+In safety-critical software the US FAA requires these expressions to be covered by tests. Testing one means choosing some subset of its truth assignments (one choice of true or false for each part of the expression); this chapter is about choosing it well.
+
+In code
+if (((a > b) || C) && (x < y))
+    o.m();
+else
+    o.n();
+
+predicate
+((a > b) ∨ C) ∧ (x < y)
+
+In a state machine
+state
+next
+button2 = true
+(when gear = park)
+
+predicate
+gear = park ∧ button2 = true
+
+In a requirement
+
+pre: stack not full AND object reference parameter not null
+
+predicate
+¬stackFull() ∧ newObj ≠ null
+
+Remember
+Sources: program decisions, state machine guards, requirements, activity graph decisions, SQL queries.
+[Figure labels: state next button2 = true (when gear = park)]
+
+=== Slide 3 (ch11-predicate-clause) ===
+Predicates and clauses
+Notes
+Mark for review
+A predicate is built from clauses joined by logical operators
+
+Two words carry the chapter. A predicate is an expression that evaluates to a boolean value, true or false. Its parts are joined by the six logical operators in the first table; ¬ binds tightest, then ∧, then ∨.
+
+A clause is a predicate with no logical operators: the smallest piece that is true or false on its own. It can be a boolean variable, a comparison or a boolean function call.
+
+(a < b) ∨ f (z) ∧ D ∧ (m >= n*o)
+
+This predicate has four clauses, listed in the second table: a < b, f (z), D and m >= n*o.
+
+The * in n*o is arithmetic, so m >= n*o stays one clause. And != is one comparison, not a negation.
+
+Operator	Name
+¬	negation
+∧	and
+∨	or
+→	implication: false only when the left side is true and the right side false
+⊕	exclusive or: true when exactly one side is true
+↔	equivalence
+Clause	Kind
+a < b	relational expression
+f (z)	boolean-valued function
+D	boolean variable
+m >= n*o	relational expression
+
+Remember
+A clause is a predicate with no logical operators. Relational expressions and function calls are one clause each.
+
+=== Slide 4 (ch11-check-clauses) ===
+Quick check 1 of 7, Predicates and clauses
+Notes
+
+How many clauses does this predicate have?
+
+(isOpen ∨ (count >= limit * 2)) ∧ ¬valid (id) ∧ (s != t)
+
+A
+3
+B
+4
+C
+5
+D
+7
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 5 (ch11-practice-s1) ===
+Practice, Predicates and clauses
+Notes
+Mark for review
+Practice questions
+
+One question from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+W11-N1
+Which of these is a clause?
+Start these questions
+Open this section in Practice
+
+=== Slide 6 (ch11-pc) ===
+Predicate and clause coverage
+Notes
+Mark for review
+Predicate coverage: make each predicate true and false
+Start
+Predicates and clauses
+Predicate and clause coverage
+Active clauses
+GACC, CACC and RACC
+Infeasibility and subsumption
+Determination by XOR
+Row pairs
+
+This section tests one predicate, p, written above the table: ((a < b) ∨ D) ∧ (m >= n*o). Each row on the right is a test: its input values, then the clauses and p they produce.
+
+Predicate Coverage (PC): For each p in P (P is the set of predicates under test; here it holds only p), TR (the test requirements) contains two requirements: p evaluates to true, and p evaluates to false.
+
+Test 1 makes p true and test 2 makes it false, so {1, 2} meets PC. Press a requirement on the right to see which tests meet it.
+
+But tests 1 and 3 meet PC too, and a < b and D are true in both. PC never looks at the clauses.
+
+Requirement
+p is true
+p is false
+
+p = ((a < b) ∨ D) ∧ (m >= n*o)
+
+Test	a	b	m	n	o	a < b	D	m >= n*o	p
+1	5	10	1	1	1	T	T	T	T
+2	10	5	1	1	1	F	F	T	F
+3	5	10	1	2	2	T	T	F	F
+
+Test 1 makes p true.
+
+Remember
+PC: p true once and false once, two tests. On a program's branch predicates, PC is edge coverage.
+
+=== Slide 7 (ch11-cc) ===
+Predicate and clause coverage
+Notes
+Mark for review
+Clause coverage: make each clause true and false
+
+To reach the clauses, move the requirements down one level. C is the set of all clauses of the predicates in P; for our p it holds three:
+
+C = {a < b, D, m >= n*o}
+
+Clause Coverage (CC): For each c in C, TR contains two requirements: c evaluates to true, and c evaluates to false.
+
+On the example TR has six requirements: each clause true, and each false. Nothing ties the clauses together, so test 1 makes every clause true and test 2 makes every clause false. Press a requirement on the right to light the cell that meets it.
+
+Notice what CC ignores: the value of p. Here p happens to differ between the tests, but CC never asks for that.
+
+Requirement
+a < b true
+a < b false
+D true
+D false
+m >= n*o true
+m >= n*o false
+
+p = ((a < b) ∨ D) ∧ (m >= n*o)
+
+Test	a	b	m	n	o	a < b	D	m >= n*o	p
+1	5	10	1	1	1	T	T	T	T
+2	10	5	1	2	2	F	F	F	F
+
+a = 5, b = 10: 5 < 10 is true.
+
+Remember
+CC: each clause true once and false once. Gather the true values into one test and the false values into another.
+
+=== Slide 8 (ch11-pc-vs-cc) ===
+Predicate and clause coverage
+Notes
+Mark for review
+Neither predicate nor clause coverage subsumes the other
+
+It is tempting to think CC is stronger than PC, since it looks inside the predicate. To compare criteria we use subsumption: one criterion subsumes another when every test set that satisfies the first also satisfies the second.
+
+Take p = a ∨ b; its four possible tests are the rows on the right. Rows 2 and 3 make each clause true once and false once, so they satisfy CC, yet p is true in both: PC fails.
+
+Rows 2 and 4 make p true then false, so they satisfy PC, but b is never true: CC fails.
+
+One counterexample each way: neither criterion subsumes the other. Press rows to check both sets. Rows 1 and 4 satisfy both, which looks like a cure; the next section shows why it is not.
+
+Test set
+Row 1
+Row 2
+Row 3
+Row 4
+
+p = a ∨ b
+
+Row	a	b	p
+1	T	T	T
+2	T	F	T
+3	F	T	T
+4	F	F	F
+
+Test set {2, 3}
+
+Predicate coverage: not met
+
+✓ p is true (row 2)
+✗ p is false
+
+Clause coverage: met
+
+✓ a is true (row 2)
+✓ a is false (row 3)
+✓ b is true (row 3)
+✓ b is false (row 2)
+
+Press a row to put that test in the set or take it out. The set opens as {2, 3}.
+
+Remember
+p = a ∨ b: rows {2, 3} satisfy CC but not PC; rows {2, 4} satisfy PC but not CC.
+
+=== Slide 9 (ch11-coc) ===
+Predicate and clause coverage
+Notes
+Mark for review
+Combinatorial coverage: every combination, at a price
+
+The direct cure for the gaps in PC and CC is to try everything. Cp means the clauses of one predicate p.
+
+Combinatorial Coverage (CoC): For each p in P, TR has test requirements for the clauses in Cp to evaluate to each possible combination of truth values.
+
+That is every row of the truth table: row 1 has every clause true, and the rows count down as in binary. On our p, TR has 8 requirements, one per row.
+
+The two CC tests reach only rows 1 and 8.
+
+N clauses give 2N rows, 1024 for ten. CoC is impractical beyond 3 or 4 clauses. What we want is to test each clause independently, in about N tests.
+
+Show
+CoC: every row
+The two CC tests
+
+p = ((a < b) ∨ D) ∧ (m >= n*o)
+
+Row	a < b	D	m >= n*o	p
+1	T	T	T	T
+2	T	T	F	F
+3	T	F	T	T
+4	T	F	F	F
+5	F	T	T	T
+6	F	T	F	F
+7	F	F	T	F
+8	F	F	F	F
+
+Eight rows, eight requirements: one test for each.
+
+Remember
+CoC: all 2N rows of the truth table; impractical past 3 or 4 clauses.
+
+=== Slide 10 (ch11-check-pc-cc) ===
+Quick check 2 of 7, Predicate and clause coverage
+Notes
+
+p = a ∧ b, with rows 1 (TT), 2 (TF), 3 (FT) and 4 (FF). Which test set satisfies clause coverage but not predicate coverage?
+
+A
+Rows 1 and 4
+B
+Rows 1 and 2
+C
+Rows 2 and 3
+D
+Rows 2 and 4
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 11 (ch11-practice-s2) ===
+Practice, Predicate and clause coverage
+Notes
+Mark for review
+Practice questions
+
+3 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+W11-N2
+Let P be the predicates that decide a program's branches: the condition of every if and every loop. Predicate coverage on P is then the same as which…
+W11-N3
+A predicate has 5 independent clauses. How many tests does combinatorial coverage (CoC) require?
+W11-N4
+p = ((a > b) ∨ C) ∧ p (x). Two tests: (a = 5, b = 4, C = true, p (x) = true) and (a = 5, b = 4, C = true, p (x) = false). Which statement is true?
+Start these questions
+Open this section in Practice
+
+=== Slide 12 (ch11-values-matter) ===
+Active clauses
+Notes
+Mark for review
+Clause values do not always make a difference
+Start
+Predicates and clauses
+Predicate and clause coverage
+Active clauses
+GACC, CACC and RACC
+Infeasibility and subsumption
+Determination by XOR
+Row pairs
+
+CC has a weakness: the values it asks for do not always matter. Take CC test 1 again, where every clause is true:
+
+((5 < 10) ∨ true) ∧ (1 >= 1*1)
+
+The figure holds D and m >= n*o at these values and shows p for a < b true and for a < b false. p stays true either way, because D still holds up the or.
+
+So test 1 exercises a < b without testing it: if it were coded as a > b, p would not change and the fault would go unseen. Set D to false on the right and a < b takes charge: flipping it now flips p.
+
+To really test a clause, set the others so that it decides p. Such a clause is called active.
+
+p = ((a < b) ∨ D) ∧ (m >= n*o)
+
+Minor clauses
+D = true
+m >= n*o = true
+a < b = true
+(T ∨ T) ∧ T
+p = T
+row 1
+a < b = false
+(F ∨ T) ∧ T
+p = T
+row 5
+
+a < b makes no difference here. p is T either way, so these minor values cannot test a < b.
+
+The first clause coverage test has every clause true. Flip the minor clauses to find where a < b decides p.
+
+Remember
+A clause is really tested only when it is active: the other clauses are set so that it decides p.
+
+=== Slide 13 (ch11-determination) ===
+Active clauses
+Notes
+Mark for review
+A clause determines p when flipping it flips p
+
+To make "decides" precise, look at one clause at a time. The clause in focus is the major clause, ci; every other clause is a minor clause, cj. Each clause takes its turn as major.
+
+Determination: Given a major clause ci in predicate p, ci determines p if the minor clauses cj have values so that changing the truth value of ci changes the truth value of p.
+
+On the right, p = a ∨ (b ∧ c) with major clause a. With b false and c true, flipping a flips p: a determines p. Set b and c both true and a stops mattering.
+
+In A ∨ B, A determines p only when B is false. In A ∧ B, only when B is true. Determining is not equalling: in p = ¬a, a always determines p, yet the two always differ.
+
+p = a ∨ (b ∧ c)
+
+Minor clauses
+b = false
+c = true
+a = true
+T ∨ (F ∧ T)
+p = T
+row 3
+a = false
+F ∨ (F ∧ T)
+p = F
+row 7
+
+a determines p here. Flipping a flips p (rows 3 and 7).
+
+Major clause a. Set the minor clauses b and c; the two cards show p for a = true and a = false.
+
+Remember
+ci determines p when the minor clauses are set so that flipping ci flips p. A ∨ B: B false. A ∧ B: B true.
+
+=== Slide 14 (ch11-acc) ===
+Active clauses
+Notes
+Mark for review
+Active clause coverage: each clause true and false while it determines p
+
+Active Clause Coverage (ACC): For each p in P and each major clause ci in Cp, choose minor clauses cj, j ≠ i, so that ci determines p. TR has two requirements for each ci: ci evaluates to true and ci evaluates to false.
+
+Each clause takes a turn as major, and each gets two requirements, both with it active.
+
+On p = a ∨ b (right), a is active only when b is false, so clause a needs rows 2 and 4. Clause b needs rows 3 and 4.
+
+Four requirements, but row 4 serves two, so three tests satisfy ACC. In general n clauses need between n and 2n tests. ACC is close to MCDC (Modified Condition/Decision Coverage: each condition must be shown to change the decision on its own), which the US FAA requires for flight software. It hides one ambiguity, next.
+
+Requirement: the clause takes this value while it determines p
+a = T
+a = F
+b = T
+b = F
+
+p = a ∨ b
+
+Row	a	b	p
+1	T	T	T
+2	T	F	T
+3	F	T	T
+4	F	F	F
+
+Row 2: b is false, so a decides p.
+
+Remember
+ACC: for each clause, one test with it true and one with it false, both with it determining p. n to 2n tests.
+
+=== Slide 15 (ch11-ambiguity) ===
+Active clauses
+Notes
+Mark for review
+Must the minor clauses keep their values?
+
+ACC asks for minor values that let the major clause determine p, once with it true and once with it false. It does not say whether the minor clauses must keep the same values in those two tests.
+
+Take p = a ∨ (b ∧ c), major clause a. Row 3 (a = T, b = F, c = T) and row 8 (all false) both have a active, and p differs: true, then false. But c changed between them.
+
+The comparator on the right runs four checks on any pair. This one passes three and fails "minor clauses equal". Three answers to the question give three criteria, GACC, CACC and RACC, each defined on the next slides.
+
+p = a ∨ (b ∧ c), major clause a
+
+Pair: 
+row 1 (T T T)
+row 2 (T T F)
+row 3 (T F T)
+row 4 (T F F)
+row 5 (F T T)
+row 6 (F T F)
+row 7 (F F T)
+row 8 (F F F)
+with 
+row 1 (T T T)
+row 2 (T T F)
+row 3 (T F T)
+row 4 (T F F)
+row 5 (F T T)
+row 6 (F T F)
+row 7 (F F T)
+row 8 (F F F)
+	a	b	c	p
+1	T	T	T	T
+2	T	T	F	T
+3	T	F	T	T
+4	T	F	F	T
+5	F	T	T	T
+6	F	T	F	F
+7	F	F	T	F
+8	F	F	F	F
+✓
+a differs: T in row 3, F in row 8.
+✓
+a determines p in both rows (pa = ¬b ∨ ¬c).
+✓
+p differs: T in row 3, F in row 8.
+✗
+The minor clause c differs.
+
+GACCCACCRACC
+Rows 3 and 8 satisfy GACC and CACC for a, not RACC.
+
+a = true, b = false, c = true (row 3) against a = false, b = false, c = false (row 8). Choose other rows to compare.
+
+Remember
+The ambiguity: may the minor clauses change between the two tests of a clause?
+
+=== Slide 16 (ch11-check-determines) ===
+Quick check 3 of 7, Active clauses
+Notes
+
+p = a ∧ (b ∨ c). In which test does clause b determine p?
+
+A
+a = T, b = T, c = T
+B
+a = F, b = T, c = F
+C
+a = T, b = F, c = T
+D
+a = T, b = T, c = F
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 17 (ch11-practice-s3) ===
+Practice, Active clauses
+Notes
+Mark for review
+Practice questions
+
+3 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+W11-N5
+Given a major clause c i in predicate p, when does c i determine p?
+W11-N6
+p = a ∨ b, with tests written as the values of a and b (TF means a true, b false). Which is the smallest test set that satisfies active clause…
+W11-N17
+Which question about active clause coverage leads to the three criteria GACC, CACC and RACC?
+Start these questions
+Open this section in Practice
+
+=== Slide 18 (ch11-gacc) ===
+GACC, CACC and RACC
+Notes
+Mark for review
+GACC: the minor clauses may change
+Start
+Predicates and clauses
+Predicate and clause coverage
+Active clauses
+GACC, CACC and RACC
+Infeasibility and subsumption
+Determination by XOR
+Row pairs
+
+The first answer: the minor clauses may change.
+
+General Active Clause Coverage (GACC): For each p in P and each major clause ci in Cp, choose minor clauses cj, j ≠ i, so that ci determines p. TR has two requirements for each ci: ci evaluates to true and ci evaluates to false. The values chosen for the minor clauses cj do not need to be the same when ci is true as when ci is false.
+
+From here on the running example is p = a ∧ (b ∨ c). Press a = T on the right: the rows where a is true and determines p light up, rows 1, 2, 3.
+
+Press a = F: rows 5, 6, 7. GACC for a takes any one of each, for example (1, 7), even though b changes between them.
+
+Requirement: the clause takes this value while it determines p
+a = T
+a = F
+b = T
+b = F
+c = T
+c = F
+
+p = a ∧ (b ∨ c)
+
+Row	a	b	c	p
+1	T	T	T	T
+2	T	T	F	T
+3	T	F	T	T
+4	T	F	F	F
+5	F	T	T	F
+6	F	T	F	F
+7	F	F	T	F
+8	F	F	F	F
+
+a is true and b ∨ c is true: rows 1, 2, 3.
+
+Remember
+GACC: each clause active once true and once false; the minor clauses may differ between the two tests.
+
+=== Slide 19 (ch11-gacc-no-pc) ===
+GACC, CACC and RACC
+Notes
+Mark for review
+GACC does not subsume predicate coverage
+
+GACC's freedom has a cost. Take the equivalence p = a ↔ b, true when its two sides are equal. Flip either clause and p flips, whatever the other one is: each clause determines p in every row.
+
+So the two tests TT (both true) and FF (both false) serve clause a, and they serve clause b as well. Together they meet every GACC requirement.
+
+Yet p is true in both tests, as the comparator on the right shows. GACC does not subsume predicate coverage.
+
+p = a ↔ b, major clause a
+
+Pair: 
+row 1 (T T)
+row 2 (T F)
+row 3 (F T)
+row 4 (F F)
+with 
+row 1 (T T)
+row 2 (T F)
+row 3 (F T)
+row 4 (F F)
+	a	b	p
+1	T	T	T
+2	T	F	F
+3	F	T	F
+4	F	F	T
+✓
+a differs: T in row 1, F in row 4.
+✓
+a determines p in both rows (pa = true).
+✗
+p is T in both rows.
+✗
+The minor clause b differs.
+
+GACCCACCRACC
+Rows 1 and 4 satisfy GACC for a, not CACC or RACC.
+
+TT and FF: a flips and decides p in both, but p is true in both, so the pair meets GACC only.
+
+Remember
+On a ↔ b, {TT, FF} meets GACC but p is never false: GACC does not subsume PC.
+
+=== Slide 20 (ch11-cacc) ===
+GACC, CACC and RACC
+Notes
+Mark for review
+CACC: the predicate must come out true once and false once
+
+The second answer: the minor clauses may change, but p must change too. CACC is GACC with its last sentence replaced by this one:
+
+Correlated Active Clause Coverage (CACC): The values chosen for the minor clauses cj must cause p to be true for one value of the major clause ci and false for the other, that is, p(ci = true) ≠ p(ci = false).
+
+Since p must differ, CACC subsumes PC. On a ↔ b it needs a third test: TT, TF and FT.
+
+On a ∧ (b ∨ c), the figure lights the rows where a determines p. Rows 1, 2, 3 have p = T and rows 5, 6, 7 have p = F, so every one of the nine pairs across meets CACC for a.
+
+p = a ∧ (b ∨ c)
+
+Major clause
+a
+b
+c
+	a	b	c	p	pa
+1	T	T	T	T	T
+2	T	T	F	T	T
+3	T	F	T	T	T
+4	T	F	F	F	
+5	F	T	T	F	T
+6	F	T	F	F	T
+7	F	F	T	F	T
+8	F	F	F	F	
+
+a determines p in rows 1, 2, 3, 5, 6 and 7: pa = b ∨ c.
+
+The pa column marks the rows where a determines p. Choose b or c to see theirs.
+
+Remember
+CACC: p must differ between the two tests. a ∧ (b ∨ c), clause a: rows 1, 2, 3 against 5, 6, 7, nine pairs.
+
+=== Slide 21 (ch11-racc) ===
+GACC, CACC and RACC
+Notes
+Mark for review
+RACC: only the major clause may change
+
+The third answer: the minor clauses must stay the same. RACC is GACC with its last sentence replaced by this one:
+
+Restricted Active Clause Coverage (RACC): The values chosen for the minor clauses cj must be the same when ci is true as when ci is false, that is, cj(ci = true) = cj(ci = false) for all cj.
+
+On a ∧ (b ∨ c), clause a, only three of the nine CACC pairs keep b and c fixed:
+
+(1, 5)   (2, 6)   (3, 7)
+
+The comparator on the right checks (2, 6). With the minors fixed, flipping an active a flips p anyway, so RACC subsumes CACC. Yet nothing logical forces the restriction, and it often makes requirements infeasible.
+
+p = a ∧ (b ∨ c), major clause a
+
+Pair: 
+row 1 (T T T)
+row 2 (T T F)
+row 3 (T F T)
+row 4 (T F F)
+row 5 (F T T)
+row 6 (F T F)
+row 7 (F F T)
+row 8 (F F F)
+with 
+row 1 (T T T)
+row 2 (T T F)
+row 3 (T F T)
+row 4 (T F F)
+row 5 (F T T)
+row 6 (F T F)
+row 7 (F F T)
+row 8 (F F F)
+	a	b	c	p
+1	T	T	T	T
+2	T	T	F	T
+3	T	F	T	T
+4	T	F	F	F
+5	F	T	T	F
+6	F	T	F	F
+7	F	F	T	F
+8	F	F	F	F
+✓
+a differs: T in row 2, F in row 6.
+✓
+a determines p in both rows (pa = b ∨ c).
+✓
+p differs: T in row 2, F in row 6.
+✓
+The minor clauses are the same in both rows.
+
+GACCCACCRACC
+Rows 2 and 6 satisfy all three for a.
+
+Matching rows differ only in a. Choose row 7 instead of row 6 to see a pair that is CACC but not RACC.
+
+Remember
+RACC: minor clauses identical. a ∧ (b ∨ c), clause a: (1, 5), (2, 6), (3, 7).
+
+=== Slide 22 (ch11-pair-matrix) ===
+GACC, CACC and RACC
+Notes
+Mark for review
+Every pair at once: what each criterion keeps
+
+The matrix on the right lists every candidate pair for clause a: rows with a true down the side, rows with a false across the top. Hatched lines are rows where a does not determine p.
+
+Switch between GACC, CACC and RACC and watch which cells stay. On a ∧ (b ∨ c), GACC and CACC keep the same nine cells, since p already differs in every active pair. RACC keeps three.
+
+The second predicate, a ↔ (b ∧ c), is our own, chosen to pull the three apart. Clause a determines p in every row, so GACC keeps all 4 × 4 cells; CACC drops the six where p is the same in both rows; RACC keeps the four matching pairs.
+
+p = a ∧ (b ∨ c), major clause a
+
+Criterion
+GACC
+CACC
+RACC
+Predicate
+a ∧ (b ∨ c)
+a ↔ (b ∧ c)
+a = T, rows
+a = F, columns	5
+TT p=F
+	6
+TF p=F
+	7
+FT p=F
+	8
+FF p=F
+
+1
+TT p=T
+	(1, 5)	(1, 6)	(1, 7)	
+2
+TF p=T
+	(2, 5)	(2, 6)	(2, 7)	
+3
+FT p=T
+	(3, 5)	(3, 6)	(3, 7)	
+4
+FF p=F
+				
+
+GACC: 9 pairs. GACC pairs any row where a is true and determines p with any row where a is false and determines p. Hatched rows and columns: a does not determine p there.
+
+The first predicate is the running example; the second is our own, chosen to separate GACC, CACC and RACC.
+
+Remember
+Clause a: a ∧ (b ∨ c) has 9, 9, 3 pairs (GACC, CACC, RACC); a ↔ (b ∧ c) has 16, 10, 4.
+
+=== Slide 23 (ch11-valve) ===
+GACC, CACC and RACC
+Notes
+Mark for review
+When RACC is infeasible but CACC is not
+
+Clauses that depend
+
+CACC and RACC part ways when clauses depend on each other, as program variables often do. Picture a valve: it is open in Operational mode and closed in every other mode, and the system is never in Operational and Standby at once.
+
+Three clauses
+
+Name three clauses: a, the valve is closed; b, the mode is Operational; c, the mode is Standby. An action is allowed when p = a ∧ (b ∨ c), the running example.
+
+Rows the rules strike
+
+The rules strike every row where a equals b, and every row with b and c both true. Only rows 3, 4 and 6 survive (right).
+
+RACC is infeasible
+
+CACC for a still has (3, 6). Each RACC pair, (1, 5), (2, 6) or (3, 7), holds a struck row: RACC is infeasible for a; CACC is not.
+
+Step through
+
+p = a ∧ (b ∨ c)
+
+Major clause
+a
+b
+c
+	a	b	c	p	pa
+1	T	T	T	T	T
+2	T	T	F	T	T
+3	T	F	T	T	T
+4	T	F	F	F	
+5	F	T	T	F	T
+6	F	T	F	F	T
+7	F	F	T	F	T
+8	F	F	F	F	
+
+a determines p in rows 1, 2, 3, 5, 6 and 7: pa = b ∨ c.
+
+Struck rows break a constraint. Of the rows where a determines p, only 3 (a true) and 6 (a false) can happen.
+
+Remember
+Valve: only rows 3, 4, 6 are possible; CACC for a uses (3, 6), RACC for a is infeasible.
+
+=== Slide 24 (ch11-check-flavors) ===
+Quick check 4 of 7, GACC, CACC and RACC
+Notes
+
+p = a ∧ (b ∨ c), major clause a. Rows 1 (a = T, b = T, c = T) and 7 (a = F, b = F, c = T). Which criteria does the pair (1, 7) satisfy for a?
+
+A
+GACC, CACC and RACC
+B
+GACC and CACC, but not RACC
+C
+GACC only
+D
+None: a is not active in row 7
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 25 (ch11-practice-s4) ===
+Practice, GACC, CACC and RACC
+Notes
+Mark for review
+Practice questions
+
+4 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+W11-N7
+Which criterion requires the minor clauses to cause p to be true for one value of the major clause and false for the other?
+W11-N8
+p = a ∧ (b ∨ c), with this truth table. For major clause a, how many pairs of rows satisfy RACC? Row a b c p 1 T T T T 2 T T F T 3 T F T T 4 T F F F…
+W11-N9
+p = a ↔ (b ∧ c), major clause a. Row 1 is (a, b, c) = (T, T, T) and row 6 is (F, T, F). Which criteria does the pair (1, 6) satisfy for a?
+W11-N10
+p = a ∧ (b ∨ c) under two constraints, ¬a ↔ b and ¬(b ∧ c), which strike every row but 3, 4 and 6: Row a b c p 1 T T T T 2 T T F T 3 T F T T 4 T F F…
+Start these questions
+Open this section in Practice
+
+=== Slide 26 (ch11-infeasible) ===
+Infeasibility and subsumption
+Notes
+Mark for review
+Some requirements cannot be met at all
+Start
+Predicates and clauses
+Predicate and clause coverage
+Active clauses
+GACC, CACC and RACC
+Infeasibility and subsumption
+Determination by XOR
+Row pairs
+
+A test requirement is infeasible when no input can satisfy it. In logic this is common, because one clause can force another, as in the predicate on the right:
+
+(a > b ∧ b > c) ∨ c > a
+
+Row 1, all clauses true, would need a > b > c > a: impossible, so it is struck.
+
+In the Java loop condition below, once i < n is false the && is settled, so a[i] != 0 cannot decide:
+
+while (i < n && a[i] != 0)
+
+Recognise such requirements and set them aside: no method finds them all. Better, fall back: if RACC is infeasible for a clause but CACC is not, use the CACC pair.
+
+p = ((a > b) ∧ (b > c)) ∨ (c > a)
+
+Major clause
+a > b
+b > c
+c > a
+	a > b	b > c	c > a	p
+1	T	T	T	T
+2	T	T	F	T
+3	T	F	T	T
+4	T	F	F	F
+5	F	T	T	T
+6	F	T	F	F
+7	F	F	T	T
+8	F	F	F	F
+
+Row 1 would need a > b > c > a, which no numbers allow.
+
+Row 1 is struck as infeasible. Choose a clause to see where it determines p.
+
+Remember
+Infeasible: no input meets the requirement. Recognise it and set it aside, or fall back to the subsumed criterion.
+
+=== Slide 27 (ch11-subsumption) ===
+Infeasibility and subsumption
+Notes
+Mark for review
+How the logic criteria subsume one another
+
+An arrow from one criterion to another means the first subsumes the second. CACC opens lit with everything it subsumes; click any box to light its own.
+
+CoC runs every row, so it subsumes all the others. Down the chain RACC, CACC, GACC, CC, each criterion is the next one plus a condition.
+
+Only CACC and the criteria above it reach PC: GACC does not (a ↔ b with TT and FF). CC and PC have no arrow between them (a ∨ b).
+
+The graph assumes infeasible requirements are handled best effort: meet the ones that can be met and set the others aside.
+
+CoC
+RACC
+CACC
+GACC
+CC
+PC
+
+A test set that satisfies CACC also satisfies GACC, PC and CC.
+
+CoC: Combinatorial Coverage
+RACC: Restricted Active Clause Coverage
+CACC: Correlated Active Clause Coverage
+GACC: General Active Clause Coverage
+CC: Clause Coverage
+PC: Predicate Coverage
+
+Remember
+CoC, then RACC, CACC, GACC, CC in a chain, and CACC also subsumes PC. GACC does not subsume PC; CC and PC are unrelated.
+[Figure labels: CoC RACC CACC GACC CC PC]
+
+=== Slide 28 (ch11-check-subsume) ===
+Quick check 5 of 7, Infeasibility and subsumption
+Notes
+
+Which statement is true?
+
+A
+Every test set that satisfies GACC also satisfies PC
+B
+Every test set that satisfies CACC also satisfies CC
+C
+Every test set that satisfies CC also satisfies PC
+D
+Every test set that satisfies RACC also satisfies CoC
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 29 (ch11-practice-s5) ===
+Practice, Infeasibility and subsumption
+Notes
+Mark for review
+Practice questions
+
+3 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+W11-N11
+Which of these criteria subsumes predicate coverage?
+W11-N12
+p = (a > b ∧ b > c) ∨ c > a, with this truth table: Row a > b b > c c > a p 1 T T T T 2 T T F T 3 T F T T 4 T F F F 5 F T T T 6 F T F F 7 F F T T 8 F…
+W11-N18
+A Java loop has this condition: while (i < n && a[i]!= 0) A test requirement asks for a[i]!= 0 to determine the predicate while i < n is false. Why…
+Start these questions
+Open this section in Practice
+
+=== Slide 30 (ch11-pc-formula) ===
+Determination by XOR
+Notes
+Mark for review
+Turning determination into a formula
+Start
+Predicates and clauses
+Predicate and clause coverage
+Active clauses
+GACC, CACC and RACC
+Infeasibility and subsumption
+Determination by XOR
+Row pairs
+
+Two copies of the predicate
+
+Bigger predicates need a method. Determination says c = true and c = false must give different values of p. So build two copies of p (c must appear once in it): pc=true, which is p with every c replaced by true, and pc=false, with every c replaced by false.
+
+Their exclusive or
+
+Both copies hold only the minor clauses. They differ exactly when their exclusive or (⊕: one side true, not both) is true:
+
+pc = pc=true ⊕ pc=false
+
+pc is true exactly where c determines p.
+
+A first example
+
+On p = a ∨ b, a determines p when b is false:
+
+pa = (true ∨ b) ⊕ (false ∨ b) = true ⊕ b = ¬b
+
+Step through
+x	y	x ⊕ y
+F	F	F
+F	T	T
+T	F	T
+T	T	F
+false ⊕ x = x   true ⊕ x = ¬x
+x ⊕ x = false   x ⊕ ¬x = true
+x ⊕ y = (x ∧ ¬y) ∨ (¬x ∧ y)
+true ∧ x = x   false ∧ x = false
+true ∨ x = true   false ∨ x = x
+¬(x ∧ y) = ¬x ∨ ¬y   ¬(x ∨ y) = ¬x ∧ ¬y
+Exclusive or: x or y is true, but not both. The XOR identities (bold) and the and, or and De Morgan laws do almost every simplification in this section.
+
+Remember
+pc = pc=true ⊕ pc=false: true exactly where c determines p. Learn the ⊕ identities on the right.
+
+=== Slide 31 (ch11-xor-examples) ===
+Determination by XOR
+Notes
+Mark for review
+First derivations: or, and, and an equivalence
+
+Every derivation makes three moves. Write the two copies of p, with c replaced by true and by false. Simplify each copy with the identities for true and false. Then simplify the exclusive or.
+
+a ∨ b:  pa = ¬b
+a ∧ b:  pa = b
+a ∨ (b ∧ c):  pa = ¬b ∨ ¬c
+a ↔ b:  pa = true
+
+Choose an example on the right and step through it.
+
+Each result reads as a rule. In a ∧ b, a decides p when b is true. The last result, true, means a decides p for every value of b, which is why GACC could serve clause a with TT and FF.
+
+Predicate
+p = a ∨ b, clause a
+p = a ∧ b, clause a
+p = a ∨ (b ∧ c), clause a
+p = a ↔ b, clause a
+
+p = a ∨ b
+
+pa = pa=true ⊕ pa=false
+
+= (true ∨ b) ⊕ (false ∨ b)
+replace a by true, then by false
+= true ⊕ b
+true ∨ x = true; false ∨ x = x
+= ¬b
+true ⊕ x = ¬x
+Step 3 of 3
+Back
+Next
+
+a determines p exactly when ¬b is true: rows 2 and 4.
+
+Back and Next walk the derivation one line at a time; the law used on each line is named beside it.
+
+Remember
+a ∨ b: pa = ¬b. a ∧ b: pa = b. a ∨ (b ∧ c): pa = ¬b ∨ ¬c. a ↔ b: pa = true.
+
+=== Slide 32 (ch11-xor-subtle) ===
+Determination by XOR
+Notes
+Mark for review
+A more subtle example: a clause that never matters
+
+p = (a ∧ b) ∨ (a ∧ ¬b)
+
+This predicate seems to use two clauses. For a: replacing a by true leaves b ∨ ¬b, which is true; replacing it by false leaves false. So pa = true ⊕ false = true: a determines p in every test.
+
+For b (on the right), both copies simplify to a, and a ⊕ a = false. b never determines p. Flipping it never changes p; the predicate is really just p = a.
+
+When pc = false, every active clause requirement for c is infeasible. A clause that cannot affect its predicate is redundant, a strong sign of a fault: perhaps a different clause was meant.
+
+p = (a ∧ b) ∨ (a ∧ ¬b)
+
+Clause
+a
+b
+
+pb = pb=true ⊕ pb=false
+
+= ((a ∧ true) ∨ (a ∧ ¬true)) ⊕ ((a ∧ false) ∨ (a ∧ ¬false))
+replace b by true, then by false
+= (a ∨ false) ⊕ (false ∨ a)
+true ∧ x = x; ¬true = false; false ∧ x = false; ¬false = true
+= a ⊕ a
+false ∨ x = x
+= false
+x ⊕ x = false
+Step 4 of 4
+Back
+Next
+
+pb is false: b never determines p.
+
+Opens on pb; choose a for pa.
+
+Remember
+pc = false: c never determines p. It is redundant, ACC for it is infeasible, and the predicate is likely wrong.
+
+=== Slide 33 (ch11-xor-extra) ===
+Determination by XOR
+Notes
+Mark for review
+An extra subtle example: a ∧ (b ∨ c)
+
+Clause a
+
+p = a ∧ (b ∨ c)
+
+For a, the copies are b ∨ c and false, so pa = b ∨ c. That allows three settings of b and c, not one, and this freedom is exactly where CACC and RACC part ways.
+
+Clause b: the copies
+
+For b, b = true makes b ∨ c true, so the first copy is a; b = false leaves c, so the second is a ∧ c. That leaves a ⊕ (a ∧ c), where no identity for true or false applies.
+
+Expand the exclusive or
+
+Write ⊕ with and, or and not, here with x = a and y = a ∧ c:
+
+x ⊕ y = (x ∧ ¬y) ∨ (¬x ∧ y)
+a ⊕ (a ∧ c) = (a ∧ ¬(a ∧ c)) ∨ (¬a ∧ a ∧ c)
+
+Simplify, one law per line
+
+Two laws do the rest. A clause and its negation are never both true: x ∧ ¬x = false. De Morgan's law moves a not inside a bracket and swaps and with or: ¬(x ∧ y) = ¬x ∨ ¬y.
+
+¬a ∧ a ∧ c = false, so drop it: a ∧ ¬(a ∧ c)
+De Morgan: a ∧ (¬a ∨ ¬c)
+Distribute the and: (a ∧ ¬a) ∨ (a ∧ ¬c)
+a ∧ ¬a = false, so drop it: a ∧ ¬c
+
+The result
+
+So pb = a ∧ ¬c: b decides p when a is true and c is false. The same steps for c give pc = a ∧ ¬b. Step through the derivation on the right to check each line.
+
+Step through
+
+p = a ∧ (b ∨ c)
+
+Clause
+a
+b
+c
+
+pb = pb=true ⊕ pb=false
+
+= (a ∧ (true ∨ c)) ⊕ (a ∧ (false ∨ c))
+replace b by true, then by false
+= (a ∧ true) ⊕ (a ∧ c)
+true ∨ x = true; false ∨ x = x
+= a ⊕ (a ∧ c)
+true ∧ x = x
+= (a ∧ ¬(a ∧ c)) ∨ (¬a ∧ (a ∧ c))
+x ⊕ y = (x ∧ ¬y) ∨ (¬x ∧ y)
+= a ∧ (¬a ∨ ¬c)
+De Morgan: ¬(x ∧ y) = ¬x ∨ ¬y; x ∧ ¬x = false; false ∨ x = x
+= a ∧ ¬c
+x ∧ (¬x ∨ y) = x ∧ y
+Step 6 of 6
+Back
+Next
+
+b determines p exactly when a ∧ ¬c is true: rows 2 and 4.
+
+Opens on pb, the derivation that needs the expansion of ⊕. Choose a or c for the others.
+
+Remember
+a ∧ (b ∨ c): pa = b ∨ c, pb = a ∧ ¬c, pc = a ∧ ¬b. Stuck on x ⊕ y? Expand it, then De Morgan and x ∧ ¬x = false.
+
+=== Slide 34 (ch11-check-pc) ===
+Quick check 6 of 7, Determination by XOR
+Notes
+
+p = a ∨ (b ∧ c). Which expression is pb?
+
+A
+c
+B
+¬a ∨ c
+C
+a ∧ c
+D
+¬a ∧ c
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 35 (ch11-practice-s6) ===
+Practice, Determination by XOR
+Notes
+Mark for review
+Practice questions
+
+3 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+W11-N13
+For a clause c of predicate p, the simplified p c is the constant false. What does that mean?
+W11-N14
+p = a ∧ b. What is p a?
+W11-N15
+p = a ↔ b. What is p a?
+Start these questions
+Open this section in Practice
+
+=== Slide 36 (ch11-tabular) ===
+Row pairs
+Notes
+Mark for review
+The tabular shortcut: read determination off the truth table
+Start
+Predicates and clauses
+Predicate and clause coverage
+Active clauses
+GACC, CACC and RACC
+Infeasibility and subsumption
+Determination by XOR
+Row pairs
+
+Pair the rows
+
+The truth table offers a shortcut to pc. For a major clause, pair each row with the row that has the same minor values and the opposite major value. If p differs between the two, the major clause determines p in both rows.
+
+Clause a
+
+On a ∧ (b ∨ c), clause a, the pairs are:
+
+(1, 5)   (2, 6)   (3, 7)   (4, 8)
+
+p differs in the first three, not in (4, 8).
+
+It matches the formula
+
+So a determines p in rows 1, 2, 3, 5, 6, 7, which matches pa = b ∨ c. For b only (2, 4) changes p; for c only (3, 4). Choose a clause on the right to see its pc column.
+
+Step through
+
+p = a ∧ (b ∨ c)
+
+Major clause
+a
+b
+c
+	a	b	c	p	pa
+1	T	T	T	T	T
+2	T	T	F	T	T
+3	T	F	T	T	T
+4	T	F	F	F	
+5	F	T	T	F	T
+6	F	T	F	F	T
+7	F	F	T	F	T
+8	F	F	F	F	
+
+a determines p in rows 1, 2, 3, 5, 6 and 7: pa = b ∨ c.
+
+Choose a major clause; its pc column is T in the rows where it determines p.
+
+Remember
+Pair rows with equal minor clauses and a different major clause; where p differs, the major clause determines p.
+
+=== Slide 37 (ch11-whole-procedure) ===
+Row pairs
+Notes
+Mark for review
+The whole written procedure, done once
+
+A typical written question gives a predicate and asks for its clauses, pc for each clause, the truth table and the pairs. The right side answers it in full for p = a ∧ (b ∨ c), one step at a time.
+
+List the clauses.
+For each clause c, simplify pc=true ⊕ pc=false (expand ⊕, then De Morgan and x ∧ ¬x = false, as on the extra subtle example).
+Write the truth table, row 1 all true, with a pc column per clause: T where pc is true.
+GACC for c: pair every row with c true and pc T with every row with c false and pc T.
+CACC: keep the pairs where p differs. RACC: keep the pairs whose minor clauses match.
+
+Write a pair as row numbers, the row with c true first, like (2, 4). An empty list means the requirement is infeasible.
+
+Step through it
+Play it
+
+1. Clauses: a, b, c.
+
+2. pc: pa = (true ∧ (b ∨ c)) ⊕ (false ∧ (b ∨ c)) = b ∨ c. pb = a ⊕ (a ∧ c) = (a ∧ ¬(a ∧ c)) ∨ (¬a ∧ a ∧ c) = a ∧ (¬a ∨ ¬c) = a ∧ ¬c. pc = a ⊕ (a ∧ b) = a ∧ ¬b by the same steps.
+
+	a	b	c	p	pa	pb	pc
+1	T	T	T	T	T		
+2	T	T	F	T	T	T	
+3	T	F	T	T	T		T
+4	T	F	F	F		T	T
+5	F	T	T	F	T		
+6	F	T	F	F	T		
+7	F	F	T	F	T		
+8	F	F	F	F			
+
+GACC. a: {1, 2, 3} × {5, 6, 7}, nine pairs. b: (2, 4). c: (3, 4).
+
+CACC. Same as GACC for every clause: in each pair p goes from T to F.
+
+RACC. a: (1, 5), (2, 6), (3, 7). b: (2, 4). c: (3, 4).
+
+Only the pairs whose minor clauses match survive; b and c have one pair each, which already matches.
+
+Remember
+Clauses, pc, truth table with pc columns, GACC (cross product), CACC (p differs), RACC (minors equal).
+
+=== Slide 38 (ch11-check-pairs) ===
+Quick check 7 of 7, Row pairs
+Notes
+
+p = a ∧ (b ∨ c), major clause b. Which pairs of rows satisfy CACC?
+
+Row	a	b	c	p
+1	T	T	T	T
+2	T	T	F	T
+3	T	F	T	T
+4	T	F	F	F
+5	F	T	T	F
+6	F	T	F	F
+7	F	F	T	F
+8	F	F	F	F
+A
+(2, 4) only
+B
+(1, 3), (2, 4), (5, 7) and (6, 8)
+C
+(2, 4) and (6, 8)
+D
+(1, 3) and (2, 4)
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 39 (ch11-practice-s7) ===
+Practice, Row pairs
+Notes
+Mark for review
+Practice questions
+
+One question from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+W11-N16
+p = a ∧ (b ∨ c), with this truth table: Row a b c p 1 T T T T 2 T T F T 3 T F T T 4 T F F F 5 F T T F 6 F T F F 7 F F T F 8 F F F F In the tabular…
+Start these questions
+Open this section in Practice
+
+=== Slide 40 (ch11-finish) ===
+End of Chapter 11
+You haven't tried the checks yet.
+0/7
+0 of 7 right first try
+Answer the quick checks to see what to review.
+Start the checks
+Practice Chapter 11
+Start this chapter again
+That was the last chapter
+Mix the book questions from every chapter, or pick a chapter to go back to.
+Practice every chapter
+All chapters
+Key points
+A predicate is an expression that evaluates to a boolean value; a clause is a predicate with no logical operators.
+PC: each predicate true and false. CC: each clause true and false. Neither subsumes the other (p = a ∨ b: {2, 3} meets CC only, {2, 4} meets PC only). CoC: every row, 2N tests.
+The major clause ci determines p when the minor clauses are set so that flipping ci flips p. ACC: for each clause, two tests with it active, one true and one false.
+GACC: minor clauses may differ (does not subsume PC: a ↔ b with {TT, FF}). CACC: p must differ between the two tests. RACC: minor clauses identical.
+a ∧ (b ∨ c), clause a: GACC 9 pairs, CACC 9, RACC 3 ((1, 5), (2, 6), (3, 7)).
+Subsumption: CoC, then RACC, CACC, GACC, CC in a chain; CACC also subsumes PC. Infeasible requirements are recognised and set aside (best effort).
+pc = pc=true ⊕ pc=false; c determines p exactly where pc is true. pc = false means c is redundant.
+Procedure: clauses, pc per clause, truth table with pc columns, then GACC pairs (c true and false, pc true in both), CACC (p differs), RACC (minors equal).
+Read: Introduction to Software Testing, 2nd edition: section 8.1 (without 8.1.3)
+[Figure labels: 0/7]

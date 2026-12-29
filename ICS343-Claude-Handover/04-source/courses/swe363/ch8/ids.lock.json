@@ -1,0 +1,402 @@
+{
+ "chapter": "ch8",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 363 · Chapter 8|Authentication and a full MERN app|",
+   "s": 0,
+   "t": "SWE 363 · Chapter 8",
+   "h": "Authentication and a full MERN app",
+   "q": ""
+  },
+  {
+   "id": "mern",
+   "fp": "0|The map|One app, four layers|",
+   "s": 0,
+   "t": "The map",
+   "h": "One app, four layers",
+   "q": ""
+  },
+  {
+   "id": "third-party-api",
+   "fp": "1|A server calls an API|A server can be a client too|",
+   "s": 1,
+   "t": "A server calls an API",
+   "h": "A server can be a client too",
+   "q": ""
+  },
+  {
+   "id": "weather-route",
+   "fp": "1|A server calls an API|The weather route, step by step|",
+   "s": 1,
+   "t": "A server calls an API",
+   "h": "The weather route, step by step",
+   "q": ""
+  },
+  {
+   "id": "weather-fails",
+   "fp": "1|A server calls an API|When the weather API misbehaves|",
+   "s": 1,
+   "t": "A server calls an API",
+   "h": "When the weather API misbehaves",
+   "q": ""
+  },
+  {
+   "id": "check-weather",
+   "fp": "1|Check · The weather route|Celsius, please|The weather page should show Celsius instead of Fahrenheit. Which change to the route does that?",
+   "s": 1,
+   "t": "Check · The weather route",
+   "h": "Celsius, please",
+   "q": "The weather page should show Celsius instead of Fahrenheit. Which change to the route does that?"
+  },
+  {
+   "id": "token-flow",
+   "fp": "2|Tokens|Who is asking?|",
+   "s": 2,
+   "t": "Tokens",
+   "h": "Who is asking?",
+   "q": ""
+  },
+  {
+   "id": "jwt-inside",
+   "fp": "2|Tokens|Inside a JSON Web Token|",
+   "s": 2,
+   "t": "Tokens",
+   "h": "Inside a JSON Web Token",
+   "q": ""
+  },
+  {
+   "id": "jwt-signed",
+   "fp": "2|Tokens|Signed, not secret|",
+   "s": 2,
+   "t": "Tokens",
+   "h": "Signed, not secret",
+   "q": ""
+  },
+  {
+   "id": "check-jwt",
+   "fp": "2|Check · JWT|What a stolen token reveals|An attacker copies bsmith's JWT from a request but does not know the server's secret. What can the attacker do with the token alone?",
+   "s": 2,
+   "t": "Check · JWT",
+   "h": "What a stolen token reveals",
+   "q": "An attacker copies bsmith's JWT from a request but does not know the server's secret. What can the attacker do with the token alone?"
+  },
+  {
+   "id": "jwt-simple",
+   "fp": "2|Tokens|jwt-simple: encode, and a decode that throws|",
+   "s": 2,
+   "t": "Tokens",
+   "h": "jwt-simple: encode, and a decode that throws",
+   "q": ""
+  },
+  {
+   "id": "jwt-server",
+   "fp": "2|Tokens|A server that hands out tokens|",
+   "s": 2,
+   "t": "Tokens",
+   "h": "A server that hands out tokens",
+   "q": ""
+  },
+  {
+   "id": "check-jwt-server",
+   "fp": "2|Check · Tokens in a server|A typo in the username|The server above receives <code>POST /api/auth</code> with <code>username=bmsith&amp;password=opensesame</code>. What status code comes back?",
+   "s": 2,
+   "t": "Check · Tokens in a server",
+   "h": "A typo in the username",
+   "q": "The server above receives <code>POST /api/auth</code> with <code>username=bmsith&amp;password=opensesame</code>. What status code comes back?"
+  },
+  {
+   "id": "token-storage",
+   "fp": "2|Tokens|Keeping the token in localStorage|",
+   "s": 2,
+   "t": "Tokens",
+   "h": "Keeping the token in localStorage",
+   "q": ""
+  },
+  {
+   "id": "never-store",
+   "fp": "3|Password hashing|Never store the password|",
+   "s": 3,
+   "t": "Password hashing",
+   "h": "Never store the password",
+   "q": ""
+  },
+  {
+   "id": "hash-login",
+   "fp": "3|Password hashing|Checking a login without the password|",
+   "s": 3,
+   "t": "Password hashing",
+   "h": "Checking a login without the password",
+   "q": ""
+  },
+  {
+   "id": "salt",
+   "fp": "3|Password hashing|Dictionary attacks and salt|",
+   "s": 3,
+   "t": "Password hashing",
+   "h": "Dictionary attacks and salt",
+   "q": ""
+  },
+  {
+   "id": "strong-passwords",
+   "fp": "3|Password hashing|Strong passwords|",
+   "s": 3,
+   "t": "Password hashing",
+   "h": "Strong passwords",
+   "q": ""
+  },
+  {
+   "id": "check-salt",
+   "fp": "3|Check · Salt|Where the salt lives|A site stores a salted hash for every password. Where is each user's salt kept?",
+   "s": 3,
+   "t": "Check · Salt",
+   "h": "Where the salt lives",
+   "q": "A site stores a salted hash for every password. Where is each user's salt kept?"
+  },
+  {
+   "id": "bcrypt",
+   "fp": "3|Password hashing|bcrypt: slow on purpose|",
+   "s": 3,
+   "t": "Password hashing",
+   "h": "bcrypt: slow on purpose",
+   "q": ""
+  },
+  {
+   "id": "hash-api",
+   "fp": "3|Password hashing|Hashing inside the users API|",
+   "s": 3,
+   "t": "Password hashing",
+   "h": "Hashing inside the users API",
+   "q": ""
+  },
+  {
+   "id": "server-project",
+   "fp": "4|Message Board: back end|The back end: server.js, db.js, the model|",
+   "s": 4,
+   "t": "Message Board: back end",
+   "h": "The back end: server.js, db.js, the model",
+   "q": ""
+  },
+  {
+   "id": "why-cors",
+   "fp": "4|Message Board: back end|Why the server needs cors()|",
+   "s": 4,
+   "t": "Message Board: back end",
+   "h": "Why the server needs cors()",
+   "q": ""
+  },
+  {
+   "id": "five-routes",
+   "fp": "4|Message Board: back end|The five routes|",
+   "s": 4,
+   "t": "Message Board: back end",
+   "h": "The five routes",
+   "q": ""
+  },
+  {
+   "id": "delete-bug",
+   "fp": "4|Message Board: back end|Deleting what is not there|",
+   "s": 4,
+   "t": "Message Board: back end",
+   "h": "Deleting what is not there",
+   "q": ""
+  },
+  {
+   "id": "callbacks-await",
+   "fp": "4|Message Board: back end|Callbacks then, await now|",
+   "s": 4,
+   "t": "Message Board: back end",
+   "h": "Callbacks then, await now",
+   "q": ""
+  },
+  {
+   "id": "check-routes",
+   "fp": "4|Check · The web API|Addressing a message|Which request deletes the message with id <code>627d2e50fc4ebd4933877aae</code>?",
+   "s": 4,
+   "t": "Check · The web API",
+   "h": "Addressing a message",
+   "q": "Which request deletes the message with id <code>627d2e50fc4ebd4933877aae</code>?"
+  },
+  {
+   "id": "client-project",
+   "fp": "5|Message Board: front end|The front end: three entry files|",
+   "s": 5,
+   "t": "Message Board: front end",
+   "h": "The front end: three entry files",
+   "q": ""
+  },
+  {
+   "id": "message-api",
+   "fp": "5|Message Board: front end|MessageApi: the only door to the server|",
+   "s": 5,
+   "t": "Message Board: front end",
+   "h": "MessageApi: the only door to the server",
+   "q": ""
+  },
+  {
+   "id": "check-message-api",
+   "fp": "5|Check · MessageApi|A call that takes no id|Which MessageApi function is called without a message id?",
+   "s": 5,
+   "t": "Check · MessageApi",
+   "h": "A call that takes no id",
+   "q": "Which MessageApi function is called without a message id?"
+  },
+  {
+   "id": "load-list",
+   "fp": "5|Message Board: front end|Loading the list|",
+   "s": 5,
+   "t": "Message Board: front end",
+   "h": "Loading the list",
+   "q": ""
+  },
+  {
+   "id": "one-card",
+   "fp": "5|Message Board: front end|One card|",
+   "s": 5,
+   "t": "Message Board: front end",
+   "h": "One card",
+   "q": ""
+  },
+  {
+   "id": "deleting",
+   "fp": "5|Message Board: front end|Deleting a message|",
+   "s": 5,
+   "t": "Message Board: front end",
+   "h": "Deleting a message",
+   "q": ""
+  },
+  {
+   "id": "adding",
+   "fp": "5|Message Board: front end|Adding a message|",
+   "s": 5,
+   "t": "Message Board: front end",
+   "h": "Adding a message",
+   "q": ""
+  },
+  {
+   "id": "add-empty",
+   "fp": "5|Message Board: front end|Clicking Add with nothing typed|",
+   "s": 5,
+   "t": "Message Board: front end",
+   "h": "Clicking Add with nothing typed",
+   "q": ""
+  },
+  {
+   "id": "editing",
+   "fp": "5|Message Board: front end|Editing a message|",
+   "s": 5,
+   "t": "Message Board: front end",
+   "h": "Editing a message",
+   "q": ""
+  },
+  {
+   "id": "check-edit",
+   "fp": "5|Check · Editing|When the form fills|When does EditMessage call <code>setInputs({ username: ..., messageText: ... })</code> with the message's values?",
+   "s": 5,
+   "t": "Check · Editing",
+   "h": "When the form fills",
+   "q": "When does EditMessage call <code>setInputs({ username: ..., messageText: ... })</code> with the message's values?"
+  },
+  {
+   "id": "app-breaks",
+   "fp": "5|Message Board: front end|When the app breaks|",
+   "s": 5,
+   "t": "Message Board: front end",
+   "h": "When the app breaks",
+   "q": ""
+  },
+  {
+   "id": "lock-writes",
+   "fp": "6|Login for the board|Locking the writes|",
+   "s": 6,
+   "t": "Login for the board",
+   "h": "Locking the writes",
+   "q": ""
+  },
+  {
+   "id": "token-line",
+   "fp": "6|Login for the board|One header, five spellings|",
+   "s": 6,
+   "t": "Login for the board",
+   "h": "One header, five spellings",
+   "q": ""
+  },
+  {
+   "id": "login-board",
+   "fp": "6|Login for the board|Logging in, and a bad token|",
+   "s": 6,
+   "t": "Login for the board",
+   "h": "Logging in, and a bad token",
+   "q": ""
+  },
+  {
+   "id": "body-format",
+   "fp": "6|Login for the board|The login that sends the wrong body|",
+   "s": 6,
+   "t": "Login for the board",
+   "h": "The login that sends the wrong body",
+   "q": ""
+  },
+  {
+   "id": "check-login",
+   "fp": "6|Check · The locked board|A changed token|The token stored in the browser has one character changed. The user opens a message, edits it and clicks Save. Which requests reach MongoDB?",
+   "s": 6,
+   "t": "Check · The locked board",
+   "h": "A changed token",
+   "q": "The token stored in the browser has one character changed. The user opens a message, edits it and clicks Save. Which requests reach MongoDB?"
+  },
+  {
+   "id": "one-click",
+   "fp": "7|Mixed review|One click, nine hops|",
+   "s": 7,
+   "t": "Mixed review",
+   "h": "One click, nine hops",
+   "q": ""
+  },
+  {
+   "id": "whole-app",
+   "fp": "7|Mixed review|The whole app on one page|",
+   "s": 7,
+   "t": "Mixed review",
+   "h": "The whole app on one page",
+   "q": ""
+  },
+  {
+   "id": "concept-index",
+   "fp": "7|Concept index|Jump to the slide that explains each idea|",
+   "s": 7,
+   "t": "Concept index",
+   "h": "Jump to the slide that explains each idea",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "7|Finish||",
+   "s": 7,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-16"
+  },
+  {
+   "id": "bearer",
+   "fp": "2|Tokens|The same idea, another spelling|",
+   "s": 2,
+   "t": "Tokens",
+   "h": "The same idea, another spelling",
+   "q": "",
+   "retired": "2026-12-17"
+  }
+ ]
+}

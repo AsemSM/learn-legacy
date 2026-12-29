@@ -1,0 +1,14 @@
+{
+ "id": "tpdemo1",
+ "code": "TP 1",
+ "title": "practice demo",
+ "school": "KFUPM",
+ "chapters": ["ch7"],
+ "dirs": {"ch7": "ch7"},
+ "tutor": "tutor.md",
+ "synonyms": "synonyms.json",
+ "systems": ["test-graph", "test-logic", "test-practice", "ui-palette"],
+ "search": "A private demo course for the test-practice system: worked problem sets from the book's exercises, paper mode and the sketch pad.",
+ "layout": "wide",
+ "qb": {"booklets": true, "word": "Book", "words": {"new": "Generated"}, "srcNotes": {"sol": "Key: the authors' published solution, checked by the engine.", "ours": "Worked out here and checked by running the code's twin."}}
+}

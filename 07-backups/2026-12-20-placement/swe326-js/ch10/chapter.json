@@ -1,0 +1,14 @@
+{
+ "id": "ch10",
+ "num": 10,
+ "short": "Fuzz testing",
+ "title": "Fuzz testing: let a machine find the inputs",
+ "files": ["content.js", "widgets.js", "tutor.js", "questions.js"],
+ "exports": {"notes": "WIDGET_NOTE", "opdoc": "OPDOC", "scope": "SCOPE"},
+ "tutor": {
+  "focus": "Chapter 10: Fuzz testing (deck 10 only, not in the book): black-box, grey-box and white-box fuzzing, the black-box loop and script, the grey-box coverage feedback loop, coverage instrumentation (cov[id]++ per basic block, which measures node coverage), input mutation operators (bit or byte flip, insertion or deletion, arithmetic, duplication) and seeds. The running example is a small C function, parse, that crashes only behind three header byte checks. On the paper final, fuzz testing appears only in multiple-choice questions: help the student tell the kinds, the loop steps and the operators apart.",
+  "numbers": "every computed value must come from the calc tool when it is available. Never do arithmetic in your head.",
+  "calcTopics": ""
+ },
+ "exam": "Final material (MCQ)"
+}

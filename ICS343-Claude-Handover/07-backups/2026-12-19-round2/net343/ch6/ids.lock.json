@@ -1,0 +1,265 @@
+{
+ "chapter": "ch6",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 343 · Chapter 6|How a switch finds everyone|",
+   "s": 0,
+   "t": "ICS 343 · Chapter 6",
+   "h": "How a switch finds everyone",
+   "q": ""
+  },
+  {
+   "id": "three-ways",
+   "fp": "1|Three kinds of box|Shout, ask at the desk, or post it|",
+   "s": 1,
+   "t": "Three kinds of box",
+   "h": "Shout, ask at the desk, or post it",
+   "q": ""
+  },
+  {
+   "id": "repeater",
+   "fp": "1|Three kinds of box|A signal made new|",
+   "s": 1,
+   "t": "Three kinds of box",
+   "h": "A signal made new",
+   "q": ""
+  },
+  {
+   "id": "hub",
+   "fp": "1|Three kinds of box|Everyone gets a copy|",
+   "s": 1,
+   "t": "Three kinds of box",
+   "h": "Everyone gets a copy",
+   "q": ""
+  },
+  {
+   "id": "switch-table",
+   "fp": "1|Three kinds of box|One frame, one way out|",
+   "s": 1,
+   "t": "Three kinds of box",
+   "h": "One frame, one way out",
+   "q": ""
+  },
+  {
+   "id": "two-at-once",
+   "fp": "1|Three kinds of box|Two conversations at once|",
+   "s": 1,
+   "t": "Three kinds of box",
+   "h": "Two conversations at once",
+   "q": ""
+  },
+  {
+   "id": "check-devices",
+   "fp": "1|Check · Three kinds of box|A frame through a switch|<p>A sends a frame to B through a switch. The table is complete. Which source address does B find in the frame?</p>",
+   "s": 1,
+   "t": "Check · Three kinds of box",
+   "h": "A frame through a switch",
+   "q": "<p>A sends a frame to B through a switch. The table is complete. Which source address does B find in the frame?</p>"
+  },
+  {
+   "id": "who-fills",
+   "fp": "2|The switch learns|Who fills in the table?|",
+   "s": 2,
+   "t": "The switch learns",
+   "h": "Who fills in the table?",
+   "q": ""
+  },
+  {
+   "id": "learning",
+   "fp": "2|The switch learns|Four frames, one finished table|",
+   "s": 2,
+   "t": "The switch learns",
+   "h": "Four frames, one finished table",
+   "q": ""
+  },
+  {
+   "id": "odd-cases",
+   "fp": "2|The switch learns|The one who moves, and the one who is silent|",
+   "s": 2,
+   "t": "The switch learns",
+   "h": "The one who moves, and the one who is silent",
+   "q": ""
+  },
+  {
+   "id": "check-learning",
+   "fp": "2|Check · Learning|After one frame|<p>The table of a switch is empty. X (port 2) sends a frame to Y (port 5). What does the table hold now, and what happens when Y answers X?</p>",
+   "s": 2,
+   "t": "Check · Learning",
+   "h": "After one frame",
+   "q": "<p>The table of a switch is empty. X (port 2) sends a frame to Y (port 5). What does the table hold now, and what happens when Y answers X?</p>"
+  },
+  {
+   "id": "loop",
+   "fp": "3|The backup cable|A frame that never stops|",
+   "s": 3,
+   "t": "The backup cable",
+   "h": "A frame that never stops",
+   "q": ""
+  },
+  {
+   "id": "block-a-port",
+   "fp": "3|The backup cable|Keep the cable, block the port|",
+   "s": 3,
+   "t": "The backup cable",
+   "h": "Keep the cable, block the port",
+   "q": ""
+  },
+  {
+   "id": "tree-steps",
+   "fp": "3|The backup cable|The spanning tree, in four steps|",
+   "s": 3,
+   "t": "The backup cable",
+   "h": "The spanning tree, in four steps",
+   "q": ""
+  },
+  {
+   "id": "tree-fails",
+   "fp": "3|The backup cable|When a cable of the tree breaks|",
+   "s": 3,
+   "t": "The backup cable",
+   "h": "When a cable of the tree breaks",
+   "q": ""
+  },
+  {
+   "id": "tree-lans",
+   "fp": "3|The backup cable|When switches join whole LANs|",
+   "s": 3,
+   "t": "The backup cable",
+   "h": "When switches join whole LANs",
+   "q": ""
+  },
+  {
+   "id": "check-tree",
+   "fp": "3|Check · Spanning tree|Count before you draw|<p>Seven switches are joined directly by ten cables, and every switch can reach every other. After the spanning tree algorithm, how many cables carry no frames?</p>",
+   "s": 3,
+   "t": "Check · Spanning tree",
+   "h": "Count before you draw",
+   "q": "<p>Seven switches are joined directly by ten cables, and every switch can reach every other. After the spanning tree algorithm, how many cables carry no frames?</p>"
+  },
+  {
+   "id": "broadcast-domain",
+   "fp": "4|Where a LAN ends|Who hears a broadcast?|",
+   "s": 4,
+   "t": "Where a LAN ends",
+   "h": "Who hears a broadcast?",
+   "q": ""
+  },
+  {
+   "id": "router-rewrites",
+   "fp": "4|Where a LAN ends|The box that writes new addresses|",
+   "s": 4,
+   "t": "Where a LAN ends",
+   "h": "The box that writes new addresses",
+   "q": ""
+  },
+  {
+   "id": "three-devices",
+   "fp": "4|Where a LAN ends|The same frame through three boxes|",
+   "s": 4,
+   "t": "Where a LAN ends",
+   "h": "The same frame through three boxes",
+   "q": ""
+  },
+  {
+   "id": "check-domains",
+   "fp": "4|Check · Domains|Count both kinds|<p>In the network below every link is half duplex. How many collision domains and how many broadcast domains are there?</p><span class=\"ch6-qf\"><svg viewBox=\"0 0 340 150\" width=\"340\" role=\"img\" aria-label=\"Stations A and B on a switch, the switch on a router, the router on a second switch with stations C and D\"><path d=\"M114 30L146 30\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M194 30L226 30\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M68 45L44 89\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M92 45L116 89\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M248 45L224 89\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M272 45L296 89\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><rect x=\"46\" y=\"15\" width=\"68\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"80\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Switch</text><rect x=\"226\" y=\"15\" width=\"68\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"260\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Switch</text><circle cx=\"170\" cy=\"30\" r=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"170\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">R</text><rect x=\"26\" y=\"89\" width=\"28\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M31 112h18\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"40\" y=\"128\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">A</text><rect x=\"106\" y=\"89\" width=\"28\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M111 112h18\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"120\" y=\"128\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">B</text><rect x=\"206\" y=\"89\" width=\"28\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M211 112h18\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"220\" y=\"128\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">C</text><rect x=\"286\" y=\"89\" width=\"28\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M291 112h18\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"300\" y=\"128\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">D</text></svg></span>",
+   "s": 4,
+   "t": "Check · Domains",
+   "h": "Count both kinds",
+   "q": "<p>In the network below every link is half duplex. How many collision domains and how many broadcast domains are there?</p><span class=\"ch6-qf\"><svg viewBox=\"0 0 340 150\" width=\"340\" role=\"img\" aria-label=\"Stations A and B on a switch, the switch on a router, the router on a second switch with stations C and D\"><path d=\"M114 30L146 30\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M194 30L226 30\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M68 45L44 89\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M92 45L116 89\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M248 45L224 89\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M272 45L296 89\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><rect x=\"46\" y=\"15\" width=\"68\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"80\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Switch</text><rect x=\"226\" y=\"15\" width=\"68\" height=\"30\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"260\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Switch</text><circle cx=\"170\" cy=\"30\" r=\"24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><text x=\"170\" y=\"35\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">R</text><rect x=\"26\" y=\"89\" width=\"28\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M31 112h18\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"40\" y=\"128\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">A</text><rect x=\"106\" y=\"89\" width=\"28\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M111 112h18\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"120\" y=\"128\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">B</text><rect x=\"206\" y=\"89\" width=\"28\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M211 112h18\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"220\" y=\"128\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">C</text><rect x=\"286\" y=\"89\" width=\"28\" height=\"18\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M291 112h18\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"300\" y=\"128\" text-anchor=\"middle\" font-size=\"14\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">D</text></svg></span>"
+  },
+  {
+   "id": "regroup",
+   "fp": "5|Virtual LANs|Two engineers change groups|",
+   "s": 5,
+   "t": "Virtual LANs",
+   "h": "Two engineers change groups",
+   "q": ""
+  },
+  {
+   "id": "vlan",
+   "fp": "5|Virtual LANs|A LAN made by software|",
+   "s": 5,
+   "t": "Virtual LANs",
+   "h": "A LAN made by software",
+   "q": ""
+  },
+  {
+   "id": "vlan-broadcast",
+   "fp": "5|Virtual LANs|The broadcast stays in the group|",
+   "s": 5,
+   "t": "Virtual LANs",
+   "h": "The broadcast stays in the group",
+   "q": ""
+  },
+  {
+   "id": "membership",
+   "fp": "5|Virtual LANs|Is it the socket or the laptop?|",
+   "s": 5,
+   "t": "Virtual LANs",
+   "h": "Is it the socket or the laptop?",
+   "q": ""
+  },
+  {
+   "id": "configuration",
+   "fp": "5|Virtual LANs|How much does the administrator do?|",
+   "s": 5,
+   "t": "Virtual LANs",
+   "h": "How much does the administrator do?",
+   "q": ""
+  },
+  {
+   "id": "check-vlan",
+   "fp": "5|Check · VLANs|A broadcast in VLAN 1|<p>On one switch, ports 1, 2 and 6 are in VLAN 1 and ports 3, 4 and 5 are in VLAN 2. The station on port 6 sends an ARP request. Out of which ports does it leave?</p>",
+   "s": 5,
+   "t": "Check · VLANs",
+   "h": "A broadcast in VLAN 1",
+   "q": "<p>On one switch, ports 1, 2 and 6 are in VLAN 1 and ports 3, 4 and 5 are in VLAN 2. The station on port 6 sends an ARP request. Out of which ports does it leave?</p>"
+  },
+  {
+   "id": "two-buildings",
+   "fp": "5|Virtual LANs|One group in two buildings|",
+   "s": 5,
+   "t": "Virtual LANs",
+   "h": "One group in two buildings",
+   "q": ""
+  },
+  {
+   "id": "trunk",
+   "fp": "5|Virtual LANs|Telling the next switch which VLAN|",
+   "s": 5,
+   "t": "Virtual LANs",
+   "h": "Telling the next switch which VLAN",
+   "q": ""
+  },
+  {
+   "id": "gains",
+   "fp": "5|Virtual LANs|What the firm has won|",
+   "s": 5,
+   "t": "Virtual LANs",
+   "h": "What the firm has won",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "5|Finish||",
+   "s": 5,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-19"
+  }
+ ]
+}

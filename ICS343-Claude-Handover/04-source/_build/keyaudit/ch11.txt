@@ -1,0 +1,357 @@
+ERR widgets.js document.head.appendChild is not a function
+##### ch11 CHECKS (9)
+
+[check-problem] Which principle breaks?
+Q: In the if/else Gumball machine, a new WINNER state forces a new branch in insertQuarter(), ejectQuarter(), turnCrank() and dispense(). Which design principle does this violate?
+  0) Open-Closed Principle
+  1) Single instance (Singleton)
+  2) Liskov Substitution Principle
+  3) None; this is the State pattern
+ANS: 0
+WHY: every new state edits existing methods, so the class is not closed for modification (low cohesion too).
+WHYNOT: {"1":"Singleton is a pattern about one instance, not a principle about change.","2":"There is no subclassing in the if/else version.","3":"State removes exactly these chains."}
+
+[check-hasquarter] Complete ejectQuarter()
+Q: public void ejectQuarter() {
+    System.out.println("Quarter returned");
+    ____
+}
+Which line fills the blank in HasQuarterState?
+  0) gumballMachine
+.setState(gumballMachine
+.getNoQuarterState());
+  1) state = NO_QUARTER;
+  2) gumballMachine
+.setState(gumballMachine
+.getSoldState());
+  3) setState(new NoQuarterState());
+ANS: 0
+WHY: the quarter is returned, so the machine goes back to No Quarter, through the machine's setter and getter.
+WHYNOT: {"1":"That is the old int design; HasQuarterState has no state field.","2":"Sold is the result of turnCrank(), not eject.","3":"HasQuarterState has no setState of its own, and the machine reuses its one NoQuarterState object."}
+
+[check-trace] Who handles the call?
+Q: The machine is in HasQuarterState. The client calls machine.turnCrank(). Which object prints "You turned..." and changes the state?
+  0) HasQuarterState
+  1) GumballMachine
+  2) The client
+  3) SoldState
+ANS: 0
+WHY: The machine forwards turnCrank() to its current state, HasQuarterState, which prints and calls setState(getSoldState()).
+WHYNOT: {"1":"The machine only delegates: state.turnCrank().","2":"Clients never handle state objects.","3":"SoldState becomes current only after the transition; it then handles dispense()."}
+
+[check-maint] Which change is hard?
+Q: The following maintenance scenario cannot be achieved easily in the State design pattern:
+  0) Add new state
+  1) Add new function (behavior)
+  2) Transiting (changing) from one state to another
+  3) None of the above
+ANS: 1
+WHY: A new function joins the State interface, so every concrete state class must be edited.
+WHYNOT: {"0":"A new state is one new class plus edits in the states that lead to it.","2":"A transition is one setState(...) line in one state.","3":"B is the hard one."}
+
+[check-vs] Spot the difference
+Q: Which statement is true?
+  0) In State, the concrete classes switch the context to each other; in Strategy, the client picks the algorithm.
+  1) In State, the client decides which ConcreteState the Context uses.
+  2) In Strategy, each concrete strategy holds the context so it can call setState().
+  3) State and Strategy have different class diagrams.
+ANS: 0
+WHY: states switch automatically and know their successors; strategies are chosen by the client and independent.
+WHYNOT: {"1":"False. The states or the context make transitions.","2":"That describes State; a strategy needs no back reference (past quiz S1 (a)).","3":"same class diagram, different intent."}
+
+[check-mixed-a] One swapped word
+Q: Which statement about the Gumball State design is true?
+  0) Each state decides the next state by calling setState(...) on the machine.
+  1) The GumballMachine uses if statements to check its state before each action.
+  2) All transition logic must reside in the GumballMachine class.
+  3) Adding WinnerState required no change to any existing class.
+ANS: 0
+WHY: in our design the states decide, by calling setState().
+WHYNOT: {"1":"That is the first attempt; the State version only delegates (past quiz P21 (a)).","2":"Past quiz P21 (b): false; the logic is spread over the states.","3":"HasQuarterState.turnCrank() and GumballMachine changed."}
+
+[check-mixed-b] Which classes changed for Winner?
+Q: Adding WinnerState required changing which existing classes?
+  0) HasQuarterState and GumballMachine
+  1) Every state class and the State interface
+  2) Only the State interface
+  3) NoQuarterState and SoldOutState
+ANS: 0
+WHY: HasQuarterState (it leads to Winner) and GumballMachine (new field and getter).
+WHYNOT: {"1":"That is what a new action needs, not a new state.","2":"The interface does not change: WinnerState implements the same four actions.","3":"These states never lead to Winner."}
+
+[check-past-p23b] Why the state holds the context
+Q: [State Pattern] The concrete state has a reference to the context to:
+  0) Allow the context to call methods in the state
+  1) Allow the state to call methods in the context
+  2) Avoid the repetitive if statements
+  3) None of the above
+ANS: 1
+WHY: So the state can call gumballMachine.setState(...) and read shared data.
+WHYNOT: {"0":"The context reaches the state through its own state field.","2":"That is the effect of the pattern, not the purpose of the reference.","3":"B is correct."}
+
+[check-past-p21b] True or false
+Q: [State Pattern] In the State pattern, all state transition logic should reside in the GumballMachine class.
+  0) True
+  1) False
+ANS: 1
+WHY: Each state decides the next state itself, by calling gumballMachine.setState(...).
+WHYNOT: {"0":"The transition logic is spread across the state classes."}
+
+##### ch11 QUESTIONS (19)
+
+[SW11-P21abc] tf src=Old quiz (Quiz 2, Term 251, in swe316-past-questions.md), question P21 (a) to (c) ansFrom=ours
+Q: Mark each statement as true or false.
+  0) [State Pattern] The GumballMachine class uses if statements to check which state it is in before taking any action. => false | That is the problem State removes. The machine just forwards each action to its current state object: state.turnCrank().
+  1) [State Pattern] In the State pattern, all state transition logic should reside in the GumballMachine class. => false | Each state decides the next state itself, by calling gumballMachine.setState(...). The transition logic is spread across the state classes.
+  2) In the State design pattern, each concrete state class (e.g., NoQuarterState, HasQuarterState) holds a reference to the context (e.g., GumballMachine) so that it can transition to other states and access shared machine data. => true | That reference is how a state calls setState() on the machine and reads shared data like the gumball count.
+  +imp: 1
+  +keyWhy: Quiz 2, Term 251
+  +why: The machine delegates; the states hold the machine and make the transitions.
+
+[SW11-P21d] written src=Old quiz (Quiz 2, Term 251, in swe316-past-questions.md), question P21 (d) ansFrom=ours
+Q: The following diagram shows the class diagram of the Gumball machine that follows the State pattern:
+GumballMachine --state--> <<interface>> State
+   State: insertQuarter(), ejectQuarter(), turnCrank(), dispense()
+NoQuarterState, HasQuarterState, SoldState, SoldOutState implement State
+   each holds: GumballMachine gumballMachine
+(d) Mention one maintenance scenario that is difficult to achieve in this example.
+  +imp: 1
+  +keyWhy: Quiz 2, Term 251 (full marks answer)
+  +model: Adding a new action (a new method, like refill()) to the machine. It has to be added to the State interface, so every state class must be modified.
+  +points: ["Adding a new action / method / behaviour","It goes into the State interface","So every concrete state class must implement it (all four change)"]
+  +why: This answer got full marks on the graded quiz.
+
+[SW11-P22] written src=Old quiz (Quiz 4, Term 232, in swe316-past-questions.md), question P22 ansFrom=ours
+Q: The following diagram shows the class diagram of the Gumball machine:
+GumballMachine --state--> <<interface>> State
+   State: insertQuarter(), ejectQuarter(), turnCrank(), dispense()
+NoQuarterState, HasQuarterState, SoldState, SoldOutState implement State
+   each holds: GumballMachine gumballMachine
+(a) Mention one maintenance scenario that is easy to achieve in the State pattern.
+(b) Mention one maintenance scenario that is difficult to achieve in this pattern.
+  +imp: 1
+  +keyWhy: Quiz 4, Term 232 (instructor's answers)
+  +model: (a) Adding a new state. You write one new class that implements State, and only the states that move into it change (Winner: one class, HasQuarterState.turnCrank(), one getter in the machine).
+(b) Adding a new method (a new behaviour) to the states. The State interface changes, so every concrete state class must be edited.
+  +points: ["(a) Add a new state: one new class implementing State","(a) Only states that lead to it (and the machine getter) change","(b) Add a new method / behaviour","(b) The State interface changes, so every state class changes"]
+  +why: These are the instructor's own answers.
+
+[SW11-P23a] tf src=Old final (in swe316-past-questions.md), question P23 (a) ansFrom=ours
+Q: True or false:
+  0) When using the State pattern, adding a new function to the context is difficult. => true | A new function means a new method in the State interface, which every state class must implement.
+  +why: Consistent with the graded quizzes (my reading).
+
+[SW11-P23b] mcq src=Old final (in swe316-past-questions.md), question P23 (b) ansFrom=ours
+Q: [State Pattern] The concrete state has a reference to the context to:
+  0) Allow the context to call methods in the state
+  1) Allow the state to call methods in the context
+  2) Avoid the repetitive if statements
+  3) None of the above
+  +imp: 1
+  +keyWhy: Past final P23
+  +a: 1
+  +whyNot: {"0":"The context reaches the state through its own state field, not through this reference.","2":"Polymorphism removes the if statements, not the back reference.","3":"B is right."}
+  +why: So the state can call gumballMachine.setState(...) and read shared data. (My reading; no marking visible.)
+
+[SW11-P23c] mcq src=Old final (in swe316-past-questions.md), question P23 (c) ansFrom=ours
+Q: The following maintenance scenario cannot be achieved easily in the State design pattern:
+  0) Add new state
+  1) Add new function (behavior)
+  2) Transiting (changing) from one state to another
+  3) None of the above
+  +imp: 1
+  +keyWhy: Past final P23; matches the quiz answer
+  +a: 1
+  +whyNot: {"0":"A new state is the easy case: one new class.","2":"A transition is one setState(...) line in a state.","3":"B is hard."}
+  +why: Adding a function touches every state class. Adding a state and transitioning are the easy parts.
+
+[SW11-P24] written src=Old final (in swe316-past-questions.md), question P24 ansFrom=ours
+Q: The gumball machine works like this: No Quarter + insert quarter goes to Has Quarter; Has Quarter + eject quarter prints "Quarter returned" and goes to No Quarter; Has Quarter + turn crank prints "You turned..." and goes to Sold; Sold + dispense gives a gumball and goes to No Quarter (or Sold Out if count is 0).
+public class GumballMachine {
+    State soldOutState, noQuarterState, hasQuarterState, soldState;
+    public GumballMachine()
+    void setState(State state)
+    public void insertQuarter()
+    public void ejectQuarter()
+    public void turnCrank()
+}
+Complete the missing parts (marked ____) of the Has Quarter state:
+public class HasQuarterState implements State {
+    ____                                         // (a)
+    public HasQuarterState(GumballMachine gumballMachine) {
+        ____                                     // (a)
+    }
+    public void insertQuarter() {
+        System.out.println("You can't insert another quarter");
+    }
+    public void ejectQuarter() {
+        System.out.println("Quarter returned");
+        ____                                     // (b)
+    }
+    public void turnCrank() {
+        System.out.println("You turned...");
+        ____                                     // (c)
+    }
+    public void dispense() {
+        System.out.println("No gumball dispensed");
+    }
+}
+(a) The field and the constructor body. (b) The missing line in ejectQuarter(). (c) The missing line in turnCrank().
+  +imp: 1
+  +keyWhy: Past final P24; slide 12 code
+  +model: (a)
+GumballMachine gumballMachine;
+...
+this.gumballMachine = gumballMachine;
+(b)
+gumballMachine.setState(gumballMachine.getNoQuarterState());
+(c)
+gumballMachine.setState(gumballMachine.getSoldState());
+  +points: ["(a) field GumballMachine gumballMachine; and this.gumballMachine = gumballMachine;","(b) back to No Quarter through setState and the getter","(c) to Sold through setState and getSoldState()","Writing the field directly (gumballMachine.soldState) shows the idea, but the getter is the lecture's line"]
+  +why: Slide 12, lines 2, 5, 12 and 16. The state keeps the machine so it can change the machine's state later.
+
+[SW11-N1] tf src=Written for this deck from Ch11 slides (Lecture-11 - State Design Pattern.pptx), slide 18 ansFrom=ours
+Q: Mark each statement as true or false.
+  0) State intent: allow an object to alter its behavior when its internal state changes. The object will appear to change its class. => true | Slide 18, word for word.
+  1) State intent: allow an object to alter its behavior when its external interface changes. => false | Internal state, not external interface.
+  2) The State pattern is also known as Objects for States. => true | Slide 18.
+  +why: Intent: internal state changes, appears to change its class.
+
+[SW11-N2] mcq src=Written for this deck from Ch11 slides (Lecture-11 - State Design Pattern.pptx), slide 19 ansFrom=ours
+Q: Map the Gumball classes onto the State pattern roles.
+  0) Context = GumballMachine, State = State, ConcreteState = HasQuarterState
+  1) Context = State, State = GumballMachine, ConcreteState = SoldState
+  2) Context = HasQuarterState, State = State, ConcreteState = GumballMachine
+  3) None of the above
+  +a: 0
+  +whyNot: {"1":"GumballMachine is what clients use: the Context.","2":"HasQuarterState implements one state: a ConcreteState.","3":"A is right."}
+  +why: Slide 19: Context = GumballMachine; State = State (interface); ConcreteState = NoQuarterState, HasQuarterState, SoldState, SoldOutState.
+
+[SW11-N3] written src=Written for this deck from Ch11 slides (Lecture-11 - State Design Pattern.pptx), slides 11 and 14 ansFrom=ours
+Q: Write insertQuarter() of NoQuarterState and the three action methods of GumballMachine (insertQuarter, ejectQuarter, turnCrank).
+  +model: // NoQuarterState
+public void insertQuarter() {
+    System.out.println("You inserted a quarter");
+    gumballMachine.setState(gumballMachine.getHasQuarterState());
+}
+// GumballMachine
+public void insertQuarter() { state.insertQuarter(); }
+public void ejectQuarter()  { state.ejectQuarter(); }
+public void turnCrank()     { state.turnCrank(); state.dispense(); }
+  +points: ["NoQuarterState prints, then setState(getHasQuarterState())","The machine only delegates to state, no if/else","turnCrank() also calls state.dispense()"]
+  +why: Slides 11 (lines 9 and 10) and 14 (lines 15 to 17).
+
+[SW11-N4] fill src=Written for this deck from Ch11 slides (Lecture-11 - State Design Pattern.pptx), slide 13 ansFrom=ours
+Q: public void dispense() {
+    gumballMachine.releaseBall();
+    if (gumballMachine.getCount() > 0)
+        gumballMachine.setState(gumballMachine.____());   // (1)
+    else
+        gumballMachine.setState(gumballMachine.____());   // (2)
+}
+  +parts: [{"label":"(1)","sel":["getNoQuarterState","getHasQuarterState","getSoldState","getSoldOutState"],"a":0},{"label":"(2)","sel":["getNoQuarterState","getHasQuarterState","getSoldState","getSoldOutState"],"a":3}]
+  +why: Gumballs left: back to No Quarter. None left: "Oops, out of gumballs!" and Sold Out.
+
+[SW11-N5] order src=Written for this deck from Ch11 slides (Lecture-11 - State Design Pattern.pptx), slide 16 ansFrom=ours
+Q: Put the messages of one purchase (insert a quarter, then turn the crank) in order.
+  +items: ["client calls machine.insertQuarter()","NoQuarterState calls setState(hasQuarterState)","client calls machine.turnCrank()","HasQuarterState calls setState(soldState)","machine calls dispense() on SoldState","SoldState calls releaseBall()","SoldState calls setState(noQuarterState)"]
+  +why: Slide 16, messages 1 to 9 (the forwarding calls 2 and 5 left out).
+
+[SW11-N6] mcq src=Written for this deck from Ch11 slides (Lecture-11 - State Design Pattern.pptx), slide 23 ansFrom=ours
+Q: State and Strategy share the same class diagram. What distinguishes them?
+  0) Their intent: State changes behaviour automatically as internal state changes and states know each other; in Strategy the client picks an algorithm and strategies are independent.
+  1) State uses an interface; Strategy uses inheritance only.
+  2) Strategy objects call setState() on the context.
+  3) Nothing; they are the same pattern.
+  +imp: 1
+  +keyWhy: Slide 23 table; self-check 4
+  +a: 0
+  +whyNot: {"1":"Both use the same interface-based diagram.","2":"Strategies do not switch the context; the client chooses.","3":"Same diagram, different intent."}
+  +why: Slide 24 self-check 4.
+
+[SW11-N7] tf src=Written for this deck from Ch11 slides (Lecture-11 - State Design Pattern.pptx), slides 20 to 22 ansFrom=ours
+Q: Mark each statement as true or false.
+  0) In the State pattern the client decides which ConcreteState the Context uses. => false | Self-check 1: the states or the context make the transitions, not the client.
+  1) Every concrete state must implement every action of the State interface, even meaningless ones. => true | A listed liability, e.g. dispense() in NoQuarterState.
+  2) Only the Context can ever decide the next state. => false | Either the Context or the ConcreteStates decide; in the Gumball design the states do.
+  3) State objects can be shared if they hold no per-context data. => true | A benefit on slide 22.
+  +why: Slides 20 and 22.
+
+[SW11-N8] mcq src=Written for this deck from Ch11 slides (Lecture-11 - State Design Pattern.pptx), slide 21 ansFrom=ours
+Q: Which code smell suggests the State pattern?
+  0) if (state == ...) or switch (state) repeated across many methods
+  1) A class with many constructors
+  2) Two classes with the same method names
+  3) A long inheritance chain
+  +a: 0
+  +whyNot: {"1":"Unrelated to state-dependent behaviour.","2":"Not a State smell.","3":"Not a State smell."}
+  +why: Slide 21: the State pattern turns each branch into its own class.
+
+[SW11-N9] written src=Written for this deck from Ch11 slides (Lecture-11 - State Design Pattern.pptx), slides 17 and 24 ansFrom=ours
+Q: Adding WinnerState required changing which existing classes? Why those?
+  +model: HasQuarterState, because it is the state that leads to Winner (its turnCrank() now picks WinnerState 1 time in 10), and GumballMachine, for the new winnerState field and getWinnerState(). NoQuarterState, SoldState and SoldOutState are untouched.
+  +points: ["HasQuarterState.turnCrank(): it leads to Winner","GumballMachine: winnerState field + getWinnerState()","Other states untouched"]
+  +why: Slide 24 self-check 2.
+
+[SW11-N10] written src=Written for this deck from Ch11 slides (Lecture-11 - State Design Pattern.pptx), slides 12 and 14 ansFrom=ours
+Q: public class HasQuarterState implements State {
+    GumballMachine gumballMachine;
+    public HasQuarterState(GumballMachine gumballMachine) { }
+    ...
+    public void turnCrank() {
+        System.out.println("You turned...");
+        gumballMachine.state = 3;
+    }
+}
+Find two mistakes and fix them.
+  +model: 1. The constructor never stores the machine: add this.gumballMachine = gumballMachine; (otherwise the field is null).
+2. state = 3 is the old int design: use gumballMachine.setState(gumballMachine.getSoldState());
+  +points: ["Constructor must set this.gumballMachine = gumballMachine","Transition through setState(getSoldState()), not an int assignment"]
+  +why: Slide 12 lines 5 and 16; transitions are explicit setState(...) calls.
+
+[SW11-PF7a] written src=Practice final exam (Term 251), question 7 (a) ansFrom=sol
+Q: A publishing system moves every document through the states Draft, Moderation and Published. A new document starts in Draft. publish() moves Draft to Moderation; approve() moves Moderation to Published; reject() moves Moderation back to Draft. Calling an action that is not allowed in the current state only prints a message and keeps the state.
+1 public class Document {
+2     State draftState, moderationState, publishedState;
+3     State state;
+4     public Document()
+5     void setState(State state)
+6     State getDraftState()
+7     State getModerationState()
+8     State getPublishedState()
+9     public void publish()
+10     public void approve()
+11     public void reject()
+12 }
+13
+1 public class ModerationState implements State {
+2     ____                                    // blank 1
+3     public ModerationState(Document document) {
+4         ____                                // blank 2
+5     }
+6     public void publish() {
+7         System.out.println("Already waiting for review");
+8     }
+9     public void approve() {
+10         System.out.println("Document approved");
+11         ____                                // blank 3
+12     }
+13     public void reject() {
+14         System.out.println("Rejected, back to draft");
+15         ____                                // blank 4
+16     }
+17 }
+(a) Complete the missing parts (the four blanks). [4 marks]
+  +model: Document document;                                   // blank 1
+this.document = document;                            // blank 2
+document.setState(document.getPublishedState());     // blank 3
+document.setState(document.getDraftState());         // blank 4
+  +points: ["Blank 1: a Document field","Blank 2: this.document = document","Blank 3: approve moves to Published","Blank 4: reject moves back to Draft"]
+  +why: Practice final, Q7 (a).
+
+[SW11-PF7b] written src=Practice final exam (Term 251), question 7 (b) ansFrom=sol
+Q: Same publishing system as the previous question. (b) A new requirement adds an archive() action that moves a Published document to a new Archived state. Which classes must change, and why is this change harder than just adding a new state? [2 marks]
+  +model: Add a new class ArchivedState; add archive() to the State interface, which forces a change in every state class (Draft, Moderation, Published, Archived); add archive() and an archived-state field/getter to Document; PublishedState.archive() performs the transition.
+Adding a state alone is easy (one new class), but adding a new action changes the interface and therefore all existing state classes.
+  +points: ["New ArchivedState class","archive() added to State: every state class changes","Document gets archive() and a getter","PublishedState.archive() does the transition"]
+  +why: Practice final, Q7 (b).

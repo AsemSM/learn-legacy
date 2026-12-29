@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Method ladder (scout prototype)</title>
+<link rel="stylesheet" href="../scout.css">
+<style>
+.rungs{display:flex;gap:6px;margin:14px 0 18px;flex-wrap:wrap}
+.rungs span{font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;border:1px solid var(--line);color:var(--muted)}
+.rungs span.on{border-color:var(--accent);color:var(--ink);background:var(--accent-soft);box-shadow:inset 0 0 0 1px var(--accent)}
+.rungs span.done{color:var(--good);border-color:var(--good-line)}
+.step{display:grid;grid-template-columns:28px 1fr;gap:10px;padding:12px 0;border-top:1px solid var(--line2)}
+.step:first-child{border-top:0}
+.step .n{font-weight:700;color:var(--muted);font-variant-numeric:tabular-nums}
+.step .t{font-family:var(--f-read);font-size:16.5px}
+.val{font-family:var(--f-mono);font-weight:600;color:var(--ink);background:var(--soft);padding:1px 6px;border-radius:5px}
+.fld{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:6px}
+.fld input{font:inherit;font-family:var(--f-mono);font-size:16px;min-height:40px;width:150px;padding:0 10px;border:1px solid var(--accent-line);border-radius:8px;background:var(--card);color:var(--ink)}
+.fld input.ok{border-color:var(--good-line);background:var(--good-soft)}.fld input.no{border-color:var(--bad-line);background:var(--bad-soft)}
+.hint{font-size:15px;color:var(--bad);margin-top:6px;font-family:var(--f-ui)}
+.prompt{background:var(--accent-soft);border-radius:10px;padding:12px 14px;margin-top:14px}
+.pick{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.pick button{text-align:left;padding:14px 16px;min-height:auto;display:block;font-weight:400}
+.pick button b{display:block}
+@media (max-width:600px){.fld input{width:100%}.fld{display:flex}}
+</style>
+</head>
+<body>
+<div class="top"><div class="crumb">ICS 343 / <b id="crumb">Method ladder</b></div><button class="btn theme" id="themeBtn" aria-label="Switch light or dark">&#9680;</button></div>
+<main class="wrap" id="app"></main>
+<script>
+/* Method ladder prototype: faded worked examples (study the full working, then fill the last steps, then more, then solo).
+   Storage key u1:ics343:methods {procId:{rung, solo, t}}. */
+(function(){
+var KEY='u1:ics343:methods',app=document.getElementById('app');
+var ST;try{ST=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){ST={}}
+function save(){localStorage.setItem(KEY,JSON.stringify(ST))}
+function ri(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function bits(n,lead1){var s=lead1?'1':'';while(s.length<n)s+=Math.random()<.5?'0':'1';return s}
+function xor(a,b){var o='';for(var i=0;i<a.length;i++)o+=a[i]===b[i]?'0':'1';return o}
+function clean(v){return String(v).replace(/[\s|]/g,'')}
+function num(v){return parseFloat(String(v).replace(/,/g,'').replace(/%|µs|us|ms/g,''))}
+function near(v,a,t){var x=num(v);return isFinite(x)&&Math.abs(x-a)<=t}
+/* ---------- procedures (a system would register these; each step: text, value, check, hint) ---------- */
+var PROCS={
+crc:{title:'CRC: find the remainder and the codeword',ch:'ch3',sl:'1001-divided-by-1011-step-by-step',
+ blurb:'Mod-2 long division at the sender, in your slides\' layout.',
+ example:function(){return {d:'1001',g:'1011'}},
+ fresh:function(){var g=['1011','1101','10011','11001','10111','1001'][ri(0,5)];return {d:bits(ri(4,6),true),g:g}},
+ steps:function(p){var r=p.g.length-1,div=p.d+'0'.repeat(r),m=p.g.length,w=div.slice(0,m),pos=m,S=[];
+  S.push({t:'The divisor <span class="val">'+p.g+'</span> has '+m+' bits, so append r = '+m+' &minus; 1 = '+r+' zeros to <span class="val">'+p.d+'</span>. Dividend:',tb:'Append the zeros to <span class="val">'+p.d+'</span>. Dividend:',a:div,
+   ck:function(v){return clean(v)===div},hint:function(v){v=clean(v);if(v===p.d)return 'You have not appended the zeros yet.';if(v.length!==div.length)return 'Append exactly r = divisor bits &minus; 1 = '+r+' zeros.';return 'Write the dataword, then '+r+' zeros.'}});
+  for(var k=0;k<p.d.length;k++){var use=w[0]==='1'?p.g:'0'.repeat(m),x=xor(w,use),last=pos>=div.length;var nxt=x.slice(1)+(last?'':div[pos]);
+   (function(w,use,x,nxt,last,k){S.push({t:'Window <span class="val">'+w+'</span>. Leftmost bit '+w[0]+', so XOR with <span class="val">'+use+'</span>'+(last?'. Drop the leading 0: what is left is the remainder. Result of the XOR:':'. Result of the XOR (then drop its leading 0 and bring down the next bit, <span class="val">'+div[pos]+'</span>):'),tb:(k===0?'Take the first window':'Bring down the next bit for the next window')+', decide: divisor or zeros, and XOR. Result of the XOR:',a:x,
+    ck:function(v){return clean(v)===x},hint:function(v){v=clean(v);var other=xor(w,w[0]==='1'?'0'.repeat(m):p.g);if(v===other)return 'The leftmost bit of the window is '+w[0]+', so XOR with '+(w[0]==='1'?'the divisor':'all zeros')+'.';
+     if(v.length===m&&parseInt(w,2)>=parseInt(use,2)&&v===(parseInt(w,2)-parseInt(use,2)).toString(2).padStart(m,'0'))return 'That is ordinary subtraction. Mod 2 means XOR: no borrows, column by column.';if(v.length!==m)return 'XOR the whole window: the answer has '+m+' bits.';return 'XOR column by column: equal bits give 0, different bits give 1.'}})})(w,use,x,nxt,last,k);
+   w=nxt;pos++}
+  var rem=xor(S[S.length-1].a,'0'.repeat(m)).slice(1);
+  S.push({t:'The remainder (the last '+r+' bits):',tb:'The remainder:',a:rem,ck:function(v){return clean(v)===rem},hint:function(v){v=clean(v);return v.length!==r?'The remainder always has r = '+r+' bits; keep leading zeros.':'Take the last XOR result and drop its leading 0.'}});
+  S.push({t:'The codeword: the dataword followed by the remainder:',a:p.d+rem,ck:function(v){return clean(v)===p.d+rem},hint:function(v){v=clean(v);if(v===div)return 'Put the remainder in place of the appended zeros.';if(v===rem+p.d)return 'Dataword first, then the remainder.';return 'Dataword '+p.d+' then remainder '+rem+'.'}});
+  return S},
+ principle:{q:'In each step, what decides whether you XOR with the divisor or with all zeros?',o:['The leftmost bit of the window: 1 means the divisor, 0 means zeros','Whether the window is bigger than the divisor as a number','The quotient bit from the step before'],a:0}},
+eff:{title:'Ethernet efficiency',ch:'ch4',sl:'how-much-of-the-time-is-useful',
+ blurb:'Propagation delay, transmission delay, a, then 1 / (1 + 6.4a).',
+ example:function(){return {L:2500,F:512,R:10}},
+ fresh:function(){return {L:[200,500,1000,1500,2000,2500][ri(0,5)],F:[512,1024,1518*8,64*8*2][ri(0,3)],R:[10,100][ri(0,1)]}},
+ steps:function(p){var tp=p.L/2e8*1e6,tf=p.F/(p.R*1e6)*1e6,a=tp/tf,e=100/(1+6.4*a);function f(x,d){return +x.toFixed(d)}
+  return [
+  {t:'Propagation delay = cable length &divide; signal speed = '+p.L+' m &divide; 2&times;10<sup>8</sup> m/s, in &micro;s:',tb:'Propagation delay, in &micro;s:',a:f(tp,3),ck:function(v){return near(v,tp,tp*0.01+0.01)},hint:function(v){var x=num(v);if(near(x,tp*1e-6,1e-9))return 'That is in seconds. Multiply by 10<sup>6</sup> for &micro;s.';return 'Divide the length by 2&times;10<sup>8</sup>, then convert to &micro;s.'}},
+  {t:'Transmission delay = frame bits &divide; rate = '+p.F+' bits &divide; '+p.R+' Mbps, in &micro;s:',tb:'Transmission delay, in &micro;s:',a:f(tf,3),ck:function(v){return near(v,tf,tf*0.01+0.01)},hint:function(v){return 'bits &divide; Mbps gives &micro;s directly: '+p.F+' / '+p.R+'.'}},
+  {t:'a = propagation delay &divide; transmission delay:',tb:'a:',a:f(a,4),ck:function(v){return near(v,a,Math.max(a*0.02,0.002))},hint:function(v){if(near(v,1/a,(1/a)*0.02))return 'That is upside down: a = propagation &divide; transmission.';return 'Divide the first answer by the second.'}},
+  {t:'Efficiency = 1 &divide; (1 + 6.4 &times; a), as a percentage:',tb:'Efficiency, as a percentage:',a:f(e,1),ck:function(v){return near(v,e,0.6)||near(num(v)*100,e,0.6)},hint:function(v){if(near(v,100/(1+a),0.6))return 'You left out the 6.4.';return 'Multiply a by 6.4, add 1, take 1 over it.'}}]},
+ principle:{q:'Why does a longer cable lower the efficiency?',o:['It raises the propagation delay, so a grows and 6.4a grows','It raises the transmission delay, so a shrinks','It lowers the data rate'],a:0}}
+};
+/* ---------- the ladder: study, then fade from the end (Renkl et al. 2002: backward fading), then solo twice ---------- */
+var RUNGS=['Study the example','Finish the last steps','Do more of it','On your own','Once more on your own'];
+function blanksFor(rung,n){if(rung===0)return 0;if(rung===1)return Math.min(2,n-1);if(rung===2)return Math.max(3,Math.ceil(n*0.6));return n}
+var cur=null;
+function home(){
+  document.getElementById('crumb').textContent='Method ladder';cur=null;
+  app.innerHTML='<h1>Method ladder</h1><p class="sub">For the calculations exams ask for. Study the whole working first, then fill in the last steps yourself, then more, until you do it alone. New numbers every time; a slip sends you one rung back, never to the start.</p>'+
+   '<div class="pick">'+Object.keys(PROCS).map(function(id){var P=PROCS[id],s=ST[id]||{rung:0};return '<button class="chip" data-p="'+id+'"><b>'+P.title+'</b><span class="muted">'+P.blurb+'</span><br><span class="tag '+(s.done?'good':'')+'" style="margin-top:8px">'+(s.done?'Done: you can do it alone':'Rung '+(s.rung+1)+' of '+RUNGS.length+': '+RUNGS[s.rung])+'</span></button>'}).join('')+'</div>';
+  app.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){open(b.dataset.p)}});
+}
+function open(id){var P=PROCS[id],s=ST[id]=ST[id]||{rung:0,fails:0};var prob=s.rung===0&&!s.seen?P.example():P.fresh();cur={id:id,P:P,prob:prob,steps:P.steps(prob),vals:{},checked:false,pr:null};render()}
+function render(){
+  var c=cur,s=ST[c.id],n=c.steps.length,nb=blanksFor(s.rung,n),first=n-nb;
+  document.getElementById('crumb').textContent=c.P.title;
+  var probTxt=c.id==='crc'?'Dataword <span class="val">'+c.prob.d+'</span>, divisor <span class="val">'+c.prob.g+'</span>.':c.prob.R+' Mbps, '+c.prob.L+' m of cable, '+c.prob.F+'-bit frames, signal speed 2&times;10<sup>8</sup> m/s.';
+  var html='<div class="rungs" aria-label="Ladder">'+RUNGS.map(function(r,k){return '<span class="'+(k===s.rung?'on':k<s.rung?'done':'')+'">'+(k+1)+'. '+r+'</span>'}).join('')+'</div>'+
+   '<div class="card"><div class="q">'+probTxt+(s.rung===0&&!s.seen?' <span class="muted" style="font-size:14px">(your slide\'s example)</span>':'')+'</div><div style="margin-top:10px">';
+  c.steps.forEach(function(st,k){var blank=k>=first,v=c.vals[k]||'',cls=c.checked&&blank?(st.ck(v)?'ok':'no'):'';
+    html+='<div class="step"><span class="n">'+(k+1)+'</span><div><div class="t">'+(blank&&st.tb?st.tb:st.t)+'</div>'+(blank?'<div class="fld"><input data-k="'+k+'" value="'+String(v).replace(/"/g,'&quot;')+'" class="'+cls+'" autocomplete="off" spellcheck="false" aria-label="Step '+(k+1)+'">'+(c.checked&&cls==='no'?'<button class="btn quiet" data-show="'+k+'">Show me</button>':'')+'</div>'+(c.checked&&cls==='no'?'<div class="hint">'+st.hint(v)+'</div>':''):'<div style="margin-top:4px"><span class="val">'+st.a+'</span></div>')+'</div></div>'});
+  html+='</div>';
+  if(s.rung===0){var pr=c.P.principle,L='ABC';html+='<div class="prompt"><b>Before you go on:</b> '+pr.q+'<div role="radiogroup">'+pr.o.map(function(o,k){return '<button class="opt" data-pr="'+k+'" role="radio" aria-checked="'+(c.pr===k)+'"'+(c.pr!=null?' disabled':'')+' style="'+(c.pr!=null&&k===pr.a?'border-color:var(--good-line);background:var(--good-soft)':c.pr===k?'border-color:var(--bad-line);background:var(--bad-soft)':'')+'"><span class="k">'+L[k]+'</span><span>'+o+'</span></button>'}).join('')+'</div></div>'+
+    '<div class="row" style="margin-top:16px"><button class="btn primary" id="go" '+(c.pr==null?'disabled':'')+'>I follow it: let me try the last steps</button></div>'}
+  else html+='<div class="row" style="margin-top:16px"><button class="btn primary" id="check">Check</button><button class="btn quiet" id="back">Back to the list</button></div><div id="out"></div>';
+  html+='</div><p class="src" style="margin-top:10px"><a href="#'+c.P.ch+'-'+c.P.sl+'">Open the slide</a> &middot; '+nb+' of '+n+' steps are yours on this rung</p>';
+  app.innerHTML=html;
+  app.querySelectorAll('input[data-k]').forEach(function(i){i.oninput=function(){c.vals[i.dataset.k]=i.value;if(c.checked){c.checked=false;i.classList.remove('ok','no')}};i.onkeydown=function(e){if(e.key==='Enter'){var nx=app.querySelector('input[data-k="'+(+i.dataset.k+1)+'"]');if(nx)nx.focus();else document.getElementById('check').click()}}});
+  app.querySelectorAll('[data-show]').forEach(function(b){b.onclick=function(){var k=+b.dataset.show;c.vals[k]=String(c.steps[k].a);c.shown=true;render()}});
+  app.querySelectorAll('[data-pr]').forEach(function(b){b.onclick=function(){c.pr=+b.dataset.pr;render()}});
+  var go=document.getElementById('go');if(go)go.onclick=function(){s.seen=true;s.rung=1;save();open(c.id)};
+  var ck=document.getElementById('check');if(ck)ck.onclick=check;
+  var bk=document.getElementById('back');if(bk)bk.onclick=home;
+  var f=app.querySelector('input[data-k]:not(.ok)');if(f&&!c.checked)f.focus();
+}
+function check(){
+  var c=cur,s=ST[c.id],n=c.steps.length,first=n-blanksFor(s.rung,n),all=true;
+  for(var k=first;k<n;k++)if(!c.steps[k].ck(c.vals[k]||''))all=false;
+  c.checked=true;render();
+  var out=document.getElementById('out');
+  if(all&&!c.shown){var was=s.rung;s.fails=0;if(s.rung<RUNGS.length-1)s.rung++;else s.done=true;save();
+    out.innerHTML='<div class="why" style="margin-top:14px"><span class="tag good">All right</span> '+(s.done?'You did it alone twice. On paper in the exam it is the same working.':'Next rung: '+RUNGS[s.rung]+', with new numbers.')+'<div class="row" style="margin-top:10px"><button class="btn primary" id="nx">'+(s.done?'Back to the list':'Next problem')+'</button></div></div>';
+    document.getElementById('nx').onclick=function(){s.done?home():open(c.id)}}
+  else if(all){out.innerHTML='<div class="why" style="margin-top:14px">Done with help. Same rung again with new numbers, so you can do it without "Show me".<div class="row" style="margin-top:10px"><button class="btn primary" id="nx">New numbers</button></div></div>';s.fails++;if(s.fails>=2&&s.rung>1){s.rung--;s.fails=0}save();document.getElementById('nx').onclick=function(){open(c.id)}}
+  else{s.fails=(s.fails||0)+1;save();out.innerHTML='<div class="why" style="margin-top:14px">Fix the red steps (each has a hint), or tap Show me. Then Check again.</div>'}
+}
+var th=new URLSearchParams(location.search).get('theme');if(th)document.documentElement.dataset.theme=th;
+document.getElementById('themeBtn').onclick=function(){var r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'};
+window.__scout={PROCS:PROCS,ST:ST,get cur(){return cur},open:open};
+home();
+})();
+</script>
+</body>
+</html>

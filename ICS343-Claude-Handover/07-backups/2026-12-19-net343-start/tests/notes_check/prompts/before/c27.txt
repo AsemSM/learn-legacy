@@ -1,0 +1,22 @@
+You check a student's own note against his course slides. The note is in his own words and stays his: you never rewrite it, never suggest a new sentence and never add text to it.
+RULES: judge only facts and numbers, against the slide below and the rest of the chapter. Recompute every number with the calc tool when it is available, including his tiny example; also check each symbol's meaning and the "use it when" line against the slides. Flag at most two problems. Each flag's "quote" must be copied exactly, character for character, from his note, and covers only the few wrong words. Each "why" is one or two plain sentences that say what is wrong and name the slide by its title; it must not contain a replacement sentence for him to copy. A correct simplification in his own style is right. Something the slides do not cover is "outside", not wrong. Never flag style, spelling or grammar. No em dashes.
+Reply with ONLY JSON: {"verdict":"right|fix|outside|unclear","flags":[{"quote":"exact words from his note","why":"..."}]}
+
+COURSE: ICS 343, Chapter 4: Local Area Networks
+SLIDE "How much of the time is useful":
+TITLE: How much of the time is useful
+CONCEPT: On a shared bus, part of the time is lost to collisions and waiting, so not all of the 10 Mbps turns into delivered data. How much is lost depends on one ratio, a . It compares how long a signal takes to cross the cable (propagation delay) with how long it takes to push a whole frame out (transmission delay). Roughly, a is how many frames fit on the cable at once . When a is small, a frame covers the whole cable almost instantly, so stations hear each other quickly and few collisions slip through. When a is large, because the cable is long or the frame is short, there's a long window where two stations can start without noticing each other. The slide's model puts it as: Efficiency = 1 / (1 + 6.4 × a) 
+EXAMPLE: Slide example: 10 Mbps, 2500 m of cable, 512-bit frame, signal speed 2×10⁸ m/s. propagation = 2500 / 2×10⁸ = 12.5 µs
+transmission = 512 / 10⁷ = 51.2 µs
+a = 12.5 / 51.2 = 0.24
+efficiency = 1 / (1 + 6.4 × 0.24) ≈ 39% 
+KEY LINE (already on the slide): First find a = propagation delay ÷ transmission delay, then put it into efficiency = 1 / (1 + 6.4a). A longer cable or a shorter frame makes a bigger, so the efficiency drops.
+
+NOTE KIND: Formula
+HIS NOTE (exactly as he wrote it):
+<<<
+FORMULA: Efficiency = 1 / (1 + 6.4a)
+SYMBOLS: a: propagation delay / transmission delay
+USE IT WHEN: how much of a shared Ethernet's time carries useful data
+TINY EXAMPLE: 2500 m, 512 bits, 10 Mbps: a = 12.5 / 51.2 = 0.24, efficiency about 49%
+>>>

@@ -1,0 +1,112 @@
+{
+ "kinds": {},
+ "terms": {
+  "entity": {
+   "name": "entity",
+   "def": "A kind of thing the database remembers, such as a passenger. It becomes a table.",
+   "home": "ch6:attributes"
+  },
+  "attribute": {
+   "name": "attribute",
+   "def": "One fact kept about each thing of an entity, such as a name. It becomes a column.",
+   "home": "ch6:attributes"
+  },
+  "relationship": {
+   "name": "relationship",
+   "def": "A link between two entities, such as a flight arriving at an airport.",
+   "home": "ch6:line-marks"
+  },
+  "NULL": {
+   "name": "NULL",
+   "def": "The mark for a missing value. It is not zero and not an empty word.",
+   "home": "ch6:table-words"
+  },
+  "primary key": {
+   "name": "primary key",
+   "def": "The column, or columns, whose value picks out one row. Always unique and never NULL. Marked with a bullet.",
+   "home": "ch6:table-words"
+  },
+  "foreign key": {
+   "name": "foreign key",
+   "def": "A column that stores a key value of a row in another table, and so points to that row.",
+   "home": "ch6:table-words"
+  },
+  "composite": {
+   "name": "composite key",
+   "def": "A key made of two or more columns that are unique only together.",
+   "home": "ch6:part-key"
+  },
+  "artificial key": {
+   "name": "artificial key",
+   "def": "A key column added by the designer, usually an integer the database counts up itself.",
+   "home": "ch6:part-key"
+  },
+  "strong entity": {
+   "name": "strong entity",
+   "def": "An entity with something of its own that tells its rows apart, so it needs no parent.",
+   "home": "ch6:part-key"
+  },
+  "weak entity": {
+   "name": "weak entity",
+   "def": "An entity that can only be told apart with the help of a parent entity, such as task 1 of project P7.",
+   "home": "ch6:weak-idea"
+  },
+  "cascade": {
+   "name": "cascade",
+   "def": "The change is carried along to the rows that point at the changed row.",
+   "home": "ch6:cascade"
+  },
+  "restrict": {
+   "name": "restrict",
+   "def": "The statement is refused, because it would leave a foreign key pointing at nothing.",
+   "home": "ch6:cascade"
+  },
+  "subtype": {
+   "name": "subtype",
+   "def": "A special kind of another entity, with extra facts of its own. A rewards passenger is a subtype of passenger.",
+   "home": "ch6:subtype"
+  },
+  "supertype": {
+   "name": "supertype",
+   "def": "The general entity that a subtype belongs to. It keeps the facts they all share.",
+   "home": "ch6:subtype"
+  },
+  "many-one": {
+   "name": "many-one relationship",
+   "def": "Many rows on one side share one row on the other, like many flights arriving at one airport.",
+   "home": "ch6:many-one"
+  },
+  "plural attribute": {
+   "name": "plural attribute",
+   "def": "An attribute that can have several values for one thing, marked P.",
+   "home": "ch6:plural"
+  },
+  "attribute type": {
+   "name": "attribute type",
+   "def": "The last word of an attribute name, such as Code or Name. The glossary gives each one an SQL data type.",
+   "home": "ch6:types"
+  },
+  "conceptual design": {
+   "name": "conceptual design",
+   "def": "The first phase of design: entities, attributes and relationships, drawn without thinking about tables.",
+   "home": "ch6:steps"
+  },
+  "logical design": {
+   "name": "logical design",
+   "def": "The second phase: turning the drawing into tables, columns and keys.",
+   "home": "ch6:steps"
+  },
+  "cardinality": {
+   "name": "cardinality",
+   "def": "How many of one entity can go with one of the other: the maximum and the minimum.",
+   "home": "ch6:line-marks"
+  }
+ },
+ "symbols": [],
+ "synonyms": {
+  "key": "primary foreign candidate",
+  "null": "missing empty optional",
+  "crow's foot": "many plural",
+  "diamond": "weak identifying"
+ }
+}

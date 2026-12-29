@@ -1,0 +1,405 @@
+{
+ "kinds": {},
+ "terms": {
+  "physical layer": {
+   "name": "physical layer",
+   "def": "The lowest of the five layers. It sends the bits of a frame over one link as a signal.",
+   "home": "ch2:bits-to-signals"
+  },
+  "signal": {
+   "name": "signal",
+   "def": "A voltage, light or radio wave that changes with time and carries information.",
+   "home": "ch2:bits-to-signals"
+  },
+  "analog": {
+   "name": "analog",
+   "def": "Continuous: it can take any value in a range.",
+   "home": "ch2:analog-digital"
+  },
+  "digital": {
+   "name": "digital",
+   "def": "Made of a limited number of separate values.",
+   "home": "ch2:analog-digital"
+  },
+  "periodic": {
+   "name": "periodic",
+   "def": "Repeating the same pattern in equal stretches of time.",
+   "home": "ch2:periodic"
+  },
+  "nonperiodic": {
+   "name": "nonperiodic",
+   "def": "Changing without a pattern that repeats.",
+   "home": "ch2:periodic"
+  },
+  "cycle": {
+   "name": "cycle",
+   "def": "One complete pattern of a periodic signal.",
+   "home": "ch2:periodic"
+  },
+  "period": {
+   "name": "period",
+   "def": "The time one cycle takes, in seconds.",
+   "home": "ch2:periodic"
+  },
+  "sine wave": {
+   "name": "sine wave",
+   "def": "The simplest periodic analog signal: a smooth arc above the axis, then one below.",
+   "home": "ch2:sine"
+  },
+  "peak amplitude": {
+   "name": "peak amplitude",
+   "def": "The greatest height a signal reaches, usually in volts.",
+   "home": "ch2:sine"
+  },
+  "frequency": {
+   "name": "frequency",
+   "def": "The number of cycles in one second, in hertz (Hz).",
+   "home": "ch2:sine"
+  },
+  "frequency f": {
+   "name": "f, the frequency",
+   "def": "The number of cycles in one second, in hertz (Hz).",
+   "home": "ch2:sine"
+  },
+  "period T": {
+   "name": "T, the period",
+   "def": "The time one cycle takes. T = 1 / f.",
+   "home": "ch2:sine"
+  },
+  "phase": {
+   "name": "phase",
+   "def": "Where a wave is in its cycle at time 0, in degrees or radians. A full cycle is 360 degrees.",
+   "home": "ch2:phase"
+  },
+  "wavelength": {
+   "name": "wavelength, written λ",
+   "def": "The distance a wave travels in one period: propagation speed divided by frequency.",
+   "home": "ch2:wavelength"
+  },
+  "propagation speed": {
+   "name": "v, the propagation speed",
+   "def": "How fast a signal moves through the medium, in metres per second.",
+   "home": "ch2:wavelength"
+  },
+  "time t": {
+   "name": "t, a moment",
+   "def": "The instant at which the first picture of the cable is taken.",
+   "home": "ch2:wavelength"
+  },
+  "time domain": {
+   "name": "time domain",
+   "def": "A plot of amplitude against time.",
+   "home": "ch2:domains"
+  },
+  "frequency domain": {
+   "name": "frequency domain",
+   "def": "A plot of amplitude against frequency, also called the spectrum. Each sine wave is one spike.",
+   "home": "ch2:domains"
+  },
+  "composite signal": {
+   "name": "composite signal",
+   "def": "A signal made of several sine waves added together.",
+   "home": "ch2:composite"
+  },
+  "bandwidth": {
+   "name": "bandwidth",
+   "def": "The width of a range of frequencies: the highest minus the lowest, in Hz.",
+   "home": "ch2:bandwidth"
+  },
+  "bandwidth B": {
+   "name": "B, the bandwidth",
+   "def": "The range of frequencies the channel passes, in Hz.",
+   "home": "ch2:nyquist"
+  },
+  "levels L": {
+   "name": "L, the number of levels",
+   "def": "How many different signal levels the sender uses.",
+   "home": "ch2:levels"
+  },
+  "impairment": {
+   "name": "transmission impairment",
+   "def": "Anything that makes the received signal differ from the sent one: attenuation, distortion or noise.",
+   "home": "ch2:attenuation"
+  },
+  "attenuation": {
+   "name": "attenuation",
+   "def": "Loss of energy on the way. The signal keeps its shape and gets smaller.",
+   "home": "ch2:attenuation"
+  },
+  "amplifier": {
+   "name": "amplifier",
+   "def": "A device that raises the power of a signal, and of the noise in it.",
+   "home": "ch2:attenuation"
+  },
+  "decibel": {
+   "name": "decibel (dB)",
+   "def": "A way to write a power ratio: 10 × log10(ratio). Losses are negative, gains are positive.",
+   "home": "ch2:attenuation"
+  },
+  "distortion": {
+   "name": "distortion",
+   "def": "A change in the shape of a signal, because its frequencies travel at different speeds.",
+   "home": "ch2:distortion"
+  },
+  "noise": {
+   "name": "noise",
+   "def": "An unwanted signal that adds itself to the one you sent.",
+   "home": "ch2:noise"
+  },
+  "thermal noise": {
+   "name": "thermal noise",
+   "def": "Noise from the random motion of electrons in the wire.",
+   "home": "ch2:noise"
+  },
+  "induced noise": {
+   "name": "induced noise",
+   "def": "Noise from outside sources such as motors.",
+   "home": "ch2:noise"
+  },
+  "crosstalk": {
+   "name": "crosstalk",
+   "def": "Noise caused by a signal in a neighbouring wire.",
+   "home": "ch2:noise"
+  },
+  "SNR": {
+   "name": "SNR, signal-to-noise ratio",
+   "def": "Average signal power divided by average noise power.",
+   "home": "ch2:noise"
+  },
+  "bit rate": {
+   "name": "bit rate",
+   "def": "The number of bits sent in one second, in bits per second (bps).",
+   "home": "ch2:levels"
+  },
+  "bit length": {
+   "name": "bit length",
+   "def": "The distance one bit occupies on the medium: propagation speed × bit duration.",
+   "home": "ch2:bit-length"
+  },
+  "Nyquist bit rate": {
+   "name": "Nyquist bit rate",
+   "def": "The highest bit rate of a channel with no noise: 2 × B × log2(L).",
+   "home": "ch2:nyquist"
+  },
+  "Shannon capacity": {
+   "name": "Shannon capacity",
+   "def": "The highest bit rate of a noisy channel: B × log2(1 + SNR).",
+   "home": "ch2:shannon"
+  },
+  "line coding": {
+   "name": "line coding",
+   "def": "Turning a row of bits into a digital signal. The receiver decodes it.",
+   "home": "ch2:line-coding"
+  },
+  "unipolar": {
+   "name": "unipolar",
+   "def": "Using voltages on one side of zero only.",
+   "home": "ch2:line-coding"
+  },
+  "NRZ": {
+   "name": "NRZ, non-return-to-zero",
+   "def": "The level holds for the whole bit and does not return to zero in the middle.",
+   "home": "ch2:line-coding"
+  },
+  "self-synchronizing": {
+   "name": "self-synchronizing",
+   "def": "Containing enough level changes for the receiver to keep its clock in step.",
+   "home": "ch2:sync"
+  },
+  "DC component": {
+   "name": "DC component",
+   "def": "A constant part of the voltage, at frequency 0, that many links cannot pass.",
+   "home": "ch2:sync"
+  },
+  "data element": {
+   "name": "data element",
+   "def": "The smallest piece of information: one bit.",
+   "home": "ch2:signal-elements"
+  },
+  "signal element": {
+   "name": "signal element",
+   "def": "The shortest piece of a digital signal.",
+   "home": "ch2:signal-elements"
+  },
+  "ratio r": {
+   "name": "r, bits per signal element",
+   "def": "The number of data elements carried by each signal element.",
+   "home": "ch2:signal-elements"
+  },
+  "signal rate": {
+   "name": "signal rate",
+   "def": "The number of signal elements per second, in baud.",
+   "home": "ch2:signal-elements"
+  },
+  "signal rate S": {
+   "name": "S, the signal rate",
+   "def": "The number of signal elements per second, in baud.",
+   "home": "ch2:signal-elements"
+  },
+  "data rate N": {
+   "name": "N, the bit rate",
+   "def": "The number of data bits per second.",
+   "home": "ch2:signal-elements"
+  },
+  "polar": {
+   "name": "polar",
+   "def": "Using a positive and a negative voltage.",
+   "home": "ch2:nrz"
+  },
+  "bipolar": {
+   "name": "bipolar",
+   "def": "Using three levels, where one bit value is zero volts and the other alternates between positive and negative.",
+   "home": "ch2:bipolar"
+  },
+  "Differential Manchester": {
+   "name": "Differential Manchester",
+   "def": "A line code with a change in the middle of every bit. A change at the start means 0, no change means 1.",
+   "home": "ch2:diff-manchester"
+  },
+  "line block coding": {
+   "name": "block coding",
+   "def": "Replacing each group of bits with a longer group before line coding.",
+   "home": "ch2:block-coding"
+  },
+  "modem": {
+   "name": "modem",
+   "def": "A device that turns digital data into an analog signal and back.",
+   "home": "ch2:modem"
+  },
+  "multiplexing": {
+   "name": "multiplexing",
+   "def": "Sending several signals over one link at the same time.",
+   "home": "ch2:multiplexing"
+  },
+  "mux": {
+   "name": "multiplexer (MUX)",
+   "def": "The device that combines several inputs onto one link.",
+   "home": "ch2:multiplexing"
+  },
+  "demux": {
+   "name": "demultiplexer (DEMUX)",
+   "def": "The device that separates the signals at the far end.",
+   "home": "ch2:multiplexing"
+  },
+  "FDM": {
+   "name": "FDM, frequency-division multiplexing",
+   "def": "Each signal is moved to its own band of frequencies, and all travel at once.",
+   "home": "ch2:fdm"
+  },
+  "carrier": {
+   "name": "carrier",
+   "def": "A high-frequency sine wave that a signal is combined with, to move it to another band.",
+   "home": "ch2:fdm"
+  },
+  "guard band": {
+   "name": "guard band",
+   "def": "An unused strip of frequencies between two channels.",
+   "home": "ch2:guard-bands"
+  },
+  "WDM": {
+   "name": "WDM, wavelength-division multiplexing",
+   "def": "Several light beams of different wavelengths in one fibre.",
+   "home": "ch2:wdm"
+  },
+  "TDM": {
+   "name": "TDM, time-division multiplexing",
+   "def": "The inputs take turns on the link, each in its own time slot.",
+   "home": "ch2:tdm"
+  },
+  "slot": {
+   "name": "time slot",
+   "def": "The short time in which the link carries one unit of one input.",
+   "home": "ch2:tdm"
+  },
+  "TDM frame": {
+   "name": "frame, in TDM",
+   "def": "One full round of time slots. It is not a data-link layer frame.",
+   "home": "ch2:tdm"
+  },
+  "interleaving": {
+   "name": "interleaving",
+   "def": "Taking one unit from each input in turn.",
+   "home": "ch2:framing-bits"
+  },
+  "framing bit": {
+   "name": "framing bit",
+   "def": "An extra bit in each TDM frame, in a known pattern, that keeps the two ends in step.",
+   "home": "ch2:framing-bits"
+  },
+  "PCM": {
+   "name": "PCM, pulse code modulation",
+   "def": "Turning a voice into bits: measure it at regular times and write each measurement in binary.",
+   "home": "ch2:t1"
+  },
+  "DS": {
+   "name": "DS, digital signal service",
+   "def": "A level in the American ladder of multiplexed lines. DS-1 travels on a T-1 line.",
+   "home": "ch2:ds-hierarchy"
+  },
+  "multilevel TDM": {
+   "name": "multilevel multiplexing",
+   "def": "Joining slow inputs first, until all inputs have the same rate.",
+   "home": "ch2:unequal-rates"
+  },
+  "multislot TDM": {
+   "name": "multiple-slot multiplexing",
+   "def": "Giving a fast input more than one slot per frame.",
+   "home": "ch2:unequal-rates"
+  },
+  "pulse stuffing": {
+   "name": "pulse stuffing",
+   "def": "Adding dummy bits to a slow input until its rate fits.",
+   "home": "ch2:unequal-rates"
+  },
+  "synchronous TDM": {
+   "name": "synchronous TDM",
+   "def": "Every input owns a fixed slot in every frame, used or not.",
+   "home": "ch2:statistical"
+  },
+  "statistical TDM": {
+   "name": "statistical TDM",
+   "def": "Slots are given only to inputs that have data, so each slot carries an address.",
+   "home": "ch2:statistical"
+  },
+  "spread spectrum": {
+   "name": "spread spectrum",
+   "def": "Using much more bandwidth than the signal needs, to protect it.",
+   "home": "ch2:fhss"
+  },
+  "FHSS": {
+   "name": "FHSS, frequency hopping spread spectrum",
+   "def": "The carrier changes after every short interval, in an order both ends know.",
+   "home": "ch2:fhss"
+  },
+  "hop bits k": {
+   "name": "k, bits in a hop code",
+   "def": "k bits choose one of 2 to the power k frequencies. Here k is 3.",
+   "home": "ch2:fhss"
+  },
+  "DSSS": {
+   "name": "DSSS, direct sequence spread spectrum",
+   "def": "Each data bit is replaced by several shorter chips.",
+   "home": "ch2:dsss"
+  },
+  "spreading code": {
+   "name": "spreading code",
+   "def": "The fixed row of chips that replaces each data bit.",
+   "home": "ch2:dsss"
+  },
+  "packet switch": {
+   "name": "packet switch",
+   "def": "A device that moves each packet from an input link to the right output link.",
+   "home": "ch2:packet-switch"
+  }
+ },
+ "symbols": [],
+ "synonyms": {
+  "baud": "signal rate symbol rate",
+  "mux": "multiplexer",
+  "snr": "signal to noise ratio decibel",
+  "t1": "t-1 ds-1",
+  "ami": "alternate mark inversion",
+  "dsss": "spread spectrum chips",
+  "fhss": "frequency hopping"
+ }
+}

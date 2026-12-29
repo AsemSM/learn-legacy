@@ -1,0 +1,438 @@
+--- page 1 ---
+Key Answers
+Multiple-Choice Questions
+1 A
+2 C
+3 A
+4 A
+5 D
+6 B
+7 C
+8 D
+9 B
+10 C
+11 B
+12 B
+13 B
+14 D
+15 A
+16 B
+17 C
+18 D
+19 A
+20 B
+21 D
+22 C
+23 C
+24 B
+25 D
+26 B
+27 A
+28 C
+29 C
+30 C
+31 A
+32 B
+33 B
+34 C
+35 D
+36 C
+37 B
+38 A
+39 D
+40 C
+41 C
+42 A
+43 D
+44 B
+45 C
+46 C
+47 B
+48 B
+49 B
+50 D
+51 C
+52 B
+--- page 2 ---
+[65 points] Multiple-Choice Questions
+Mark the best answer for each question below on the Bubble Sheet. Note 
+that only one choice should be chosen.
+Q1: [1.25 x 52 = 65 marks]
+1. What does the term "telecommunication" refer to________
+a) Communication at a distance
+b) Local communication
+c) Communication within a network
+d) Communication between devices
+2. In a fully connected mesh topology with six computers, we need ________ links.
+a) 6
+b) 36 
+c) 15
+d) None of the choices are correct
+3. The main function of a router in a network is to:
+a) Direct data packets between different networks
+b) Connect computers within a LAN
+c) Provide wireless connectivity
+d) Encrypt data for transmission
+4. The presentation layer in the OSI model does not ensure ___
+a) Synchronization
+b) Compression
+c) Translation
+d) Encryption
+5. IMAP4 follows the following strategy _____
+a) Both push and pull
+b) Either push or pull
+c) Push
+d) Pull
+6. What is the main characteristic of a circuit-switched network?
+a) It uses packet switching.
+b) It provides a dedicated communication path.
+c) It allows multiple devices to share the same link.
+d) It operates asynchronously.
+7. Which layer in the TCP/IP model adds a header with the source and destination IP 
+addresses? 
+a) Application layer
+b) Transport layer
+c) Network layer
+d) Data-link layer
+--- page 3 ---
+8. The term "port number" is associated with which layer in the TCP/IP model?
+a) Physical layer
+b) Data-link layer
+c) Network layer
+d) Transport layer
+9. Which layer of the TCP/IP model is primarily responsible for error detection and 
+correction?
+a) Physical layer
+b) Data-link layer
+c) Network layer
+d) Application layer
+10.In the context of socket programming, what does the AF_INET constant represent?
+a) Address Family for IPv6
+b) Asynchronous File Input
+c) Address Family for IPv4
+d) Advanced File Integrity
+11.Which protocol is connection-oriented and provides reliable, ordered data delivery?
+a) UDP (`SOCK_DGRAM`)
+b) TCP (`SOCK_STREAM`)
+c) ICMP
+d) HTTP
+12.To create a UDP socket, you would use:….?
+a) s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+b) s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+c) s = socket.socket(socket.UDP, socket.DATAGRAM)
+d) s = socket.socket(socket.IP, socket.UDP)
+13.Which of the following scenarios necessarily requires the operating system to assign an 
+ephemeral port?
+a) A server binds to a well-known port (e.g., 80) to listen for HTTP requests
+b) A client initiates a TCP connection to a remote server
+c) A DNS server listens on port 53 for incoming UDP requests
+d) A raw socket is created for direct IP access
+14.A zone is defined by:……?
+a) A single IP address
+b) Root server configuration
+c) The top-level domain only
+d) The portion of the DNS namespace managed by one server
+15.In recursive resolution, if a resolver does not know the IP, it:
+a) Queries other DNS servers until an answer is found
+--- page 4 ---
+b) Returns an error immediately
+c) Waits for client to provide IP
+d) Stops resolution
+16.In iterative resolution, the client:
+a) Requests the resolver to find IP recursively
+b) Contacts each server in sequence using referrals
+c) Waits for resolver to resolve fully
+d) Does not contact any server
+17.In FTP active mode, which side opens the data connection?
+a) Client
+b) Both simultaneously
+c) Server
+d) Proxy
+18.What is the primary function of the SMTP protocol?
+a) Deliver emails to the recipient's inbox
+b) Encrypt emails for secure transmission
+c) Store emails on the mail server
+d) Transfer emails between mail servers
+19.Observe the following diagram:
+What are the A, B, and C protocols used in the above diagram?
+a) SMTP – SMTP – POP3 or IMAP4
+b) SMTP – POP3 – IMAP4
+c) POP3 – SMTP – IMAP4
+d) HTTP – POP3 - SMTP
+20.Which of the following is true for passive mode?
+a) Server initiates data connection
+b) Client initiates data connection to server’s chosen port
+c) Server listens only on port 20
+d) Control and data use same socket
+--- page 5 ---
+21.Which TCP port is used by default for FTP control connection?
+a) 20
+b) 22
+c) 23
+d) 21
+22.Which of the following correctly describes the sender’s sliding window movement in 
+Go-Back-N?
+a) Moves by one for every ACK
+b) Moves backward on timeout
+c) Moves by number of packets acknowledged cumulatively
+d) Moves independently of ACKs
+23.In Go-Back-N, the sender window size is 4, and the receiver window size is 1. What 
+happens if packet 2 arrives in the receiver while packet 1 is missing?
+a) Packet 2 is buffered
+b) Receiver sends ACK(3)
+c) Receiver drops packet 2 and sends ACK(1)
+d) Receiver sends NAK(2)
+24.Why does FTP separate control and data connections?
+a) To simplify authentication
+b) To allow simultaneous file and command exchange
+c) To reduce TCP port usage
+d) To avoid using SSL 
+25.In Go-Back-N, suppose packets 0, 1, 2, 3 and 4 are sent; packet 1 and ACK(2) are both 
+lost. Which packets are re-transmitted after timeout?
+a) Packet 1 only
+b) Packets 2, 3, 4
+c) Packet 0 only
+d) Packets 1, 2, 3, 4
+26.
+GET /index.html HTTP/1.0 
+Host: www.example.com
+What will the server assume about the connection?
+a) It will keep the connection open by default
+b) It will close the connection by default
+c) It depends on the Connection header
+d) It will always pipeline requests
+27.A sender is using Selective Repeat with a window size of 4. The sequence numbers 
+available are from 0 to 7. What is the maximum number of outstanding packets that 
+can be unacknowledged at a time?
+a) 4
+b) 8
+c) 7
+d) 3
+--- page 6 ---
+28.In non-persistent HTTP, downloading 4 objects from same server requires:…?
+a) 1 TCP connection
+b) 2 TCP connections
+c) 4 TCP connections
+d) Unlimited reuse
+29.Which version of HTTP made persistent connection default?
+a) HTTP/0.9
+b) HTTP/1.0
+c) HTTP/1.1
+d) HTTP/2
+30.In Selective Repeat, Sender sends packets 0–3. Packet 1 lost, packets 2 and 3 buffered. 
+If packet 1 retransmission is lost again, what happens?
+a) Receiver discards packets 2 and 3
+b) Receiver delivers packets 2 and 3 out of order
+c) Receiver keeps waiting with packets 2 and 3 buffered
+d) Receiver sends cumulative ACK
+31.If Sf = 5, Sn = 8, and window size = 4, In Selective Repeat, which packets can the 
+sender still send?
+a) Packet 8
+b) Packets 8 and 9
+c) Packets 8,9,10
+d) None
+32.Cookies are mainly used for:.?
+a) Multiplexing connections
+b) Maintaining state/session
+c) Reducing packet size
+d) Upgrading protocols
+33.
+HTTP/1.1 200 OK 
+Set-Cookie: theme=dark; Max-Age=3600 
+How long does this cookie persist? 
+a) Until browser closes
+b) 3600 seconds
+c) Forever
+d) Until logout
+34.What is the primary function of TCP flow control?
+a) To adjust the transmission rate based on congestion
+b) To detect and correct packet loss
+c) To ensure that the sender does not overwhelm the receiver with too much data
+d) To terminate idle connections
+--- page 7 ---
+35.Which is TRUE about Selective Repeat?
+a) It always uses cumulative ACKs
+b) Receiver discards out-of-order packets
+c) Requires smaller buffer than Go-Back-N
+d) Out-of-order packets are buffered
+36.Which protocol requires the largest buffer space at the receiver?
+a) Stop-and-Wait
+b) Go-Back-N
+c) Selective Repeat
+d) All equally
+37.In Selective Repeat, an ACK for packet 5 means:?
+a) Packets 0–5 are received
+b) Only packet 5 is received
+c) Packets 0–4 are received
+d) All previous packets are acknowledged
+38.UDP packets have a fixed-size header of _______ bytes.
+a) 8
+b) 16
+c) 40
+d) 32
+39.Which of the following does UDP provide?
+a) flow control
+b) connection-oriented delivery
+c) error control
+d) None of the choices are correct
+40.The ports ranging from 0 to 1,023 are called the ___________ ports. The ports ranging 
+from 1,024 to 49,151 are called ___________ ports. The ports ranging from 49,152 to 
+65,535 are called the ___________ ports.
+a) registered; dynamic or private; well-known
+b) private or dynamic; well-known; registered 
+c) well-known; registered; dynamic or private
+d) private or dynamic; registered; well-known 
+--- page 8 ---
+41.A UDP packet is called a:
+a) Segment
+b) Frame
+c) Datagram
+d) Cell
+42.Which application is best suited for UDP?
+a) Real-time video call
+b) Email transfer
+c) File transfer
+d) Banking transaction
+43.The first step in TCP connection establishment sets which flag?
+a) ACK
+b) FIN
+c) RST
+d) SYN
+44. TCP provides which type of delivery?
+a) Message-oriented
+b) Stream-oriented
+c) Frame-based
+d) Datagram-based
+45.Which TCP field indicates how much data the receiver can accept?
+a) Sequence number
+b) ACK number
+c) rwnd
+d) Urgent pointer
+46.TCP uses which mechanisms for reliability?
+a) GBN only
+b) SR only
+c) Combination of GBN and SR
+d) None
+47.Which protocol balances features of TCP and UDP for multimedia?
+a) FTP
+b) SCTP
+c) ARP
+d) HTTP
+--- page 9 ---
+48.Which TCP flag is used for connection termination?
+a) SYN
+b) FIN 
+c) ACK 
+d) URG
+49.TCP buffers are necessary because:
+a) IP is unreliable
+b) Applications write/read at different rates 
+c) Ports are limited 
+d) Segments are fixed size
+50.Which TCP feature limits the size of the receiver's buffer to avoid overwhelming it?
+a) Window Scaling
+b) Congestion Control
+c) Time-Wait Timer
+d) Flow Control
+51.If an ACK is corrupted, how does Selective Repeat recover?
+a) Sender assumes success
+b) Receiver retransmits ACK
+c) Sender retransmits the packet after timeout
+d) Deadlock occurs 
+52.Which TCP/IP layer is responsible for packet delivery between networks?
+a) Application layer
+b) Network layer
+c) Transport layer
+d) Data-link layer
+--- page 10 ---
+Q2: [1 x 15 = 15 marks]
+Match the correct answer for the following questions. In the first column “Your Answer”, 
+just write the number of the selected answer from the column “Choices”.
+Your
+Answer No# Question Choices
+15 1
+In TCP, one end can stop sending data while still 
+receiving data. The server needs all the data 
+before processing can begin (sorted process)
+1 - ICANN
+14 2
+Measured by the frequency of failure, the time it 
+takes a link to recover from a failure, and the 
+network’s robustness in the case of a catastrophe. 2 - DNSSEC
+10 3
+In ____ topology, each device has a dedicated 
+point-to-point link to a central controller known as 
+a hub
+3 - MIME
+9 4
+This figure represents: 
+4 – WAN
+8 5
+Defines the electrical characteristics of the signals 
+used to transmit the data (signal voltage, duration
+of voltages)
+5 – Socket 
+Interface
+5 6
+a set of instructions that provide communication 
+between the application layer and the operating 
+system
+6 - TCP
+12 7 Updates the DNS records automatically when an IP 
+changes 7 - Proxy 
+13 8 In UNIX and Windows, the ______ utility can be 
+used to retrieve address/name mapping 8 – Physical Layer
+4 9
+Network that covers a large geographical area. 9 - Circuit￾Switched 
+Network 
+1 10
+New domains are added to the DNS through a 
+registrar, which is a commercial entity registered 
+with _____.
+10 - Star
+2 11 Technology provides message origin authentication 
+and message integrity using a digital signature 11 - Socket
+7 12 The ____server reduces the load on the original 
+server, decreases traffic, and improves latency. 12 - DDNS
+3 13 Supplementary protocol that allows non-ASCII data 
+to be sent through email. 
+13 - nslookup
+11 14 A combination of IP address and port number forms 
+a _______ address. 14 - Reliability
+6 15 Not good for multimedia (too much delay), but 
+great for reliable file transfer. 15 - Half-Close
+--- page 11 ---
+Q3: [10 marks]
+Utilize the Base64 conversion table below to transform non-ASCII data into ASCII data. Fill in 
+the blanks 
+Non-ASCII data
+ASCII data
+10101101 11001001 01110010
+101011 011100 100101 110010
+43 28 37 50
+r c I y
+Base64 Convertor
+--- page 12 ---
+Q4: [1 x 5 = 5 marks]
+The following is a dump (contents) of a UDP header in hexadecimal format:
+0054FD0000850000
+No Question Your answer
+a What is the source port number? 84
+b What is the destination port number? 64768
+c What is the length of the data? 125, 133-8=125
+d
+Is the packet being sent from the client to the 
+server, or from the server to the client? server to a client
+e
+Has the sender calculated a checksum for this 
+packet?
+The sender did not calculate a 
+checksum (checksum = 0x0000
+--- page 13 ---
+Q4: [1 x 5 = 5 marks]
+Sequence order in recursive query: Write the correct sequence in the table below:
+Client Root TLD Authoritative Client
+Client
+TLD
+Authoritative Root
+Client

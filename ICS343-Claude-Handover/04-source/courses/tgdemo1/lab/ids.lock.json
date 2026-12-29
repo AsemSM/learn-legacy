@@ -1,0 +1,79 @@
+{
+ "chapter": "lab",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|TGDEMO 1|Graph lab figures|",
+   "s": 0,
+   "t": "TGDEMO 1",
+   "h": "Graph lab figures",
+   "q": ""
+  },
+  {
+   "id": "graph-d4",
+   "fp": "1|Figures|A graph at the slide's coordinates|",
+   "s": 1,
+   "t": "Figures",
+   "h": "A graph at the slide's coordinates",
+   "q": ""
+  },
+  {
+   "id": "graph-f72",
+   "fp": "1|Figures|Three initial nodes and a loop|",
+   "s": 1,
+   "t": "Figures",
+   "h": "Three initial nodes and a loop",
+   "q": ""
+  },
+  {
+   "id": "prime-steps",
+   "fp": "1|Figures|Growing the simple paths|",
+   "s": 1,
+   "t": "Figures",
+   "h": "Growing the simple paths",
+   "q": ""
+  },
+  {
+   "id": "coverage-matrix",
+   "fp": "1|Figures|Which test tours which prime path|",
+   "s": 1,
+   "t": "Figures",
+   "h": "Which test tours which prime path",
+   "q": ""
+  },
+  {
+   "id": "nc-not-ec",
+   "fp": "1|Figures|Node coverage without edge coverage|",
+   "s": 1,
+   "t": "Figures",
+   "h": "Node coverage without edge coverage",
+   "q": ""
+  },
+  {
+   "id": "tours",
+   "fp": "1|Figures|Direct tour, sidetrip, detour|",
+   "s": 1,
+   "t": "Figures",
+   "h": "Direct tour, sidetrip, detour",
+   "q": ""
+  },
+  {
+   "id": "dataflow",
+   "fp": "1|Figures|Following the current def of i|",
+   "s": 1,
+   "t": "Figures",
+   "h": "Following the current def of i",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "1|Finish||",
+   "s": 1,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": []
+}

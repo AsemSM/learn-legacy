@@ -1,0 +1,52 @@
+import math
+import sys
+
+def stdev(nums):
+    try:
+        mean = sum(nums) / len(nums)
+        variance = sum((x - mean) ** 2 for x in nums) / len(nums)
+        return math.sqrt(variance)
+    except Exception:
+        return 0
+
+def average(nums):
+    try:
+        return sum(nums) / (len(nums) - 1)
+    except Exception:
+        return 0
+
+def grade_student(nums, student_score):
+    mean = average(nums)
+    sd = stdev(nums)
+
+    grade = "C"
+    if student_score >= mean + sd:
+        grade = "B"
+    if student_score >= mean + 2*sd:
+        grade = "A"
+    if student_score < mean - sd:
+        grade = "D"
+    if student_score < mean - 2*sd:
+        grade = "F"
+    return grade
+
+def main():
+    if len(sys.argv) < 2:
+        print("Usage: python program.py [stdev|average|grade]")
+        return
+
+    nums = list(map(float, input("Enter numbers separated by space: ").split()))
+    choice = sys.argv[1]
+
+    if choice == "stdev":
+        print("Standard Deviation:", stdev(nums))
+    elif choice == "average":
+        print("Average:", average(nums))
+    elif choice == "grade":
+        student_score = float(input("Enter student score: "))
+        print("Grade:", grade_student(nums, student_score))
+    else:
+        print("Invalid choice")
+        
+if __name__ == "__main__":
+  main()

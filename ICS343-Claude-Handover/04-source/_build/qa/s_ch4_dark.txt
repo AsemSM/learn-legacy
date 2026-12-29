@@ -1,0 +1,30 @@
+0 start rem578 
+1 one-cable rem745 
+2 rivals rem735 
+3 ieee802 rem711 
+4 manchester rem827 
+7 frame rem757 
+8 frame-size rem737 
+9 why-limits rem763 
+10 best-effort rem712 
+13 mac rem784 
+14 line-order rem673 
+15 three-types rem751 
+16 read-hex rem0 
+18 two-addresses rem752 small: 11.0px x8 [1|2|4]; 12.0px x12 [2|1|1]
+19 arp rem691 
+20 arp-far rem741 
+23 names10 rem799 
+24 efficiency rem0 scroll: nt-disp auto 101>28
+25 bridge rem736 
+26 switch-domains rem763 
+27 full-duplex rem761 
+30 ten-times rem795 
+31 fast-signal rem762 
+32 gigabit-mac rem811 
+33 gigabit-cables rem727 
+34 ten-gig rem762 
+35 what-survived rem735 
+37 topologies rem736 
+39 finish rem0 
+ERR []

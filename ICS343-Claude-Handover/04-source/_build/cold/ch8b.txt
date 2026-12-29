@@ -1,0 +1,146 @@
+## start | An index for the index
+The last chapter ended with a binary search that reads 15 index blocks to find one row. Each of those blocks holds 400 entries, and the search used every block for one small question: before or after?
+Think of a large dictionary. Nobody opens it in the middle and halves it. You look at the letters on the edge of the pages, which take you to the right part at once. Those letters are a second, much smaller index that points into the first.
+We will put such an index on top of our index, and another on top of that, until the highest one fits in a single block. Then a search simply walks down. The 15 reads become 3.
+
+[Figure on the right: none]
+[Remember: ]
+
+## multi-level | Walk down from the top block
+In the figure, Flight is sorted by airport, and the bottom level of the index has one entry for each table block. It is the sparse index you already know. The level above has one entry for each block of the bottom level, and it fits in one block. Together they form a multi-level index.
+Look for FRA. The database reads the top block first. It holds ATL, MIN and SEA, and FRA lies between ATL and MIN, so the pointer of ATL is the right one. In the bottom block FRA lies between FLL and GRB, so the pointer of FLL leads to the table block. One block on each level, and then the table block.
+Must the levels be sparse? Above the bottom, always. An index level is itself a sorted list, so one entry for each block of it is enough. The bottom level is different, because it points into the table. If the table is sorted on this column, it can be sparse. If not, the bottom level must be dense.
+Levels are counted from the top, so level 1 is the single top block. The table is not a level.
+
+[Figure on the right: none]
+[Remember: Above the bottom every level is sparse. The bottom is sparse for a primary index and dense for a secondary one.]
+
+## fan-out | Each level is hundreds of times smaller
+How many levels does a large table need? Fewer than most people guess. The number that decides is the fan-out, the number of index entries in one block. With blocks of 4,000 bytes and entries of 10 bytes, the fan-out is 400.
+Take 10 million rows and a dense bottom level. It has 10 million entries, which fill 25,000 blocks. The level above needs one entry for each of these blocks, 25,000 entries in 63 blocks. The next has 63 entries, and they fit in one block. That is the top, so there are 3 levels.
+Dividing by 400 until one block is left is what a logarithm counts:
+dense: levels = logfan-out (rows)
+sparse: levels = logfan-out (rows ÷ rows per block)
+Both are rounded up. The only difference is what the bottom level must list, all rows or all table blocks. Here log400 10,000,000 is 2.69, so 3 levels.
+
+[Figure on the right: none]
+[Remember: Fan-out = index block size ÷ entry size. Take the log to that base of what the bottom level lists, and round up.]
+
+## few-levels | A thousand times more rows, one or two more levels
+A logarithm grows very slowly, and here it works for us. With a fan-out of 400, a dense index on 1 million rows has 3 levels. On 1 billion rows it has 4. A table a thousand times larger costs one more read.
+A smaller fan-out means more levels. If an entry is long and only 100 fit in a block, the same two tables need 3 and 5 levels. So a short indexed column gives a flatter index.
+A sparse index has less to list, so it is sometimes one level lower, but not always. With a fan-out of 100, both kinds have 3 levels at 1 million rows. Rounding up hides the difference, so calculate instead of guessing.
+As a rule of thumb, dense indexes usually have four levels or less, and sparse ones three or less.
+
+[Figure on the right: none]
+[Remember: More rows add levels very slowly. Longer entries lower the fan-out and can add a level.]
+
+## reads | Four ways to find one row
+We can now put all the ways of searching side by side. The table is the same as before: 10 million rows of 100 bytes in 250,000 blocks, with index entries of 10 bytes and blocks of 4,000 bytes. A query looks for one value.
+A table scan may read all 250,000 blocks. An index scan reads up to 25,000 index blocks and then one table block. A binary search on the same index reads at most 15 index blocks, because log₂ 25,000 is 14.6, and then one table block. A multi-level search reads 3 index blocks and one table block.
+The formulas are easy to confuse, so look at what stands inside each logarithm. A binary search takes the base 2 and the number of index blocks. A dense multi-level search takes the base fan-out and the number of rows. A sparse one takes the base fan-out and the number of table blocks, which is rows divided by rows per block.
+In every method that uses an index, remember to add the table blocks at the end.
+
+[Figure on the right: none]
+[Remember: Binary: log₂ (index blocks). Multi-level: log to the base fan-out of rows, or of table blocks if sparse. Then add the table blocks.]
+
+## top-in-memory | Often only one index block comes from the disk
+Three reads are already few, but look at the sizes of the levels again: 1 block, 63 blocks and 25,000 blocks. The two upper levels together take 64 blocks, about a quarter of a megabyte, and every search passes through them.
+So the database keeps them in main memory. Then only the bottom block has to come from storage, and after it the table block. The search reads 3 index blocks, but only one of them from the disk. Read the question carefully, because it may ask for either number.
+This is why databases commonly use multi-level indexes and rarely single-level ones.
+A query can also touch more than one path. If it asks for THR or VAA, the database walks down once for each value, and blocks that both walks share are read once.
+
+[Figure on the right: none]
+[Remember: The upper levels are small and stay in memory. A three-level search then reads one index block from storage.]
+
+## grow | A split travels upwards
+A table does not stay as it is. Insert a flight from FSK into the figure and follow what happens, step by step.
+Its place is in a table block that is full, so the block splits, as in every sorted table. The table now has one more block, and a sparse index needs an entry for it. That entry belongs in a bottom-level block which is also full, so this block splits too. Its new half needs an entry one level higher.
+There the same thing happens. The top block is full and splits, and now two blocks stand at the top. But a search needs one place to start, so the database adds a new level above them with two entries.
+Most inserts stop much earlier. If the table block has room, a sparse index does not change at all. A dense index gets a new entry with every insert, but it splits a block only when that block is full. So a new level appears only when every block on the path is full.
+
+[Figure on the right: none]
+[Remember: A full block splits and sends one entry up. Only if all levels are full does a new top level appear.]
+
+## balanced | Why the new level is at the top
+It may seem simpler to hang a new block under the full one, at the bottom. Then that branch would be longer than the others. (A branch is a path from the top block to a bottom block.) A search for FSK would read more blocks than a search for SEA, and nobody could say in advance how long a query takes. Such an index is imbalanced.
+A level added at the top makes all branches longer by one at the same time. They stay equal, and the index stays balanced.
+Deletes work in the other direction. Blocks that become too empty are merged, and a merge removes an entry one level higher. If it goes on to the top, the highest level can disappear, again for all branches at once.
+An update of an indexed value is a delete of the old value followed by an insert of the new one. The insert may use the space that the delete has just left, so an update rarely adds a level. An exam statement with “always” in it is usually false here.
+
+[Figure on the right: none]
+[Remember: Levels are added and removed only at the top, so all branches keep the same length.]
+
+## b-trees | Is a value stored once or twice?
+Look at MIN in the index of this chapter. It stands in the top level and again in the bottom level. Is the second copy necessary?
+In a B-tree it is not kept. A value that appears in a higher level has its table pointer right there and is not repeated below. The index is more compact, and a search for MIN can stop at the top. In a B+tree every value appears in the bottom level, and only the bottom level points to the table. The higher levels just show the way.
+The repetition buys two things. The bottom level of a B+tree is a complete sorted index by itself, so it can be scanned from left to right without the levels above. And a table pointer never has to move from one level to another when rows are inserted or deleted, which in a B-tree can happen and is hard to program.
+That is why most databases use B+trees. One warning about names: people often say “B-tree” and mean a B+tree. MySQL does it too and writes BTREE for indexes that are B+trees.
+
+[Figure on the right: none]
+[Remember: B-tree: no repeats, table pointers at any level. B+tree: all values and all table pointers at the bottom.]
+
+## physical | Same answers, different speed
+You now know table structures and indexes. Choosing them for a real database is physical design. It comes after logical design, which decided the tables, columns and keys in Chapters 6 and 7.
+One test separates the two. Ask whether the choice can change the result of a query. UNIQUE on a column can, because it refuses certain rows, so it belongs to logical design, as primary and foreign keys do. An index cannot. It only changes how fast the result comes, so it belongs to physical design, together with table structures and partitions.
+The part of a database system that carries out this work is the storage engine. MySQL lets you choose one. InnoDB is the default, with full support for transactions, foreign keys and locking. MyISAM supports these only in a limited way and is common for analytic databases with few updates. MEMORY keeps all data in main memory.
+The engine sets the limits. InnoDB has heap and sorted tables, and only B+tree indexes. MEMORY also has hash indexes. Oracle Database has all four table structures.
+
+[Figure on the right: none]
+[Remember: Logical design can change what a query returns. Physical design changes only how fast.]
+
+## create-index | Which indexes already exist?
+Before you create an index in MySQL with InnoDB, know what is already there. A table with a primary key is stored as a sorted table, and it gets a primary index on that key by itself. Each foreign key gets a secondary index. A table without a primary key is a heap.
+You create the others yourself. The name comes first, then the table and its columns:
+CREATE INDEX PostalCodeIndex
+ON Address (PostalCode);
+DROP INDEX PostalCodeIndex ON Address removes it again, and SHOW INDEX FROM Address lists what exists. An index over several columns is a composite index, and its columns stand in one pair of brackets, separated by commas.
+CREATE TABLE is part of the SQL standard, but CREATE INDEX is not, since it is physical design. Most databases write it in much the same way all the same.
+
+[Figure on the right: none]
+[Remember: InnoDB indexes primary and foreign keys by itself. CREATE INDEX name ON table (columns) adds a secondary index.]
+
+## show-index | Reading the result of SHOW INDEX
+SHOW INDEX returns a table, and an exam can ask for any cell of it. It has one row for each column of each index, not one row for each index. An index on (FlightNumber, AirlineName) therefore takes two rows with the same name in Key_name. Seq_in_index is 1 for the first column and 2 for the second.
+Cardinality is the number of different values in the column. Here is a second meaning of a word you know: in Chapter 6 it was about the marks on a line. The Address table has 603 rows, so AddressID, which is unique, has cardinality 603, and CityID has only 99.
+Non_unique is worded as a negative, so read it slowly. 0 means unique, and 1 means that values may repeat. The primary key has 0.
+The Null column says YES if the column may hold NULL and is empty if it may not. Index_type is always BTREE with InnoDB.
+
+[Figure on the right: none]
+[Remember: One row for each column of each index. Non_unique 0 means unique. Cardinality counts different values.]
+
+## explain | Ask the database how it will run a query
+You have an index and a slow query. Is the index used at all? Put the word EXPLAIN in front of the statement, and the database answers with its plan, one row for each table in the query.
+Read key first. It names the index the database has chosen, and NULL means a table scan. Its neighbour possible_keys lists all the indexes that could be used. In the figure Address has two possible indexes, but key is NULL. The database looked at them and refused both.
+Why? The query keeps the addresses with a postal code above 40000. rows estimates how many rows are read, 603, and filtered says that 33.3 percent of them pass the WHERE clause. A third of the table is a high hit ratio, so a scan is cheaper than an index.
+For City the plan is quite different. For each address one city is needed, and the primary index finds it, so rows is 1 and filtered is 100.
+
+[Figure on the right: none]
+[Remember: possible_keys: could be used. key: is used, NULL for a table scan. rows: read. filtered: percent of them that pass.]
+
+## explain-type | The columns type and select_type
+Two more columns of EXPLAIN are filled with short words that must be known. type says how the rows of a table are found. Think of them from the best to the worst.
+const: at most one row can match, as in a search by primary key. eq_ref: one row is read for each row that comes from the other tables, which is typical when a join uses a primary key. range: the column is compared with constants by BETWEEN, LIKE or IN. ALL: the whole table is scanned. Although it sounds complete and good, ALL is the one to worry about.
+select_type says which part of the statement the row belongs to. A query without another query inside it is SIMPLE, also when it joins several tables. In a nested query the outer SELECT is PRIMARY and the inner one is SUBQUERY. This PRIMARY has nothing to do with a primary key. In the column key, however, PRIMARY is the name of the index on the primary key.
+
+[Figure on the right: none]
+[Remember: type ALL is a table scan. select_type PRIMARY is an outer query, while key PRIMARY is the primary index.]
+
+## tuning | From a slow query to a new index
+All the pieces come together in the work of a database administrator. A user complains, and the administrator opens the slow query log, a file where MySQL records the queries that take long. One of them looks for the districts of the city Aurora.
+EXPLAIN shows for City: key NULL, rows 600, filtered 10. The database reads 600 rows and throws most of them away. A high rows value with a low filtered value is the sign of a missing index. The WHERE clause names CityName, so that is the column to index. After CREATE INDEX CityNameIndex ON City (CityName), EXPLAIN shows the new index in key, and rows has fallen to 1.
+An index that no query ever uses should go, because it still slows every insert. But look at more than the slow queries before you drop it. An index that never appears there may be the very reason why other queries are fast.
+If a table is so large that a query is still slow, it can be split into partitions, parts that are stored separately, often by ranges of a column. This helps when the slow queries need only a small part of the rows and their WHERE clause names that column.
+
+[Figure on the right: none]
+[Remember: Slow query log, EXPLAIN, then an index where rows is high and filtered is low. Partition very large tables last.]
+
+## lab | An index can help without reading fewer rows
+The lab works with a table of 1,000 films and shows two very different ways in which an index helps.
+The first query looks for the title ALONE TRIP. With an index on title, EXPLAIN gives key idx_title and rows 1. Drop the index and ask again: key is NULL and rows is 1,000. Nothing in the query changed, and it still returns the same film.
+The second query counts the films of each rating, SELECT rating, count(*) FROM film GROUP BY rating. Without an index, key is NULL and rows is 1,000. Now create idx_rating. The key column shows it, but rows is still 1,000. Was the index useless?
+No. Every film must be counted, so nothing can be skipped. But through the index the rows arrive in the order of their rating, all films with one rating together, and each group can be counted as it passes. So check key and rows together, and ask what the query needs.
+
+[Figure on the right: none]
+[Remember: For WHERE an index can lower rows. For GROUP BY it delivers the rows in order, even if all must be read.]
+

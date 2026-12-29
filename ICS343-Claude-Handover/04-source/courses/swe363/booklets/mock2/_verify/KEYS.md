@@ -1,0 +1,145 @@
+# Clinic Appointments (mock 2): keys checked on Node v24.13.0, Express 5.3.0, Mongoose 9.13.6, jwt-simple 0.6, bcryptjs 3, React 18.3.1 in Chromium (playwright-core 1.66)
+
+- S1 rows: ["Mon 10:00, Dr. Omar: mona 200 SAR (done)","Tue 11:00, Dr. Huda: mona 150 SAR","Tue 9:30, Dr. Huda: ali 150 SAR","Thu 8:45, Dr. Omar: sami 200 SAR (cancelled)"]
+- S1 summary: "2 booked, fees 300 SAR", network ["GET /api/appointments?doctor= 200"], login form 1, booking form 1, My appointments 0
+- S2 day Tue: rows: ["Tue 11:00, Dr. Huda: mona 150 SAR","Tue 9:30, Dr. Huda: ali 150 SAR"], summary "2 booked, fees 300 SAR", network []
+- S2 then doctor Omar: rows: [], network ["GET /api/appointments?doctor=Dr.%20Omar 200"], route saw [{"filter":"{\"doctor\":\"Dr. Omar\"}","reqQuery":"{\"doctor\":\"Dr. Omar\"}"}], server log ["GET /api/appointments"]
+- S2 then any day: rows: ["Mon 10:00, Dr. Omar: mona 200 SAR (done)","Thu 8:45, Dr. Omar: sami 200 SAR (cancelled)"], summary "0 booked, fees 0 SAR", network count 1
+- S2 then all doctors: route saw: [{"filter":"{}","reqQuery":"{\"doctor\":\"\"}"}], rows 4
+- S2 raw GET ?doctor=Dr. Ali: 200 []
+- S2 raw GET ?Doctor= (capital D): 200 4 items
+- S2 raw GET /api/appointment (typo): 404 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>Cannot GET /api/
+- S3 username Ali: error ["Wrong username or password"], network ["POST /api/auth 401"]
+- S3 ali / ALI2025: error ["Wrong username or password"], network ["POST /api/auth 401"], storage {"token":null,"user":null}
+- S3 ali / ali2025 screen: "Clinic Appointments | Hello, ali Log out | All doctors | Dr. Huda | Dr. Omar | Any day | Mon | Tue | Wed | Thu | Fri | My appointments | Mon 10:00, Dr. Omar: mona 200 SAR (done) | Tue 11:00, Dr. Huda: mona 150 SAR | Tue 9:30, Dr. Huda: ali 150 SARCancel | Thu 8:45, Dr. Omar: sami 200 SAR (cancelled) | 2 booked, fees 300 SAR | Dr. Huda | Dr. Omar | Mon | Tue | Wed | Thu | Fri | Book"
+- S3 storage: {"token":"eyJ0eXAiOiJKV1QiLCJh...","user":"{\"username\":\"ali\",\"role\":\"patient\"}"}, server log ["POST /api/auth","POST /api/auth","POST /api/auth"]
+- S3 token payload: {"username":"ali","role":"patient"}, segments 3
+- S3 raw login body: 200 keys token,user
+- S3 raw login unknown user: 401 {"error":"Wrong username or password"}
+- S3 after refresh: "Clinic Appointments | Hello, ali Log out | All doctors | Dr. Huda | Dr. Omar | Any day | Mon | Tue | Wed | Thu | Fri | My appointments | Mon 10:00, Dr. Omar: mona 200 SAR (done) | Tue 11:00, Dr. Huda: mona 150 SAR | Tue 9:30, Dr. Huda: ali 150 SARCancel | Thu 8:45, Dr. Omar: sami 200 SAR (cancelled) | 2 booked, fees 300 SAR | Dr. Huda | Dr. Omar | Mon | Tue | Wed | Thu | Fri | Book"
+- S4 book Huda Tue 9:30 (taken): error ["Slot taken"], network ["POST /api/appointments 400"], time box "9:30"
+- S4 book with empty time: error ["Appointment validation failed: time: Path `time` is required."], network ["POST /api/appointments 400"]
+- S4 book Omar Thu 8:45 (the cancelled slot): error none, network ["POST /api/appointments 201"], route saw [{"xauth":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6ImFsaSIsInJvbGUiOiJwYXRpZW50In0.C0gmIQL2-GfjtZhWwpmEcHjZu-o1UbTUIaNXhpn4UCU","type":"string"},{"postBody":"{\"doctor\":\"Dr. Omar\",\"day\":\"4\",\"time\":\"8:45\"}","dayType":"string"}], rows ["Mon 10:00, Dr. Omar: mona 200 SAR (done)","Tue 11:00, Dr. Huda: mona 150 SAR","Tue 9:30, Dr. Huda: ali 150 SARCancel","Thu 8:45, Dr. Omar: sami 200 SAR (cancelled)","Thu 8:45, Dr. Omar: ali 150 SARCancel"], summary "3 booked, fees 450 SAR"
+- S4 form after: ["Dr. Omar","4",""], db ["ali:Dr. Huda:2(number):9:30:booked","mona:Dr. Omar:1(number):10:00:done","mona:Dr. Huda:2(number):11:00:booked","sami:Dr. Omar:4(number):8:45:cancelled","ali:Dr. Omar:4(number):8:45:booked"]
+- S4 book Omar Mon 7:00: network ["POST /api/appointments 201"], rows ["Mon 10:00, Dr. Omar: mona 200 SAR (done)","Tue 11:00, Dr. Huda: mona 150 SAR","Tue 9:30, Dr. Huda: ali 150 SARCancel","Thu 8:45, Dr. Omar: sami 200 SAR (cancelled)","Thu 8:45, Dr. Omar: ali 150 SARCancel","Mon 7:00, Dr. Omar: ali 150 SARCancel"]
+- S4 after refresh rows: ["Mon 10:00, Dr. Omar: mona 200 SAR (done)","Mon 7:00, Dr. Omar: ali 150 SARCancel","Tue 11:00, Dr. Huda: mona 150 SAR","Tue 9:30, Dr. Huda: ali 150 SARCancel","Thu 8:45, Dr. Omar: sami 200 SAR (cancelled)","Thu 8:45, Dr. Omar: ali 150 SARCancel"]
+- S4 My appointments: rows ["Tue 9:30, Dr. Huda: ali 150 SARCancel","Thu 8:45, Dr. Omar: ali 150 SARCancel","Mon 7:00, Dr. Omar: ali 150 SARCancel"], network ["GET /api/appointments/mine 200"], summary "3 booked, fees 450 SAR"
+- S4 then day Thu: rows ["Thu 8:45, Dr. Omar: ali 150 SARCancel"], network ["GET /api/appointments/mine 200"]
+- S4 cancel Thu 8:45: network ["DELETE /api/appointments/6b23d3d523883afae4a3c881 204"], route saw [{"xauth":"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJ1c2VybmFtZSI6ImFsaSIsInJvbGUiOiJwYXRpZW50In0.C0gmIQL2-GfjtZhWwpmEcHjZu-o1UbTUIaNXhpn4UCU","type":"string"},{"delId":"6b23d3d523883afae4a3c881","idType":"string"}], rows []
+- S5 logout: "Clinic Appointments | Log in | All doctors | Dr. Huda | Dr. Omar | Any day | Mon | Tue | Wed | Thu | Fri | Mon 10:00, Dr. Omar: mona 200 SAR (done) | Tue 11:00, Dr. Huda: mona 150 SAR | Tue 9:30, Dr. Huda: ali 150 SAR | Thu 8:45, Dr. Omar: sami 200 SAR (cancelled) | 2 booked, fees 300 SAR", storage {"token":null,"user":null}
+- S5 logout then refresh: "Clinic Appointments | Log in | All doctors | Dr. Huda | Dr., storage {"token":null,"user":null}
+- S6 nurse screen: "Clinic Appointments | Hello, nurse Log out | All doctors | Dr. Huda | Dr. Omar | Any day | Mon | Tue | Wed | Thu | Fri | My appointments | Mon 10:00, Dr. Omar: mona 200 SAR (done) | Tue 11:00, Dr. Huda: mona 150 SARMark done | Tue 9:30, Dr. Huda: ali 150 SARMark done | Thu 8:45, Dr. Omar: sami 200 SAR (cancelled) | 2 booked, fees 300 SAR", Mark done 2, Cancel 1
+- S6 mark done 9:30: network ["PUT /api/appointments/6b23d3d823883afae4a3c883 200"], row "Tue 9:30, Dr. Huda: ali 150 SAR (done)", summary "1 booked, fees 150 SAR"
+- S6 raw PUT done again: 200 {"changed":0}
+- S6 raw PUT status finished: 200 {"changed":1}, db ["ali:Dr. Huda:2(number):9:30:finished","mona:Dr. Omar:1(number):10:00:done","mona:Dr. Huda:2(number):11:00:booked","sami:Dr. Omar:4(number):8:45:cancelled"]
+- S6 after finished, row: "Tue 9:30, Dr. Huda: ali 150 SAR (finished)", summary "1 booked, fees 150 SAR"
+- S6 raw PUT empty body: 200 {}, db ["ali:Dr. Huda:2(number):9:30:finished","mona:Dr. Omar:1(number):10:00:done","mona:Dr. Huda:2(number):11:00:booked","sami:Dr. Omar:4(number):8:45:cancelled"]
+- S6 raw PUT missing valid id: 404 Not Found
+- S6 raw PUT id abc: 400 {"error":"Cast to ObjectId failed for value \"abc\" (type string) at path \"_id\" for model \"Appointment\""}
+- S6 raw PUT as ali: 401 {"error":"Staff only"}
+- S7 mona DELETE ali 9:30: 404 {"error":"Not your appointment"}
+- S7 nurse DELETE ali 9:30: 404 {"error":"Not your appointment"}
+- S7 ali DELETE 9:30: 204 []
+- S7 ali DELETE 9:30 again: 404 {"error":"Not your appointment"}
+- S7 DELETE id abc: 500 <!DOCTYPE html> <html lang="en"> <head> <meta charset="utf-8"> <title>Error</title> </head> <body> <pre>CastError: Cast to ObjectId failed f | procErr []
+- S7 GET by id after delete: 404 Not Found
+- S7 GET by id abc: 400 {"error":"Cast to ObjectId failed for value \"abc\" (type string) at path \"_id\" for model \"Appointment\""}
+- S7 GET by id 11:00: 200 {"_id":"6b23d3dd23883afae4a3c88c","patient":"mona","doctor":"Dr. Huda","day":2,"time":"11:00","fee":150,"status":"booked","__v":0}
+- S7 GET /mine as mona: 200 ["10:00","11:00"]
+- S7 GET /mine no header: 401 {"error":"Missing token"}
+- S8 POST day 6: 400 {"error":"Appointment validation failed: day: Path `day` (6) is more than maximum allowed value (5)."}
+- S8 POST day "Tue": 500 <!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Error</title>
+</head>
+<body>
+<pre>CastError: Cast to Number failed for value &quot;Tue&quot; (type string) at path &quot;day&quot; | procErr ["CastError: Cast to Number failed for value \"Tue\" (type string) at path \"day\" for model \"Appointment\""]
+- S8 POST doctor Dr. Ali: 400 {"error":"Appointment validation failed: doctor: `Dr. Ali` is not a valid enum value for path `doctor`."}
+- S8 POST with patient mona, fee 0, room 5: 201 {"patient":"ali","doctor":"Dr. Huda","day":3,"time":"9:00","fee":0,"status":"booked","_id":"6b23d3de23883afae4a3c89a","__v":0}
+- S8 POST same slot again as mona: 400 {"error":"Slot taken"}
+- S8 POST same slot time 09:00: 201 {"doctor":"Dr. Huda","day":3,"time":"09:00","fee":150,"status":"booked","_id":"6b23d3de23883afae4a3c89b","patient":"mona","__v":0}
+- S8 POST as nurse: 201 {"doctor":"Dr. Omar","day":5,"time":"12:00","fee":150,"status":"booked","_id":"6b23d3de23883afae4a3c89c","patient":"nurse","__v":0}
+- S8 POST no token: 201 {"doctor":"Dr. Omar","day":5,"time":"13:00","fee":150,"status":"booked","_id":"6b23d3de23883afae4a3c89d","patient":"ali","__v":0}
+- S8 db: ["ali:Dr. Huda:2(number):9:30:booked","mona:Dr. Omar:1(number):10:00:done","mona:Dr. Huda:2(number):11:00:booked","sami:Dr. Omar:4(number):8:45:cancelled","ali:Dr. Huda:3(number):9:00:booked","mona:Dr. Huda:3(number):09:00:booked","nurse:Dr. Omar:5(number):12:00:booked","ali:Dr. Omar:5(number):13:00:booked"]
+- S9 PUT with role edited to staff: 401 {"error":"Invalid token"}
+- S9 token signed with another secret: 401 {"error":"Invalid token"}
+- S9 X-Auth with empty localStorage, from the page: 401 {"error":"Invalid token"}, checkToken saw [{"xauth":"null","type":"string"}]
+- S9 bcrypt: length 60, two hashes equal false, compareSync true, compareSync ALI2025 false, stored ali hash starts $2b$10$
+- S10 page with the server down: "Clinic Appointments | Log in | All doctors | Dr. Huda | Dr. Omar | Any day | Mon | Tue | Wed | Thu | Fri | Cannot load appointments. | 0 booked, fees 0 SAR", page errors []
+- S11 server log: login, doctor Huda, My appointments: ["POST /api/auth","GET /api/appointments","GET /api/appointments/mine"]
+- V1 day Tue without Number(): [], summary "0 booked, fees 0 SAR"
+- V2 no dependency array: GETs in 2 s: 283
+- V3 [] then doctor Omar: network ["GET /api/appointments?doctor= 200"], rows ["Mon 10:00, Dr. Omar: mona 200 SAR (done)","Tue 11:00, Dr. Huda: mona 150 SAR","Tue 9:30, Dr. Huda: ali 150 SAR","Thu 8:45, Dr. Omar: sami 200 SAR (cancelled)"]
+- V4 after login: "", storage {"token":"eyJ0eXAiOiJKV1QiLCJh...","user":"[object Object]"}
+- V4 after refresh: h1 count 0, errors ["\"[object Object]\" is not valid JSON","\"[object Object]\" is not valid JSON"]
+- V5 no next(): after 2.5 s: "Clinic Appointments | Log in | All doctors | Dr. Huda | Dr. Omar | Any day | Mon | Tue | Wed | Thu | Fri | 0 booked, fees 0 SAR", responses [], server log ["POST /api/auth","GET /api/appointments"]
+- V6 logger last: server log after page load and GET /api/appointment: ["GET /api/appointment"]
+- V7 login without express.json: network ["POST /api/auth 500"], screen "Clinic Appointments | Log in | All doctors | Dr. Huda | Dr. Omar | Any day | Mon | Tue | Wed | Thu | Fri | Mon 10:00, Dr. Omar: mona 200 SAR (done) | Tue 11:00, Dr. Huda: mona 150 SAR | Tue 9:30, Dr. Huda: ali 150 SAR | Thu 8:45, Dr. Omar: sami 200 SAR (cancelled) | 2 booked, fees 300 SAR", page errors ["Failed to load resource: the server responded with a status of 500 (Internal Server Error)","Unexpected token '<', \"<!DOCTYPE \"... is not valid JSON"]
+- V8 /mine below /:id, My appointments: network ["GET /api/appointments/mine 400"], error ["Log in first."], rows 4
+- V9 runValidators: PUT finished: 400 {"error":"Validation failed: status: `finished` is not a valid enum value for path `status`."}
+- V10 no return, ali PUT done: 401 {"error":"Staff only"}, db ["ali:Dr. Huda:2(number):9:30:done","mona:Dr. Omar:1(number):10:00:done","mona:Dr. Huda:2(number):11:00:booked","sami:Dr. Omar:4(number):8:45:cancelled"], procErr ["Error [ERR_HTTP_HEADERS_SENT]: Cannot set headers after they are sent to the client"]
+- V11 Cancel with === 200: network ["DELETE /api/appointments/6b23d3f423883afae4a3c931 204"], rows ["Mon 10:00, Dr. Omar: mona 200 SAR (done)","Tue 11:00, Dr. Huda: mona 150 SAR","Tue 9:30, Dr. Huda: ali 150 SARCancel","Thu 8:45, Dr. Omar: sami 200 SAR (cancelled)"]
+- V11 after refresh: ["Mon 10:00, Dr. Omar: mona 200 SAR (done)","Tue 11:00, Dr. Huda: mona 150 SAR","Thu 8:45, Dr. Omar: sami 200 SAR (cancelled)"]
+- V12 rows: ["Tue 10:00, Dr. Omar: mona 200 SAR (done)","Wed 11:00, Dr. Huda: mona 150 SAR","Wed 9:30, Dr. Huda: ali 150 SAR","Fri 8:45, Dr. Omar: sami 200 SAR (cancelled)"]
+- V13 push then same array: network ["POST /api/appointments 201"], rows 4, summary "2 booked, fees 300 SAR"
+- V14 after login: "Clinic Appointments | Hello, ali Log ou
+- V14 book Wed 9:00: network ["POST /api/appointments 401"], error ["Invalid token"], rows 4
+- J1 string compare: ["10:00","11:00","8:45","9:30"], "11:00" < "9:30" true
+- J2 JSON.parse(null): null, String(obj) "[object Object]"
+- J3 "2" === 2: false, 2 === Number("2") true, Number("") 0
+- J4 const object gets a property: {"doctor":"x"}
+- J5 fees as strings: "0150150", numbers 300
+
+## Items and the runs behind their keys
+- B-mock2-1 (key C): S1, J1
+- B-mock2-2 (key A): V12
+- B-mock2-3 (key A): V1, J3
+- B-mock2-4 (key C): S2, J4
+- B-mock2-5 (key C): S4, J5
+- B-mock2-6 (key C): S2
+- B-mock2-7 (key B): S1
+- B-mock2-8 (key B): S2
+- B-mock2-9 (key A): S1, S2
+- B-mock2-10 (key D): V2
+- B-mock2-11 (key D): V3
+- B-mock2-12 (key B): S1, J2
+- B-mock2-13 (key A): V4, J2
+- B-mock2-14 (key A): S6
+- B-mock2-15 (key D): V13
+- B-mock2-16 (key A): S4
+- B-mock2-17 (key C): S2
+- B-mock2-18 (key A): V6
+- B-mock2-19 (key A): V5
+- B-mock2-20 (key C): V7
+- B-mock2-21 (key D): V8
+- B-mock2-22 (key A): S2
+- B-mock2-23 (key D): S2
+- B-mock2-24 (key A): S2
+- B-mock2-25 (key D): S4
+- B-mock2-26 (key B): V10
+- B-mock2-27 (key A): S4
+- B-mock2-28 (key C): S4
+- B-mock2-29 (key D): S4
+- B-mock2-30 (key B): S4
+- B-mock2-31 (key A): S4
+- B-mock2-32 (key B): S6, V9
+- B-mock2-33 (key D): S6
+- B-mock2-34 (key D): S7
+- B-mock2-35 (key D): S7
+- B-mock2-36 (key B): S7
+- B-mock2-37 (key D): S8
+- B-mock2-38 (key D): S8
+- B-mock2-39 (key B): S4
+- B-mock2-40 (key B): S3
+- B-mock2-41 (key B): S3
+- B-mock2-42 (key C): S9
+- B-mock2-43 (key C): S3
+- B-mock2-44 (key B): S3
+- B-mock2-45 (key B): S9
+- B-mock2-46 (key A): V14
+- B-mock2-47 (key D): S5
+- B-mock2-48 (key C): S9
+- B-mock2-49 (key C): V11
+- B-mock2-50 (key C): S10

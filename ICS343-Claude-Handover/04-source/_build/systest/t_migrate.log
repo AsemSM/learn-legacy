@@ -1,0 +1,5 @@
+chapters ['ch3', 'ch4', 'ch6'] with a legacy key ['ch3', 'ch4', 'ch6'] skipped []
+ch3: 225 old slides, 219 map, 6 orphaned, answers carried 34, dropped (check changed) 0
+ch4: 54 old slides, 54 map, 0 orphaned, answers carried 9, dropped (check changed) 0
+ch6: 54 old slides, 54 map, 0 orphaned, answers carried 9, dropped (check changed) 0
+ERRORS []

@@ -1,0 +1,562 @@
+{
+"67": {
+"1": {
+"why": "The source MAC address changes at every router, since each link has its own sender.",
+"tag": "mac-end-to-end"
+},
+"2": {
+"why": "Both MAC addresses change on each link. Only the IP addresses stay the same all the way.",
+"tag": "mac-end-to-end"
+},
+"3": {
+"why": "The destination MAC address changes at each router, because it names only the next hop.",
+"tag": "mac-end-to-end"
+}
+},
+"69": {
+"0": {
+"why": "One shared cable is the old bus of Standard Ethernet. Fast Ethernet uses a star.",
+"tag": "topology-star"
+},
+"1": {
+"why": "A circle is a ring. Fast Ethernet does not connect stations in a ring.",
+"tag": "topology-star"
+},
+"3": {
+"why": "Stations joined one after another form a line. Fast Ethernet uses a central hub or switch.",
+"tag": "topology-star"
+}
+},
+"70": {
+"1": {
+"why": "A switch never rewrites MAC addresses. Filtering means choosing the output port from the destination address.",
+"tag": "filter-meaning"
+},
+"2": {
+"why": "A switch passes broadcast frames on to the other ports. Filtering only means not forwarding frames needlessly.",
+"tag": "switch-stops-broadcast"
+},
+"3": {
+"why": "A switch does not repair bits. Filtering means sending a frame only where it is needed.",
+"tag": "filter-meaning"
+}
+},
+"71": {
+"0": {
+"why": "That describes a hub. A switch keeps frames away from ports that do not need them.",
+"tag": "switch-as-hub"
+},
+"2": {
+"why": "A switch works at the data-link layer and does not change IP addresses.",
+"tag": "filter-meaning"
+},
+"3": {
+"why": "Filtering depends on MAC addresses, so it needs them, not removes them.",
+"tag": "filter-meaning"
+}
+},
+"73": {
+"1": {
+"why": "Changing MAC addresses is what a router does. A transparent switch leaves frames unchanged.",
+"tag": "transparent-meaning"
+},
+"2": {
+"why": "A transparent switch does have a table. It builds it automatically, so stations notice nothing.",
+"tag": "transparent-meaning"
+},
+"3": {
+"why": "Transparent has nothing to do with the medium. It means stations are unaware of the switch.",
+"tag": "transparent-meaning"
+}
+},
+"74": {
+"0": {
+"why": "Routing and fragmentation belong to the network layer. A transparent switch needs forwarding, learning and loop prevention.",
+"tag": "switch-criteria"
+},
+"1": {
+"why": "Tagging and routing are not among the three criteria. The third is loop prevention.",
+"tag": "switch-criteria"
+},
+"2": {
+"why": "Flooding and aging are mechanisms, and encryption is not required. The criteria are forwarding, learning and loop prevention.",
+"tag": "switch-criteria"
+}
+},
+"79": {
+"0": {
+"why": "Only the entry for A changes. The other entries are not touched.",
+"tag": "stale-entry"
+},
+"2": {
+"why": "An entry is updated whenever a frame arrives from a new port, so it does not stay at port 1.",
+"tag": "stale-entry"
+},
+"3": {
+"why": "A table holds one port per address, so A's entry is replaced by port 3, not duplicated.",
+"tag": "stale-entry"
+}
+},
+"80": {
+"0": {
+"why": "A switch learns only from source addresses, so frames to the printer cannot teach it anything.",
+"tag": "learn-from-destination"
+},
+"2": {
+"why": "A switch never asks stations for their addresses. It learns only from frames it sees arrive.",
+"tag": "learn-from-destination"
+},
+"3": {
+"why": "A frame with an unknown destination is flooded, not blocked.",
+"tag": "unknown-dropped"
+}
+},
+"81": {
+"1": {
+"why": "A router works at the network layer and routes. A hub only regenerates the signal.",
+"tag": "hub-intelligence"
+},
+"2": {
+"why": "Filtering by MAC address is what a switch does. A hub has no such intelligence.",
+"tag": "hub-intelligence"
+},
+"3": {
+"why": "A hub works in the physical layer. It has no network-layer function.",
+"tag": "hub-intelligence"
+}
+},
+"82": {
+"0": {
+"why": "That is what a switch would do. A hub does not filter, so other stations get the signal too.",
+"tag": "switch-as-hub"
+},
+"1": {
+"why": "A hub never sends the signal back out of the port it came from, so A does not receive it.",
+"tag": "flood-includes-ingress"
+},
+"3": {
+"why": "B also receives the signal, because a hub sends it out of every port except the one it came from.",
+"tag": "hub-intelligence"
+}
+},
+"83": {
+"1": {
+"why": "A hub does not touch frames. It only regenerates the bits.",
+"tag": "hub-intelligence"
+},
+"2": {
+"why": "A hub does not check frames at all, so it cannot block those with errors.",
+"tag": "hub-intelligence"
+},
+"3": {
+"why": "A MAC address table belongs to a switch. A hub has none.",
+"tag": "hub-intelligence"
+}
+},
+"84": {
+"0": {
+"why": "A router forwards by network address and sends a packet only toward its destination.",
+"tag": "hub-switch-swap"
+},
+"1": {
+"why": "A switch sends a frame toward the destination port, rather than shouting it to everybody.",
+"tag": "hub-switch-swap"
+},
+"2": {
+"why": "A VLAN-aware switch still forwards by address and keeps broadcasts inside the VLAN.",
+"tag": "hub-switch-swap"
+}
+},
+"85": {
+"0": {
+"why": "Port roles in the tree have nothing to do with hosts or routers. They depend on the spanning tree.",
+"tag": "forward-block-meaning"
+},
+"1": {
+"why": "Duplex mode is separate. Forwarding and blocking depend on whether the port is on the spanning tree.",
+"tag": "forward-block-meaning"
+},
+"3": {
+"why": "Flooding and filtering describe how frames are handled. Blocking means the port is off the tree.",
+"tag": "forward-block-meaning"
+}
+},
+"89": {
+"0": {
+"why": "These two links lead to the root B. The tree must keep every link from B and block the others.",
+"tag": "root-by-position"
+},
+"2": {
+"why": "5 links among 4 switches leave a loop. A tree has 3 links, so two must be blocked.",
+"tag": "tree-edge-count"
+},
+"3": {
+"why": "Blocking B to C makes C reach the root through D in 2 hops. The direct 1-hop link must be used.",
+"tag": "shortest-path-tree"
+}
+},
+"91": {
+"0": {
+"why": "Carrier extension is a Gigabit Ethernet feature for short frames, not a loop-prevention method.",
+"tag": "feature-names"
+},
+"1": {
+"why": "Autonegotiation lets two devices agree on a data rate. It does not stop loops.",
+"tag": "feature-names"
+},
+"2": {
+"why": "Frame tagging identifies VLANs. It does not prevent loops.",
+"tag": "feature-names"
+}
+},
+"92": {
+"0": {
+"why": "Multicast frames do not create loops by themselves. Loops need redundant switch paths between broadcasting LANs.",
+"tag": "loop-cause"
+},
+"1": {
+"why": "One switch joining two hubs forms a single path, so no loop exists.",
+"tag": "loop-cause"
+},
+"3": {
+"why": "A router between VLANs does not create switch loops. Loops need several switches joining the same LANs.",
+"tag": "loop-cause"
+}
+},
+"95": {
+"1": {
+"why": "A switch table is normally learned automatically, not typed in by hand.",
+"tag": "filter-vs-routing"
+},
+"2": {
+"why": "This is reversed. A filtering table uses MAC addresses and a routing table uses IP addresses.",
+"tag": "filter-vs-routing"
+},
+"3": {
+"why": "A routing table uses network-layer addresses, not MAC addresses.",
+"tag": "filter-vs-routing"
+}
+},
+"96": {
+"0": {
+"why": "The two devices differ. The router also reads network-layer addresses, so it has more work.",
+"tag": "router-vs-switch"
+},
+"1": {
+"why": "A switch does not rewrite MAC addresses. A router does that on every packet.",
+"tag": "switch-rewrites-mac"
+},
+"2": {
+"why": "A switch works at layers 1 and 2 and does not look at IP addresses.",
+"tag": "switch-reads-ip"
+}
+},
+"97": {
+"0": {
+"why": "A hub checks no addresses at all. It only regenerates bits.",
+"tag": "hub-intelligence"
+},
+"1": {
+"why": "The overhead differs: a hub only regenerates bits, while a switch also reads addresses and keeps a table.",
+"tag": "hub-intelligence"
+},
+"2": {
+"why": "A hub changes nothing in a frame. Rewriting MAC addresses is a router's work.",
+"tag": "hub-intelligence"
+}
+},
+"98": {
+"0": {
+"why": "Physical only describes a hub. A switch also reads MAC addresses, which is data-link work.",
+"tag": "device-layers"
+},
+"1": {
+"why": "Network, data link and physical describe a router. A switch does not read network addresses.",
+"tag": "device-layers"
+},
+"3": {
+"why": "The switch also regenerates signals, so it works in the physical layer as well.",
+"tag": "device-layers"
+}
+},
+"99": {
+"1": {
+"why": "A repeater works only in the physical layer.",
+"tag": "device-layers"
+},
+"2": {
+"why": "A link-layer switch works in the physical and data-link layers only, not the network layer.",
+"tag": "device-layers"
+},
+"3": {
+"why": "A hub is a multiport repeater and works only in the physical layer.",
+"tag": "device-layers"
+}
+},
+"101": {
+"0": {
+"why": "A router checks that the frame is addressed to the interface it arrived on.",
+"tag": "router-vs-switch"
+},
+"1": {
+"why": "Sending a frame out of all ports is flooding, which is not routing. A router chooses one next hop.",
+"tag": "router-vs-switch"
+},
+"3": {
+"why": "A router has a network-layer address on each interface as well as a link-layer one.",
+"tag": "router-vs-switch"
+}
+},
+"102": {
+"0": {
+"why": "Switches read MAC addresses and use them to forward. That is not why a router rewrites them.",
+"tag": "router-vs-switch"
+},
+"1": {
+"why": "MAC addresses are not encrypted. They simply have meaning only on one link.",
+"tag": "mac-end-to-end"
+},
+"3": {
+"why": "The CRC field holds an error check, not an address.",
+"tag": "mac-end-to-end"
+}
+},
+"103": {
+"1": {
+"why": "A switch never rewrites MAC addresses. It only needs the frame format to stay the same.",
+"tag": "switch-media"
+},
+"2": {
+"why": "A router is not required. A switch can join different rates and media if the frame format is the same.",
+"tag": "switch-media"
+},
+"3": {
+"why": "Different media and rates are allowed through a switch. Only the data-link frame format must match.",
+"tag": "switch-media"
+}
+},
+"104": {
+"0": {
+"why": "A switch needs its table to know which port to use. Removing collisions is the advantage.",
+"tag": "switch-advantage"
+},
+"1": {
+"why": "Joining independent networks into an internet is the router's job, not the switch's.",
+"tag": "router-vs-switch"
+},
+"3": {
+"why": "A switch does not change MAC addresses. Its advantage is that collisions disappear.",
+"tag": "switch-advantage"
+}
+},
+"105": {
+"1": {
+"why": "A virtual LAN is a software grouping inside one LAN, not two networks joined by a router.",
+"tag": "internet-def"
+},
+"2": {
+"why": "A router separates collision domains, so the two networks do not form one.",
+"tag": "internet-def"
+},
+"3": {
+"why": "A spanning tree is a loop-free arrangement of switches, not what a router creates.",
+"tag": "internet-def"
+}
+},
+"106": {
+"0": {
+"why": "VLAN membership is set in software, so no cable has to be moved.",
+"tag": "vlan-by-wiring"
+},
+"1": {
+"why": "MAC addresses belong to the network cards and never change when a person moves group.",
+"tag": "vlan-by-wiring"
+},
+"3": {
+"why": "The switch hardware stays as it is. Only the VLAN membership entry changes.",
+"tag": "vlan-by-wiring"
+}
+},
+"107": {
+"0": {
+"why": "A VLAN still needs switches. What it removes is physical rewiring.",
+"tag": "vlan-benefit"
+},
+"2": {
+"why": "Hubs cannot filter frames, and VLANs do not change that.",
+"tag": "vlan-benefit"
+},
+"3": {
+"why": "A VLAN does not change link speeds. The saving is in reconfiguration time.",
+"tag": "vlan-benefit"
+}
+},
+"108": {
+"0": {
+"why": "A VLAN does not encrypt anything. Its security comes from keeping broadcasts inside the group.",
+"tag": "vlan-benefit"
+},
+"1": {
+"why": "Switches still see MAC addresses. VLANs keep broadcasts in the group, not hide addresses.",
+"tag": "vlan-benefit"
+},
+"2": {
+"why": "VLANs do not block multicast. They contain broadcasts to the group.",
+"tag": "vlan-benefit"
+}
+},
+"109": {
+"0": {
+"why": "Switches keep learning MAC addresses in VLANs. Traffic falls because a VLAN is a broadcast domain.",
+"tag": "vlan-benefit"
+},
+"2": {
+"why": "Frames are not compressed in VLANs, and link speeds are unchanged.",
+"tag": "vlan-benefit"
+},
+"3": {
+"why": "A VLAN does not give each station its own link. It limits broadcasts to the group.",
+"tag": "vlan-benefit"
+}
+},
+"112": {
+"0": {
+"why": "The move is done by software, so no rewiring is needed.",
+"tag": "vlan-by-wiring"
+},
+"2": {
+"why": "Broadcasts for VLAN 1 stop reaching the station once it has left that VLAN.",
+"tag": "vlan-members"
+},
+"3": {
+"why": "A station belongs to one VLAN at a time, so after the move it gets only VLAN 2 broadcasts.",
+"tag": "vlan-members"
+}
+},
+"113": {
+"0": {
+"why": "Frame tagging is a way to carry VLAN information between switches. Ports 1, 2, 3 and 7 define membership by interface.",
+"tag": "vlan-membership-kind"
+},
+"1": {
+"why": "Time-division multiplexing is a trunk method, not a way to define VLAN membership.",
+"tag": "vlan-membership-kind"
+},
+"2": {
+"why": "MAC-address membership lists addresses. Here the stations are named by switch port numbers.",
+"tag": "vlan-membership-kind"
+}
+},
+"114": {
+"0": {
+"why": "A time slot is a trunk method, not a membership characteristic.",
+"tag": "vlan-membership-kind"
+},
+"2": {
+"why": "Cable length is never a membership rule. The MAC address follows the laptop everywhere.",
+"tag": "vlan-membership-kind"
+},
+"3": {
+"why": "Port-based membership would change as soon as the laptop is plugged into a different port.",
+"tag": "vlan-membership-kind"
+}
+},
+"115": {
+"0": {
+"why": "Automatic means no manual setup at all. Here the initial assignment is manual.",
+"tag": "vlan-config"
+},
+"1": {
+"why": "Manual means every move is also by hand. Here the later moves are automatic.",
+"tag": "vlan-config"
+},
+"2": {
+"why": "Physical is not a configuration type. VLAN configuration is manual, semiautomatic or automatic.",
+"tag": "vlan-config"
+}
+},
+"116": {
+"1": {
+"why": "Manual means an administrator assigns each station by hand, which the question rules out.",
+"tag": "vlan-config"
+},
+"2": {
+"why": "Semiautomatic has a manual setup first. Here nothing is assigned by hand, even at setup.",
+"tag": "vlan-config"
+},
+"3": {
+"why": "Physical is not a configuration type. VLAN configuration is manual, semiautomatic or automatic.",
+"tag": "vlan-config"
+}
+},
+"117": {
+"1": {
+"why": "Time-division multiplexing shares the trunk by time slots. It does not keep membership tables.",
+"tag": "trunk-methods"
+},
+"2": {
+"why": "Frame tagging adds a header to each frame. This method exchanges tables instead.",
+"tag": "trunk-methods"
+},
+"3": {
+"why": "The spanning tree algorithm prevents loops. It does not record VLAN membership.",
+"tag": "trunk-methods"
+}
+},
+"118": {
+"0": {
+"why": "Table maintenance swaps membership tables between switches. It adds no header to frames.",
+"tag": "trunk-methods"
+},
+"1": {
+"why": "Carrier extension pads short Gigabit frames. It is not a VLAN method.",
+"tag": "trunk-methods"
+},
+"3": {
+"why": "Time-division multiplexing shares the trunk by time slots. It adds no VLAN header.",
+"tag": "trunk-methods"
+}
+},
+"120": {
+"1": {
+"why": "802.1d is the standard for transparent switches, not for VLAN frame tagging.",
+"tag": "standard-numbers"
+},
+"2": {
+"why": "802.3ae is 10 Gigabit Ethernet, not VLAN tagging.",
+"tag": "standard-numbers"
+},
+"3": {
+"why": "802.3z is Gigabit Ethernet, a speed standard, and has nothing to do with VLAN frame tagging.",
+"tag": "standard-numbers"
+}
+},
+"121": {
+"0": {
+"why": "A VLAN is defined by software and need not use hubs at all.",
+"tag": "vlan-def"
+},
+"2": {
+"why": "A VLAN has nothing to do with wireless. It is a software grouping on a switched LAN.",
+"tag": "vlan-def"
+},
+"3": {
+"why": "A connection to the Internet is not what makes a VLAN. A VLAN is a logical segment set by software.",
+"tag": "vlan-def"
+}
+},
+"122": {
+"1": {
+"why": "Moving the PCs is physical rewiring, which VLANs are meant to avoid.",
+"tag": "vlan-by-wiring"
+},
+"2": {
+"why": "Two PCs with the same MAC address would cause conflicts. VLANs group stations without that.",
+"tag": "vlan-def"
+},
+"3": {
+"why": "A hub would merge them into one collision domain, but it does not form a work group across buildings.",
+"tag": "vlan-by-wiring"
+}
+}
+}

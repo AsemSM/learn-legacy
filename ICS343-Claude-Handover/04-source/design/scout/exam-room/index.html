@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Exam room (scout prototype)</title>
+<link rel="stylesheet" href="../scout.css">
+<style>
+.timer{font-family:var(--f-mono);font-weight:600;font-size:16px;color:var(--ink);padding:6px 12px;border:1px solid var(--line);border-radius:9px;min-width:84px;text-align:center}
+.timer.low{color:var(--amber-ink);border-color:var(--amber-line);background:var(--amber-soft)}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 18px}
+.nav button{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--muted);font:inherit;font-weight:600;cursor:pointer;position:relative}
+.nav button.done{background:var(--accent-soft);color:var(--ink);border-color:var(--accent-line)}
+.nav button.cur{box-shadow:inset 0 0 0 2px var(--accent);color:var(--ink)}
+.nav button.flag::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--amber)}
+.conf{margin-top:16px;padding-top:14px;border-top:1px solid var(--line2)}
+.foot{display:flex;gap:8px;justify-content:space-between;margin-top:18px}
+.meta{font-size:13px;color:var(--muted);margin-bottom:8px}
+.grp{margin-top:26px}.grp>h2{margin-bottom:4px}.grp>p{margin:0 0 10px;color:var(--muted)}
+.rv .yours{color:var(--bad)}.rv .right{color:var(--good)}
+.rv .line{margin-top:8px;font-family:var(--f-read)}
+table.sec{width:100%;border-collapse:collapse;font-size:15px;table-layout:fixed}
+table.sec th:first-child{width:42%}
+table.sec td,table.sec th{padding:9px 6px;border-bottom:1px solid var(--line2);text-align:left;vertical-align:middle}
+table.sec th{font-size:13px;color:var(--muted);font-weight:650}
+table.sec td.n{white-space:nowrap;font-variant-numeric:tabular-nums;width:1%}
+table.sec td.b{width:28%}
+.big{font-family:var(--f-head);font-size:40px;color:var(--ink);line-height:1}
+.stat{display:flex;gap:28px;flex-wrap:wrap;align-items:flex-end}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode button{text-align:left;padding:14px 16px;min-height:auto;display:block;font-weight:400}
+.mode button b{display:block;margin-bottom:2px}
+.state{font-size:13px;font-weight:650}
+@media (max-width:600px){.mode{grid-template-columns:1fr}.big{font-size:32px}.foot{position:sticky;bottom:0;background:var(--bg);padding:10px 0 calc(10px + env(safe-area-inset-bottom,0px));margin:0;border-top:1px solid var(--line2)}
+ table.sec td.b{display:none}}
+</style>
+</head>
+<body>
+<div class="top"><div class="crumb">ICS 343 / <b id="crumb">Exam room</b></div><span id="tmr"></span>
+<button class="btn theme" id="themeBtn" aria-label="Switch light or dark">&#9680;</button></div>
+<main class="wrap" id="app"></main>
+<script src="../data/ics343.js"></script>
+<script>
+/* Exam room prototype. Storage key u1:ics343:examroom (the real system goes through the engine DB adapter). */
+(function(){
+var D=window.SCOUT, KEY='u1:ics343:examroom', app=document.getElementById('app');
+var CHN={ch3:'Chapter 3, Data link',ch4:'Chapter 4, LANs',ch6:'Chapter 6, Devices and VLANs'};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||null}catch(e){return null}}
+var S=load()||{v:1,runs:[],items:{},cur:null};
+function save(){localStorage.setItem(KEY,JSON.stringify(S))}
+/* ---------- item pool from the course ---------- */
+var POOL=[];
+D.checks.forEach(function(c){POOL.push({uid:'c:'+c.ch+':'+c.id,kind:'mcq',ch:c.ch,sec:c.sec,q:c.q,o:c.o,a:c.a,why:c.why,wn:c.wn||{},link:'#'+c.ch+'-'+c.id,src:'Quick check: '+c.title})});
+D.book.forEach(function(b){
+  var base={ch:b.ch,sec:b.sec,link:'#q-'+b.id,src:'Book '+b.id,key:b.key};
+  if(b.kind==='mcq')POOL.push(Object.assign({uid:'b:'+b.id,kind:'mcq',q:b.q,o:b.o,a:b.a,why:b.why,wn:b.wn||{}},base));
+  else if(b.kind==='tf')b.st.forEach(function(s,k){POOL.push(Object.assign({uid:'b:'+b.id+':'+k,kind:'mcq',q:'True or false? '+s.s,o:['True','False'],a:s.v?0:1,why:s.why||b.why,wn:{}},base))});
+  else if(b.kind==='type')POOL.push(Object.assign({uid:'b:'+b.id,kind:'type',q:b.q,ans:b.ans,why:b.why,wn:{}},base));
+});
+var BYUID={};POOL.forEach(function(p){BYUID[p.uid]=p});
+function secOrder(){var o=[];POOL.forEach(function(p){if(o.indexOf(p.sec)<0)o.push(p.sec)});return o}
+/* ---------- picking an exam: every section in scope, weighted to unseen and missed, interleaved ---------- */
+function weight(p){var h=S.items[p.uid];var w=1;if(!h)w+=1.5;else if(h.last==='no')w+=3;else w*=0.5;if(h&&h.conf==='sure'&&h.last==='no')w+=2;if(p.key)w+=0.5;return w}
+function pick(arr){var t=0;arr.forEach(function(p){t+=weight(p)});var r=Math.random()*t;for(var i=0;i<arr.length;i++){r-=weight(arr[i]);if(r<=0)return i}return arr.length-1}
+function build(chs,n,only){
+  var pool=POOL.filter(function(p){return chs.indexOf(p.ch)>=0&&(!only||only.indexOf(p.uid)>=0)});
+  var by={};pool.forEach(function(p){(by[p.sec]=by[p.sec]||[]).push(p)});
+  var secs=Object.keys(by).sort(function(){return Math.random()-.5}),out=[],k=0,guard=0;
+  while(out.length<Math.min(n,pool.length)&&guard++<5000){var s=secs[k++%secs.length],a=by[s];if(!a.length)continue;out.push(a.splice(pick(a),1)[0])}
+  /* interleave: avoid two items of one section in a row */
+  for(var i=1;i<out.length;i++)if(out[i].sec===out[i-1].sec)for(var j=i+1;j<out.length;j++)if(out[j].sec!==out[i-1].sec){var t=out[i];out[i]=out[j];out[j]=t;break}
+  return out.map(function(p){return p.uid});
+}
+/* ---------- setup ---------- */
+var setup={chs:['ch4','ch6'],n:10,timed:true,mode:'exam'};
+function viewSetup(){
+  document.getElementById('crumb').textContent='Exam room';tmrOff();
+  var resume=S.cur?'<div class="card" style="border-color:var(--accent-line)"><h3>You have an exam in progress</h3><p class="sub">'+S.cur.ids.length+' questions, '+S.cur.ids.filter(function(u){return S.cur.ans[u]!=null}).length+' answered'+(S.cur.timed?', '+fmt(S.cur.left)+' left':'')+'. It waits exactly where you stopped.</p><div class="row" style="margin-top:12px"><button class="btn primary" id="resume">Continue the exam</button><button class="btn quiet" id="drop">Drop it</button></div></div>':'';
+  var last=S.runs.length?S.runs[S.runs.length-1]:null;
+  app.innerHTML='<h1>Exam room</h1><p class="sub">Questions from your slides and the book, mixed across sections, under exam conditions: no hints, no answers until you hand in.</p>'+
+   (last?'<p class="sub">Last time: '+last.k+' of '+last.n+' on '+last.scope.map(function(c){return 'Ch'+c.slice(2)}).join(' + ')+', '+ago(last.t)+'.</p>':'')+
+   '<div style="margin-top:22px">'+resume+'</div>'+
+   '<div class="card"><p class="lbl">What kind of session</p><div class="mode">'+
+   '<button class="chip" data-mode="exam" aria-pressed="'+(setup.mode==='exam')+'"><b>Exam</b>Timed, mixed, marked at the end. For the days before an exam.</button>'+
+   '<button class="chip" data-mode="warm" aria-pressed="'+(setup.mode==='warm')+'"><b>Warm-up before a chapter</b>6 questions on a chapter you have not studied yet. Guessing first makes the slides stick better.</button></div>'+
+   '<p class="lbl" style="margin-top:18px">Chapters</p><div class="row" id="chs">'+['ch3','ch4','ch6'].map(function(c){return '<button class="chip" data-ch="'+c+'" aria-pressed="'+(setup.chs.indexOf(c)>=0)+'">'+CHN[c]+'</button>'}).join('')+'</div>'+
+   (setup.mode==='exam'?'<p class="lbl" style="margin-top:18px">Length</p><div class="row" id="ns">'+[10,20,30].map(function(n){return '<button class="chip" data-n="'+n+'" aria-pressed="'+(setup.n===n)+'">'+n+' questions, '+Math.round(n*1.5)+' min</button>'}).join('')+'</div>'+
+   '<label class="row" style="margin-top:14px;gap:10px;cursor:pointer"><input type="checkbox" id="timed" '+(setup.timed?'checked':'')+' style="width:20px;height:20px"> Timer on (90 seconds a question, the pace of a written exam)</label>':'')+
+   '<div class="row" style="margin-top:20px"><button class="btn primary" id="go">'+(setup.mode==='exam'?'Start the exam':'Start the warm-up')+'</button><button class="btn quiet" id="rd">How ready am I?</button></div></div>';
+  app.querySelectorAll('[data-mode]').forEach(function(b){b.onclick=function(){setup.mode=b.dataset.mode;if(setup.mode==='warm')setup.chs=[setup.chs[0]||'ch6'];viewSetup()}});
+  app.querySelectorAll('[data-ch]').forEach(function(b){b.onclick=function(){var c=b.dataset.ch;if(setup.mode==='warm')setup.chs=[c];else{var i=setup.chs.indexOf(c);if(i>=0){if(setup.chs.length>1)setup.chs.splice(i,1)}else setup.chs.push(c)}viewSetup()}});
+  app.querySelectorAll('[data-n]').forEach(function(b){b.onclick=function(){setup.n=+b.dataset.n;viewSetup()}});
+  var t=document.getElementById('timed');if(t)t.onchange=function(){setup.timed=t.checked};
+  document.getElementById('go').onclick=function(){var warm=setup.mode==='warm',n=warm?6:setup.n;
+    S.cur={mode:setup.mode,scope:setup.chs.slice(),ids:build(setup.chs,n),ans:{},conf:{},flag:{},i:0,timed:!warm&&setup.timed,left:n*90,t0:Date.now()};save();viewExam()};
+  document.getElementById('rd').onclick=function(){location.hash='#readiness'};
+  if(S.cur){document.getElementById('resume').onclick=viewExam;document.getElementById('drop').onclick=function(){S.cur=null;save();viewSetup()}}
+}
+function ago(t){var d=Math.round((Date.now()-t)/864e5);return d<1?'today':d===1?'yesterday':d+' days ago'}
+function fmt(s){s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+/* ---------- timer ---------- */
+var tick=null;
+function tmrOff(){clearInterval(tick);tick=null;document.getElementById('tmr').innerHTML=''}
+function tmrOn(){tmrOff();var C=S.cur;if(!C.timed)return;var el=document.getElementById('tmr');
+  function draw(){el.innerHTML='<span class="timer'+(C.left<=120?' low':'')+'" role="timer" aria-label="Time left">'+fmt(C.left)+'</span>'}
+  draw();tick=setInterval(function(){C.left-=1;if(C.left%5===0)save();draw();if(C.left<=0){tmrOff();handIn(true)}},1000)}
+/* ---------- the exam ---------- */
+function viewExam(){
+  var C=S.cur;document.getElementById('crumb').textContent=C.mode==='warm'?'Warm-up':'Exam';if(!tick)tmrOn();
+  var u=C.ids[C.i],p=BYUID[u],L='ABCDEFGH',answered=C.ids.filter(function(x){return C.ans[x]!=null}).length;
+  var body=p.kind==='mcq'?p.o.map(function(o,k){return '<button class="opt" role="radio" aria-checked="'+(C.ans[u]===k)+'" data-k="'+k+'"><span class="k">'+L[k]+'</span><span>'+o+'</span></button>'}).join('')
+    :'<input class="ans" id="typ" autocomplete="off" spellcheck="false" placeholder="Your answer" value="'+esc(C.ans[u]||'')+'">';
+  var conf=C.ans[u]!=null?'<div class="conf"><p class="lbl">How sure are you?</p><div class="row">'+[['sure','Sure'],['think','I think so'],['guess','Guessing']].map(function(c){return '<button class="chip" data-c="'+c[0]+'" aria-pressed="'+(C.conf[u]===c[0])+'">'+c[1]+'</button>'}).join('')+'</div></div>':'';
+  app.innerHTML='<div class="row" style="justify-content:space-between"><h2>'+(C.mode==='warm'?'Warm-up':'Exam')+': question '+(C.i+1)+' of '+C.ids.length+'</h2><span class="muted">'+answered+' answered</span></div>'+
+   '<div class="nav" aria-label="Questions">'+C.ids.map(function(x,k){return '<button data-go="'+k+'" class="'+(C.ans[x]!=null?'done ':'')+(k===C.i?'cur ':'')+(C.flag[x]?'flag':'')+'" aria-label="Question '+(k+1)+(C.ans[x]!=null?', answered':'')+(C.flag[x]?', flagged':'')+'">'+(k+1)+'</button>'}).join('')+'</div>'+
+   '<div class="card"><div class="meta">'+CHN[p.ch].split(',')[0]+'</div><div class="q">'+p.q+'</div><div role="radiogroup" style="margin-top:8px">'+body+'</div>'+conf+'</div>'+
+   '<div class="foot"><button class="btn" id="prev" '+(C.i?'':'disabled')+'>Back</button><button class="btn quiet" id="flag">'+(C.flag[u]?'Unflag':'Flag for later')+'</button>'+
+   (C.i<C.ids.length-1?'<button class="btn primary" id="next">Next</button>':'<button class="btn primary" id="hand">Hand in</button>')+'</div>'+
+   (C.i<C.ids.length-1?'<p style="text-align:right;margin-top:6px"><button class="btn quiet" id="hand2">Hand in now</button></p>':'');
+  app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){C.ans[u]=+b.dataset.k;save();viewExam()}});
+  var ty=document.getElementById('typ');if(ty){ty.oninput=function(){var had=C.ans[u]!=null;C.ans[u]=ty.value.trim()?ty.value:null;save();if(had!==(C.ans[u]!=null)){viewExam();var t2=document.getElementById('typ');t2.focus();t2.setSelectionRange(t2.value.length,t2.value.length)}}}
+  app.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){C.conf[u]=b.dataset.c;save();viewExam()}});
+  app.querySelectorAll('[data-go]').forEach(function(b){b.onclick=function(){C.i=+b.dataset.go;save();viewExam()}});
+  document.getElementById('prev').onclick=function(){C.i--;save();viewExam()};
+  document.getElementById('flag').onclick=function(){C.flag[u]=!C.flag[u];save();viewExam()};
+  var nx=document.getElementById('next');if(nx)nx.onclick=function(){C.i++;save();viewExam();window.scrollTo(0,0)};
+  ['hand','hand2'].forEach(function(id){var h=document.getElementById(id);if(h)h.onclick=function(){
+    var left=C.ids.filter(function(x){return C.ans[x]==null}).length,fl=C.ids.filter(function(x){return C.flag[x]}).length;
+    if((left||fl)&&!confirm((left?left+' question'+(left>1?'s':'')+' not answered. ':'')+(fl?fl+' flagged. ':'')+'Hand in anyway?'))return;handIn(false)}});
+}
+function norm(s){return String(s).toLowerCase().replace(/[\s,]/g,'').replace(/µ/g,'u')}
+function correct(p,v){if(v==null)return false;if(p.kind==='mcq')return v===p.a;
+  var a=norm(p.ans),b=norm(v);if(a===b)return true;var x=parseFloat(a),y=parseFloat(b.replace(/[^0-9.eE+-]/g,''));return isFinite(x)&&isFinite(y)&&/^[0-9.]+$/.test(a)&&Math.abs(x-y)<=Math.abs(x)*0.01}
+function handIn(timeUp){
+  tmrOff();var C=S.cur,res={t:Date.now(),mode:C.mode,scope:C.scope,n:C.ids.length,k:0,dur:Math.round((Date.now()-C.t0)/1000),timeUp:timeUp,rows:[]};
+  C.ids.forEach(function(u){var p=BYUID[u],v=C.ans[u],ok=correct(p,v),cf=C.conf[u]||(v==null?'blank':'think');if(ok)res.k++;
+    res.rows.push({u:u,v:v,ok:ok,conf:cf});var h=S.items[u]||{n:0,k:0};h.n++;if(ok)h.k++;h.last=ok?'ok':'no';h.conf=cf;h.t=res.t;S.items[u]=h});
+  S.runs.push({t:res.t,mode:res.mode,scope:res.scope,n:res.n,k:res.k,dur:res.dur});S.last=res;S.cur=null;save();viewResults(res)}
+/* ---------- results ---------- */
+function reviewCard(r){var p=BYUID[r.u],L='ABCDEFGH',you,right;
+  if(p.kind==='mcq'){you=r.v==null?'No answer':L[r.v]+'. '+p.o[r.v];right=L[p.a]+'. '+p.o[p.a]}else{you=r.v==null?'No answer':esc(r.v);right=esc(p.ans)}
+  var tempt=p.kind==='mcq'&&r.v!=null&&!r.ok&&p.wn[r.v]?'<div class="why"><b>Why that answer is tempting, and wrong:</b> '+p.wn[r.v]+'</div>':'';
+  var conf={sure:'You were sure',think:'You thought so',guess:'You were guessing',blank:'Left blank'}[r.conf];
+  return '<div class="card rv"><div class="meta">'+CHN[p.ch].split(',')[0]+' &middot; '+esc(p.sec.replace(/^\d+\.\d+ /,''))+' &middot; '+conf+'</div><div class="q">'+p.q+'</div>'+
+   (r.ok?'<div class="line right">Your answer: '+you+'</div>':'<div class="line yours">Your answer: '+you+'</div><div class="line right">Right answer: '+right+'</div>')+tempt+
+   '<div class="why">'+p.why+'</div><div class="row" style="margin-top:10px"><a class="btn quiet" href="'+p.link+'" style="display:inline-flex;align-items:center;text-decoration:none" data-open>'+(p.link.indexOf('#q-')===0?'Open in Practice':'Open the slide')+'</a><span class="muted" style="font-size:13px">'+esc(p.src)+'</span></div></div>'}
+function viewResults(res){
+  document.getElementById('crumb').textContent=res.mode==='warm'?'Warm-up results':'Exam results';window.scrollTo(0,0);
+  var R=res.rows,g={sw:[],wr:[],lucky:[],ok:[]};
+  R.forEach(function(r){if(!r.ok&&r.conf==='sure')g.sw.push(r);else if(!r.ok)g.wr.push(r);else if(r.conf==='guess')g.lucky.push(r);else g.ok.push(r)});
+  var sure=R.filter(function(r){return r.conf==='sure'}),sureOk=sure.filter(function(r){return r.ok}).length;
+  var warm=res.mode==='warm';
+  var head=warm?'<h1>Warm-up done</h1><p class="sub">'+res.k+' of '+res.n+' right before studying. Missing most of these is normal and useful: each question you tried is now a question your slides will answer. The right answers are below.</p>'
+   :'<h1>Exam results</h1><div class="stat" style="margin-top:14px"><div><div class="big">'+res.k+'/'+res.n+'</div><div class="muted">right ('+Math.round(100*res.k/res.n)+'%)</div></div><div><div class="big">'+fmt(res.dur)+'</div><div class="muted">'+(res.timeUp?'time ran out':'time used')+'</div></div><div><div class="big">'+sureOk+'/'+sure.length+'</div><div class="muted">right when sure</div></div></div>'+
+    (g.sw.length?'<p class="sub" style="margin-top:12px">'+g.sw.length+' answer'+(g.sw.length>1?'s':'')+' you were sure of were wrong. Those are the ones to fix first: a confident mistake is the easiest to correct once you see why.</p>':'');
+  var by={};R.forEach(function(r){var p=BYUID[r.u];var b=by[p.sec]=by[p.sec]||{n:0,k:0};b.n++;if(r.ok)b.k++});
+  var tbl=warm?'':'<div class="grp"><h2>By section</h2><p>This exam, and over every exam so far: the bar is the share of the section\'s questions you got right the last time you saw them, so unseen questions count as not shown yet.</p><div class="card"><table class="sec"><tr><th>Section</th><th>This exam</th><th class="b">Over all exams</th></tr>'+
+    secOrder().filter(function(s){return by[s]}).map(function(s){var rd=ready(s);return '<tr><td>'+esc(s)+'</td><td class="n">'+by[s].k+' of '+by[s].n+'</td><td class="b"><div class="bar" title="'+rd.txt+'"><i style="width:'+Math.round(rd.f*100)+'%"></i></div></td></tr>'}).join('')+'</table></div></div>';
+  function grp(arr,h,p){return arr.length?'<div class="grp"><h2>'+h+' ('+arr.length+')</h2><p>'+p+'</p>'+arr.map(reviewCard).join('')+'</div>':''}
+  var missed=R.filter(function(r){return !r.ok}).map(function(r){return r.u});
+  app.innerHTML=head+'<div class="row" style="margin-top:18px">'+(missed.length?'<button class="btn primary" id="retry">Try the '+missed.length+' I missed again</button>':'')+'<button class="btn" id="again">New exam</button><button class="btn quiet" id="rd2">How ready am I?</button></div>'+
+   grp(g.sw,'Sure, but wrong','Fix these first.')+grp(g.wr,warm?'Not yet':'Wrong','Read why, then open the slide if it still feels shaky.')+
+   grp(g.lucky,'Right, but guessed','You got these by luck; they will come back in the next exam.')+
+   (g.ok.length?'<div class="grp"><details><summary style="cursor:pointer;font-weight:650;min-height:44px;display:flex;align-items:center">Right ('+g.ok.length+')</summary>'+g.ok.map(reviewCard).join('')+'</details></div>':'')+tbl;
+  var rt=document.getElementById('retry');if(rt)rt.onclick=function(){S.cur={mode:'exam',scope:res.scope,ids:build(res.scope,missed.length,missed),ans:{},conf:{},flag:{},i:0,timed:false,left:0,t0:Date.now()};save();viewExam()};
+  document.getElementById('again').onclick=function(){location.hash='';viewSetup()};
+  document.getElementById('rd2').onclick=function(){location.hash='#readiness'};
+}
+/* ---------- readiness ---------- */
+function ready(sec){var items=POOL.filter(function(p){return p.sec===sec}),seen=0,ok=0,sw=0;
+  items.forEach(function(p){var h=S.items[p.uid];if(h){seen++;if(h.last==='ok')ok++;else if(h.conf==='sure')sw++}});
+  var cov=seen/items.length,acc=seen?ok/seen:0,f=ok/items.length,txt;
+  if(!seen)txt='Not tried yet';else if(cov<0.4||seen<3)txt='Tried '+seen+' of '+items.length+', '+ok+' right last time';else if(acc>=0.8)txt='Ready: '+ok+' of '+seen+' right last time';else if(acc>=0.6)txt='Getting there: '+ok+' of '+seen+' right';else txt='Shaky: '+ok+' of '+seen+' right';
+  return {n:items.length,seen:seen,ok:ok,sw:sw,f:f,txt:txt,cov:cov,acc:acc}}
+function viewReady(){
+  tmrOff();document.getElementById('crumb').textContent='How ready am I?';window.scrollTo(0,0);
+  var html='<h1>How ready am I?</h1><p class="sub">From your answers in the Exam room, the last answer to each question counts. The bar fills as you cover a section and get its questions right.</p>';
+  ['ch3','ch4','ch6'].forEach(function(c){var secs=secOrder().filter(function(s){return POOL.some(function(p){return p.ch===c&&p.sec===s})});
+    html+='<div class="grp"><h2>'+CHN[c]+'</h2><div class="card"><table class="sec"><tr><th>Section</th><th class="b"></th><th>Status</th></tr>'+secs.map(function(s){var r=ready(s);
+      var col=!r.seen?'var(--muted)':r.acc>=0.8&&r.cov>=0.4?'var(--good)':r.acc<0.6?'var(--bad)':'var(--amber-ink)';
+      return '<tr><td>'+esc(s.replace(/^\d+\.\d+ /,''))+'</td><td class="b"><div class="bar"><i style="width:'+Math.round(r.f*100)+'%"></i></div></td><td><span class="state" style="color:'+col+'">'+r.txt+'</span>'+(r.sw?'<br><span class="muted" style="font-size:13px">'+r.sw+' sure-but-wrong to fix</span>':'')+'</td></tr>'}).join('')+'</table></div>'+
+      '<div class="row" style="margin-top:10px"><button class="btn" data-weak="'+c+'">Exam on the weakest '+CHN[c].split(',')[0].replace('Chapter','Chapter')+' sections</button></div></div>'});
+  app.innerHTML=html+'<p style="margin-top:20px"><button class="btn quiet" id="back">Back to the Exam room</button></p>';
+  app.querySelectorAll('[data-weak]').forEach(function(b){b.onclick=function(){var c=b.dataset.weak;
+    var secs=secOrder().filter(function(s){return POOL.some(function(p){return p.ch===c&&p.sec===s})}).map(function(s){return [s,ready(s)]}).sort(function(a,b){return a[1].f-b[1].f}).slice(0,3).map(function(x){return x[0]});
+    var only=POOL.filter(function(p){return secs.indexOf(p.sec)>=0}).map(function(p){return p.uid});
+    S.cur={mode:'exam',scope:[c],ids:build([c],10,only),ans:{},conf:{},flag:{},i:0,timed:true,left:900,t0:Date.now()};save();location.hash='';viewExam()}});
+  document.getElementById('back').onclick=function(){location.hash=''};
+}
+/* ---------- routes and theme ---------- */
+function route(){var h=location.hash;if(h==='#readiness')return viewReady();
+  var m=h.match(/^#exam-((?:ch\d+-?)+)$/);if(m){setup.chs=m[1].split('-').filter(Boolean)}
+  if(h.indexOf('#ch')===0||h.indexOf('#q-')===0){app.innerHTML='<div class="card"><h2>In the course this opens '+esc(h)+'</h2><p class="sub">The prototype has no slides. In the app the link goes to the slide or Practice question, and Back returns here.</p><button class="btn" onclick="history.back()">Back</button></div>';return}
+  viewSetup()}
+window.addEventListener('hashchange',route);
+var th=new URLSearchParams(location.search).get('theme');if(th)document.documentElement.dataset.theme=th;
+document.getElementById('themeBtn').onclick=function(){var r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark'};
+window.__scout={S:S,POOL:POOL,BYUID:BYUID,correct:correct,build:build};
+route();
+})();
+</script>
+</body>
+</html>

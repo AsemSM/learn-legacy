@@ -1,0 +1,129 @@
+{
+ "terms": {
+  "node (network)": {
+   "name": "node",
+   "def": "A host or a router on the way of a packet.",
+   "home": "ch3a:one-hop"
+  },
+  "link (network)": {
+   "name": "link",
+   "def": "Whatever joins two neighboring nodes: a cable, the air, or a whole local network.",
+   "home": "ch3a:one-hop"
+  },
+  "data-link layer": {
+   "name": "data-link layer",
+   "def": "Layer 2 of the five layers. It carries data over one link, from a node to the next node.",
+   "home": "ch3a:one-hop"
+  },
+  "frame": {
+   "name": "frame",
+   "def": "The unit of the data-link layer: a datagram with a header in front and a trailer behind.",
+   "home": "ch3a:new-frame"
+  },
+  "encapsulation": {
+   "name": "encapsulation",
+   "def": "Wrapping the unit of one layer in the header, and here also the trailer, of the layer below.",
+   "home": "ch3a:new-frame"
+  },
+  "point-to-point link": {
+   "name": "point-to-point link",
+   "def": "A link that belongs to exactly two devices.",
+   "home": "ch3a:two-links"
+  },
+  "broadcast link": {
+   "name": "broadcast link",
+   "def": "A link that several devices share. What one sends, all can hear.",
+   "home": "ch3a:two-links"
+  },
+  "DLC": {
+   "name": "data-link control (DLC)",
+   "def": "The half of the data-link layer with the jobs every link needs: framing, error control and flow control.",
+   "home": "ch3a:two-links"
+  },
+  "MAC sublayer": {
+   "name": "media access control (MAC)",
+   "def": "The half of the data-link layer that decides who may send on a shared link.",
+   "home": "ch3a:two-links"
+  },
+  "ATM": {
+   "name": "ATM",
+   "def": "A network technology that sends everything in small frames of one fixed size.",
+   "home": "ch3a:where-ends"
+  },
+  "cell": {
+   "name": "cell",
+   "def": "The fixed-size frame of ATM: 5 bytes of header and 48 bytes of data.",
+   "home": "ch3a:where-ends"
+  },
+  "flag": {
+   "name": "flag",
+   "def": "A fixed pattern that marks the beginning and the end of a frame.",
+   "home": "ch3a:where-ends"
+  },
+  "character-oriented framing": {
+   "name": "character-oriented framing",
+   "def": "Frames made of whole 8-bit characters. The flag is one byte.",
+   "home": "ch3a:byte-flag"
+  },
+  "escape byte": {
+   "name": "escape byte (E, ESC)",
+   "def": "A special byte that says: the next byte is data, whatever it looks like.",
+   "home": "ch3a:byte-flag"
+  },
+  "byte stuffing": {
+   "name": "byte stuffing",
+   "def": "Adding one escape byte before every flag byte and every escape byte in the data.",
+   "home": "ch3a:byte-work"
+  },
+  "bit-oriented framing": {
+   "name": "bit-oriented framing",
+   "def": "Frames made of a plain row of bits. The flag is the pattern 01111110.",
+   "home": "ch3a:bit-flag"
+  },
+  "bit stuffing": {
+   "name": "bit stuffing",
+   "def": "Adding a 0 after every five 1s in a row in the data, so that the data never looks like the flag.",
+   "home": "ch3a:bit-flag"
+  },
+  "buffer": {
+   "name": "buffer",
+   "def": "Memory in which arriving frames wait until the node has time for them.",
+   "home": "ch3a:flow-error"
+  },
+  "error control": {
+   "name": "error control",
+   "def": "Noticing lost or damaged frames and having them sent again.",
+   "home": "ch3a:flow-error"
+  },
+  "ARQ": {
+   "name": "automatic repeat request (ARQ)",
+   "def": "Error control by sending a frame again when it was lost or damaged.",
+   "home": "ch3a:flow-error"
+  },
+  "ACK": {
+   "name": "acknowledgment (ACK)",
+   "def": "A short answer that says: your frame arrived.",
+   "home": "ch3a:stop-wait"
+  },
+  "Stop-and-Wait": {
+   "name": "Stop-and-Wait",
+   "def": "Send one frame, stop, and send the next one only after the ACK.",
+   "home": "ch3a:stop-wait"
+  },
+  "D": {
+   "name": "D",
+   "def": "In the framing examples: any ordinary data byte, neither flag nor escape.",
+   "home": "ch3a:byte-flag"
+  },
+  "F": {
+   "name": "F",
+   "def": "In the framing examples: the flag byte.",
+   "home": "ch3a:byte-flag"
+  },
+  "E": {
+   "name": "E",
+   "def": "In the framing examples: the escape byte.",
+   "home": "ch3a:byte-flag"
+  }
+ }
+}

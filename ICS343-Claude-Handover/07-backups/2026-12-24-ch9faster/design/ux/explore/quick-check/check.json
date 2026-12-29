@@ -1,0 +1,20 @@
+{
+ "k": 238,
+ "q": "The IEEE 802 standards for LANs are defined in which layers?",
+ "o": [
+  "Physical layer only",
+  "Physical and data link layers (LLC and MAC)",
+  "Data link and network layers",
+  "All five TCP/IP layers"
+ ],
+ "a": 1,
+ "why": "IEEE 802 stops at the <b>data link</b> layer and splits it into <b>LLC</b> and <b>MAC</b>. Anything above that is not IEEE 802.",
+ "whyNot": {
+  "0": "MAC and LLC are part of the standard too, and they belong to the data link layer.",
+  "2": "The network layer (IP) is not part of IEEE 802.",
+  "3": "IEEE 802 covers only the bottom two layers."
+ },
+ "hint": "Look at which column of the diagram gets split into sublayers.",
+ "src": "Written for this deck from Ch4 slides (261-Ch04-LANs.pdf), slide 4",
+ "s": 8
+}

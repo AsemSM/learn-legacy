@@ -1,0 +1,262 @@
+## start | How a switch finds everyone
+Plug a new computer into a switch. You type nothing and configure nothing, and seconds later frames reach it, on the right cable and on no other.
+Nobody told the switch where the computer is. It found out by listening.
+This chapter starts with that trick. Then it adds a second cable for safety, and the network chokes on its own copies. The cure is to switch part of it off, on purpose.
+At the end, one switch is divided into several LANs without touching a single cable.
+[figure] 
+[remember] A switch learns where everyone is, survives backup cables, and can act as several LANs.
+
+## three-ways | Shout, ask at the desk, or post it
+You have a message for one person in a big open office. You could shout it: everyone hears, and one person keeps it. You could ask the receptionist, who knows every desk. If the person works in another building, you use the post.
+Networks have a box for each of these. A hub shouts. A switch is the receptionist. A router is the post office: it carries messages between separate networks.
+What a box can do depends on how many layers it understands. A hub works only in the physical layer: it sees signals, no addresses. A switch adds the data-link layer, so it reads link-layer addresses. A router adds the network layer, so it reads IP addresses as well.
+A device that goes all the way up to the application layer is called a gateway.
+[figure] Start Three kinds of box The switch learns The backup cable Where a LAN ends Virtual LANs | Application Transport Network Data link Physical Hub Switch Router Gateway
+[remember] Hub: layer 1. Switch: layers 1 and 2. Router: layers 1, 2 and 3.
+
+## repeater | A signal made new
+We start with the simplest box. It reads no addresses and works only on the signal. A signal fades as it travels. After some distance the receiver can no longer tell a 1 from a 0, which is why every cable has a maximum length.
+A repeater sits before that point. The signal comes in weak and bent, the repeater reads the bits while they are still readable, and sends them out fresh.
+It copies bits and understands nothing about them. Frames, addresses and even damaged frames all pass.
+A hub is a repeater with many ports, in the middle of a star. With 10Base-T a station can be at most 100 m from its hub. Connect hubs to a higher hub, and the LAN reaches further, level by level.
+[figure] arrives weak leaves fresh Repeater Hub Hub Hub each cable: up to 100 m
+[remember] A repeater regenerates the signal to reach further. A hub is a repeater with many ports.
+
+## hub | Everyone gets a copy
+Give a repeater many ports, and it is called a hub. A sends one frame to B through a hub. The hub cannot read the destination address, and it has no address of its own. So it does the only thing it can: it repeats the bits out of every other port.
+B finds its own address in the frame and keeps it. C and D receive the whole frame, see that it is for someone else, and throw it away.
+Their cables were busy all that time. If C had been sending, the two frames would have collided.
+What is missing is filtering: sending a frame only where it is needed. For that, a box must read addresses.
+[figure] A sends B keeps it C drops it D drops it Hub 1 2 3 4 Repeat: ports 2, 3, 4. A hub repeats the bits out of every other port.
+[remember] A hub has no address, reads no address and filters nothing: one frame in, a copy out of every other port.
+
+## switch-table | One frame, one way out
+Replace the hub with a switch and send the same frame from A to B. The switch reads the destination, 71:2B:13:45:61:42, and looks it up in its switching table: a list that says which address is behind which port.
+The entry says port 2. So the frame leaves by port 2 and by no other. C and D never notice.
+The switch also regenerates the signal, like a hub. And it changes nothing in the frame: the addresses that came in are the addresses that go out. So the stations cannot even tell that a switch is there.
+Everything now depends on that table.
+[figure] A sends B keeps it C nothing D nothing Switch 1 2 3 4 Switching table Address Port 71:2B:13:45:61:41 1 71:2B:13:45:61:42 2 64:2B:13:45:61:12 3 64:2B:13:45:61:13 4
+[remember] A switch looks up the destination address and sends the frame out of one port, unchanged.
+
+## two-at-once | Two conversations at once
+Let A send to B and C to D at the same moment. Through a hub, both signals go everywhere, and they collide. Only one of the two can speak at a time, so two frames need two turns.
+Through a switch the two frames use different cables and never meet. Both arrive in one turn, and each station has its full rate all the time. With full-duplex links there are no collisions at all, so a station may send whenever it likes.
+There is a second gain. A switch takes in the whole frame before it sends it on, so the two sides need not match. A may be on twisted pair at 10 Mbps and B on fiber at 100 Mbps.
+Rates and cables may differ, as long as the frame format is the same.
+[figure] Hub, both at once Hub, one by one Switch Switch A B C D Turn 1 Turn 2 A to B C to D free Different cables, no waiting. One turn.
+[remember] A switch removes collisions and joins different rates and cables, if the frame format is the same.
+
+## practice-s1 | Practice questions
+2 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## who-fills | Who fills in the table?
+In the earliest switches a person did. The administrator typed in every address and its port. It worked until somebody changed something.
+Look at C in the figure. Its network card was replaced yesterday, and a new card brings a new address. The table still holds the old one. For the new address it has no entry, and nobody remembered to update it.
+The better idea: let the switch fill in the table by itself, from the frames that pass through. Then stations can be added, moved or removed, and nothing has to be configured. Such a switch is called transparent, because the stations never know that it is there.
+The standard IEEE 802.1d asks three things of it. It must forward frames, it must learn its table from traffic, and it must prevent loops. The third one will surprise you later.
+[figure] Start Three kinds of box The switch learns The backup cable Where a LAN ends Virtual LANs | Switch A B C new card D Typed by hand Port 71:2B:13:45:61:41 1 71:2B:13:45:61:42 2 64:2B:13:45:61:12 3 64:2B:13:45:61:13 4 64:2B:77:08:C1:5E no entry
+[remember] A transparent switch builds its own table. IEEE 802.1d: forward, learn, prevent loops.
+
+## learning | Four frames, one finished table
+The table is empty
+How can a switch fill its table without any help? It reads the frames that pass through. A new switch knows nothing. Four stations are connected to ports 1 to 4. Watch what one frame can teach.
+A sends to D
+D is not in the table, so the switch sends the frame out of every other port: 2, 3 and 4. This is called flooding. But the frame came in on port 1 with the source A. Now the switch knows one thing: A is at port 1.
+D sends to B
+B is unknown, so the frame floods again, out of ports 1, 2 and 3. Its source puts D at port 4 into the table.
+B sends to A
+This time the destination is known: A is at port 1. The frame leaves there and nowhere else. B is learned at port 2.
+C sends to D
+D is at port 4, so one port is enough. C is learned, and the table is complete. The destination decides where a frame goes. The source is what the switch learns. Keep the table under the figure in mind: one line per frame is how you write it on paper. Practice has it with new frames.
+[figure] Before 1. A → D 2. D → B 3. B → A 4. C → D A B C D Switch 1 2 3 4 Switching table Station Port empty On paper, one line per frame Frame Action Ports out New entry A to D D to B B to A C to D 
+[remember] Look up the destination, learn the source. Unknown destination: flood every port but the one it came in on.
+
+## learning-two | The same switch on another day
+Two questions for every frame
+The switch was restarted, so its table is empty again. This time the frames come in another order. For every frame ask two questions. Is the destination in the table? Then one port, otherwise all other ports. Is the source in the table? If not, write it down.
+A sends to B
+Destination B: the table is empty, so flood, out of ports 2, 3 and 4. Source A: new, so write A at port 1.
+B answers A
+Destination A: it is in the table, at port 1. So the frame leaves only there. Source B: new, so write B at port 2. One question and one answer, and the switch already knows both.
+C sends to A
+Destination A: known, port 1. Source C: new, port 3. Note that nobody has ever sent a frame to C. The switch learns C all the same, because C has spoken.
+D sends to C
+Destination C: known, port 3. Source D: new, port 4. The table is complete. Only the first frame was flooded, because people who were spoken to had already spoken themselves.
+[figure] Before 1. A → B 2. B → A 3. C → A 4. D → C A B C D Switch 1 2 3 4 Switching table Station Port empty On paper, one line per frame Frame Action Ports out New entry A to B B to A C to A D to C 
+[remember] Destination known: one port. Unknown: every other port. Source new: write it down with its port.
+
+## odd-cases | The one who moves, and the one who is silent
+The rule is simple, so test it on people who do not behave.
+A moves. Yesterday A was at port 1, today its cable is in port 3. The table is wrong until A sends something. That frame arrives at port 3 with the source A, and the switch corrects the entry. A source can update the table as well as add to it.
+The printer P only receives and never sends. Its address is never a source, so it never enters the table. Every frame to a silent station is flooded, for ever.
+Two neighbors share a port: A and B are both on a hub, and the hub is on port 1. A frame from A to B reaches B through the hub. The switch sees that B is behind the same port, and sends nothing.
+[figure] A moves The silent printer Same port B keeps it A sends D nothing Switch 2 3 4 Table after this frame Station Port A 3 B 2 D 4 A was at port 1 in the table. Its frame came in on port 3, so the entry now says 3.
+[remember] A frame from a new port updates the entry. A silent station is never learned. Same port: do not forward.
+
+## practice-s2 | Practice questions
+3 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## loop | A frame that never stops
+Two LANs are joined by one switch. If it fails, they are cut off. So the administrator adds a second switch between them, as a backup.
+Now A on LAN 1 sends one frame to D on LAN 2, and both tables are empty. Follow it in the figure. Both switches flood it, and two copies land on LAN 2.
+But each switch also hears the copy of the other one. D has never spoken, so it is still unknown, and each switch floods that copy back to LAN 1. There it happens again. One frame was sent, and its copies never stop.
+With a third switch between the same two LANs they even multiply. All three flood the first frame, so there are 3 copies on LAN 2. Each copy is heard by the two switches that did not send it, and both flood it back: 6 copies, then 12, then 24. No other frame gets a turn.
+The tables suffer as well: A seems to jump between ports 1 and 2. The backup brought the network down.
+[figure] Start Three kinds of box The switch learns The backup cable Where a LAN ends Virtual LANs | A sends Round 1 Round 2 Round 3 LAN 1 LAN 2 1 2 Switch A: 1 1 2 Switch A: 1 A D The LANs have carried this frame 7 times And down again. Two copies on LAN 2: D has its frame four times now, and there is no end.
+[remember] Two paths between the same LANs make a loop: flooded frames circle for ever and eat the bandwidth.
+
+## block-a-port | Keep the cable, block the port
+Pulling the second cable out would stop the loop, and the backup would be gone. The switches do something smarter: they leave every cable in place and agree that one port stays silent.
+A port that takes part is a forwarding port. A port that stays silent is a blocking port: it passes no frames on.
+In the figure the right switch blocks its lower port. One path is left between the LANs, and a frame from A reaches D exactly once.
+When the left switch fails, the right one opens its port again and takes over. The loop is gone, the backup is not.
+With two switches it is easy to see which port to block. With twenty, they need a method.
+[figure] One port blocked The left switch fails LAN 1 LAN 2 1 2 Switch 1 2 blocked Switch A D The right switch keeps port 2 silent. One path is left: one copy reaches LAN 2.
+[remember] Redundant ports are blocked, never unplugged. If the active path fails, they can open again.
+
+## tree-steps | The spanning tree, in four steps
+What we want
+Some ports have to be blocked, but which ones? The switches need a rule that gives all of them the same answer. Four switches are joined by four cables, and three of the cables form a loop. We look for a set of cables that still joins every switch and has no loop: a spanning tree.
+Elect the root
+Every switch has a number, its ID, and tells it to the others. The smallest ID wins. S1 has ID 1, so it becomes the root switch, the starting point of the tree.
+Find the shortest paths
+From the root, find the shortest way to every other switch. Here each cable counts as one hop, and the number in the circle is the distance. S2 and S3 are one hop away, S4 is two hops away, through S3.
+Join them
+Put these paths together. The tree uses S1 to S2, S1 to S3 and S3 to S4. Four switches need three cables.
+Block the rest
+The cable from S2 to S3 is not on any shortest path, so its ports block. Root, shortest paths, join, block. Now there is exactly one way between any two switches. Practice has new networks for these steps.
+[figure] As wired 1. Root 2. Paths 3. Join 4. Block S1 ID 1 S2 ID 12 S3 ID 20 S4 ID 31 Four switches, four cables, one loop.
+[remember] Smallest ID is the root; shortest paths from it; join them; block every port that is not on the tree.
+
+## tree-fails | When a cable of the tree breaks
+Here is the same method on other numbers. S3 has the smallest ID, 8, so it is the root, although it is drawn in a corner. The place in the drawing means nothing.
+S1, S2 and S4 each reach S3 in one hop. The cable between S1 and S2 would only close a loop, so it is blocked.
+Now cut the cable from S1 to S3, with the button in the figure. The switches notice, and work out the tree again. The root is still S3. But S1 can reach it only through S2, in two hops, so the blocked cable opens and becomes part of the tree.
+Nobody moved a cable. The blocked one was the spare.
+[figure] The tree S1 to S3 fails blocked S1 ID 42 S2 ID 17 S3 ID 8, root S4 ID 25 Root S3, the smallest ID. S1 and S2 are each one hop away, so the cable between them is blocked.
+[remember] The tree follows the IDs and the hops, not the drawing. If a tree link fails, a blocked one takes over.
+
+## tree-lans | When switches join whole LANs
+A bigger system
+Five switches join four LANs. The boxes are switches, the ovals are LANs, and each line is a cable from a port of a switch into a LAN. For example, port 1 of S1 goes to LAN 1 and its port 2 goes to LAN 2.
+What a step costs
+The root is S1. Before, a cable joined two switches and counted as one hop. Now two switches are joined by a LAN, with one cable on each side of it. Crossing the LAN should still be one hop, not two. So only the first cable counts: from a switch into a LAN costs 1, from a LAN into a switch costs 0. Walk it once: from S1 into LAN 1 is 1, then from LAN 1 into S2 is 0. So S2 is at cost 1. The small number at each box and oval is its cost.
+The other paths
+The root also reaches LAN 2 at cost 1, and with it S3 and S4, which are on LAN 2. One step further, S2 goes into LAN 3 and S4 into LAN 4, each at 1 + 1 = 2. S5 is on LAN 4, and from a LAN into a switch is free, so it is at cost 2 as well.
+What is left over
+Every switch and every LAN is now on the tree. Three cables were not needed: port 2 of S3 to LAN 3, port 3 of S3 to LAN 4, and port 1 of S5 to LAN 3. Those ports block.
+More than one right answer
+S3 could serve LAN 3 or LAN 4 at cost 2 as well, through its ports 2 and 3. Those are ties with S2 and S4. The figure picks S2 and S4, but any choice between equal paths gives a correct tree. The number of blocked ports stays three, not always the same three.
+[figure] As wired 1. Root 2. Paths 3. Join 4. Block 1 1 2 1 1 2 2 1 2 3 2 S1 S2 S3 S4 S5 LAN 1 LAN 2 LAN 3 LAN 4 Five switches and four LANs. The numbers are ports.
+[remember] Switch to LAN costs 1, LAN to switch costs 0. Each LAN is served by one port; the ports left over block.
+
+## practice-s3 | Practice questions
+3 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## broadcast-domain | Who hears a broadcast?
+The tree has tamed the copies, and one kind of frame still goes everywhere. A broadcast is for every station, so a switch must send it out of every port. Add ten more switches, and they pass it on too.
+All the stations that receive one another's broadcasts form a broadcast domain. Do not mix it up with a collision domain. Each switch port ends a collision domain. No switch port ends a broadcast domain.
+ARP requests are broadcasts. In a network of thousands of stations, each of them has to read everybody's questions.
+A router ends it. It works with IP addresses, and it does not pass a link-layer broadcast on. Compare the two views in the figure. Practice has new networks to count.
+[figure] Start Three kinds of box The switch learns The backup cable Where a LAN ends Virtual LANs | Collision domains Broadcast domains Switch R Switch Hub A B C D E 2 broadcast domains. A broadcast from A reaches B and C through hub and switch. The router stops it, so D and E never hear it.
+[remember] A switch splits collision domains and forwards broadcasts. Only a router ends a broadcast domain.
+
+## router-rewrites | The box that writes new addresses
+A router joins independent networks into an internet. Follow a packet from A through router R to B, and compare with a switch.
+Step through the figure. First, a router takes part in the LAN. Each of its interfaces has an address of both kinds, link-layer and IP. A switch needs neither to forward a frame.
+Second, a router handles a frame only if it is addressed to the interface where it arrives. A switch takes every frame.
+Third, it writes new link-layer addresses, source and destination, before it sends the packet on. The first frame ends at the router. Only the packet is taken out, and a second frame carries it from the router to B.
+The switches on the way change nothing.
+[figure] 1. A to R 2. Inside R 3. R to B A Switch R Switch B R1 R2 two interfaces Frame 1 to R1 from A IP from A IP to B data the packet IP from A IP to B data Frame 2 to B from R2 IP from A IP to B data A new frame with two new link-layer addresses. The packet inside is the same.
+[remember] A router has two addresses per interface, acts only on frames sent to it, and replaces both link-layer addresses.
+
+## three-devices | The same frame through three boxes
+Send one frame into each box and ask the same questions. The answers all follow from the number of layers.
+The hub sees only a signal. It looks at nothing, so it can choose nothing: the frame goes everywhere.
+The switch opens the data-link layer. It can choose a port, and it changes nothing. It must search its table for each frame, which is more work than a hub has.
+The router opens the network layer as well. It chooses a network and writes a new frame for the next link. That is the most work of all.
+Each layer more gives a box more to decide with, and more to do for every frame.
+In everything so far, a group of computers was simply whatever the cables joined. That is about to change.
+[figure]  Hub Switch Router Layers 1 1 and 2 1, 2 and 3 Looks at nothing, it repeats bits link-layer addresses link-layer and IP addresses Sends it out of every other port the port in its table the interface toward the network Changes addresses? no no yes, both link-layer ones Connects stations in a star stations and LANs independent networks Like a shout a receptionist the post
+[remember] More layers: more intelligence, more work per frame. Only the router changes link-layer addresses.
+
+## practice-s4 | Practice questions
+3 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## regroup | Two engineers change groups
+An engineering firm has nine stations in three groups. Each group has its own hub, and the hubs meet at a switch. The people of a group broadcast to each other all day. The switch passes every broadcast on, so the other groups hear it too.
+This week two engineers of group 1 must help group 3. Their stations should be in the LAN of group 3.
+So a technician walks to the wiring room and moves two cables. Next week the two go back, and he moves them again.
+Membership in a LAN is decided by the cable, and people change faster than cables. Can one switch keep the groups apart, broadcasts included, without caring which cable is plugged in where?
+[figure] Start Three kinds of box The switch learns The backup cable Where a LAN ends Virtual LANs | This week After rewiring Switch Hub Hub Hub group 1 group 2 group 3 Three, two and four stations. The marked two are needed in group 3.
+[remember] When a group is a set of cables, every change of group means rewiring.
+
+## vlan | A LAN made by software
+Connect all nine stations directly to one switch, and let the switch keep a list: which station belongs to which group. Each group in that list is a virtual LAN (VLAN).
+A VLAN is a local area network set up by software, not by wiring. To its members it behaves like a LAN of their own.
+Move the two engineers now. In the figure, stations 1 and 2 change from VLAN 1 to VLAN 3. Their cables stay in ports 1 and 2. Only the list in the switch has changed, and it took one command instead of a walk and two cables: VLANs save time and money.
+VLANs divide a network into logical pieces where a hub or a switch could only divide it into physical ones.
+[figure] This week Next week 3 3 1 2 2 3 3 3 3 Switch 1 2 3 4 5 6 7 8 9 VLAN 1: port 3. VLAN 2: ports 4, 5. VLAN 3: ports 1, 2 and 6 to 9. No cable has moved.
+[remember] A VLAN is a LAN defined in software. Changing groups changes a list, not a cable.
+
+## vlan-broadcast | The broadcast stays in the group
+What does it mean that the groups are separate LANs, when all of them share one switch? Send the same broadcast twice and compare.
+First without VLANs. Station D sends to everybody, and the switch does what every switch does: the frame leaves by all five other ports, and five stations must read it.
+Now ports 1 to 3 are VLAN 1 and ports 4 to 6 are VLAN 2. D sends again. The frame leaves by the other ports of VLAN 2 and by no others. A, B and C receive nothing.
+So each VLAN is a broadcast domain of its own. A switch with three VLANs has three. Until now only a router could divide broadcasts. Less traffic for the others, and a little more security, but nothing is encrypted.
+The other side of it: two VLANs are as separate as two LANs. For A to send a packet to D, it must go through a router, although both are plugged into the same box. Practice asks for the ports, frame by frame.
+[figure] Without VLANs Two VLANs A nothing B nothing C nothing D sends E keeps it F keeps it Switch 1 2 3 4 5 6 VLAN 1: ports 1 to 3. VLAN 2: ports 4 to 6. The broadcast from D leaves by ports 5 and 6, and two stations read it.
+[remember] One VLAN = one broadcast domain. Between VLANs, a packet needs a router.
+
+## membership | Is it the socket or the laptop?
+The list in the switch must recognize a station by something. The usual choice is the port, also called the interface number. Say that ports 1, 2, 3 and 7 are VLAN 1 and that ports 4, 10 and 12 are VLAN 2. Simple to set up.
+Now carry a laptop from port 3 to port 4 in the figure. The port decides, so the laptop has landed in VLAN 2, with a group it does not know.
+The other choice is the link-layer address of the card. The list then says E2:13:42:A1:23:34 is VLAN 1. The address travels with the laptop, so it stays in VLAN 1 at any port.
+By port, the place decides. By address, the machine decides. Many products let you combine the two.
+[figure] Laptop in port 3 Laptop in port 4 Switch port 1 VLAN 1 port 2 VLAN 1 port 3 VLAN 1 port 4 VLAN 2 port 7 VLAN 1 port 10 VLAN 2 port 12 VLAN 2 laptop The list goes by It finds The laptop is in port port 4 VLAN 2, moved link-layer address E2:13:42:A1:23:34 VLAN 1, as before
+[remember] VLAN membership by interface number, by link-layer address, or by a combination.
+
+## configuration | How much does the administrator do?
+Follow one employee. Noura joins the firm, and half a year later she changes to another project.
+With manual configuration the administrator types her into VLAN 1 on the first day, and types again when she changes. Manual means typing into software, not moving cables.
+With semiautomatic configuration the first day is still typed in. The later move happens by itself.
+With automatic configuration the administrator writes a rule once, for example: the project number decides the VLAN. Noura joins by the rule, and when her project changes, the rule moves her.
+Ask two questions: who does the first setup, and who does the moves?
+[figure]  First day Change of project Manual typed in by hand typed in by hand Semiautomatic typed in by hand happens by itself Automatic happens by itself happens by itself Marked cells are work for the administrator. It gets less from top to bottom.
+[remember] Manual: both by hand. Semiautomatic: setup by hand, moves by themselves. Automatic: a rule does both.
+
+## two-buildings | One group in two buildings
+Two professors share a project. One sits in the computer science building, the other in the physics building. Each is connected to the switch of the building, and a backbone switch joins the two.
+Put both into VLAN 1, and they are in one group, as if they shared a room. A VLAN can stretch over several switches. A broadcast from one of them reaches the members of VLAN 1 in both buildings, and only them. Such a group follows the work, not the walls: a virtual work group.
+That needs something new. When the frame arrives at the other switch, on the cable between the switches, that switch must know which VLAN it belongs to. On this cable frames of all groups are mixed. Such a shared cable is called a trunk.
+The port it came from no longer gives the answer. So how do the switches tell each other?
+[figure] Backbone switch Switch A Switch B X 1 2 3 1 2 3 Y 1 2 The number under a station is its VLAN. A broadcast from X reaches the stations of VLAN 1 in both buildings, Y among them, and nobody else.
+[remember] A VLAN may cover several switches. The cable between them, the trunk, carries frames of all VLANs.
+
+## trunk | Telling the next switch which VLAN
+The switch at the other end of the trunk must learn the VLAN of each frame. Three methods were invented.
+The switches can keep each other informed. With table maintenance each one notes which station is in which VLAN, and they send each other these tables again and again.
+Or each frame carries the answer itself. With frame tagging the first switch adds an extra header that names the VLAN. The next switch reads the tag, knows which ports to use, and takes the tag off again. The stations never see it.
+Or the trunk is divided in time. With five VLANs it has five time slots, or channels, that take turns, and frames of VLAN 1 travel in channel 1. The channel tells the VLAN. This is time-division multiplexing.
+Tagging won. The standard IEEE 802.1Q of 1996 fixed the format of the tag, so switches of different makers understand each other.
+[figure] Tables Tagging Time slots X to switch A to Y from X type data CRC on the trunk VLAN 1 to Y from X type data CRC switch B to Y to Y from X type data CRC Switch A adds the tag, because the trunk carries frames of every VLAN. Switch B reads VLAN 1 and removes it.
+[remember] Table maintenance, frame tagging, time-division multiplexing. IEEE 802.1Q standardized the tag.
+
+## practice-s5 | Practice questions
+4 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## finish | 
+
+[figure] 
+[remember] 
+

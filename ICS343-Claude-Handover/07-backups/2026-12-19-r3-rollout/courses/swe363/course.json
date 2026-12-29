@@ -1,0 +1,19 @@
+{
+ "id": "swe363",
+ "code": "SWE 363",
+ "layout": "wide",
+ "lang": "JavaScript",
+ "tagLabels": "tag-labels.json",
+ "public": true,
+ "title": "Web Engineering and Development",
+ "school": "KFUPM",
+ "chapters": ["ch1", "ch4", "ch5", "ch6", "ch7", "ch8", "review"],
+ "dirs": {"ch1": "ch1", "ch4": "ch4", "ch5": "ch5", "ch6": "ch6", "ch7": "ch7", "ch8": "ch8", "review": "review"},
+ "tutor": "tutor.md",
+ "synonyms": "synonyms.json",
+ "systems": ["web-live", "ui-palette"],
+ "home": {"lead": "The final is 50 multiple-choice questions about one web app: 15 minutes to read its screens, sequence diagram and code, then the questions.", "next": true, "practice": {"title": "Exam practice", "row": "By chapter", "sub": "Exam-style questions written for each chapter", "booklets": {"row": "Booklet sets", "sub": "One app to study, then questions that all refer to it"}, "mocks": {"row": "Mock final", "sub": "The whole exam, timed, marked at the end"}}},
+ "glyphs": {"ch4": "convert", "ch5": "tree", "ch6": "pipe", "ch7": "docs", "ch8": "stack"},
+ "search": "An interactive course on Web Engineering and Development (SWE 363, KFUPM): JavaScript, React, web APIs and JSON, Node.js and Express, MongoDB with Mongoose, RESTful web APIs, token authentication and a full MERN app, with live code panels you can run, sequence diagrams, practice questions shaped like the final exam, and a built-in AI tutor.",
+ "qb": {"word": "Book", "guessMark": true, "booklets": true, "mocks": true, "title": "Practice questions", "setWord": "the exam-style set", "words": {"past": "Past exam", "practice": "Practice exam", "new": "Generated"}, "srcNotes": {"ours": "Worked out here and checked by running the code.", "sol": "Answer checked against the given solution.", "book": "Checked against the textbook section."}}
+}

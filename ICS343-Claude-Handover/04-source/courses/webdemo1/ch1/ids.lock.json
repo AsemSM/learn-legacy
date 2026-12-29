@@ -1,0 +1,79 @@
+{
+ "chapter": "ch1",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|DEMO 1 · Chapter 1|Live code panels|",
+   "s": 0,
+   "t": "DEMO 1 · Chapter 1",
+   "h": "Live code panels",
+   "q": ""
+  },
+  {
+   "id": "js-guess",
+   "fp": "1|Plain JavaScript|map(parseInt) is not what it looks like|",
+   "s": 1,
+   "t": "Plain JavaScript",
+   "h": "map(parseInt) is not what it looks like",
+   "q": ""
+  },
+  {
+   "id": "rows-equality",
+   "fp": "1|Equality|== converts, === does not|",
+   "s": 1,
+   "t": "Equality",
+   "h": "== converts, === does not",
+   "q": ""
+  },
+  {
+   "id": "dom-variants",
+   "fp": "1|The DOM|getElementsByTagName gives a collection|",
+   "s": 1,
+   "t": "The DOM",
+   "h": "getElementsByTagName gives a collection",
+   "q": ""
+  },
+  {
+   "id": "react-counter",
+   "fp": "1|React state|useState keeps a value between renders|",
+   "s": 1,
+   "t": "React state",
+   "h": "useState keeps a value between renders",
+   "q": ""
+  },
+  {
+   "id": "express-order",
+   "fp": "1|Express middleware|Middleware runs in the order it was added|",
+   "s": 1,
+   "t": "Express middleware",
+   "h": "Middleware runs in the order it was added",
+   "q": ""
+  },
+  {
+   "id": "sequence-only",
+   "fp": "2|One request|What happens on POST /api/messages|",
+   "s": 2,
+   "t": "One request",
+   "h": "What happens on POST /api/messages",
+   "q": ""
+  },
+  {
+   "id": "booklet",
+   "fp": "2|The app booklet|One app, four views|",
+   "s": 2,
+   "t": "The app booklet",
+   "h": "One app, four views",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "2|Finish||",
+   "s": 2,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": []
+}

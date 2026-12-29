@@ -1,0 +1,17 @@
+- [No templates in teaching](no-templates-teaching.md) — HARD RULE with no em dashes: never fixed shapes or templates in slides, tutor or explanations; adapt to each topic
+- [Asim's profile](asim-profile.md) — KFUPM SWE student; studies in exam bursts; notes in his own words; memorises formulas
+- [Working with Asim](working-with-asim.md) — partner not order-taker; hints are gray, only hard rule no em dashes; lead owns features; lean agents
+- [Fix with mechanisms](fix-with-mechanisms.md) — answer feedback with tools, checks, engines, cold-reader probes, not new text rules
+- [Writing is the core](writing-is-the-core.md) — book-like story, define before use, no filler, readable, practical, slide count follows content
+- [Figures and models](figures-and-models.md) — close to professor's figures, open complete, faster than text; models not questions on teaching slides
+- [Questions and Practice](questions-and-practice.md) — options that bite, every answer teaches the idea, draw questions are drawn, keys verified, Practice as card pages
+- [Design and UI](design-and-ui.md) — crafted calm design via design agent; his ideas are examples; changes welcome; yellow highlighter stays
+- [Shipping](shipping.md) — ship verified work to the same link early; hold when he says; no stricter gate
+- [Lesson platform](lesson-platform.md) — platform path, ICS 343 finished at r60, next course starts from NEXT-COURSE-PROMPT.md, notes files, privacy
+- [Teach from zero](teach-from-zero.md) — goal, one tool, one action per step; no unexplained word; start lower when he is stuck
+- [Foggy-memory students](foggy-memory-students.md) — remind inside the sentence; no added boxes or step labels; test readers must be told to forget
+- [Flowing prose](flowing-prose.md) — our "short sentences" rules made choppy, unlinked text; write connected sentences with plain words
+- [Lead as PM](lead-as-pm.md) — split big work across agents with tight briefs and script gates; token-efficient; never trust an agent opinion
+- [Next course, new system](next-course-new-system.md) — ICS 343 deck is the old system; the next one must be different and several times better
+- [Screen testing](screen-testing.md) — use Playwright; check looks, text in figures and speed, not only errors; Back and Next centred
+- [Reading time counts](reading-time-counts.md) — little time before exams; tight lessons from the first version, no repeats or warm-ups, no lost facts

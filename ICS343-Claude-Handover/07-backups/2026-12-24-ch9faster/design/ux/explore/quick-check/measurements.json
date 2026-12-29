@@ -1,0 +1,389 @@
+{
+ "v0-current": {
+  "desk": {
+   "visible_leaves": 28,
+   "controls": 6,
+   "right_first_B": {
+    "clicks": 2,
+    "travel_px": 1020,
+    "scroll_px": 0,
+    "why_visible": true,
+    "whynot_visible": true,
+    "continue_visible": true,
+    "continue_in": "slide"
+   },
+   "cpl_why": {
+    "lines": 3,
+    "mean": 35,
+    "max": 41,
+    "width": 324
+   },
+   "right_first_D": {
+    "clicks": 2,
+    "travel_px": 912,
+    "scroll_px": 0,
+    "why_visible": true,
+    "whynot_visible": true,
+    "continue_visible": true,
+    "continue_in": "slide"
+   },
+   "wrong_then_right_B": {
+    "clicks": 3,
+    "travel_px": 1045,
+    "scroll_px": 0,
+    "why_visible": true,
+    "whynot_visible": true,
+    "continue_visible": true,
+    "continue_in": "slide"
+   },
+   "wrong_then_right_D": {
+    "clicks": 3,
+    "travel_px": 1243,
+    "scroll_px": 0,
+    "why_visible": true,
+    "whynot_visible": true,
+    "continue_visible": true,
+    "continue_in": "slide"
+   }
+  },
+  "phone": {
+   "visible_leaves": 27,
+   "controls": 6,
+   "right_first_B": {
+    "clicks": 2,
+    "travel_px": 631,
+    "scroll_px": 291,
+    "why_visible": false,
+    "whynot_visible": false,
+    "continue_visible": false,
+    "continue_in": "slide"
+   },
+   "cpl_why": {
+    "lines": 3,
+    "mean": 35,
+    "max": 37,
+    "width": 291
+   },
+   "right_first_D": {
+    "clicks": 2,
+    "travel_px": 364,
+    "scroll_px": 291,
+    "why_visible": false,
+    "whynot_visible": false,
+    "continue_visible": false,
+    "continue_in": "slide"
+   },
+   "wrong_then_right_B": {
+    "clicks": 3,
+    "travel_px": 633,
+    "scroll_px": 291,
+    "why_visible": false,
+    "whynot_visible": false,
+    "continue_visible": false,
+    "continue_in": "slide"
+   },
+   "wrong_then_right_D": {
+    "clicks": 3,
+    "travel_px": 777,
+    "scroll_px": 291,
+    "why_visible": false,
+    "whynot_visible": false,
+    "continue_visible": false,
+    "continue_in": "slide"
+   },
+   "small_targets": [
+    "askWhy Ask the tutor why 143x42",
+    "markBtn Mark for review 44x42"
+   ],
+   "targets_checked": 12
+  }
+ },
+ "v1-inline": {
+  "desk": {
+   "visible_leaves": 18,
+   "controls": 7,
+   "right_first_B": {
+    "clicks": 2,
+    "travel_px": 1144,
+    "scroll_px": 72,
+    "why_visible": true,
+    "whynot_visible": false,
+    "continue_visible": true,
+    "continue_in": "nav"
+   },
+   "cpl_why": {
+    "lines": 2,
+    "mean": 53,
+    "max": 79,
+    "width": 623
+   },
+   "right_first_D": {
+    "clicks": 2,
+    "travel_px": 984,
+    "scroll_px": 72,
+    "why_visible": true,
+    "whynot_visible": false,
+    "continue_visible": true,
+    "continue_in": "nav"
+   },
+   "wrong_then_right_B": {
+    "clicks": 3,
+    "travel_px": 1170,
+    "scroll_px": 72,
+    "why_visible": true,
+    "whynot_visible": false,
+    "continue_visible": true,
+    "continue_in": "nav"
+   },
+   "wrong_then_right_D": {
+    "clicks": 3,
+    "travel_px": 1314,
+    "scroll_px": 72,
+    "why_visible": true,
+    "whynot_visible": false,
+    "continue_visible": true,
+    "continue_in": "nav"
+   }
+  },
+  "phone": {
+   "visible_leaves": 18,
+   "controls": 7,
+   "right_first_B": {
+    "clicks": 2,
+    "travel_px": 643,
+    "scroll_px": 220,
+    "why_visible": true,
+    "whynot_visible": false,
+    "continue_visible": true,
+    "continue_in": "nav"
+   },
+   "cpl_why": {
+    "lines": 3,
+    "mean": 35,
+    "max": 37,
+    "width": 291
+   },
+   "right_first_D": {
+    "clicks": 2,
+    "travel_px": 385,
+    "scroll_px": 220,
+    "why_visible": true,
+    "whynot_visible": false,
+    "continue_visible": true,
+    "continue_in": "nav"
+   },
+   "wrong_then_right_B": {
+    "clicks": 3,
+    "travel_px": 646,
+    "scroll_px": 220,
+    "why_visible": true,
+    "whynot_visible": false,
+    "continue_visible": true,
+    "continue_in": "nav"
+   },
+   "wrong_then_right_D": {
+    "clicks": 3,
+    "travel_px": 796,
+    "scroll_px": 220,
+    "why_visible": true,
+    "whynot_visible": false,
+    "continue_visible": true,
+    "continue_in": "nav"
+   },
+   "small_targets": [],
+   "targets_checked": 15
+  }
+ },
+ "v2-grid": {
+  "desk": {
+   "visible_leaves": 18,
+   "controls": 7,
+   "right_first_B": {
+    "clicks": 2,
+    "travel_px": 1132,
+    "scroll_px": 0,
+    "why_visible": true,
+    "whynot_visible": true,
+    "continue_visible": true,
+    "continue_in": "slide"
+   },
+   "cpl_why": {
+    "lines": 3,
+    "mean": 35,
+    "max": 51,
+    "width": 385
+   },
+   "right_first_D": {
+    "clicks": 2,
+    "travel_px": 1038,
+    "scroll_px": 0,
+    "why_visible": true,
+    "whynot_visible": true,
+    "continue_visible": true,
+    "continue_in": "slide"
+   },
+   "wrong_then_right_B": {
+    "clicks": 3,
+    "travel_px": 1834,
+    "scroll_px": 0,
+    "why_visible": true,
+    "whynot_visible": true,
+    "continue_visible": true,
+    "continue_in": "slide"
+   },
+   "wrong_then_right_D": {
+    "clicks": 3,
+    "travel_px": 1844,
+    "scroll_px": 0,
+    "why_visible": true,
+    "whynot_visible": true,
+    "continue_visible": true,
+    "continue_in": "slide"
+   }
+  },
+  "phone": {
+   "visible_leaves": 18,
+   "controls": 7,
+   "right_first_B": {
+    "clicks": 2,
+    "travel_px": 632,
+    "scroll_px": 203,
+    "why_visible": true,
+    "whynot_visible": false,
+    "continue_visible": true,
+    "continue_in": "nav"
+   },
+   "cpl_why": {
+    "lines": 3,
+    "mean": 35,
+    "max": 37,
+    "width": 291
+   },
+   "right_first_D": {
+    "clicks": 2,
+    "travel_px": 353,
+    "scroll_px": 203,
+    "why_visible": true,
+    "whynot_visible": false,
+    "continue_visible": true,
+    "continue_in": "nav"
+   },
+   "wrong_then_right_B": {
+    "clicks": 3,
+    "travel_px": 635,
+    "scroll_px": 203,
+    "why_visible": true,
+    "whynot_visible": false,
+    "continue_visible": true,
+    "continue_in": "nav"
+   },
+   "wrong_then_right_D": {
+    "clicks": 3,
+    "travel_px": 792,
+    "scroll_px": 203,
+    "why_visible": true,
+    "whynot_visible": false,
+    "continue_visible": true,
+    "continue_in": "nav"
+   },
+   "small_targets": [],
+   "targets_checked": 15
+  }
+ },
+ "v3-answer-list": {
+  "desk": {
+   "visible_leaves": 18,
+   "controls": 7,
+   "right_first_B": {
+    "clicks": 2,
+    "travel_px": 1144,
+    "scroll_px": 0,
+    "why_visible": true,
+    "whynot_visible": true,
+    "continue_visible": true,
+    "continue_in": "nav"
+   },
+   "cpl_why": {
+    "lines": 2,
+    "mean": 53,
+    "max": 69,
+    "width": 526
+   },
+   "right_first_D": {
+    "clicks": 2,
+    "travel_px": 984,
+    "scroll_px": 0,
+    "why_visible": true,
+    "whynot_visible": true,
+    "continue_visible": true,
+    "continue_in": "nav"
+   },
+   "wrong_then_right_B": {
+    "clicks": 3,
+    "travel_px": 1107,
+    "scroll_px": 0,
+    "why_visible": true,
+    "whynot_visible": true,
+    "continue_visible": true,
+    "continue_in": "nav"
+   },
+   "wrong_then_right_D": {
+    "clicks": 3,
+    "travel_px": 1334,
+    "scroll_px": 0,
+    "why_visible": true,
+    "whynot_visible": true,
+    "continue_visible": true,
+    "continue_in": "nav"
+   }
+  },
+  "phone": {
+   "visible_leaves": 18,
+   "controls": 7,
+   "right_first_B": {
+    "clicks": 2,
+    "travel_px": 643,
+    "scroll_px": 112,
+    "why_visible": true,
+    "whynot_visible": false,
+    "continue_visible": true,
+    "continue_in": "nav"
+   },
+   "cpl_why": {
+    "lines": 4,
+    "mean": 27,
+    "max": 32,
+    "width": 254
+   },
+   "right_first_D": {
+    "clicks": 2,
+    "travel_px": 385,
+    "scroll_px": 112,
+    "why_visible": false,
+    "whynot_visible": true,
+    "continue_visible": true,
+    "continue_in": "nav"
+   },
+   "wrong_then_right_B": {
+    "clicks": 3,
+    "travel_px": 571,
+    "scroll_px": 136,
+    "why_visible": true,
+    "whynot_visible": false,
+    "continue_visible": true,
+    "continue_in": "nav"
+   },
+   "wrong_then_right_D": {
+    "clicks": 3,
+    "travel_px": 800,
+    "scroll_px": 112,
+    "why_visible": false,
+    "whynot_visible": true,
+    "continue_visible": true,
+    "continue_in": "nav"
+   },
+   "small_targets": [],
+   "targets_checked": 15
+  }
+ }
+}

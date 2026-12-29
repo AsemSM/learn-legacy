@@ -1,0 +1,97 @@
+PASS found CRC machine
+{'ws': 'pre', 'ow': 'normal', 'ox': 'auto', 'fs': '13px', 'sw': 328, 'cw': 328, 'lines': 29, 'h': 589.5}
+PASS 1: pre.m2-div white-space pre, overflow-x auto at 390
+PASS 1: smaller font under 640px
+PASS 1: B4 division has 29 lines (no wrapping in text)
+PASS 1: pre height matches unwrapped line count
+PASS 1: page does not overflow at 390 (scrollWidth 390)
+PASS 2: Random sets dropdown to custom
+PASS 2: re-picking B4 after Random loads B4
+PASS 2: Use mine sets dropdown to custom
+PASS 2: Use mine with the slide problem selects the slide preset
+PASS 2: re-pick B4 after Use mine works
+PASS found CRC drill
+PASS 1: drill working pre is not wrapped
+PASS 1: CRC drill page width ok at 390 (390)
+PASS found XOR box
+PASS 13: 60-bit XOR box scrolls inside
+PASS 13: page does not overflow with 60-bit words (390)
+PASS found code inspector
+PASS 4: inspector duplicate message: All codewords must be different.
+PASS 4: inspector normal still works
+PASS found par5
+PASS 7: labels ['a3', 'a2', 'a1', 'a0', 'r0']
+PASS 7: One data bit gives 10011
+PASS found burst row
+PASS 6: sent/received rows 0100010001000011 / 0101110101000011
+PASS 6: burst length 5
+PASS found perf
+PASS 3: perf shows no guarantee for 100
+PASS 3/10: generator 1: Polynomial: 1 · degree r = 0 / Single-bit errors: not guaranteed. a generator needs at least 2 bits / Odd number of errors: not guaranteed. It has 1 term, an odd number, so it is not divisible by x + 1. / Burst of 1: The burst rules need a qualified generator (at least 2 bits, rightmost bit 1). This one is not, so no burst guarantee applies.
+PASS found poly
+PASS 10: poly 1 = 1. Degree 0, so 1 bit.
+PASS found b5
+PASS 11: b5 99.2% / 255/256 -> ✓✓
+PASS 11: b5 127/128 / 99.6% -> ✓✓
+PASS 11: b5 0.992 / .996 -> ✓✓
+PASS 11: b5 .992 / 0.9961 -> ✓✓
+PASS 11: b5 0.9922 / 0.996 -> ✓✓
+PASS 11: b5 0.99 / 0.996 -> ✗✓
+PASS found ham
+PASS 13: Enter in dataword box encodes
+PASS found cks
+   cks text has: ['Wrap: 10 + 0100 = 0110 (6)', 'Wrap: 10 + 1110 = 10000', 'Wrap: 1 + 0000 = 0001 (1)']
+PASS 1: desktop font unchanged 15px
+PASS found snake
+PASS 16: snake labels inside viewBox for all rate/frame/length combos []
+PASS 16: round trip label at 100 Mbps has unit: ['cable', '2,500 m', 'round trip', '5,000 m', 'frame snake', '1,024 m']
+PASS found alab
+PASS 17: alab pure labels inside: []
+PASS 17: alab slot labels inside: []
+PASS found backoff
+PASS 18: invalid unit clears R cells
+PASS 18: valid unit draws cells again
+PASS sense
+PASS 19: t=0: A's first bit has covered 0% of the cable. B, C and D still sense idle: if any of them starts now, it collides with A.
+PASS 19: t=0.4: A's first bit has covered 40% of the cable. C and D still sense idle: if either starts now, it collides with A.
+PASS 19: t=0.8: A's first bit has covered 80% of the cable. D still senses idle: if it starts now, it collides with A.
+PASS found m4dra
+PASS 14: m4dra empty -> prompt
+PASS 14: m4dra wrong -> no working: 'Not quite. G = frames per second × Tfr. Frames that survive = S × frames offered per second, as on your slides.'
+PASS 14: m4dra Show working still works
+PASS 14: m4dra wrong -> no working: 'Not quite. G = frames per second × Tfr. Frames that survive = S × frames offered per second, as on your slides.'
+PASS 14: m4dra Show working still works
+PASS 14: m4dra wrong -> no working: 'Not quite. G = frames per second × Tfr. Frames that survive = S × frames offered per second, as on your slides.'
+PASS 14: m4dra Show working still works
+PASS 14: m4dra wrong -> no working: 'Not quite. G = frames per second × Tfr. Frames that survive = S × frames offered per second, as on your slides.'
+PASS 14: m4dra Show working still works
+PASS 14: m4dra wrong -> no working: 'Not quite. G = frames per second × Tfr. Frames that survive = S × frames offered per second, as on your slides.'
+PASS 14: m4dra Show working still works
+PASS 14: m4dra wrong -> no working: 'Not quite. Check your numbers, or press Show working.'
+PASS 14: m4dra Show working still works
+PASS 14: m4dra wrong -> no working: 'Not quite. G = frames per second × Tfr. Frames that survive = S × frames offered per second, as on your slides.'
+PASS 14: m4dra Show working still works
+PASS 14: m4dra wrong -> no working: 'Not quite. Check your numbers, or press Show working.'
+PASS 14: m4dra Show working still works
+PASS found m4drc
+PASS 14: m4drc empty -> prompt
+PASS 14: m4drc wrong -> no working: 'Not quite. Check your numbers, or press Show working.'
+PASS 14: m4drc Show working still works
+PASS 14: m4drc wrong -> no working: 'Not quite. Check your numbers, or press Show working.'
+PASS 14: m4drc Show working still works
+PASS 14: m4drc wrong -> no working: 'Not quite. Check your numbers, or press Show working.'
+PASS 14: m4drc Show working still works
+PASS 14: m4drc wrong -> no working: 'Not quite. Check your numbers, or press Show working.'
+PASS 14: m4drc Show working still works
+PASS 14: m4drc wrong -> no working: 'Not quite. Check your numbers, or press Show working.'
+PASS 14: m4drc Show working still works
+PASS 14: m4drc wrong -> no working: 'Not quite. Check your numbers, or press Show working.'
+PASS 14: m4drc Show working still works
+PASS 14: m4drc wrong -> no working: 'Not quite. Check your numbers, or press Show working.'
+PASS 14: m4drc Show working still works
+PASS 14: m4drc wrong -> no working: 'Not quite. Check your numbers, or press Show working.'
+PASS 14: m4drc Show working still works
+PASS m4 #m4lab1 no page overflow at 390
+pageerrors []
+
+FAILS: []

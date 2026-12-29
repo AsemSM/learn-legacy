@@ -1,0 +1,13 @@
+# ch1 keys: checked against the book text (no code to run)
+- check-domain: xxyz (1.2 note: levels read right to left; bankofamerica.xxyz.com scam example).
+- check-redirect: 301 + Location (1.3 URL shortening box).
+- W1-N1: internet is the network, web one use of it (1.1 "Web vs. internet"; internet 1969, web early 1990s).
+- W1-N2: F, T, T, F (activity 1.1.8 keys: black/white True, CSS title False, JS error True; 1.1 W3C vs WHATWG: HTML5 final W3C standard, WHATWG publishes Living Standard).
+- W1-N3: 10.0.0.255 and 198.51.100.0 (1.2: four 8-bit numbers, 0 to 255; challenge 1.2.1 same rule).
+- W1-N4: www.weather.com, temperatures.html, unit=c, #today (1.2 URL part definitions; activity 1.2.8 Q3/Q4).
+- W1-N5: F, T, F, T (activity 1.2.9 Q1 False, Q2 False -> server off cannot reply; activity 1.2.4 Q1 False; activity 1.3.6 Q2 No body).
+- W1-N6: 5 and 5 (activity 1.3.2: page + one per resource; responses equal requests).
+- W1-N7: Host, If-None-Match, User-Agent (fig 1.3.1 request headers; 1.3 ETag text; Server/Last-Modified in fig 1.3.2; Location in the 301 response).
+- W1-N8: HEAD, PUT, 403, 302 (tables 1.3.1 and 1.3.2).
+- W1-N9: 200 OK with new file and ETag 678efg (activity 1.3.5 caption 6).
+- W1-N10: request, certificate, session keys, encrypted data (activity 1.3.7).

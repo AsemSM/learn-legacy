@@ -1,0 +1,399 @@
+{
+ "chapter": "rev",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 326 · Chapter 1|Revision: how a tester chooses tests and knows when to stop|",
+   "s": 0,
+   "t": "SWE 326 · Chapter 1",
+   "h": "Revision: how a tester chooses tests and knows when to stop",
+   "q": ""
+  },
+  {
+   "id": "why-test",
+   "fp": "1|Why we test|Software failures cost lives and money, and late faults cost most|",
+   "s": 1,
+   "t": "Why we test",
+   "h": "Software failures cost lives and money, and late faults cost most",
+   "q": ""
+  },
+  {
+   "id": "v-model",
+   "fp": "1|Why we test|What should be tested: a test level for every development activity|",
+   "s": 1,
+   "t": "Why we test",
+   "h": "What should be tested: a test level for every development activity",
+   "q": ""
+  },
+  {
+   "id": "vv-beizer",
+   "fp": "1|Why we test|Validation, verification, and five levels of thinking about testing|",
+   "s": 1,
+   "t": "Why we test",
+   "h": "Validation, verification, and five levels of thinking about testing",
+   "q": ""
+  },
+  {
+   "id": "fault-error-failure",
+   "fp": "2|Faults and RIPR|Fault, error, failure|",
+   "s": 2,
+   "t": "Faults and RIPR",
+   "h": "Fault, error, failure",
+   "q": ""
+  },
+  {
+   "id": "ripr-walk",
+   "fp": "2|Faults and RIPR|Four inputs, four places a fault can hide: the RIPR model|",
+   "s": 2,
+   "t": "Faults and RIPR",
+   "h": "Four inputs, four places a fault can hide: the RIPR model",
+   "q": ""
+  },
+  {
+   "id": "check-ripr",
+   "fp": "2|Check · RIPR|Which condition failed?|<p>For the square/add program, a test uses x = 5, a = 20, b = 10. <code>square</code> returns 10 where 25 is correct, and the program prints 30, which is the right answer. Which RIPR condition does this test fail?</p>",
+   "s": 2,
+   "t": "Check · RIPR",
+   "h": "Which condition failed?",
+   "q": "<p>For the square/add program, a test uses x = 5, a = 20, b = 10. <code>square</code> returns 10 where 25 is correct, and the program prints 30, which is the right answer. Which RIPR condition does this test fail?</p>"
+  },
+  {
+   "id": "test-case-parts",
+   "fp": "3|Test cases and MDTD|A test case is more than input values|",
+   "s": 3,
+   "t": "Test cases and MDTD",
+   "h": "A test case is more than input values",
+   "q": ""
+  },
+  {
+   "id": "mdtd-tasks",
+   "fp": "3|Test cases and MDTD|Who designs the tests: four tasks and two ways to design|",
+   "s": 3,
+   "t": "Test cases and MDTD",
+   "h": "Who designs the tests: four tasks and two ways to design",
+   "q": ""
+  },
+  {
+   "id": "mdtd-flow",
+   "fp": "3|Test cases and MDTD|Model-driven test design: from a software artifact to pass or fail|",
+   "s": 3,
+   "t": "Test cases and MDTD",
+   "h": "Model-driven test design: from a software artifact to pass or fail",
+   "q": ""
+  },
+  {
+   "id": "criteria-structures",
+   "fp": "4|Criteria and subsumption|Test requirements, criteria, and the four structures|",
+   "s": 4,
+   "t": "Criteria and subsumption",
+   "h": "Test requirements, criteria, and the four structures",
+   "q": ""
+  },
+  {
+   "id": "coverage-subsumption",
+   "fp": "4|Criteria and subsumption|Coverage, infeasible requirements, subsumption, minimal and minimum|",
+   "s": 4,
+   "t": "Criteria and subsumption",
+   "h": "Coverage, infeasible requirements, subsumption, minimal and minimum",
+   "q": ""
+  },
+  {
+   "id": "check-minimal",
+   "fp": "4|Check · Minimal or minimum|Which word fits?|<p>TR = {a, b, c}. T = {t1, t2} where t1 meets a and b, and t2 meets b and c. Some other single test t3 would meet a, b and c. Which statement is true?</p>",
+   "s": 4,
+   "t": "Check · Minimal or minimum",
+   "h": "Which word fits?",
+   "q": "<p>TR = {a, b, c}. T = {t1, t2} where t1 meets a and b, and t2 meets b and c. Some other single test t3 would meet a, b and c. Which statement is true?</p>"
+  },
+  {
+   "id": "testability",
+   "fp": "5|Testability|Testability: how easily testing can reveal a fault|",
+   "s": 5,
+   "t": "Testability",
+   "h": "Testability: how easily testing can reveal a fault",
+   "q": ""
+  },
+  {
+   "id": "testable-design",
+   "fp": "5|Testability|Designing testable software, and what it costs|",
+   "s": 5,
+   "t": "Testability",
+   "h": "Designing testable software, and what it costs",
+   "q": ""
+  },
+  {
+   "id": "isp-partitions",
+   "fp": "6|Input space partitioning|Characteristics, partitions and blocks|",
+   "s": 6,
+   "t": "Input space partitioning",
+   "h": "Characteristics, partitions and blocks",
+   "q": ""
+  },
+  {
+   "id": "idm-steps",
+   "fp": "6|Input space partitioning|The input domain model in five steps, two ways|",
+   "s": 6,
+   "t": "Input space partitioning",
+   "h": "The input domain model in five steps, two ways",
+   "q": ""
+  },
+  {
+   "id": "idm-triang",
+   "fp": "6|Input space partitioning|Checking an IDM: the triangle classifier|",
+   "s": 6,
+   "t": "Input space partitioning",
+   "h": "Checking an IDM: the triangle classifier",
+   "q": ""
+  },
+  {
+   "id": "idm-fixes",
+   "fp": "6|Input space partitioning|Three IDMs with mistakes, and their fixes|",
+   "s": 6,
+   "t": "Input space partitioning",
+   "h": "Three IDMs with mistakes, and their fixes",
+   "q": ""
+  },
+  {
+   "id": "isp-criteria",
+   "fp": "6|Input space partitioning|Step 4: choosing combinations of blocks|",
+   "s": 6,
+   "t": "Input space partitioning",
+   "h": "Step 4: choosing combinations of blocks",
+   "q": ""
+  },
+  {
+   "id": "isp-base-choice",
+   "fp": "6|Input space partitioning|t-wise, base choice, and counting on one IDM|",
+   "s": 6,
+   "t": "Input space partitioning",
+   "h": "t-wise, base choice, and counting on one IDM",
+   "q": ""
+  },
+  {
+   "id": "isp-constraints",
+   "fp": "6|Input space partitioning|Which criterion subsumes which, and step 5: constraints|",
+   "s": 6,
+   "t": "Input space partitioning",
+   "h": "Which criterion subsumes which, and step 5: constraints",
+   "q": ""
+  },
+  {
+   "id": "check-isp",
+   "fp": "6|Check · Counting tests|How many tests?|<p>An IDM has three characteristics with 4, 3 and 2 blocks. How many tests does Base Choice need?</p>",
+   "s": 6,
+   "t": "Check · Counting tests",
+   "h": "How many tests?",
+   "q": "<p>An IDM has three characteristics with 4, 3 and 2 blocks. How many tests does Base Choice need?</p>"
+  },
+  {
+   "id": "graph-def",
+   "fp": "7|Graphs and paths|What a graph is, and when it is not a valid one|",
+   "s": 7,
+   "t": "Graphs and paths",
+   "h": "What a graph is, and when it is not a valid one",
+   "q": ""
+  },
+  {
+   "id": "paths-reach",
+   "fp": "7|Graphs and paths|Paths, length, subpaths and reach|",
+   "s": 7,
+   "t": "Graphs and paths",
+   "h": "Paths, length, subpaths and reach",
+   "q": ""
+  },
+  {
+   "id": "test-paths",
+   "fp": "7|Graphs and paths|Test paths, SESE graphs, visits and tours|",
+   "s": 7,
+   "t": "Graphs and paths",
+   "h": "Test paths, SESE graphs, visits and tours",
+   "q": ""
+  },
+  {
+   "id": "nc-ec",
+   "fp": "8|Structural coverage|Node coverage and edge coverage|",
+   "s": 8,
+   "t": "Structural coverage",
+   "h": "Node coverage and edge coverage",
+   "q": ""
+  },
+  {
+   "id": "structural-example",
+   "fp": "8|Structural coverage|Edge pairs, complete paths, specified paths|",
+   "s": 8,
+   "t": "Structural coverage",
+   "h": "Edge pairs, complete paths, specified paths",
+   "q": ""
+  },
+  {
+   "id": "loops-prime",
+   "fp": "8|Structural coverage|Loops, simple paths and prime paths|",
+   "s": 8,
+   "t": "Structural coverage",
+   "h": "Loops, simple paths and prime paths",
+   "q": ""
+  },
+  {
+   "id": "prime-method",
+   "fp": "9|Prime paths and touring|Finding prime paths: grow, mark, keep the maximal ones|",
+   "s": 9,
+   "t": "Prime paths and touring",
+   "h": "Finding prime paths: grow, mark, keep the maximal ones",
+   "q": ""
+  },
+  {
+   "id": "prime-test-paths",
+   "fp": "9|Prime paths and touring|Prime path coverage, and test paths to tour it|",
+   "s": 9,
+   "t": "Prime paths and touring",
+   "h": "Prime path coverage, and test paths to tour it",
+   "q": ""
+  },
+  {
+   "id": "touring",
+   "fp": "9|Prime paths and touring|Touring with sidetrips and detours|",
+   "s": 9,
+   "t": "Prime paths and touring",
+   "h": "Touring with sidetrips and detours",
+   "q": ""
+  },
+  {
+   "id": "ppc-epc",
+   "fp": "9|Prime paths and touring|Why PPC does not subsume EPC, and infeasible prime paths|",
+   "s": 9,
+   "t": "Prime paths and touring",
+   "h": "Why PPC does not subsume EPC, and infeasible prime paths",
+   "q": ""
+  },
+  {
+   "id": "infeasible-touring",
+   "fp": "9|Prime paths and touring|Infeasible requirements, best effort touring, subsumption|",
+   "s": 9,
+   "t": "Prime paths and touring",
+   "h": "Infeasible requirements, best effort touring, subsumption",
+   "q": ""
+  },
+  {
+   "id": "check-tour",
+   "fp": "9|Check · Touring|Direct, sidetrip or detour?|<p>In the touring graph (edges (0,1), (1,2), (2,3), (3,2), (2,4), (3,4), (4,5)), how does the test path [0, 1, 2, 3, 2, 3, 4, 5] tour the prime path [0, 1, 2, 4, 5]?</p>",
+   "s": 9,
+   "t": "Check · Touring",
+   "h": "Direct, sidetrip or detour?",
+   "q": "<p>In the touring graph (edges (0,1), (1,2), (2,3), (3,2), (2,4), (3,4), (4,5)), how does the test path [0, 1, 2, 3, 2, 3, 4, 5] tour the prime path [0, 1, 2, 4, 5]?</p>"
+  },
+  {
+   "id": "defs-uses",
+   "fp": "10|Data flow|Definitions, uses and du-pairs|",
+   "s": 10,
+   "t": "Data flow",
+   "h": "Definitions, uses and du-pairs",
+   "q": ""
+  },
+  {
+   "id": "def-clear",
+   "fp": "10|Data flow|Def-clear paths and du-paths, on patternIndex|",
+   "s": 10,
+   "t": "Data flow",
+   "h": "Def-clear paths and du-paths, on patternIndex",
+   "q": ""
+  },
+  {
+   "id": "du-sets",
+   "fp": "10|Data flow|du(10, iSub): one def, eight du-paths|",
+   "s": 10,
+   "t": "Data flow",
+   "h": "du(10, iSub): one def, eight du-paths",
+   "q": ""
+  },
+  {
+   "id": "df-criteria",
+   "fp": "10|Data flow|All-defs, all-uses, all-du-paths|",
+   "s": 10,
+   "t": "Data flow",
+   "h": "All-defs, all-uses, all-du-paths",
+   "q": ""
+  },
+  {
+   "id": "df-subsumption",
+   "fp": "10|Data flow|Where data flow fits in subsumption|",
+   "s": 10,
+   "t": "Data flow",
+   "h": "Where data flow fits in subsumption",
+   "q": ""
+  },
+  {
+   "id": "check-df",
+   "fp": "10|Check · Data flow|How many paths does each criterion need?|<p>Variable y is defined only at node 1 and used at nodes 4 and 7. There are two du-paths from 1 to 4 and three from 1 to 7. How many du-paths must the TR of each criterion name?</p>",
+   "s": 10,
+   "t": "Check · Data flow",
+   "h": "How many paths does each criterion need?",
+   "q": "<p>Variable y is defined only at node 1 and used at nodes 4 and 7. There are two du-paths from 1 to 4 and three from 1 to 7. How many du-paths must the TR of each criterion name?</p>"
+  },
+  {
+   "id": "cfg-basics",
+   "fp": "11|Graphs for source code|Control flow graphs for if, while and switch|",
+   "s": 11,
+   "t": "Graphs for source code",
+   "h": "Control flow graphs for if, while and switch",
+   "q": ""
+  },
+  {
+   "id": "stats-cfg",
+   "fp": "11|Graphs for source code|Building the CFG for computeStats|",
+   "s": 11,
+   "t": "Graphs for source code",
+   "h": "Building the CFG for computeStats",
+   "q": ""
+  },
+  {
+   "id": "stats-structural",
+   "fp": "11|Graphs for source code|Edge, edge-pair and prime path TRs for computeStats|",
+   "s": 11,
+   "t": "Graphs for source code",
+   "h": "Edge, edge-pair and prime path TRs for computeStats",
+   "q": ""
+  },
+  {
+   "id": "stats-defs-uses",
+   "fp": "11|Graphs for source code|Defs, uses and du-pairs for computeStats|",
+   "s": 11,
+   "t": "Graphs for source code",
+   "h": "Defs, uses and du-pairs for computeStats",
+   "q": ""
+  },
+  {
+   "id": "stats-du",
+   "fp": "11|Graphs for source code|Twelve distinct du-paths, sorted by what the loops must do|",
+   "s": 11,
+   "t": "Graphs for source code",
+   "h": "Twelve distinct du-paths, sorted by what the loops must do",
+   "q": ""
+  },
+  {
+   "id": "worked-wx",
+   "fp": "11|Graphs for source code|Worked example: from a code fragment to every du-path|",
+   "s": 11,
+   "t": "Graphs for source code",
+   "h": "Worked example: from a code fragment to every du-path",
+   "q": ""
+  },
+  {
+   "id": "check-cfg",
+   "fp": "11|Check · CFG|Where does the loop edge go?|<p>A student draws the CFG for <code>x = 0; while (x &lt; y) { y = f(x, y); x = x + 1; }</code> with node 1 for x = 0, node 2 for the test, node 3 for the body and node 4 after the loop. Which edge leaves node 3?</p>",
+   "s": 11,
+   "t": "Check · CFG",
+   "h": "Where does the loop edge go?",
+   "q": "<p>A student draws the CFG for <code>x = 0; while (x &lt; y) { y = f(x, y); x = x + 1; }</code> with node 1 for x = 0, node 2 for the test, node 3 for the body and node 4 after the loop. Which edge leaves node 3?</p>"
+  },
+  {
+   "id": "finish",
+   "fp": "11|Finish||",
+   "s": 11,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": []
+}

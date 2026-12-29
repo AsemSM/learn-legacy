@@ -1,0 +1,61 @@
+<!doctype html public "-//w3c//dtd html 3.2//en">
+
+<html>
+<head>
+ <link rel=stylesheet href="../testbook-style.css" type="text/css">
+ <link rel=stylesheet href="inclass-style.css" type="text/css">
+ <title>Introduction to Software Testing In-Class Exercise</title>
+</head>
+
+<body>
+
+<center>  
+     <span style="font-weight:bold; font-size:150%">In-Class Exercise</span>
+     <br/>
+     <span style="font-weight:bold; font-size:150%">Chapter 7 Interprocedural Coupling Exercise</span>
+     <br/> <br/>
+     <span style="font-weight:bold; font-size:120%">Introduction to Software Testing, Edition 2</span>
+     <br/>   
+     <span style="font-weight:bold; font-size:120%">Ammann &amp; Offutt</span>
+</center>
+
+<hr>
+
+<p class="inclass">
+This is an <b>in-class group exercise</b>
+Form groups of 2 to 4.
+Solve the following problem as a group.
+Write down your answers
+and be prepared to share with the class.
+<b>You have about 10 minutes.</b>
+</p>
+
+<p class="inclass">
+These questions pertain to the Quadratic example in the slides.
+</p>
+
+<ol class="inclass">
+ <li>Write down all variables that are shared or passed between <span class="code">main()</span> and <span class="code">Root()</span>.
+ </li>
+ <br/> <br/>
+
+ <li>Find all the <b>last-defs</b> and <b>first-uses</b>.
+     Write them down in as pairs: (<em>Variable name</em> : <em>Line number</em>)
+ </li>
+ <br/> <br/>
+
+ <li>Find all the coupling DU-pairs.
+     Write them down as pairs of triplets.
+     Each triplet is a method name, variable name, and line number.
+     The pair has the last-def on the left and a first-use on the right.
+     For example:
+     <span class="code">(M1(), X, 14) &mdash; (M2(), Y, 33)</span>
+ </li>
+
+</ol>
+
+<!-- the copyright for use everywhere -->
+<!--#include virtual="../Copyright.inc" -->
+
+</body>
+</html>

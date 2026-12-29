@@ -1,0 +1,241 @@
+{
+ "chapter": "rev",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 343 · Midterm revision|One click, from a browser to a server and back|",
+   "s": 0,
+   "t": "ICS 343 · Midterm revision",
+   "h": "One click, from a browser to a server and back",
+   "q": ""
+  },
+  {
+   "id": "road",
+   "fp": "1|Across the network|No cable runs from you to the shop|",
+   "s": 1,
+   "t": "Across the network",
+   "h": "No cable runs from you to the shop",
+   "q": ""
+  },
+  {
+   "id": "packets",
+   "fp": "1|Across the network|Reserve the road, or share it|",
+   "s": 1,
+   "t": "Across the network",
+   "h": "Reserve the road, or share it",
+   "q": ""
+  },
+  {
+   "id": "wrapping",
+   "fp": "1|Across the network|Five layers, each with its own envelope|",
+   "s": 1,
+   "t": "Across the network",
+   "h": "Five layers, each with its own envelope",
+   "q": ""
+  },
+  {
+   "id": "check-hop",
+   "fp": "1|Check · Layers|At the router|<p>The packet of our click reaches a router and leaves it on the next link. What does the router change?</p>",
+   "s": 1,
+   "t": "Check · Layers",
+   "h": "At the router",
+   "q": "<p>The packet of our click reaches a router and leaves it on the next link. What does the router change?</p>"
+  },
+  {
+   "id": "dns-tree",
+   "fp": "2|Finding the server|A phone book too big for one machine|",
+   "s": 2,
+   "t": "Finding the server",
+   "h": "A phone book too big for one machine",
+   "q": ""
+  },
+  {
+   "id": "ask-around",
+   "fp": "2|Finding the server|Who does the asking?|",
+   "s": 2,
+   "t": "Finding the server",
+   "h": "Who does the asking?",
+   "q": ""
+  },
+  {
+   "id": "udp",
+   "fp": "2|Finding the server|One short question, one datagram|",
+   "s": 2,
+   "t": "Finding the server",
+   "h": "One short question, one datagram",
+   "q": ""
+  },
+  {
+   "id": "check-dns",
+   "fp": "2|Check · DNS|A question to the root|<p>The local server asks the root server for www.besttoys.com, iteratively. What does the root server send back?</p>",
+   "s": 2,
+   "t": "Check · DNS",
+   "h": "A question to the root",
+   "q": "<p>The local server asks the root server for www.besttoys.com, iteratively. What does the root server send back?</p>"
+  },
+  {
+   "id": "sockets",
+   "fp": "3|Connect and ask|Which program on that machine?|",
+   "s": 3,
+   "t": "Connect and ask",
+   "h": "Which program on that machine?",
+   "q": ""
+  },
+  {
+   "id": "handshake",
+   "fp": "3|Connect and ask|Three segments open, four close|",
+   "s": 3,
+   "t": "Connect and ask",
+   "h": "Three segments open, four close",
+   "q": ""
+  },
+  {
+   "id": "http-message",
+   "fp": "3|Connect and ask|Asking for the page|",
+   "s": 3,
+   "t": "Connect and ask",
+   "h": "Asking for the page",
+   "q": ""
+  },
+  {
+   "id": "connections",
+   "fp": "3|Connect and ask|One connection, or one for each picture?|",
+   "s": 3,
+   "t": "Connect and ask",
+   "h": "One connection, or one for each picture?",
+   "q": ""
+  },
+  {
+   "id": "check-http",
+   "fp": "3|Check · HTTP|Counting connections|<p>A page contains five pictures, all on the same server. The browser uses nonpersistent connections. How many TCP connections are opened in total?</p>",
+   "s": 3,
+   "t": "Check · HTTP",
+   "h": "Counting connections",
+   "q": "<p>A page contains five pictures, all on the same server. The browser uses nonpersistent connections. How many TCP connections are opened in total?</p>"
+  },
+  {
+   "id": "window",
+   "fp": "4|When a packet is lost|Sending ahead without losing track|",
+   "s": 4,
+   "t": "When a packet is lost",
+   "h": "Sending ahead without losing track",
+   "q": ""
+  },
+  {
+   "id": "go-back-n",
+   "fp": "4|When a packet is lost|Packet 1 is lost: go back and repeat|",
+   "s": 4,
+   "t": "When a packet is lost",
+   "h": "Packet 1 is lost: go back and repeat",
+   "q": ""
+  },
+  {
+   "id": "selective-repeat",
+   "fp": "4|When a packet is lost|The same loss, but nothing is thrown away|",
+   "s": 4,
+   "t": "When a packet is lost",
+   "h": "The same loss, but nothing is thrown away",
+   "q": ""
+  },
+  {
+   "id": "check-arq",
+   "fp": "4|Check · Loss|What is sent again?|<p>A sender with window 4 sends packets 4, 5, 6 and 7. Packet 5 is lost, the others arrive. What is sent again after the time-out?</p>",
+   "s": 4,
+   "t": "Check · Loss",
+   "h": "What is sent again?",
+   "q": "<p>A sender with window 4 sends packets 4, 5, 6 and 7. Packet 5 is lost, the others arrive. What is sent again after the time-out?</p>"
+  },
+  {
+   "id": "tcp-bytes",
+   "fp": "4|When a packet is lost|TCP takes something from both|",
+   "s": 4,
+   "t": "When a packet is lost",
+   "h": "TCP takes something from both",
+   "q": ""
+  },
+  {
+   "id": "flow-control",
+   "fp": "5|Not too fast|When the laptop reads too slowly|",
+   "s": 5,
+   "t": "Not too fast",
+   "h": "When the laptop reads too slowly",
+   "q": ""
+  },
+  {
+   "id": "congestion",
+   "fp": "5|Not too fast|When the network itself is full|",
+   "s": 5,
+   "t": "Not too fast",
+   "h": "When the network itself is full",
+   "q": ""
+  },
+  {
+   "id": "check-rate",
+   "fp": "5|Check · Speed|After a time-out|<p>The receiver advertises rwnd = 20 MSS, and cwnd is 16 MSS. Now a time-out occurs. How much may the sender send next?</p>",
+   "s": 5,
+   "t": "Check · Speed",
+   "h": "After a time-out",
+   "q": "<p>The receiver advertises rwnd = 20 MSS, and cwnd is 16 MSS. Now a time-out occurs. How much may the sender send next?</p>"
+  },
+  {
+   "id": "second-visit",
+   "fp": "6|After the first page|The shop remembers, the browser too|",
+   "s": 6,
+   "t": "After the first page",
+   "h": "The shop remembers, the browser too",
+   "q": ""
+  },
+  {
+   "id": "email",
+   "fp": "6|After the first page|A letter for someone who is offline|",
+   "s": 6,
+   "t": "After the first page",
+   "h": "A letter for someone who is offline",
+   "q": ""
+  },
+  {
+   "id": "base64",
+   "fp": "6|After the first page|A picture in a system built for letters|",
+   "s": 6,
+   "t": "After the first page",
+   "h": "A picture in a system built for letters",
+   "q": ""
+  },
+  {
+   "id": "ftp",
+   "fp": "6|After the first page|Two connections for one file|",
+   "s": 6,
+   "t": "After the first page",
+   "h": "Two connections for one file",
+   "q": ""
+  },
+  {
+   "id": "check-ftp",
+   "fp": "6|Check · FTP|Behind a firewall|<p>A laptop behind a firewall switches FTP to passive mode. How is the data connection opened now?</p>",
+   "s": 6,
+   "t": "Check · FTP",
+   "h": "Behind a firewall",
+   "q": "<p>A laptop behind a firewall switches FTP to passive mode. How is the data connection opened now?</p>"
+  },
+  {
+   "id": "finish",
+   "fp": "6|Finish||",
+   "s": 6,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-19"
+  }
+ ]
+}

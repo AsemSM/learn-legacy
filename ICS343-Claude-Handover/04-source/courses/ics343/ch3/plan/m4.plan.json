@@ -1,0 +1,1444 @@
+{
+ "module": "m4",
+ "title": "Random access",
+ "section": 4,
+ "method": "v2",
+ "links": false,
+ "note": "Written 2026-12-13 by the Module 4 author with the teaching method. Page numbers are hidden coverage data. Slide fields live in slideInfo below. The seven class activities D1 to D7 are now solved activity slides where the professor places them; their answer fields stay in Practice (book questions Q3-20 to Q3-23, P3-20, P3-22, P3-24, P3-25).",
+ "source": {
+  "file": "261-Ch03-Module4_Random_access.pdf",
+  "pages": 48
+ },
+ "chain": [
+  "When many stations share one broadcast link, two that send at once destroy each other's frames, so the MAC sublayer needs a multiple-access protocol that prevents collisions and handles the ones that still happen.",
+  "In random access nobody is in charge, so every station must answer four questions on its own: when to send, what to do if the medium is busy, how to learn whether the frame got through, and what to do after a collision.",
+  "Pure ALOHA gives the simplest answers: send at once, wait a round trip for an ACK, and after a time-out back off a random time whose range doubles with every failure; but a frame dies if anyone else starts within 2 x Tfr, so at best 18.4% of the channel carries surviving frames.",
+  "Slotted ALOHA lets frames start only at slot boundaries, so a frame can no longer be hit halfway through: the vulnerable time halves to Tfr and the best throughput doubles to 36.8%.",
+  "Both ALOHAs send blind, so CSMA listens before sending; but a signal needs Tp to cross the medium, so a station can hear silence while another frame is already on its way, and the vulnerable time shrinks to Tp without reaching zero.",
+  "Carrier sense raises a new question, what to do when the channel is busy or has just gone idle, and the three persistence methods answer it by trading collisions against idle time, with p-persistent in between.",
+  "Plain CSMA keeps sending a frame that has already collided, so CSMA/CD listens while it sends and aborts, jams and backs off the moment the other station's first bit reaches it.",
+  "Because a station hears a collision only while it is still sending, every frame must last a round trip, Tfr >= 2 x Tp, which gives classic Ethernet (1-persistent CSMA/CD) its 512-bit minimum frame at 10 Mbps; class activity D7 shows a sender that misses its own collision when the rule is broken.",
+  "A wireless sender cannot hear a collision over its own signal, so CSMA/CA avoids collisions instead, with an interframe space, a random contention window and an RTS/CTS handshake, which Chapter 4 takes up with wireless LANs."
+ ],
+ "concepts": [
+  {
+   "id": "shared-link-mac",
+   "name": "MAC is needed only on a shared (broadcast) link; point-to-point needs DLC alone",
+   "needs": [],
+   "usedLater": [
+    "multiple-access-protocol"
+   ],
+   "misconceptions": [
+    "every link needs a MAC sublayer (a point-to-point link has nothing to share)"
+   ]
+  },
+  {
+   "id": "multiple-access-protocol",
+   "name": "Collisions on a shared link and the two goals of a multiple-access protocol",
+   "needs": [
+    "shared-link-mac"
+   ],
+   "usedLater": [
+    "pure-aloha",
+    "csma"
+   ],
+   "misconceptions": [
+    "a receiver can separate two overlapping signals (the sum belongs to neither frame)"
+   ]
+  },
+  {
+   "id": "access-families",
+   "name": "Random access, controlled access and channelization",
+   "needs": [
+    "multiple-access-protocol"
+   ],
+   "misconceptions": [
+    "polling or token passing is random access (they take turns: controlled access)"
+   ]
+  },
+  {
+   "id": "random-access",
+   "name": "Contention: no station in charge, four questions every protocol answers",
+   "needs": [
+    "access-families"
+   ]
+  },
+  {
+   "id": "protocol-family",
+   "name": "ALOHA (MA), CSMA (CS), CSMA/CD (wired), CSMA/CA (wireless)",
+   "needs": [
+    "random-access"
+   ]
+  },
+  {
+   "id": "pure-aloha",
+   "name": "Pure ALOHA: send at once; any overlap destroys both frames; ACK or resend",
+   "needs": [
+    "multiple-access-protocol"
+   ],
+   "misconceptions": [
+    "a small overlap damages only part of each frame (even 1 bit destroys both)"
+   ]
+  },
+  {
+   "id": "propagation-time",
+   "name": "Tp = distance / signal speed; the time-out is the round trip 2 x Tp",
+   "needs": [],
+   "misconceptions": [
+    "forgetting to convert km to m before dividing by 3 x 10^8 m/s"
+   ]
+  },
+  {
+   "id": "backoff",
+   "name": "Binary exponential backoff: R from 0 to 2^K - 1, TB = R x Tp (ALOHA), Kmax 15",
+   "needs": [
+    "propagation-time",
+    "pure-aloha"
+   ],
+   "usedLater": [
+    "cd-procedure"
+   ],
+   "misconceptions": [
+    "R runs from 1 to 2^K (it runs from 0 to 2^K - 1)",
+    "a fixed wait would separate two stations that collided (they would collide again)"
+   ]
+  },
+  {
+   "id": "frame-time",
+   "name": "Tfr = frame bits / data rate",
+   "needs": []
+  },
+  {
+   "id": "vulnerable-pure",
+   "name": "Pure ALOHA vulnerable time 2 x Tfr",
+   "needs": [
+    "frame-time",
+    "pure-aloha"
+   ],
+   "misconceptions": [
+    "the danger is only while the frame is being sent (the Tfr before it counts too)"
+   ]
+  },
+  {
+   "id": "slotted-aloha",
+   "name": "Slotted ALOHA: start only at a slot boundary",
+   "needs": [
+    "pure-aloha",
+    "frame-time"
+   ]
+  },
+  {
+   "id": "vulnerable-slotted",
+   "name": "Slotted ALOHA vulnerable time Tfr",
+   "needs": [
+    "slotted-aloha",
+    "vulnerable-pure"
+   ],
+   "misconceptions": [
+    "slotted halves Tfr (it halves the pure window; the window is Tfr itself)"
+   ]
+  },
+  {
+   "id": "slot-success",
+   "name": "A slot delivers a frame only when exactly one station sends; multiply the independent chances",
+   "needs": [
+    "slotted-aloha"
+   ]
+  },
+  {
+   "id": "aloha-throughput",
+   "name": "G and S; S = G e^-2G (peak 0.184 at G = 1/2) and S = G e^-G (peak 0.368 at G = 1)",
+   "needs": [
+    "vulnerable-pure",
+    "vulnerable-slotted"
+   ],
+   "misconceptions": [
+    "more offered load always means more throughput",
+    "0.368 is the G of the peak (it is S)"
+   ]
+  },
+  {
+   "id": "frames-per-second",
+   "name": "G = offered frames/s x Tfr; survivors = S x frames offered; maximum frames/s = Smax x capacity",
+   "needs": [
+    "aloha-throughput",
+    "frame-time"
+   ],
+   "misconceptions": [
+    "the raw capacity (frames/s that fit) is the number delivered"
+   ]
+  },
+  {
+   "id": "csma",
+   "name": "CSMA: sense before transmit; propagation delay still allows collisions",
+   "needs": [
+    "multiple-access-protocol",
+    "propagation-time"
+   ],
+   "misconceptions": [
+    "listening first removes every collision"
+   ]
+  },
+  {
+   "id": "csma-vulnerable",
+   "name": "CSMA vulnerable time Tp",
+   "needs": [
+    "csma"
+   ]
+  },
+  {
+   "id": "frame-in-flight",
+   "name": "First bit arrives after Tp, last bit Tfr later, medium busy Tfr + Tp",
+   "needs": [
+    "propagation-time",
+    "frame-time"
+   ],
+   "misconceptions": [
+    "'after the first bit' means counted from the start (it is Tfr, not Tfr + Tp)"
+   ]
+  },
+  {
+   "id": "persistence",
+   "name": "1-persistent, nonpersistent and p-persistent",
+   "needs": [
+    "csma"
+   ],
+   "usedLater": [
+    "cd-procedure",
+    "ethernet-csma-cd"
+   ],
+   "misconceptions": [
+    "p is used when the channel is busy (it is used when the channel is idle)"
+   ]
+  },
+  {
+   "id": "persistence-throughput",
+   "name": "Throughput of the persistence methods against load",
+   "needs": [
+    "persistence",
+    "aloha-throughput"
+   ]
+  },
+  {
+   "id": "csma-cd",
+   "name": "CSMA/CD: listen while sending; stop, jam, back off, resend",
+   "needs": [
+    "csma",
+    "backoff"
+   ]
+  },
+  {
+   "id": "detection-time",
+   "name": "A station detects when the other station's first bit reaches it",
+   "needs": [
+    "csma-cd",
+    "propagation-time"
+   ],
+   "misconceptions": [
+    "the receiver reports the collision (the senders detect it)"
+   ]
+  },
+  {
+   "id": "bit-length",
+   "name": "Bits per meter R/V, bit length Lb = Lm x R/V, a = Tp/Tfr = Lb/Fb",
+   "needs": [
+    "propagation-time",
+    "frame-time"
+   ],
+   "misconceptions": [
+    "2 is the number of bits per meter at 100 Mbps (it is meters per bit)"
+   ]
+  },
+  {
+   "id": "min-frame",
+   "name": "Tfr >= 2 x Tp; minimum frame = 2 x Tp x rate; 512 bits at 10 Mbps",
+   "needs": [
+    "detection-time",
+    "frame-time"
+   ],
+   "usedLater": [
+    "ch4:check-why-a-minimum-frame-d156"
+   ],
+   "misconceptions": [
+    "a frame longer than one Tp is enough (the news must come back: a round trip)",
+    "a faster network can use shorter frames (it needs more bits for the same round trip)"
+   ]
+  },
+  {
+   "id": "cd-procedure",
+   "name": "CSMA/CD flowchart: persistence, transmit and receive, jam, K, TB = R x Tfr, abort at 15",
+   "needs": [
+    "csma-cd",
+    "persistence",
+    "backoff"
+   ]
+  },
+  {
+   "id": "energy-level",
+   "name": "Energy level: zero idle, normal one frame, double collision; CSMA/CD throughput 50% and 90%",
+   "needs": [
+    "csma-cd"
+   ]
+  },
+  {
+   "id": "ethernet-csma-cd",
+   "name": "Traditional 10-Mbps Ethernet is 1-persistent CSMA/CD",
+   "needs": [
+    "csma-cd",
+    "persistence"
+   ],
+   "usedLater": [
+    "ch4:check-why-a-minimum-frame-d156"
+   ]
+  },
+  {
+   "id": "csma-ca",
+   "name": "CSMA/CA: IFS, contention window, RTS/CTS and ACK for wireless",
+   "needs": [
+    "csma",
+    "backoff"
+   ]
+  }
+ ],
+ "pageMap": [
+  {
+   "pages": [
+    1,
+    2
+   ],
+   "slides": [
+    "sharing-one-channel-with-nobody-in-charge"
+   ]
+  },
+  {
+   "pages": [
+    3
+   ],
+   "slides": [
+    "mac-is-only-needed-on-shared-links"
+   ]
+  },
+  {
+   "pages": [
+    4
+   ],
+   "slides": [
+    "rules-for-speaking-in-an-assembly"
+   ]
+  },
+  {
+   "pages": [
+    5
+   ],
+   "slides": [
+    "three-families-of-multiple-access"
+   ]
+  },
+  {
+   "pages": [
+    6
+   ],
+   "slides": [
+    "contention-nobody-is-in-charge"
+   ]
+  },
+  {
+   "pages": [
+    7
+   ],
+   "slides": [
+    "from-aloha-to-csma-cd-and-csma-ca"
+   ]
+  },
+  {
+   "pages": [
+    8
+   ],
+   "slides": [
+    "send-whenever-you-have-a-frame"
+   ]
+  },
+  {
+   "pages": [
+    9
+   ],
+   "slides": [
+    "time-out-then-a-random-wait-that-keeps"
+   ]
+  },
+  {
+   "pages": [
+    10
+   ],
+   "slides": [
+    "backoff-times-with-real-numbers"
+   ]
+  },
+  {
+   "pages": [
+    11
+   ],
+   "slides": [
+    "pure-aloha-the-danger-window-is-2-t-fr"
+   ]
+  },
+  {
+   "pages": [
+    12
+   ],
+   "slides": [
+    "what-a-collision-free-frame-needs"
+   ]
+  },
+  {
+   "pages": [
+    13
+   ],
+   "slides": [
+    "only-start-at-the-beginning-of-a-slot"
+   ]
+  },
+  {
+   "pages": [
+    14
+   ],
+   "slides": [
+    "slotted-aloha-the-window-shrinks-to-t-fr"
+   ]
+  },
+  {
+   "pages": [
+    15,
+    16
+   ],
+   "slides": [
+    "vulnerable-time-of-1000-bit-frames"
+   ]
+  },
+  {
+   "pages": [
+    17
+   ],
+   "slides": [
+    "how-much-of-the-channel-does-useful-work"
+   ]
+  },
+  {
+   "pages": [
+    18
+   ],
+   "slides": [
+    "pure-aloha-throughput-in-frames-per-second"
+   ]
+  },
+  {
+   "pages": [
+    19,
+    20
+   ],
+   "slides": [
+    "moving-the-load-away-from-one-half"
+   ]
+  },
+  {
+   "pages": [
+    21
+   ],
+   "slides": [
+    "same-channel-two-versions"
+   ]
+  },
+  {
+   "pages": [
+    22,
+    23
+   ],
+   "slides": [
+    "most-frames-a-10-mbps-channel-delivers"
+   ]
+  },
+  {
+   "pages": [
+    24
+   ],
+   "slides": [
+    "listen-before-you-talk"
+   ]
+  },
+  {
+   "pages": [
+    25
+   ],
+   "slides": [
+    "two-stations-both-sure-the-line-is-free"
+   ]
+  },
+  {
+   "pages": [
+    26
+   ],
+   "slides": [
+    "csma-the-danger-window-is-t-p"
+   ]
+  },
+  {
+   "pages": [
+    27,
+    28
+   ],
+   "slides": [
+    "follow-one-frame-down-the-wire"
+   ]
+  },
+  {
+   "pages": [
+    29
+   ],
+   "slides": [
+    "the-channel-is-busy-now-what"
+   ]
+  },
+  {
+   "pages": [
+    30
+   ],
+   "slides": [
+    "the-three-rules-step-by-step"
+   ]
+  },
+  {
+   "pages": [
+    31
+   ],
+   "slides": [
+    "which-method-when"
+   ]
+  },
+  {
+   "pages": [
+    32
+   ],
+   "slides": [
+    "who-wins-as-the-load-grows"
+   ]
+  },
+  {
+   "pages": [
+    33
+   ],
+   "slides": [
+    "keep-listening-while-you-send"
+   ]
+  },
+  {
+   "pages": [
+    34
+   ],
+   "slides": [
+    "who-finds-out-and-when"
+   ]
+  },
+  {
+   "pages": [
+    35
+   ],
+   "slides": [
+    "collision-detection-cuts-the-waste-short"
+   ]
+  },
+  {
+   "pages": [
+    36
+   ],
+   "slides": [
+    "t-fr-2-t-p-where-ethernets-64-bytes-come"
+   ]
+  },
+  {
+   "pages": [
+    37,
+    38
+   ],
+   "slides": [
+    "can-every-collision-be-detected"
+   ]
+  },
+  {
+   "pages": [
+    39,
+    40
+   ],
+   "slides": [
+    "the-full-loop-with-backoff"
+   ]
+  },
+  {
+   "pages": [
+    41
+   ],
+   "slides": [
+    "how-a-station-hears-a-collision"
+   ]
+  },
+  {
+   "pages": [
+    42,
+    43
+   ],
+   "slides": [
+    "may-station-b-send"
+   ]
+  },
+  {
+   "pages": [
+    44,
+    45
+   ],
+   "slides": [
+    "who-hears-the-collision"
+   ]
+  },
+  {
+   "pages": [
+    46,
+    47
+   ],
+   "slides": [
+    "a-preview-avoid-collisions-you-cant-detect"
+   ]
+  },
+  {
+   "pages": [
+    48
+   ],
+   "slides": [
+    "module-4-on-one-page"
+   ]
+  }
+ ],
+ "outline": [
+  {
+   "slide": "sharing-one-channel-with-nobody-in-charge",
+   "does": "Improve lightly. Opens on the new situation (many stations, one channel, a collision destroys both frames), tells the module's four steps and why each follows, and names the Ethernet payoff in words before any symbol is defined. The duplicate family diagram is dropped; the professor's own tree comes on its slide."
+  },
+  {
+   "slide": "mac-is-only-needed-on-shared-links",
+   "does": "Improve lightly. Restates DLC and MAC in a clause each and says why only a broadcast link needs MAC; cellular band as the concrete case."
+  },
+  {
+   "slide": "rules-for-speaking-in-an-assembly",
+   "does": "Improve lightly. A collision in voltages first (the sum belongs to neither frame), then the meeting rules and the two goals."
+  },
+  {
+   "slide": "three-families-of-multiple-access",
+   "does": "Improve lightly. The taxonomy tree; says the three families differ in who decides; scopes the module to the first."
+  },
+  {
+   "slide": "contention-nobody-is-in-charge",
+   "does": "Improve lightly. Why nobody being in charge forces the four questions; promises the answers protocol by protocol."
+  },
+  {
+   "slide": "from-aloha-to-csma-cd-and-csma-ca",
+   "does": "Improve lightly. The professor's family tree as one added idea per step; hands over to ALOHA as the simplest answer."
+  },
+  {
+   "slide": "check-random-access-7be0",
+   "does": "Quick check on the families (polling, token, TDMA as traps)."
+  },
+  {
+   "slide": "send-whenever-you-have-a-frame",
+   "does": "Improve lightly. The 8-frame figure counted: which six overlap and which two survive; ACK and time-out introduced."
+  },
+  {
+   "slide": "time-out-then-a-random-wait-that-keeps",
+   "does": "Improve lightly. Defines Tp (distance over speed) before using it; the time-out as a round trip; why the wait is random and why its range doubles; the flowchart stepped."
+  },
+  {
+   "slide": "backoff-times-with-real-numbers",
+   "does": "Improve lightly. The professor's 600 km example with every unit conversion and every R x Tp written; the 1-in-4 chance of colliding again; opens the question of when a collision happens."
+  },
+  {
+   "slide": "pure-aloha-the-danger-window-is-2-t-fr",
+   "does": "Improve lightly. Defines Tfr = bits / rate, then the two halves of the window with the professor's A, B, C."
+  },
+  {
+   "slide": "what-a-collision-free-frame-needs",
+   "does": "Improve lightly. 200-bit frames at 200 kbps with the division in seconds; ends on the half of the window that lies before the frame, which slots will remove."
+  },
+  {
+   "slide": "only-start-at-the-beginning-of-a-slot",
+   "does": "Improve lightly. The slotted figure counted (4 of 8 survive, against 2 of 8 for pure); collisions remain only as same-slot choices."
+  },
+  {
+   "slide": "slotted-aloha-the-window-shrinks-to-t-fr",
+   "does": "Improve lightly. Who can still hit a slotted frame; adds the exactly-one-sender rule worked on two stations (needed for book P3-13)."
+  },
+  {
+   "slide": "vulnerable-time-of-1000-bit-frames",
+   "does": "New: class activity D1 solved where the professor places it, with the division and both windows."
+  },
+  {
+   "slide": "check-vulnerable-time-2c5a",
+   "does": "Quick check with new numbers; traps: halving Tfr, the pure answer, the division upside down."
+  },
+  {
+   "slide": "how-much-of-the-channel-does-useful-work",
+   "does": "Rework. Defines G and S in formula rows, gives both formulas and works both peaks; the reason for the formulas is on the next slide."
+  },
+  {
+   "slide": "watch-the-formula-come-true",
+   "does": "Improve lightly, then given the formulas' reason (moved from the throughput slide after the A3 delete-test): no other start in the vulnerable time; the rebuilt lab shows random traffic landing on 0.184 and 0.368."
+  },
+  {
+   "slide": "pure-aloha-throughput-in-frames-per-second",
+   "does": "Rework. The professor's table with a working column for every row; one box says which rule answers which question type (S x frames offered for 'how many of N survive', Smax x capacity for 'maximum frames per second'), with no claim that one rule is exact."
+  },
+  {
+   "slide": "moving-the-load-away-from-one-half",
+   "does": "New: class activity D2 solved, each S computed, both reasons (collisions, idle channel)."
+  },
+  {
+   "slide": "same-channel-two-versions",
+   "does": "Improve lightly. Slotted column worked row by row (151.6 printed as 151 said openly); why halving the window exactly doubles the peak."
+  },
+  {
+   "slide": "most-frames-a-10-mbps-channel-delivers",
+   "does": "New: class activity D3 solved, capacity first, then Smax x capacity; closes ALOHA on its ceiling of 36.8%."
+  },
+  {
+   "slide": "check-aloha-throughput-02dc",
+   "does": "Quick check: the G of slotted ALOHA's peak (traps: pure's G, 0.368)."
+  },
+  {
+   "slide": "listen-before-you-talk",
+   "does": "Improve lightly. Picks up ALOHA sending blind; CSMA's one idea; propagation delay as the remaining hole; the C-versus-B model with its three time ranges stated."
+  },
+  {
+   "slide": "two-stations-both-sure-the-line-is-free",
+   "does": "Improve lightly. Reading a space-time diagram, then the professor's t1, t2 collision stepped."
+  },
+  {
+   "slide": "csma-the-danger-window-is-t-p",
+   "does": "Improve lightly. Why the window is Tp, compared with ALOHA's frame-time windows."
+  },
+  {
+   "slide": "follow-one-frame-down-the-wire",
+   "does": "Rework into class activity D4 solved: first bit, last bit, medium busy, each time written; the 'after the first bit' trap."
+  },
+  {
+   "slide": "check-csma-b74c",
+   "does": "Quick check on why carrier sense cannot remove every collision."
+  },
+  {
+   "slide": "the-channel-is-busy-now-what",
+   "does": "Improve lightly. The new question carrier sense raises; three people at a door as the picture of the three methods."
+  },
+  {
+   "slide": "the-three-rules-step-by-step",
+   "does": "Improve lightly. The three loops; what a slot and 'back off as if collided' mean; 5 x 0.2 = 1 worked."
+  },
+  {
+   "slide": "which-method-when",
+   "does": "Improve lightly. The professor's comparison table with the trade-off said in words; errata flag on the busy-channel cell. The persistence race sandbox it used to follow is cut."
+  },
+  {
+   "slide": "who-wins-as-the-load-grows",
+   "does": "Improve lightly. Reading the professor's chart; caution pays under heavy load; every curve still sends collided frames to the end, which opens CSMA/CD."
+  },
+  {
+   "slide": "check-persistence-25f5",
+   "does": "Quick check: p-persistent on an idle channel."
+  },
+  {
+   "slide": "keep-listening-while-you-send",
+   "does": "Improve lightly. CSMA/CD's one added rule and the four outcomes."
+  },
+  {
+   "slide": "who-finds-out-and-when",
+   "does": "Improve lightly. t1 to t4 with Tp = 15 us, every subtraction written; detection at the other's first bit."
+  },
+  {
+   "slide": "collision-detection-cuts-the-waste-short",
+   "does": "Improve lightly. With and without CD, the clearing times 40 us and 85 us worked in the text."
+  },
+  {
+   "slide": "check-csma-cd-2701",
+   "does": "Quick check: how A learns of the collision (ALOHA's time-out as the trap)."
+  },
+  {
+   "slide": "picture-the-frame-as-a-snake-on-the-wire",
+   "does": "Rework. Bits per meter, bit length and a = Tp/Tfr = Lb/Fb derived in formula rows (book P3-16 to P3-18), checked both ways on 200 m at 100 Mbps."
+  },
+  {
+   "slide": "t-fr-2-t-p-where-ethernets-64-bytes-come",
+   "does": "Improve lightly. The worst case argued step by step, the general 'collision at time t needs 2t' (book P3-19), Ethernet's 512 bits worked; refutes 'one Tp is enough'."
+  },
+  {
+   "slide": "can-every-collision-be-detected",
+   "does": "New: class activity D5 solved, both parts (5 < 6 us; 51.2 us filled at four rates)."
+  },
+  {
+   "slide": "check-minimum-frame-e6be",
+   "does": "Quick check: minimum frame at 100 Mbps (traps: one way, bytes, 4 Tp)."
+  },
+  {
+   "slide": "the-full-loop-with-backoff",
+   "does": "Improve lightly. The CSMA/CD flowchart stepped; what changes from ALOHA; after a backoff the station re-enters the persistence step (needed for book P3-23)."
+  },
+  {
+   "slide": "how-a-station-hears-a-collision",
+   "does": "Improve lightly. Energy levels, the two throughput figures, and the link to Ethernet in Chapter 4."
+  },
+  {
+   "slide": "may-station-b-send",
+   "does": "New: class activity D6 solved: Tp = 10 us, before it idle and a collision, after it busy."
+  },
+  {
+   "slide": "who-hears-the-collision",
+   "does": "Rework into class activity D7 solved on the rebuilt space-time figure: a, b, c with every arrival time; root cause 40 < 50; errata flag on the professor's cross-reference."
+  },
+  {
+   "slide": "check-who-detects-da67",
+   "does": "Quick check: D7 with new times."
+  },
+  {
+   "slide": "a-preview-avoid-collisions-you-cant-detect",
+   "does": "Improve lightly. Why wireless cannot detect; IFS, contention window, RTS/CTS and ACK each defined in a clause; the professor's flowchart as six steps."
+  },
+  {
+   "slide": "module-4-on-one-page",
+   "does": "Improve lightly. The four questions answered per protocol plus vulnerable time and best throughput; opens Module 5."
+  },
+  {
+   "slide": "check-mixed-e362",
+   "does": "Quick check: each wrong pairing is off by a factor of 2."
+  }
+ ],
+ "slideInfo": {
+  "m4-journey": {"teaches": [], "extraWhy": "journey overview"},
+  "sharing-one-channel-with-nobody-in-charge": {
+   "teaches": []
+  },
+  "mac-is-only-needed-on-shared-links": {
+   "teaches": [
+    "shared-link-mac"
+   ]
+  },
+  "rules-for-speaking-in-an-assembly": {
+   "teaches": [
+    "multiple-access-protocol"
+   ],
+   "uses": [
+    "shared-link-mac"
+   ]
+  },
+  "three-families-of-multiple-access": {
+   "teaches": [
+    "access-families"
+   ],
+   "uses": [
+    "multiple-access-protocol"
+   ]
+  },
+  "contention-nobody-is-in-charge": {
+   "teaches": [
+    "random-access"
+   ],
+   "uses": [
+    "access-families"
+   ]
+  },
+  "from-aloha-to-csma-cd-and-csma-ca": {
+   "teaches": [
+    "protocol-family"
+   ],
+   "uses": [
+    "random-access"
+   ]
+  },
+  "check-random-access-7be0": {
+   "uses": [
+    "access-families",
+    "random-access"
+   ]
+  },
+  "send-whenever-you-have-a-frame": {
+   "teaches": [
+    "pure-aloha"
+   ],
+   "uses": [
+    "multiple-access-protocol"
+   ]
+  },
+  "time-out-then-a-random-wait-that-keeps": {
+   "teaches": [
+    "propagation-time",
+    "backoff"
+   ],
+   "uses": [
+    "pure-aloha"
+   ]
+  },
+  "backoff-times-with-real-numbers": {
+   "uses": [
+    "backoff",
+    "propagation-time"
+   ]
+  },
+  "pure-aloha-the-danger-window-is-2-t-fr": {
+   "teaches": [
+    "frame-time",
+    "vulnerable-pure"
+   ],
+   "uses": [
+    "pure-aloha"
+   ]
+  },
+  "what-a-collision-free-frame-needs": {
+   "uses": [
+    "frame-time",
+    "vulnerable-pure"
+   ]
+  },
+  "only-start-at-the-beginning-of-a-slot": {
+   "teaches": [
+    "slotted-aloha"
+   ],
+   "uses": [
+    "pure-aloha",
+    "frame-time"
+   ]
+  },
+  "slotted-aloha-the-window-shrinks-to-t-fr": {
+   "teaches": [
+    "vulnerable-slotted",
+    "slot-success"
+   ],
+   "uses": [
+    "slotted-aloha",
+    "vulnerable-pure"
+   ]
+  },
+  "vulnerable-time-of-1000-bit-frames": {
+   "uses": [
+    "frame-time",
+    "vulnerable-pure",
+    "vulnerable-slotted"
+   ]
+  },
+  "check-vulnerable-time-2c5a": {
+   "uses": [
+    "frame-time",
+    "vulnerable-slotted"
+   ]
+  },
+  "how-much-of-the-channel-does-useful-work": {
+   "teaches": [
+    "aloha-throughput"
+   ],
+   "uses": [
+    "vulnerable-pure",
+    "vulnerable-slotted"
+   ]
+  },
+  "watch-the-formula-come-true": {
+   "uses": [
+    "aloha-throughput"
+   ],
+   "extraWhy": "Carries the reason for S = G e^-2G and S = G e^-G (no other start in the vulnerable time) and checks it on random traffic, so a reader with no probability background sees S as a counted fraction of surviving frames. Kept after the A3 delete-test: the reason moved here from the throughput slide, so the slide now holds content found nowhere else."
+  },
+  "pure-aloha-throughput-in-frames-per-second": {
+   "teaches": [
+    "frames-per-second"
+   ],
+   "uses": [
+    "aloha-throughput",
+    "frame-time"
+   ]
+  },
+  "moving-the-load-away-from-one-half": {
+   "uses": [
+    "aloha-throughput"
+   ]
+  },
+  "same-channel-two-versions": {
+   "uses": [
+    "aloha-throughput",
+    "frames-per-second"
+   ]
+  },
+  "most-frames-a-10-mbps-channel-delivers": {
+   "uses": [
+    "frames-per-second",
+    "aloha-throughput"
+   ]
+  },
+  "check-aloha-throughput-02dc": {
+   "uses": [
+    "aloha-throughput"
+   ]
+  },
+  "listen-before-you-talk": {
+   "teaches": [
+    "csma"
+   ],
+   "uses": [
+    "propagation-time",
+    "aloha-throughput"
+   ]
+  },
+  "two-stations-both-sure-the-line-is-free": {
+   "uses": [
+    "csma",
+    "propagation-time"
+   ]
+  },
+  "csma-the-danger-window-is-t-p": {
+   "teaches": [
+    "csma-vulnerable"
+   ],
+   "uses": [
+    "csma",
+    "vulnerable-pure"
+   ]
+  },
+  "follow-one-frame-down-the-wire": {
+   "teaches": [
+    "frame-in-flight"
+   ],
+   "uses": [
+    "propagation-time",
+    "frame-time"
+   ]
+  },
+  "check-csma-b74c": {
+   "uses": [
+    "csma"
+   ]
+  },
+  "the-channel-is-busy-now-what": {
+   "teaches": [
+    "persistence"
+   ],
+   "uses": [
+    "csma"
+   ]
+  },
+  "the-three-rules-step-by-step": {
+   "uses": [
+    "persistence"
+   ]
+  },
+  "which-method-when": {
+   "uses": [
+    "persistence"
+   ]
+  },
+  "who-wins-as-the-load-grows": {
+   "teaches": [
+    "persistence-throughput"
+   ],
+   "uses": [
+    "persistence",
+    "aloha-throughput"
+   ]
+  },
+  "check-persistence-25f5": {
+   "uses": [
+    "persistence"
+   ]
+  },
+  "keep-listening-while-you-send": {
+   "teaches": [
+    "csma-cd"
+   ],
+   "uses": [
+    "csma",
+    "backoff"
+   ]
+  },
+  "who-finds-out-and-when": {
+   "teaches": [
+    "detection-time"
+   ],
+   "uses": [
+    "csma-cd",
+    "propagation-time"
+   ]
+  },
+  "collision-detection-cuts-the-waste-short": {
+   "uses": [
+    "detection-time"
+   ]
+  },
+  "check-csma-cd-2701": {
+   "uses": [
+    "csma-cd"
+   ]
+  },
+  "picture-the-frame-as-a-snake-on-the-wire": {
+   "teaches": [
+    "bit-length"
+   ],
+   "uses": [
+    "propagation-time",
+    "frame-time"
+   ],
+   "extraWhy": "Book problems P3-16 to P3-18 ask for bits per meter, the bit length of the medium and a = Tp/Tfr = Lb/Fb, which no professor page teaches; the picture also makes the minimum frame rule on the next slide concrete."
+  },
+  "t-fr-2-t-p-where-ethernets-64-bytes-come": {
+   "teaches": [
+    "min-frame"
+   ],
+   "uses": [
+    "detection-time",
+    "frame-time",
+    "bit-length"
+   ]
+  },
+  "can-every-collision-be-detected": {
+   "uses": [
+    "min-frame"
+   ]
+  },
+  "check-minimum-frame-e6be": {
+   "uses": [
+    "min-frame"
+   ]
+  },
+  "the-full-loop-with-backoff": {
+   "teaches": [
+    "cd-procedure"
+   ],
+   "uses": [
+    "csma-cd",
+    "persistence",
+    "backoff"
+   ]
+  },
+  "how-a-station-hears-a-collision": {
+   "teaches": [
+    "energy-level",
+    "ethernet-csma-cd"
+   ],
+   "uses": [
+    "csma-cd",
+    "persistence"
+   ]
+  },
+  "may-station-b-send": {
+   "uses": [
+    "propagation-time",
+    "csma",
+    "csma-vulnerable"
+   ]
+  },
+  "who-hears-the-collision": {
+   "uses": [
+    "detection-time",
+    "min-frame"
+   ]
+  },
+  "check-who-detects-da67": {
+   "uses": [
+    "detection-time",
+    "min-frame"
+   ]
+  },
+  "a-preview-avoid-collisions-you-cant-detect": {
+   "teaches": [
+    "csma-ca"
+   ],
+   "uses": [
+    "csma",
+    "backoff",
+    "csma-cd"
+   ]
+  },
+  "module-4-on-one-page": {
+   "uses": [
+    "vulnerable-pure",
+    "vulnerable-slotted",
+    "csma-vulnerable",
+    "aloha-throughput",
+    "min-frame"
+   ]
+  },
+  "check-mixed-e362": {
+   "uses": [
+    "vulnerable-pure",
+    "aloha-throughput",
+    "csma-vulnerable",
+    "min-frame"
+   ]
+  }
+ },
+ "assessment": [
+  {
+   "item": "CA:D1",
+   "needs": [
+    "frame-time",
+    "vulnerable-pure",
+    "vulnerable-slotted"
+   ],
+   "taughtOn": [
+    "pure-aloha-the-danger-window-is-2-t-fr",
+    "slotted-aloha-the-window-shrinks-to-t-fr",
+    "vulnerable-time-of-1000-bit-frames"
+   ]
+  },
+  {
+   "item": "CA:D2",
+   "needs": [
+    "aloha-throughput"
+   ],
+   "taughtOn": [
+    "how-much-of-the-channel-does-useful-work",
+    "moving-the-load-away-from-one-half"
+   ]
+  },
+  {
+   "item": "CA:D3",
+   "needs": [
+    "frames-per-second",
+    "aloha-throughput"
+   ],
+   "taughtOn": [
+    "pure-aloha-throughput-in-frames-per-second",
+    "most-frames-a-10-mbps-channel-delivers"
+   ]
+  },
+  {
+   "item": "CA:D4",
+   "needs": [
+    "frame-in-flight"
+   ],
+   "taughtOn": [
+    "follow-one-frame-down-the-wire"
+   ]
+  },
+  {
+   "item": "CA:D5",
+   "needs": [
+    "min-frame"
+   ],
+   "taughtOn": [
+    "t-fr-2-t-p-where-ethernets-64-bytes-come",
+    "can-every-collision-be-detected"
+   ]
+  },
+  {
+   "item": "CA:D6",
+   "needs": [
+    "propagation-time",
+    "csma",
+    "csma-vulnerable"
+   ],
+   "taughtOn": [
+    "two-stations-both-sure-the-line-is-free",
+    "csma-the-danger-window-is-t-p",
+    "may-station-b-send"
+   ]
+  },
+  {
+   "item": "CA:D7",
+   "needs": [
+    "detection-time",
+    "min-frame"
+   ],
+   "taughtOn": [
+    "who-finds-out-and-when",
+    "t-fr-2-t-p-where-ethernets-64-bytes-come",
+    "who-hears-the-collision"
+   ]
+  },
+  {
+   "item": "QB:CA3-D1",
+   "needs": [
+    "frame-time",
+    "vulnerable-slotted"
+   ],
+   "taughtOn": [
+    "vulnerable-time-of-1000-bit-frames"
+   ]
+  },
+  {
+   "item": "QB:CA3-D3",
+   "needs": [
+    "frames-per-second",
+    "aloha-throughput"
+   ],
+   "taughtOn": [
+    "most-frames-a-10-mbps-channel-delivers"
+   ]
+  },
+  {
+   "item": "QB:Q3-19",
+   "needs": [
+    "access-families",
+    "random-access"
+   ],
+   "taughtOn": [
+    "three-families-of-multiple-access",
+    "from-aloha-to-csma-cd-and-csma-ca"
+   ]
+  },
+  {
+   "item": "QB:Q3-20",
+   "needs": [
+    "frame-time",
+    "vulnerable-pure"
+   ],
+   "taughtOn": [
+    "vulnerable-time-of-1000-bit-frames"
+   ]
+  },
+  {
+   "item": "QB:Q3-21",
+   "needs": [
+    "aloha-throughput"
+   ],
+   "taughtOn": [
+    "moving-the-load-away-from-one-half"
+   ]
+  },
+  {
+   "item": "QB:Q3-22",
+   "needs": [
+    "frame-in-flight"
+   ],
+   "taughtOn": [
+    "follow-one-frame-down-the-wire"
+   ]
+  },
+  {
+   "item": "QB:Q3-23",
+   "needs": [
+    "min-frame"
+   ],
+   "taughtOn": [
+    "can-every-collision-be-detected"
+   ]
+  },
+  {
+   "item": "QB:P3-13",
+   "needs": [
+    "slot-success"
+   ],
+   "taughtOn": [
+    "slotted-aloha-the-window-shrinks-to-t-fr"
+   ]
+  },
+  {
+   "item": "QB:P3-16",
+   "needs": [
+    "bit-length"
+   ],
+   "taughtOn": [
+    "picture-the-frame-as-a-snake-on-the-wire"
+   ]
+  },
+  {
+   "item": "QB:P3-17",
+   "needs": [
+    "bit-length"
+   ],
+   "taughtOn": [
+    "picture-the-frame-as-a-snake-on-the-wire"
+   ]
+  },
+  {
+   "item": "QB:P3-18",
+   "needs": [
+    "bit-length"
+   ],
+   "taughtOn": [
+    "picture-the-frame-as-a-snake-on-the-wire"
+   ]
+  },
+  {
+   "item": "QB:P3-19",
+   "needs": [
+    "min-frame"
+   ],
+   "taughtOn": [
+    "t-fr-2-t-p-where-ethernets-64-bytes-come"
+   ]
+  },
+  {
+   "item": "QB:P3-20",
+   "needs": [
+    "propagation-time",
+    "csma-vulnerable"
+   ],
+   "taughtOn": [
+    "may-station-b-send"
+   ]
+  },
+  {
+   "item": "QB:P3-21",
+   "needs": [
+    "cd-procedure",
+    "backoff"
+   ],
+   "taughtOn": [
+    "the-full-loop-with-backoff"
+   ]
+  },
+  {
+   "item": "QB:P3-22",
+   "needs": [
+    "detection-time",
+    "min-frame"
+   ],
+   "taughtOn": [
+    "who-hears-the-collision"
+   ]
+  },
+  {
+   "item": "QB:P3-23",
+   "needs": [
+    "cd-procedure",
+    "persistence",
+    "detection-time"
+   ],
+   "taughtOn": [
+    "the-full-loop-with-backoff",
+    "who-finds-out-and-when"
+   ]
+  },
+  {
+   "item": "QB:P3-24",
+   "needs": [
+    "frames-per-second"
+   ],
+   "taughtOn": [
+    "most-frames-a-10-mbps-channel-delivers"
+   ]
+  },
+  {
+   "item": "QB:P3-25",
+   "needs": [
+    "min-frame"
+   ],
+   "taughtOn": [
+    "can-every-collision-be-detected"
+   ]
+  }
+ ],
+ "retired": {
+  "note": "Slide ids of Module 4 retired by the v2 rewrite (kept in ids.lock.json as retired; saved progress on them stays in storage and is not shown).",
+  "cut": {
+   "d1-vulnerable-time-5990": "class activity D1 was a multiple-choice check; now solved on vulnerable-time-of-1000-bit-frames (answer field stays in Practice as book Q3-20)",
+   "d2-changing-the-load-cfb7": "class activity D2 now solved on moving-the-load-away-from-one-half (Practice: book Q3-21)",
+   "d3-how-many-frames-get-through-c8db": "class activity D3 now solved on most-frames-a-10-mbps-channel-delivers (Practice: book P3-24)",
+   "d5-can-every-collision-be-detected-9d9f": "class activity D5, first part; both parts now solved on can-every-collision-be-detected (Practice: book Q3-23)",
+   "d5-faster-networks-37cc": "class activity D5, second part; merged into can-every-collision-be-detected (Practice: book P3-25)",
+   "d6-may-station-b-send-6469": "class activity D6 now solved on may-station-b-send (Practice: book P3-20)",
+   "d7-who-detects-the-collision-be0b": "class activity D7 now solved on who-hears-the-collision, beside its space-time figure (Practice: book P3-22)",
+   "same-busy-channel-three-strategies": "a random simulation (sandbox) with a Run button; the trade-off it showed is stated with the professor's comparison table and read off his throughput chart",
+   "aloha-with-fresh-numbers": "random drill; drills belong in Practice (design/teaching/pending/m4-practice.md)",
+   "csma-cd-with-fresh-numbers": "random drill; drills belong in Practice (design/teaching/pending/m4-practice.md)"
+  }
+ }
+}

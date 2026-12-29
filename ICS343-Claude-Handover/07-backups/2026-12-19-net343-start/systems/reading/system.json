@@ -1,0 +1,6 @@
+{
+ "id": "reading",
+ "title": "Reading system: linked prose, board beats and term peeks",
+ "files": ["css.js", "main.js"],
+ "registers": {"kinds": []}
+}

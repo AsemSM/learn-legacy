@@ -1,0 +1,219 @@
+{
+ "terms": {
+  "LAN": {
+   "name": "local area network (LAN)",
+   "def": "A network that connects the computers of one building or one campus.",
+   "home": "ch4:one-cable"
+  },
+  "station": {
+   "name": "station",
+   "def": "Any device on a LAN that sends and receives frames: a computer, a printer, a router.",
+   "home": "ch4:one-cable"
+  },
+  "Ethernet": {
+   "name": "Ethernet",
+   "def": "The wired LAN technology that won: first a shared cable at 10 Mbps, today switches at 10 Gbps and more, with the same frame.",
+   "home": "ch4:one-cable"
+  },
+  "topology": {
+   "name": "topology",
+   "def": "The shape in which the devices of a network are joined: bus, ring or star.",
+   "home": "ch4:rivals"
+  },
+  "Token Ring": {
+   "name": "Token Ring",
+   "def": "An old LAN in the shape of a ring. A station may send only while it holds the token.",
+   "home": "ch4:rivals"
+  },
+  "IEEE 802": {
+   "name": "IEEE Project 802",
+   "def": "The IEEE standards for LANs. They cover the physical and data-link layers only.",
+   "home": "ch4:ieee802"
+  },
+  "NIC": {
+   "name": "network interface card (NIC)",
+   "def": "The hardware that joins a station to the network and holds its link-layer address.",
+   "home": "ch4:ieee802"
+  },
+  "Manchester": {
+   "name": "Manchester encoding",
+   "def": "A line code with a change in the middle of every bit: high to low is 0, low to high is 1.",
+   "home": "ch4:manchester"
+  },
+  "differential Manchester": {
+   "name": "differential Manchester",
+   "def": "A line code with a change in the middle of every bit. A change at the start of the bit means 0, no change means 1.",
+   "home": "ch4:manchester"
+  },
+  "preamble": {
+   "name": "preamble",
+   "def": "7 bytes of alternating 1s and 0s before a frame. They wake the receiver and set its clock.",
+   "home": "ch4:frame"
+  },
+  "SFD": {
+   "name": "start frame delimiter (SFD)",
+   "def": "The byte 10101011. Its last two bits say that the frame starts now.",
+   "home": "ch4:frame"
+  },
+  "type field": {
+   "name": "type field",
+   "def": "2 bytes that name the protocol inside the frame. 08 00 is IP, 08 06 is ARP.",
+   "home": "ch4:frame"
+  },
+  "padding": {
+   "name": "padding",
+   "def": "Extra zero bytes that bring the data field up to 46 bytes.",
+   "home": "ch4:frame-size"
+  },
+  "connectionless service": {
+   "name": "connectionless service",
+   "def": "Each frame is sent on its own, with no arrangement first.",
+   "home": "ch4:best-effort"
+  },
+  "unreliable service": {
+   "name": "unreliable service",
+   "def": "No acknowledgment and no resending: a damaged frame is dropped in silence.",
+   "home": "ch4:best-effort"
+  },
+  "link-layer address": {
+   "name": "link-layer address",
+   "def": "The 48-bit address of a network card, also called the MAC or physical address. It is used on one link only.",
+   "home": "ch4:mac"
+  },
+  "unicast link address": {
+   "name": "unicast address",
+   "def": "The address of one station. The last bit of its first byte is 0.",
+   "home": "ch4:three-types"
+  },
+  "multicast link address": {
+   "name": "multicast address",
+   "def": "The address of a group of stations. The last bit of its first byte is 1.",
+   "home": "ch4:three-types"
+  },
+  "broadcast link address": {
+   "name": "broadcast address",
+   "def": "FF:FF:FF:FF:FF:FF, all 48 bits 1: every station on the LAN.",
+   "home": "ch4:three-types"
+  },
+  "ARP": {
+   "name": "Address Resolution Protocol (ARP)",
+   "def": "Finds the link-layer address that belongs to an IP address on the same LAN: a broadcast request, a unicast reply."
+  },
+  "baseband": {
+   "name": "baseband",
+   "def": "The bits go onto the cable directly as a digital signal.",
+   "home": "ch4:names10"
+  },
+  "hub": {
+   "name": "hub",
+   "def": "A box in the middle of a star that repeats every signal on all its other cables.",
+   "home": "ch4:names10"
+  },
+  "collision domain": {
+   "name": "collision domain",
+   "def": "The set of stations whose frames can collide with one another.",
+   "home": "ch4:bridge"
+  },
+  "bridge": {
+   "name": "bridge",
+   "def": "A device that joins LAN segments and passes a frame across only when the receiver is on the other side.",
+   "home": "ch4:bridge"
+  },
+  "switch": {
+   "name": "switch",
+   "def": "A bridge with many ports, one per station. It sends a frame only out of the port that leads to the receiver.",
+   "home": "ch4:switch-domains"
+  },
+  "full duplex": {
+   "name": "full duplex",
+   "def": "Both ends of a link can send at the same time.",
+   "home": "ch4:full-duplex"
+  },
+  "half duplex": {
+   "name": "half duplex",
+   "def": "Only one end of a link can send at a time.",
+   "home": "ch4:full-duplex"
+  },
+  "Fast Ethernet": {
+   "name": "Fast Ethernet",
+   "def": "Ethernet at 100 Mbps.",
+   "home": "ch4:ten-times"
+  },
+  "autonegotiation": {
+   "name": "autonegotiation",
+   "def": "Two devices agree on the best rate and mode that both can use.",
+   "home": "ch4:ten-times"
+  },
+  "baud": {
+   "name": "baud",
+   "def": "Signal elements per second: how many levels are put on the line each second. 1 Mbaud is a million.",
+   "home": "ch4:signal-cost"
+  },
+  "4B/5B": {
+   "name": "4B/5B",
+   "def": "A code that sends 5 bits for every 4 data bits, so that the signal never stays unchanged for long.",
+   "home": "ch4:fast-signal"
+  },
+  "MLT-3": {
+   "name": "MLT-3",
+   "def": "A line code with three voltage levels. It moves to the next level for a 1 and stays for a 0.",
+   "home": "ch4:fast-signal"
+  },
+  "NRZ-I": {
+   "name": "NRZ-I",
+   "def": "A line code with two levels. It changes for a 1 and stays for a 0.",
+   "home": "ch4:fast-signal"
+  },
+  "Gigabit Ethernet": {
+   "name": "Gigabit Ethernet",
+   "def": "Ethernet at 1 Gbps, standard 802.3z.",
+   "home": "ch4:gigabit-mac"
+  },
+  "frame bursting": {
+   "name": "frame bursting",
+   "def": "Several frames sent together, with filling only between them, so that they look like one long frame.",
+   "home": "ch4:gigabit-mac"
+  },
+  "8B/10B": {
+   "name": "8B/10B",
+   "def": "A code that sends 10 bits for every 8 data bits.",
+   "home": "ch4:gigabit-cables"
+  },
+  "10 Gigabit Ethernet": {
+   "name": "10 Gigabit Ethernet",
+   "def": "Ethernet at 10 Gbps, standard 802.3ae, full duplex only."
+  },
+  "N_1": {
+   "name": "N with a number",
+   "def": "An IP address in the figure; the number tells which interface has it.",
+   "home": "ch4:two-addresses",
+   "match": "^N_\\d$"
+  },
+  "L_1": {
+   "name": "L with a number",
+   "def": "A link-layer address in the figure; the number tells which interface has it.",
+   "home": "ch4:two-addresses",
+   "match": "^L_\\d$"
+  },
+  "a": {
+   "name": "a, in the efficiency formula",
+   "def": "Propagation delay divided by transmission delay: how many frames fit on the cable at once.",
+   "home": "ch4:efficiency"
+  },
+  "10Base5": {
+   "name": "cable name",
+   "def": "Rate, then Base for baseband, then the cable or its length.",
+   "home": "ch4:names10",
+   "match": "^10+G?Base.*$"
+  }
+ },
+ "symbols": [],
+ "synonyms": {
+  "mac address": "link-layer address physical address ethernet address",
+  "nic": "network card adapter",
+  "arp": "address resolution",
+  "padding": "minimum frame 46 bytes",
+  "full duplex": "no csma/cd",
+  "hex dump": "raw bytes frame"
+ }
+}

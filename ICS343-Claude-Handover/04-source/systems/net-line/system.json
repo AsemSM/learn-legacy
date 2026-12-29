@@ -1,0 +1,6 @@
+{
+ "id": "net-line",
+ "title": "Line codes, multiplexing and channel capacity",
+ "files": ["engine.js", "figures.js", "main.js"],
+ "registers": {"kinds": ["nl-wave"]}
+}

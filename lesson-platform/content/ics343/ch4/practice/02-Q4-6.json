@@ -1,0 +1,20 @@
+{
+ "id": "ch4:Q4-6",
+ "num": "Q4-6",
+ "section": "s2",
+ "key": true,
+ "keyNote": "Slide 6 frame figure",
+ "book": "",
+ "explanation": "Both fields come before the real frame and only prepare the receiver. The preamble is the rhythm the receiver locks its clock onto. The SFD is the \"go\" signal that says the frame starts now.",
+ "note": "",
+ "src": "Book (Forouzan 6e), Ch. 4, Q4-6; see Ch4 slides (261-Ch04-LANs.pdf), slide 6, its frame figure",
+ "prompt": "How is the **preamble** field different from the **SFD** field?",
+ "kind": "written",
+ "points": [
+  "The preamble is 7 bytes of alternating 1s and 0s",
+  "The preamble alerts the receiver and lets it synchronize its clock",
+  "The SFD is one byte, 10101011",
+  "The SFD marks the start of the frame: its final 11 says the destination address comes next"
+ ],
+ "model": "The **preamble** is **7 bytes** (56 bits) of alternating 1s and 0s. It alerts the receiver that a frame is coming and lets it **synchronize its clock**. The **SFD** (start frame delimiter) is **1 byte**, `10101011`. It marks where the frame actually **starts**: its last two bits, `11`, tell the receiver that the destination address comes next. Neither one counts in the frame length (64 to 1518 bytes)."
+}

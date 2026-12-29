@@ -1,0 +1,6 @@
+{
+ "id": "test-practice",
+ "title": "Problem sets, sketch pad and answer kinds (software testing)",
+ "files": ["css.js", "eng.js", "fig.js", "shell.js", "sketch.js", "kinds.js", "main.js"],
+ "registers": {"kinds": ["tp-paths", "tp-tests", "tp-sketch", "tp-edges", "tp-formula", "tp-pairs", "tp-inputs", "tp-steps"]}
+}

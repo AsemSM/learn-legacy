@@ -1,0 +1,490 @@
+ERR widgets.js document.head.appendChild is not a function
+##### ch9 CHECKS (12)
+
+[check-choice1] What is wrong with Choice 1?
+Q: Window.update() in Choice 1 has one loop per widget class (buttons, menus, text areas, containers). A new widget, Slider, is added to the GUI library. What is the main design problem?
+  0) Window.update() must be edited for every new widget kind, so it is not closed for modification.
+  1) The loops are too slow.
+  2) Buttons cannot be drawn without a menu.
+  3) Nothing; this is the Composite pattern.
+ANS: 0
+WHY: think about the Open-Closed principle. Each new widget class means a new array and a new loop inside Window.
+WHYNOT: {"1":"Speed is not the issue here.","2":"Each array is handled on its own; there is no such dependency.","3":"Composite is Choice 3, with one Component array."}
+
+[check-intent] Which statement is the Composite intent?
+Q: Which of these is the intent of the Composite pattern?
+  0) Compose objects into tree structures to represent part-whole hierarchies; let clients treat individual objects and compositions uniformly.
+  1) Attach additional responsibilities to an object dynamically.
+  2) Ensure a class only has one instance, and provide a global point of access to it.
+  3) Let clients treat leaves and composites differently, so each gets its own method.
+ANS: 0
+WHY: tree structures, part-whole hierarchies, and uniform treatment.
+WHYNOT: {"1":"That is the Decorator intent.","2":"That is the Singleton intent.","3":"The opposite: the point is to ignore the difference."}
+
+[check-roles] Map the activity onto the roles
+Q: In the class activity, abstract class FileSystemComponent has display(), add and remove; File extends it and only overrides display(); Folder extends it and keeps List<FileSystemComponent> children. Which mapping is right?
+  0) Component = FileSystemComponent, Leaf = File, Composite = Folder
+  1) Component = Folder, Leaf = File, Composite = FileSystemComponent
+  2) Component = File, Leaf = Folder, Composite = FileSystemComponent
+  3) Component = FileSystemComponent, Leaf = Folder, Composite = File
+ANS: 0
+WHY: The abstract parent is the Component; the class with no children is the Leaf; the class that stores children is the Composite.
+WHYNOT: {"1":"Folder stores children, so it is the Composite, not the Component.","2":"File has no children, so it cannot be the Component that both inherit from.","3":"Folder holds children; a Leaf has none."}
+
+[check-trace] Which line is in the output?
+Q: In the sample Main, Leaf D is added to root and then removed, and root.Display(1) is called. Which line appears in the output?
+  0) -----Leaf XB
+  1) ---Leaf D
+  2) -Composite X
+  3) ---Leaf XA
+ANS: 0
+WHY: Leaf XB is a child of Composite X, which is at depth 3, so it gets depth 5: five dashes.
+WHYNOT: {"1":"Leaf D was removed before Display ran.","2":"Composite X is a child of root, so it is printed with depth 3: three dashes.","3":"Leaf XA is one level deeper than Composite X, so it has five dashes."}
+
+[check-safe] Which option catches the mistake at compile time?
+Q: A client writes leaf.add(x) on a variable whose type cannot hold children. Which option turns this into a compile-time error?
+  0) Declaring add and remove only in Composite (safe)
+  1) Declaring add and remove in Component (transparent)
+  2) Both options
+  3) Neither option
+ANS: 0
+WHY: with add only in Composite, attempts to add or remove objects from leaves will be caught at compile-time.
+WHYNOT: {"1":"In the transparent option the call compiles; the leaf fails at run time.","2":"Only the safe option removes add from the leaf.","3":"The safe option does."}
+
+[check-activity] What should line 4 to 8 become?
+Q: In the activity's Folder.display(), lines 4 to 8 check instanceof Folder / instanceof File and cast. What is the correct replacement inside the loop?
+  0) child.display();
+  1) ((Folder) child).display();
+  2) if (child != null) ((File) child).display();
+  3) super.display();
+ANS: 0
+WHY: display() is declared in FileSystemComponent, so polymorphism picks File.display() or Folder.display() at run time.
+WHYNOT: {"1":"A File child would throw ClassCastException.","2":"A Folder child would throw ClassCastException, and the cast is still a type check.","3":"display() is abstract in FileSystemComponent; this would not display the children."}
+
+[check-lookalike] Which pattern fits?
+Q: To create a "Family Tree" application (father-son relationship), the most appropriate design pattern is:
+  0) Composite design pattern
+  1) Decorator design pattern
+  2) State design pattern
+  3) None of the above
+ANS: 0
+WHY: A family tree is a part-whole tree: a person has children who have children.
+WHYNOT: {"1":"Decorator adds responsibilities by wrapping one object; it does not build a tree of many children.","2":"State changes behavior when internal state changes; there is no tree.","3":"Composite fits."}
+
+[check-mixed-a] One swapped word
+Q: Which statement is true?
+  0) A composite is a subclass of the component and it can contain several components.
+  1) A leaf is a subclass of the component and it can have its own children.
+  2) In the safe option, add() is declared in Component.
+  3) The Composite always forwards requests and never performs any other operation.
+ANS: 0
+WHY: Composite is a Component and stores child Components.
+WHYNOT: {"1":"A leaf has no children.","2":"The safe option declares add() only in Composite.","3":"it usually forwards, possibly performing additional operations before and/or after."}
+
+[check-mixed-b] The list type in Folder
+Q: A student writes private List<File> docs; in Folder. What goes wrong?
+  0) A folder can no longer hold other folders, so there is no tree.
+  1) Nothing; File is the leaf.
+  2) The code will not compile because File is abstract.
+  3) Only print() breaks; add() still works for folders.
+ANS: 0
+WHY: The children must be of the Component type (EDocument / FileSystemComponent) so that a folder can contain files or other folders.
+WHYNOT: {"1":"The list type is exactly what makes the part-whole tree possible.","2":"File is a concrete leaf.","3":"add(Folder) would not compile with a List of File."}
+
+[check-practice-1e] True or false
+Q: [Composite Pattern] The client must check whether an object is a leaf or a composite before calling its operation.
+  0) True
+  1) False
+ANS: 1
+WHY: The client treats leaves and composites uniformly through the component interface.
+WHYNOT: {"0":"No type check is needed: that is the point of the pattern."}
+
+[check-past-p18a] True or false
+Q: In the composite design pattern, a composite is a subclass of the component and it can contain several components.
+  0) True
+  1) False
+ANS: 0
+WHY: That is exactly the composite's role.
+WHYNOT: {"1":"A composite is a component and holds components."}
+
+[check-past-p02d] The Folder diagram
+Q: Class diagram: abstract EDocument (name, print()); File and Folder inherit from EDocument; Folder holds docs, a list of EDocument. Which statement is true?
+  0) File can be considered a subclass of Folder
+  1) Folder can contain only a list of Files
+  2) Folder can contain a list of Files or other Folders
+  3) None of the above
+ANS: 2
+WHY: Its children are EDocuments, and both File and Folder are EDocuments.
+WHYNOT: {"0":"Both are subclasses of EDocument; neither is a subclass of the other.","1":"The list is of EDocument, so it can hold Folders too.","3":"Choice C is true."}
+
+##### ch9 QUESTIONS (30)
+
+[SW9-P16c] tf src=Old quiz (Quiz 3, Term 232, in swe316-past-questions.md), question P16 (c) ansFrom=ours
+Q: Mark the statement as true or false.
+  0) In the composite design pattern, a leaf is a subclass of the component and it can have its own children. => false | A leaf is a subclass of the component but has no children; only the composite holds children (slide 15).
+  +imp: 1
+  +keyWhy: Quiz 3, Term 232
+  +why: Leaf: no children. Composite: stores child components.
+
+[SW9-P18a] tf src=Old quizzes (Terms 232 and 251, in swe316-past-questions.md), question P18 (a) ansFrom=ours
+Q: True or false:
+  0) In the composite design pattern, a composite is a subclass of the component and it can contain several components. => true | That is exactly the composite's role: it is a Component and stores child Components (slides 12 and 15).
+  +imp: 1
+  +keyWhy: Quizzes, Terms 232 and 251
+  +why: Composite is a Component and has many Components.
+
+[SW9-P18bc] written src=Old quizzes (Terms 232 and 251, in swe316-past-questions.md), question P18 (b) and (c) ansFrom=ours
+Q: The developer is trying to follow the Composite pattern:
+/* 01 */ interface FileSystemComponent {
+/* 02 */     void showDetails();
+/* 03 */ }
+/* 04 */ class Folder implements FileSystemComponent {
+/* 05 */     private List<FileSystemComponent> children = new ArrayList<>();
+/* 06 */     private String name;
+/* 07 */     public Folder(String name) { this.name = name; }
+/* 08 */     public void add(FileSystemComponent c) { children.add(c); }
+/* 09 */     public void remove(FileSystemComponent c) { children.remove(c); }
+/* 10 */     public void showDetails() {
+/* 11 */         System.out.println("Folder: " + name);
+/* 12 */         for (int i = 0; i < children.size(); ++i) {
+/* 13 */             FileSystemComponent obj = children.get(i);
+/* 14 */             if (obj.getClass().getName().equals("Folder")) {
+/* 15 */                 ((Folder) obj).showDetails();
+/* 16 */             } else {
+/* 17 */                 ((File) obj).showDetails();
+/* 18 */             }
+/* 19 */         }
+/* 20 */     }
+/* 21 */ }
+(b) Identify the mistake: give the line number and the issue.
+(c) Fix the code.
+  +imp: 1
+  +keyWhy: Quizzes, Terms 232 and 251
+  +model: (b) Line 14 (to 18): it checks the concrete class and casts instead of using polymorphism. showDetails() is declared in FileSystemComponent, so the type check is pointless, and a new component type would need a new branch (breaks open-closed).
+(c)
+for (FileSystemComponent obj : children) {
+    obj.showDetails();
+}
+Note: line 5 is correct; the list must hold the component type, not Folder.
+  +points: ["Lines 14 to 18: type check on the concrete class plus casts","showDetails() is in the FileSystemComponent interface, so polymorphism already picks the right version","A new component type would need a new branch: breaks Open-Closed","Fix: loop over children and call obj.showDetails() directly","Line 5 (List) is correct; do not change it"]
+  +why: The composite forwards the request through the Component interface, with no type checks. Changing line 5 was a common wrong answer on the graded quiz.
+
+[SW9-P02d] mcq src=Old exam (in swe316-past-questions.md), question P02 (d) ansFrom=ours
+Q: Consider the diagram below (Figure 1). Which statement is true?
+abstract class EDocument { name; print() }
+class File   extends EDocument
+class Folder extends EDocument { docs : List<EDocument> }
+// aggregation: Folder (diamond) holds many EDocument
+  0) File can be considered a subclass of Folder
+  1) Folder can contain only a list of Files
+  2) Folder can contain a list of Files or other Folders
+  3) None of the above
+  +imp: 1
+  +keyWhy: Past exam P02
+  +a: 2
+  +whyNot: {"0":"Both File and Folder are subclasses of EDocument; neither is a subclass of the other.","1":"Its list is of EDocument, so it can also hold Folders.","3":"Choice C is true."}
+  +why: Its children are EDocuments, and both File and Folder are EDocuments. That is the Composite structure.
+
+[SW9-P07a] mcq src=Old exam (in swe316-past-questions.md), question P07 (a) ansFrom=ours
+Q: To create a "Family Tree" application (father-son relationship), the most appropriate design pattern is:
+  0) Composite design pattern
+  1) Decorator design pattern
+  2) State design pattern
+  3) None of the above
+  +imp: 1
+  +keyWhy: Past exam P07
+  +a: 0
+  +whyNot: {"1":"Decorator wraps one object to add responsibilities; it does not build a tree.","2":"State is about behavior changing with internal state.","3":"Composite fits."}
+  +why: A family tree is a part-whole tree: a person has children who have children.
+
+[SW9-P10] written src=Old exam (in swe316-past-questions.md), question P10 ansFrom=ours
+Q: Files and folders are different types of electronic documents. A file has a name, size and extension. A folder has similar attributes plus a list of files or other folders. Clients must treat files and folders uniformly, so the Composite pattern is the best pattern here.
+abstract class EDocument { name; print() }
+class File   extends EDocument
+class Folder extends EDocument { docs : List<EDocument> }
+// aggregation: Folder (diamond) holds many EDocument
+The File class has a method print that simply prints the file name. For a folder, print should print the folder name between square brackets, then everything inside it. Indentation is not required:
+[SWE316]
+[Homeworks]
+HW1.doc
+HW2.doc
+(a) Implement the Folder class completely.
+  +imp: 1
+  +keyWhy: Past exam P10
+  +model: class Folder extends EDocument {
+    private List<EDocument> docs = new ArrayList<>();
+    public Folder(String name) { this.name = name; }
+    public void add(EDocument d) { docs.add(d); }
+    public void remove(EDocument d) { docs.remove(d); }
+    public void print() {
+        System.out.println("[" + name + "]");
+        for (EDocument d : docs) {
+            d.print();
+        }
+    }
+}
+  +points: ["extends EDocument","a list of EDocument (not of File)","add and remove","prints its own name in brackets","then calls print() on each child through EDocument with no type checks"]
+  +why: The folder prints itself, then forwards print() to every child; files and subfolders each do their own part.
+
+[CA9-FSC1] written src=Class activity, Improper Use of the Composite Design Pattern (Improper_Use_of_Composite_Design_Pattern.pdf), page 1 ansFrom=ours
+Q: The following code is intended to display a folder and all its contents. Review the display() method implemented in the Folder class.
+01 public void display() {
+02     System.out.println("Folder: " + getName());
+03     for (FileSystemComponent child : children) {
+04         if (item instanceof Folder) {
+05             ((Folder) child).display()
+06         } elseif (item instanceof File) {
+07             ((File) child).display()
+08         }
+09     }
+10 }
+What is wrong with this implementation? Identify any compilation errors and, more importantly, any design problems related to the Composite design pattern. Explain why each issue matters and suggest how the method should be improved. Would the method need to change if a new type such as Shortcut were added? Does it satisfy the Open-Closed Principle?
+  +act: Improper use of Composite
+  +label: FS display
+  +slideId: activity-improper
+  +hint: Three compile errors, one design error.
+  +model: Compile errors: lines 4 and 6 use item, which is not declared (should be child); lines 5 and 7 miss the semicolon; line 6 elseif should be else if.
+Design: it checks the concrete type and casts instead of using polymorphism, which works against the Composite intent of treating all components uniformly. A new type such as Shortcut would be silently skipped until a new branch is added, so the method must change for every new type: it is not closed for modification and breaks the Open-Closed Principle.
+public void display() {
+    System.out.println("Folder: " + getName());
+    for (FileSystemComponent child : children) {
+        child.display();
+    }
+}
+  +points: ["item is undeclared; the loop variable is child","missing semicolons on lines 5 and 7; elseif is not Java","instanceof plus casts instead of polymorphism (against the Composite intent)","a new type (Shortcut) needs a new branch: breaks Open-Closed","fix: child.display() inside the loop"]
+  +why: display() is declared in FileSystemComponent, so each child already knows how to display itself.
+
+[SW9-N1] mcq src=Written for this deck from Ch9 slides (Lecture-09 - Composite Design Pattern.pptx), slide 11 ansFrom=ours
+Q: Complete the intent: "Compose objects into ______ to represent part-whole hierarchies. Composite lets clients treat individual objects and compositions of objects ______."
+  0) tree structures; uniformly
+  1) chains of wrappers; differently
+  2) a single instance; globally
+  3) families of objects; dynamically
+  +a: 0
+  +whyNot: {"1":"Wrappers are Decorator, and the point is uniform treatment.","2":"That is Singleton wording.","3":"Not the Composite intent."}
+  +why: Slide 11: tree structures, part-whole hierarchies, uniformly.
+
+[SW9-N2] tf src=Written for this deck from Ch9 slides (Lecture-09 - Composite Design Pattern.pptx), slides 14 to 20 ansFrom=ours
+Q: Mark each statement as true or false.
+  0) In the transparent option, attempts to add objects to leaves are caught at compile time. => false | That is the safe option. In the transparent option the call compiles and fails at run time.
+  1) In the safe option, component and composite have different interfaces. => true | Slide 20: the cost of safety.
+  2) The Composite stores child components. => true | Slide 15, Composite duties.
+  3) The Component must always define an interface for accessing a component's parent. => false | Slide 14 marks the parent interface as optional.
+  4) If the recipient is a Leaf, the request is handled directly. => true | Slide 16, Collaborations.
+  +why: Transparent = uniform, run-time failure on leaves; safe = compile-time check, different interfaces.
+
+[SW9-N3] mcq src=Written for this deck from Ch9 slides (Lecture-09 - Composite Design Pattern.pptx), slides 4 and 5 ansFrom=ours
+Q: In Choice 1, Window.update() has one array and one loop for each widget class (buttons[k].draw(), menus[k].refresh(), ...). Which principle does this design violate?
+  0) Open-Closed Principle
+  1) Single Responsibility Principle
+  2) Liskov Substitution Principle
+  3) None of the above
+  +a: 0
+  +whyNot: {"1":"The slide note points to Open-Closed, not SRP.","2":"There is no subclass misbehaving here.","3":"It does violate Open-Closed."}
+  +why: Slide 5 note: think about the Open-Closed principle. A new widget class forces an edit of Window.update().
+
+[SW9-N4] fill src=Written for this deck from Ch9 slides (Lecture-09 - Composite Design Pattern.pptx), slides 18 to 20 ansFrom=ours
+Q: Match each property to the place where add and remove are declared.
+  +parts: [{"label":"Client can treat all components in the same way","sel":["In Component (transparent)","In Composite (safe)"],"a":0},{"label":"Adding to a leaf is caught at compile time","sel":["In Component (transparent)","In Composite (safe)"],"a":1},{"label":"Leaf.add throws UnsupportedOperationException","sel":["In Component (transparent)","In Composite (safe)"],"a":0},{"label":"Component and Composite have different interfaces","sel":["In Component (transparent)","In Composite (safe)"],"a":1}]
+  +why: Transparent trades safety for uniformity; safe trades uniformity for compile-time checks.
+
+[SW9-N5] order src=Written for this deck from Ch9 slides (Lecture-09 - Composite Design Pattern.pptx), slide 24 ansFrom=ours
+Q: Put the output lines of root.Display(1) from slide 24 in order.
+  +items: ["-root","---Leaf A","---Leaf B","---Composite X","-----Leaf XA","-----Leaf XB","---Leaf C"]
+  +why: Each node prints itself first, then its children in the order they were added; Leaf D was removed.
+
+[SW9-N6] mcq src=Written for this deck from Ch9 slides (Lecture-09 - Composite Design Pattern.pptx), slide 24 ansFrom=ours
+Q: In slide 24, suppose root.Remove(leaf); is deleted, so Leaf D stays in the tree. Which extra line is printed, and where?
+  0) ---Leaf D, after ---Leaf C
+  1) -Leaf D, after -root
+  2) -----Leaf D, after -----Leaf XB
+  3) No extra line
+  +a: 0
+  +whyNot: {"1":"Leaf D is a child of root, so its depth is 1 + 2 = 3.","2":"Leaf D was added to root, not to Composite X.","3":"It would be printed because it is in root's list."}
+  +why: Leaf D was the last child added to root, so it prints last with depth 3.
+
+[SW9-N7] written src=Written for this deck from Ch9 slides (Lecture-09 - Composite Design Pattern.pptx), slides 21 to 23 ansFrom=ours
+Q: Write the Java Composite class for the slide 21 Component (protected String name, abstract add(Component c), remove(Component c), display(int depth)). display prints depth dashes followed by the name, then displays each child two levels deeper.
+  +model: class Composite extends Component {
+    private List<Component> children = new ArrayList<>();
+    public Composite(String name) { super(name); }
+    @Override public void add(Component c) { children.add(c); }
+    @Override public void remove(Component c) { children.remove(c); }
+    @Override public void display(int depth) {
+        System.out.println("-".repeat(depth) + name);
+        for (Component c : children) {
+            c.display(depth + 2);
+        }
+    }
+}
+  +points: ["extends Component and calls super(name)","List children (not Leaf)","add and remove change the list","display prints itself first","loops over children calling display(depth + 2), no type checks"]
+  +why: The composite stores Components and forwards the same request to each of them.
+
+[SW9-N8] mcq src=Written for this deck from the class activity FSC_App.java and FileSystemComponent.java ansFrom=ours
+Q: In the activity, FileSystemComponent.add throws UnsupportedOperationException and only Folder overrides it. FSC_App does:
+for (FileSystemComponent item : items) {
+    if (item instanceof Folder)
+        item.add(new File("readme.txt"));
+}
+What happens if the if line is deleted and items holds a File?
+  0) It compiles, then throws UnsupportedOperationException at run time when it reaches the File.
+  1) It does not compile, because File has no add method.
+  2) It compiles and silently adds readme.txt to the File.
+  3) It compiles and skips the File.
+  +a: 0
+  +whyNot: {"1":"add is declared in FileSystemComponent (transparent), so the call compiles.","2":"File inherits the throwing add.","3":"Nothing skips it; the inherited add throws."}
+  +why: This is the transparent option: uniform interface, but meaningless operations on leaves fail at run time.
+
+[SW9-N9] mcq src=Written for this deck from Ch9 slides (Lecture-09 - Composite Design Pattern.pptx), slide 12, and the Decorator lecture ansFrom=ours
+Q: Both Composite and Decorator have a class that is a Component and also holds a Component. What is the main difference?
+  0) A composite holds many children to form a part-whole tree; a decorator wraps one component to add responsibilities.
+  1) A composite wraps one component; a decorator holds many.
+  2) A composite cannot be abstract; a decorator must be.
+  3) There is no difference.
+  +a: 0
+  +whyNot: {"1":"Swapped: the list of many belongs to Composite.","2":"Abstractness is not what separates them.","3":"Purpose and multiplicity differ."}
+  +why: Composite: many children, tree, part-whole. Decorator: one wrapped object, chain, added behavior.
+
+[SW9-N10] fill src=Written for this deck from Ch9 slides (Lecture-09 - Composite Design Pattern.pptx), slides 14 and 15 ansFrom=ours
+Q: Match each duty to its participant.
+  +parts: [{"label":"declares the interface for objects in the composition","sel":["Component","Leaf","Composite"],"a":0},{"label":"has no children; defines behavior for primitive objects","sel":["Component","Leaf","Composite"],"a":1},{"label":"stores child components","sel":["Component","Leaf","Composite"],"a":2},{"label":"implements child-related operations in the Component interface","sel":["Component","Leaf","Composite"],"a":2}]
+  +why: Slides 14 and 15.
+
+[SW9-N11] mcq src=Written for this deck from Ch9 slides (Lecture-09 - Composite Design Pattern.pptx), slide 25 ansFrom=ours
+Q: Which of these is a consequence of the Composite pattern listed on slide 25?
+  0) It makes it easier to add new kinds of components.
+  1) It guarantees adding to a leaf is caught at compile time.
+  2) It makes the client handle files and folders differently.
+  3) All of the above
+  +a: 0
+  +whyNot: {"1":"Only the safe option does that, and it is not listed as a consequence.","2":"The opposite: clients treat them uniformly.","3":"Only the first is true."}
+  +why: Slide 25: primitive and composite objects in one hierarchy, a simple client, easier to add new kinds of components.
+
+[SW9-N12] written src=Written for this deck from Ch9 slides (Lecture-09 - Composite Design Pattern.pptx), slides 4 to 10 and 25 ansFrom=ours
+Q: In two or three lines: why is it a mistake for a Composite to check instanceof on its children before calling the operation?
+  +model: The operation is declared in the Component, so polymorphism already runs the right version for each child. The type check adds a branch per concrete class, so every new component type forces an edit of the composite (breaks Open-Closed) and works against treating all components uniformly.
+  +points: ["the operation is declared in Component, so polymorphism picks the right version","a new component type needs a new branch","breaks Open-Closed / against uniform treatment"]
+  +why: Uniform treatment through the Component interface is the whole point of the pattern.
+
+[SW9-PF1e] tf src=Practice final exam (Term 251), question 1 (e) ansFrom=sol
+Q: Classify the following statement as True or False.
+  0) [Composite Pattern] The client must check whether an object is a leaf or a composite before calling its operation. => false | The client treats leaves and composites uniformly through the component interface.
+  +why: Practice final, Q1 (e).
+
+[SW9-PF6a] written src=Practice final exam (Term 251), question 6 (a) ansFrom=sol
+Q: A company models its staff as a tree with the composite pattern. Every employee has a name and a salary. A Manager also has a team, which can contain developers and other managers. Employee is an interface with getSalary() and print(); Developer implements it; Manager has name, salary, team : List<Employee>, add, remove, getSalary, print.
+1 interface Employee {
+2     double getSalary();
+3     void print();
+4 }
+5 class Developer implements Employee {
+6     private String name;
+7     private double salary;
+8     public Developer(String name, double salary) {
+9         this.name = name;
+10         this.salary = salary;
+11     }
+12     public double getSalary() { return salary; }
+13     public void print() { System.out.println(name); }
+14 }
+(a) In this design, Developer plays the role of ______ and Manager plays the role of ______. [1 mark]
+  +model: Developer = Leaf, Manager = Composite (Employee = Component).
+  +points: ["Developer = Leaf","Manager = Composite","Employee = Component"]
+  +why: Practice final, Q6 (a).
+
+[SW9-PF6b] written src=Practice final exam (Term 251), question 6 (b) ansFrom=sol
+Q: Same design as the previous question. The cost of a manager is his own salary plus the cost of everyone in his team. The print() method of a manager prints his name between square brackets, then prints his team (indentation is not required):
+[Sara]
+    Ali
+    [Omar]
+        Huda
+(b) Implement the Manager class completely (constructor, add, remove, getSalary, print). [6 marks]
+  +model: class Manager implements Employee {
+    private String name;
+    private double salary;
+    private List<Employee> team = new ArrayList<>();
+    public Manager(String name, double salary) {
+        this.name = name;
+        this.salary = salary;
+    }
+    public void add(Employee e)    { team.add(e); }
+    public void remove(Employee e) { team.remove(e); }
+    public double getSalary() {
+        double total = salary;
+        for (Employee e : team)
+            total += e.getSalary();      // works for developers AND managers
+        return total;
+    }
+    public void print() {
+        System.out.println("[" + name + "]");
+        for (Employee e : team)
+            e.print();
+    }
+}
+  +points: ["Fields and constructor [1]","add and remove [1]","getSalary: own salary plus recursion over the team [2]","print: name in brackets, then recursion [2]"]
+  +why: Practice final, Q6 (b) (answer key).
+
+[SW9-P19ab] tf src=Old exam or quiz (in swe316-past-questions.md), question P19 (a) and (b) ansFrom=ours
+Q: Mark each statement as true or false.
+  0) [Decorator Pattern] To add a new flavour, you have to add a single class (the new flavour) and modify the Application class. => true | Confirmed by the graded quiz. You add one decorator class, and the application, where drinks are built, changes to use it. Compare the final exam version (P06a), which says "modify the base object (Beverage)": that one is false.
+  1) [Decorator Pattern] Adding a new beverage is difficult in the decorator design pattern. => false | A new beverage is just a new subclass of Beverage.
+  +why: Decorator, not on the final. Quizzes, Terms 232 and 251.
+
+[SW9-P06a] tf src=Old exam or quiz (in swe316-past-questions.md), question P06 (a) ansFrom=ours
+Q: Mark the statement as true or false.
+  0) [Decorator Pattern, coffee example] To add a new flavor, you have to add a single class and modify the base object (Beverage). => false | You add one decorator class; Beverage is not touched (open-closed). Compare the quiz version that says "modify the Application class", which is true.
+  +why: Decorator, not on the final. Final Term 232.
+
+[SW9-P11ab] written src=Old exam or quiz (in swe316-past-questions.md), question P11 (a) and (b) (also quiz P19 (c) and (d)) ansFrom=ours
+Q: Figure (in words): Beverage (description, getDescription(), cost()); HouseBlend, DarkRoast, Espresso, Decaf inherit; abstract CondimentDecorator inherits from Beverage and holds a Beverage; Milk, Mocha, Soy, Whip inherit from CondimentDecorator.
+(a) In one line of code, prepare one Decaf with mocha and two shots of milk. Beverage b = ...
+(b) In one line of code, prepare two shots of mocha with whip.
+  +model: (a) Beverage b = new Milk(new Milk(new Mocha(new Decaf()))); Any wrapper order is fine as long as Decaf is innermost.
+(b) It can't be done: there is no concrete beverage to wrap. Every decorator needs a Beverage inside it, so a drink must start from a concrete beverage. This is your instructor's own answer; writing a chain of decorators lost marks on the graded quiz.
+  +points: ["(a) Decaf innermost, wrapped by Mocha, then Milk twice","(b) Not possible: no base beverage to wrap"]
+  +why: Decorator, not on the final. Final Term 232 P11 and quizzes P19.
+
+[SW9-P11c] written src=Old exam or quiz (in swe316-past-questions.md), question P11 (c) ansFrom=ours
+Q: Figure (in words): Beverage (description, getDescription(), cost()); HouseBlend, DarkRoast, Espresso, Decaf inherit; abstract CondimentDecorator inherits from Beverage and holds a Beverage; Milk, Mocha, Soy, Whip inherit from CondimentDecorator.
+I changed my mind: in one line of code, remove one shot of milk from the drink you prepared before (new Milk(new Milk(new Mocha(new Decaf())))).
+  +model: b = ((CondimentDecorator) b).beverage; The outermost layer is a Milk, so unwrapping it once removes one shot of milk. The cast is needed because beverage lives in CondimentDecorator.
+  +points: ["Unwrap the outermost decorator once","Cast to CondimentDecorator to reach beverage"]
+  +why: Decorator, not on the final. Final Term 232.
+
+[SW9-P11d] written src=Old exam or quiz (in swe316-past-questions.md), question P11 (d) ansFrom=ours
+Q: Figure 2 (in words): Beverage with description and boolean flags milk, soy, mocha, whip, plus getDescription(), cost(), and has/set methods for each flag; HouseBlend, DarkRoast, Decaf, Espresso inherit and override cost().
+Instead of the decorator pattern, one could use Boolean flags to indicate what to include in the beverage, as in Figure 2. Which principle are we violating here? Explain.
+  +model: The open-closed principle. Every new condiment means editing Beverage: a new flag, new methods and a changed cost(). Existing code is modified instead of extended. Flags also can't express a double mocha.
+  +points: ["Open-closed principle","New condiment means editing Beverage","Flags cannot count a double mocha"]
+  +why: Decorator, not on the final. Final Term 232.
+
+[SW9-P07b] mcq src=Old exam or quiz (in swe316-past-questions.md), question P07 (b) ansFrom=ours
+Q: Figure (in words): VisualComponent with draw(); TextView and Decorator inherit from it; Decorator holds a component of type VisualComponent; ScrollDecorator and BorderDecorator inherit from Decorator.
+To create a TextView with a ScrollDecorator:
+  0) new ScrollDecorator() add new TextView()
+  1) new ScrollDecorator(new TextView())
+  2) new TextView(new ScrollDecorator())
+  3) None of the above
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"new ScrollDecorator(new TextView())\".","2":"Not the best answer: the correct one is \"new ScrollDecorator(new TextView())\".","3":"Not the best answer: the correct one is \"new ScrollDecorator(new TextView())\"."}
+  +why: The decorator wraps the component, so the component goes inside the decorator's constructor. Decorator, not on the final.
+
+[SW9-P13b] mcq src=Old exam or quiz (in swe316-past-questions.md), question P13 (b) ansFrom=ours
+Q: Which of the following is NOT a characteristic of the Decorator pattern?
+  0) It can wrap multiple decorators
+  1) It uses composition over inheritance
+  2) It requires modifying the base class
+  3) It allows dynamic behavior addition
+  +a: 2
+  +whyNot: {"0":"Not the best answer: the correct one is \"It requires modifying the base class\".","1":"Not the best answer: the correct one is \"It requires modifying the base class\".","3":"Not the best answer: the correct one is \"It requires modifying the base class\"."}
+  +why: New behaviour comes from new decorator classes; the base class is never modified. Decorator, not on the final.
+
+[SW9-P02f] mcq src=Old exam or quiz (in swe316-past-questions.md), question P02 (f) ansFrom=ours
+Q: The delegate form of a design pattern delegates the task to:
+  0) The clients
+  1) The setup code
+  2) Another object
+  3) All of the above
+  +a: 2
+  +whyNot: {"0":"Not the best answer: the correct one is \"Another object\".","1":"Not the best answer: the correct one is \"Another object\".","3":"Not the best answer: the correct one is \"Another object\"."}
+  +why: Delegation hands the work to another object, as a decorator delegates to the object it wraps.

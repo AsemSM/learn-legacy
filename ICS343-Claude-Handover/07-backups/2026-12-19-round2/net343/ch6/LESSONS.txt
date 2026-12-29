@@ -1,0 +1,3 @@
+The cold-reader file lists a drawing's words but not its lines: say the wiring of a network once in the text (it helps students too), and give the reader the wiring of the rest.
+A spanning tree has ties in almost every book figure: compute every valid tree (net-switch stp with all:true) and accept them all.
+The public build renames class-activity ids (CA6-A3 becomes SW6-Qnn), so test those items by their source files, not by id in the built page.

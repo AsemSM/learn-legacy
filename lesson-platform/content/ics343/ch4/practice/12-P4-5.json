@@ -1,0 +1,35 @@
+{
+ "id": "ch4:P4-5",
+ "num": "P4-5",
+ "section": "s8",
+ "key": false,
+ "keyNote": "",
+ "book": "",
+ "explanation": "**a.** 100 × (10,000,000 × 8 bits) × 10 ÷ (8 × 3600 s) ≈ **2,777,778 bps**.\n**b.** 10 × 250,000 = **2,500,000 bps**.\n**c.** ½ × 100 × 10 × (100,000 × 8) ÷ 3600 ≈ **111,111 bps**.\nTotal ≈ **5,388,889 bps**, about **5.39 Mbps**.",
+ "note": "The book says each file is retrieved \"in a second\" (80 Mbps per download while it lasts). The solutions file ignores that and averages over the 8-hour day, and says itself that the real rate needed is much higher. This key follows the solutions file.",
+ "src": "Book (Forouzan 6e), Ch. 4, P4-5",
+ "prompt": "You design a LAN for **100 employees**. Find the data rate each use needs, in bps.\n\n**a.** Each employee retrieves a **10 MB** file, on average **10 times** in an **8-hour** day.\n**b.** **10 employees** at a time access the Internet at **250 kbps** each.\n**c.** Each employee receives **10 e-mails per hour**, **100 kB** each, and **half** of them may receive at the same time.",
+ "kind": "numeric",
+ "parts": [
+  {
+   "label": "a (bps)",
+   "answer": 2777778.0,
+   "tol": 0.01
+  },
+  {
+   "label": "b (bps)",
+   "answer": 2500000.0,
+   "tol": 0.01
+  },
+  {
+   "label": "c (bps)",
+   "answer": 111111.0,
+   "tol": 0.01
+  },
+  {
+   "label": "Total (Mbps)",
+   "answer": 5.39,
+   "tol": 0.01
+  }
+ ]
+}

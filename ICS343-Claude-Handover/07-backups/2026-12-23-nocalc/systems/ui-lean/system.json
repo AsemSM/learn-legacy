@@ -1,0 +1,10 @@
+{
+ "id": "ui-lean",
+ "title": "Speed: rules of themes not in use are switched off",
+ "files": [
+  "lean.js"
+ ],
+ "registers": {
+  "kinds": []
+ }
+}

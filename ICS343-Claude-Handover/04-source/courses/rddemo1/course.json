@@ -1,0 +1,16 @@
+{
+ "id": "rddemo1",
+ "code": "RDDEMO 1",
+ "title": "Reading system demo",
+ "school": "KFUPM",
+ "chapters": ["rev", "ch11"],
+ "dirs": {"rev": "rev", "ch11": "ch11"},
+ "tutor": "tutor.md",
+ "synonyms": "synonyms.json",
+ "systems": ["test-graph", "test-logic", "reading"],
+ "search": "A throwaway demo of systems/reading on copies of SWE 326 slides: linked prose, board beats and term peeks on logic coverage and graph coverage figures.",
+ "glossary": "glossary.json",
+ "layout": "wide",
+ "look": "ink",
+ "lang": "Java"
+}

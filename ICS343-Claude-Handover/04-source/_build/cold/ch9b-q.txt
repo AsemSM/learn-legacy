@@ -1,0 +1,483 @@
+### B9-4-2-1 [mcq]
+Select the failure scenario that best describes the example.
+Application programs run on a client machine. The database runs on a separate server machine. The network between client and server fails, and the database does not respond to any application requests.
+0) Transaction failure
+1) System failure
+2) Storage media failure
+
+### B9-4-2-2 [mcq]
+Select the failure scenario that best describes the example.
+The database detects two deadlocked transactions. To break the deadlock, the database rolls back one of the transactions.
+0) Transaction failure
+1) System failure
+2) Storage media failure
+
+### B9-4-2-3 [mcq]
+Select the failure scenario that best describes the example.
+Due to a security breach, computer memory is corrupted. After the security breach is resolved, the database administrator restarts the database.
+0) Transaction failure
+1) System failure
+2) Storage media failure
+
+### B9-4-4-1 [type]
+After all updates have been reversed in a rollback, a(n) __________ record is written in the log.
+
+
+### B9-4-4-2 [type]
+When a transaction deletes a table row, a(n) __________ record is written in the log.
+
+
+### B9-4-4-3 [type]
+A(n) __________ record indicates all data is saved from main memory to storage media.
+
+
+### B9-4-4-4 [type]
+A(n) __________ record always appears in the log at the beginning of a transaction.
+
+
+### B9-4-4-5 [type]
+A(n) __________ record is written in the log whenever an update is reversed during a rollback.
+
+
+### B9-4-4-6 [type]
+A list of active transactions appears in a(n) __________ record.
+
+
+### B9-4-6-1 [order]
+Refer to the schedule below:
+T1 reads X
+T2 reads Y
+T2 writes Z
+T1 writes Y
+T2 writes X
+deadlock
+Deadlock occurs because T1 is waiting for an exclusive lock on Y, and T2 is waiting for an exclusive lock on X. When deadlock occurs, the database rolls back T2 and completes T1.
+Order the log records to match the schedule.
+put in order: commit T1 / rollback T2 / start T1 / start T2 / undo T2, Z . . . / update T1, Y . . . / update T2, Z . . .
+
+### B9-4-C1 [fill]
+FIGURE {"sys":"db-tx","kind":"log","init":{"X":10,"Y":5},"ops":["T2: read Y","T1: read X","T1: X = X - 7","T2: Y = Y + 3","T2: write Y","save","T2: rollback","T1: write X","T1: commit"],"parts":["schedule"]}
+Given the schedule below, complete the recovery log to match the schedule.
+Recovery log:
+start T2
+start T1
+(A)
+(B)
+undo T2, Y ID, Y original
+(C)
+update T1, X ID, X original, X new
+commit T1
+part 0: (A) options 0=update T2, Y ID, Y original, Y new; 1=update T1, X ID, X original, X new; 2=checkpoint T1, T2; 3=undo T1, X ID, X original
+part 1: (B) options 0=checkpoint T2; 1=commit T2; 2=checkpoint T1, T2; 3=rollback T2
+part 2: (C) options 0=commit T2; 1=undo T1, X ID, X original; 2=checkpoint T1; 3=rollback T2
+
+### B9-4-8-1 [mcq]
+During the redo phase, what log records remove a transaction from the active transaction list?
+0) Commit records only
+1) Rollback records only
+2) Both commit and rollback records
+
+### B9-4-8-2 [mcq]
+During the redo phase, what log records generate a database write?
+0) Update records only
+1) Compensation (undo) records only
+2) Both update and compensation (undo) records
+
+### B9-4-8-3 [mcq]
+During the undo phase, the recovery system reads the log in reverse and stops at:
+0) The most recent checkpoint record
+1) The start record for the last transaction in the active transaction list
+2) The first start record after the most recent checkpoint
+
+### B9-4-8-4 [mcq]
+During the undo phase, the recovery system writes compensation records for:
+0) Transactions that do not commit or roll back following the most recent checkpoint
+1) All transactions listed in the most recent checkpoint
+2) All transactions that roll back following the most recent checkpoint
+
+### B9-4-10-1 [mcq]
+Database availability is:
+0) The percentage of time that a database is working properly.
+1) The number of seconds per day that a database is responsive to application programs.
+2) The percentage of time that a database is responsive to application programs.
+
+### B9-4-10-2 [mcq]
+With a cold backup, recovery from storage media failure reads the log:
+0) From the beginning.
+1) From the latest checkpoint.
+2) From the latest commit record.
+
+### B9-4-10-3 [mcq]
+With a hot backup, as a transaction executes against the primary database:
+0) Log records are sent to the secondary database.
+1) The secondary database is updated synchronously, when the transaction commits or rolls back.
+2) The operating system synchronizes the secondary database.
+
+### B9-5-2-1 [fill]
+FIGURE {"sys":"db-tx","kind":"settings","lines":["session begins","SET GLOBAL TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;","session ends","session begins","SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;","transaction 1","transaction 2","SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;","transaction 3","transaction 4","SET TRANSACTION ISOLATION LEVEL READ COMMITTED;","transaction 5","session ends"]}
+Refer to the following sequence. Match the isolation level to the transaction.
+part 0: Transaction 1 options 0=SERIALIZABLE; 1=READ UNCOMMITTED; 2=REPEATABLE READ; 3=READ COMMITTED
+part 1: Transaction 2 options 0=SERIALIZABLE; 1=READ UNCOMMITTED; 2=REPEATABLE READ; 3=READ COMMITTED
+part 2: Transaction 4 options 0=SERIALIZABLE; 1=READ UNCOMMITTED; 2=REPEATABLE READ; 3=READ COMMITTED
+part 3: Transaction 5 options 0=SERIALIZABLE; 1=READ UNCOMMITTED; 2=REPEATABLE READ; 3=READ COMMITTED
+
+### B9-5-C1 [fill]
+FIGURE {"sys":"db-tx","kind":"settings","lines":["session begins","SET GLOBAL TRANSACTION ISOLATION LEVEL READ UNCOMMITTED;","session ends","session begins","SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;","transaction 1","SET SESSION TRANSACTION ISOLATION LEVEL READ COMMITTED;","transaction 2","transaction 3","SET TRANSACTION ISOLATION LEVEL REPEATABLE READ;","transaction 4","transaction 5","session ends"]}
+Select each transaction's isolation level.
+part 0: transaction 1 options 0=SERIALIZABLE; 1=READ UNCOMMITTED; 2=REPEATABLE READ; 3=READ COMMITTED
+part 1: transaction 2 options 0=SERIALIZABLE; 1=READ UNCOMMITTED; 2=REPEATABLE READ; 3=READ COMMITTED
+part 2: transaction 3 options 0=SERIALIZABLE; 1=READ UNCOMMITTED; 2=REPEATABLE READ; 3=READ COMMITTED
+part 3: transaction 4 options 0=SERIALIZABLE; 1=READ UNCOMMITTED; 2=REPEATABLE READ; 3=READ COMMITTED
+part 4: transaction 5 options 0=SERIALIZABLE; 1=READ UNCOMMITTED; 2=REPEATABLE READ; 3=READ COMMITTED
+
+### B9-5-4-1 [fill]
+FIGURE {"sys":"db-tx","kind":"bounds","lines":["statement 1","statement 2","statement 3","START TRANSACTION;","statement 4","COMMIT AND CHAIN;","statement 5","statement 6","statement 7","ROLLBACK;","statement 8"],"autocommit":"OFF"}
+Refer to the following sequence. Match the transaction boundary to the statement.
+An earlier session has executed SET autocommit = OFF;, and the session in the figure runs with autocommit OFF.
+part 0: Statement 1 options 0=both start and end; 1=neither start nor end; 2=end; 3=start
+part 1: Statement 3 options 0=both start and end; 1=neither start nor end; 2=end; 3=start
+part 2: Statement 6 options 0=both start and end; 1=neither start nor end; 2=end; 3=start
+part 3: Statement 8 options 0=both start and end; 1=neither start nor end; 2=end; 3=start
+
+### B9-5-6-1 [type]
+A __________ statement temporarily saves data read and written by a transaction.
+
+
+### B9-5-6-2 [type]
+A ___________ statement erases saved data for zero, one, or many savepoints.
+
+
+### B9-5-6-3 [type]
+A ___________ statement erases saved data for exactly one savepoint.
+
+
+### B9-5-6-4 [type]
+A _________ statement reverses all changes made by a transaction.
+
+
+### B9-5-8-1 [tf]
+Checkpoints.
+statement 0: CHECKPOINT statement syntax is specified in the SQL standard.
+
+### B9-5-8-2 [tf]
+Checkpoints.
+statement 0: Checkpoints can be initiated either manually by the database administrator or automatically by the database.
+
+### B9-5-8-3 [tf]
+Checkpoints.
+statement 0: A dirty block is a block that has been corrupted and cannot be read.
+
+### B9-5-8-4 [tf]
+Checkpoints.
+statement 0: MySQL suspends processing during a checkpoint and restarts after a checkpoint record is written to the log.
+
+### B9-6-1-1 [written]
+The lab uses the actor table of the Sakila database. Write the statements:
+Start a transaction.
+Insert a new actor with first name 'VICTOR' and last name 'ROBERTS'.
+Execute the following query:SELECT first_name, last_name
+FROM actor
+WHERE last_name LIKE 'R%';
+Set a savepoint.
+Delete the actor with last name 'ROBERTS'.
+Execute the query of step 3.
+Roll back to the savepoint.
+Execute the query of step 3.
+Commit the transaction.
+The actor Victor Roberts should appear in the result of steps 3 and 8 but not step 6.
+
+
+### B9-6-1-2 [multi]
+In the lab, a transaction inserts Victor Roberts (step 2), queries (3), sets a savepoint (4), deletes him (5), queries (6), rolls back to the savepoint (7), queries (8) and commits (9). Tick every moment at which a query of this session shows him.
+0) Before step 2
+1) After step 2
+2) After step 5
+3) After step 7
+4) After step 9
+
+### X9B-1 [mcq]
+T1 changes X from 5 to 8. All of main memory is then saved to storage media. T2 changes Y from 1 to 6 and commits. Now the operating system fails, and T1 has not committed. What must recovery do with the values on storage media?
+0) Leave X at 8 and set Y to 6
+1) Set X back to 5 and leave Y at 1
+2) Set X back to 5 and set Y to 6
+3) Leave both, because the disk was not damaged
+
+### X9B-2 [mcq]
+A transaction inserts many rows, and the database finds that there is not enough disk space for them. Which failure scenario does the book give for this?
+0) Transaction failure, because one transaction is rolled back
+1) System failure, because the database stops and memory is lost
+2) Storage media failure, because the disk causes the problem
+3) None of the three, because nothing is broken
+
+### X9B-3 [mcq]
+After a system failure, for which transaction do the values on storage media already have the right content, so that nothing has to change there?
+0) T1, which committed after the last checkpoint
+1) T2, which committed before the last checkpoint
+2) T3, which made changes before the last checkpoint and never ended
+3) T4, which made changes before the last checkpoint and rolled back after it
+
+### X9B-4 [mcq]
+A storage system keeps two copies of all data, and a block in one copy becomes corrupted. The other copy is fine. What does the book say about this case?
+0) The recovery system restores the block from the recovery log.
+1) All transactions that used the block are rolled back.
+2) The latest backup is copied, and the log is replayed.
+3) The storage system switches to the good copy by itself.
+
+### X9B-5 [mcq]
+X is 9 and Y is 4 at the start. An update record shows the original value and then the new value, and an undo record shows the restored value. In one line of this log a single number is wrong. Which line is it?
+1  start T1
+2  update T1, X, 9, 6
+3  start T2
+4  update T2, Y, 4, 8
+5  update T1, X, 6, 2
+6  undo T1, X, 9
+7  undo T1, X, 9
+8  rollback T1
+0) Line 6
+1) Line 7
+2) Line 5
+3) Line 2
+
+### X9B-6 [mcq]
+A transaction reads a row, inserts another row, changes that new row, and then rolls back. How many records does the log contain for this transaction, from its start to its end?
+0) 4
+1) 5
+2) 6
+3) 7
+
+### X9B-7 [mcq]
+FIGURE {"sys":"db-tx","kind":"log","init":{"X":1,"Y":1,"Z":1},"ops":["T1: write X = 2","T2: read Y","T1: commit","T3: write Y = 5","T3: rollback","T4: write Z = 7"],"parts":["log"]}
+The log contains these records, and then a checkpoint is taken. Which transactions does the checkpoint record list?
+0) T1, T2, T3 and T4
+1) T2 and T4
+2) T2, T3 and T4
+3) T4 only
+
+### X9B-8 [mcq]
+X is 5. T1 changes it to 8 and later to 3, and then rolls back. By mistake, a program reads the log forward while it restores the original values. What is X at the end?
+0) 3
+1) 5
+2) 0
+3) 8
+
+### X9B-9 [mcq]
+FIGURE {"sys":"db-tx","kind":"log","init":{"X":7},"ops":["save","T1: write X = 5","T1: rollback","T2: write X = 3","T2: commit","T3: write X = 8","T3: write X = 6","crash"],"parts":["log"]}
+X is 7 on storage media, and the log below begins at the last checkpoint, where no transaction was active. Then the system fails. Which values are written to X during redo, and which during undo?
+0) Redo 3, then undo nothing
+1) Redo 5, 7, 3, 8, 6, then undo 3
+2) Redo 3, 8, 6, then undo 8, 3
+3) Redo 5, 7, 3, 8, 6, then undo 8, 3
+
+### X9B-10 [mcq]
+FIGURE {"sys":"db-tx","kind":"log","init":{"X":1,"Y":1,"Z":1},"ops":["T1: write X = 2","T2: write Y = 3","save","T3: write Z = 4","T1: commit","T3: rollback","T4: write X = 9","crash"],"parts":["log"]}
+The system fails at the end of this log. During redo, the recovery system keeps a list of active transactions. How many names does the list hold when it is at its longest?
+0) 3
+1) 1
+2) 4
+3) 2
+
+### X9B-11 [mcq]
+FIGURE {"sys":"db-tx","kind":"log","init":{"X":2,"Y":4,"Z":6},"ops":["T1: write X = 4","save","T2: write Y = 9","T2: commit","T1: write Z = 7","crash"],"parts":["log"]}
+The log below ends with a system failure. What are X, Y and Z after recovery?
+0) X = 4, Y = 9 and Z = 6
+1) X = 2, Y = 4 and Z = 6
+2) X = 2, Y = 9 and Z = 6
+3) X = 4, Y = 9 and Z = 7
+
+### X9B-12 [mcq]
+FIGURE {"sys":"db-tx","kind":"log","init":{"W":1,"X":1,"Y":1,"Z":1},"ops":["T1: write W = 2","T1: commit","T2: write X = 2","T3: write Y = 2","save","T4: write Z = 2","T3: commit","crash"],"parts":["log"]}
+The system fails at the end of this log. Where does the undo phase stop reading?
+0) At the checkpoint
+1) At start T4
+2) At start T1
+3) At start T2
+
+### X9B-13 [mcq]
+FIGURE {"sys":"db-tx","kind":"log","init":{"X":5,"Y":1,"Z":3},"ops":["save","T1: write X = 6","T3: write Y = 2","T1: write Z = 4","crash"],"parts":["log"]}
+T1 and T3 are both unfinished when the system fails. Which records does the undo phase add to the log, in this order?
+0) undo T1, Z / undo T1, X / rollback T1 / undo T3, Y / rollback T3
+1) undo T1, Z / undo T3, Y / rollback T3 / undo T1, X / rollback T1
+2) undo T1, X / undo T3, Y / undo T1, Z / rollback T1 / rollback T3
+3) undo T1, Z / undo T3, Y / undo T1, X / rollback T1 / rollback T3
+
+### X9B-14 [mcq]
+FIGURE {"sys":"db-tx","kind":"log","init":{"X":1,"Y":1},"ops":["save","T1: write X = 5","T1: write Y = 6","T1: rollback","T2: write X = 8","T2: commit","crash"],"parts":["log"]}
+The system fails at the end of this log. How many times does the redo phase write a value into the database?
+0) 5 times
+1) 3 times
+2) 1 time
+3) 9 times
+
+### X9B-15 [mcq]
+In a month of 720 hours, a database server runs without any fault. For 3.6 hours the network was down, and no program could reach the server. What was the availability of the database?
+0) 100%
+1) 96.4%
+2) 99.5%
+3) 88%
+
+### X9B-16 [mcq]
+A small company makes a cold backup every night at 02:00 on a tape in another building. To save money, it keeps the recovery log on the same disk as the database. At 15:00 this disk is destroyed. Which transactions are lost?
+0) Only those that were still active at 15:00
+1) All that were committed after 02:00
+2) All that were ever committed
+3) None, because the backup holds a checkpoint
+
+### X9B-17 [mcq]
+A cold backup is made at 00:00, 06:00, 12:00 and 18:00. Copying a backup into place takes 20 minutes, and processing the log takes 5 minutes for each hour of work. The storage media fail at 17:00. How long is the database unavailable? Ignore everything else.
+0) 45 minutes
+1) 25 minutes
+2) 105 minutes
+3) 50 minutes
+
+### X9B-18 [mcq]
+With a hot backup, the storage media of the primary database fail. What must happen before the secondary database can take over?
+0) The latest backup is copied to the secondary database.
+1) The secondary reads the complete log from the first record.
+2) The failed storage media of the primary are repaired.
+3) The secondary processes the log records that are still outstanding.
+
+### X9B-19 [mcq]
+Which statement is true for the cold and for the hot backup technique?
+0) Transaction processing pauses while the copy is made.
+1) The database is available again in seconds.
+2) Log records bring a copy of the database up to date.
+3) It suits systems that can accept low availability.
+
+### X9B-20 [mcq]
+Sessions P and Q are both open, with the level READ COMMITTED. In session Q, the administrator runs the statement below. Then Q runs a transaction, P runs a transaction, and P disconnects, connects again and runs another one. Which levels do these three transactions have, in this order?
+SET GLOBAL TRANSACTION
+ISOLATION LEVEL SERIALIZABLE;
+0) SERIALIZABLE, READ COMMITTED, SERIALIZABLE
+1) READ COMMITTED, READ COMMITTED, SERIALIZABLE
+2) SERIALIZABLE, SERIALIZABLE, SERIALIZABLE
+3) READ COMMITTED, READ COMMITTED, READ COMMITTED
+
+### X9B-21 [mcq]
+One session runs these statements. Which isolation levels do transactions A, B and C have?
+SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+START TRANSACTION;
+...                -- transaction A
+COMMIT AND CHAIN;
+...                -- transaction B
+COMMIT;
+START TRANSACTION;
+...                -- transaction C
+COMMIT;
+0) A: SERIALIZABLE, B: REPEATABLE READ, C: REPEATABLE READ
+1) A: SERIALIZABLE, B: SERIALIZABLE, C: SERIALIZABLE
+2) A: REPEATABLE READ, B: SERIALIZABLE, C: REPEATABLE READ
+3) A: SERIALIZABLE, B: SERIALIZABLE, C: REPEATABLE READ
+
+### X9B-22 [mcq]
+FIGURE {"sys":"db-tx","kind":"bounds","lines":["INSERT row 1;","START TRANSACTION;","INSERT row 2;","INSERT row 3;","COMMIT;","DELETE row 1;","UPDATE row 2;"],"autocommit":"ON"}
+How many transactions does this session have?
+0) 2
+1) 3
+2) 4
+3) 5
+
+### X9B-23 [mcq]
+The table is empty at the start. Which rows are stored at the end, with autocommit OFF and with autocommit ON?
+INSERT row a;
+INSERT row b;
+COMMIT;
+INSERT row c;
+ROLLBACK;
+INSERT row d;
+COMMIT;
+0) OFF: a, b and d. ON: a, b, c and d.
+1) OFF: a, b, c and d. ON: a, b and d.
+2) OFF: a, b and d. ON: a, b and d.
+3) OFF: d. ON: a, b, c and d.
+
+### X9B-24 [mcq]
+Autocommit is ON, and the table Guest is empty. What exists after these statements?
+START TRANSACTION;
+INSERT row a INTO Guest;
+CREATE TABLE Room (...);
+INSERT row b INTO Guest;
+ROLLBACK;
+0) The table Room, and no row in Guest
+1) Row a and the table Room
+2) Row a, row b and the table Room
+3) Neither of the rows, and no table Room
+
+### X9B-25 [mcq]
+FIGURE {"sys":"db-tx","kind":"bounds","lines":["START TRANSACTION;","UPDATE 1;","COMMIT AND CHAIN;","UPDATE 2;","ROLLBACK;","UPDATE 3;","ROLLBACK;"],"autocommit":"ON"}
+Which changes are stored at the end?
+0) UPDATE 1 only
+1) UPDATE 1 and UPDATE 3
+2) UPDATE 1, UPDATE 2 and UPDATE 3
+3) None of them
+
+### X9B-26 [mcq]
+Autocommit is ON, and the table holds rows 1 and 2. Which rows does it hold at the end?
+START TRANSACTION;
+INSERT row 3;
+SAVEPOINT P;
+INSERT row 4;
+ROLLBACK TO P;
+INSERT row 5;
+ROLLBACK;
+INSERT row 6;
+0) 1, 2, 3 and 6
+1) 1, 2, 3, 5 and 6
+2) 1 and 2
+3) 1, 2 and 6
+
+### X9B-27 [mcq]
+The table is empty. Which rows are stored at the end?
+START TRANSACTION;
+INSERT row 1;
+SAVEPOINT P;
+INSERT row 2;
+RELEASE SAVEPOINT P;
+INSERT row 3;
+COMMIT;
+0) 1, 2 and 3
+1) 1 and 3
+2) 1 only
+3) 3 only
+
+### X9B-28 [mcq]
+Autocommit is ON, and the table is empty. Which actors are stored at the end?
+INSERT actor A;
+START TRANSACTION;
+INSERT actor B;
+SAVEPOINT S;
+DELETE actor A;
+ROLLBACK TO S;
+COMMIT AND CHAIN;
+DELETE actor B;
+ROLLBACK;
+0) Only A
+1) Only B
+2) A and B
+3) Neither
+
+### X9B-29 [mcq]
+In MySQL, a transaction runs these statements, and nothing else is saved in between. Then the power fails. What had reached the storage media?
+START TRANSACTION;
+UPDATE A ...;
+FLUSH TABLES;
+UPDATE B ...;
+FLUSH LOGS;
+0) The new A and the new B, and the log records of both
+1) The new A, and the log records of A and B
+2) The new A, and the log record of B only
+3) The log records of A and B, and a checkpoint record
+
+### X9B-30 [mcq]
+What does a database gain with a fuzzy checkpoint, and what does it pay?
+0) It saves fewer blocks, but recovery must read the whole log.
+1) It needs no log records, but it can be used only by hand.
+2) It makes recovery simpler, but transactions must wait longer.
+3) It keeps on working, but a failure during it is harder to recover from.
+
+### X9B-31 [mcq]
+A transaction changes row 1, sets savepoint S and changes row 2. The database then takes a checkpoint. The transaction changes row 3, and the power fails before it commits. Which of its changes are still there after recovery?
+0) None
+1) The change of row 1
+2) The changes of rows 1 and 2
+3) The changes of rows 1, 2 and 3

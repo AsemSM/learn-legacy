@@ -1,0 +1,48 @@
+/* Shell pieces shared by the mockups: progress, bottom bar, small tables, phone layout. Uses tokens.css only. */
+.prog{display:flex;align-items:center;gap:var(--s3);color:var(--muted);font-size:var(--t-small)}
+.prog .bar{width:120px;height:4px;background:var(--sunken);border-radius:2px;overflow:hidden}
+.prog .bar i{display:block;height:100%;background:var(--accent)}
+.seg.small button{height:28px;font-size:var(--t-small)}
+.nav{position:fixed;left:272px;right:0;bottom:0;height:64px;display:flex;align-items:center;gap:var(--s5);padding:0 var(--s9);
+  background:var(--canvas);border-top:var(--line)}
+.nav .next-t{flex:1;text-align:center;color:var(--muted);font-size:var(--t-small)}
+table.pairs{border-collapse:collapse;margin-top:var(--s5);font:var(--t-ui)/var(--lh-ui) var(--f-ui)}
+table.pairs caption{text-align:left;font-weight:600;color:var(--text);padding-bottom:var(--s3);font-size:var(--t-small)}
+table.pairs th{font-weight:500;color:var(--muted);font-size:var(--t-small);text-align:left;padding:var(--s2) var(--s7) var(--s2) 0;border-bottom:1px solid var(--text)}
+table.pairs td{font-family:var(--f-mono);padding:var(--s2) var(--s7) var(--s2) 0;border-bottom:1px solid var(--border)}
+.page{max-width:1080px;margin:0 auto;padding:var(--s8) var(--s7) 96px}
+.page-title{font:600 var(--t-title)/var(--lh-title) var(--f-read);color:var(--text)}
+.lede{color:var(--muted);margin-top:var(--s3);max-width:68ch}
+h2.sec{font:600 var(--t-h2)/var(--lh-h2) var(--f-read);color:var(--text);margin:var(--s9) 0 var(--s5)}
+.tag{display:inline-block;font:600 12px/18px var(--f-ui);padding:0 var(--s3);border-radius:4px;background:var(--sunken);color:var(--muted)}
+.tag.src{background:var(--good-subtle);color:var(--good)}
+
+@media (max-width:1180px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .rail{display:none}
+  .nav{left:0;padding:0 var(--s6)}
+  .stage{padding:var(--s7) var(--s7) 112px}
+  .wide{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s7)}
+}
+@media (max-width:760px){
+  :root{--t-title:26px;--lh-title:32px;--t-read:17px;--lh-read:28px;--t-display:30px;--lh-display:36px}
+  .top{padding:0 var(--s3);gap:var(--s2)}
+  .top .crumb,.top .prog{display:none}
+  .top .grow{display:block}
+  .stage{padding:var(--s6) var(--s5) 104px}
+  .wide{grid-template-columns:minmax(0,1fr);gap:var(--s7)}
+  .nav{padding:0 var(--s5);height:64px}
+  .nav .next-t{display:none}
+  .nav .btn{flex:1;height:44px}
+  .page{padding:var(--s6) var(--s5) 96px}
+  .icon-btn{width:44px;height:44px}
+  .seg button{height:40px}
+}
+.pairs-line{margin-top:var(--s5);display:flex;flex-wrap:wrap;gap:var(--s3);align-items:baseline;font-size:var(--t-ui)}
+.pairs-line span{color:var(--text);font-weight:600;margin-right:var(--s3)}
+.pairs-line code{font-size:14px;background:var(--sunken);padding:2px 8px;border-radius:4px;color:var(--text)}
+/* phones: a figure never shrinks its labels below 12 px; it scrolls sideways inside its own box, with an edge fade as the cue */
+@media (max-width:760px){
+  figure.fig .fig-scroll{overflow-x:auto;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  figure.fig .fig-scroll svg{min-width:560px}
+}

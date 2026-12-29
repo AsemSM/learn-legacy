@@ -1,0 +1,11 @@
+1180 slides 206 [('rev', 65), ('ch7', 37), ('ch8', 33), ('ch11', 40), ('ch12', 31)]
+1180 click-through 27 s
+390 slides 206 [('rev', 65), ('ch7', 37), ('ch8', 33), ('ch11', 40), ('ch12', 31)]
+390 click-through 43 s
+note: ('tutor', 'rev', 3, [430, 392, 488])
+note: ('tutor', 'ch7', 3, [478, 392, 488])
+note: ('tutor', 'ch8', 3, [460, 392, 488])
+note: ('tutor', 'ch11', 3, [451, 392, 488])
+note: ('tutor', 'ch12', 3, [478, 392, 488])
+note: ('calc dispatcher checks', 0)
+ERRORS []

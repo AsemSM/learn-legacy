@@ -1,0 +1,850 @@
+{
+ "module": "m5",
+ "title": "Controlled access and channelization",
+ "section": 5,
+ "method": "v2",
+ "links": false,
+ "note": "Written 2026-12-13 by the Module 5 author with the teaching method. Page numbers are hidden coverage data. Slide fields live in slideInfo below. Class activities E1 and E2 and the take-home activity are solved on their slides where the professor places them; their answer fields stay in Practice (book Q3-19, Q3-25, CA3-E2, CA3-TH1). Drills that left the deck are listed in design/teaching/pending/m5-practice.md.",
+ "source": {
+  "file": "261-Ch03-Module5_Controlled_access_Channelization.pdf",
+  "pages": 26
+ },
+ "chain": [
+  "In random access every station decides alone when to send, so two can send at once and their frames are destroyed; under heavy load much of the channel is wasted, so new protocols take that decision away from the lone station.",
+  "Controlled access does it with permission: the stations consult one another and a station sends only when the others have authorized it, so only one station holds the right at a time and nothing collides.",
+  "Reservation is the simplest permission: each interval opens with a reservation frame of n minislots, one per station, and only stations that wrote a 1 send; but the frame is paid every interval, even when nobody has data.",
+  "Polling hands the decision to a primary station, which polls secondaries to collect data and selects them to deliver data; it costs control frames, and a failed primary stops everyone.",
+  "Token passing needs neither a list nor a referee, because the right to send travels as a token around a logical ring; the token must be managed, and how the ring is wired decides what one broken link does.",
+  "All three methods pay control traffic where random access pays collisions, so which family wastes less depends on how many stations have data; class activity E1 names the real cause: only random access leaves the decision to the lone station.",
+  "Channelization removes the decision once and for all by splitting the channel ahead of time: FDMA gives each station a frequency band (with guard bands between neighbours), TDMA a time slot in every frame, so an idle share is wasted.",
+  "CDMA lets every station send at once in the whole band, because each station multiplies its data (-1, +1 or 0) by an orthogonal chip sequence from a Walsh table, and an inner product with one code cancels every other station; with a non-orthogonal code, such as the textbook's misprinted one, the cancellation fails.",
+  "Each channelization method pays for its split differently, guard bands and idle bands, synchronization and waiting, or N chips per bit, and the take-home activity puts numbers on all three; Chapter 4 returns to random access with Ethernet, where switches remove collisions for the same reason."
+ ],
+ "concepts": [
+  {
+   "id": "controlled-access",
+   "name": "Controlled access: a station sends only when the others have authorized it",
+   "needs": [
+    "access-families",
+    "random-access"
+   ],
+   "usedLater": [
+    "reservation",
+    "polling",
+    "token-passing"
+   ],
+   "misconceptions": [
+    "controlled access is random access with extra sensing (no station sends without permission at all)"
+   ]
+  },
+  {
+   "id": "reservation",
+   "name": "Reservation frame with n minislots under labels n to 1; one data frame per reserved station",
+   "needs": [
+    "controlled-access"
+   ],
+   "usedLater": [
+    "reservation-cost"
+   ],
+   "misconceptions": [
+    "the leftmost minislot belongs to station 1 (the labels run n ... 2 1, so station 1 is rightmost)",
+    "a station that did not reserve may still send in the data phase"
+   ]
+  },
+  {
+   "id": "reservation-cost",
+   "name": "Reservation phase and data phase; the reservation frame is overhead every interval",
+   "needs": [
+    "reservation"
+   ],
+   "misconceptions": [
+    "no reservation frame is sent when nobody has data"
+   ]
+  },
+  {
+   "id": "polling",
+   "name": "Primary and secondaries; Poll (Poll, NAK or Data + ACK) and Select (SEL, ACK, Data, ACK)",
+   "needs": [
+    "controlled-access"
+   ],
+   "usedLater": [
+    "polling-cost"
+   ],
+   "misconceptions": [
+    "Select is how the primary collects data (Select delivers data; Poll collects it)",
+    "a secondary may send without being polled"
+   ]
+  },
+  {
+   "id": "polling-cost",
+   "name": "Cost of polling: 2, 3 or 4 frames per exchange; single point of failure",
+   "needs": [
+    "polling"
+   ],
+   "misconceptions": [
+    "polling is cheap under light load (most frames are then Poll and NAK)"
+   ]
+  },
+  {
+   "id": "token-passing",
+   "name": "Token, logical ring, predecessor and successor, token management",
+   "needs": [
+    "controlled-access"
+   ],
+   "usedLater": [
+    "logical-ring"
+   ],
+   "misconceptions": [
+    "a station keeps the token as long as it has data (the holding time is limited)"
+   ]
+  },
+  {
+   "id": "logical-ring",
+   "name": "Physical, dual, bus and star rings and what one broken link does",
+   "needs": [
+    "token-passing"
+   ],
+   "misconceptions": [
+    "a logical ring needs ring-shaped cabling (it is only the order the token follows)"
+   ]
+  },
+  {
+   "id": "controlled-compare",
+   "name": "Who grants the right, overhead and weak point of the three methods; none collide",
+   "needs": [
+    "reservation-cost",
+    "polling-cost",
+    "logical-ring"
+   ],
+   "misconceptions": [
+    "controlled access always beats random access (with one station ready, random access sends at once)"
+   ]
+  },
+  {
+   "id": "collision-cause",
+   "name": "Collisions need stations that decide alone; only random access lets them",
+   "needs": [
+    "controlled-access"
+   ],
+   "usedLater": [
+    "ch4:ethernet"
+   ],
+   "misconceptions": [
+    "CSMA/CA is collision-free because it avoids collisions (each station still decides alone)"
+   ]
+  },
+  {
+   "id": "channelization",
+   "name": "Channelization: bandwidth split in frequency, time or code ahead of time",
+   "needs": [
+    "access-families"
+   ],
+   "usedLater": [
+    "fdma",
+    "tdma",
+    "cdma"
+   ],
+   "misconceptions": [
+    "an idle station's share is handed to the others"
+   ]
+  },
+  {
+   "id": "fdma",
+   "name": "FDMA bands, guard bands (k bands need k - 1)",
+   "needs": [
+    "channelization"
+   ],
+   "misconceptions": [
+    "k bands need k guard bands"
+   ]
+  },
+  {
+   "id": "tdma",
+   "name": "TDMA frames and slots, full rate in the slot, bits = rate x slot time, synchronization",
+   "needs": [
+    "channelization"
+   ],
+   "misconceptions": [
+    "an empty slot is given to another station",
+    "a station gets only a share of the rate during its slot"
+   ]
+  },
+  {
+   "id": "cdma",
+   "name": "CDMA: all stations, whole band, same time, separated by codes; channel = sum of d x c",
+   "needs": [
+    "channelization"
+   ],
+   "misconceptions": [
+    "overlapping CDMA signals are a collision"
+   ]
+  },
+  {
+   "id": "chip-sequence",
+   "name": "Chip sequences, inner product, orthogonality (code with itself N, with another 0)",
+   "needs": [
+    "cdma"
+   ]
+  },
+  {
+   "id": "cdma-data",
+   "name": "Data as numbers: bit 0 -> -1, bit 1 -> +1, silent -> 0",
+   "needs": [
+    "cdma"
+   ],
+   "misconceptions": [
+    "bit 0 is sent as 0 (0 means silent)"
+   ]
+  },
+  {
+   "id": "walsh-table",
+   "name": "Walsh tables: W2N = [WN WN; WN -WN], N a power of 2",
+   "needs": [
+    "chip-sequence"
+   ],
+   "misconceptions": [
+    "a Walsh table can have any size (it only doubles)"
+   ]
+  },
+  {
+   "id": "cdma-encode-decode",
+   "name": "Encode by adding d x c; decode channel . c / N; data rate = chip rate / N",
+   "needs": [
+    "chip-sequence",
+    "cdma-data",
+    "walsh-table"
+   ],
+   "misconceptions": [
+    "an inner product of 0 means bit 0 (it means silent)",
+    "divide the chip rate by the number of stations"
+   ]
+  },
+  {
+   "id": "channelization-compare",
+   "name": "FDMA, TDMA and CDMA: what each splits, advantages and limitations",
+   "needs": [
+    "fdma",
+    "tdma",
+    "cdma-encode-decode"
+   ]
+  }
+ ],
+ "pageMap": [
+  {
+   "pages": [
+    1,
+    2
+   ],
+   "slides": [
+    "controlled-access-and-channelization-taking"
+   ]
+  },
+  {
+   "pages": [
+    3
+   ],
+   "slides": [
+    "controlled-access-nobody-talks-without"
+   ]
+  },
+  {
+   "pages": [
+    4
+   ],
+   "slides": [
+    "reservation-book-your-slot-before-you-send"
+   ]
+  },
+  {
+   "pages": [
+    5
+   ],
+   "slides": [
+    "what-reservation-buys-you-and-what-it-costs"
+   ]
+  },
+  {
+   "pages": [
+    6
+   ],
+   "slides": [
+    "polling-the-primary-runs-the-meeting"
+   ]
+  },
+  {
+   "pages": [
+    7
+   ],
+   "slides": [
+    "counting-the-cost-of-polling"
+   ]
+  },
+  {
+   "pages": [
+    8,
+    9
+   ],
+   "slides": [
+    "token-passing-hold-the-stick-then-talk"
+   ]
+  },
+  {
+   "pages": [
+    10
+   ],
+   "slides": [
+    "four-ways-to-wire-a-logical-ring"
+   ]
+  },
+  {
+   "pages": [
+    11
+   ],
+   "slides": [
+    "reservation-polling-and-token-passing-side"
+   ]
+  },
+  {
+   "pages": [
+    12,
+    13
+   ],
+   "slides": [
+    "why-collisions-belong-to-random-access-only"
+   ]
+  },
+  {
+   "pages": [
+    14
+   ],
+   "slides": [
+    "channelization-split-the-channel-ahead-of"
+   ]
+  },
+  {
+   "pages": [
+    15
+   ],
+   "slides": [
+    "fdma-every-station-gets-its-own-band"
+   ]
+  },
+  {
+   "pages": [
+    16
+   ],
+   "slides": [
+    "tdma-every-station-gets-its-own-time-slot"
+   ]
+  },
+  {
+   "pages": [
+    17
+   ],
+   "slides": [
+    "cdma-everyone-talks-at-once-in-different"
+   ]
+  },
+  {
+   "pages": [
+    18
+   ],
+   "slides": [
+    "chip-sequences-and-the-rules-that-make-cdma"
+   ]
+  },
+  {
+   "pages": [
+    19
+   ],
+   "slides": [
+    "data-as-numbers-and-walsh-tables-for-the"
+   ]
+  },
+  {
+   "pages": [
+    20
+   ],
+   "slides": [
+    "encode-by-adding-decode-with-an-inner"
+   ]
+  },
+  {
+   "pages": [
+    21,
+    22
+   ],
+   "slides": [
+    "your-turn-decode-a-cdma-channel"
+   ]
+  },
+  {
+   "pages": [
+    23
+   ],
+   "slides": [
+    "fdma-tdma-and-cdma-side-by-side"
+   ]
+  },
+  {
+   "pages": [
+    24,
+    25
+   ],
+   "slides": [
+    "one-channel-three-ways-to-split-it"
+   ]
+  },
+  {
+   "pages": [
+    26
+   ],
+   "slides": [
+    "module-5-in-one-picture"
+   ]
+  }
+ ],
+ "outline": [
+  {
+   "slide": "controlled-access-and-channelization-taking",
+   "does": "Improve lightly. Opens on the problem module 4 left (each station decides alone, so frames collide and are lost under load), names the two families and their six methods, keeps the two-row model of one moment (stations 1, 3 and 4 ready), and links forward to Ethernet in Chapter 4."
+  },
+  {
+   "slide": "controlled-access-nobody-talks-without",
+   "does": "Improve lightly. The meeting picture (sign-up list, chair, talking stick) maps onto reservation, polling and token passing; states why permission rules out collisions."
+  },
+  {
+   "slide": "reservation-book-your-slot-before-you-send",
+   "does": "Improve lightly. The professor's reservation figure stepped interval by interval with the label convention said aloud (labels 5 4 3 2 1, station 1 rightmost, time read right to left); answers his question 'which stations send in each interval' with the bits; a builder on the same figure."
+  },
+  {
+   "slide": "what-reservation-buys-you-and-what-it-costs",
+   "does": "Improve lightly. Reservation and data phases, advantages and limitations; the cost figure now has its working in the text (5 + 3 x 10 = 35, 14% and 86%; 100% when idle) and the corrected frame 01101; hands over to polling."
+  },
+  {
+   "slide": "polling-the-primary-runs-the-meeting",
+   "does": "Improve lightly. Primary and secondaries, Poll versus Select with the textbook's two ladder diagrams stepped; the primary as single point of failure."
+  },
+  {
+   "slide": "counting-the-cost-of-polling",
+   "does": "Improve lightly. Advantages and limitations, then one round counted with the exchange sizes 2, 3 and 4 frames; points ahead to token passing."
+  },
+  {
+   "slide": "check-reservation-and-polling-d8fd",
+   "does": "Check: reading a reservation frame under the labels 5 4 3 2 1 (the leftmost-is-station-1 trap)."
+  },
+  {
+   "slide": "check-polling-7a2c",
+   "does": "Check: Select, not Poll, delivers data to a secondary."
+  },
+  {
+   "slide": "token-passing-hold-the-stick-then-talk",
+   "does": "Improve lightly. Logical ring, predecessor and successor, the token, token management under its own heading; one round on A to D; advantages and limits from the professor's summary page."
+  },
+  {
+   "slide": "four-ways-to-wire-a-logical-ring",
+   "does": "Improve lightly. The four wirings judged by what one broken link does; leads into the cost comparison."
+  },
+  {
+   "slide": "reservation-polling-and-token-passing-side",
+   "does": "Rework after QA. The professor's comparison table with the weak-point column explained (a cost paid when idle, or a part whose failure stops everyone; ring failure limited to a physical ring); the worked example on four stations now includes random access (collision, back off) and the one-station case, giving the load point in comparable frames; absorbs the retired five-station slide."
+  },
+  {
+   "slide": "why-collisions-belong-to-random-access-only",
+   "does": "Rework into class activity E1 where the professor places it, both parts solved (CSMA/CD; who decides when a station sends), with the CSMA/CA slip named; opens channelization."
+  },
+  {
+   "slide": "channelization-split-the-channel-ahead-of",
+   "does": "Improve lightly. Three rooms picture, the three splits, the share owned in advance even when silent."
+  },
+  {
+   "slide": "fdma-every-station-gets-its-own-band",
+   "does": "Improve lightly. Band owned all the time, silent band wasted, guard bands with the k - 1 rule said once (needed by the take-home), advantages and limitations."
+  },
+  {
+   "slide": "tdma-every-station-gets-its-own-time-slot",
+   "does": "Improve lightly. Frames and slots with the figure's 20 ms and 5 ms worked, bits per frame = rate x slot time, synchronization and waiting."
+  },
+  {
+   "slide": "check-fdma-and-tdma-1323",
+   "does": "Check: an idle TDMA slot is wasted, not reassigned."
+  },
+  {
+   "slide": "cdma-everyone-talks-at-once-in-different",
+   "does": "Improve lightly. Whole band, same time, different codes; the one-room picture; channel = sum of d x c; promises the next three slides."
+  },
+  {
+   "slide": "chip-sequences-and-the-rules-that-make-cdma",
+   "does": "Improve after QA. Codes of N chips serve at most N stations (fixes the N stations = N chips contradiction with W8 for 7 stations); inner product before the property table; why the two key properties hold."
+  },
+  {
+   "slide": "data-as-numbers-and-walsh-tables-for-the",
+   "does": "Improve lightly. Data mapping, Walsh doubling stepped W1 to W8, N a power of 2."
+  },
+  {
+   "slide": "check-walsh-table-size-2e33",
+   "does": "Check: five stations need W8 (moved next to the Walsh slide)."
+  },
+  {
+   "slide": "encode-by-adding-decode-with-an-inner",
+   "does": "Improve after QA. Encoding and decoding, why-box, the textbook example stepped; the misprint note now follows the example, with the non-orthogonal case worked once (-6 / 4 = -1.5), absorbing the retired mixer slide; chip rate defined."
+  },
+  {
+   "slide": "check-cdma-decoding-292c",
+   "does": "Check: an inner product of 0 means silent, not bit 0."
+  },
+  {
+   "slide": "your-turn-decode-a-cdma-channel",
+   "does": "Rework into class activity E2 where the professor places it, solved in two tables (encoding chip by chip, decoding stations 2 and 3); the type-in fields are the Practice item CA3-E2."
+  },
+  {
+   "slide": "fdma-tdma-and-cdma-side-by-side",
+   "does": "Improve after QA. The professor's summary table; each limitation tied to its split, and CDMA's capacity, robustness and synchronization claims explained from the inner product."
+  },
+  {
+   "slide": "one-channel-three-ways-to-split-it",
+   "does": "Rework into the solved take-home activity: all four parts worked as formula rows, the worked-solution figure moved here from the comparison slide, two slips named; answer fields stay in Practice (CA3-TH1)."
+  },
+  {
+   "slide": "module-5-in-one-picture",
+   "does": "Improve lightly. Retells the chain from problem to both families and their prices; links to Ethernet in Chapter 4."
+  }
+ ],
+ "slideInfo": {
+  "m5-journey": {"teaches": [], "extraWhy": "journey overview"},
+  "controlled-access-and-channelization-taking": {
+   "teaches": [],
+   "uses": [
+    "random-access"
+   ]
+  },
+  "controlled-access-nobody-talks-without": {
+   "teaches": [
+    "controlled-access"
+   ]
+  },
+  "reservation-book-your-slot-before-you-send": {
+   "teaches": [
+    "reservation"
+   ],
+   "uses": [
+    "controlled-access"
+   ]
+  },
+  "what-reservation-buys-you-and-what-it-costs": {
+   "teaches": [
+    "reservation-cost"
+   ],
+   "uses": [
+    "reservation"
+   ]
+  },
+  "polling-the-primary-runs-the-meeting": {
+   "teaches": [
+    "polling"
+   ],
+   "uses": [
+    "controlled-access"
+   ]
+  },
+  "counting-the-cost-of-polling": {
+   "teaches": [
+    "polling-cost"
+   ],
+   "uses": [
+    "polling"
+   ]
+  },
+  "check-reservation-and-polling-d8fd": {
+   "uses": [
+    "reservation"
+   ]
+  },
+  "check-polling-7a2c": {
+   "uses": [
+    "polling"
+   ]
+  },
+  "token-passing-hold-the-stick-then-talk": {
+   "teaches": [
+    "token-passing"
+   ],
+   "uses": [
+    "controlled-access"
+   ]
+  },
+  "four-ways-to-wire-a-logical-ring": {
+   "teaches": [
+    "logical-ring"
+   ],
+   "uses": [
+    "token-passing"
+   ]
+  },
+  "reservation-polling-and-token-passing-side": {
+   "teaches": [
+    "controlled-compare"
+   ],
+   "uses": [
+    "reservation-cost",
+    "polling-cost",
+    "logical-ring"
+   ]
+  },
+  "why-collisions-belong-to-random-access-only": {
+   "teaches": [
+    "collision-cause"
+   ],
+   "uses": [
+    "controlled-access",
+    "random-access"
+   ]
+  },
+  "channelization-split-the-channel-ahead-of": {
+   "teaches": [
+    "channelization"
+   ]
+  },
+  "fdma-every-station-gets-its-own-band": {
+   "teaches": [
+    "fdma"
+   ],
+   "uses": [
+    "channelization"
+   ]
+  },
+  "tdma-every-station-gets-its-own-time-slot": {
+   "teaches": [
+    "tdma"
+   ],
+   "uses": [
+    "channelization"
+   ]
+  },
+  "check-fdma-and-tdma-1323": {
+   "uses": [
+    "tdma"
+   ]
+  },
+  "cdma-everyone-talks-at-once-in-different": {
+   "teaches": [
+    "cdma"
+   ],
+   "uses": [
+    "channelization"
+   ]
+  },
+  "chip-sequences-and-the-rules-that-make-cdma": {
+   "teaches": [
+    "chip-sequence"
+   ],
+   "uses": [
+    "cdma"
+   ]
+  },
+  "data-as-numbers-and-walsh-tables-for-the": {
+   "teaches": [
+    "cdma-data",
+    "walsh-table"
+   ],
+   "uses": [
+    "chip-sequence"
+   ]
+  },
+  "check-walsh-table-size-2e33": {
+   "uses": [
+    "walsh-table"
+   ]
+  },
+  "encode-by-adding-decode-with-an-inner": {
+   "teaches": [
+    "cdma-encode-decode"
+   ],
+   "uses": [
+    "cdma-data",
+    "walsh-table"
+   ]
+  },
+  "check-cdma-decoding-292c": {
+   "uses": [
+    "cdma-encode-decode"
+   ]
+  },
+  "your-turn-decode-a-cdma-channel": {
+   "uses": [
+    "cdma-encode-decode"
+   ]
+  },
+  "fdma-tdma-and-cdma-side-by-side": {
+   "teaches": [
+    "channelization-compare"
+   ],
+   "uses": [
+    "fdma",
+    "tdma",
+    "cdma-encode-decode"
+   ]
+  },
+  "one-channel-three-ways-to-split-it": {
+   "uses": [
+    "fdma",
+    "tdma",
+    "cdma-encode-decode"
+   ]
+  },
+  "module-5-in-one-picture": {
+   "uses": [
+    "controlled-compare",
+    "channelization-compare"
+   ]
+  }
+ },
+ "assessment": [
+  {
+   "item": "CA:E1",
+   "needs": [
+    "collision-cause",
+    "controlled-access"
+   ],
+   "taughtOn": [
+    "why-collisions-belong-to-random-access-only",
+    "controlled-access-nobody-talks-without"
+   ]
+  },
+  {
+   "item": "CA:E2",
+   "needs": [
+    "cdma-data",
+    "cdma-encode-decode"
+   ],
+   "taughtOn": [
+    "encode-by-adding-decode-with-an-inner",
+    "your-turn-decode-a-cdma-channel"
+   ]
+  },
+  {
+   "item": "CA:Take-home",
+   "needs": [
+    "fdma",
+    "tdma",
+    "cdma-encode-decode"
+   ],
+   "taughtOn": [
+    "fdma-every-station-gets-its-own-band",
+    "tdma-every-station-gets-its-own-time-slot",
+    "encode-by-adding-decode-with-an-inner",
+    "one-channel-three-ways-to-split-it"
+   ]
+  },
+  {
+   "item": "QB:Q3-19",
+   "needs": [
+    "collision-cause"
+   ],
+   "taughtOn": [
+    "why-collisions-belong-to-random-access-only"
+   ]
+  },
+  {
+   "item": "QB:Q3-25",
+   "needs": [
+    "collision-cause",
+    "channelization"
+   ],
+   "taughtOn": [
+    "why-collisions-belong-to-random-access-only",
+    "channelization-split-the-channel-ahead-of"
+   ]
+  },
+  {
+   "item": "QB:CA3-E2",
+   "needs": [
+    "cdma-encode-decode"
+   ],
+   "taughtOn": [
+    "your-turn-decode-a-cdma-channel"
+   ]
+  },
+  {
+   "item": "QB:CA3-TH1",
+   "needs": [
+    "fdma",
+    "tdma",
+    "cdma-encode-decode"
+   ],
+   "taughtOn": [
+    "one-channel-three-ways-to-split-it"
+   ]
+  },
+  {
+   "item": "EX:read-reservation-frame",
+   "needs": [
+    "reservation"
+   ],
+   "taughtOn": [
+    "reservation-book-your-slot-before-you-send"
+   ]
+  },
+  {
+   "item": "EX:poll-or-select-sequence",
+   "needs": [
+    "polling",
+    "polling-cost"
+   ],
+   "taughtOn": [
+    "polling-the-primary-runs-the-meeting",
+    "counting-the-cost-of-polling"
+   ]
+  },
+  {
+   "item": "EX:logical-ring-failure",
+   "needs": [
+    "logical-ring"
+   ],
+   "taughtOn": [
+    "four-ways-to-wire-a-logical-ring"
+   ]
+  },
+  {
+   "item": "EX:controlled-weak-point",
+   "needs": [
+    "controlled-compare"
+   ],
+   "taughtOn": [
+    "reservation-polling-and-token-passing-side"
+   ]
+  },
+  {
+   "item": "EX:walsh-w8-row",
+   "needs": [
+    "walsh-table"
+   ],
+   "taughtOn": [
+    "data-as-numbers-and-walsh-tables-for-the"
+   ]
+  },
+  {
+   "item": "EX:orthogonality",
+   "needs": [
+    "chip-sequence"
+   ],
+   "taughtOn": [
+    "chip-sequences-and-the-rules-that-make-cdma"
+   ]
+  }
+ ],
+ "retired": {
+  "note": "Slide ids of Module 5 retired by the v2 rewrite (kept in ids.lock.json as retired; saved progress on them stays in storage and is not shown). Drills are listed for Practice in design/teaching/pending/m5-practice.md; their widgets stay defined in ch3/parts/m5.js.",
+  "cut": {
+   "check-which-family-e017": "class activity E1 part a, which is book Q3-19 in Practice; now solved on why-collisions-belong-to-random-access-only",
+   "check-simultaneous-senders-a780": "the same idea as take-home part (d), solved on its slide, and book Q3-25 in Practice",
+   "practice-read-and-write-reservation-frames": "random drill; drills belong in Practice",
+   "cdma-drill": "random drill; drills belong in Practice",
+   "walsh-table-drill": "random drill; drills belong in Practice",
+   "channelization-numbers-drill": "random drill; drills belong in Practice",
+   "practice-which-family-is-it": "random drill; drills belong in Practice",
+   "same-five-stations-four-rules-for-who-talks": "QA delete test: its counts repeated the comparison slide on a different number of stations; the random-access comparison and the load point are now in the worked example of reservation-polling-and-token-passing-side, on the same four stations",
+   "the-cdma-mixer": "QA delete test: the misprint was explained twice; the non-orthogonal case (-6 / 4 = -1.5) is now one why-box on encode-by-adding-decode-with-an-inner"
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "ch4:Q4-4",
+ "num": "Q4-4",
+ "section": "s5",
+ "key": false,
+ "keyNote": "",
+ "book": "What are the common Gigabit Ethernet implementations?",
+ "explanation": "**S**X is **s**hort-wave fiber (550 m) and **L**X is **l**ong-wave fiber (5000 m). **C**X is **c**opper STP (25 m). **T**4 is **t**wisted-pair UTP using all 4 pairs (100 m). The letters give it away.",
+ "note": "",
+ "src": "Book (Forouzan 6e), Ch. 4, Q4-4",
+ "prompt": "The four common **Gigabit Ethernet** implementations are 1000Base-SX, -LX, -CX and -T4. Match each one to its medium.",
+ "kind": "match",
+ "parts": [
+  {
+   "label": "1000Base-SX",
+   "answer": "Fiber, short wave"
+  },
+  {
+   "label": "1000Base-LX",
+   "answer": "Fiber, long wave"
+  },
+  {
+   "label": "1000Base-CX",
+   "answer": "STP copper"
+  },
+  {
+   "label": "1000Base-T4",
+   "answer": "UTP, 4 pairs"
+  }
+ ],
+ "choices": [
+  "Fiber, short wave",
+  "Fiber, long wave",
+  "STP copper",
+  "UTP, 4 pairs"
+ ]
+}

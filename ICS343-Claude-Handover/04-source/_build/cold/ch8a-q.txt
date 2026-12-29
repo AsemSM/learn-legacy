@@ -1,0 +1,546 @@
+### B8-1-1-1 [fill]
+Match the media type to the descriptive phrase.
+part 0: Reading one gigabyte takes about one second. options 0=Main memory; 1=Magnetic disk; 2=Flash memory
+part 1: Used to store petabytes (millions of gigabytes) of user data in the cloud. options 0=Main memory; 1=Magnetic disk; 2=Flash memory
+part 2: Upgrading from 16 to 32 gigabytes costs an extra $400 for an Apple laptop computer. options 0=Main memory; 1=Magnetic disk; 2=Flash memory
+
+### B8-1-3-1 [mcq]
+Approximately how many sectors are required to store one megabyte of data?
+0) Always 8,000
+1) Always 2,000
+2) Either 250 or 2,000
+
+### B8-1-3-2 [mcq]
+The database administrator specifies an eight-kilobyte block size. Flash memory page size is two kilobytes. A user runs a query that reads two pages of flash memory. How many blocks are transferred to main memory?
+0) One-half
+1) One
+2) Four
+
+### B8-1-6-1 [mcq]
+A database uses 16-kilobyte blocks. A table contains 18,200 rows of 100 bytes each. Ignoring space used by the system for overhead, how many bytes are unused on each block? Assume one kilobyte = 1,024 bytes.
+0) None
+1) 84
+2) 384
+
+### B8-1-6-2 [mcq]
+4-megabyte photographs are usually stored ____.
+0) in the same blocks as other columns of the table
+1) separate from other columns, managed by the file system
+2) separate from other columns, managed either within the database or by the file system
+
+### B8-1-8-1 [mcq]
+FIGURE {"sys":"db-store","kind":"layout","ask":true}
+The animation shows the table Person with the columns Name (20 bytes), PostalCode (5 bytes) and Income (8 bytes). A block has 4 kilobytes, which is 4,096 bytes here. Assume the database contains 1,000,000 people.
+Assume column-oriented storage. How many blocks are required to compute average income by postal code for all people?
+0) 1954 blocks
+1) 3176 blocks
+2) The number of blocks depends on row size.
+
+### B8-1-8-2 [mcq]
+FIGURE {"sys":"db-store","kind":"layout","ask":true}
+The animation shows the table Person with the columns Name (20 bytes), PostalCode (5 bytes) and Income (8 bytes). A block has 4 kilobytes, which is 4,096 bytes here. Assume the database contains 1,000,000 people.
+Assume row-oriented storage. Each row contains Name, Income, and PostalCode only. How many blocks are required to compute average income by postal code for all people?
+0) 3176 blocks
+1) 4033 blocks
+2) 8065 blocks
+
+### B8-1-8-3 [mcq]
+The term 'column-oriented' ____.
+0) always means a technique for organizing data on storage media
+1) always means queries that specify multiple columns in the SELECT clause
+2) means either a technique for organizing data on storage media or a type of NoSQL database
+
+### B8-2-2-1 [fill]
+FIGURE {"sys":"db-kit","kind":"rows","tables":[{"name":"Flight","cols":["Space","Content","Linked to"],"rows":[["1","free space A","free space B"],["2","14 Lufthansa",""],["3","free space B","free space C"],["4","1107 Air China",""],["5","894 American Airlines",""],["6","552 Aer Lingus",""],["7","4991 Air India",""],["8","free space C",""]]}]}
+Refer to the heap table above. Four new rows are inserted into the table. Match the free space to the insert.
+In the book's figure the block looks like this. The free space pointer points to A, A is linked to B, and B is linked to C.
+part 0: First insert options 0=Free space C; 1=Free space B; 2=Free space A; 3=New block
+part 1: Second insert options 0=Free space C; 1=Free space B; 2=Free space A; 3=New block
+part 2: Third insert options 0=Free space C; 1=Free space B; 2=Free space A; 3=New block
+part 3: Fourth insert options 0=Free space C; 1=Free space B; 2=Free space A; 3=New block
+
+### B8-2-4-1 [mcq]
+Assume 100 rows fit in each block of a sorted table. If a block is full and an insert causes the block to split, roughly what percentage of the new and old blocks is empty?
+0) 33%
+1) 50%
+2) 90%
+
+### B8-2-4-2 [mcq]
+A database designer creates a new Employee table with primary key 'EmployeeNumber', loads 1 million rows into the table, then runs many queries that join other tables on the EmployeeNumber column. What is the best structure for Employee?
+0) Sorted table
+1) Heap table
+2) Heap table initially, then restructure to sorted table after bulk load is complete
+
+### B8-2-4-3 [tf]
+Sorted table.
+statement 0: Sorted tables are always sorted on a single column.
+
+### B8-2-6-1 [mcq]
+Assume blocks are 8 kilobytes, rows are 200 bytes, and the hash function is modulo 13.
+If each bucket initially has one block, how many rows fit into a single bucket?
+0) 13
+1) 40
+2) 520
+
+### B8-2-6-2 [mcq]
+Assume blocks are 8 kilobytes, rows are 200 bytes, and the hash function is modulo 13.
+In a best-case scenario, what is the maximum number of row inserts before some bucket overflows?
+0) 40
+1) 520
+2) Unlimited
+
+### B8-2-6-3 [mcq]
+Assume blocks are 8 kilobytes, rows are 200 bytes, and the hash function is modulo 13.
+1,000,000 rows are inserted. In a worst-case scenario, what is the maximum number of blocks chained together in a single bucket?
+0) 25,000
+1) 100
+2) 40
+
+### B8-2-6-4 [mcq]
+Assume blocks are 8 kilobytes, rows are 200 bytes, and the hash function is modulo 13.
+What happens when a new row is inserted into a full bucket?
+0) The full bucket splits in two, and half of the rows are moved to the new bucket.
+1) A new block is linked to the initial block, and half the rows are moved from the initial block to the new block.
+2) A new block is linked to the initial block, and the new row is stored in the new block.
+
+### B8-2-C1 [fill]
+FIGURE {"sys":"db-store","kind":"heap","ask":true,"table":{"name":"Person","cols":["ID","FirstName","State"],"rows":[["1266","Maite","OH"],["472","Yulia","NM"],["854","Leroy","CO"],["1337","Ming","MA"],["377","Ximena","MI"],["1514","Yuna","KS"]],"cap":8},"holes":[]}
+Refer to the heap table below. Free space A can accommodate two rows. It stands at the end of the table, below row 1514.
+part 0: Where does the free space pointer point to? options 0=Row 1266; 1=Free space A; 2=Row 1514
+part 1: Row 472 is deleted and becomes free space B. What does the free space linked list look like? options 0=pointer → A → B; 1=pointer → B; 2=pointer → B → A; 3=pointer → A
+
+### B8-2-8-1 [tf]
+Table clusters.
+statement 0: The cluster key is normally the primary key of both tables in a cluster.
+
+### B8-2-8-2 [tf]
+Table clusters.
+statement 0: Table clusters are the most commonly used physical structure for tables.
+
+### B8-2-8-3 [tf]
+Table clusters.
+statement 0: Cluster keys in a table cluster are similar to sort columns in a sorted table.
+
+### B8-2-8-4 [tf]
+Table clusters.
+statement 0: Table clusters always contain exactly two tables.
+
+### B8-3-2-1 [mcq]
+FIGURE {"sys":"db-store","kind":"index","ask":true,"table":{"name":"Flight","cols":["FlightNumber","Airline","Departure","Airport","Aircraft"],"rows":[["140","Aer Lingus","10:30","DUB","Boeing 737"],["552","Lufthansa","18:00","FRA","MD 111"],["666","United Airlines","6:00","ATL","Airbus 321"],["698","Air India","3:15","DXB","Boeing 747"],["702","American Airlines","5:05","ORD","Airbus 323"],["799","Air China","3:20","DME","Boeing 777"],["803","British Airways","13:50","PHL","Airbus 323"],["971","Air India","19:35","LAX","Boeing 747"],["1001","Southwest Airlines","5:05","SJC","Airbus 323"],["1107","Air China","3:20","HKG","Boeing 787"],["1154","American Airlines","13:50","ORD","MD 111"],["1222","Delta Airlines","8:25","SEA","Boeing 747"]],"cap":4},"on":"Airport","views":["dense"],"per":12}
+Refer to the index and table in the animation above.
+Which index entry refers to Air China flight 1107?
+0) The first entry
+1) The sixth entry
+2) The eleventh entry
+
+### B8-3-2-2 [mcq]
+FIGURE {"sys":"db-store","kind":"index","ask":true,"table":{"name":"Flight","cols":["FlightNumber","Airline","Departure","Airport","Aircraft"],"rows":[["140","Aer Lingus","10:30","DUB","Boeing 737"],["552","Lufthansa","18:00","FRA","MD 111"],["666","United Airlines","6:00","ATL","Airbus 321"],["698","Air India","3:15","DXB","Boeing 747"],["702","American Airlines","5:05","ORD","Airbus 323"],["799","Air China","3:20","DME","Boeing 777"],["803","British Airways","13:50","PHL","Airbus 323"],["971","Air India","19:35","LAX","Boeing 747"],["1001","Southwest Airlines","5:05","SJC","Airbus 323"],["1107","Air China","3:20","HKG","Boeing 787"],["1154","American Airlines","13:50","ORD","MD 111"],["1222","Delta Airlines","8:25","SEA","Boeing 747"]],"cap":4},"on":"Airport","views":["dense"],"per":12}
+Refer to the index and table in the animation above.
+Lufthansa flight 44, departing from Munich, is inserted into the table. The code for Munich is MUC. Where does the new index entry go?
+0) At the end of the index.
+1) At the first available free space in the index.
+2) Between the LAX and ORD index entries.
+
+### B8-3-2-3 [mcq]
+An index entry requires 12 bytes. Pointers to table blocks require 8 bytes. Index blocks are 4 kilobytes. Approximately how many rows can be referenced in one index block?
+0) 200
+1) 400
+2) Unlimited
+
+### B8-3-2-4 [mcq]
+An index on a non-unique column can either:
+A) store multiple pointers after one value, or
+B) store duplicate values with one pointer each.
+What is the advantage of strategy A?
+0) Index is more compact.
+1) Index has variable length entries.
+
+### B8-3-4-1 [mcq]
+Refer to the following scenario:
+A table occupies 2,000 blocks.
+FlightNumber is the primary key.
+An index on FlightNumber occupies 200 blocks.
+The WHERE clause of a SELECT specifies "FlightNumber = 3988".
+The query is executed with an index scan.
+What is the maximum number of blocks necessary to process the SELECT?
+0) 2
+1) 201
+2) 2,000
+
+### B8-3-4-2 [mcq]
+Refer to the following scenario:
+A table occupies 2,000 blocks.
+FlightNumber is the primary key.
+An index on FlightNumber occupies 200 blocks.
+The WHERE clause of a SELECT specifies "FlightNumber = 3988".
+The query is executed with an index scan.
+What is the minimum number of blocks necessary to process the SELECT?
+0) 1
+1) 2
+2) 201
+
+### B8-3-4-3 [mcq]
+Refer to the following scenario:
+A table occupies 2,000 blocks.
+FlightNumber is the primary key.
+An index on FlightNumber occupies 200 blocks.
+The WHERE clause of a SELECT specifies "FlightNumber = 3988".
+The query is executed with an index scan.
+Assume the table has no index. What is the maximum number of blocks necessary to process the SELECT?
+0) 1
+1) 201
+2) 2,000
+
+### B8-3-6-1 [mcq]
+Refer to the following scenario:
+A table has 100 million rows.
+Each row is 400 bytes.
+Each block is 8 kilobytes.
+Each index entry is 20 bytes.
+Magnetic disk transfer rate is 0.1 gigabytes per second.
+Here a kilobyte is 1,000 bytes and a gigabyte is 1 billion bytes, as in the calculations of section 8.3.
+Assuming no free space, a table scan requires approximately how many seconds?
+0) 0.4
+1) 40
+2) 400
+
+### B8-3-6-2 [mcq]
+Refer to the following scenario:
+A table has 100 million rows.
+Each row is 400 bytes.
+Each block is 8 kilobytes.
+Each index entry is 20 bytes.
+Magnetic disk transfer rate is 0.1 gigabytes per second.
+Here a kilobyte is 1,000 bytes and a gigabyte is 1 billion bytes, as in the calculations of section 8.3.
+Assuming the index is sorted, a binary search for one row reads approximately how many blocks?
+0) log2 250,000
+1) log2 5,000,000
+2) log10 250,000
+
+### B8-3-8-1 [fill]
+Match the term with the term's description.
+part 0: Index with one entry for each table row. options 0=Sparse index; 1=Secondary index; 2=Primary index; 3=Dense index
+part 1: Index with one entry for each table block. options 0=Sparse index; 1=Secondary index; 2=Primary index; 3=Dense index
+part 2: An index on the table sort column. options 0=Sparse index; 1=Secondary index; 2=Primary index; 3=Dense index
+part 3: An index that is not on the table sort column. options 0=Sparse index; 1=Secondary index; 2=Primary index; 3=Dense index
+
+### B8-3-10-1 [tf]
+Inserts, updates, and deletes.
+statement 0: Adding indexes to a table always slows down inserts.
+
+### B8-3-10-2 [tf]
+Inserts, updates, and deletes.
+statement 0: Inserts to a heap table are always faster when the table has no secondary indexes.
+
+### B8-3-10-3 [tf]
+Inserts, updates, and deletes.
+statement 0: Most large tables have a primary index.
+
+### B8-3-10-4 [tf]
+Inserts, updates, and deletes.
+statement 0: A table update may cause an index block split.
+
+### B8-3-C1 [mcq]
+FIGURE {"sys":"db-store","kind":"index","ask":true,"table":{"name":"Flight","cols":["FlightNumber","Airline","Departure","Airport","Aircraft"],"rows":[["140","Aer Lingus","10:30","DUB","Boeing 737"],["552","Lufthansa","18:00","FRA","MD 111"],["666","United Airlines","6:00","ATL","Airbus 321"],["698","Air India","3:15","DXB","Boeing 747"],["702","American Airlines","5:05","ORD","Airbus 323"],["799","Air China","3:20","DME","Boeing 777"],["803","British Airways","13:50","PHL","Airbus 323"],["971","Air India","19:35","LAX","Boeing 747"],["1001","Southwest Airlines","5:05","SJC","Airbus 323"],["1107","Air China","3:20","HKG","Boeing 787"],["1154","American Airlines","13:50","ORD","MD 111"],["1222","Delta Airlines","8:25","SEA","Boeing 747"]],"cap":4},"on":"Airport","views":["dense"],"per":12,"letters":true}
+Select the index entry that refers to the row for American Airlines flight 1154.
+0) (a)
+1) (b)
+2) (c)
+3) (d)
+4) (e)
+5) (f)
+6) (g)
+7) (h)
+8) (i)
+9) (j)
+10) (k)
+11) (l)
+
+### X8A-1 [mcq]
+A magnetic disk has an access time of 10,000 microseconds and a transfer rate of 0.1 gigabytes per second. The database reads one block of 4,000 bytes (1 gigabyte = 1 billion bytes). Which change shortens this read the most?
+0) The transfer rate rises to 0.2 gigabytes per second
+1) The block size falls to 2,000 bytes
+2) The access time falls to 9,900 microseconds
+3) The rate rises to 0.2 and the block falls to 2,000 bytes
+
+### X8A-2 [mcq]
+Disk: access time 10,000 microseconds, transfer rate 0.1 gigabytes per second. Flash: access time 100 microseconds, transfer rate 1 gigabyte per second. About how many times faster is flash for reading one block of 8,000 bytes, and for reading one file of 2 gigabytes in a single run? (1 gigabyte = 1 billion bytes.)
+0) 93 times for the block and 10 times for the file
+1) 10 times for the block and 93 times for the file
+2) 10 times for the block and 10 times for the file
+3) 100 times for the block and 100 times for the file
+
+### X8A-3 [mcq]
+A database uses blocks of 16 kilobytes. It is moved from a disk with sectors of 4 kilobytes to a flash drive with pages of 2 kilobytes. What changes for the database system?
+0) It must use blocks of 2 kilobytes, because a block cannot be larger than a page.
+1) It sends the same blocks, and the controller now cuts each one into 8 pages.
+2) It sends eight small blocks instead of one, so that each block fills one page.
+3) It sends the same blocks, and each one fills 4 pages as it filled 4 sectors.
+
+### X8A-4 [mcq]
+Blocks have 8 kilobytes and flash pages have 4 kilobytes (1 kilobyte = 1,024 bytes). A query needs three rows of 100 bytes. Two of them stand in block 5 and one stands in block 9. How many bytes are transferred to main memory?
+0) 300
+1) 8,192
+2) 24,576
+3) 16,384
+
+### X8A-5 [mcq]
+A company has two tables. Booking is used by queries that touch a few rows each, and Report is read almost completely every night. The administrator wants blocks of 4 kilobytes for Booking and of 64 kilobytes for Report. How is that possible?
+0) Give each table its own block size when the table is created
+1) Keep the two tables in two different databases
+2) Put Booking on flash memory and Report on a magnetic disk
+3) Set 4 kilobytes and let the controller join 16 blocks for Report
+
+### X8A-6 [mcq]
+A table has 10,000 rows of 150 bytes. Blocks have 8 kilobytes (1 kilobyte = 1,024 bytes), a row never crosses into another block, and nothing else uses space. How many blocks does the table need?
+0) 184
+1) 185
+2) 186
+3) 189
+
+### X8A-7 [mcq]
+Blocks have 4 kilobytes (1 kilobyte = 1,024 bytes), and a row never crosses into another block. A table has 6,000 rows of 1,365 bytes and uses 2,000 blocks. Then a new column makes every row 1 byte longer. How many blocks does the table use now?
+0) 3,000
+1) 2,000
+2) 2,002
+3) 6,000
+
+### X8A-8 [mcq]
+Each row of Book had 2,500 bytes, of which 2,420 were the column Description, in blocks of 4,096 bytes. Now Description is stored in a separate area and the row keeps a link of 20 bytes. Assume that the block of a wanted row is always known. Which query reads more blocks than before?
+0) The titles of all books
+1) The average price of all books
+2) The title and description of one book
+3) The title and price of one book
+
+### X8A-9 [mcq]
+FIGURE {"sys":"db-store","kind":"layout","ask":true,"cols":[{"name":"SaleID","bytes":8},{"name":"ShopCode","bytes":4},{"name":"Amount","bytes":8},{"name":"SaleNote","bytes":60}],"count":1000000,"blockBytes":4096,"queries":[{"label":"Total amount of each shop","cols":["ShopCode","Amount"]}]}
+Sale has 1,000,000 rows, and a block has 4,096 bytes. Values and rows never cross into another block. How many blocks does this query read in column-oriented and in row-oriented storage?
+SELECT ShopCode, SUM(Amount)
+FROM Sale
+GROUP BY ShopCode;
+0) 1,954 by column and 19,608 by row
+1) 2,931 by column and 19,608 by row
+2) 2,931 by column and 2,933 by row
+3) 19,591 by column and 19,608 by row
+
+### X8A-10 [mcq]
+A table has 5 columns. A yearly report reads 10,000 blocks in row-oriented storage and 2,000 blocks in column-oriented storage. Reading one single row takes 1 block in row-oriented and 5 blocks in column-oriented storage. For how many single-row reads per report do both kinds of storage read the same number of blocks?
+0) 8,000
+1) 1,600
+2) 2,500
+3) 2,000
+
+### X8A-11 [mcq]
+FIGURE {"sys":"db-store","kind":"layout","ask":true}
+Person has 1,000,000 rows, and a block has 4,096 bytes. A query reads all three columns of all rows. How many blocks does it read in each kind of storage, without compression?
+0) 3,176 by column and 8,065 by row
+1) 8,078 by column and 8,065 by row
+2) 8,078 by column and 24,195 by row
+3) 24,195 by column and 8,065 by row
+
+### X8A-12 [mcq]
+FIGURE {"sys":"db-store","kind":"heap","ask":true,"table":{"name":"Guest","cols":["Space","GuestName"],"rows":[["1","Huda"],["2","Omar"],["3","Lina"],["4","Sami"],["5","Noor"],["6","Badr"]],"cap":8},"holes":[]}
+A heap table has six rows in spaces 1 to 6, and the free space behind them is the end of the table. The rows in space 3, then in space 6, then in space 2 are deleted. After that two rows are inserted. What does the free space list look like now?
+0) Space 3, then the end of the table
+1) Space 6, then the end of the table
+2) Space 2, then the end of the table
+3) Only the end of the table
+
+### X8A-13 [mcq]
+FIGURE {"sys":"db-store","kind":"heap","ask":true,"table":{"name":"Guest","cols":["Space","GuestName"],"rows":[["1","Ali"],["2","Bana"],["3","Cem"],["4","Dana"],["5","Esra"]],"cap":8},"holes":[]}
+The heap table below is full except for the free space at its end. These steps follow one after another: delete Dana, insert Pia, delete Ali, delete Esra, insert Qays, insert Rana. Then the table is read from the first space to the last. In which order do the names appear?
+0) Bana, Cem, Pia, Qays, Rana
+1) Qays, Bana, Cem, Pia, Rana
+2) Rana, Bana, Cem, Pia, Qays
+3) Rana, Bana, Cem, Qays, Pia
+
+### X8A-14 [mcq]
+FIGURE {"sys":"db-kit","kind":"rows","tables":[{"name":"Seat","cols":["Position","SeatNumber","Next"],"pk":[],"rows":[["1","10","2"],["2","20","5"],["3","30","4"],["4","40","none"],["5","25","3"]]}]}
+A sorted table keeps its order with links. The figure shows one block, where "Next" is the position of the next row in sort order. A row with SeatNumber 27 is now stored at position 6. Which addresses are written?
+0) Position 2 gets 6, and position 6 gets 3
+1) Position 5 gets 6, and position 6 gets 3
+2) Position 4 gets 6, and position 6 gets none
+3) Position 5 gets 6, and position 6 gets 4
+
+### X8A-15 [mcq]
+FIGURE {"sys":"db-store","kind":"split","ask":true,"values":[12,15,21,30,34,40],"insert":33,"cap":6,"noun":"table block"}
+A block of a sorted table holds at most 6 rows, and this one is full. Rows with the values 33, 31, 32 and 35 are inserted, one after another. A full block splits in two, with half of its rows in each part, before the new row goes in. How many rows are in each block at the end?
+0) 6 and 4 rows
+1) 3, 3 and 4 rows
+2) 3 and 7 rows
+3) 5 and 5 rows
+
+### X8A-16 [mcq]
+A table is sorted on TicketNumber and has the numbers 1 to 50,000 without gaps. Each block is full with 100 rows. The block with the first wanted row is already known. How many table blocks does this query read?
+SELECT * FROM Ticket
+WHERE TicketNumber >= 4951
+AND TicketNumber
+0) 200
+1) 2
+2) 500
+3) 3
+
+### X8A-17 [mcq]
+FIGURE {"sys":"db-kit","kind":"rows","tables":[{"name":"Person","cols":["PersonID","CityName","LastName"],"pk":["PersonID"],"rows":[["7","Jeddah","Amin"],["2","Jeddah","Zaki"],["9","Riyadh","Badr"],["4","Riyadh","Zaki"],["1","Taif","Amin"],["5","Taif","Omar"]]}]}
+Person is sorted on the two columns (CityName, LastName). For which query do the wanted rows already stand side by side in the table, in the order the query needs?
+0) WHERE CityName = 'Taif'
+1) WHERE LastName = 'Zaki'
+2) ORDER BY LastName
+3) ORDER BY PersonID
+
+### X8A-18 [mcq]
+FIGURE {"sys":"db-store","kind":"hash","ask":true,"table":{"name":"Seat","cols":["SeatNumber","GuestName"],"rows":[["23","Huda"],["9","Omar"],["12","Lina"],["30","Sami"],["44","Noor"],["19","Badr"],["16","Reem"],["26","Fahd"]],"cap":2},"key":"SeatNumber","buckets":[7],"find":"16"}
+Seat is a hash table on SeatNumber with the function modulo 7. A block holds 2 rows. The eight rows were inserted in the order shown, from top to bottom. How many blocks are read to find SeatNumber 16?
+0) 5
+1) 1
+2) 4
+3) 3
+
+### X8A-19 [mcq]
+FIGURE {"sys":"db-store","kind":"hash","ask":true,"table":{"name":"Seat","cols":["SeatNumber","GuestName"],"rows":[["23","Huda"],["9","Omar"],["12","Lina"],["30","Sami"],["44","Noor"],["19","Badr"],["16","Reem"],["26","Fahd"]],"cap":2},"key":"SeatNumber","buckets":[7]}
+Seat is a hash table on SeatNumber with the function modulo 7. A block holds 2 rows, and each bucket has one block from the start. After the eight rows are inserted, how many blocks belong to the table?
+0) 7
+1) 5
+2) 4
+3) 10
+
+### X8A-20 [mcq]
+A hash table has 1,200,000 rows, evenly spread over 1,000 buckets, and 40 rows fit into a block. A dynamic hash function then raises the number of buckets to 10,000, and the rows are spread evenly again. How many blocks are read at most to find one row by its hash key, before and after?
+0) 30 and 3
+1) 1,200 and 120
+2) 1 and 1
+3) 30 and 30
+
+### X8A-21 [mcq]
+The hash keys of a table are 5, 10, 15 and so on up to 10,000, so there are 2,000 rows. A block holds 50 rows. Which hash function gives the shortest longest chain?
+0) modulo 20
+1) modulo 25
+2) modulo 11
+3) modulo 15
+
+### X8A-22 [mcq]
+Student is a hash table on StudentID with 900 blocks, and no bucket has more than one block. There is no index. StudentID and EmailAddress are both unique. How many blocks are read at most for each query?
+Query 1: SELECT * FROM Student WHERE StudentID = 4471;
+Query 2: SELECT * FROM Student WHERE EmailAddress = 'a@x.org';
+0) 1 and 1
+1) 1 and 900
+2) 900 and 900
+3) 900 and 1
+
+### X8A-23 [mcq]
+There are 100 departments with rows of 100 bytes, and each department has 50 employees with rows of 200 bytes. A block has 4,000 bytes, and rows never cross blocks. In a table cluster, each department row is followed by its employees. How many blocks contain department rows, with separate tables and with the cluster?
+0) 3 and 3
+1) 100 and 100
+2) 3 and 255
+3) 3 and 100
+
+### X8A-24 [mcq]
+Every night 2 million sensor readings are loaded into an empty table in one go. Then a program reads the whole table once, in any order, and empties it. No single reading is ever looked up. Which structure fits best?
+0) A heap table, because each row simply takes the next free space
+1) A hash table, because each row goes directly to its own bucket
+2) A sorted table, because reads are more frequent than inserts
+3) A table cluster, because rows that belong together are stored together
+
+### X8A-25 [mcq]
+FIGURE {"sys":"db-store","kind":"index","ask":true,"table":{"name":"Box","cols":["BoxNumber","Content"],"rows":[["10","pens"],["12","paper"],["14","tape"],["20","ink"],["23","clips"],["26","glue"],["30","cards"],["34","chalk"],["38","files"]],"cap":3},"on":"BoxNumber","views":["sparse"]}
+Box is sorted on BoxNumber and has a sparse index on it, with one entry for each block. A query asks for BoxNumber 28. Which table blocks are read?
+0) None, because the index has no entry 28
+1) Only the block that starts with 30, the next entry
+2) Only the block that starts with 20
+3) All three, because 28 is not in the index
+
+### X8A-26 [mcq]
+A sorted table has 6,400,000 rows. A table block holds 40 rows and an index block holds 400 entries, and all blocks are full. Now one row is added at the end. How many blocks do a dense index and a sparse index on the sort column need then?
+0) 16,001 and 400
+1) 16,001 and 401
+2) 160,001 and 4,001
+3) 16,000 and 400
+
+### X8A-27 [mcq]
+Flight is sorted on FlightCode. Index I is on FlightCode and has one entry for each row. Index J is on FareClass and also has one entry for each row. Which description is right?
+0) Both are primary, because each has an entry for every row
+1) Both are secondary, because a primary index is sparse
+2) I is primary and sparse, and J is secondary and dense
+3) I is primary, J is secondary, and both are dense
+
+### X8A-28 [mcq]
+Customer has 1,000,000 rows and 500 different cities. An index on CityName uses 12 bytes for a value and 8 bytes for a pointer, in blocks of 4,000 bytes. With one entry for each row it needs 5,000 blocks. How many does it need if each city is written once, followed by all its pointers? Assume that the blocks are filled completely.
+0) 3,000
+1) 5,000
+2) 2,002
+3) 3
+
+### X8A-29 [mcq]
+An index block holds 4 entries. A sorted dense index has the two full blocks (ATL, DUB, FRA, HKG) and (LAX, ORD, PHL, SEA). A row with the airport GVA is inserted into the table. What does the index look like afterwards?
+0) (ATL, DUB) (FRA, GVA, HKG) (LAX, ORD, PHL, SEA)
+1) (ATL, DUB, FRA, GVA) (HKG, LAX, ORD, PHL) (SEA)
+2) (ATL, DUB, FRA, HKG) (GVA) (LAX, ORD, PHL, SEA)
+3) (ATL, DUB, FRA, HKG) (LAX, ORD) (PHL, SEA, GVA)
+
+### X8A-30 [mcq]
+Order is sorted on OrderID. It has a sparse index on OrderID and a dense index on CustomerID. One row is deleted. It is not the first row of its block, and no table blocks are merged. In which index is an entry removed or marked as deleted?
+0) In both indexes
+1) Only in the index on CustomerID
+2) Only in the index on OrderID
+3) In neither index
+
+### X8A-31 [mcq]
+Product is a heap table with 3 indexes, on ProductCode, Price and CityName. It has a fourth column, Color, without an index. These four statements each touch one row: insert a row, change a price, delete a row, change a color. How many times is an index entry inserted or marked as deleted?
+0) 4
+1) 7
+2) 8
+3) 10
+
+### X8A-32 [mcq]
+A table has 10,000 blocks with 20 rows each, and a single-level index on CityName has 100 blocks. A query selects 10% of the rows by CityName, and these rows are spread evenly over the whole table. Each block is read once at most. How many blocks does an index scan with its table blocks read, and how many does a table scan read?
+0) 1,100 and 10,000
+1) 100 and 10,000
+2) 20,100 and 10,000
+3) 10,100 and 10,000
+
+### X8A-33 [mcq]
+A heap table has 40 million rows of 250 bytes. An index on CustomerID has entries of 10 bytes, and blocks have 4,000 bytes. The disk transfers 0.2 gigabytes per second (1 gigabyte = 1 billion bytes). How many seconds do a complete table scan and a complete index scan take, counting only the transfer?
+0) 50 and 2
+1) 50 and 5
+2) 25 and 1
+3) 50 and 0.125
+
+### X8A-34 [mcq]
+A sorted single-level index has 3,000 blocks. A binary search reads at most log2 3,000, rounded up, which is 12 blocks. The table grows until the index has eight times as many blocks. How many index blocks does the search read at most now?
+0) 96
+1) 15
+2) 13
+3) 20
+
+### X8A-35 [mcq]
+FIGURE {"sys":"db-store","kind":"binary","ask":true,"blocks":[[5,11,16],[20,26,30],[33,39,45],[47,52,58],[60,66,71],[78,83,88],[91,95,99],[104,110,117],[120,126,130],[133,139,147],[150,158,163]],"find":99}
+A sorted index has 11 blocks, numbered 0 to 10. A binary search always reads the middle block of the part that is left. When two blocks are in the middle, it takes the one with the lower number. Which blocks does it read to find the value 99?
+0) 5, then 8, then 6
+1) 5, then 6
+2) 5, then 8, then 7, then 6
+3) 5, then 7, then 6
+
+### X8A-36 [mcq]
+A table is sorted on TicketNumber and has 2,000,000 rows of 200 bytes. All blocks have 4,000 bytes, and an index entry has 10 bytes. TicketNumber has a sparse primary index, which is searched with a binary search. How many blocks are read at most to get one ticket, including the table block?
+0) 8
+1) 251
+2) 9
+3) 14
+
+### X8A-37 [mcq]
+Person is a heap table with 4,000 blocks. It has one index, on LastName, with 60 blocks. FirstName is not indexed and not unique. How many blocks are read for this query, which returns one row?
+SELECT LastName FROM Person
+WHERE FirstName = 'Omar';
+0) 7
+1) 61
+2) 4,060
+3) 4,000
+
+### X8A-38 [mcq]
+Flight has 500 blocks and is sorted on FlightNumber, which is unique. There is no index. Flight 803 is in block 120, counting from 1, and it is the only flight of the airline Omni. AirlineName is not unique. How many blocks does a table scan read for each query?
+Query 1: SELECT * FROM Flight WHERE FlightNumber = 803;
+Query 2: SELECT * FROM Flight WHERE AirlineName = 'Omni';
+0) 120 and 120
+1) 120 and 500
+2) 1 and 500
+3) 500 and 500

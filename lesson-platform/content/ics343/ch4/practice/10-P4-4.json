@@ -1,0 +1,20 @@
+{
+ "id": "ch4:P4-4",
+ "num": "P4-4",
+ "section": "s5",
+ "key": true,
+ "keyNote": "Same calculation as slide 15",
+ "book": "",
+ "explanation": "Propagation: 2500 m ÷ (2 × 10^8 m/s) = **12.5 μs**. Add the equipment delay: 12.5 + 10 = **22.5 μs**.",
+ "note": "",
+ "src": "Book (Forouzan 6e), Ch. 4, P4-4; see Ch4 slides (261-Ch04-LANs.pdf), slide 15, the same calculation",
+ "prompt": "A 10Base5 cable is **2500 m** long and the signal travels at **200,000,000 m/s**. How long does a bit take to get from one end of the network to the other, if the equipment adds a **10 μs** delay? Answer in μs.",
+ "kind": "numeric",
+ "parts": [
+  {
+   "label": "Answer (μs)",
+   "answer": 22.5,
+   "tol": 0.01
+  }
+ ]
+}

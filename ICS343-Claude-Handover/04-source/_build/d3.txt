@@ -1,0 +1,199 @@
+## ch9a start s0 73 | One hundred dollars disappear 
+Sam moves 100 dollars from account B to account C. The database takes 100 from B, and then the power fails. B has 900 dollars and C has received nothing, although no statement was wrong.
+Machines fail, and thousands of people use the same rows at once. So how does a database keep half-finished work from doing harm, and how does it give each user a result as if nobody else were there?
+KEY 
+## ch9a transaction s1 128 | Both steps or neither 
+A transaction is a sequence of database operations that is completed or rejected as a whole, like the two steps of a money transfer. One operation, such as a single UPDATE, is enough.
+It ends either with a commit, which saves its results, or with a rollback, which puts back all the old values. In the figure, B gets its 1,000 dollars back when the transfer fails after the first step.
+A rollback happens when a device fails, when two transactions get in each other’s way, or when the program itself notices a problem, such as a deleted account. The database then tries again if the problem may pass, like a weak network, and otherwise gives the transaction up. But a committed transaction can never be rolled back.
+KEY Commit saves everything, rollback restores the old values.
+## ch9a acid s1 153 | Four promises, and how to tell them apart 
+We expect four things of a transaction, known by their first letters as ACID. Here is what goes wrong when each one is missing.
+Atomic. A raise for all employees is stopped by a failure, and only half have it.
+Consistent. A complete transaction saves a row whose foreign key matches no primary key, so it breaks a rule. Some rules hold for every relational database, like this one, and some only for one business, such as “a transfer must not lose money”. A rule may be broken for a moment during the transaction, but not at the commit.
+Isolated. Two transactions run at the same time and give the same seat to two passengers. Each would have been fine alone.
+Durable. A transfer was committed, and then the disk failed and the result is lost.
+Atomic and durable both speak of failures. Before the commit it is atomic, after the commit durable.
+KEY Half done: atomic. Rule broken: consistent. Disturbed: isolated. Lost after commit: durable.
+## ch9a two-systems s1 112 | Two parts of the database keep the promises 
+Two parts of the database keep the ACID promises. The concurrency system (Chapter 9A) looks after transactions that run at the same time, so it is mainly responsible for isolated. The recovery system (Chapter 9B) looks after failures, so it is mainly responsible for atomic and durable. Both support consistent, together with other parts, such as the one that checks primary and foreign keys.
+The concurrency system also supports atomic, because a rollback stays simple if no other transaction saw the unfinished data. The recovery system also supports isolated, because it removes unfinished data. Only durable gets nothing from the concurrency system, because saving does not depend on who else is working.
+KEY Concurrency system: isolated. Recovery system: atomic and durable. Both: consistent.
+-- ch9a q-acid (no text)
+## ch9a dirty s2 90 | Reading something that never happened 
+T1 and T2 are transactions, and time runs downwards in the figure. T1 upgrades a passenger to first class. Before it commits, T2 reads the seat class and calculates a first class price. Then T1 rolls back, so the passenger sits in economy and pays for first.
+This is a dirty read: T2 read data that another transaction has changed and not yet committed. It is dirty even without a rollback, because T1 could change the seat a second time before it commits, and T2 would have the temporary value.
+KEY Dirty read: reading uncommitted data of another transaction.
+## ch9a nonrepeatable s2 86 | The same question, two answers 
+T2 reads a passenger’s seat class, economy, and calculates the price. Then T1 upgrades the seat. T2 reads the class again, to decide who boards first, and finds first class. The passenger pays for economy and boards with first class.
+This is a nonrepeatable read. Neither value needs to be dirty. Even if T1 commits at once, the two values do not fit together. So the sign is not who has committed, but that one transaction reads the same data again after another has updated it.
+KEY Nonrepeatable read: the same data read twice, updated in between.
+## ch9a phantom s2 126 | A row that appears in the middle 
+T1 counts the seats on a flight and has read all first class seats. Then T2 reserves another one, which adds a row. T1 continues with economy and writes a total without the new row. Protecting the rows already read would not help, because the new one was not among them.
+This is a phantom read: a row is inserted or deleted while another transaction is reading the set it belongs to.
+If T2 changes a value in a row that T1 reads again, the read is nonrepeatable. If T2 changes which rows belong to the set, it is a phantom. An UPDATE can do that too: when Maria moves from Accounting to Development, a sum of the Accounting salaries sees one row more or less.
+KEY Phantom read: the set of rows changes during the reading.
+## ch9a outside s2 115 | What a rollback cannot take back 
+A program reserves a seat, emails the customer and then has to roll back. No database can call the email back. If it commits first and the internet then fails, the customer hears nothing.
+A transaction contains only database operations. An action may also touch external resources, such as email, other computers or files outside the database. It may break the ACID properties, because the software controls those resources only in part.
+A message server can help by sending the email until it is delivered. The customer knows less than the database for a while, but in the end both agree. This is eventually consistent, where the word means agreement, not that a rule holds.
+KEY ACID holds for transactions, not for actions with external resources.
+-- ch9a q-reads (no text)
+## ch9a conflict s3 133 | When does the order matter? 
+An order of the operations of several transactions is a schedule. The transactions may be mixed, but inside one transaction the order never changes.
+Two reads from different transactions can always change places, because reading changes nothing, and so can operations on different data. But if both use the same data and at least one of them writes, the swap may change the result. Such operations conflict.
+In the figure T1 computes Z = X / 3 and T2 writes X = Y + 2, starting from X = 9, Y = 4, Z = 0. Read X in T1 and write X in T2 are the only conflict: Z is 3 if the read comes first, and 2 if the write does, because X is then 6. Read Y conflicts with nothing.
+KEY Conflict: different transactions, same data, at least one write.
+## ch9a equivalent s3 121 | Look only at the pairs that conflict 
+To compare two schedules, two orders of the same operations, we check only the conflicts, because all other operations may move freely.
+If every conflicting pair stands in the same order in both, they are equivalent and always give the same result. If some pair stands in a different order, they are conflicting schedules, and the results can differ. So conflicting operations are two steps, and conflicting schedules are two complete orders.
+A conflicting schedule may still give the same number by chance, so equal results in one example do not prove equivalence.
+In the figure Z is 3 in the two schedules where T1 reads X before T2 writes it, and 2 in the third, where the write comes first.
+KEY Equivalent: all conflicting pairs in the same order.
+## ch9a serializable s3 118 | As good as one after the other 
+In a serial schedule one transaction runs completely and then the next. All are isolated, but it is slow, because everybody waits.
+A mixed schedule that is equivalent to some serial schedule always gives the same result as that one, so it is just as safe. This serializable schedule is what a database aims for.
+To test a schedule, swap neighbours from different transactions that do not conflict, until one transaction stands completely before the other. If conflicts stop you in both directions, it is not serializable. For example, T1 reads X, T2 reads X, and then both write X. Each reads X before the other writes it, so each must come first, and no serial order fits.
+KEY Serial: one after the other. Serializable: equivalent to a serial schedule, so still isolated.
+-- ch9a q-schedule (no text)
+## ch9a levels s4 127 | How much isolation do you want to pay for? 
+Full isolation makes transactions wait, but a report with rough numbers may prefer to be fast. So SQL lets you choose one of four isolation levels.
+SERIALIZABLE allows no dirty, nonrepeatable or phantom reads. REPEATABLE READ protects the data you have read, so reading it again gives the same value, but new rows may appear as phantoms. READ COMMITTED only promises that what you read was committed. Others may change it afterwards, so nonrepeatable reads are possible as well. READ UNCOMMITTED promises nothing, so even dirty reads are possible.
+The level belongs to one transaction, not to the whole database, so different levels can run together. SERIALIZABLE does not fix which transaction goes first: the result is that of one serial order, and it may be either.
+KEY Each looser level allows one more: phantom, then nonrepeatable, then dirty reads.
+## ch9a recoverable s4 143 | What if the other transaction rolls back? 
+T1 writes X, and T2 reads this X before T1 has committed. If T1 rolls back, T2 has worked with a value that must disappear.
+If T2 is still running, it must be rolled back too. This is a cascading schedule, even if T1 commits in the end, because a rollback would pull T2 along. It is slow, but the result is right.
+If T2 has already committed, it cannot be rolled back, and its wrong result stays. This nonrecoverable schedule can break the ACID properties.
+Most databases therefore permit only a strict schedule, where neither can happen, because T2 may not touch X until T1 has finished.
+So ask first whether T2 read or overwrote uncommitted data of T1. If not, the schedule is strict. If it did, it is nonrecoverable when T2 committed while T1 was still open, and otherwise cascading.
+KEY Strict: no uncommitted data used. Cascading: the reader rolls back too. Nonrecoverable: the reader has already committed.
+## ch9a two-questions s4 133 | Serializable and strict are different promises 
+The words for schedules answer two different questions.
+Is the result as if they ran alone? Serial, serializable and not serializable answer this. It concerns isolated and the concurrency system.
+What happens after a rollback? Strict, cascading and nonrecoverable answer this. It concerns atomic, durable and the recovery system.
+One can hold without the other. If T1 writes X, T2 reads X, and then T1 and T2 commit in this order, the result is that of T1 before T2, so the schedule is serializable. But it is not strict, because T2 read uncommitted data.
+If T1 reads X, T2 writes X and commits, and T1 reads X again, it is strict, because no uncommitted data was used. But T1 has two different values, which no serial order gives, so it is not serializable.
+KEY Serializable is about the result, strict is about rollback.
+-- ch9a q-recover (no text)
+## ch9a locks s5 111 | Ask before you touch the data 
+Nobody knows which operation comes next, so to get a good schedule most databases let transactions wait for locks.
+A lock is a permission for one transaction to read or write certain data. A shared lock allows reading, and an exclusive lock allows reading and writing. Many transactions can hold shared locks on the same row, because reads never conflict. But a write conflicts with every other access, so an exclusive lock tolerates no other lock beside it, not even a shared one.
+The lock manager is the part of the concurrency system that grants, records and releases locks. The database asks for locks by itself, depending on your isolation level.
+KEY Shared with shared: allowed. Exclusive with anything: wait.
+## ch9a scope s5 109 | You can be locked out of a row nobody uses 
+The lock scope is how much data a lock covers: often one row, but also a block or the whole table. An index entry, an index block or a whole index can be locked too, because indexes are also read and written.
+In the figure T1 updates flight 803. With an exclusive lock on the row, T2 can read any other flight. With one on the block, T2 must wait even for flight 1222, which T1 does not use but which lies in the same block.
+A large scope is still useful, because one lock on the table is easier to manage than ten thousand locks on its rows.
+KEY A larger scope means fewer locks and more waiting.
+## ch9a two-phase s5 213 | Why locks alone are not enough 
+T1 locks X, writes it, releases it, and later locks Y. In between, another transaction can use the new X with the old Y. Every access was locked, and still the schedule may not be serializable.
+The mistake was to take a new lock after giving one back, and two-phase locking forbids this. In the expand phase a transaction takes locks and releases none, and in the contract phase it releases locks and takes none. Both phases belong to one transaction, not to two. This basic kind guarantees serializable schedules, but it may release a lock before the commit. Then others can read uncommitted data, and if the writer rolls back, they must roll back too, a cascading rollback.
+Strict two-phase locking prevents this by keeping exclusive locks until the commit or rollback. Shared locks may be released earlier, as soon as the transaction needs no further lock. Rigorous two-phase locking keeps all locks to the end, so there is no contract phase.
+All three give serializable schedules, and strict and rigorous also prevent cascading rollbacks. Rigorous is less efficient, because writers wait longer for readers, but easier to program, because the database need not find out when the last lock has been taken. Most relational databases use strict, which produces strict schedules.
+KEY Kept to the end: basic none, strict the exclusive locks, rigorous all.
+-- ch9a q-locks (no text)
+## ch9a deadlock s6 157 | Each waits for the other, forever 
+T1 locks X and T2 locks Y. Then T1 asks for Y and T2 asks for X. Each waits for the other, and neither can reach the end, where it would release its locks. This is a deadlock. One row is enough, if both hold a shared lock on it and then ask for the exclusive one.
+In the figure three transactions each hold a shared lock on X, Y or Z, and each asks to write the item that the next one holds. With an arrow for each wait, a cycle in this drawing means deadlock, and every deadlock has one. One rollback is enough, because its locks are released and the others can continue.
+Even a transaction with the level SERIALIZABLE can end in a deadlock, because the level promises only a correct result. But a serializable schedule contains no deadlock, because there all operations were carried out, and in a deadlock they never are.
+KEY Deadlock: a cycle of waiting. Rolling back one transaction breaks it.
+## ch9a deadlock-cures s6 154 | Prevent the cycle or repair it 
+A deadlock, a cycle of transactions that wait for each other, needs two things: holding one lock while waiting for another, and different orders of locking. The first two techniques each take one away.
+Aggressive locking asks for all locks at the start, so a transaction that waits holds nothing. Data ordering gives all data a fixed order, for example X before Y, and everybody locks in that order, so two transactions that both begin with X cannot catch each other.
+The other two break a deadlock after it happens. Timeout rolls back a transaction that has waited too long, which is simple but can hit one that was only slow. Cycle detection looks for cycles from time to time and rolls back the cheapest transaction in one, such as the one with the fewest locked rows or the latest start. It delays the fewest transactions, because it acts only on a real deadlock.
+KEY Aggressive locking and data ordering prevent deadlock, timeout and cycle detection repair it.
+## ch9a snapshot s6 128 | Work on a private copy instead of waiting 
+Locks make everybody wait in advance, mostly for nothing if there are many reads and few updates. An optimistic technique works without locks and checks only at the end whether anything went wrong.
+The best known is snapshot isolation. Each transaction starts with a private copy of the data it uses, the snapshot, and writes only into it. Before the commit the database checks whether another transaction that ran at the same time has written the same data. If so, the snapshot is thrown away and the transaction starts again. Otherwise the updates go to the database.
+In the figure T1 writes Y, which T2 has only read. With two-phase locking T1 must wait. With snapshots it need not, since only two writes of the same data count.
+KEY Locks: wait before the work. Snapshots: nobody waits, but finished work may be lost.
+## ch9a swap s6 150 | What snapshot isolation does not see 
+Snapshot isolation, where each transaction works on its own copy, checks only the writes. With X = 1 and Y = 2, T1 copies X into Y, and T2 copies Y into X. In a serial order both end equal: 1 if T1 goes first, 2 if T2 does.
+Together on snapshots, T1 writes Y = 1 and T2, which sees the old Y, writes X = 2. They wrote different data, so no conflict is reported, and both commit. The values have changed places, which no serial order gives, so the schedule is not serializable.
+With two-phase locking each needs to write what the other has read. That is a deadlock, so one is rolled back, and the result stays correct.
+Some databases, such as Postgres, offer serializable snapshot isolation, which closes this gap. Oracle and SQL Server have ordinary snapshot isolation, but two-phase locking is still most common.
+KEY Snapshot isolation can commit a schedule that is not serializable.
+-- ch9a q-snapshot (no text)
+-- ch9a finish (no text)
+## ch9b start s0 157 | The power is back. What is true now? 
+A database works in main memory, because it is fast, and copies its blocks to the disk later. It may save memory to the disk at any time, without waiting for a commit.
+In the figure T2 writes Y, and memory is saved at this moment. Then T2 rolls back, but the old Y returns only in memory. T1 writes X, also in memory, and commits. Then the power fails and the memory is empty.
+On the disk Y has the new value, which was rolled back, and X has the old value, although T1 has committed. So recovery must bring in what committed transactions wrote and the disk never received, since a commit was promised to last. And it must take out what the disk received from transactions that did not commit, since half a transaction must not remain.
+The disk alone does not say which is which, so the database keeps a diary somewhere safe.
+KEY Committed does not mean on the disk, and on the disk does not mean committed.
+## ch9b failures s1 146 | What exactly was lost? 
+To tell the three kinds of failure apart, do not ask what caused the trouble. Ask what was lost.
+In a transaction failure nothing is lost. One transaction is rolled back, because of a program error, a deadlock, or a device or full disk that stops it, and the database keeps running.
+In a system failure the main memory is lost, with everything not yet on the disk, but the disk normally survives. The application, the database or the operating system has crashed, or an attack has damaged the contents of memory.
+In a storage media failure the database itself is damaged or cannot be reached. So a broken network between application and database server belongs here, although the disk is healthy. But if the storage system switches to a second copy by itself, as many do, the database notices nothing and there is no failure.
+KEY Lost is nothing, the memory, or the database.
+-- ch9b q-failure (no text)
+## ch9b log s2 168 | A diary of every change 
+To repair the disk after a failure, the database must know who changed what, and who committed. It writes this, in order, into the recovery log, which lies on a different storage medium, so that one accident does not destroy both. When a transaction commits, its log records are already there, even if its data blocks are not yet on the disk.
+An update record holds the transaction, the data, the original value and the new value, so a change can be repeated with the new one or reversed with the original one. Inserts and deletes are written as update records too.
+When a rollback puts an old value back, the log gets a compensation record, also called an undo record. It holds only one value, the original one that was restored.
+Transaction records say start, commit or rollback. So an undo record reverses one change, while a rollback record says that the whole transaction has been reversed. The fourth kind, the checkpoint record, has its own slide.
+KEY Update record: two values. Undo record: one value.
+## ch9b rollback s2 94 | A rollback reads the diary backwards 
+To roll back T1, the recovery system reads the log backwards from the end. For each update record of T1 it puts the original value back and writes a compensation record (undo record) at the end of the log. When it reaches “start T1”, everything is undone, so “rollback T1” is written last.
+Why backwards? Suppose T1 changed X from 1 to 2 and later from 2 to 5. Backwards, X goes to 2 and then to 1, which is right. Forwards, X would end at 2, a value that T1 itself had written.
+KEY Whatever T1 wrote last is undone first: here Y, then X.
+## ch9b checkpoint s2 101 | A point from which the past no longer matters 
+After a crash the database cannot read years of log, so it needs a moment when the disk was up to date. Such a moment is a checkpoint. The database stops processing for a short time and writes all unsaved data and log records from main memory to the disk. Then the log gets a checkpoint record, and recovery begins to read at the last checkpoint.
+The record also lists the active transactions, those that have started and not yet ended. Their changes were saved too, and if one of them never commits, its changes must be removed from the disk.
+KEY A checkpoint is not a commit. It says that the data is on the disk, not that it is final.
+-- ch9b q-log (no text)
+## ch9b redo s3 212 | First repeat everything, then remove what never finished 
+After a system failure, recovery repairs the disk in two phases. The first, redo, reads the log forward from the last checkpoint and repeats what it finds. An update record sets the new value again, and a compensation record the original value. So even transactions that were rolled back are repeated and then reversed again, which wastes work, but one rule for all records is simpler.
+Meanwhile it keeps a list of active transactions. The list begins with those in the checkpoint record, and a start record adds one. A commit and a rollback record both remove one, because both mean that the transaction is finished. Whoever is left at the end of the log never finished, in the figure T1.
+The second phase, undo, reads the log backwards from the end, restores the original values of the transactions on the list, and writes compensation records. When it meets the start record of one of them, it writes a rollback record and takes it off the list.
+Undo does not stop at the checkpoint. A transaction may have started long before it, and that very checkpoint saved its early changes to the disk. So undo goes on until the list is empty, at the start record of the last transaction on it.
+KEY Redo asks what has happened. Undo asks what should not have happened.
+## ch9b read-log s3 102 | Read a log like the recovery system 
+In this log the checkpoint names T1 and T2 as active, so the list begins with them. T1 commits and leaves the list, T3 starts and joins it, and T2 is rolled back and leaves. At the crash only T3 is left.
+Redo makes all changes after the checkpoint again, also those of T2 and T3. Undo reverses only those of T3. T2 needs nothing in the undo phase, because its own rollback had written compensation records and redo has repeated them.
+A transaction that committed before the checkpoint does not appear at all, since everything it wrote is on the disk.
+KEY Those left on the list at the end are undone.
+-- ch9b q-undo (no text)
+## ch9b backups s4 169 | When the disk itself is gone 
+If the disk itself is destroyed, the log on its other medium could in principle rebuild everything, but reading years of log takes too long. How long a system may stop depends on the availability that is needed, the percentage of time in which the system works from the point of view of its users. A stock exchange needs nearly 100 percent.
+A cold backup copies the whole database to another medium from time to time, at a checkpoint and while processing is paused. After a failure the copy is brought back, and the log is processed from the latest checkpoint. This takes minutes or hours, so it suits only systems that may stop for that long.
+A hot backup keeps a second database running. The first sends it log records all the time, not a copy of the database and not only at the commit, and the second applies them a moment later. If the first fails, the second handles the last records and takes over in seconds.
+KEY Cold: a stored copy. Hot: a running second database.
+-- ch9b q-backup (no text)
+## ch9b set-level s5 132 | For whom does the isolation level count? 
+In MySQL this statement chooses one of the four isolation levels:
+SET SESSION TRANSACTION
+ISOLATION LEVEL SERIALIZABLE;
+The word SESSION decides how long the level counts. A session lasts from the moment a user or program connects to the server until it disconnects, and with SESSION the level counts for all its following transactions.
+With GLOBAL instead, it counts for all sessions that begin later, and only an administrator may do it. Sessions already open do not change, not even the one in which the statement was written.
+With no word at all it counts for the next transaction only, and then the level of the session returns, as transactions 3, 4 and 5 in the figure show. Many expect the short form to be the general one, but it is not.
+KEY No word: one transaction. SESSION: this session. GLOBAL: later sessions.
+## ch9b boundaries s5 154 | Where does a transaction begin? 
+START TRANSACTION begins a transaction, and COMMIT or ROLLBACK ends it. BEGIN means the same as START TRANSACTION, but it is not recommended, because it looks like the BEGIN and END of a program block.
+Whether an UPDATE that stands alone is committed depends on a system variable, autocommit. It is ON unless somebody changes it, and then every single statement is a transaction of its own and is committed at once.
+With autocommit OFF nothing is committed by itself. A transaction begins when the session starts, and a new one after each COMMIT and ROLLBACK. The end of the session ends the open one too. If that one holds a single statement, the statement is both its start and its end.
+START TRANSACTION works even when autocommit is ON: the statements after it belong together until COMMIT or ROLLBACK. If a transaction is still open, START TRANSACTION ends it and begins the next.
+KEY Switch autocommit in the figure and see which brackets change.
+## ch9b chain s5 110 | Two extra words, and statements that commit by themselves 
+COMMIT and ROLLBACK can carry two additions. AND CHAIN starts a new transaction immediately, with the same isolation level, as if START TRANSACTION followed, even when autocommit is ON. So the two UPDATE statements after it in the figure form one transaction. RELEASE ends the session and disconnects from the server.
+Some statements commit immediately, as if a COMMIT stood before and after them. These are the ones that change the structure, such as CREATE TABLE and DROP INDEX, and administrative ones such as ANALYZE TABLE. If you create a table in the middle of a transaction, the work before it is committed, and a later ROLLBACK cannot reverse it.
+KEY CREATE and DROP commit whatever is open.
+-- ch9b q-sql (no text)
+## ch9b savepoint s6 103 | Go back a part of the way 
+ROLLBACK throws away the whole transaction. A savepoint lets you return to a point in the middle.
+SAVEPOINT First marks the point and names it. ROLLBACK TO First restores the data as it was there and releases every savepoint that came after it, whether none, one or many, and the transaction goes on. RELEASE SAVEPOINT First deletes exactly one mark and changes no data, while RELEASE after COMMIT ends the session.
+In the figure Lisa is deleted before First, Sam and Jiho after it. So ROLLBACK TO First brings back Sam and Jiho but not Lisa, and three of the four rows remain.
+KEY A savepoint is not a small commit. Until COMMIT a plain ROLLBACK still undoes everything, and at the end of the transaction all savepoints disappear.
+## ch9b flush s6 149 | A checkpoint in SQL, and what MySQL does instead 
+You set a savepoint inside one transaction, to go back to it. A checkpoint concerns the whole database and prepares it for a crash. It writes a checkpoint record and saves all unsaved log records and all dirty blocks. A dirty block is not damaged, it was only changed in memory and is not on the disk yet.
+During this time the database normally stops. A fuzzy checkpoint lets it continue, which is better for availability but makes recovery harder if the crash comes in the middle, when only some blocks have been saved.
+Most databases do checkpoints by themselves. Many also let you ask for one, as SQL Server and PostgreSQL do with CHECKPOINT, but this is not in the SQL standard. MySQL makes fuzzy checkpoints automatically, and by hand it offers only two halves: FLUSH LOGS saves the log records, and FLUSH TABLES saves the dirty blocks.
+KEY Neither FLUSH LOGS nor FLUSH TABLES writes a checkpoint record.
+## ch9b lab s6 86 | Victor disappears and comes back 
+One transaction runs the same SELECT three times, for actors whose last name begins with R. It inserts Victor Roberts, and the first SELECT shows him although nothing is committed, because a transaction always sees its own changes. Another session with the level READ COMMITTED or stricter would not find him.
+Then a savepoint is set and Victor is deleted, so the second SELECT does not show him. After ROLLBACK TO the savepoint, the third shows him again, because only the deletion came after the savepoint.
+KEY Only COMMIT makes the insertion final. With ROLLBACK as the last line, Victor would be gone.
+-- ch9b q-save (no text)
+-- ch9b finish (no text)

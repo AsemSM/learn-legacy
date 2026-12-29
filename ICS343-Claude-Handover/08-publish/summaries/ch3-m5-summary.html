@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICS 343 Ch3 M5 summary: Module 5: Controlled access and channelization</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;--card:#FFFFFF;--soft:#F2F4F6;--ink:#15181C;--text:#2B2F35;--muted:#5F656D;--line:#DDE1E6;--line2:#EBEDF0;
+  --accent:#2E4A66;--accent-soft:#EBF0F5;--accent-line:#B7C6D5;
+  --amber:#9A7300;--amber-soft:#FAF1CF;--amber-line:#E6D184;--amber-ink:#6B5000;
+  --good:#2A7049;--good-soft:#EEF5F0;--good-line:#B6D5C2;--bad:#B03A2E;--bad-soft:#FBF0EE;--bad-line:#EAC3BC;
+  --mark:#FFE36E;--mark-ink:#15181C;
+  --f-head:"Literata",Georgia,"Times New Roman",serif;--f-read:"Literata",Georgia,"Times New Roman",serif;
+  --f-ui:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--r:12px}
+[data-theme="dark"]{
+  --bg:#141518;--card:#1B1D21;--soft:#212429;--ink:#E6E7E9;--text:#C8CACD;--muted:#8F949B;--line:#2B2F35;--line2:#22252A;
+  --accent:#A0B4C8;--accent-soft:#1F2731;--accent-line:#3A4B5D;
+  --amber:#D9B65A;--amber-soft:#29241A;--amber-line:#4F4426;--amber-ink:#DCC27A;
+  --good:#86C29C;--good-soft:#18211C;--good-line:#2E4838;--bad:#E39184;--bad-soft:#251B1A;--bad-line:#55322C;
+  --mark:#DCC04F;--mark-ink:#141518}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 var(--f-read);-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;font:600 14px/1.3 var(--f-ui);color:var(--muted)}
+.tgl{font:600 14px var(--f-ui);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer}
+.tgl:hover{border-color:var(--accent-line)}
+h1{font:700 34px/1.2 var(--f-head);color:var(--ink);margin:18px 0 8px;letter-spacing:-.01em}
+.lede{font-size:18px;color:var(--text);margin:0 0 18px}
+h2{font:700 24px/1.25 var(--f-head);color:var(--ink);margin:48px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font:600 18.5px/1.3 var(--f-ui);color:var(--ink);margin:26px 0 6px}
+p{margin:0 0 12px}
+b,strong{color:var(--ink)}
+ul,ol{margin:0 0 12px;padding-left:1.3em} li+li{margin-top:.35em} li::marker{color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:.04em .2em;margin:0 -.06em;border-radius:.2em .35em .25em .3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark b,mark strong,mark code{color:var(--mark-ink);background:none}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+code{background:var(--soft);padding:.08em .32em;border-radius:5px;color:var(--ink)}
+.toc{font:15px/1.5 var(--f-ui);background:var(--soft);border-radius:var(--r);padding:14px 18px;margin:8px 0 6px}
+.toc b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.toc ol{margin:0;columns:2;column-gap:28px}
+.toc a{color:var(--accent);text-decoration:none} .toc a:hover{text-decoration:underline}
+.link{font-style:italic;color:var(--muted);border-left:3px solid var(--accent-line);padding:2px 0 2px 12px;margin:14px 0 4px}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font:15.5px/1.45 var(--f-ui)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--ink);font-weight:700;background:var(--soft)}
+td.n,th.n{font-family:var(--f-mono);font-size:14px;white-space:nowrap}
+.tw{overflow-x:auto}
+.f{display:grid;grid-template-columns:minmax(180px,38%) 1fr;gap:4px 18px;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--r);padding:12px 16px;margin:10px 0 14px}
+.f .eq{font:600 16px/1.5 var(--f-mono);color:var(--ink)}
+.f .what{font:15.5px/1.5 var(--f-ui)}
+.f .what span{display:block;color:var(--muted)}
+.ex{background:var(--soft);border-radius:var(--r);padding:12px 16px;margin:10px 0 16px;font-size:16px}
+.ex>.lbl,.act>.lbl,.warn>.lbl,.err>.lbl{display:block;font:700 12.5px/1.2 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ex pre{font:14px/1.5 var(--f-mono);color:var(--ink);margin:6px 0;white-space:pre-wrap}
+.act{border:1px solid var(--good-line);background:var(--good-soft);border-radius:var(--r);padding:12px 16px;margin:12px 0 16px;font-size:16px}
+.act>.lbl{color:var(--good)}
+.warn{border:1px solid var(--bad-line);background:var(--bad-soft);border-radius:var(--r);padding:12px 16px;margin:12px 0 16px;font-size:16px}
+.warn>.lbl{color:var(--bad)}
+.err{border:1px solid var(--amber-line);background:var(--amber-soft);border-radius:var(--r);padding:12px 16px;margin:12px 0 16px;font-size:16px}
+.err>.lbl{color:var(--amber-ink)}
+.ans{font-weight:700;color:var(--ink)}
+footer{margin-top:50px;font:14px var(--f-ui);color:var(--muted)}
+@media (max-width:620px){.f{grid-template-columns:1fr}.toc ol{columns:1}h1{font-size:28px}body{font-size:16.5px}}
+@media print{
+  :root,[data-theme="dark"]{--bg:#fff;--card:#fff;--soft:#F2F4F6;--ink:#000;--text:#1b1b1b;--muted:#555;--line:#ccc;--accent:#2E4A66;--accent-soft:#F3F6F9;--accent-line:#B7C6D5;--amber-soft:#FBF4DA;--amber-line:#E6D184;--amber-ink:#6B5000;--good:#2A7049;--good-soft:#F2F8F4;--good-line:#B6D5C2;--bad:#B03A2E;--bad-soft:#FCF3F1;--bad-line:#EAC3BC;--mark:#FFE36E;--mark-ink:#000}
+  body{font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:none;padding:0}
+  .tgl,.toc{display:none}
+  h2{break-after:avoid;margin-top:26px}
+  h3{break-after:avoid}
+  .f,.ex,.act,.warn,.err,table{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>ICS 343 · Chapter 3 · Module summary</span><button class="tgl" id="tgl" type="button">Light mode</button></div>
+<h1>Module 5: Controlled access and channelization</h1>
+<p class="lede">In random access (Module 4) every station decides alone when to send, so two can start together and collide. Under heavy load, much of the channel's time goes to frames that never arrive. This module takes the other road: <b>make collisions impossible</b> by taking the decision away from the lone station. <b>Controlled access</b> makes a station get permission first; <b>channelization</b> splits the channel ahead of time so each station owns a share.</p>
+
+<nav class="toc"><b>Contents</b><ol>
+<li><a href="#idea">The idea: permission or a fixed share</a></li>
+<li><a href="#reservation">Reservation</a></li>
+<li><a href="#polling">Polling</a></li>
+<li><a href="#token">Token passing</a></li>
+<li><a href="#ctrlcmp">Reservation vs polling vs token passing</a></li>
+<li><a href="#why">Why only random access collides</a></li>
+<li><a href="#fdma">FDMA</a></li>
+<li><a href="#tdma">TDMA</a></li>
+<li><a href="#cdma">CDMA</a></li>
+<li><a href="#chcmp">FDMA vs TDMA vs CDMA</a></li>
+<li><a href="#takehome">Take-home activity</a></li>
+<li><a href="#families">All three families</a></li>
+<li><a href="#mistakes">Common mistakes and errata</a></li>
+</ol></nav>
+
+<h2 id="idea">1. The idea: permission or a fixed share</h2>
+<div class="tw"><table><tr><th>Family</th><th>Who decides when a station sends</th><th>Methods</th><th>Collisions</th></tr>
+<tr><td>Random access (Module 4)</td><td>The station alone</td><td>ALOHA, CSMA, CSMA/CD, CSMA/CA</td><td>Yes</td></tr>
+<tr><td><b>Controlled access</b></td><td>A <b>permission</b>, given frame by frame</td><td>Reservation, polling, token passing</td><td>No</td></tr>
+<tr><td><b>Channelization</b></td><td>A <b>share fixed in advance</b></td><td>FDMA, TDMA, CDMA</td><td>No</td></tr></table></div>
+<p><mark>In controlled access a station cannot send unless it has been authorized, so only one station has the right at any moment and no collision can happen.</mark> The picture is a meeting: a sign-up list (reservation), a chair who points at you (polling), or a talking stick passed around the table (token passing).</p>
+<p>The trade: when only one station is ready, random access delivers its frame with no extra cost, while the controlled methods still pay their control traffic. When many are ready, random access loses frames in collisions.</p>
+
+<p class="link">The sign-up list comes first, because its permission is a single bit per station.</p>
+
+<h2 id="reservation">2. Reservation</h2>
+<p>Time is divided into <b>intervals</b>. Each interval starts with a <b>reservation frame</b> of <b>n minislots, one per station</b>. A station with data writes 1 in its own minislot; otherwise 0. Then every station that wrote 1 sends one data frame. The method runs in two phases, over and over: <b>reservation phase</b>, then <b>data phase</b>.</p>
+<p><mark>In the textbook figure the minislots are labelled 5 4 3 2 1 from left to right, so station 1 owns the rightmost minislot.</mark> Frames move to the right, so time reads from right to left.</p>
+<div class="ex"><span class="lbl">Example (textbook figure, 5 stations)</span>
+<div class="tw"><table><tr><th>Interval</th><th>Reservation frame (labels 5 4 3 2 1)</th><th>Stations that send</th></tr>
+<tr><td>1</td><td class="n">0 1 1 0 1</td><td><b>1, 3 and 4</b></td></tr>
+<tr><td>2</td><td class="n">0 0 0 0 1</td><td><b>1</b> only</td></tr>
+<tr><td>3</td><td class="n">0 0 0 0 0</td><td><b>Nobody</b>, yet the 5 minislots are still sent</td></tr></table></div>
+With frame 0 0 1 1 0, the 1s sit under labels 3 and 2, so stations <b>2 and 3</b> send.</div>
+<div class="ex"><span class="lbl">Example: cost (illustrative sizes, data frame = 10 minislot times)</span>Stations 1, 3, 4 send: 5 + 3 × 10 = 35 minislot times, so 5 ÷ 35 = 14% reservation and 86% data. Nobody sends: 100% overhead.</div>
+<div class="tw"><table><tr><th>Advantages</th><th>Limitations</th></tr>
+<tr><td>Collision-free data frames; efficient under medium to heavy load; predictable and fair</td><td>Reservation frame is overhead every interval, even when idle; a reserved but unused slot wastes capacity; more complex than random access</td></tr></table></div>
+
+<p class="link">In reservation each station grants itself a slot. Polling hands that decision to one station.</p>
+
+<h2 id="polling">3. Polling</h2>
+<p>One <b>primary</b> station is the controller; all others are <b>secondaries</b>. The primary decides which secondary may transmit, and a secondary never sends unless asked. Every exchange goes through the primary in one of two directions:</p>
+<div class="tw"><table><tr><th></th><th>Poll</th><th>Select</th></tr>
+<tr><td>Purpose</td><td>Primary wants to <b>receive</b></td><td>Primary has data to <b>send</b></td></tr>
+<tr><td>Exchange</td><td>Poll → secondary answers <b>NAK</b> (nothing to send) or sends <b>Data</b> → primary answers ACK</td><td><b>SEL</b> → secondary ACK (ready) → Data → secondary ACK</td></tr>
+<tr><td>Frames</td><td>Nothing: Poll + NAK = <b>2</b>. Data: Poll + Data + ACK = <b>3</b></td><td>SEL + ACK + Data + ACK = <b>4</b></td></tr></table></div>
+<div class="ex"><span class="lbl">Example</span>One round: poll A (nothing), poll B (one frame), select C (deliver one frame). 2 + 3 + 4 = <b>9 frames</b>, only <b>2</b> carry data.</div>
+<p>Strengths: collision-free, fair and predictable, good under heavy load. Costs: Poll and NAK frames are overhead under light load; an urgent station waits to be polled; and <mark>the primary is a single point of failure: if it fails, the whole system goes down.</mark></p>
+
+<p class="link">Reservation needs a list and polling needs a referee. Token passing needs neither: the permission itself travels.</p>
+
+<h2 id="token">4. Token passing</h2>
+<p>Stations form a <b>logical ring</b>: each has a <b>predecessor</b> and a <b>successor</b>. A small packet, the <b>token</b>, circulates. <mark>Holding the token is the right to send.</mark> A station with data sends for a limited time, then passes the token to its successor; a station with nothing passes it at once. Only one token exists, so nothing collides.</p>
+<div class="ex"><span class="lbl">Example</span>Ring A, B, C, D; A and C have frames. A sends, passes to B; B passes at once to C; C sends, passes to D; D passes back to A.</div>
+<p><b>Token management:</b> limit the holding time; detect a lost or destroyed token and create a new one; assign priorities to stations and data types; make low-priority stations release the token to high-priority ones.</p>
+<p>A logical ring is the order the token travels, not the shape of the cables. Four wirings, separated by what happens when a link breaks:</p>
+<div class="tw"><table><tr><th>Wiring</th><th>How it works</th><th>A broken link</th><th>Used by</th></tr>
+<tr><td>Physical ring</td><td>Each station wired to the next</td><td><b>Stops every station</b></td><td></td></tr>
+<tr><td>Dual ring</td><td>A spare ring in the reverse direction</td><td>Traffic switches to the spare</td><td>FDDI, CDDI</td></tr>
+<tr><td>Bus ring</td><td>Shared bus; the token carries its successor's address</td><td>No ring cable to break</td><td>Token Bus</td></tr>
+<tr><td>Star ring</td><td>Stations wired to a hub; the ring runs in the hub</td><td>Hub bypasses the failed link</td><td>IBM Token Ring</td></tr></table></div>
+
+<p class="link">All three controlled methods pay for their permission in some way. Side by side:</p>
+
+<h2 id="ctrlcmp">5. Reservation vs polling vs token passing</h2>
+<div class="tw"><table><tr><th>Method</th><th>Who grants the right?</th><th>Overhead</th><th>Weak point</th></tr>
+<tr><td><b>Reservation</b></td><td>The station itself, in its own minislot</td><td>Reservation frame every interval</td><td>Minislots sent even when no station has data</td></tr>
+<tr><td><b>Polling</b></td><td>The primary station</td><td>Poll, SEL, NAK and ACK frames</td><td>A failed primary stops every station</td></tr>
+<tr><td><b>Token passing</b></td><td>Whoever holds the token</td><td>Token circulation and management</td><td>Lost token; a broken link on a physical ring</td></tr></table></div>
+<div class="ex"><span class="lbl">Example: 4 stations, stations 1 and 3 have a frame</span>Random access: the two frames collide and both back off. Reservation: frame 0 1 0 1, then 2 data frames. Polling: 4 Polls, 2 NAKs, 2 Data, 2 ACKs = 10 frames. Token: 4 passes. Nobody has data: reservation still sends 4 minislots, polling 8 control frames (4 Polls, 4 NAKs), token 4 passes.</div>
+<p><mark>None of the three collides, because permission comes before sending.</mark> Which family wastes less depends on how many stations have data.</p>
+
+<h2 id="why">6. Why only random access collides</h2>
+<div class="act"><span class="lbl">Class activity E1</span>
+<ol type="a"><li>Which is random access: A. CSMA/CD, B. Polling, C. TDMA? <span class="ans">A, CSMA/CD.</span> Polling is controlled access; TDMA is channelization.</li>
+<li>Why are collisions an issue only in random access? <span class="ans">A collision needs two stations that each decide "send now" without knowing the other's decision. Only random access leaves that decision to the lone station.</span> Controlled access replaces it with a permission held by one station at a time; channelization gives each station its own band, slot or code in advance.</li></ol>
+Note: CSMA/CA is still random access. Avoiding collisions is not the same as removing the lone decision.</div>
+
+<p class="link">Controlled access settles who may send one frame at a time. Channelization settles it once, in advance, by splitting the channel itself.</p>
+
+<h2 id="fdma">7. FDMA (frequency-division multiple access)</h2>
+<p>Picture four pairs who need to talk: each pair gets its own room (FDMA), they share one room in shifts (TDMA), or they all talk in one room in different languages (CDMA). <mark>In channelization the share is assigned in advance and belongs to the station, even when it is silent.</mark></p>
+<p>In FDMA the bandwidth is divided into <b>frequency bands</b>, one per station, <b>all the time</b>. A silent station's band stays empty and nobody else may use it. <b>Guard bands</b> sit between neighbouring bands to stop them bleeding into each other.</p>
+<div class="f"><div class="eq">guard bands = k − 1<br>band = (total − (k − 1) × guard) ÷ k</div><div class="what">k = number of bands. Guard bands sit only <b>between</b> neighbours.</div></div>
+<div class="ex"><span class="lbl">Example</span>12 MHz, 4 stations, no guard bands: 12 ÷ 4 = <b>3 MHz</b> each.</div>
+
+<p class="link">FDMA wastes an idle band and the guard bands. Splitting time instead of frequency gives TDMA.</p>
+
+<h2 id="tdma">8. TDMA (time-division multiple access)</h2>
+<p>Time is cut into repeating <b>TDMA frames</b>, each with one <b>slot</b> per station. A station sends only in its own slot and has the <b>whole bandwidth</b> during it. A silent station's slot goes out <b>empty</b> in every frame. <mark>TDMA needs precise time synchronization.</mark></p>
+<div class="f"><div class="eq">slot = frame time ÷ stations<br>bits per slot = rate × slot time</div><div class="what">Rate = full channel rate in bits per second; slot time in seconds.</div></div>
+<div class="ex"><span class="lbl">Example (figure)</span>20 ms frame, 4 slots: 20 ÷ 4 = <b>5 ms</b> per slot. Stations 1, 2, 4 fill their slots; slot 3 is empty every frame.</div>
+
+<p class="link">FDMA gives each station its own band, TDMA its own time. CDMA gives neither: everyone uses the whole band at once.</p>
+
+<h2 id="cdma">9. CDMA (code-division multiple access)</h2>
+<p>All stations send <b>at the same time over the whole band</b>, each with a different <b>code</b>. A code is a <b>chip sequence</b> of N chips, each +1 or −1.</p>
+<div class="f"><div class="eq">bit 0 → −1, bit 1 → +1, silent → 0</div><div class="what">Data as numbers d<sub>i</sub>, so they can be multiplied.</div></div>
+<div class="f"><div class="eq">a · b = Σ a<sub>k</sub> × b<sub>k</sub></div><div class="what">Inner product: multiply element by element, then add. <mark>A code with itself gives N; two different (orthogonal) codes give 0.</mark></div></div>
+<div class="f"><div class="eq">channel = d<sub>1</sub>c<sub>1</sub> + d<sub>2</sub>c<sub>2</sub> + … + d<sub>N</sub>c<sub>N</sub></div><div class="what">Encoding: each station sends d<sub>i</sub> × c<sub>i</sub>; the channel adds them chip by chip.</div></div>
+<div class="f"><div class="eq">d<sub>i</sub> = (channel · c<sub>i</sub>) ÷ N</div><div class="what">Decoding: −1 = bit 0, +1 = bit 1, 0 = silent. All other terms vanish because the codes are orthogonal.</div></div>
+<div class="f"><div class="eq">data rate = chip rate ÷ N</div><div class="what">Each data bit costs N chips.</div></div>
+<h3>Walsh tables</h3>
+<p>Codes come from a <b>Walsh table</b>: W<sub>1</sub> = [+1], and W<sub>2N</sub> = four copies of W<sub>N</sub> with the <b>bottom-right copy complemented</b>: [W<sub>N</sub> W<sub>N</sub> ; W<sub>N</sub> −W<sub>N</sub>]. <mark>N is always a power of 2</mark>, so 5 or 7 stations need W<sub>8</sub>.</p>
+<div class="ex"><span class="lbl">W<sub>4</sub> codes</span>c<sub>1</sub> = [+1 +1 +1 +1], c<sub>2</sub> = [+1 −1 +1 −1], c<sub>3</sub> = [+1 +1 −1 −1], c<sub>4</sub> = [+1 −1 −1 +1]</div>
+<div class="ex"><span class="lbl">Example (textbook): bits 0, 0, silent, 1</span>d = (−1, −1, 0, +1). Channel = <b>[−1 −1 −3 +1]</b>.<br>Station 2: [−1 −1 −3 +1] · [+1 −1 +1 −1] = −1 + 1 − 3 − 1 = −4, ÷ 4 = <b>−1, bit 0</b>.<br>Station 3: [−1 −1 −3 +1] · [+1 +1 −1 −1] = −1 − 1 + 3 − 1 = 0, ÷ 4 = <b>0, silent</b>.</div>
+<div class="act"><span class="lbl">Class activity E2: station 1 sends 1, station 2 sends 0, station 3 silent, station 4 sends 1</span>
+<div class="tw"><table><tr><th>Station</th><th>d</th><th>d · c</th></tr>
+<tr><td>1</td><td>+1</td><td class="n">[+1 +1 +1 +1]</td></tr>
+<tr><td>2</td><td>−1</td><td class="n">[−1 +1 −1 +1]</td></tr>
+<tr><td>3</td><td>0</td><td class="n">[0 0 0 0]</td></tr>
+<tr><td>4</td><td>+1</td><td class="n">[+1 −1 −1 +1]</td></tr>
+<tr><td><b>Channel</b></td><td></td><td class="n ans">[+1 +1 −1 +3]</td></tr></table></div>
+Station 2: [+1 −1 −1 −3] sums to −4, ÷ 4 = −1, <span class="ans">bit 0</span>. Station 3: [+1 +1 +1 −3] sums to 0, <span class="ans">silent</span>. (Stations 1 and 4 give +1, bit 1.)</div>
+
+<p class="link">Each channelization method buys collision-free sharing at a different cost, and the cost comes straight from what it splits.</p>
+
+<h2 id="chcmp">10. FDMA vs TDMA vs CDMA</h2>
+<div class="tw"><table><tr><th></th><th>FDMA</th><th>TDMA</th><th>CDMA</th></tr>
+<tr><td>Splits</td><td>Frequency</td><td>Time</td><td>Code</td></tr>
+<tr><td>Each station gets</td><td>Its own band, all the time</td><td>Its own slot in a repeating frame, whole bandwidth</td><td>Its own orthogonal code, same band, same time</td></tr>
+<tr><td>Advantages</td><td>Simple, continuous transmission, low delay</td><td>Collision-free, efficient bandwidth use, supports many stations, no guard bands</td><td>All send at once, higher capacity, robust to interference and noise, flexible and scalable</td></tr>
+<tr><td>Limitations</td><td>Idle band wasted, needs guard bands, users limited by bandwidth</td><td>Precise time synchronization, wait for your slot, framing and slot overhead</td><td>Complex coding and decoding, code design and synchronization, higher processing cost</td></tr>
+<tr><td>Silent station</td><td>Band empty</td><td>Slot empty</td><td>Adds 0 to the sum</td></tr></table></div>
+<p><mark>FDMA wastes a silent station's band, TDMA needs precise synchronization, CDMA needs extra coding work. None of the three collides.</mark></p>
+
+<p class="link">The take-home activity puts numbers on all three methods for one channel.</p>
+
+<h2 id="takehome">11. Take-home activity</h2>
+<div class="act"><span class="lbl">4 stations, 12 MHz, 8 Mbps</span>
+<ol type="a"><li><b>FDMA</b>, 0.5 MHz guard bands: 3 guard bands = 1.5 MHz; usable 12 − 1.5 = 10.5 MHz; per station 10.5 ÷ 4 = <span class="ans">2.625 MHz</span>.</li>
+<li><b>TDMA</b>, 20 ms frame: slot = 20 ÷ 4 = <span class="ans">5 ms</span>; bits per slot = 8 × 10<sup>6</sup> × 5 × 10<sup>−3</sup> = <span class="ans">40,000 bits</span> (a quarter of the 160,000 bits per frame).</li>
+<li><b>CDMA</b>, 8-chip codes, 8 Mchips/s: 8 ÷ 8 = <span class="ans">1 Mbps</span> per station.</li>
+<li>All four at the same time in the same band: <span class="ans">CDMA</span>. Each station multiplies its data by its own orthogonal code; the receiver takes the inner product with a station's code and divides by 8, and the other codes give 0.</li></ol></div>
+
+<h2 id="families">12. All three families</h2>
+<div class="tw"><table><tr><th></th><th>Random access</th><th>Controlled access</th><th>Channelization</th></tr>
+<tr><td>Decided by</td><td>The station alone</td><td>A permission</td><td>A fixed share</td></tr>
+<tr><td>Collisions</td><td>Yes</td><td>No</td><td>No</td></tr>
+<tr><td>Price</td><td>Collisions under heavy load</td><td>Control traffic (minislots, polls, token)</td><td>Idle share wasted (FDMA, TDMA); coding work (CDMA)</td></tr>
+<tr><td>Best when</td><td>Few stations ready</td><td>Many stations ready</td><td>Steady traffic from every station</td></tr></table></div>
+<p>Chapter 4's Ethernet returns to random access (CSMA/CD). Later Ethernet uses a switch and full-duplex cables, so no two stations share a medium and collisions disappear.</p>
+
+<h2 id="mistakes">13. Common mistakes and errata</h2>
+<div class="warn"><span class="lbl">Watch out</span><ul>
+<li>Reading the reservation frame left to right as stations 1, 2, 3. The labels run 5 4 3 2 1: the rightmost bit is station 1.</li>
+<li>Thinking only the stations with data get a minislot. Every station owns one; only those with a 1 get a data slot.</li>
+<li>Sending Poll when the primary has data to deliver. Delivering is Select: SEL first, then wait for ACK.</li>
+<li>Thinking another station may use a silent station's TDMA slot or FDMA band. It goes out empty.</li>
+<li>Subtracting k guard bands instead of k − 1 (12 MHz gives 2.5 instead of 2.625).</li>
+<li>Dividing the CDMA chip rate by the number of stations instead of the code length (2 Mbps instead of 1 Mbps).</li>
+<li>Decoding 0 as bit 0. Bit 0 decodes to −1; 0 means silent.</li>
+<li>Choosing W<sub>5</sub> or W<sub>6</sub>. Walsh tables are powers of 2: 5 stations need W<sub>8</sub>.</li>
+<li>Calling CSMA/CA collision-free. It is still random access.</li></ul></div>
+<div class="err"><span class="lbl">Errata</span><ul>
+<li><b>Slide 20 (CDMA figure):</b> station 2's code is printed as [+1 +1 +1 −1] and d<sub>2</sub>·c<sub>2</sub> as [−1 −1 −1 +1]. This is a misprint. The figure's own channel [−1 −1 −3 +1] and its decoding use the W<sub>4</sub> row <b>[+1 −1 +1 −1]</b>. The misprinted code is not orthogonal to c<sub>1</sub> (their inner product is 2), so decoding would fail.</li>
+<li><b>Slide 23:</b> some summaries call channelization a kind of controlled access. The roadmap and E1 treat it as its own family; answer that way.</li></ul></div>
+
+<footer>Summary built from the Chapter 3 lesson deck and the professor's slides. Numbers recomputed.</footer>
+</div>
+<script>
+(function(){var h=document.documentElement,b=document.getElementById('tgl');
+try{var s=localStorage.getItem('ics343-sum-theme');if(s)h.setAttribute('data-theme',s);}catch(e){}
+function lab(){b.textContent=h.getAttribute('data-theme')==='dark'?'Light mode':'Dark mode';}
+lab();b.addEventListener('click',function(){var t=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',t);try{localStorage.setItem('ics343-sum-theme',t);}catch(e){}lab();});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+/* ICS 343 Chapter 7: tutor data. One note per hook. Calculator ops are in widgets.js, each with its own doc. */
+var WIDGET_NOTE={
+ ch7_path:'Alice, R2, R4, R5, R7, Bob with their layers (hosts five, routers three). Select a machine to read what its network layer does. Opens on R4.',
+ ch7_wrong:'Static: where a bit error, a slow receiver and congestion happen on the path, and who deals with each on the Internet.',
+ ch7_dg:'Four datagrams: 1 via R1,R4,R5; 2 via R1,R2,R5; 3 via R1,R3,R4,R5; 4 via R1,R3,R5. They arrive 2, 4, 3, 1. Select one packet to light its route.',
+ ch7_vc:'Virtual circuit R1, R3, R4 with label 7. Select the phase: setup, data transfer (opens here), teardown. Packets stay in order 1 to 4.',
+ ch7_two:'R3 fails (opens failed): datagrams go through R5 instead, the virtual circuit breaks. Table of service, setup, route, order, failure, use.',
+ ch7_delay1:'Space-time diagram: 10,000 bits at 100 Mbps, transmission 100 µs. Cable 40 km: propagation 200 µs; 20 km: 100 µs; 2 km: 10 µs.',
+ ch7_knob:'10,000 bits, 100 Mbps, 2,000 m: 100 µs and 10 µs. Ten times the rate: 10 µs and 10 µs. 5,000 m: 100 and 25 µs. Double packet: 200 and 10 µs.',
+ ch7_router:'Input queue, processor, output queue; light or busy traffic. Opens busy: our packet waits behind two others.',
+ ch7_total:'Transmission 100, propagation 200, processing 20, queuing 50 µs on equal links. Routers 1: 690 µs; 2: 1,060 µs (opens here); 3: 1,430 µs.',
+ ch7_pipes:'Links 200, x, 150 kbps. x = 100: throughput 100; x = 120: 120; x = 170: 150 and link 3 becomes the bottleneck.',
+ ch7_buffer:'A router sends 100 packets a second with a buffer of 5. Arrivals 50: empty; 95: a queue; 120: full, 20 dropped each second, copies return.',
+ ch7_conn:'A router on three networks with three addresses; the laptop moves from network 1 (128.11.3.31) to network 3 (53.2.7.4).',
+ ch7_notation:'128.11.3.31 in binary, decimal and hexadecimal (80 0B 03 1F). Every bit can be flipped.',
+ ch7_presuf:'Static: 128.11.3.31 with a 16-bit prefix.',
+ ch7_classes:'The address space split A 50%, B 25%, C 12.5%, D and E 6.25% each. Select an address to see its class. Opens on 130.34.54.12, class B.',
+ ch7_waste:'Share of a class C, a class B and a fitting classless block used by 100, 300 (opens) or 5,000 computers.',
+ ch7_slash:'Slider for the prefix length of 230.8.24.56, /16 to /30. Opens at /26: 230.8.24.0 to 230.8.24.63, 64 addresses.',
+ ch7_firstlast:'167.199.170.82/27: last byte 01010010; first 64, last 95, 32 addresses.',
+ ch7_mask:'Mask 255.255.255.224 on 167.199.170.82: AND gives .64, NOT mask is 0.0.0.31, OR gives .95.',
+ ch7_fast:'200.107.16.17/18 worked in the third byte: mask 192, step 64, first 200.107.0.0, last 200.107.63.255.',
+ ch7_fwd:'Forwarding table with three networks; select a destination. 167.199.170.82 clears to 167.199.170.64, interface 2.',
+ ch7_usable:'Hosts needed 30: /27; 62: /26 (opens); 63: 65 addresses, so 128 and /25.',
+ ch7_align:'Where a block of 1,024 may start: 18.14.12.0 and 18.14.16.0 are allowed, 18.14.13.0 is not.',
+ ch7_equal:'14.24.74.0/24 into 2, 4 (opens), 8 or 16 equal subnets, with the network, subnet and host bits.',
+ ch7_vlsm:'14.24.74.0/24 for 120, 60 and 10 addresses: .0/25, .128/26, .192/28, 48 unused from .208.',
+ ch7_left:'The 48 left over as blocks: 14.24.74.208/28 and 14.24.74.224/27.',
+ ch7_nofit:'Needs 100, B, 20 in a /24. B = 70 rounds to 128, total 288, does not fit (opens). B = 64 fits: 128 + 64 + 32 = 224.',
+ ch7_agg:'Four /26 blocks of 160.70.14.0 merge to /25 twice and then /24. Without the third: a /25 and a /26 remain.',
+ ch7_merge:'10.1.1.0/24 and 10.1.2.0/24 do not merge; 10.1.0.0/24 and 10.1.1.0/24 make 10.1.0.0/23; two /26 and a /25 make 16.27.24.0/24.'};
+var OPDOC={};
+var SCOPE='the slides cover the network layer\'s services, datagrams and virtual circuits, the four delays and the total, throughput, packet loss and congestion, IPv4 addresses and notations, classes and their waste, slash notation, first and last address, masks, network address, block allocation, equal and unequal subnets, impossible plans and aggregation. Datagram fields, fragmentation, ICMP and longest-prefix forwarding are not on the exam.';

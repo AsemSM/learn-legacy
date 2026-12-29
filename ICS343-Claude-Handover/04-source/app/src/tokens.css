@@ -1,0 +1,14 @@
+/* Copied from 04-source/design/lesson.css :root (lines 9-20) and --marker (line 338). Keep in sync until the switch. */
+:root{
+  --bg:#FFFFFF; --side:#F7F8F9; --card:#FFFFFF; --soft:#F2F4F6; --ink:#15181C; --text:#2B2F35; --muted:#5F656D; --line:#DDE1E6; --line2:#EBEDF0;
+  --accent:#2E4A66; --accent-ink:#FFFFFF; --accent-soft:#EBF0F5; --accent-line:#B7C6D5; --ar-bg:#F4F6F8; --fill:#2E4A66; --fill-ink:#FFFFFF; --fill-hover:#253D55; --raise:#FFFFFF;
+  --amber:#9A7300; --amber-dot:#D2A82A; --amber-soft:#FAF1CF; --amber-line:#E6D184; --amber-ink:#6B5000;
+  --good:#2A7049; --good-soft:#EEF5F0; --good-line:#B6D5C2; --bad:#B03A2E; --bad-soft:#FBF0EE; --bad-line:#EAC3BC;
+  --track:#E4E7EB; --mark:#FFE36E; --mark-ink:#15181C;
+  --f-head:"Literata",Georgia,"Times New Roman",serif; --f-read:"Literata",Georgia,"Times New Roman",serif; --f-body:"Literata",Georgia,"Times New Roman",serif;
+  --f-ui:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace; --f-ar:"IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --r:12px; --shadow:0 1px 2px rgba(20,20,30,.04),0 6px 24px rgba(20,20,30,.06);
+  color-scheme:light;
+}
+:root{--marker:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%2020%27%20preserveAspectRatio%3D%27none%27%3E%3Cpath%20d%3D%27M3%203.2C22%201.2%2058%202.8%2097%201.4L99.4%205.6%2097.6%209.8%2099.8%2014.6%2096.4%2018.6C61%2019.6%2026%2017.4%202.2%2019.2L.4%2014.2%202.8%209.4%200%204.6Z%27%20fill%3D%27%23FFE36E%27/%3E%3Cpath%20d%3D%27M3%203.2%209%202.6%208%2019%202.2%2019.2.4%2014.2%202.8%209.4%200%204.6Z%27%20fill%3D%27%23FFD43B%27/%3E%3Cpath%20d%3D%27M91%201.7%2097%201.4%2099.4%205.6%2097.6%209.8%2099.8%2014.6%2096.4%2018.6%2092%2018.8Z%27%20fill%3D%27%23FFD43B%27/%3E%3C/svg%3E")}

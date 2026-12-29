@@ -1,0 +1,78 @@
+{
+ "kinds": {},
+ "terms": {
+  "redundancy": {
+   "name": "redundancy",
+   "def": "The same related values stored in several rows, so one fact has several copies.",
+   "home": "ch7:repeated-fact"
+  },
+  "functional dependence": {
+   "name": "functional dependence",
+   "def": "A depends on B when each B value goes with at most one A value. Written B → A.",
+   "home": "ch7:depends"
+  },
+  "trivial": {
+   "name": "trivial",
+   "def": "A dependence whose answer is already on the left side, so it says nothing.",
+   "home": "ch7:two-on-the-left"
+  },
+  "candidate key": {
+   "name": "candidate key",
+   "def": "One or more columns that are unique and minimal. A table can have several.",
+   "home": "ch7:candidate"
+  },
+  "minimal": {
+   "name": "minimal",
+   "def": "No column can be removed without losing uniqueness.",
+   "home": "ch7:candidate"
+  },
+  "non-key column": {
+   "name": "non-key column",
+   "def": "A column that is in no candidate key at all.",
+   "home": "ch7:non-key"
+  },
+  "normal form": {
+   "name": "normal form",
+   "def": "A rule a table must pass. Higher forms allow less redundancy.",
+   "home": "ch7:first"
+  },
+  "first normal form": {
+   "name": "first normal form",
+   "def": "The table has a primary key.",
+   "home": "ch7:first"
+  },
+  "second normal form": {
+   "name": "second normal form",
+   "def": "Every non-key column depends on the whole primary key.",
+   "home": "ch7:second"
+  },
+  "third normal form": {
+   "name": "third normal form",
+   "def": "Whenever a non-key column depends on B, B is unique.",
+   "home": "ch7:third"
+  },
+  "Boyce-Codd normal form": {
+   "name": "Boyce-Codd normal form",
+   "def": "Whenever any column depends on B, B is unique.",
+   "home": "ch7:bcnf"
+  },
+  "normalization": {
+   "name": "normalization",
+   "def": "Splitting a table into smaller ones to remove redundancy.",
+   "home": "ch7:normalize"
+  },
+  "denormalization": {
+   "name": "denormalization",
+   "def": "Joining tables on purpose, so that reports need no joins, at the price of redundancy.",
+   "home": "ch7:denormalize"
+  }
+ },
+ "symbols": [],
+ "synonyms": {
+  "bcnf": "boyce-codd",
+  "3nf": "third normal form",
+  "2nf": "second normal form",
+  "1nf": "first normal form",
+  "fd": "functional dependence"
+ }
+}

@@ -1,0 +1,12 @@
+const morgan = require("morgan");
+const express = require("express");
+const cors = require("cors");
+const app = express();
+app.use(express.json());
+app.use(morgan("dev"));
+app.use(cors());
+app.use("/api", require("./api/users"));
+app.use("/api/messages", require("./api/messages"));
+const port = 8000;
+app.listen(port, () => console.log(`Server listening on port ${port}`));
+module.exports = app;

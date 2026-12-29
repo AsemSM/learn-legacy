@@ -1,0 +1,23 @@
+{
+ "id": "ch11",
+ "num": 11,
+ "short": "Logic coverage",
+ "title": "Logic coverage: when does each clause decide the predicate",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 11: Logic coverage (predicates and clauses, PC, CC, CoC, determination, ACC with GACC, CACC and RACC, infeasibility, subsumption, p_c by XOR, row pairs). The student is preparing for a paper final with written problems: truth tables, p_c derivations and GACC/CACC/RACC row pairs. Inactive clause coverage (GICC, RICC) is out of scope.",
+  "numbers": "every computed value must come from the calc tool (ops ch11.*) when it is available. Never do arithmetic in your head.",
+  "calcTopics": ""
+ },
+ "exam": "Final material"
+}

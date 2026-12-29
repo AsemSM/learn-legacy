@@ -1,0 +1,13 @@
+{
+ "id": "webdemo1",
+ "code": "DEMO 1",
+ "title": "Web live demo",
+ "school": "KFUPM",
+ "layout": "wide",
+ "chapters": ["ch1"],
+ "dirs": {"ch1": "ch1"},
+ "tutor": "tutor.md",
+ "synonyms": "synonyms.json",
+ "systems": ["web-live"],
+ "search": "An interactive course on Web live demo (DEMO 1): a throwaway demo of the web-live system: live JavaScript, DOM, React and Express panels and an app booklet."
+}

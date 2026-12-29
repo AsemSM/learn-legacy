@@ -1,0 +1,13 @@
+{
+ "id": "ch8",
+ "num": 8,
+ "short": "Routing",
+ "title": "Routing",
+ "files": ["content.js", "widgets.js", "tutor.js", "questions.js"],
+ "exports": {"notes": "WIDGET_NOTE", "opdoc": "OPDOC", "scope": "SCOPE"},
+ "tutor": {
+  "focus": "Chapter 8: Routing. The student is learning it from these slides for a quiz (multiple choice and short answers).",
+  "numbers": "every computed value must come from the calc tool (ops ch8.*) when it is available. Never do arithmetic in your head.",
+  "calcTopics": ""
+ }
+}

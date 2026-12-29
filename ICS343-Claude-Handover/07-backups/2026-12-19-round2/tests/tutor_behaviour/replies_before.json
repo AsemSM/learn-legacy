@@ -1,0 +1,133 @@
+{
+ "01-hi-ch3-7": {
+  "text": ">> Hi! This slide is about the two kinds of link: a link of your own, or one you share.\nThink of a **point-to-point** link as a private road between two houses: only those two use it, so they get ==the whole capacity==. A **broadcast** link is a public road shared by many cars: each pair of devices gets only part of the capacity, and someone has to decide who goes when.\n- Point-to-point: a home phone line, a leased line between two routers.\n- Broadcast: cellular, Wi-Fi, a hub-based LAN.\nThat \"who goes when\" question is why the data-link layer has a **MAC** sublayer: it is only needed on broadcast links.\nQuick check: five laptops share one Wi-Fi access point. What kind of link do they share? A. Point-to-point, because each laptop has its own connection B. Broadcast, because they all share the air C. Neither, Wi-Fi is not a link D. Both at once\n!! Point-to-point: two devices, whole capacity. Broadcast: shared, each pair gets part.\n[[ask:Why does a broadcast link need MAC?]]\n[[ask:Is Ethernet broadcast?]]",
+  "tools": [],
+  "facts": "ok"
+ },
+ "02-hello-ch4-31": {
+  "text": ">> Hello! This slide shows why Ethernet efficiency drops as the cable gets longer.\nThe key number is **a**: propagation time divided by transmission time, so how many frames fit on the cable at once. Efficiency is ==1/(1 + 6.4a)==. On the slide example (2500 m, 512 bits, 10 Mbps), propagation is 12.5 us against 51.2 us of transmission, so a = 0.244 and efficiency is 39.0%.\nTry dragging the cable length in the model: at 500 m you get 76.2%.\n!! Longer cable, bigger a, lower efficiency.\n[[ask:Why 6.4?]]\n[[ask:What about a faster rate?]]",
+  "tools": [
+   "calc"
+  ],
+  "facts": "ok"
+ },
+ "03-hi-check-ch3-10": {
+  "text": ">> Hi! This check is about which sublayers a link needs.\nRemember the split: **DLC** handles the jobs every link has (framing, flow and error control), while **MAC** decides who uses a ==shared== medium.\nSo ask yourself one thing about a leased line between two routers: is there anyone else on it to compete with?\n!! MAC is only needed when the medium is shared.\n[[ask:Give me a hint]]\n[[ask:Explain DLC vs MAC]]",
+  "tools": [],
+  "facts": "ok"
+ },
+ "04-salam-ar-ch6-13": {
+  "text": ">> Wa alaikum assalam! This slide shows how a switch builds its table by itself.\nA switch starts with an ==empty== table. Each time a frame arrives, it reads the **source** address and writes \"this address is on this port\". For the destination, it looks the address up: known means forward out of that one port, unknown means **flood** to every other port.\n```viz\n{\"type\":\"animate\",\"nodes\":[{\"id\":\"A\",\"kind\":\"host\",\"x\":0.1,\"y\":0.2},{\"id\":\"S1\",\"kind\":\"switch\",\"x\":0.5,\"y\":0.5},{\"id\":\"B\",\"kind\":\"host\",\"x\":0.9,\"y\":0.2},{\"id\":\"C\",\"kind\":\"host\",\"x\":0.9,\"y\":0.8}],\"links\":[{\"from\":\"A\",\"to\":\"S1\",\"label\":\"1\"},{\"from\":\"S1\",\"to\":\"B\",\"label\":\"2\"},{\"from\":\"S1\",\"to\":\"C\",\"label\":\"3\"}],\"events\":[{\"from\":\"A\",\"to\":\"S1\",\"label\":\"A to B\",\"caption\":\"A sends to B; the table is empty.\"},{\"table\":{\"node\":\"S1\",\"rows\":[[\"A\",\"1\"]]},\"caption\":\"The switch learns A is on port 1.\"},{\"from\":\"S1\",\"to\":[\"B\",\"C\"],\"tone\":\"act\",\"caption\":\"B is unknown, so it floods.\"}]}\n```\n!! Learn from the source, forward by the destination.\n[[ask:What happens when B replies?]]\n[[ask:Why flood at all?]]",
+  "tools": [],
+  "facts": "ok"
+ },
+ "05-thanks-ch3-9": {
+  "text": ">> You're welcome! Quick recap of this slide: a link is either point-to-point or broadcast.\nA point-to-point link joins exactly two devices, so there is nobody to compete with and ==no MAC sublayer== is needed. A broadcast link is shared, so the stations need **MAC** rules to take turns.\n!! Shared medium means MAC; two devices only means DLC alone.\n[[ask:Quiz me on this]]\n[[ask:What comes next?]]",
+  "tools": [],
+  "facts": "ok"
+ },
+ "06-thanks-long-ch6-19": {
+  "text": ">> Glad it helped! The big idea here: a backup switch creates a **loop**, and a loop makes broadcasts circle forever.\nWithout a time-to-live field in the frame, each copy keeps going round, the switches keep flooding, and the tables keep flipping between ports. This is a ==broadcast storm==.\n!! Redundant links plus no loop control equals a broadcast storm.\n[[ask:How does spanning tree fix it?]]\n[[ask:Show me the storm]]",
+  "tools": [],
+  "facts": "ok"
+ },
+ "07-qmark-ch3-8": {
+  "text": ">> The data-link layer is split into two sublayers: DLC and MAC.\n**DLC** (data-link control) does the jobs every link has: framing, flow control and error control. **MAC** (media access control) only does one job: deciding who uses a ==shared== medium. That is why a point-to-point link has DLC only, and a broadcast link has both.\n!! DLC on every link; MAC only on broadcast links.\n[[ask:Why is MAC optional?]]\n[[ask:Which modules are MAC?]]",
+  "tools": [],
+  "facts": "ok"
+ },
+ "08-dontget-ch3-8": {
+  "text": ">> The data-link layer has two kinds of job, so it is split into two sublayers.\nStart from the previous slide: some links join two devices, others are shared. Every link, of either kind, must build frames and fix errors; that is **DLC**. Only a shared link has the extra problem of \"who talks now?\"; that is **MAC**.\n- Point-to-point (a leased line): ==DLC only==, nobody to compete with.\n- Broadcast (Wi-Fi, a hub LAN): ==DLC + MAC==.\nThink of a phone call on your own landline versus a group voice chat: both need clear sentences (DLC), only the group chat needs \"you speak, then you\" (MAC).\n!! DLC: jobs every link has. MAC: sharing, only on broadcast links.\n[[ask:Show me a picture]]\n[[ask:Where does CSMA/CD fit?]]",
+  "tools": [],
+  "facts": "ok"
+ },
+ "09-short-ch3-7": {
+  "text": ">> Wi-Fi is a broadcast link.\nAll the devices near the access point share the same air, so each pair gets only part of the capacity and someone has to decide who talks when. That is exactly the slide's definition of ==broadcast==, unlike a leased line, which is point-to-point.\n!! Shared medium: broadcast.\n[[ask:Is Ethernet broadcast too?]]\n[[ask:Why does that need MAC?]]",
+  "tools": [],
+  "facts": "ok"
+ },
+ "10-short-ch4-16": {
+  "text": ">> FF:FF:FF:FF:FF:FF is the **broadcast** address: every station on the LAN keeps the frame.\nAll 48 bits are 1. Every station's NIC accepts it, which is how an ARP request reaches everyone.\n:: The source address is never broadcast; it is always unicast.\n!! All F = broadcast.\n[[ask:How do I spot multicast?]]\n[[ask:Where is broadcast used?]]",
+  "tools": [
+   "calc"
+  ],
+  "facts": "ok"
+ },
+ "11-yesno-ch6-11": {
+  "text": ">> No, not on a switch.\nA switch filters by MAC and sends each frame only out of the right port, so each station has its own link and there is ==no shared medium==. A hub is the opposite: every frame goes out of every port and collisions are possible.\n!! Hub: shared, collisions. Switch: filtered, no collisions.\n[[ask:What is a collision domain?]]\n[[ask:Can a switch mix 10 and 100 Mbps?]]",
+  "tools": [],
+  "facts": "ok"
+ },
+ "12-calc-ch3-17": {
+  "text": ">> After byte stuffing the payload is 13 bytes.\nEach flag and each ESC in the data gets one ESC in front of it:\n```calc\noriginal      10 bytes\nflags          2  -> +2 ESC\nESC bytes      1  -> +1 ESC\nstuffed       13 bytes\n```\n!! One extra ESC for every flag and every ESC.\n[[ask:Why stuff the ESC too?]]\n[[ask:Now unstuff it]]",
+  "tools": [
+   "calc"
+  ],
+  "facts": "ok"
+ },
+ "13-calc-check-ch3-151": {
+  "text": ">> The vulnerable time for pure ALOHA here is 2 ms.\n```calc\nTfr = 1000 bits / 1 Mbps = 1 ms\npure vulnerable time = 2 x Tfr = 2 ms\n```\nNotice that slotted ALOHA halves the window to just Tfr, which is exactly what this slide's check tests.\n!! Pure: 2 x Tfr. Slotted: Tfr.\n[[ask:Why is pure twice as long?]]\n[[ask:Try the check with me]]",
+  "tools": [
+   "calc"
+  ],
+  "facts": "ok"
+ },
+ "14-calc-ch4-31": {
+  "text": ">> About 61.5% efficiency.\n```calc\npropagation   = 1000 m / 2x10^8 m/s = 5 us\ntransmission  = 512 / 10 Mbps       = 51.2 us\na             = 5 / 51.2            = 0.0977\nefficiency    = 1 / (1 + 6.4a)      = 61.5%\n```\n!! Shorter cable, smaller a, higher efficiency.\n[[ask:Try 2500 m]]\n[[ask:Why 6.4?]]",
+  "tools": [
+   "calc"
+  ],
+  "facts": "ok"
+ },
+ "15-quizme-ch3-152": {
+  "text": "Three questions on ALOHA throughput, getting harder.\n```quiz\n{\"q\":\"At what offered load G does slotted ALOHA reach its maximum throughput?\",\"opts\":[\"G = 1/2\",\"G = 1\",\"G = 2\",\"G = 0.368\"],\"ans\":\"B\",\"why\":\"Slotted S = G e^-G peaks at G = 1, with S = 0.368.\"}\n```\n```quiz\n{\"q\":\"Pure ALOHA runs at G = 1. What is S?\",\"opts\":[\"0.368\",\"0.184\",\"0.135\",\"0.5\"],\"ans\":\"C\",\"why\":\"S = 1 x e^-2 = 0.135, below the 0.184 peak at G = 1/2.\"}\n```\n```quiz\n{\"q\":\"Slotted ALOHA runs at G = 1/2. What is S?\",\"opts\":[\"0.303\",\"0.184\",\"0.368\",\"0.5\"],\"ans\":\"A\",\"why\":\"S = 0.5 x e^-0.5 = 0.303.\"}\n```",
+  "tools": [
+   "calc"
+  ],
+  "facts": "ok"
+ },
+ "16-offtopic-ch3-7": {
+  "text": ">> That's outside this course, so I can't recommend a laptop.\nWhat I can help with is this slide: the difference between a **point-to-point** link (two devices, whole capacity) and a **broadcast** link (shared, each pair gets part). Your laptop's Wi-Fi, for example, is a ==broadcast== link.\n!! Point-to-point: two devices. Broadcast: shared.\n[[ask:Explain this slide]]\n[[ask:Quiz me]]",
+  "tools": [],
+  "facts": "ok"
+ },
+ "17-ask-answer-ch3-18": {
+  "text": ">> The answer is B: 25 bytes.\nEvery flag and every ESC in the data gets one ESC in front of it: 3 + 2 = 5 extra bytes, so 20 + 5 = ==25==.\n```calc\ndata        20 bytes\n+ESC        3 flags + 2 ESC = 5\nstuffed     25 bytes\n```\n!! One ESC per flag and per ESC.\n[[ask:Why not stuff only flags?]]\n[[ask:Show me unstuffing]]",
+  "tools": [
+   "calc"
+  ],
+  "facts": "ok"
+ },
+ "18-explain-check-ch3-6": {
+  "text": ">> Frames live on one link only, so a new frame is built on every link.\nThe datagram travels from host to host unchanged, but the frame around it is replaced at every router. The source builds frame 1; each router opens the frame, takes the datagram out and builds a new frame for the next link.\nSo count the links: 3 routers between two hosts make ==4 links==, so 4 frames.\n!! Frames = links = routers + 1.\n[[ask:Show me the path]]\n[[ask:Why replace the frame?]]",
+  "tools": [],
+  "facts": "ok"
+ },
+ "19-mixed-ar-ch3-8": {
+  "text": ">> الـ DLC يقوم بالمهام التي يحتاجها كل link، والـ MAC يقرر فقط من يستخدم الوسط المشترك.\n| Sublayer | المهمة | أين نحتاجه |\n|---|---|---|\n| DLC | framing و flow control و error control | كل link |\n| MAC | من يرسل الآن على الوسط المشترك | broadcast links فقط |\nلهذا الـ point-to-point link يحتاج ==DLC فقط==، لأنه لا يوجد أحد ينافس على الوسط.\n!! Point-to-point: DLC only. Broadcast: DLC + MAC.\n[[ask:لماذا الـ MAC اختياري؟]]\n[[ask:أمثلة على كل نوع]]",
+  "tools": [],
+  "facts": "ok"
+ },
+ "20-long-confused-ch3-24": {
+  "text": ">> The receiver removes the 0 after every five 1s, always, and that only works because the sender adds one after every five 1s, always.\n### The rule on both sides\n- Sender: after five 1s in a row, insert a 0, ==even if the next bit is already 0==.\n- Receiver: after five 1s, look at the next bit. A 0 was stuffed, so remove it. A 1 means a flag.\n### Your worry, with real bits\nData `0111110` has a real 0 after five 1s.\n```calc\nsender:   0111110  -> 01111100  (stuffed 0 at bit 7)\nreceiver: 01111100 -> removes bit 7 -> 0111110\n```\nThe real 0 survives because the stuffed 0 sits in front of it, and the receiver removes only the bit right after the five 1s.\n:: That is why \"the next bit is already 0, so skip it\" is a trap.\n!! Stuff after every five 1s, no exceptions.\n[[ask:What if noise flips the stuffed 0?]]\n[[ask:Give me one to try]]",
+  "tools": [
+   "calc"
+  ],
+  "facts": "ok"
+ },
+ "21-show-ch3-7": {
+  "text": ">> Point-to-point gives two devices a link of their own; broadcast makes many share one.\n```viz\n{\"type\":\"net\",\"nodes\":[{\"id\":\"R1\",\"kind\":\"router\",\"x\":0.1,\"y\":0.25},{\"id\":\"R2\",\"kind\":\"router\",\"x\":0.4,\"y\":0.25},{\"id\":\"Hub\",\"kind\":\"hub\",\"x\":0.75,\"y\":0.5},{\"id\":\"A\",\"kind\":\"host\",\"x\":0.6,\"y\":0.15},{\"id\":\"B\",\"kind\":\"host\",\"x\":0.9,\"y\":0.15},{\"id\":\"C\",\"kind\":\"host\",\"x\":0.6,\"y\":0.85},{\"id\":\"D\",\"kind\":\"host\",\"x\":0.9,\"y\":0.85}],\"links\":[{\"from\":\"R1\",\"to\":\"R2\",\"label\":\"leased line\"},{\"from\":\"A\",\"to\":\"Hub\"},{\"from\":\"B\",\"to\":\"Hub\"},{\"from\":\"C\",\"to\":\"Hub\"},{\"from\":\"D\",\"to\":\"Hub\"}],\"caption\":\"Left: point-to-point, whole capacity. Right: broadcast, shared.\"}\n```\nWatch the right side: any station's frame reaches all the others, so they must take turns.",
+  "tools": [],
+  "facts": "ok"
+ },
+ "22-chip-explain-ch3-7": {
+  "text": ">> A link is either yours alone or shared, and that decides how much capacity you get.\nThink of roads. A private driveway between two houses is **point-to-point**: only those two use it, so they get the whole road. A public street is **broadcast**: many cars share it, so each gets part of it, and traffic lights are needed to decide who goes.\n| | Point-to-point | Broadcast |\n|---|---|---|\n| Devices | exactly 2 | many pairs |\n| Capacity | whole | each pair gets part |\n| Example | leased line between two routers | Wi-Fi, cellular, hub LAN |\nIn exam questions the trap is a familiar device: Wi-Fi feels personal, but you share the air with everyone near the access point, so it is ==broadcast==.\n!! Two devices, whole capacity: point-to-point. Shared, part each: broadcast.\n[[ask:Why does broadcast need MAC?]]\n[[ask:Is a switch port point-to-point?]]",
+  "tools": [],
+  "facts": "ok"
+ },
+ "23-hint-ch6-25": {
+  "text": ">> Start with the root: it is chosen by the switch IDs alone.\nThe ==smallest ID== wins, so look at the numbers in the brackets first. Then each other switch keeps its own one-hop path to the root, and the link left over closes the loop.",
+  "tools": [],
+  "facts": "ok"
+ }
+}

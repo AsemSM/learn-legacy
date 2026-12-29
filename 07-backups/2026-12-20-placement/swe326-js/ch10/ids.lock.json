@@ -1,0 +1,135 @@
+{
+ "chapter": "ch10",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 326 · Chapter 10|Fuzz testing: let a machine find the inputs|",
+   "s": 0,
+   "t": "SWE 326 · Chapter 10",
+   "h": "Fuzz testing: let a machine find the inputs",
+   "q": ""
+  },
+  {
+   "id": "why-fuzz",
+   "fp": "1|Why fuzz|Coverage needs inputs, and inputs are hard to find|",
+   "s": 1,
+   "t": "Why fuzz",
+   "h": "Coverage needs inputs, and inputs are hard to find",
+   "q": ""
+  },
+  {
+   "id": "parse-example",
+   "fp": "1|Why fuzz|A small reader with a crash behind three checks|",
+   "s": 1,
+   "t": "Why fuzz",
+   "h": "A small reader with a crash behind three checks",
+   "q": ""
+  },
+  {
+   "id": "what-is-fuzz",
+   "fp": "1|Why fuzz|Fuzz testing, and its three kinds|",
+   "s": 1,
+   "t": "Why fuzz",
+   "h": "Fuzz testing, and its three kinds",
+   "q": ""
+  },
+  {
+   "id": "bb-loop",
+   "fp": "2|Black-box fuzzing|Black-box fuzzing: random input, run, check for a crash|",
+   "s": 2,
+   "t": "Black-box fuzzing",
+   "h": "Black-box fuzzing: random input, run, check for a crash",
+   "q": ""
+  },
+  {
+   "id": "bb-odds",
+   "fp": "2|Black-box fuzzing|Why random input rarely gets deep|",
+   "s": 2,
+   "t": "Black-box fuzzing",
+   "h": "Why random input rarely gets deep",
+   "q": ""
+  },
+  {
+   "id": "check-bb",
+   "fp": "2|Check · Black box|How many reach the copy?|<p>The function below crashes on line 7 when byte 5 of the input is more than 16. A black-box fuzzer runs it on one million inputs of six random bytes each. About how many of those inputs reach line 7?</p><pre class=\"code ch10-pre\"><span class=\"ch10-l\" data-ln=\"q:1\"><span class=\"ch10-n\">1</span>int parse (unsigned char *b) {</span><span class=\"ch10-l\" data-ln=\"q:2\"><span class=\"ch10-n\">2</span>  unsigned char buf[16];</span><span class=\"ch10-l\" data-ln=\"q:3\"><span class=\"ch10-n\">3</span>  if (b[0] == 0xFF)</span><span class=\"ch10-l\" data-ln=\"q:4\"><span class=\"ch10-n\">4</span>    if (b[1] == 0xD8)</span><span class=\"ch10-l\" data-ln=\"q:5\"><span class=\"ch10-n\">5</span>      if (b[2] == 0xFF) {</span><span class=\"ch10-l\" data-ln=\"q:6\"><span class=\"ch10-n\">6</span>        int len = b[5];            // length, read from the file</span><span class=\"ch10-l on\" data-ln=\"q:7\"><span class=\"ch10-n\">7</span>        memcpy (buf, b + 6, len);  // copy len bytes into buf</span><span class=\"ch10-l\" data-ln=\"q:8\"><span class=\"ch10-n\">8</span>      }</span><span class=\"ch10-l\" data-ln=\"q:9\"><span class=\"ch10-n\">9</span>  return 0;</span><span class=\"ch10-l\" data-ln=\"q:10\"><span class=\"ch10-n\">10</span>}</span></pre>",
+   "s": 2,
+   "t": "Check · Black box",
+   "h": "How many reach the copy?",
+   "q": "<p>The function below crashes on line 7 when byte 5 of the input is more than 16. A black-box fuzzer runs it on one million inputs of six random bytes each. About how many of those inputs reach line 7?</p><pre class=\"code ch10-pre\"><span class=\"ch10-l\" data-ln=\"q:1\"><span class=\"ch10-n\">1</span>int parse (unsigned char *b) {</span><span class=\"ch10-l\" data-ln=\"q:2\"><span class=\"ch10-n\">2</span>  unsigned char buf[16];</span><span class=\"ch10-l\" data-ln=\"q:3\"><span class=\"ch10-n\">3</span>  if (b[0] == 0xFF)</span><span class=\"ch10-l\" data-ln=\"q:4\"><span class=\"ch10-n\">4</span>    if (b[1] == 0xD8)</span><span class=\"ch10-l\" data-ln=\"q:5\"><span class=\"ch10-n\">5</span>      if (b[2] == 0xFF) {</span><span class=\"ch10-l\" data-ln=\"q:6\"><span class=\"ch10-n\">6</span>        int len = b[5];            // length, read from the file</span><span class=\"ch10-l on\" data-ln=\"q:7\"><span class=\"ch10-n\">7</span>        memcpy (buf, b + 6, len);  // copy len bytes into buf</span><span class=\"ch10-l\" data-ln=\"q:8\"><span class=\"ch10-n\">8</span>      }</span><span class=\"ch10-l\" data-ln=\"q:9\"><span class=\"ch10-n\">9</span>  return 0;</span><span class=\"ch10-l\" data-ln=\"q:10\"><span class=\"ch10-n\">10</span>}</span></pre>"
+  },
+  {
+   "id": "gb-loop",
+   "fp": "3|Grey-box fuzzing|Grey-box fuzzing: keep what reaches new code|",
+   "s": 3,
+   "t": "Grey-box fuzzing",
+   "h": "Grey-box fuzzing: keep what reaches new code",
+   "q": ""
+  },
+  {
+   "id": "instrumentation",
+   "fp": "3|Grey-box fuzzing|Instrumentation: how the fuzzer sees coverage|",
+   "s": 3,
+   "t": "Grey-box fuzzing",
+   "h": "Instrumentation: how the fuzzer sees coverage",
+   "q": ""
+  },
+  {
+   "id": "gb-climb",
+   "fp": "3|Grey-box fuzzing|Coverage feedback, run by run on parse|",
+   "s": 3,
+   "t": "Grey-box fuzzing",
+   "h": "Coverage feedback, run by run on parse",
+   "q": ""
+  },
+  {
+   "id": "check-gb",
+   "fp": "3|Check · Grey box|Which mutant joins the corpus?|<p>A grey-box fuzzer is testing a program whose graph has blocks 0 to 4. So far its inputs have covered blocks 0, 1 and 4. Four mutants have just run. Which one is added to the corpus?</p>",
+   "s": 3,
+   "t": "Check · Grey box",
+   "h": "Which mutant joins the corpus?",
+   "q": "<p>A grey-box fuzzer is testing a program whose graph has blocks 0 to 4. So far its inputs have covered blocks 0, 1 and 4. Four mutants have just run. Which one is added to the corpus?</p>"
+  },
+  {
+   "id": "mut-ops",
+   "fp": "4|Input mutation|Mutation operators: small changes to a real input|",
+   "s": 4,
+   "t": "Input mutation",
+   "h": "Mutation operators: small changes to a real input",
+   "q": ""
+  },
+  {
+   "id": "seeds",
+   "fp": "4|Input mutation|Seeds: start from valid inputs|",
+   "s": 4,
+   "t": "Input mutation",
+   "h": "Seeds: start from valid inputs",
+   "q": ""
+  },
+  {
+   "id": "whitebox",
+   "fp": "5|White box and the three kinds|White-box fuzzing, and the three kinds side by side|",
+   "s": 5,
+   "t": "White box and the three kinds",
+   "h": "White-box fuzzing, and the three kinds side by side",
+   "q": ""
+  },
+  {
+   "id": "check-kinds",
+   "fp": "5|Check · The three kinds|Which kind of fuzzer is it?|<p>A testing tool reads a program's source code, writes down the condition each branch needs, and solves those conditions to build an input that takes each branch. Which kind of fuzzer is it?</p>",
+   "s": 5,
+   "t": "Check · The three kinds",
+   "h": "Which kind of fuzzer is it?",
+   "q": "<p>A testing tool reads a program's source code, writes down the condition each branch needs, and solves those conditions to build an input that takes each branch. Which kind of fuzzer is it?</p>"
+  },
+  {
+   "id": "finish",
+   "fp": "5|Finish||",
+   "s": 5,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": []
+}

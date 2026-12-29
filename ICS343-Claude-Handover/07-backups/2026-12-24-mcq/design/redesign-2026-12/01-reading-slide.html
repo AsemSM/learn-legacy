@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: reading slide with a graph figure (Direction A)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<header class="top" data-view="Learn" data-rail="1" data-crumb="Graphs from design elements" data-prog="9 of 24|37"></header>
+<div class="layout">
+  <aside class="rail" aria-label="Lesson contents">
+    <h2>Graphs from design elements</h2>
+    <p class="sub">Chapter 7, 9 of 24 slides seen</p>
+    <div class="group">Call graphs</div>
+    <ol>
+      <li><a href="#">Units and the calls between them</a></li>
+      <li><a href="#">What a call graph loses</a></li>
+      <li><a href="#">Node coverage on f1 to f6<span class="count">Check</span></a></li>
+    </ol>
+    <div class="group">Data across a call</div>
+    <ol>
+      <li><a href="#">Caller, callee and callsite</a></li>
+      <li><a href="#" aria-current="page">Last-defs and first-uses</a></li>
+      <li><a href="#">trash and takeOut, traced</a></li>
+      <li><a href="#">The pair that cannot run</a></li>
+      <li><a href="#">Coupling du-pairs<span class="count">Check</span></a></li>
+    </ol>
+    <div class="group">Classes</div>
+    <ol>
+      <li><a href="#">Inheritance and polymorphism</a></li>
+      <li><a href="04-practice.html">Problem set 7.4<span class="count">0 of 3</span></a></li>
+    </ol>
+  </aside>
+  <main class="stage">
+    <p class="kicker">Data across a call</p>
+    <h1 class="slide-title">Last-defs and first-uses</h1>
+    <div class="wide">
+      <div class="prose">
+        <p>When one unit calls another, a value crosses the call: the caller's <b>actual parameter</b> <code>x</code> becomes the callee's <b>formal parameter</b> <code>y</code>. Testing that hand-over does not need every definition in the caller, only the ones that can still reach the call.</p>
+        <p>A <span class="term">last-def</span> is a node that defines <code>x</code> and has a def-clear path from itself, through the callsite, to a use in the other unit. A <span class="term">first-use</span> is a node that uses <code>y</code> and can be reached from the callsite with no other definition or use of <code>y</code> on the way.</p>
+        <p>Node 1 is not a last-def: every path from it passes node 2, which defines <code>x</code> again. So the last-defs are 2 and 3, the first-uses are 11 and 12, and pairing each with each gives four coupling du-pairs.</p>
+        <div class="remember">
+          <p class="lbl">Remember</p>
+          <p><mark>A last-def is the last definition that can still reach the call; a first-use is the first use the value meets on the other side.</mark></p>
+        </div>
+      </div>
+      <figure class="fig">
+        <div class="fig-ctl"><span>Show</span>
+          <div class="seg small" role="group" aria-label="Show on the graph">
+            <button aria-pressed="false" data-show="def">Last-defs</button><button aria-pressed="false" data-show="use">First-uses</button><button aria-pressed="true" data-show="both">Both</button>
+          </div>
+        </div>
+        <div class="fig-scroll" tabindex="0" role="region" aria-label="Graph, scrolls sideways on small screens"><svg viewBox="0 0 600 380" role="img" aria-labelledby="figT">
+          <title id="figT">Caller graph with nodes 1 to 4, node 4 calls B; callee B with nodes 11 and 12 leading to print(y). Last-defs 2 and 3, first-uses 11 and 12.</title>
+          <defs><marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="arrow" d="M0 0L8 4L0 8z"/></marker></defs>
+          <text class="unit" x="110" y="18" text-anchor="middle">Caller</text>
+          <text class="unit" x="490" y="18" text-anchor="middle">Callee</text>
+          <path class="edge" d="M110 72V116" marker-end="url(#ah)"/>
+          <path class="edge" d="M110 154V266" marker-end="url(#ah)"/>
+          <path class="edge" d="M140 154L200 200" marker-end="url(#ah)"/>
+          <path class="edge" d="M200 238L146 266" marker-end="url(#ah)"/>
+          <path class="call" d="M110 304V346Q110 362 126 362H339Q355 362 355 346V152Q355 136 371 136H442" marker-end="url(#ah)"/>
+          <text class="lab" x="232" y="354" text-anchor="middle" style="fill:var(--muted);font-weight:500">x passed as y</text>
+          <path class="edge" d="M470 154L440 200" marker-end="url(#ah)"/>
+          <path class="edge" d="M510 154L540 200" marker-end="url(#ah)"/>
+          <path class="edge" d="M460 238L478 282" marker-end="url(#ah)"/>
+          <path class="edge" d="M520 238L502 282" marker-end="url(#ah)"/>
+          <g class="node n1 dim"><text class="nid" x="52" y="59" text-anchor="end">1</text><rect x="60" y="36" width="100" height="36" rx="4"/><text x="110" y="59" text-anchor="middle">x = 5</text></g>
+          <text class="lab" x="172" y="51" style="fill:var(--muted);font-weight:500">redefined at 2</text>
+          <text class="lab" x="172" y="67" style="fill:var(--muted);font-weight:500">on every path</text>
+          <g class="node d def"><text class="nid" x="52" y="141" text-anchor="end">2</text><rect x="60" y="118" width="100" height="36" rx="4"/><text x="110" y="141" text-anchor="middle">x = 4</text></g>
+          <text class="lab def d" x="172" y="141">last-def</text>
+          <g class="node d def"><text class="nid" x="168" y="225" text-anchor="end">3</text><rect x="176" y="202" width="100" height="36" rx="4"/><text x="226" y="225" text-anchor="middle">x = 3</text></g>
+          <text class="lab def d" x="284" y="225">last-def</text>
+          <g class="node"><text class="nid" x="52" y="291" text-anchor="end">4</text><rect x="60" y="268" width="100" height="36" rx="4"/><text x="110" y="291" text-anchor="middle">B (x)</text></g>
+          <text class="lab" x="172" y="291" style="fill:var(--muted);font-weight:500">callsite</text>
+          <g class="node"><rect x="445" y="118" width="90" height="36" rx="4"/><text x="490" y="141" text-anchor="middle">B (int y)</text></g>
+          <g class="node u use"><text class="nid" x="380" y="225" text-anchor="end">11</text><rect x="385" y="202" width="90" height="36" rx="4"/><text x="430" y="225" text-anchor="middle">Z = y</text></g>
+          <g class="node u use"><text class="nid" x="500" y="225" text-anchor="end">12</text><rect x="505" y="202" width="90" height="36" rx="4"/><text x="550" y="225" text-anchor="middle">T = y</text></g>
+          <text class="lab use u" x="385" y="256">first-use</text>
+          <text class="lab use u" x="595" y="256" text-anchor="end">first-use</text>
+          <g class="node"><rect x="445" y="284" width="90" height="36" rx="4"/><text x="490" y="307" text-anchor="middle">print (y)</text></g>
+        </svg></div>
+        <p class="pairs-line"><span>Coupling du-pairs at node 4</span> <code>(2, 11)</code> <code>(2, 12)</code> <code>(3, 11)</code> <code>(3, 12)</code></p>
+        <figcaption>The professor's Example 2 from deck 7, laid out as on the slide. Solid outline: last-def. Dashed outline: first-use. Pairs are written (last-def, first-use).</figcaption>
+      </figure>
+    </div>
+  </main>
+</div>
+<nav class="nav" aria-label="Slides">
+  <button class="btn">Back</button>
+  <span class="next-t">Next: trash and takeOut, traced</span>
+  <button class="btn primary">Next</button>
+</nav>
+<script src="shell.js"></script>
+<script>
+document.querySelectorAll('[data-show]').forEach(function(b){b.addEventListener('click',function(){
+  document.querySelectorAll('[data-show]').forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+  var m=b.dataset.show;document.querySelectorAll('svg .d').forEach(function(e){e.classList.toggle('dim',m==='use')});
+  document.querySelectorAll('svg .u').forEach(function(e){e.classList.toggle('dim',m==='def')});
+})});
+</script>
+</body>
+</html>

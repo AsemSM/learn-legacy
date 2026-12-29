@@ -1,0 +1,87 @@
+express 5.3.0 node v24.13.0
+W6-N1 http server, /about
+  GET /about -> 200 [text/html] "<h1>Hello, Node.js!</h1>"
+     terminal: (nothing)
+W6-N3 http server without end()
+  GET / -> NO RESPONSE
+     terminal: callback ran
+W6-N9 static: hello.html, bye.html
+  GET /hello.html -> 200 [text/html; charset=utf-8] "<!DOCTYPE html> <html><title>Hello Express</title><body><h1>Hello, Express!</h1></body></h"
+     terminal: (nothing)
+  GET /bye.html -> 404 [text/html; charset=utf-8] "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head"
+     terminal: (nothing)
+W6-N12 routes
+  POST /hello -> 404 [text/html; charset=utf-8] "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head"
+     terminal: (nothing)
+  GET /Hello -> 200 [text/html; charset=utf-8] "<h1>Hello, Express!</h1>"
+     terminal: (nothing)
+  GET /hello/ -> 200 [text/html; charset=utf-8] "<h1>Hello, Express!</h1>"
+     terminal: (nothing)
+  GET /hellooo -> 404 [text/html; charset=utf-8] "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head"
+     terminal: (nothing)
+  GET /hello?x=1 -> 200 [text/html; charset=utf-8] "<h1>Hello, Express!</h1>"
+     terminal: (nothing)
+W6-N13 logRequest after the route
+  GET /hello -> 200 [text/html; charset=utf-8] "<h1>Hello, Express!</h1>"
+     terminal: (nothing)
+  GET /other -> 404 [text/html; charset=utf-8] "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head"
+     terminal: Request: GET for /other
+W6-N14 logRequest without next()
+  GET /hello -> NO RESPONSE
+     terminal: Request: GET for /hello
+W6-N24 written: fixed logRequest
+  GET /hello -> 200 [text/html; charset=utf-8] "<h1>Hello, Express!</h1>"
+     terminal: Request: GET for /hello
+W6-N16 form POST with urlencoded (type of age)
+  POST /hello -> 200 [text/html; charset=utf-8] "<h1>Hello, Tamika!</h1><p>You are 24 years old.</p>"
+     terminal: typeof req.body.age: string
+  POST /hello -> 200 [text/html; charset=utf-8] "<h1>Hello, !</h1><p>You are 24 years old.</p>"
+     terminal: typeof req.body.age: string
+W6-N17 form POST without urlencoded
+  POST /hello -> 500 [text/html; charset=utf-8] "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head"
+     terminal: (nothing)
+TypeError: Cannot read properties of undefined (reading 'name')
+    at formRoute (C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\courses\swe363\ch6\_verify\practice-keys.js:34:59)
+    at Layer.handleRequest (C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\courses\swe363\ch6\_verify\e5\node_modules\router\lib\layer.js:169:33)
+    at next (C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\courses\swe363\ch6\_verify\e5\node_modules\router\lib\route.js:163:13)
+    at Route.dispatch (C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\courses\swe363\ch6\_verify\e5\node_modules\router\lib\route.js:123:3)
+    at handle (C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\courses\swe363\ch6\_verify\e5\node_modules\router\index.js:449:11)
+    at Layer.handleRequest (C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\courses\swe363\ch6\_verify\e5\node_modules\router\lib\layer.js:169:33)
+    at C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\courses\swe363\ch6\_verify\e5\node_modules\router\index.js:309:15
+    at processParams (C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\courses\swe363\ch6\_verify\e5\node_modules\router\index.js:619:12)
+    at next (C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\courses\swe363\ch6\_verify\e5\node_modules\router\index.js:305:5)
+    at router.handle (C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\courses\swe363\ch6\_verify\e5\node_modules\router\index.js:187:3)
+W6-N19 query
+  GET /hello?name=Doctor+Who&age=21 -> 200 [text/html; charset=utf-8] "<h1>Hello, Doctor Who!</h1><p>You are 21 years old.</p>"
+     terminal: (nothing)
+  GET /hello -> 200 [text/html; charset=utf-8] "<h1>Hello, undefined!</h1><p>You are undefined years old.</p>"
+     terminal: (nothing)
+  GET /hello?name=Bob&age=21 -> 200 [text/html; charset=utf-8] "<h1>Hello, Bob!</h1><p>You are 21 years old.</p>"
+     terminal: (nothing)
+W6-N20 route parameters
+  GET /users/abc -> 200 [text/html; charset=utf-8] "<h1>Profile for abc</h1>"
+     terminal: (nothing)
+  GET /users/jblack?x=1 -> 200 [text/html; charset=utf-8] "<h1>Profile for jblack</h1>"
+     terminal: (nothing)
+  GET /users/ -> 404 [text/html; charset=utf-8] "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head"
+     terminal: (nothing)
+  GET /user/jblack -> 404 [text/html; charset=utf-8] "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head"
+     terminal: (nothing)
+  GET /users/a/b -> 404 [text/html; charset=utf-8] "<!DOCTYPE html> <html lang=\"en\"> <head> <meta charset=\"utf-8\"> <title>Error</title> </head"
+     terminal: (nothing)
+W6-N21 weather
+  GET /weather/12345 -> 404 [application/json; charset=utf-8] "{\"error\":\"Unknown ZIP code\"}"
+     terminal: (nothing)
+  GET /weather/80015 -> 200 [application/json; charset=utf-8] "{\"high\":95,\"low\":72}"
+     terminal: (nothing)
+W6-N21 weather without next()
+  GET /weather/80015 -> NO RESPONSE
+     terminal: (nothing)
+W6-N5 npm semver, ^1.9.1 satisfies: 1.9.1=true 1.9.2=true 1.10.0=true 2.0.0=false 1.8.9=false
+W6-N25 "export const name = \"Alex\";" -> ok
+W6-N25 "const export name = \"Alex\";" -> SyntaxError: Unexpected token 'export'
+W6-N25 "function sayHi() {}\nexport sayHi;" -> SyntaxError: Unexpected token 'export'
+W6-N25 "export function item1() {}" -> ok
+W6-N25 "function sayHello() {}\nfunction sayHi() {}\nexport { sayHello, sayHi };" -> ok
+W6-N25 "function sayGoodbye() {}\nexport default sayGoodbye;\nfunction sayAdios() {}" -> ok
+W6-N25 "function sayGoodbye() {}\nexport default sayGoodbye;\nexport default function sayAdios() {}" -> SyntaxError: Duplicate export of 'default'

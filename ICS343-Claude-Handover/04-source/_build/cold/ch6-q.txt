@@ -1,0 +1,677 @@
+### B6-1-2-1 [type]
+A ______ attribute becomes a column that is never NULL.
+
+
+### B6-1-2-2 [type]
+A ______ primary key is easy to specify in a WHERE clause.
+
+
+### B6-1-2-3 [type]
+_______ columns contain no descriptive information and make good primary keys.
+
+
+### B6-1-2-4 [type]
+A _______ primary key reduces cascading updates in the database.
+
+
+### B6-1-4-1 [tf]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Vehicle","attrs":["ManufacturerName R","MakeCode R","YearNumber R","LicensePlateNumber R U","VehicleIdentificationNumber R U","DealerInvoiceNumber U"]}],"rels":[]}}
+Vehicle is a strong entity. Which of the following is a good primary key for the Vehicle table?
+statement 0: DealerInvoiceNumber
+
+### B6-1-4-2 [tf]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Vehicle","attrs":["ManufacturerName R","MakeCode R","YearNumber R","LicensePlateNumber R U","VehicleIdentificationNumber R U","DealerInvoiceNumber U"]}],"rels":[]}}
+Vehicle is a strong entity. Which of the following is a good primary key for the Vehicle table?
+statement 0: LicensePlateNumber
+
+### B6-1-4-3 [tf]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Vehicle","attrs":["ManufacturerName R","MakeCode R","YearNumber R","LicensePlateNumber R U","VehicleIdentificationNumber R U","DealerInvoiceNumber U"]}],"rels":[]}}
+Vehicle is a strong entity. Which of the following is a good primary key for the Vehicle table?
+statement 0: VehicleIdentificationNumber
+
+### B6-1-4-4 [tf]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Vehicle","attrs":["ManufacturerName R","MakeCode R","YearNumber R","LicensePlateNumber R U","VehicleIdentificationNumber R U","DealerInvoiceNumber U"]}],"rels":[]}}
+Vehicle is a strong entity. Which of the following is a good primary key for the Vehicle table?
+statement 0: (ManufacturerName, MakeCode, YearNumber)
+
+### B6-1-4-5 [tf]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Vehicle","attrs":["ManufacturerName R","MakeCode R","YearNumber R","LicensePlateNumber R U","VehicleIdentificationNumber R U","DealerInvoiceNumber U"]}],"rels":[]}}
+Vehicle is a strong entity. Which of the following is a good primary key for the Vehicle table?
+statement 0: A new artificial key
+
+### B6-1-7-1 [tf]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Airport","attrs":["AirportCode R U","AirportName R U","RunwayQuantity"],"pk":["AirportCode"]},{"name":"Runway","attrs":["RunwayNumber R","RunwayName","LengthMeters R","DirectionCode R","FederalRunwayCode R U"],"pk":["RunwayNumber"]}],"rels":[{"a":"Airport","b":"Runway","am":"one","ar":true,"bm":"many","id":"a"}]}}
+Runway is a weak entity, identified by the strong entity Airport. AirportCode is the primary key of the Airport table. At each airport, runway number is unique.
+Which of the following is a good primary key for the Runway table?
+statement 0: (AirportCode, RunwayName)
+
+### B6-1-7-2 [tf]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Airport","attrs":["AirportCode R U","AirportName R U","RunwayQuantity"],"pk":["AirportCode"]},{"name":"Runway","attrs":["RunwayNumber R","RunwayName","LengthMeters R","DirectionCode R","FederalRunwayCode R U"],"pk":["RunwayNumber"]}],"rels":[{"a":"Airport","b":"Runway","am":"one","ar":true,"bm":"many","id":"a"}]}}
+Runway is a weak entity, identified by the strong entity Airport. AirportCode is the primary key of the Airport table. At each airport, runway number is unique.
+Which of the following is a good primary key for the Runway table?
+statement 0: (AirportCode, RunwayNumber)
+
+### B6-1-7-3 [tf]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Airport","attrs":["AirportCode R U","AirportName R U","RunwayQuantity"],"pk":["AirportCode"]},{"name":"Runway","attrs":["RunwayNumber R","RunwayName","LengthMeters R","DirectionCode R","FederalRunwayCode R U"],"pk":["RunwayNumber"]}],"rels":[{"a":"Airport","b":"Runway","am":"one","ar":true,"bm":"many","id":"a"}]}}
+Runway is a weak entity, identified by the strong entity Airport. AirportCode is the primary key of the Airport table. At each airport, runway number is unique.
+Which of the following is a good primary key for the Runway table?
+statement 0: (AirportName, RunwayNumber)
+
+### B6-1-7-4 [tf]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Airport","attrs":["AirportCode R U","AirportName R U","RunwayQuantity"],"pk":["AirportCode"]},{"name":"Runway","attrs":["RunwayNumber R","RunwayName","LengthMeters R","DirectionCode R","FederalRunwayCode R U"],"pk":["RunwayNumber"]}],"rels":[{"a":"Airport","b":"Runway","am":"one","ar":true,"bm":"many","id":"a"}]}}
+Runway is a weak entity, identified by the strong entity Airport. AirportCode is the primary key of the Airport table. At each airport, runway number is unique.
+Which of the following is a good primary key for the Runway table?
+statement 0: FederalRunwayCode
+
+### B6-1-7-5 [tf]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Airport","attrs":["AirportCode R U","AirportName R U","RunwayQuantity"],"pk":["AirportCode"]},{"name":"Runway","attrs":["RunwayNumber R","RunwayName","LengthMeters R","DirectionCode R","FederalRunwayCode R U"],"pk":["RunwayNumber"]}],"rels":[{"a":"Airport","b":"Runway","am":"one","ar":true,"bm":"many","id":"a"}]}}
+Runway is a weak entity, identified by the strong entity Airport. AirportCode is the primary key of the Airport table. At each airport, runway number is unique.
+Which of the following is a good primary key for the Runway table?
+statement 0: (AirportCode, DirectionCode)
+
+### B6-1-9-1 [type]
+The subtype table primary key is identical to the _______ table primary key.
+
+
+### B6-1-9-2 [type]
+The primary key of a subtype table is also a ________.
+
+
+### B6-1-9-3 [type]
+The foreign key in the subtype table usually has the referential integrity action ________ on primary key delete.
+
+
+### B6-1-9-4 [type]
+The foreign key in a subtype table implements the ________ relationship between subtype and supertype entities.
+
+
+### B6-1-10-1 [tf]
+Is the statement true or false?
+statement 0: After the 'implement entities' step is completed, table and column specifications are final.
+
+### B6-1-10-2 [tf]
+Is the statement true or false?
+statement 0: All design decisions in the 'implement entities' step are affected by the database system.
+
+### B6-1-10-3 [tf]
+Is the statement true or false?
+statement 0: Occasionally, database design skips a formal conceptual design phase and begins with logical design.
+
+### B6-1-10-4 [tf]
+Is the statement true or false?
+statement 0: The activities of the 'implement entities' step are always executed in sequential order.
+
+### B6-1-C1 [multi]
+Assume the following rules:
+An Ethernet card's hardware address always stays the same.
+Each Ethernet card has a hardware address.
+An Ethernet card's hardware address is long and hard to type.
+No two Ethernet cards have the same hardware address.
+An Ethernet card's hardware address does not contain descriptive information.
+Which of the following properties does the HardwareAddress attribute have?
+0) Unique
+1) Required
+2) Stable
+3) Simple
+4) Meaningless
+
+### B6-2-2-1 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Aircraft","attrs":["AircraftCode R U","AircraftType"],"pk":["AircraftCode"]},{"name":"Flight","attrs":["FlightNumber R","AirlineCode R","DepartureTime"],"uniq":[["FlightNumber","AirlineCode"]],"pk":["FlightNumber","AirlineCode"]}],"rels":[{"a":"Aircraft","b":"Flight","name":"AssignedTo","am":"one","ar":false,"bm":"many","br":false,"prefix":"Assigned"}]}}
+Refer to the following relationship. The primary key of the Aircraft table is AircraftCode. The primary key of the Flight table is (FlightNumber, AirlineCode).
+In which table is the foreign key placed?
+0) Aircraft
+1) Flight
+2) The table with fewer rows
+
+### B6-2-2-2 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Aircraft","attrs":["AircraftCode R U","AircraftType"],"pk":["AircraftCode"]},{"name":"Flight","attrs":["FlightNumber R","AirlineCode R","DepartureTime"],"uniq":[["FlightNumber","AirlineCode"]],"pk":["FlightNumber","AirlineCode"]}],"rels":[{"a":"Aircraft","b":"Flight","name":"AssignedTo","am":"one","ar":false,"bm":"many","br":false,"prefix":"Assigned"}]}}
+Refer to the following relationship. The primary key of the Aircraft table is AircraftCode. The primary key of the Flight table is (FlightNumber, AirlineCode).
+What is the name of the new foreign key?
+0) FlightNumber
+1) AircraftCode
+2) AssignedAircraftCode
+
+### B6-2-2-3 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Aircraft","attrs":["AircraftCode R U","AircraftType"],"pk":["AircraftCode"]},{"name":"Flight","attrs":["FlightNumber R","AirlineCode R","DepartureTime"],"uniq":[["FlightNumber","AirlineCode"]],"pk":["FlightNumber","AirlineCode"]}],"rels":[{"a":"Aircraft","b":"Flight","name":"AssignedTo","am":"one","ar":false,"bm":"many","br":false,"prefix":"Assigned"}]}}
+Refer to the following relationship. The primary key of the Aircraft table is AircraftCode. The primary key of the Flight table is (FlightNumber, AirlineCode).
+Is the foreign key column required?
+0) Yes
+1) No
+2) Cannot be determined from the diagram.
+
+### B6-2-4-1 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Passenger","attrs":["PassengerKey R U","PassengerName"],"pk":["PassengerKey"]},{"name":"PassengerContact","attrs":["ContactNumber R U","ContactName","ContactPhoneNumber"],"pk":["ContactNumber"]}],"rels":[{"a":"Passenger","b":"PassengerContact","name":"Provides","am":"one","ar":true,"bm":"one","br":false,"fkIn":"b"}]}}
+Some passengers provide a personal contact to the airline, in case of emergency. The primary key of the Passenger table is PassengerKey. The primary key of the PassengerContact table is ContactNumber.
+In which table is the foreign key placed?
+0) Passenger
+1) PassengerContact
+2) Cannot be determined from the diagram.
+
+### B6-2-4-2 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Passenger","attrs":["PassengerKey R U","PassengerName"],"pk":["PassengerKey"]},{"name":"PassengerContact","attrs":["ContactNumber R U","ContactName","ContactPhoneNumber"],"pk":["ContactNumber"]}],"rels":[{"a":"Passenger","b":"PassengerContact","name":"Provides","am":"one","ar":true,"bm":"one","br":false,"fkIn":"b"}]}}
+Some passengers provide a personal contact to the airline, in case of emergency. The primary key of the Passenger table is PassengerKey. The primary key of the PassengerContact table is ContactNumber.
+What is the name of the new foreign key?
+0) Passenger
+1) ContactNumber
+2) PassengerKey
+
+### B6-2-4-3 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Passenger","attrs":["PassengerKey R U","PassengerName"],"pk":["PassengerKey"]},{"name":"PassengerContact","attrs":["ContactNumber R U","ContactName","ContactPhoneNumber"],"pk":["ContactNumber"]}],"rels":[{"a":"Passenger","b":"PassengerContact","name":"Provides","am":"one","ar":true,"bm":"one","br":false,"fkIn":"b"}]}}
+Some passengers provide a personal contact to the airline, in case of emergency. The primary key of the Passenger table is PassengerKey. The primary key of the PassengerContact table is ContactNumber.
+Is the foreign key column required?
+0) Yes
+1) No
+2) Cannot be determined from the diagram.
+
+### B6-2-6-1 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Passenger","attrs":["PassengerKey R U","PassengerName"],"pk":["PassengerKey"]},{"name":"CreditCard","attrs":["CardNumber R U","CardType"],"pk":["CardNumber"]}],"rels":[{"a":"Passenger","b":"CreditCard","name":"Owns","am":"many","ar":true,"bm":"many","br":false}]}}
+A passenger may own several credit cards, and a credit card may be shared by family members. The primary key of the Passenger table is PassengerKey. The primary key of the CreditCard table is CardNumber.
+What is (are) the foreign key(s) in the new table?
+0) The new table contains no foreign keys.
+1) PassengerKey
+2) CardNumber
+3) PassengerKey and CardNumber
+
+### B6-2-6-2 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Passenger","attrs":["PassengerKey R U","PassengerName"],"pk":["PassengerKey"]},{"name":"CreditCard","attrs":["CardNumber R U","CardType"],"pk":["CardNumber"]}],"rels":[{"a":"Passenger","b":"CreditCard","name":"Owns","am":"many","ar":true,"bm":"many","br":false}]}}
+A passenger may own several credit cards, and a credit card may be shared by family members. The primary key of the Passenger table is PassengerKey. The primary key of the CreditCard table is CardNumber.
+What is the primary key of the new table?
+0) CardNumber
+1) (PassengerKey, CardNumber)
+2) The composite of PassengerKey, CardNumber, and a third column of the new table.
+
+### B6-2-6-3 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Passenger","attrs":["PassengerKey R U","PassengerName"],"pk":["PassengerKey"]},{"name":"CreditCard","attrs":["CardNumber R U","CardType"],"pk":["CardNumber"]}],"rels":[{"a":"Passenger","b":"CreditCard","name":"Owns","am":"many","ar":true,"bm":"many","br":false}]}}
+A passenger may own several credit cards, and a credit card may be shared by family members. The primary key of the Passenger table is PassengerKey. The primary key of the CreditCard table is CardNumber.
+What is the name of the new table?
+0) PassengerCreditCard
+1) Owns
+2) PassengerCreditCardOwnership
+
+### B6-2-7-1 [tf]
+Is the statement true or false?
+statement 0: Foreign keys always have the same name as the referenced primary key.
+
+### B6-2-7-2 [tf]
+Is the statement true or false?
+statement 0: Many-one and one-one relationships are always implemented before many-many relationships.
+
+### B6-2-7-3 [tf]
+Is the statement true or false?
+statement 0: The primary key of a table that implements a many-many relationship is composite.
+
+### B6-2-C1 [fill]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Employee","attrs":["EmployeeID R U"],"pk":["EmployeeID"]},{"name":"Department","attrs":["DepartmentName R U"],"pk":["DepartmentName"]}],"rels":[{"a":"Employee","b":"Department","name":"IsAssignedTo","am":"many","ar":true,"bm":"one","br":false}]}}
+These entities and attributes become tables and primary keys. Implement the relationship as a foreign key.
+part 0: In which table is the foreign key placed? options 0=Employee; 1=Department
+part 1: What is the name of the new foreign key? options 0=EmployeeID; 1=DepartmentName; 2=AssignedEmployeeID; 3=AssignedDepartmentName
+part 2: Is the foreign key column required? options 0=Yes; 1=No
+
+### B6-3-2-1 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Booking","attrs":["FlightNumber R","PassengerKey R","SeatNumber","UpdateTime P"],"uniq":[["FlightNumber","PassengerKey"]],"pk":["FlightNumber","PassengerKey"]}],"rels":[]}}
+The plural attribute UpdateTime records dates and times when passengers change their seat number. Singular attributes are implemented in the Booking table, which has primary key (FlightNumber, PassengerKey). The plural attribute is implemented in a new weak table.
+What is the name of the new table?
+0) Booking
+1) UpdateTime
+2) BookingUpdateTime
+
+### B6-3-2-2 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Booking","attrs":["FlightNumber R","PassengerKey R","SeatNumber","UpdateTime P"],"uniq":[["FlightNumber","PassengerKey"]],"pk":["FlightNumber","PassengerKey"]}],"rels":[]}}
+The plural attribute UpdateTime records dates and times when passengers change their seat number. Singular attributes are implemented in the Booking table, which has primary key (FlightNumber, PassengerKey). The plural attribute is implemented in a new weak table.
+What is the primary key of the new table?
+0) (FlightNumber, PassengerKey)
+1) (FlightNumber, PassengerKey, UpdateTime)
+2) UpdateTime
+
+### B6-3-2-3 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Booking","attrs":["FlightNumber R","PassengerKey R","SeatNumber","UpdateTime P"],"uniq":[["FlightNumber","PassengerKey"]],"pk":["FlightNumber","PassengerKey"]}],"rels":[]}}
+The plural attribute UpdateTime records dates and times when passengers change their seat number. Singular attributes are implemented in the Booking table, which has primary key (FlightNumber, PassengerKey). The plural attribute is implemented in a new weak table.
+Which column is a foreign key in the new table?
+0) FlightNumber only
+1) (FlightNumber, PassengerKey)
+2) The new table does not contain a foreign key
+
+### B6-3-4-1 [tf]
+Is the statement true or false?
+statement 0: Attribute names always include an attribute type.
+
+### B6-3-4-2 [tf]
+Is the statement true or false?
+statement 0: Data types are independent of the database system.
+
+### B6-3-4-3 [tf]
+Is the statement true or false?
+statement 0: Data type depends on attribute cardinality.
+
+### B6-3-6-1 [type]
+FIGURE [{"sys":"db-kit","kind":"tables","tables":[{"name":"Course","cols":[{"name":"DepartmentCode","pk":true},{"name":"CourseNumber","pk":true},{"name":"CourseName","u":true},{"name":"CreditQuantity","r":true},{"name":"CatalogCode","r":true,"u":true}],"uniq":[]}]},{"sys":"db-kit","kind":"sql","text":"CREATE TABLE Course (\n  DepartmentCode CHAR(3),\n  CourseNumber INT,\n  CourseName VARCHAR(30) __A__,\n  CreditQuantity TINYINT __B__,\n  CatalogCode CHAR(3) __C__,\n  __D__ (DepartmentCode, CourseNumber)\n);"}]
+Refer to the following table diagram. The table is implemented with the statement below it.
+What is A?
+
+
+### B6-3-6-2 [type]
+FIGURE [{"sys":"db-kit","kind":"tables","tables":[{"name":"Course","cols":[{"name":"DepartmentCode","pk":true},{"name":"CourseNumber","pk":true},{"name":"CourseName","u":true},{"name":"CreditQuantity","r":true},{"name":"CatalogCode","r":true,"u":true}],"uniq":[]}]},{"sys":"db-kit","kind":"sql","text":"CREATE TABLE Course (\n  DepartmentCode CHAR(3),\n  CourseNumber INT,\n  CourseName VARCHAR(30) __A__,\n  CreditQuantity TINYINT __B__,\n  CatalogCode CHAR(3) __C__,\n  __D__ (DepartmentCode, CourseNumber)\n);"}]
+Refer to the following table diagram. The table is implemented with the statement below it.
+What is B?
+
+
+### B6-3-6-3 [type]
+FIGURE [{"sys":"db-kit","kind":"tables","tables":[{"name":"Course","cols":[{"name":"DepartmentCode","pk":true},{"name":"CourseNumber","pk":true},{"name":"CourseName","u":true},{"name":"CreditQuantity","r":true},{"name":"CatalogCode","r":true,"u":true}],"uniq":[]}]},{"sys":"db-kit","kind":"sql","text":"CREATE TABLE Course (\n  DepartmentCode CHAR(3),\n  CourseNumber INT,\n  CourseName VARCHAR(30) __A__,\n  CreditQuantity TINYINT __B__,\n  CatalogCode CHAR(3) __C__,\n  __D__ (DepartmentCode, CourseNumber)\n);"}]
+Refer to the following table diagram. The table is implemented with the statement below it.
+What is C?
+
+
+### B6-3-6-4 [type]
+FIGURE [{"sys":"db-kit","kind":"tables","tables":[{"name":"Course","cols":[{"name":"DepartmentCode","pk":true},{"name":"CourseNumber","pk":true},{"name":"CourseName","u":true},{"name":"CreditQuantity","r":true},{"name":"CatalogCode","r":true,"u":true}],"uniq":[]}]},{"sys":"db-kit","kind":"sql","text":"CREATE TABLE Course (\n  DepartmentCode CHAR(3),\n  CourseNumber INT,\n  CourseName VARCHAR(30) __A__,\n  CreditQuantity TINYINT __B__,\n  CatalogCode CHAR(3) __C__,\n  __D__ (DepartmentCode, CourseNumber)\n);"}]
+Refer to the following table diagram. The table is implemented with the statement below it.
+What is D?
+
+
+### B6-3-7-1 [tf]
+Is the statement true or false?
+statement 0: Plural attributes are implemented as new weak tables.
+
+### B6-3-7-2 [tf]
+Is the statement true or false?
+statement 0: The logical design phase ends when attributes have been implemented as columns.
+
+### B6-3-7-3 [tf]
+Is the statement true or false?
+statement 0: An attribute name indicates the data type of the corresponding column.
+
+### B6-3-C1 [multi]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Course","attrs":["CourseID R U","CourseCode R U","CourseName R"]}],"rels":[]}}
+Which properties apply to each attribute? Tick every pair that is true.
+0) CourseID: Plural
+1) CourseID: Required
+2) CourseID: Unique
+3) CourseCode: Plural
+4) CourseCode: Required
+5) CourseCode: Unique
+6) CourseName: Plural
+7) CourseName: Required
+8) CourseName: Unique
+
+### B6-4-1-1 [written]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"store","attrs":[]},{"name":"staff","attrs":[]},{"name":"customer","attrs":[]},{"name":"phone","attrs":["phone_id R U","country_code R","phone_number R","phone_type"],"pk":["phone_id"]}],"rels":[{"a":"store","b":"phone","name":"has","am":"one","ar":false,"bm":"one","br":false,"fkIn":"a"},{"a":"staff","b":"phone","name":"has","am":"one","ar":false,"bm":"one","br":false,"fkIn":"a"},{"a":"customer","b":"phone","name":"has","am":"one","ar":false,"bm":"one","br":false,"fkIn":"a"}]}}
+The lab replaces the phone column of the address table with a new strong entity phone. Implement it as a table. Use the data type VARCHAR(12) for phone_type and INTEGER UNSIGNED for the other columns, choose the primary key, and add NOT NULL where the diagram asks for it.
+
+
+### B6-4-1-2 [fill]
+FIGURE [{"sys":"db-kit","kind":"er","er":{"entities":[{"name":"store","attrs":[]},{"name":"staff","attrs":[]},{"name":"customer","attrs":[]},{"name":"phone","attrs":["phone_id R U","country_code R","phone_number R","phone_type"],"pk":["phone_id"]}],"rels":[{"a":"store","b":"phone","name":"has","am":"one","ar":false,"bm":"one","br":false,"fkIn":"a"},{"a":"staff","b":"phone","name":"has","am":"one","ar":false,"bm":"one","br":false,"fkIn":"a"},{"a":"customer","b":"phone","name":"has","am":"one","ar":false,"bm":"one","br":false,"fkIn":"a"}]}},{"sys":"db-kit","kind":"sql","text":"ALTER TABLE customer\n  ADD COLUMN phone_id INTEGER UNSIGNED __1__;\n\nALTER TABLE customer\n  ADD FOREIGN KEY (__2__) REFERENCES __3__(phone_id)\n  ON DELETE __4__ ON UPDATE __5__;"}]
+Now implement the relationship between customer and phone. The foreign key goes in customer. The delete rule is SET NULL and the update rule is CASCADE. Complete the two statements.
+part 0: 1
+part 1: 2
+part 2: 3
+part 3: 4
+part 4: 5
+
+### B6-4-1-3 [written]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"store","attrs":[]},{"name":"staff","attrs":[]},{"name":"customer","attrs":[]},{"name":"phone","attrs":["phone_id R U","country_code R","phone_number R","phone_type"],"pk":["phone_id"]}],"rels":[{"a":"store","b":"phone","name":"has","am":"one","ar":false,"bm":"one","br":false,"fkIn":"a"},{"a":"staff","b":"phone","name":"has","am":"one","ar":false,"bm":"one","br":false,"fkIn":"a"},{"a":"customer","b":"phone","name":"has","am":"one","ar":false,"bm":"one","br":false,"fkIn":"a"}]}}
+The lab puts the foreign key phone_id in customer, staff and store, and gives it SET NULL on delete. Weak tables and subtype tables usually get CASCADE on delete. Explain why SET NULL fits here and CASCADE does not, and which mark of the diagram makes SET NULL possible.
+
+
+### B6-5-1-1 [written]
+FIGURE {"sys":"db-kit","kind":"tables","tables":[{"name":"person","cols":[{"name":"person_id","pk":true},{"name":"first_name","r":true},{"name":"last_name","r":true},{"name":"address_id","fk":{"table":"address","col":"address_id"}},{"name":"email"},{"name":"active","r":true},{"name":"last_update","r":true}],"uniq":[]},{"name":"staff","cols":[{"name":"person_id","pk":true,"fk":{"table":"person","col":"person_id"}},{"name":"store_id","r":true,"fk":{"table":"store","col":"store_id"}},{"name":"picture"},{"name":"username","u":true},{"name":"password"}],"uniq":[]},{"name":"customer","cols":[{"name":"person_id","pk":true,"fk":{"table":"person","col":"person_id"}},{"name":"rewards_number","u":true},{"name":"create_date","r":true}],"uniq":[]},{"name":"address","cols":[{"name":"address_id","pk":true}],"uniq":[]},{"name":"store","cols":[{"name":"store_id","pk":true}],"uniq":[]}]}
+In this lab customer and staff become subtypes of a new supertype person. The common columns are already in person. Write the ALTER TABLE statements for staff: drop its old primary key column staff_id, add the new primary key, and implement the IsA relationship with CASCADE for both rules. The data type of person_id is SMALLINT UNSIGNED.
+
+
+### B6-5-1-2 [order]
+FIGURE {"sys":"db-kit","kind":"tables","tables":[{"name":"person","cols":[{"name":"person_id","pk":true},{"name":"first_name","r":true},{"name":"last_name","r":true},{"name":"address_id","fk":{"table":"address","col":"address_id"}},{"name":"email"},{"name":"active","r":true},{"name":"last_update","r":true}],"uniq":[]},{"name":"staff","cols":[{"name":"person_id","pk":true,"fk":{"table":"person","col":"person_id"}},{"name":"store_id","r":true,"fk":{"table":"store","col":"store_id"}},{"name":"picture"},{"name":"username","u":true},{"name":"password"}],"uniq":[]},{"name":"customer","cols":[{"name":"person_id","pk":true,"fk":{"table":"person","col":"person_id"}},{"name":"rewards_number","u":true},{"name":"create_date","r":true}],"uniq":[]},{"name":"address","cols":[{"name":"address_id","pk":true}],"uniq":[]},{"name":"store","cols":[{"name":"store_id","pk":true}],"uniq":[]}]}
+The lab moves the common columns of customer and staff into a new supertype table person. Put the work on the staff table in the order of the lab.
+put in order: Add person_id to staff as the new primary key / Add the foreign key on person_id that references person / Create the table person with the common columns and its foreign key on address_id / Drop address_id and the other common columns from staff / Drop the foreign key constraint on address_id in staff / Drop the old primary key column of staff
+
+### X6-1 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Doctor","attrs":["DoctorNumber R U","DoctorName R"]},{"name":"Patient","attrs":["PatientNumber R U","PatientName R"]}],"rels":[{"a":"Doctor","b":"Patient","name":"Treats","am":"one","ar":false,"bm":"many","br":true}]}}
+A clinic drew this line between its doctors and its patients. Which statement does it make?
+0) Every patient has a doctor, but a doctor may have no patients.
+1) A patient may have no doctor, but every doctor has at least one patient.
+2) A patient may have several doctors, but every doctor has exactly one patient.
+3) A patient may have no doctor, and a doctor may have no patients.
+
+### X6-2 [mcq]
+Every driver in a company has exactly one parking space. A parking space is given to at most one driver, and some spaces are empty. Which marks belong on the line between Driver and ParkingSpace? Each option names the mark nearest the box first and the mark behind it second.
+0) Beside ParkingSpace a bar and a circle, beside Driver a bar and a bar.
+1) Beside ParkingSpace a bar and a circle, beside Driver a bar and a circle.
+2) Beside ParkingSpace a bar and a bar, beside Driver a bar and a circle.
+3) Beside ParkingSpace a bar and a bar, beside Driver a crow's foot and a circle.
+
+### X6-3 [mcq]
+FIGURE [{"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Room","attrs":["BuildingCode R","DoorNumber R","PhoneNumber U","SeatQuantity"],"uniq":[["BuildingCode","DoorNumber"]],"pk":["BuildingCode","DoorNumber"]}],"rels":[]}},{"sys":"db-kit","kind":"rows","tables":[{"name":"Room","cols":["BuildingCode","DoorNumber","PhoneNumber","SeatQuantity"],"pk":["BuildingCode","DoorNumber"],"rows":[["B1",101,5550,30],["B1",102,"NULL",30],["B2",101,"NULL","NULL"]]}]}]
+A university stores its rooms by the marks in the drawing. The table already holds the three rows shown. Which new row breaks a promise of the drawing?
+0) (B2, 102, NULL, 30)
+1) (B3, 101, 5551, NULL)
+2) (B1, 104, NULL, NULL)
+3) (B1, 103, 5550, 40)
+
+### X6-4 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Restaurant","attrs":["RestaurantCode R U"]},{"name":"DiningTable","attrs":["TableNumber R","SeatQuantity R"]}],"rels":[{"a":"Restaurant","b":"DiningTable","am":"one","ar":true,"bm":"one","br":true,"id":"b"}]}}
+In a chain of restaurants, table numbers start again at 1 in every restaurant. A student wants to show that a dining table is identified by its restaurant, and draws the line below. What does the drawing really say?
+0) DiningTable is weak and is identified by Restaurant.
+1) Both are weak, since each one needs the other.
+2) Restaurant is weak and is identified by DiningTable.
+3) Both are strong, since the diamond only means required.
+
+### X6-5 [mcq]
+FIGURE {"sys":"db-kit","kind":"tables","tables":[{"name":"Box","cols":["*OrderNumber >Orders.OrderNumber","*BoxNumber","TrackingCode U","WeightQuantity","CarrierCode R >Carrier.CarrierCode"]},{"name":"Orders","cols":["*OrderNumber"]},{"name":"Carrier","cols":["*CarrierCode","CarrierName R"]}]}
+How many of the five columns in this table diagram may hold the same value in two different rows, but may never be NULL?
+0) One
+1) Two
+2) Three
+3) Four
+
+### X6-6 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Recipe","attrs":["RecipeCode R U","RecipeTitle R","TagName P","VideoNumber U"]}],"rels":[]}}
+A cooking site describes its recipes with this entity. Which situation does the drawing allow?
+0) Two recipes have the same TagName.
+1) Two recipes have the same VideoNumber.
+2) One recipe has two values of RecipeTitle.
+3) One recipe has no value of RecipeTitle.
+
+### X6-7 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Member","attrs":["EmailAddress R U","CardNumber R U","PassportNumber U","FullName R","BirthDate R"]}],"rels":[]}}
+A gym stores its members. Members change their email address now and then. A card number is a small number that the gym gives out once and never reuses, and it says nothing about the member. By the chapter's method, what becomes the primary key of Member?
+0) A new artificial key, MemberKey
+1) CardNumber
+2) EmailAddress
+3) (FullName, BirthDate)
+
+### X6-8 [mcq]
+FIGURE {"sys":"db-kit","kind":"tables","tables":[{"name":"Helper","cols":["*HelperKey","PhoneNumber R U","PassportNumber U","FullName R"]}]}
+A charity stores its helpers with an artificial key, because no attribute was suitable. People change their phone number, and a passport number changes when the passport is renewed. Which new fact would make the artificial key unnecessary?
+0) Every helper must now have a passport.
+1) No two helpers may have the same FullName.
+2) PhoneNumber is now stored as an integer.
+3) Every helper has a permanent badge number of their own.
+
+### X6-9 [mcq]
+FIGURE [{"sys":"db-kit","kind":"tables","tables":[{"name":"Patient","cols":["*EmailAddress","PatientName R"]},{"name":"Visit","cols":["*VisitNumber","VisitDate R","EmailAddress R >Patient.EmailAddress"]},{"name":"Invoice","cols":["*InvoiceNumber","TotalAmount R","EmailAddress R >Patient.EmailAddress"]}]},{"sys":"db-kit","kind":"tables","tables":[{"name":"Patient","cols":["*PatientKey","EmailAddress R U","PatientName R"]},{"name":"Visit","cols":["*VisitNumber","VisitDate R","PatientKey R >Patient.PatientKey"]},{"name":"Invoice","cols":["*InvoiceNumber","TotalAmount R","PatientKey R >Patient.PatientKey"]}]}]
+In design 1 a dentist uses the email address as the primary key of Patient, and Visit and Invoice store it as a foreign key. In design 2 the key is the integer PatientKey, and the email is an ordinary column of Patient. One patient has 3 visits and 2 invoices and gets a new email address. How many stored rows must change in each design?
+0) 6 in design 1 and 1 in design 2
+1) 5 in design 1 and 1 in design 2
+2) 6 in design 1 and 6 in design 2
+3) 1 in design 1 and 1 in design 2
+
+### X6-10 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Product","attrs":["ProductNumber R U","BarcodeNumber R U","SupplierCode R","ItemCode R","ProductTitle"],"uniq":[["SupplierCode","ItemCode"]]}],"rels":[]}}
+The designer chooses ProductNumber as the primary key of Product. Which list of columns is the correct table diagram? A bullet marks a primary key column.
+0) ● ProductNumber, ● BarcodeNumber, (SupplierCode R, ItemCode R) U, ProductTitle
+1) ● ProductNumber, BarcodeNumber R, SupplierCode R, ItemCode R, ProductTitle
+2) ● ProductNumber, BarcodeNumber R U, SupplierCode R U, ItemCode R U, ProductTitle
+3) ● ProductNumber, BarcodeNumber R U, (SupplierCode R, ItemCode R) U, ProductTitle
+
+### X6-11 [mcq]
+FIGURE {"sys":"db-kit","kind":"tables","tables":[{"name":"Ticket","cols":["*TicketNumber","*SeatCode","PriceAmount R"]}]}
+Every concert ticket has a TicketNumber that is never repeated. A designer still writes the key as (TicketNumber, SeatCode), "to be safe". Which pair of rows can now be stored that a key on TicketNumber alone would refuse?
+0) (700, A1, 50) and (700, A1, 60)
+1) (700, A1, 50) and (700, A2, 50)
+2) (700, A1, 50) and (701, A1, 50)
+3) (700, A1, 50) and (701, NULL, 50)
+
+### X6-12 [mcq]
+A furniture shop uses a five-character ShelfCode such as F2S14 (floor 2, shelf 14) as the primary key of Product. Each shelf holds one product, and every product has a shelf. What is the best criticism of this key?
+0) It is not unique, because many products are on floor 2.
+1) It is not simple, because five characters are too long.
+2) It is not stable, because moving a product changes its key.
+3) It has no weakness, because it is unique and required.
+
+### X6-13 [mcq]
+FIGURE {"sys":"db-kit","kind":"tables","tables":[{"name":"Guest","cols":["*GuestKey","FullName R","DocumentNumber R","DocumentType R"]}]}
+A hotel adds the artificial key GuestKey, which the database counts up by itself. The designer then deletes the U from the bracket on (DocumentNumber, DocumentType), saying that GuestKey is unique anyway. What can go wrong now?
+0) The same passport can be entered twice, under two values of GuestKey.
+1) Two guests can receive the same value of GuestKey.
+2) A guest can be entered without a document number.
+3) Nothing, because no two rows can be equal any more.
+
+### X6-14 [mcq]
+FIGURE {"sys":"db-kit","kind":"rows","tables":[{"name":"Room","cols":["HotelCode","RoomNumber","FloorNumber"],"rows":[["H1",101,1],["H1",102,1],["H2",101,1]]}]}
+Three hotel rooms are inserted in the order shown, row 1 first. Compare two wrong keys for this table. What would each of them refuse?
+0) HotelCode alone refuses row 3, and RoomNumber alone refuses row 2.
+1) Both keys refuse row 3 and accept row 2.
+2) Both keys refuse row 2 and row 3.
+3) HotelCode alone refuses row 2, and RoomNumber alone refuses row 3.
+
+### X6-15 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Purchase","attrs":["PurchaseNumber R U","PurchaseDate R"]},{"name":"Receipt","attrs":["ReceiptNumber R","PrintDate R"]}],"rels":[{"a":"Purchase","b":"Receipt","am":"one","ar":true,"bm":"one","br":false,"id":"a"}]}}
+Today each order has at most one receipt. The shop decides to print several receipts for one order, numbered 1, 2, 3 inside the order, so the bar beside Receipt becomes a crow's foot. What changes in the tables?
+0) PurchaseNumber leaves the primary key of Receipt and becomes an ordinary foreign key.
+1) ReceiptNumber joins PurchaseNumber in the primary key of Receipt.
+2) A new table PurchaseReceipt holds the pairs of numbers.
+3) PurchaseNumber in Receipt gets a U, because it is now shared.
+
+### X6-16 [mcq]
+FIGURE {"sys":"db-kit","kind":"tables","tables":[{"name":"Member","cols":["*MemberNumber"]},{"name":"Review","cols":["*MemberNumber >Member.MemberNumber","*GameCode >Game.GameCode","*ReviewNumber","ScoreQuantity R"]},{"name":"Game","cols":["*GameCode"]}]}
+Members of a site review games. Review is weak and has two parents, Member and Game. Review numbers start again at 1 for each member and game. Which rule would make ReviewNumber unnecessary in the primary key?
+0) A game is reviewed by at most one member.
+1) A member reviews at most one game.
+2) A member reviews the same game at most once.
+3) A review must always have a score.
+
+### X6-17 [mcq]
+FIGURE {"sys":"db-kit","kind":"tables","tables":[{"name":"Hotel","cols":["*HotelCode","HotelName R"]},{"name":"Suite","cols":["*HotelCode >Hotel.HotelCode","*SuiteNumber","PriceAmount R"]}]}
+In this table diagram somebody adds a U after HotelCode in the table Suite. What does the diagram say now that it did not say before?
+0) Nothing new, because a primary key column is unique already.
+1) A suite belongs to only one hotel.
+2) A suite number cannot be used in two hotels.
+3) A hotel can have at most one suite.
+
+### X6-18 [mcq]
+FIGURE {"sys":"db-kit","kind":"rows","tables":[{"name":"Album","cols":["AlbumCode","AlbumName"],"pk":["AlbumCode"],"rows":[["A1","Dunes"],["A2","Rain"]]},{"name":"Track","cols":["AlbumCode","TrackNumber"],"pk":["AlbumCode","TrackNumber"],"rows":[["A1",1],["A1",2],["A2",1]]},{"name":"Clip","cols":["AlbumCode","TrackNumber","ClipNumber"],"pk":["AlbumCode","TrackNumber","ClipNumber"],"rows":[["A1",1,1],["A1",1,2],["A1",2,1],["A2",1,1]]}]}
+Track is weak and identified by Album. Clip is weak and identified by Track. All foreign keys have the usual actions of a weak table. Somebody deletes album A1. How many rows disappear from the three tables together?
+0) 6
+1) 3
+2) 1
+3) 0
+
+### X6-19 [mcq]
+FIGURE {"sys":"db-kit","kind":"rows","tables":[{"name":"Course","cols":["CourseCode","CourseName"],"pk":["CourseCode"],"rows":[["C1","Drawing"],["C2","Music"]]},{"name":"Lesson","cols":["CourseCode","LessonNumber","TopicName"],"pk":["CourseCode","LessonNumber"],"rows":[["C1",1,"Lines"],["C1",2,"Shade"],["C2",1,"Rhythm"]]}]}
+Lesson is a weak table identified by Course, with the usual actions PK cascade and FK restrict. Which of these changes does the database refuse?
+0) Deleting course C2 from Course.
+1) Changing the code C1 to C7 in Course.
+2) Changing the course of lesson (C1, 2) to C2.
+3) Changing the course of lesson (C1, 2) to C5.
+
+### X6-20 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Account","attrs":["AccountNumber R U","BalanceAmount R"]},{"name":"SavingsAccount","attrs":["InterestRate R","ContractNumber R"]}],"rels":[],"subs":[{"sub":"SavingsAccount","sup":"Account"}]}}
+SavingsAccount is a subtype of Account. Which columns does the SavingsAccount table get? A bullet marks a primary key column.
+0) ● AccountNumber (foreign key to Account), InterestRate R, ContractNumber R
+1) ● SavingsAccountKey, InterestRate R, ContractNumber R, AccountNumber R U (foreign key to Account)
+2) ● AccountNumber (foreign key to Account), ● ContractNumber, InterestRate R
+3) ● AccountNumber (foreign key to Account), BalanceAmount R, InterestRate R, ContractNumber R
+
+### X6-21 [mcq]
+FIGURE {"sys":"db-kit","kind":"rows","tables":[{"name":"Employee","cols":["EmployeeNumber","FullName"],"pk":["EmployeeNumber"],"rows":[[1,"Huda"],[2,"Omar"],[3,"Lina"]]},{"name":"Driver","cols":["EmployeeNumber","LicenseType"],"pk":["EmployeeNumber"],"rows":[[2,"B"],[3,"C"]]}]}
+Driver is a subtype of Employee, with the usual actions. First the row with EmployeeNumber 2 is deleted from Driver. Then the row with EmployeeNumber 3 is deleted from Employee. How many rows are left?
+0) 1 in Employee and 0 in Driver
+1) 2 in Employee and 0 in Driver
+2) 2 in Employee and 1 in Driver
+3) 3 in Employee and 1 in Driver
+
+### X6-22 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Park","attrs":["ParkCode R U","ParkName R"]},{"name":"Facility","attrs":["FacilityNumber R","OpeningTime R"],"pk":["FacilityNumber"]},{"name":"Pool","attrs":["DepthMeters R"]}],"rels":[{"a":"Park","b":"Facility","am":"one","ar":true,"bm":"many","br":false,"id":"a"}],"subs":[{"sub":"Pool","sup":"Facility"}]}}
+A city numbers the facilities of each park 1, 2, 3, so Facility is weak and identified by Park. Some facilities are pools, and Pool is a subtype of Facility. What is the primary key of the Pool table, and which table does it point to?
+0) FacilityNumber, which points to Facility
+1) ParkCode, which points to Park
+2) (ParkCode, FacilityNumber), which points to Facility
+3) (ParkCode, FacilityNumber, PoolNumber), which points to Facility
+
+### X6-23 [mcq]
+FIGURE {"sys":"db-kit","kind":"tables","tables":[{"name":"Building","cols":["*BuildingCode","BuildingName R"]},{"name":"Studio","cols":["*BuildingCode >Building.BuildingCode","AreaQuantity R"]}]}
+You find these two tables but not the drawing they came from. In the drawing, Studio may have been a weak entity, a subtype, or an entity at the end of a plain line. Which two drawings give exactly these tables?
+0) Studio as a plural weak entity, and Studio as a subtype of Building.
+1) Studio as a singular weak entity, and Studio at the end of a plain one-one line.
+2) Studio as a plural weak entity, and Studio at the end of a plain many-one line.
+3) Studio as a singular weak entity, and Studio as a subtype of Building.
+
+### X6-24 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Team","attrs":["TeamCode R U","TeamName R"]},{"name":"Player","attrs":["PlayerNumber R U","FullName R"]}],"rels":[{"a":"Team","b":"Player","name":"PlaysFor","am":"one","ar":true,"bm":"many","br":true}]}}
+One mark of this drawing is changed. Which change leaves the tables exactly as they were?
+0) The bar behind the crow's foot beside Player becomes a circle.
+1) The second bar beside Team becomes a circle.
+2) The crow's foot beside Player becomes a bar.
+3) The bar nearest Team becomes a crow's foot.
+
+### X6-25 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Book","attrs":["BookNumber R U","BookTitle R"]},{"name":"Publisher","attrs":["PublisherCode R U","PublisherName R"]}],"rels":[{"a":"Book","b":"Publisher","name":"PublishedBy","am":"many","ar":false,"bm":"one","br":true}]}}
+How does this relationship appear in the tables?
+0) PublisherCode in Book, optional and not unique
+1) PublisherCode in Book, required and unique
+2) PublisherCode in Book, required and not unique
+3) BookNumber in Publisher, optional and not unique
+
+### X6-26 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Employee","attrs":["EmployeeNumber R U","FullName R"]},{"name":"CompanyCar","attrs":["CarNumber R U","ModelName R"]}],"rels":[{"a":"Employee","b":"CompanyCar","name":"Drives","am":"one","ar":true,"bm":"one","br":false}]}}
+A company has 900 employees and 40 company cars. Every car is given to exactly one employee, and an employee has at most one car. Which foreign key follows the chapter's rules?
+0) CarNumber in Employee, unique and optional
+1) EmployeeNumber in CompanyCar, unique and required
+2) EmployeeNumber in CompanyCar, required but not unique
+3) EmployeeNumber in CompanyCar, unique but optional
+
+### X6-27 [mcq]
+A student house has 500 rooms and 120 fridges. 100 fridges stand in a room and 20 are in storage. A room has at most one fridge, and a fridge stands in at most one room. How many NULLs does the foreign key column hold if it is placed in Room, and how many if it is placed in Fridge?
+0) 380 in Room and 0 in Fridge
+1) 400 in Room and 0 in Fridge
+2) 100 in Room and 100 in Fridge
+3) 400 in Room and 20 in Fridge
+
+### X6-28 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Member","attrs":["MemberNumber R U","FullName R"]},{"name":"Boat","attrs":["BoatNumber R U","BoatName R"]}],"rels":[{"a":"Member","b":"Boat","name":"Owns","am":"one","ar":false,"bm":"one","br":false,"fkIn":"b"}]}}
+A club has fewer boats than members, so the foreign key MemberNumber is placed in Boat. It is unique and optional. Which single change of the drawing makes this column required, with nothing else changing?
+0) The circle beside Member becomes a bar.
+1) The circle beside Boat becomes a bar.
+2) The bar beside Member becomes a crow's foot.
+3) The bar beside Boat becomes a crow's foot.
+
+### X6-29 [mcq]
+FIGURE {"sys":"db-kit","kind":"tables","tables":[{"name":"Citizen","cols":["*CitizenNumber","FullName R"]},{"name":"Passport","cols":["*PassportNumber","IssueDate R","CitizenNumber R U >Citizen.CitizenNumber"]}]}
+The column CitizenNumber in Passport is a required and unique foreign key. The U is removed and nothing else changes. Which situation can be stored now that was refused before?
+0) One passport belongs to two citizens.
+1) One citizen has two passports.
+2) One passport belongs to nobody.
+3) One citizen has no passport.
+
+### X6-30 [mcq]
+FIGURE {"sys":"db-kit","kind":"tables","tables":[{"name":"Actor","cols":["*ActorNumber","ActorName R"]},{"name":"ActorFilm","cols":["*ActorNumber >Actor.ActorNumber","*FilmCode >Film.FilmCode","RoleName"]},{"name":"Film","cols":["*FilmCode","FilmTitle R"]}]}
+This table implements a many-many relationship between actors and films, and also stores the role. Which fact can it not store?
+0) Two actors play the same role in one film.
+1) An actor plays the same role in two films.
+2) An actor plays two roles in one film.
+3) An actor is in a film, but the role is not known yet.
+
+### X6-31 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Student","attrs":["StudentNumber R U"]},{"name":"Course","attrs":["CourseCode R U"]}],"rels":[{"a":"Student","b":"Course","name":"Attends","am":"many","ar":false,"bm":"many","br":false,"qualifier":"Attendance"},{"a":"Student","b":"Course","name":"Tutors","am":"many","ar":false,"bm":"many","br":false,"qualifier":"Tutoring"}]}}
+Between Student and Course there are two many-many relationships: students attend courses, and older students tutor in courses. By the book's naming rule, which names are correct for the two new tables?
+0) Attends and Tutors
+1) StudentAttendanceCourse and StudentTutoringCourse
+2) StudentCourseAttendance and StudentCourseTutoring
+3) StudentCourse and CourseStudent
+
+### X6-32 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"TrainingGroup","attrs":["GroupNumber R U","GroupName R"],"pk":["GroupNumber"]},{"name":"Gym","attrs":["GymCode R U","GymName R"]}],"rels":[{"a":"TrainingGroup","b":"Gym","name":"MeetsIn","am":"many","ar":false,"bm":"one","br":true}]}}
+Each training group meets in exactly one gym, so TrainingGroup holds a required column GymCode. From next term a group may use several gyms, and the bar nearest Gym becomes a crow's foot. What happens to the tables?
+0) GymCode stays in TrainingGroup but may now be NULL.
+1) GymCode stays in TrainingGroup and joins its primary key.
+2) GymCode leaves TrainingGroup, and GroupNumber becomes a foreign key in Gym.
+3) GymCode leaves TrainingGroup, and a new table holds pairs of group and gym.
+
+### X6-33 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Match","attrs":["MatchNumber R U","MatchDate R"]},{"name":"Team","attrs":["TeamCode R U","TeamName R"]}],"rels":[{"a":"Match","b":"Team","name":"HostedBy","am":"many","ar":false,"bm":"one","br":true,"prefix":"Home"},{"a":"Match","b":"Team","name":"VisitedBy","am":"many","ar":false,"bm":"one","br":true,"prefix":"Guest"}]}}
+Every match has one home team and one guest team. The drawing has two many-one lines from Match to Team. What do the tables get?
+0) Two required foreign keys in Match, HomeTeamCode and GuestTeamCode
+1) One required foreign key TeamCode in Match, used for both teams
+2) Two required foreign keys in Team, HomeMatchNumber and GuestMatchNumber
+3) A new table MatchTeam with the primary key (MatchNumber, TeamCode)
+
+### X6-34 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Ticket","attrs":["TicketNumber R U","PriceAmount R"]},{"name":"Showing","attrs":["CinemaCode R","ShowingNumber R","StartTime R"],"uniq":[["CinemaCode","ShowingNumber"]],"pk":["CinemaCode","ShowingNumber"]}],"rels":[{"a":"Ticket","b":"Showing","name":"IsFor","am":"many","ar":false,"bm":"one","br":true}]}}
+Showing has the primary key (CinemaCode, ShowingNumber), because each cinema numbers its own showings. Ticket is a strong entity, and each ticket is for exactly one showing. What is added to the Ticket table?
+0) ShowingNumber as a required column, which is the foreign key
+1) CinemaCode and ShowingNumber, each as its own foreign key
+2) CinemaCode and ShowingNumber, both required, as one foreign key
+3) CinemaCode and ShowingNumber, both added to the primary key
+
+### X6-35 [mcq]
+FIGURE {"sys":"db-kit","kind":"tables","tables":[{"name":"Stall","cols":["*StallCode","AreaQuantity R","VendorNumber U >Vendor.VendorNumber"]},{"name":"Vendor","cols":["*VendorNumber","VendorName R"]}]}
+These tables were made from a drawing with a line between Stall and Vendor. What can you say about the marks on that line?
+0) Stall is singular, Vendor is optional, and the minimum of Stall is unknown.
+1) Stall is singular, Vendor is optional, and Stall is optional as well.
+2) Stall is singular, Vendor is required, and the minimum of Stall is unknown.
+3) Stall is plural, Vendor is optional, and the minimum of Stall is unknown.
+
+### X6-36 [mcq]
+FIGURE {"sys":"db-kit","kind":"rows","tables":[{"name":"Student","cols":["StudentNumber","FullName"],"pk":["StudentNumber"],"rows":[[1,"Reem"],[2,"Ali"]]},{"name":"StudentClub","cols":["StudentNumber","ClubCode"],"pk":["StudentNumber","ClubCode"],"rows":[[1,"CH"],[1,"FB"],[2,"CH"]]},{"name":"Club","cols":["ClubCode","ClubName"],"pk":["ClubCode"],"rows":[["CH","Chess"],["FB","Football"]]}]}
+StudentClub implements a many-many relationship, and its foreign keys have the usual actions. Somebody deletes the club CH. How many rows are left in each table?
+0) Student 1, StudentClub 1, Club 1
+1) Student 2, StudentClub 1, Club 1
+2) Student 2, StudentClub 3, Club 1
+3) Student 2, StudentClub 3, Club 2
+
+### X6-37 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Cafe","attrs":["CafeCode R U","CafeName R","DrinkName P"]}],"rels":[]}}
+Which new table implements the plural attribute of this entity? A bullet marks a primary key column.
+0) Table CafeDrinkName: ● CafeCode (foreign key to Cafe), DrinkName
+1) Table CafeDrinkName: ● DrinkName, CafeCode (foreign key to Cafe)
+2) Table DrinkName: ● DrinkName, and a column DrinkName in Cafe
+3) Table CafeDrinkName: ● CafeCode (foreign key to Cafe), ● DrinkName
+
+### X6-38 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Hotel","attrs":["HotelCode R U"]},{"name":"Room","attrs":["RoomNumber R","FeatureName P"],"pk":["RoomNumber"]}],"rels":[{"a":"Hotel","b":"Room","am":"one","ar":true,"bm":"many","br":false,"id":"a"}]}}
+Room is weak and has the primary key (HotelCode, RoomNumber). It also has the plural attribute FeatureName, with values such as balcony and bath. How many columns are in the primary key of the new table RoomFeatureName, and how many arrows start at that table?
+0) 3 columns and 2 arrows
+1) 3 columns and 1 arrow
+2) 2 columns and 1 arrow
+3) 2 columns and 2 arrows
+
+### X6-39 [mcq]
+FIGURE {"sys":"db-kit","kind":"tables","tables":[{"name":"Pupil","cols":["*PupilNumber","FullName R","Contact1Number","Contact2Number"]}]}
+A school allows at most two contact numbers for each pupil. Design 1 has the columns Contact1Number and Contact2Number in Pupil. Design 2 has a table PupilContactNumber. Which new wish forces a change of the tables in design 1 but not in design 2?
+0) A pupil may now give up to five numbers.
+1) A pupil may now give no number at all.
+2) Two pupils may now give the same number.
+3) A pupil may now change one of the numbers.
+
+### X6-40 [mcq]
+A cookbook has 200 recipes, and a recipe has at most three allergens. 50 recipes have none, 100 have one, 30 have two and 20 have three. How many cells are NULL with the three columns Allergen1Name to Allergen3Name in Recipe, and how many rows does the table RecipeAllergenName have instead?
+0) 220 NULLs and 380 rows
+1) 380 NULLs and 150 rows
+2) 380 NULLs and 220 rows
+3) 150 NULLs and 220 rows
+
+### X6-41 [mcq]
+FIGURE [{"sys":"db-kit","kind":"tables","tables":[{"name":"Shelf","cols":["*ShelfKey","AisleCode R","LevelNumber R","LabelName U","WeightQuantity R"],"uniq":[["AisleCode","LevelNumber"]]}]},{"sys":"db-kit","kind":"sql","text":"CREATE TABLE Shelf (\n  ShelfKey INT PRIMARY KEY,\n  AisleCode CHAR(3) NOT NULL UNIQUE,\n  LevelNumber INT NOT NULL UNIQUE,\n  LabelName VARCHAR(30) UNIQUE,\n  WeightQuantity INT NOT NULL\n);"}]
+The SQL was written for the table diagram beside it, but it contains a mistake. Which shelf does the diagram allow and the SQL refuse?
+0) A second shelf in the same aisle and on the same level
+1) A second shelf in the same aisle but on another level
+2) A second shelf without a label
+3) A second shelf in another aisle and on another level
+
+### X6-42 [mcq]
+FIGURE {"sys":"db-kit","kind":"sql","text":"CREATE TABLE TeamPlayer (\n  TeamCode CHAR(3),\n  PlayerNumber INT,\n  JoinDate DATE,\n  ShirtNumber INT NOT NULL,\n  PRIMARY KEY (TeamCode, PlayerNumber),\n  UNIQUE (TeamCode, ShirtNumber),\n  FOREIGN KEY (TeamCode) REFERENCES Team(TeamCode),\n  FOREIGN KEY (PlayerNumber) REFERENCES Player(PlayerNumber)\n);"}
+Which statement about this table is wrong?
+0) One player can belong to several teams.
+1) Two players of one team cannot have the same shirt number.
+2) A row can be stored without a TeamCode, because NOT NULL is not written there.
+3) A row can be stored without a JoinDate, because NOT NULL is not written there.
+
+### X6-43 [mcq]
+Pet holds the foreign key OwnerNumber, which points to Owner. A designer wants ON DELETE SET NULL for it. For which drawing can this action work?
+0) Pet is weak and identified by Owner, and an owner has many pets.
+1) Pet is a strong entity with a plain line to Owner, and beside Owner there are two bars.
+2) Pet is weak and identified by Owner, and an owner has at most one pet.
+3) Pet is a strong entity with a plain line to Owner, and beside Owner there are a bar and a circle.
+
+### X6-44 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Tour","attrs":["TourCode R U","GuideName R","CityName R"]}],"rels":[]}}
+The glossary says that Code is CHAR(3) and Name is VARCHAR(30). In the entity Tour, the attribute CityName changes from CityName R to CityName P. What happens to the column CityName?
+0) It moves to a new table and keeps the type VARCHAR(30).
+1) It moves to a new table and gets a longer type for the list.
+2) It stays in Tour and gets a longer type for the list.
+3) It stays in Tour, keeps VARCHAR(30) and loses NOT NULL.
+
+### X6-45 [mcq]
+FIGURE {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Doctor","attrs":["DoctorNumber R U","DoctorName R"]},{"name":"Patient","attrs":["PatientNumber R U","PatientName R","AllergyName P"]},{"name":"Visit","attrs":["VisitNumber R","VisitDate R"],"pk":["VisitNumber"]},{"name":"Skill","attrs":["SkillCode R U","SkillName R"]}],"rels":[{"a":"Doctor","b":"Patient","name":"Treats","am":"one","ar":false,"bm":"many","br":false},{"a":"Patient","b":"Visit","am":"one","ar":true,"bm":"many","br":false,"id":"a"},{"a":"Doctor","b":"Skill","name":"Has","am":"many","ar":false,"bm":"many","br":false}]}}
+This is the whole drawing of a small clinic. By the usual rules of the chapter, how many tables does it become, and how many arrows are in the table diagram?
+0) 5 tables and 4 arrows
+1) 6 tables and 5 arrows
+2) 6 tables and 4 arrows
+3) 7 tables and 6 arrows

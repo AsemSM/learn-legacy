@@ -1,0 +1,16 @@
+0 start rem566 
+1 one-hop rem781 
+2 new-frame rem762 
+3 two-links rem786 
+6 why-frames rem794 
+7 where-ends rem683 
+8 byte-flag rem700 
+9 byte-work rem0 
+10 byte-undo rem711 
+12 bit-flag rem738 
+13 bit-work rem0 
+16 flow-error rem808 
+17 stop-wait rem700 
+18 lost-frames rem761 
+21 finish rem0 
+ERR []

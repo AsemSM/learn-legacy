@@ -1,0 +1,28 @@
+W5-N1 queryString | zip=90210&units=imperial&appid=APIKEY | metric version: zip=90210&units=metric&appid=APIKEY
+W5-N2 url the browser requests | https://api.openweathermap.org/data/2.5/weather?zip=90210&units=imperial&appid=APIKEY
+W5-N3 | /cors ACAO = *
+W5-N3 | /nocors ACAO = null
+W5-N4 | "Weather data unavailable." threw: false
+W5-N5/json-strict | "[0, 1, 2,]" -> SyntaxError
+W5-N5/json-strict | "{\"name\": \"Joe\"}" -> {"name":"Joe"}
+W5-N5/json-strict | "{'name': 'Joe'}" -> SyntaxError
+W5-N5/json-strict | "5" -> 5
+W5-N5/json-strict | "{name: \"Joe\"}" -> SyntaxError
+W5-N5/json-strict | "\"hi\"" -> "hi"
+W5-N5/json-strict | "null" -> null
+W5-N5/json-strict | "" -> SyntaxError
+W5-N5/json-strict | "[0, 1, 2]" -> [0,1,2]
+W5-N6 | number "caramel" 3 false boolean
+W5-N7 | {"id":7,"on":"2001-01-01T00:00:00.000Z"}
+check-json | {"a":1,"c":[null]}
+W5-N8 | "{\n  \"a\": {\n    \"b\": 1,\n    \"c\": 3\n  }\n}"
+W5-N10 | A two siblings ERROR Unterminated regular expression
+W5-N10 | B parens siblings ERROR Unterminated regular expression
+W5-N10 | C unclosed fragment ERROR Unexpected end of file before a closing fragment tag
+W5-N10 | D div compiles
+W5-N10 | fragment var compiles
+W5-N10 | href quoted braces compiles
+W5-N23 status | 404 ok false logged []
+W5-N23 threw | false
+W5-N23 control | 200 ["Day 1 high is 82"]
+W5-N23 network failure rejects | TypeError: fetch failed

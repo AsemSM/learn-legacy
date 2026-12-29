@@ -1,0 +1,269 @@
+{
+ "chapter": "ch9a",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 321 · Chapter 9A|One hundred dollars disappear|",
+   "s": 0,
+   "t": "ICS 321 · Chapter 9A",
+   "h": "One hundred dollars disappear",
+   "q": ""
+  },
+  {
+   "id": "acid",
+   "fp": "1|Transactions and ACID|Four promises: ACID|",
+   "s": 1,
+   "t": "Transactions and ACID",
+   "h": "Four promises: ACID",
+   "q": ""
+  },
+  {
+   "id": "levels",
+   "fp": "2|Three wrong reads|Three wrong reads, four levels|",
+   "s": 2,
+   "t": "Three wrong reads",
+   "h": "Three wrong reads, four levels",
+   "q": ""
+  },
+  {
+   "id": "serializable",
+   "fp": "3|Schedules|Is a mixed order still safe?|",
+   "s": 3,
+   "t": "Schedules",
+   "h": "Is a mixed order still safe?",
+   "q": ""
+  },
+  {
+   "id": "recoverable",
+   "fp": "4|Levels and recovery|What if T1 rolls back after T2 read its data?|",
+   "s": 4,
+   "t": "Levels and recovery",
+   "h": "What if T1 rolls back after T2 read its data?",
+   "q": ""
+  },
+  {
+   "id": "two-phase",
+   "fp": "5|Locks|Locks, and when to release them|",
+   "s": 5,
+   "t": "Locks",
+   "h": "Locks, and when to release them",
+   "q": ""
+  },
+  {
+   "id": "deadlock-cures",
+   "fp": "6|Deadlock and snapshots|Deadlock: each waits for the other|",
+   "s": 6,
+   "t": "Deadlock and snapshots",
+   "h": "Deadlock: each waits for the other",
+   "q": ""
+  },
+  {
+   "id": "snapshot",
+   "fp": "6|Deadlock and snapshots|Snapshots: no locks, no waiting|",
+   "s": 6,
+   "t": "Deadlock and snapshots",
+   "h": "Snapshots: no locks, no waiting",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "6|Finish||",
+   "s": 6,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-23"
+  },
+  {
+   "id": "strict-rigorous",
+   "fp": "5|Locks|Basic, strict, rigorous: which locks are kept to the end?|",
+   "s": 5,
+   "t": "Locks",
+   "h": "Basic, strict, rigorous: which locks are kept to the end?",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "scope",
+   "fp": "5|Locks|You can be locked out of a row nobody uses|",
+   "s": 5,
+   "t": "Locks",
+   "h": "You can be locked out of a row nobody uses",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "q-acid",
+   "fp": "1|Check · Transactions and ACID|Which promise was broken?|A shop never allows a negative stock. A transaction sells 5 of the last 3 items, saves everything completely and commits, and the stock becomes −2. Which property is violated?",
+   "s": 1,
+   "t": "Check · Transactions and ACID",
+   "h": "Which promise was broken?",
+   "q": "A shop never allows a negative stock. A transaction sells 5 of the last 3 items, saves everything completely and commits, and the stock becomes −2. Which property is violated?",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "q-reads",
+   "fp": "2|Check · Three wrong reads|Name the wrong read|T1 reads the price of a phone, 900. T2 changes it to 800 and commits. T1 reads the price again, finds 800, and commits. What happened?",
+   "s": 2,
+   "t": "Check · Three wrong reads",
+   "h": "Name the wrong read",
+   "q": "T1 reads the price of a phone, 900. T2 changes it to 800 and commits. T1 reads the price again, finds 800, and commits. What happened?",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "q-schedule",
+   "fp": "3|Check · Schedules|Can they be pulled apart?|The figure shows a schedule of T1 and T2. Which statement is true?",
+   "s": 3,
+   "t": "Check · Schedules",
+   "h": "Can they be pulled apart?",
+   "q": "The figure shows a schedule of T1 and T2. Which statement is true?",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "q-recover",
+   "fp": "4|Check · Levels and recovery|The early commit|T1 writes A. T2 reads A, writes B and commits. T1 is still running. Which description fits, and what if T1 now fails?",
+   "s": 4,
+   "t": "Check · Levels and recovery",
+   "h": "The early commit",
+   "q": "T1 writes A. T2 reads A, writes B and commits. T1 is still running. Which description fits, and what if T1 now fails?",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "q-locks",
+   "fp": "5|Check · Locks|When may B read?|A holds a shared lock on X and has taken all its other locks. B asks for an exclusive lock on X. Under which kind of two-phase locking may B get it before A commits?",
+   "s": 5,
+   "t": "Check · Locks",
+   "h": "When may B read?",
+   "q": "A holds a shared lock on X and has taken all its other locks. B asks for an exclusive lock on X. Under which kind of two-phase locking may B get it before A commits?",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "q-snapshot",
+   "fp": "6|Check · Deadlock and snapshots|Two raises at once|T1 and T2 start together under snapshot isolation. Both read the salary of employee 7, and both write a new salary for employee 7. T1 commits first. What happens to T2?",
+   "s": 6,
+   "t": "Check · Deadlock and snapshots",
+   "h": "Two raises at once",
+   "q": "T1 and T2 start together under snapshot isolation. Both read the salary of employee 7, and both write a new salary for employee 7. T1 commits first. What happens to T2?",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "transaction",
+   "fp": "1|Transactions and ACID|Both steps or neither|",
+   "s": 1,
+   "t": "Transactions and ACID",
+   "h": "Both steps or neither",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "two-systems",
+   "fp": "1|Transactions and ACID|Two parts of the database keep the promises|",
+   "s": 1,
+   "t": "Transactions and ACID",
+   "h": "Two parts of the database keep the promises",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "dirty",
+   "fp": "2|Three wrong reads|Reading something that never happened|",
+   "s": 2,
+   "t": "Three wrong reads",
+   "h": "Reading something that never happened",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "nonrepeatable",
+   "fp": "2|Three wrong reads|The same question, two answers|",
+   "s": 2,
+   "t": "Three wrong reads",
+   "h": "The same question, two answers",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "phantom",
+   "fp": "2|Three wrong reads|A row that appears in the middle|",
+   "s": 2,
+   "t": "Three wrong reads",
+   "h": "A row that appears in the middle",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "outside",
+   "fp": "2|Three wrong reads|What a rollback cannot take back|",
+   "s": 2,
+   "t": "Three wrong reads",
+   "h": "What a rollback cannot take back",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "conflict",
+   "fp": "3|Schedules|When does the order matter?|",
+   "s": 3,
+   "t": "Schedules",
+   "h": "When does the order matter?",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "equivalent",
+   "fp": "3|Schedules|Look only at the pairs that conflict|",
+   "s": 3,
+   "t": "Schedules",
+   "h": "Look only at the pairs that conflict",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "two-questions",
+   "fp": "4|Levels and recovery|Serializable and strict are different promises|",
+   "s": 4,
+   "t": "Levels and recovery",
+   "h": "Serializable and strict are different promises",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "locks",
+   "fp": "5|Locks|Ask before you touch the data|",
+   "s": 5,
+   "t": "Locks",
+   "h": "Ask before you touch the data",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "deadlock",
+   "fp": "6|Deadlock and snapshots|Each waits for the other, forever|",
+   "s": 6,
+   "t": "Deadlock and snapshots",
+   "h": "Each waits for the other, forever",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "swap",
+   "fp": "6|Deadlock and snapshots|What snapshot isolation does not see|",
+   "s": 6,
+   "t": "Deadlock and snapshots",
+   "h": "What snapshot isolation does not see",
+   "q": "",
+   "retired": "2026-12-24"
+  }
+ ]
+}

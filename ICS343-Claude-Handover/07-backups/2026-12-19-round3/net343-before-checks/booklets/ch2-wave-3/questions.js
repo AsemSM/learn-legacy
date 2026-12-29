@@ -1,0 +1,16 @@
+function n(a,tol,slips,ask,w){return {a:a,norm:'num',tol:tol||0,slips:slips||{},ask:ask||'',w:w||8}}
+function s(why,tag){return {why:why,tag:tag}}
+function h(x){return {head:x}}
+function z(b,ask){return b.split('').map(function(x){return {sel:['0','1'],a:x,ph:'?',ask:ask}})}
+QB.push(
+{id:'B-ch2-wave-3-1',part:'a',kind:'np-grid',ansFrom:'ours',from:'new',fig:{sys:'net-line',kind:'waves',hide:true,numbers:true,max:520,traces:[{name:'NRZ-I',note:'low before bit 1',levels:[1,1,1,-1,1,1,1,-1],perBit:true}]},prompt:'<p>Which 8 bits does this NRZ-I signal carry?</p>',
+ a:{head:['1','2','3','4','5','6','7','8'],rows:[z('10011001','Did the level change at the start of this bit?')]},steps:['Mark every start of a bit where the level changes: bits 1, 4, 5 and 8. Those are the 1s.'],why:'10011001.'},
+{id:'B-ch2-wave-3-2',part:'b',kind:'np-grid',ansFrom:'ours',from:'new',fig:{sys:'net-line',kind:'waves',hide:true,numbers:true,max:520,traces:[{name:'Differential Manchester',note:'low before bit 1',levels:[-1,1,1,-1,1,-1,1,-1,1,-1,-1,1,-1,1,-1,1]}]},prompt:'<p>Which 8 bits does this Differential Manchester signal carry?</p>',
+ a:{head:['1','2','3','4','5','6','7','8'],rows:[z('11000100','Look at the start only. Was there a change?')]},steps:['Cross out the change in the middle of every bit. It is only the clock.','No change at the start of bits 1, 2 and 6: these are 1s. All the others change at the start: 0s.'],why:'11000100.'},
+{id:'B-ch2-wave-3-3',part:'c',kind:'np-grid',ansFrom:'ours',from:'new',fig:{sys:'net-line',kind:'waves',hide:true,numbers:true,max:520,traces:[{name:'AMI',levels:[0,1,-1,1,0,0,0,-1],perBit:true}]},prompt:'<p>Which 8 bits does this AMI signal carry?</p>',
+ a:{head:['1','2','3','4','5','6','7','8'],rows:[z('01110001','Is there a pulse in this bit?')]},steps:['Every pulse is a 1, whatever its sign. Zero volts is 0.'],why:'01110001.'},
+{id:'B-ch2-wave-3-4',part:'d',kind:'np-grid',ansFrom:'ours',from:'new',fig:{sys:'net-line',kind:'waves',hide:true,numbers:true,max:520,traces:[{name:'Code unknown',levels:[0,1,0,-1,0,1,-1,0,0,1],perBit:true}]},prompt:'<p>This signal carries the bits 0 1 0 1 0 1 1 0 0 1. Name the code and rule out the others.</p>',
+ a:{head:['Question','Answer'],chain:false,rows:[['Which code is it?',{sel:['NRZ-L','NRZ-I','RZ','AMI','Pseudoternary','Manchester'],a:'AMI',slips:{'Pseudoternary':s('There the 0s would be the pulses. Compare the pulses with the bits.','ami-vs-pseudo'),'RZ':s('RZ pulses end in the middle of the bit. These last the whole bit.','rz-vs-ami')},ask:'Which bit value has the pulses?'}],['How many levels does it use?',n('3',0,{'2':s('Zero volts is a level too.','levels-of-code')},'Count positive, zero and negative.',4)],['What is its average signal rate at 1 Mbps?',{parts:[n('0.5',0,{'1':s('Only RZ and the Manchester codes average N.','signal-rate-average')},'N or N/2?',5),'Mbaud']}]]},
+ steps:['The signal rests at zero volts for every 0 and has a pulse for every 1.','The pulses alternate: positive, negative, positive, negative, positive. So it is AMI.','AMI averages N/2, like the NRZ codes.'],why:'Zero volts for 0, alternating pulses for 1.'},
+{id:'B-ch2-wave-3-5',part:'e',kind:'nl-wave',ansFrom:'ours',from:'new',prompt:'<p>Now send the first five of these bits, 0 1 0 1 0, in Manchester.</p>',a:{code:'manchester',bits:'01010'},why:'Falls and rises take turns.'}
+);

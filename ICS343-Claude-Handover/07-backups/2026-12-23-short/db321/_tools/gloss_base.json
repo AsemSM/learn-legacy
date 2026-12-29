@@ -1,0 +1,8 @@
+{"kinds":{"sym":{"name":"symbol","def":"A name the chapter defines."},"val":{"name":"value","def":"A concrete number, with its unit where it has one."},
+"addr":{"name":"address","def":"An IPv4 address: 32 bits written as four decimal bytes. With /n after it, the first n bits name the network."},
+"bits":{"name":"bit string","def":"Bits written in the order they are sent or stored, read from the left."},
+"hex":{"name":"hexadecimal value","def":"A number in base 16. Each digit stands for four bits."},
+"node":{"name":"node","def":"One router, station or network in the figure."},
+"path":{"name":"path","def":"Nodes in order, each joined to the next by a link."},
+"set":{"name":"set","def":"A collection written in braces; order does not matter and nothing repeats."},
+"pred":{"name":"formula","def":"An equation or expression the chapter uses."}},"terms":{},"symbols":[]}

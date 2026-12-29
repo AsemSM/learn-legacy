@@ -1,0 +1,21 @@
+{
+ "id": "db321",
+ "code": "ICS 321",
+ "title": "Database Systems",
+ "school": "KFUPM",
+ "chapters": ["ch6", "ch7", "ch8a", "ch8b", "ch9a", "ch9b", "rev"],
+ "dirs": {"ch6": "ch6", "ch7": "ch7", "ch8a": "ch8a", "ch8b": "ch8b", "ch9a": "ch9a", "ch9b": "ch9b", "rev": "rev"},
+ "tutor": "tutor.md",
+ "synonyms": "synonyms.json",
+ "systems": ["test-practice", "ui-palette", "reading", "db-kit", "db-nf", "db-art", "db-store", "db-tx"],
+ "search": "An interactive lesson deck for a database course (ICS 321), chapters 6 to 9: turning entity-relationship diagrams into tables, keys and normal forms up to Boyce-Codd, storage, table structures and indexes, physical design and EXPLAIN, then transactions, schedules, locks, recovery and transactions in SQL. Slides sit beside diagrams you can press to change, with quick checks, 470 practice questions, a review that tells similar ideas apart, a 60-question mock exam and a built-in AI tutor.",
+ "layout": "wide",
+ "ui": 2,
+ "look": "desk",
+ "public": true,
+ "glossary": "glossary.json",
+ "notation": [],
+ "qb": {"word": "Book", "guessMark": true, "booklets": true, "mocks": true, "mockWord": "Mock exam", "mockLine": "One long mixed paper in the style of the exam. Marked only at the end.", "title": "Practice questions", "setWord": "the book's activities, together with extra ones written for this course,", "words": {"book": "Book activity", "practice": "Practice", "new": "Extra"}, "srcNotes": {"sol": "Checked against the published answer.", "ours": "The book prints no answer. Worked out here and checked a second way.", "book": "Checked against the book section."}, "hideSkipped": true, "setsOneChapter": true, "sure": true, "think": true, "flow": true, "pages": true},
+ "home": {"open": "home", "lead": "From a diagram to tables, from messy tables to clean ones, then how the disk stores them and how many people share them safely.", "next": true, "look": "aglass", "looks": ["glass-dark", "glass-light", "grey-light", "grey-dark", "work"]},
+ "lang": "SQL"
+}

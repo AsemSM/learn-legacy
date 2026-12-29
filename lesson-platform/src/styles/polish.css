@@ -1,0 +1,94 @@
+/* Polish layer: glass bars, elevation by luminance, finer states. Tokens from 04-source/design/lesson.css lines 598-613. */
+:root{
+  --spring:linear(0, 0.058, 0.189, 0.348, 0.505, 0.644, 0.759, 0.849, 0.915, 0.960, 0.990, 1.007, 1.016, 1.020, 1.019, 1.017, 1.014, 1.011, 1.008, 1.006, 1.004, 1.002, 1.001, 1);
+  --ease-out:cubic-bezier(.2,.8,.2,1);
+  --glass:color-mix(in srgb,var(--bg) 80%,transparent);
+  --glass-hi:rgba(255,255,255,.7); --glass-edge:rgba(20,24,30,.08);
+  --hi:rgba(255,255,255,.9); --ring:rgba(20,26,34,.10); --ring-strong:rgba(20,26,34,.18); --drop:0 1px 2px rgba(20,26,34,.06);
+  --elev:#FFFFFF; --elev-2:#FFFFFF;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --glass:color-mix(in srgb,#141518 76%,transparent);
+  --glass-hi:rgba(255,255,255,.07); --glass-edge:rgba(0,0,0,.55);
+  --hi:rgba(255,255,255,.055); --ring:rgba(0,0,0,.55); --ring-strong:rgba(160,180,200,.28); --drop:0 2px 6px -2px rgba(0,0,0,.45);
+  --elev:#1C1E23; --elev-2:#202329; --card:#1C1E23 }}
+:root[data-theme="dark"]{
+  --glass:color-mix(in srgb,#141518 76%,transparent);
+  --glass-hi:rgba(255,255,255,.07); --glass-edge:rgba(0,0,0,.55);
+  --hi:rgba(255,255,255,.055); --ring:rgba(0,0,0,.55); --ring-strong:rgba(160,180,200,.28); --drop:0 2px 6px -2px rgba(0,0,0,.45);
+  --elev:#1C1E23; --elev-2:#202329; --card:#1C1E23 }
+
+/* glass bars: heavy blur so text behind turns to light; hairline highlight; content fades before it slides under */
+.top,.bottom{background:var(--glass);-webkit-backdrop-filter:blur(24px) saturate(1.25);backdrop-filter:blur(24px) saturate(1.25);border-color:transparent}
+.top{box-shadow:inset 0 -1px 0 var(--glass-hi),0 1px 0 var(--glass-edge)}
+.bottom{box-shadow:inset 0 1px 0 var(--glass-hi),0 -1px 0 var(--glass-edge)}
+.bottom::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:22px;pointer-events:none;background:linear-gradient(transparent,var(--bg));opacity:.85}
+.g-static .bottom::before{display:none}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.top,.bottom{background:var(--bg)}}
+@media (prefers-reduced-transparency:reduce){.top,.bottom{background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* elevation: raised things are a step brighter, edged by a ring and a top highlight, not a grey border */
+.btn-secondary,.opt,button.chip,.next,.nstrip a,.modesw-thumb,.kindsw button[aria-checked="true"]{border-color:transparent;background:var(--elev);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--ring),var(--drop)}
+.btn-secondary:hover:not(:disabled),.opt:hover:not(:disabled),button.chip:hover,.next:hover,.nstrip a:hover{background:var(--elev-2);border-color:transparent;box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--ring-strong),var(--drop)}
+.btn-primary{box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(0,0,0,.28),0 4px 12px -6px rgba(0,0,0,.5)}
+.btn-primary:disabled{box-shadow:0 0 0 1px var(--ring)}
+button.chip[aria-pressed="true"]{background:var(--accent-soft);color:var(--ink);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--accent-line)}
+.nstrip a.is-right{background:var(--good-soft);box-shadow:0 0 0 1px var(--good-line)}
+.nstrip a.is-wrong{background:var(--bad-soft);box-shadow:0 0 0 1px var(--bad-line)}
+.nstrip a[aria-current]{background:var(--fill);color:var(--fill-ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 0 0 1px rgba(0,0,0,.28)}
+
+/* cards and panels: one step up from the page */
+.card,.qc,.composer,.ex,.steps{border-color:transparent;background:var(--elev);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--ring),0 18px 40px -24px rgba(0,0,0,.55)}
+:root[data-theme="light"] :is(.card,.qc,.composer,.ex,.steps){box-shadow:0 0 0 1px var(--ring),0 1px 2px rgba(20,26,34,.05),0 16px 32px -22px rgba(20,26,34,.25)}
+.card-accent{background:linear-gradient(180deg,color-mix(in srgb,var(--accent-soft) 100%,var(--elev)),var(--accent-soft));box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--accent-line),0 18px 40px -24px rgba(0,0,0,.55)}
+.card-soft{background:var(--soft);box-shadow:0 0 0 1px var(--line2)}
+.card-link:hover{box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--accent),0 18px 40px -22px rgba(0,0,0,.6)}
+.lcard.is-empty{background:none;box-shadow:none;border:1px dashed var(--line)}
+.chc.is-cur{box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--accent-line),0 18px 40px -24px rgba(0,0,0,.55)}
+
+/* example card: muted label with a rule running to the edge, like the old ex-card */
+.ex-l{display:flex;align-items:center;gap:12px;width:100%;color:var(--muted)}
+.ex-l::after{content:"";flex:1;height:1px;background:var(--line)}
+.remember{line-height:1.78}
+.why{border-left-color:var(--accent);box-shadow:inset 0 1px 0 var(--hi)}
+
+/* quick check: options lift, the answer pops, feedback is a framed panel with a mark */
+.opt{min-height:58px;font-size:16.5px;transition:transform .12s var(--ease-out),box-shadow .12s,background-color .12s,opacity var(--t-med)}
+.opt .opt-let{box-shadow:inset 0 1px 0 var(--hi)}
+.opt.is-right{background:var(--good-soft);box-shadow:0 0 0 1.5px var(--good);animation:pop 320ms var(--spring)}
+.opt.is-wrong{background:var(--bad-soft);box-shadow:0 0 0 1.5px var(--bad);animation:nudge 300ms var(--ease-out)}
+.opt.is-dim{background:transparent;box-shadow:0 0 0 1px var(--ring)}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.012)}100%{transform:scale(1)}}
+@keyframes nudge{0%,100%{transform:none}30%{transform:translateX(-3px)}60%{transform:translateX(2px)}}
+.fb{display:flex;flex-direction:column;gap:10px;padding:18px 20px;border-radius:14px;font:400 16.5px/1.6 var(--f-read);animation:in-fade .2s var(--ease-out),in-rise .45s var(--spring)}
+.fb.is-right{box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--good-line)}
+.fb.is-wrong{box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--bad-line)}
+.fb-h{display:flex;align-items:center;gap:10px;font:700 17px/1.3 var(--f-ui)}
+.fb.is-right .fb-h{color:var(--good)} .fb.is-wrong .fb-h{color:var(--bad)}
+.fb-i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;color:var(--bg)}
+.fb.is-right .fb-i{background:var(--good)} .fb.is-wrong .fb-i{background:var(--bad)}
+.fb-o{padding-top:12px;border-top:1px solid color-mix(in srgb,var(--ink) 9%,transparent);font-size:15.5px}
+.fb-o b{font:700 13.5px var(--f-ui);color:var(--ink);display:block;margin-bottom:2px}
+@keyframes in-rise{from{transform:translateY(10px)}to{transform:none}}
+
+/* step player: a bar of steps above the controls; a new step rises in */
+.steps-bar{display:flex;gap:3px;height:4px;flex:1 1 120px;max-width:220px;margin:0 6px}
+.steps-bar i{flex:1;border-radius:2px;background:var(--track);transition:background-color var(--t-med)}
+.steps-bar i.is-on{background:var(--accent)}
+.steps li.is-cur{animation:in-fade .2s var(--ease-out),in-rise .45s var(--spring)}
+.steps li.is-cur .step-n{box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 18%,transparent)}
+
+/* rail: rings in steel, dots coloured by state, current section line */
+.rsec.is-open>.rsec-h{background:color-mix(in srgb,var(--soft) 60%,transparent)}
+.rsec-h .ring{width:18px;height:18px}
+.rsec-slides a[aria-current]{box-shadow:inset 2px 0 0 var(--accent)}
+.dots i.is-done{background:var(--good)}
+.progress .seg.is-cur{outline:1.5px solid color-mix(in srgb,var(--accent) 45%,transparent);outline-offset:1px;border-radius:2px}
+.progress{height:5px;padding:0 1px}
+
+/* toast and sheet on the elevated layer */
+.toast,.sheet{background:var(--elev);border-color:transparent;box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--ring),0 14px 34px -12px rgba(0,0,0,.6)}
+.composer textarea{border-color:transparent;box-shadow:inset 0 1px 2px rgba(0,0,0,.18),0 0 0 1px var(--ring)}
+.composer textarea:focus{box-shadow:0 0 0 1px var(--accent),0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+:focus-visible{box-shadow:none;outline:2px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.opt.is-right,.opt.is-wrong,.fb,.steps li.is-cur{animation:none}}

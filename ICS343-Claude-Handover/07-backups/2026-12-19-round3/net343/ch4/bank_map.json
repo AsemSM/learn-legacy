@@ -1,0 +1,658 @@
+{
+ "sec": {
+  "1-5": 5,
+  "6-9": 4,
+  "10-12": 1,
+  "13-32": 5,
+  "33-43": 2,
+  "44-51": 3,
+  "52": 4,
+  "53": 2,
+  "54-56": 4,
+  "57-60": 5,
+  "61": 2,
+  "62": 5,
+  "63": 3,
+  "212-226": 3,
+  "64-65": 4,
+  "68": 1
+ },
+ "imp": "38,40,44,50,54,3,16,212,213",
+ "fix": {
+  "4": {
+   "prompt": "<p>Ignoring all overhead, how long does it take to send a 50-Mbyte file (1 Mbyte = 10<sup>6</sup> bytes) over Gigabit Ethernet?</p>",
+   "why": "50 × 10<sup>6</sup> × 8 = 4 × 10<sup>8</sup> bits. Divided by 10<sup>9</sup> bps that is 0.4 s. Fast Ethernet would need 4 s and Standard Ethernet 40 s.",
+   "miss": {
+    "0": {
+     "why": "That is the time at 100 Mbps.",
+     "tag": "generation-rate"
+    },
+    "2": {
+     "why": "That forgets to turn bytes into bits: 50 Mbytes are 400 Mbits.",
+     "tag": "bits-bytes"
+    },
+    "3": {
+     "why": "That is the time at 10 Mbps.",
+     "tag": "generation-rate"
+    }
+   }
+  },
+  "52": {
+   "prompt": "<p>A 10Base5 network is 2500 m long. Signals travel at 2 × 10<sup>8</sup> m/s, and the equipment adds 10 μs of delay. How long does a bit take to travel from one end to the other?</p>",
+   "why": "Propagation time = 2500 / (2 × 10<sup>8</sup>) = 12.5 μs. Adding the 10 μs of equipment delay gives 22.5 μs.",
+   "miss": {
+    "0": {
+     "why": "That counts the cable twice. The question asks for one direction.",
+     "tag": "round-trip-or-one-way"
+    },
+    "2": {
+     "why": "That is two trips along the cable without the equipment.",
+     "tag": "round-trip-or-one-way"
+    },
+    "3": {
+     "why": "That leaves out the 10 μs of equipment delay.",
+     "tag": "forgot-delay"
+    }
+   }
+  },
+  "53": {
+   "prompt": "<p>A 10-Mbps CSMA/CD LAN is 1000 m long, and signals travel at 2 × 10<sup>8</sup> m/s. Ignore equipment delay. A frame must last at least one round-trip time. What is the minimum frame size?</p>",
+   "why": "One way = 1000 / (2 × 10<sup>8</sup>) = 5 μs. Round trip = 10 μs. 10 μs × 10 Mbps = 100 bits.",
+   "miss": {
+    "0": {
+     "why": "That takes 10 μs as one way and doubles it again.",
+     "tag": "round-trip-or-one-way"
+    },
+    "1": {
+     "why": "That covers one way only. The news must also come back.",
+     "tag": "round-trip-or-one-way"
+    },
+    "3": {
+     "why": "That uses the length of the cable as a number of bits.",
+     "tag": "units"
+    }
+   }
+  },
+  "54": {
+   "prompt": "<p>A Standard Ethernet LAN runs at 10 Mbps. The medium is 2500 m long, frames are 512 bits, and signals travel at 2 × 10<sup>8</sup> m/s. Using Efficiency = 1/(1 + 6.4a), what is the efficiency?</p>",
+   "miss": {
+    "0": {
+     "why": "24% is a itself, 12.5 / 51.2.",
+     "tag": "efficiency-a"
+    },
+    "1": {
+     "why": "That is the value for the longest frames, 12,144 bits.",
+     "tag": "efficiency-a"
+    },
+    "3": {
+     "why": "That is the share lost: 1 − 0.39.",
+     "tag": "efficiency-a"
+    }
+   },
+   "keyWhy": "The worked example on the slides"
+  },
+  "55": {
+   "prompt": "<p>A Standard Ethernet LAN runs at 10 Mbps. The medium is 2500 m long, frames are 12,144 bits, and signals travel at 2 × 10<sup>8</sup> m/s. Using Efficiency = 1/(1 + 6.4a), what is the efficiency?</p>",
+   "miss": {
+    "0": {
+     "why": "That is 1 − a without the factor 6.4.",
+     "tag": "efficiency-a"
+    },
+    "2": {
+     "why": "Long frames make a small, so the efficiency is near 1.",
+     "tag": "efficiency-a"
+    },
+    "3": {
+     "why": "That is the value for 512-bit frames.",
+     "tag": "efficiency-a"
+    }
+   }
+  },
+  "56": {
+   "why": "Dividing the time to cross the cable by the time to send a frame tells how many frames fit on the cable at once."
+  },
+  "57": {
+   "prompt": "<p>A LAN has 100 employees. Each downloads a 10-Mbyte file 10 times during an 8-hour day (1 Mbyte = 10<sup>6</sup> bytes). What average data rate does the LAN carry for these files?</p>",
+   "why": "100 × 10 × 10 × 10<sup>6</sup> × 8 = 8 × 10<sup>10</sup> bits in 8 × 3600 = 28,800 s, which is about 2.78 Mbps.",
+   "miss": {
+    "0": {
+     "why": "That is one employee getting the file in one second.",
+     "tag": "average-vs-peak"
+    },
+    "1": {
+     "why": "That forgets to turn bytes into bits.",
+     "tag": "bits-bytes"
+    },
+    "2": {
+     "why": "That divides by one hour. The files are spread over 8 hours.",
+     "tag": "units"
+    }
+   }
+  },
+  "58": {
+   "prompt": "<p>One employee must receive a 10-Mbyte file in 1 second (1 Mbyte = 10<sup>6</sup> bytes). What data rate is needed, and what is the slowest Ethernet generation that can provide it?</p>",
+   "why": "10 × 10<sup>6</sup> × 8 = 80 × 10<sup>6</sup> bits in 1 s = 80 Mbps. That is above 10 Mbps and below 100 Mbps, so Fast Ethernet is the slowest that works.",
+   "miss": {
+    "0": {
+     "why": "80 Mbps is right, but Standard Ethernet gives only 10.",
+     "tag": "generation-rate"
+    },
+    "1": {
+     "why": "10 Mbytes are 80 Mbits.",
+     "tag": "bits-bytes"
+    },
+    "2": {
+     "why": "One byte is 8 bits, not 80.",
+     "tag": "bits-bytes"
+    }
+   }
+  },
+  "60": {
+   "why": "50 × 10 × 100,000 × 8 = 4 × 10<sup>8</sup> bits per hour. Divided by 3600 s that is about 111 kbps.",
+   "miss": {
+    "0": {
+     "why": "That forgets the 8 bits in a byte.",
+     "tag": "bits-bytes"
+    },
+    "1": {
+     "why": "That counts all 100 employees. Half receive at the same time.",
+     "tag": "who-is-active"
+    },
+    "2": {
+     "why": "That is the rate for one employee.",
+     "tag": "who-is-active"
+    }
+   }
+  },
+  "29": {
+   "prompt": "<p>An operator must connect two sites 25 km apart with 10 Gigabit Ethernet. Which implementation can span this distance?</p>",
+   "why": "10GBase-EW reaches 40 km. LR reaches 10 km, SR 300 m and X4 300 m to 10 km."
+  },
+  "214": {
+   "why": "In a datagram the source IP address comes first. In a frame the destination link-layer address comes first."
+  },
+  "215": {
+   "why": "Each interface (one per link) has its own IP address and its own link-layer address, so there are 3 pairs."
+  },
+  "216": {
+   "prompt": "<p>Two hosts on two different links happen to have the same link-layer address. Does this cause a delivery problem?</p>",
+   "why": "Link-layer addresses only need to be unique on one link, because a frame never leaves its link. Routers do use link-layer addresses, but only on each link separately."
+  },
+  "220": {
+   "why": "The last bit of the first byte is the group bit: 1 is multicast, 0 is unicast. It is also the last bit of the second hex digit, so an odd digit means multicast."
+  },
+  "222": {
+   "prompt": "<p>A printed example gives A2:34:45:11:92:F1 as a multicast address. What type of address is it really?</p>",
+   "why": "The first byte is A2 = 1010 0010. Its last bit is 0, so the address is unicast. The same address with A3 in front would be multicast.",
+   "miss": {
+    "0": {
+     "why": "The rule is the other way around: an even second digit is unicast.",
+     "tag": "unicast-multicast-swap"
+    },
+    "2": {
+     "why": "Broadcast is FF in every byte.",
+     "tag": "unicast-multicast-swap"
+    },
+    "3": {
+     "why": "It has 6 bytes of two hex digits, so it is valid.",
+     "tag": "unicast-multicast-swap"
+    }
+   }
+  },
+  "223": {
+   "prompt": "<p>A student writes A3:34:45:11:92:F1 as the address of a computer's network card. Why can this not be a real card's own address?</p>"
+  },
+  "10": {
+   "prompt": "<p>Which kind of signal and encoding does Standard Ethernet use?</p>"
+  },
+  "3": {
+   "why": "1518 × 8 = 12,144 bits; 12,144 bits ÷ 100 Mbps = 121.44 µs.",
+   "miss": {
+    "0": {
+     "why": "That divides bytes by the rate. 1518 bytes are 12,144 bits.",
+     "tag": "bits-bytes"
+    },
+    "1": {
+     "why": "That is the time at 1 Gbps.",
+     "tag": "generation-rate"
+    },
+    "3": {
+     "why": "That is the time at 10 Mbps.",
+     "tag": "generation-rate"
+    }
+   },
+   "keyWhy": "The longest frame and the rate table from the slides"
+  },
+  "6": {
+   "why": "10Base5 = thick coax, 500 m; 10Base2 = thin coax, 185 m; 10BaseT = UTP, 100 m; 10Base-F = fiber, 2000 m.",
+   "miss": {
+    "0": {
+     "why": "10Base-T is twisted pair to a hub, 100 m.",
+     "tag": "10base-names"
+    },
+    "1": {
+     "why": "The 5 stands for 500 m, and the cable is thick coax.",
+     "tag": "10base-names"
+    },
+    "2": {
+     "why": "F is fiber, 2000 m.",
+     "tag": "10base-names"
+    }
+   }
+  },
+  "13": {
+   "why": "100Base-T4 is the four-wire UTP version with 8B/6T. 100Base-TX and 100Base-FX are two-wire versions."
+  },
+  "19": {
+   "why": "100Base-FX (fiber) uses 4B/5B + NRZ-I. 100Base-TX uses 4B/5B + MLT-3 and 100Base-T4 uses 8B/6T."
+  },
+  "21": {
+   "why": "1000Base-LX (long-wave fiber) reaches 5000 m. SX reaches 550 m, CX 25 m and T 100 m."
+  },
+  "24": {
+   "why": "512 − 100 = 412 bytes.",
+   "miss": {
+    "0": {
+     "why": "100 bytes are below the new minimum of 512 bytes.",
+     "tag": "carrier-extension"
+    },
+    "1": {
+     "why": "That takes 4096 as bytes. 4096 is the minimum in bits.",
+     "tag": "bits-bytes"
+    },
+    "3": {
+     "why": "That is the filling for a 64-byte frame. This frame has 100 bytes.",
+     "tag": "carrier-extension"
+    }
+   }
+  },
+  "27": {
+   "why": "the two-wire versions use 8B/10B with NRZ; the four-wire UTP version uses 4D-PAM5. Manchester would need 2 Gbaud."
+  },
+  "32": {
+   "why": "SR and LR use 64B/66B; 10GBase-X4 uses 8B/10B."
+  },
+  "36": {
+   "why": "64-byte frame + 7-byte preamble + 1-byte SFD = 72 bytes = 576 bits.",
+   "miss": {
+    "1": {
+     "why": "That counts the 7 bytes of preamble and forgets the 1-byte SFD.",
+     "tag": "preamble-counted"
+    },
+    "2": {
+     "why": "That is the frame alone. The preamble and SFD are also sent.",
+     "tag": "preamble-counted"
+    },
+    "3": {
+     "why": "That adds 20 bytes. Preamble and SFD are 8.",
+     "tag": "preamble-counted"
+    }
+   }
+  },
+  "38": {
+   "why": "The data field must be at least 46 bytes: 46 − 30 = 16 bytes of padding.",
+   "miss": {
+    "1": {
+     "why": "That is 64 − 30. Of the 64 bytes, 18 are addresses, type and CRC.",
+     "tag": "data-vs-frame-min"
+    },
+    "2": {
+     "why": "18 is the size of the header and CRC around the data.",
+     "tag": "data-vs-frame-min"
+    },
+    "3": {
+     "why": "30 bytes are below the 46-byte minimum of the data field.",
+     "tag": "no-padding"
+    }
+   },
+   "keyWhy": "The frame sizes and padding are on the slides"
+  },
+  "40": {
+   "why": "The frame is padded to the 64-byte minimum: 10 ÷ 64 ≈ 15.6%.",
+   "miss": {
+    "0": {
+     "why": "That is 10 of 28 bytes, a frame without padding.",
+     "tag": "no-padding"
+    },
+    "1": {
+     "why": "That is 10 of 46 bytes, the data field. The frame has 18 bytes more.",
+     "tag": "data-vs-frame-min"
+    },
+    "3": {
+     "why": "That is 10 of 72 bytes, with preamble and SFD, which the question leaves out.",
+     "tag": "preamble-counted"
+    }
+   },
+   "keyWhy": "Uses the 64-byte minimum from the slides"
+  },
+  "9": {
+   "prompt": "<p>The figure shows a 10-Mbps Ethernet LAN. Each station connects to a hub by a twisted-pair cable up to 100 m long. Which implementation is it?</p>",
+   "figjs": "{sys:'net-switch',fig:'topo',w:520,h:170,max:520,title:'Five stations, each with its own cable to a hub',nodes:[{id:'H',t:'hub',x:260,y:34,label:'Hub'}].concat(['A','B','C','D','E'].map(function(n,i){return {id:n,x:50+i*105,y:118}})),links:['A','B','C','D','E'].map(function(n){return {a:'H',b:n}})}"
+  },
+  "37": {
+   "prompt": "<p>The figure shows the Ethernet frame. Which field is marked “?”?</p>",
+   "figjs": "{sys:'net-switch',fig:'strip',mark:'type',max:700}"
+  },
+  "212": {
+   "prompt": "<p>Alice sends a datagram to Bob through R1 and R2, as in the figure. Each interface shows its IP address (N) and its link-layer address (L). What addresses does the frame on Link 2 carry?</p>",
+   "figjs": "{sys:'net-switch',fig:'topo',w:560,h:150,max:600,title:'Alice, R1, R2 and Bob, joined by links 1, 2 and 3',nodes:[{id:'Alice',x:36,y:70,sub:'N1 L1'},{id:'R1',t:'router',x:200,y:70},{id:'R2',t:'router',x:360,y:70},{id:'Bob',x:524,y:70,sub:'N6 L6'}],links:[{a:'Alice',b:'R1'},{a:'R1',b:'R2'},{a:'R2',b:'Bob'}],notes:[{x:118,y:56,t:'Link 1',c:'s'},{x:280,y:56,t:'Link 2',c:'s'},{x:442,y:56,t:'Link 3',c:'s'},{x:158,y:104,t:'N2 L2',c:'s'},{x:240,y:104,t:'N3 L3',c:'s'},{x:320,y:104,t:'N4 L4',c:'s'},{x:402,y:104,t:'N5 L5',c:'s'}]}",
+   "miss": {
+    "1": {
+     "why": "The frame would carry L1 only on Link 1, where Alice sends it.",
+     "tag": "mac-end-to-end"
+    },
+    "2": {
+     "why": "The IP addresses name the two ends of the trip and never a router.",
+     "tag": "ip-changes-per-hop"
+    },
+    "3": {
+     "why": "A frame writes the destination first. R2 receives it at L4.",
+     "tag": "address-order"
+    }
+   },
+   "keyWhy": "The link addressing figure on the slides"
+  },
+  "11": {
+   "prompt": "<p>Use the IEEE 802.3 Manchester rule: bit 0 is a high-to-low change in the middle of the bit, bit 1 is a low-to-high change. Dotted lines separate the bits. Which waveform encodes 1 0 1 1?</p>",
+   "o": [
+    "<svg viewBox=\"0 0 164 52\" width=\"190\" role=\"img\" aria-label=\"First waveform: high, low, high, high, with no change inside a bit\" style=\"vertical-align:middle;max-width:100%\"><path d=\"M6 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M44 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M82 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M120 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M158 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M6 8H25H44V42H63H82V8H101H120H139H158\" stroke=\"currentColor\" stroke-width=\"2.4\" fill=\"none\"/></svg>",
+    "<svg viewBox=\"0 0 164 52\" width=\"190\" role=\"img\" aria-label=\"Second waveform: in the middle of the bits it goes up, down, up, up\" style=\"vertical-align:middle;max-width:100%\"><path d=\"M6 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M44 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M82 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M120 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M158 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M6 42H25V8H44H63V42H82H101V8H120V42H139V8H158\" stroke=\"currentColor\" stroke-width=\"2.4\" fill=\"none\"/></svg>",
+    "<svg viewBox=\"0 0 164 52\" width=\"190\" role=\"img\" aria-label=\"Third waveform: in the middle of the bits it goes down, up, down, down\" style=\"vertical-align:middle;max-width:100%\"><path d=\"M6 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M44 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M82 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M120 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M158 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M6 8H25V42H44H63V8H82H101V42H120V8H139V42H158\" stroke=\"currentColor\" stroke-width=\"2.4\" fill=\"none\"/></svg>",
+    "<svg viewBox=\"0 0 164 52\" width=\"190\" role=\"img\" aria-label=\"Fourth waveform: in the middle of the bits it goes up, down, down, up\" style=\"vertical-align:middle;max-width:100%\"><path d=\"M6 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M44 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M82 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M120 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M158 2V48\" stroke=\"currentColor\" stroke-dasharray=\"2 4\" opacity=\".5\"/><path d=\"M6 42H25V8H44H63V42H82V8H101V42H120H139V8H158\" stroke=\"currentColor\" stroke-width=\"2.4\" fill=\"none\"/></svg>"
+   ],
+   "why": "Look at the middle of each bit. It must rise for 1 and fall for 0, so it goes up, down, up, up."
+  },
+  "1": {
+   "miss": {
+    "0": {
+     "why": "That is one step, from Standard to Fast Ethernet. Gigabit is two steps of ten.",
+     "tag": "generation-rate"
+    },
+    "2": {
+     "why": "That compares 10 Gigabit Ethernet with an imagined 1 Mbps. Standard Ethernet runs at 10 Mbps.",
+     "tag": "generation-rate"
+    },
+    "3": {
+     "why": "That is Standard Ethernet to 10 Gigabit Ethernet.",
+     "tag": "generation-rate"
+    }
+   }
+  },
+  "7": {
+   "miss": {
+    "0": {
+     "why": "Base stands for baseband: a digital signal directly on the cable.",
+     "tag": "10base-names"
+    },
+    "1": {
+     "why": "The last number counts hundreds of meters: 5 is 500 m.",
+     "tag": "10base-names"
+    },
+    "3": {
+     "why": "The 10 is the rate in Mbps, and the 5 is a length.",
+     "tag": "10base-names"
+    }
+   }
+  },
+  "14": {
+   "miss": {
+    "0": {
+     "why": "That multiplies by 4/5. The code sends more bits than the data, so the rate goes up.",
+     "tag": "4b5b-direction"
+    },
+    "1": {
+     "why": "100 Mbps is the data before the code. Five bits leave for every four.",
+     "tag": "4b5b-direction"
+    },
+    "2": {
+     "why": "200 is the signal rate that Manchester would need.",
+     "tag": "manchester-rate"
+    }
+   }
+  },
+  "16": {
+   "miss": {
+    "1": {
+     "why": "That is the limit at 1 Gbps, a hundred times faster than Standard Ethernet.",
+     "tag": "csma-length"
+    },
+    "2": {
+     "why": "The frame now ends ten times sooner, so the old length is too long.",
+     "tag": "csma-length"
+    },
+    "3": {
+     "why": "Faster sending leaves less time for the news of a collision, so the network gets shorter.",
+     "tag": "csma-length"
+    }
+   },
+   "keyWhy": "The reduced network size on the slides"
+  },
+  "22": {
+   "miss": {
+    "1": {
+     "why": "That is the slot of 4096 bits, with carrier extension.",
+     "tag": "carrier-extension"
+    },
+    "2": {
+     "why": "That is the value at 10 Mbps.",
+     "tag": "generation-rate"
+    },
+    "3": {
+     "why": "That is the value at 100 Mbps.",
+     "tag": "generation-rate"
+    }
+   }
+  },
+  "23": {
+   "miss": {
+    "0": {
+     "why": "200 m needs carrier extension, a minimum of 4096 bits.",
+     "tag": "carrier-extension"
+    },
+    "1": {
+     "why": "That is the limit at 10 Mbps.",
+     "tag": "csma-length"
+    },
+    "3": {
+     "why": "That is the limit at 100 Mbps.",
+     "tag": "csma-length"
+    }
+   }
+  },
+  "39": {
+   "miss": {
+    "0": {
+     "why": "One frame carries at most 1500 bytes of data.",
+     "tag": "max-data"
+    },
+    "1": {
+     "why": "Two frames carry at most 3000 bytes.",
+     "tag": "max-data"
+    },
+    "2": {
+     "why": "Three frames are enough: 1500 + 1500 + 1000.",
+     "tag": "max-data"
+    }
+   }
+  },
+  "44": {
+   "miss": {
+    "0": {
+     "why": "02 has the second digit 2, even: unicast.",
+     "tag": "unicast-multicast-swap"
+    },
+    "2": {
+     "why": "1C has the second digit C = 12, even: unicast.",
+     "tag": "unicast-multicast-swap"
+    },
+    "3": {
+     "why": "Only the first byte decides. 4A has an even second digit.",
+     "tag": "wrong-byte"
+    }
+   },
+   "keyWhy": "The second-digit rule from the slides"
+  },
+  "46": {
+   "miss": {
+    "1": {
+     "why": "The type field names the protocol of the data. The address itself says what kind it is.",
+     "tag": "unicast-multicast-swap"
+    },
+    "2": {
+     "why": "Broadcast needs all 48 bits to be 1.",
+     "tag": "unicast-multicast-swap"
+    },
+    "3": {
+     "why": "7 is odd, so the last bit of the first byte is 1: a group.",
+     "tag": "unicast-multicast-swap"
+    }
+   }
+  },
+  "48": {
+   "miss": {
+    "0": {
+     "why": "The deciding bit is in the first byte, so that the receiver sees it at once.",
+     "tag": "wrong-byte"
+    },
+    "1": {
+     "why": "It is the last bit, but of the first byte.",
+     "tag": "wrong-byte"
+    },
+    "2": {
+     "why": "Within the byte it is the last bit, which is sent first.",
+     "tag": "first-bit-wrong-end"
+    }
+   }
+  },
+  "50": {
+   "miss": {
+    "0": {
+     "why": "That reverses the bytes as well. The bytes keep their order.",
+     "tag": "bit-order"
+    },
+    "1": {
+     "why": "That reverses the whole address, bytes and bits.",
+     "tag": "bit-order"
+    },
+    "3": {
+     "why": "That is the written order. Each byte is sent last bit first.",
+     "tag": "bit-order"
+    }
+   },
+   "keyWhy": "Same method as the slide example 47:20:1B:2E:08:EE"
+  },
+  "51": {
+   "miss": {
+    "0": {
+     "why": "The first bit sent is the last bit of 47 = 01000111, which is 1.",
+     "tag": "bit-order"
+    },
+    "1": {
+     "why": "Broadcast would need every bit to be 1.",
+     "tag": "unicast-multicast-swap"
+    },
+    "2": {
+     "why": "0 is the first bit as written. The last bit of the byte goes first.",
+     "tag": "bit-order"
+    }
+   }
+  },
+  "59": {
+   "miss": {
+    "0": {
+     "why": "That counts 100 users. Only 10 use it at the same time.",
+     "tag": "who-is-active"
+    },
+    "1": {
+     "why": "The users add up: 10 × 250 kbps.",
+     "tag": "units"
+    },
+    "3": {
+     "why": "That is one user.",
+     "tag": "who-is-active"
+    }
+   }
+  },
+  "61": {
+   "miss": {
+    "1": {
+     "why": "That is the answer at 100 Mbps.",
+     "tag": "generation-rate"
+    },
+    "2": {
+     "why": "2.5 frame times also touch a third frame.",
+     "tag": "partial-frame"
+    },
+    "3": {
+     "why": "One frame lasts 0.8 ms, shorter than the 2 ms of noise.",
+     "tag": "units"
+    }
+   }
+  },
+  "62": {
+   "miss": {
+    "0": {
+     "why": "2 ms / 0.08 ms is 25.",
+     "tag": "units"
+    },
+    "1": {
+     "why": "That is the answer at 1 Gbps.",
+     "tag": "generation-rate"
+    },
+    "3": {
+     "why": "That is the answer at 10 Mbps.",
+     "tag": "generation-rate"
+    }
+   }
+  },
+  "213": {
+   "miss": {
+    "0": {
+     "why": "That is the other way around. The IP addresses name the two ends and stay.",
+     "tag": "ip-changes-per-hop"
+    },
+    "1": {
+     "why": "The IP addresses inside the packet stay the same.",
+     "tag": "ip-changes-per-hop"
+    },
+    "3": {
+     "why": "A link-layer address means something on one link only, so each link needs new ones.",
+     "tag": "mac-end-to-end"
+    }
+   },
+   "keyWhy": "The link addressing figure on the slides"
+  },
+  "64": {
+   "miss": {
+    "1": {
+     "why": "Full duplex doubles the rate, it does not multiply it by ten.",
+     "tag": "full-duplex-capacity"
+    },
+    "2": {
+     "why": "That counts one direction. The second link carries 10 Mbps the other way.",
+     "tag": "full-duplex-capacity"
+    },
+    "3": {
+     "why": "Two links add capacity. They do not divide it.",
+     "tag": "full-duplex-capacity"
+    }
+   }
+  },
+  "65": {
+   "miss": {
+    "0": {
+     "why": "2.5 is 10 divided by the 4 segments. Each segment has 10 Mbps for its 3 stations.",
+     "tag": "bandwidth-per-segment"
+    },
+    "2": {
+     "why": "That is the capacity of the cable, not the share of one station.",
+     "tag": "bandwidth-per-segment"
+    },
+    "3": {
+     "why": "Before and after are exchanged.",
+     "tag": "bandwidth-per-segment"
+    }
+   }
+  }
+ }
+}

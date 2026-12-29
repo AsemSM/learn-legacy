@@ -1,0 +1,19 @@
+{
+ "id": "db321",
+ "code": "ICS 321",
+ "title": "Database Systems",
+ "school": "KFUPM",
+ "chapters": ["ch6", "ch7", "ch8a", "ch8b", "ch9a", "ch9b"],
+ "dirs": {"ch6": "ch6", "ch7": "ch7", "ch8a": "ch8a", "ch8b": "ch8b", "ch9a": "ch9a", "ch9b": "ch9b"},
+ "tutor": "tutor.md",
+ "synonyms": "synonyms.json",
+ "systems": ["test-practice", "ui-palette", "reading"],
+ "search": "An interactive course on Database Systems (ICS 321, KFUPM), book chapters 6 to 9: turning entity-relationship diagrams into tables and keys, functional dependence and normal forms, storage, table structures and indexes, query plans, transactions, schedules, locking and recovery, with practice questions and a built-in AI tutor.",
+ "layout": "wide",
+ "look": "desk",
+ "public": true,
+ "glossary": "glossary.json",
+ "notation": [],
+ "qb": {"word": "Book", "guessMark": true, "title": "Practice questions", "setWord": "the book's activities", "words": {"book": "Book activity", "practice": "Practice", "new": "Extra"}, "srcNotes": {"sol": "Checked against the published answer.", "ours": "The book prints no answer. Worked out here and checked a second way.", "book": "Checked against the book section."}, "hideSkipped": true, "setsOneChapter": true},
+ "home": {"open": "home", "look": "aglass", "lead": "From a diagram to tables, from messy tables to clean ones, then how the disk stores them and how many people share them safely.", "next": true}
+}

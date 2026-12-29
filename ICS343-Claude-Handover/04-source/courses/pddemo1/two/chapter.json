@@ -1,0 +1,22 @@
+{
+ "id": "two",
+ "num": 7,
+ "short": "Normal forms",
+ "title": "Functional dependence and normal forms",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Functional dependence and normal forms",
+  "numbers": "none",
+  "calcTopics": ""
+ }
+}

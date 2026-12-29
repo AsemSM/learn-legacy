@@ -1,0 +1,1025 @@
+{
+ "about": "Class-activity Practice drafts for ICS 343 Ch3, Ch4, Ch6. Generated 2026-12-12. Not yet in questions.js. Human-readable list: ACTIVITIES.md.",
+ "shape": "Follows design/ux/BACKLOG.md \"Activities shape\" (agreed 2026-12-13): items go in the chapter QB with act + label; Practice gathers every item with act into one \"Class activities\" section per chapter, in array (slide) order.",
+ "extraFields": {
+  "ref": "Entry is NOT a new item: it points at an existing book item (by id) that already asks this activity or part of it. The Class activities section should list that book item at this position with the given act and label; the item stays in its book section too. Needs a small qbank.js change (see ACTIVITIES.md, \"Open points\").",
+  "covers": "On a ref: which part of the activity the book item covers.",
+  "srcFix": "On a ref: the src text the book item still lacks (it does not yet mention the activity).",
+  "slideId": "Deck slide id of the teaching slide that shows the activity's worked solution, for a direct \"Lesson slide\" link (sec only reaches the section).",
+  "hint": "One general hint, shown behind a \"Show hint\" button before answering (as quick checks do). qbank.js does not render it yet.",
+  "ansFrom": "New value \"slides\": the answer is checked against the professor's own solution slide. \"ours\" = no answer slide; worked out here.",
+  "figure": "Description of the slide figure the item depends on, so the card can show it."
+ },
+ "ansFromText": {
+  "slides": "Answer checked against the solution slide in your professor's slides."
+ },
+ "ch3": {
+  "file": "ch3/questions.js (via ch3/parts/m1..m5.js QB.push)",
+  "entries": [
+   {
+    "id": "CA3-A1",
+    "label": "A1",
+    "act": "A1",
+    "sec": 1,
+    "slideId": "ch3:point-to-point-or-broadcast",
+    "src": "Ch3 slides (261-Ch03-Module1_Datalink_Basics_Framing_1.pdf), slide 8, class activity A1 (a poll; the book's Q3-2 asks the definitions only)",
+    "kind": "fill",
+    "form": "Class activity: classify",
+    "ansFrom": "slides",
+    "orig": "For each link, vote point-to-point or broadcast: Wi-Fi in this classroom; A PPP line from a home to its ISP; A leased line joining two routers; An Ethernet hub connecting six PCs. Which of these links need a MAC sublayer?",
+    "prompt": "<p>For each link, choose <b>point-to-point</b> or <b>broadcast</b>. Then say which links need a MAC sublayer.</p>",
+    "parts": [
+     {
+      "label": "Wi-Fi in this classroom",
+      "sel": [
+       "Point-to-point",
+       "Broadcast"
+      ],
+      "a": 1
+     },
+     {
+      "label": "A PPP line from a home to its ISP",
+      "sel": [
+       "Point-to-point",
+       "Broadcast"
+      ],
+      "a": 0
+     },
+     {
+      "label": "A leased line joining two routers",
+      "sel": [
+       "Point-to-point",
+       "Broadcast"
+      ],
+      "a": 0
+     },
+     {
+      "label": "An Ethernet hub connecting six PCs",
+      "sel": [
+       "Point-to-point",
+       "Broadcast"
+      ],
+      "a": 1
+     },
+     {
+      "label": "Which links need a MAC sublayer?",
+      "sel": [
+       "Only the broadcast links (Wi-Fi and the hub)",
+       "Only the point-to-point links (PPP and the leased line)",
+       "All four links",
+       "None of them"
+      ],
+      "a": 0
+     }
+    ],
+    "hint": "Ask how many devices share the medium. Two devices and nobody else: point-to-point. Many devices hearing the same signal: broadcast.",
+    "why": "<b>Wi-Fi</b> is broadcast: the air is shared by everyone in range. The <b>PPP line</b> and the <b>leased line</b> are point-to-point: each joins exactly two devices. The <b>hub</b> is broadcast: every station hears every frame. The MAC sublayer decides who may use a <b>shared</b> medium, so only the broadcast links need it. A point-to-point link has nothing to share."
+   },
+   {
+    "ref": "Q3-2",
+    "act": "A1",
+    "label": "A1 def",
+    "covers": "related: the definitions behind A1, as true or false (not the four-link poll)"
+   },
+   {
+    "ref": "P3-1",
+    "act": "A2",
+    "label": "A2",
+    "covers": "full"
+   },
+   {
+    "ref": "P3-2",
+    "act": "A3",
+    "label": "A3",
+    "covers": "full"
+   },
+   {
+    "ref": "P3-3",
+    "act": "B1",
+    "label": "B1",
+    "covers": "full"
+   },
+   {
+    "ref": "Q3-7",
+    "act": "B2",
+    "label": "B2 a",
+    "covers": "first blank: k, n, r for a 20-bit dataword and 25-bit codeword",
+    "srcFix": "add \"; also asked as class activity B2, first part on Ch3 slides (261-Ch03-Module2_Error_Detection_Correction_1.pdf), slide 15\""
+   },
+   {
+    "ref": "Q3-8",
+    "act": "B2",
+    "label": "B2 b",
+    "covers": "second blank: 256 valid, 768 invalid codewords",
+    "srcFix": "add \"; also asked as class activity B2, second part on Ch3 slides (261-Ch03-Module2_Error_Detection_Correction_1.pdf), slide 15\""
+   },
+   {
+    "ref": "P3-6",
+    "act": "B2",
+    "label": "B2 c",
+    "covers": "the four Hamming distances"
+   },
+   {
+    "ref": "Q3-10",
+    "act": "B2",
+    "label": "B2 d",
+    "covers": "last blank: dmin = 3 to detect 2-bit errors",
+    "srcFix": "add \"; also asked as class activity B2, last part on Ch3 slides (261-Ch03-Module2_Error_Detection_Correction_1.pdf), slide 15\""
+   },
+   {
+    "ref": "P3-9",
+    "act": "B3",
+    "label": "B3",
+    "covers": "full"
+   },
+   {
+    "ref": "P3-10",
+    "act": "B4",
+    "label": "B4",
+    "covers": "full (the dividend part answers \"how many 0s\": four)"
+   },
+   {
+    "ref": "Q3-13",
+    "act": "B5",
+    "label": "B5 a",
+    "covers": "first question: single-bit error generator (101)",
+    "srcFix": "add \"; also asked as class activity B5, first part on Ch3 slides (261-Ch03-Module2_Error_Detection_Correction_1.pdf), slide 34\""
+   },
+   {
+    "ref": "Q3-14",
+    "act": "B5",
+    "label": "B5 b",
+    "covers": "second question: odd number of errors (10111 and 101101)",
+    "srcFix": "add \"; also asked as class activity B5, second part on Ch3 slides (261-Ch03-Module2_Error_Detection_Correction_1.pdf), slide 34\""
+   },
+   {
+    "ref": "P3-8",
+    "act": "B5",
+    "label": "B5 c",
+    "covers": "third question: CRC-8 burst of 9 (0.992) and of 15 (0.996), plus two extra book parts"
+   },
+   {
+    "ref": "Q3-16",
+    "act": "B6",
+    "label": "B6",
+    "covers": "full (book wording; the slide offers A. Yes, always  B. Only if the items differ  C. No, never)"
+   },
+   {
+    "ref": "Q3-11",
+    "act": "B7",
+    "label": "B7 a",
+    "covers": "first blank: r = 3 gives n = 7, k = 4"
+   },
+   {
+    "id": "CA3-B7",
+    "label": "B7 b",
+    "act": "B7",
+    "sec": 2,
+    "slideId": "ch3:sizing-a-hamming-code",
+    "src": "Ch3 slides (261-Ch03-Module2_Error_Detection_Correction_1.pdf), slide 47, class activity B7, second part (first part also book Q3-11)",
+    "kind": "fill",
+    "form": "Class activity: compute",
+    "ansFrom": "slides",
+    "orig": "A Hamming code has dmin = 3, n = 2^r - 1 and k = n - r. How many parity bits are needed for m = 10 data bits? r = ____. How long is that codeword? ____ bits",
+    "prompt": "<p>A Hamming code has d<sub>min</sub> = 3, n = 2<sup>r</sup> − 1 and k = n − r.</p><p>How many parity bits are needed for <b>m = 10</b> data bits, and how long is that codeword?</p>",
+    "parts": [
+     {
+      "label": "Parity bits r",
+      "num": 4,
+      "ph": "bits",
+      "hints": [
+       {
+        "match": "^\\s*3\\b",
+        "msg": "With r = 3, 2<sup>3</sup> = 8, but you need at least m + r + 1 = 14."
+       }
+      ]
+     },
+     {
+      "label": "Codeword length",
+      "num": 14,
+      "ph": "bits",
+      "hints": [
+       {
+        "match": "^\\s*15\\b",
+        "msg": "15 is 2<sup>4</sup> − 1, the full Hamming(15, 11). Here only 10 data bits are sent: 10 + r."
+       }
+      ]
+     }
+    ],
+    "hint": "The r parity bits must be able to name every bit position plus \"no error\": 2<sup>r</sup> ≥ m + r + 1. Try r = 3, then r = 4.",
+    "why": "Find the smallest r with 2<sup>r</sup> ≥ m + r + 1. <b>r = 3:</b> 8 ≥ 14? No. <b>r = 4:</b> 16 ≥ 15? Yes. So <b>r = 4</b> parity bits, and the codeword is 10 + 4 = <b>14 bits</b>."
+   },
+   {
+    "ref": "Q3-18",
+    "act": "C1",
+    "label": "C1 a",
+    "covers": "first part: why one address field"
+   },
+   {
+    "id": "CA3-C1",
+    "label": "C1 b",
+    "act": "C1",
+    "sec": 3,
+    "slideId": "ch3:reading-hdlc-frames",
+    "src": "Ch3 slides (261-Ch03-Module3_HDLC_PPP.pdf), slide 9, class activity C1, second part (first part also book Q3-18)",
+    "kind": "fill",
+    "form": "Class activity: decode",
+    "ansFrom": "slides",
+    "orig": "Decode each control field (first bit on the left): a. 0 010 1 110  b. 10 00 0 011  c. 10 01 0 101",
+    "prompt": "<p>Decode each HDLC control field. The first bit is on the left.</p><pre class=\"code\">a. 0 010 1 110\nb. 10 00 0 011\nc. 10 01 0 101</pre>",
+    "parts": [
+     {
+      "label": "a. Frame type",
+      "sel": [
+       "I-frame",
+       "S-frame",
+       "U-frame"
+      ],
+      "a": 0
+     },
+     {
+      "label": "a. N(S)",
+      "num": 2
+     },
+     {
+      "label": "a. P/F",
+      "num": 1
+     },
+     {
+      "label": "a. N(R)",
+      "num": 6
+     },
+     {
+      "label": "b. Frame type and code",
+      "sel": [
+       "S-frame, RR (00)",
+       "S-frame, REJ (01)",
+       "S-frame, RNR (10)",
+       "S-frame, SREJ (11)",
+       "I-frame"
+      ],
+      "a": 0
+     },
+     {
+      "label": "b. N(R)",
+      "num": 3
+     },
+     {
+      "label": "c. Frame type and code",
+      "sel": [
+       "S-frame, RR (00)",
+       "S-frame, REJ (01)",
+       "S-frame, RNR (10)",
+       "S-frame, SREJ (11)",
+       "I-frame"
+      ],
+      "a": 1
+     },
+     {
+      "label": "c. N(R)",
+      "num": 5
+     }
+    ],
+    "hint": "Read the first bits: 0 means I-frame (then N(S), P/F, N(R)); 10 means S-frame (then a 2-bit code, P/F, N(R)); 11 means U-frame.",
+    "why": "<b>a.</b> Starts with 0: an <b>I-frame</b>. N(S) = 010 = <b>2</b>, P/F = <b>1</b>, N(R) = 110 = <b>6</b>. <b>b.</b> Starts with 10: an <b>S-frame</b>, code 00 = <b>RR</b> (receive ready), P/F = 0, N(R) = 011 = <b>3</b>: it acknowledges everything up to frame 3. <b>c.</b> S-frame, code 01 = <b>REJ</b> (reject), N(R) = 101 = <b>5</b>: resend from frame 5."
+   },
+   {
+    "id": "CA3-C2",
+    "label": "C2",
+    "act": "C2",
+    "sec": 3,
+    "slideId": "ch3:when-the-login-fails",
+    "src": "Ch3 slides (261-Ch03-Module3_HDLC_PPP.pdf), slide 20, class activity C2",
+    "kind": "fill",
+    "form": "Class activity: trace",
+    "ansFrom": "slides",
+    "orig": "A laptop logs in to its ISP over PPP using PAP. The user types the wrong password. List the phases the link goes through, from Dead back to Dead. For each phase, give the protocol-field value in the PPP frames. Which phases never happen?",
+    "prompt": "<p>A laptop logs in to its ISP over <b>PPP</b> using <b>PAP</b>. The user types the <b>wrong password</b>.</p><p>Follow the link from Dead back to Dead. For each phase, give the protocol-field value in its PPP frames.</p>",
+    "parts": [
+     {
+      "label": "Phase after Dead",
+      "sel": [
+       "Establish",
+       "Authenticate",
+       "Network",
+       "Open",
+       "Terminate"
+      ],
+      "a": 0
+     },
+     {
+      "label": "Its protocol field",
+      "sel": [
+       "0xC021 (LCP)",
+       "0xC023 (PAP)",
+       "0x8021 (IPCP)",
+       "0x0021 (IP data)"
+      ],
+      "a": 0
+     },
+     {
+      "label": "Next phase",
+      "sel": [
+       "Establish",
+       "Authenticate",
+       "Network",
+       "Open",
+       "Terminate"
+      ],
+      "a": 1
+     },
+     {
+      "label": "Its protocol field",
+      "sel": [
+       "0xC021 (LCP)",
+       "0xC023 (PAP)",
+       "0x8021 (IPCP)",
+       "0x0021 (IP data)"
+      ],
+      "a": 1
+     },
+     {
+      "label": "Next phase (password rejected)",
+      "sel": [
+       "Establish",
+       "Authenticate",
+       "Network",
+       "Open",
+       "Terminate"
+      ],
+      "a": 4
+     },
+     {
+      "label": "Its protocol field",
+      "sel": [
+       "0xC021 (LCP)",
+       "0xC023 (PAP)",
+       "0x8021 (IPCP)",
+       "0x0021 (IP data)"
+      ],
+      "a": 0
+     },
+     {
+      "label": "Phases never reached",
+      "sel": [
+       "Network and Open",
+       "Open only",
+       "Authenticate and Network",
+       "None: every phase happens"
+      ],
+      "a": 0
+     }
+    ],
+    "hint": "Authentication fails, so the link never gets to the phase that hands out an IP address. Terminate is run by the same protocol that set the link up.",
+    "why": "<b>Dead</b> (no carrier) → <b>Establish</b>: LCP negotiates the link and agrees on PAP, protocol field <b>0xC021</b>. → <b>Authenticate</b>: PAP carries the ID and the wrong password and is rejected, field <b>0xC023</b>. → <b>Terminate</b>: LCP closes the link, field <b>0xC021</b> again. → <b>Dead</b>: carrier dropped. <b>Network</b> (IPCP, so no IP address) and <b>Open</b> (no IP data) are never reached."
+   },
+   {
+    "ref": "Q3-20",
+    "act": "D1",
+    "label": "D1 a",
+    "covers": "pure ALOHA part (2 ms)"
+   },
+   {
+    "id": "CA3-D1",
+    "label": "D1 b",
+    "act": "D1",
+    "sec": 4,
+    "slideId": "ch3:d1-vulnerable-time-5990",
+    "src": "Ch3 slides (261-Ch03-Module4_Random_access.pdf), slide 15, class activity D1, slotted part (pure part also book Q3-20)",
+    "kind": "type",
+    "form": "Class activity: compute",
+    "ansFrom": "slides",
+    "orig": "Stations in ALOHA network send frames of 1000 bits at 1 Mbps. What is the vulnerable time for this network? Pure ALOHA; Slotted ALOHA",
+    "prompt": "<p>Stations in an ALOHA network send frames of <b>1000 bits</b> at <b>1 Mbps</b>. What is the vulnerable time for <b>slotted</b> ALOHA? Answer in ms.</p>",
+    "answers": [
+     "1"
+    ],
+    "norm": "num",
+    "num": 1,
+    "tol": 0.001,
+    "unit": "ms",
+    "placeholder": "ms",
+    "hints": [
+     {
+      "match": "^\\s*2\\b",
+      "msg": "2 ms is pure ALOHA (2 × T<sub>fr</sub>). Slots halve it."
+     },
+     {
+      "match": "^\\s*1000\\b",
+      "msg": "That is in µs. The question wants ms."
+     }
+    ],
+    "hint": "First find T<sub>fr</sub> = frame size / rate. Pure ALOHA is vulnerable for 2 × T<sub>fr</sub>; slotted for one slot.",
+    "why": "T<sub>fr</sub> = 1000 bits / 10<sup>6</sup> bps = <b>1 ms</b>. In slotted ALOHA a frame can only collide with frames sent in the same slot, so the vulnerable time is T<sub>fr</sub> = <b>1 ms</b>, half of pure ALOHA's 2 ms."
+   },
+   {
+    "ref": "Q3-21",
+    "act": "D2",
+    "label": "D2",
+    "covers": "full (book version as step-by-step; the slide asks it as a 4-option MCQ, answer B: falls in both cases)"
+   },
+   {
+    "ref": "P3-24",
+    "act": "D3",
+    "label": "D3 a",
+    "covers": "pure ALOHA part (1840 frames/s)"
+   },
+   {
+    "id": "CA3-D3",
+    "label": "D3 b",
+    "act": "D3",
+    "sec": 4,
+    "slideId": "ch3:d3-how-many-frames-get-through-c8db",
+    "src": "Ch3 slides (261-Ch03-Module4_Random_access.pdf), slide 22, class activity D3, slotted part (pure part also book P3-24)",
+    "kind": "type",
+    "form": "Class activity: compute",
+    "ansFrom": "slides",
+    "orig": "A pure ALOHA network has a data rate of 10 Mbps. What is the maximum number of 1000-bit frames per second it can deliver successfully? What if it were slotted ALOHA?",
+    "prompt": "<p>An ALOHA network has a data rate of <b>10 Mbps</b>. If it is <b>slotted</b> ALOHA, what is the maximum number of <b>1000-bit</b> frames per second it can deliver successfully?</p>",
+    "answers": [
+     "3680"
+    ],
+    "norm": "num",
+    "num": 3680,
+    "tol": 0.002,
+    "unit": "frames/s",
+    "placeholder": "frames per second",
+    "hints": [
+     {
+      "match": "^\\s*1,?840",
+      "msg": "1840 is pure ALOHA (0.184). Slotted peaks at 0.368."
+     },
+     {
+      "match": "^\\s*10,?000",
+      "msg": "That is the raw capacity. Only 36.8% of it gets through at best."
+     }
+    ],
+    "hint": "Capacity in frames/s = rate / frame size. Slotted ALOHA's best throughput is S = 0.368, at G = 1.",
+    "why": "T<sub>fr</sub> = 1000 / 10<sup>7</sup> = 100 µs, so at most <b>10,000 frames/s</b> fit. Slotted ALOHA peaks at S = 0.368 (G = 1): 0.368 × 10,000 = <b>3680 frames/s</b>, twice pure ALOHA's 1840."
+   },
+   {
+    "ref": "Q3-22",
+    "act": "D4",
+    "label": "D4",
+    "covers": "full"
+   },
+   {
+    "ref": "Q3-23",
+    "act": "D5",
+    "label": "D5 a",
+    "covers": "first part: Tp = 3 µs, Tfr = 5 µs, cannot always detect",
+    "srcFix": "add \"; also asked as class activity D5, first part on Ch3 slides (261-Ch03-Module4_Random_access.pdf), slide 37\""
+   },
+   {
+    "ref": "P3-25",
+    "act": "D5",
+    "label": "D5 b",
+    "covers": "second part: 5120, 51 200, 512 000 bits"
+   },
+   {
+    "ref": "P3-20",
+    "act": "D6",
+    "label": "D6",
+    "covers": "full"
+   },
+   {
+    "ref": "P3-22",
+    "act": "D7",
+    "label": "D7",
+    "covers": "full"
+   },
+   {
+    "ref": "Q3-19",
+    "act": "E1",
+    "label": "E1 a",
+    "covers": "first part: which is random access (CSMA/CD); same wording",
+    "srcFix": "add \"; also asked as class activity E1, first part on Ch3 slides (261-Ch03-Module5_Controlled_access_Channelization.pdf), slide 12\""
+   },
+   {
+    "ref": "Q3-25",
+    "act": "E1",
+    "label": "E1 b",
+    "covers": "second part: why collision is an issue only in random access"
+   },
+   {
+    "id": "CA3-E2",
+    "label": "E2",
+    "act": "E2",
+    "sec": 5,
+    "slideId": "ch3:your-turn-decode-a-cdma-channel",
+    "src": "Ch3 slides (261-Ch03-Module5_Controlled_access_Channelization.pdf), slide 21, class activity E2",
+    "kind": "fill",
+    "form": "Class activity: compute",
+    "ansFrom": "slides",
+    "orig": "Four stations use the W4 chips: c1 = [+1 +1 +1 +1] c2 = [+1 -1 +1 -1] c3 = [+1 +1 -1 -1] c4 = [+1 -1 -1 +1]. Station 1 sends 1, station 2 sends 0, station 3 is silent, station 4 sends 1. What is on the channel? Decode stations 2 and 3.",
+    "prompt": "<p>Four stations use the W<sub>4</sub> chips:</p><pre class=\"code\">c1 = [+1 +1 +1 +1]   c2 = [+1 −1 +1 −1]\nc3 = [+1 +1 −1 −1]   c4 = [+1 −1 −1 +1]</pre><p>Station 1 sends <b>1</b>, station 2 sends <b>0</b>, station 3 is <b>silent</b>, station 4 sends <b>1</b>. What is on the channel? Decode stations 2 and 3.</p>",
+    "parts": [
+     {
+      "label": "Channel, chip 1",
+      "num": 1
+     },
+     {
+      "label": "Channel, chip 2",
+      "num": 1
+     },
+     {
+      "label": "Channel, chip 3",
+      "num": -1
+     },
+     {
+      "label": "Channel, chip 4",
+      "num": 3
+     },
+     {
+      "label": "Station 2: channel · c2",
+      "num": -4,
+      "hints": [
+       {
+        "match": "^\\s*4\\b",
+        "msg": "Check the signs: c2 alternates +1, −1, +1, −1."
+       }
+      ]
+     },
+     {
+      "label": "Station 2 sent",
+      "sel": [
+       "bit 1",
+       "bit 0",
+       "nothing (silent)"
+      ],
+      "a": 1
+     },
+     {
+      "label": "Station 3: channel · c3",
+      "num": 0
+     },
+     {
+      "label": "Station 3 sent",
+      "sel": [
+       "bit 1",
+       "bit 0",
+       "nothing (silent)"
+      ],
+      "a": 2
+     }
+    ],
+    "hint": "Turn the data into numbers first: bit 1 = +1, bit 0 = −1, silent = 0. The channel is d1·c1 + d2·c2 + d3·c3 + d4·c4, chip by chip. To decode, take the inner product with that station's code and divide by 4.",
+    "why": "Data d = (+1, −1, 0, +1). Channel = c1 − c2 + c4 = [+1 +1 +1 +1] + [−1 +1 −1 +1] + [+1 −1 −1 +1] = <b>[+1 +1 −1 +3]</b>. <b>Station 2:</b> [+1 +1 −1 +3]·[+1 −1 +1 −1] = 1 − 1 − 1 − 3 = <b>−4</b>; −4 ÷ 4 = −1, so <b>bit 0</b>. <b>Station 3:</b> [+1 +1 −1 +3]·[+1 +1 −1 −1] = 1 + 1 + 1 − 3 = <b>0</b>, so station 3 was <b>silent</b>. (Stations 1 and 4 give +4 ÷ 4 = +1, bit 1.)"
+   },
+   {
+    "id": "CA3-TH1",
+    "label": "Take-home",
+    "act": "Take-home activity",
+    "sec": 5,
+    "slideId": "ch3:one-channel-three-ways-to-split-it",
+    "src": "Ch3 slides (261-Ch03-Module5_Controlled_access_Channelization.pdf), slide 24, take-home activity",
+    "kind": "fill",
+    "form": "Class activity: compute",
+    "ansFrom": "ours",
+    "orig": "A communication network consists of 4 stations (A, B, C, and D) sharing a channel with a total bandwidth of 12 MHz and a transmission rate of 8 Mbps. FDMA: Four equal frequency bands are allocated, with a 0.5 MHz guard band between adjacent bands. TDMA: Each station is assigned one equal-duration time slot in a repeating frame of 20 ms, with negligible guard time. CDMA: Each station uses a unique orthogonal spreading code of length 8 chips. (a) Using FDMA, calculate the usable bandwidth allocated to each station. (b) Using TDMA, determine the duration of each time slot and the maximum number of bits each station can transmit per frame, assuming 8 Mbps is the aggregate channel rate. (c) Using CDMA and assuming a chip rate of 8 Mchips/s, calculate the maximum data rate per station. (d) Which technique allows all four stations to transmit simultaneously over the same frequency band? Explain how their signals are distinguished at the receiver.",
+    "prompt": "<p>Four stations A, B, C, D share a channel with a total bandwidth of <b>12 MHz</b> and a transmission rate of <b>8 Mbps</b>.</p><ul><li><b>FDMA:</b> four equal frequency bands, with a <b>0.5 MHz guard band</b> between adjacent bands.</li><li><b>TDMA:</b> one equal time slot per station in a repeating <b>20 ms</b> frame, negligible guard time; 8 Mbps is the aggregate channel rate.</li><li><b>CDMA:</b> each station uses an orthogonal spreading code of <b>8 chips</b>, at a chip rate of <b>8 Mchips/s</b>.</li></ul>",
+    "parts": [
+     {
+      "label": "(a) FDMA usable bandwidth per station",
+      "num": 2.625,
+      "tol": 0.001,
+      "unit": "MHz",
+      "ph": "MHz",
+      "hints": [
+       {
+        "match": "^\\s*2\\.5\\b",
+        "msg": "Four bands have only three gaps between them, not four."
+       },
+       {
+        "match": "^\\s*3\\b",
+        "msg": "Take the guard bands out of the 12 MHz first."
+       },
+       {
+        "match": "^\\s*2\\.375",
+        "msg": "That puts guard bands at the two outer edges as well. The question places them only between adjacent bands: 3 gaps."
+       }
+      ]
+     },
+     {
+      "label": "(b) TDMA slot duration",
+      "num": 5,
+      "tol": 0.001,
+      "unit": "ms",
+      "ph": "ms"
+     },
+     {
+      "label": "(b) Bits per station per frame",
+      "num": 40000,
+      "tol": 0.001,
+      "unit": "bits",
+      "ph": "bits",
+      "hints": [
+       {
+        "match": "^\\s*160,?000",
+        "msg": "That is the whole 20 ms frame. Each station only gets its own 5 ms slot."
+       }
+      ]
+     },
+     {
+      "label": "(c) CDMA data rate per station",
+      "num": 1,
+      "tol": 0.001,
+      "unit": "Mbps",
+      "ph": "Mbps"
+     },
+     {
+      "label": "(d) All four send at once on the same band",
+      "sel": [
+       "CDMA",
+       "FDMA",
+       "TDMA"
+      ],
+      "a": 0
+     },
+     {
+      "label": "(d) How the receiver tells them apart",
+      "sel": [
+       "It takes the inner product of the channel with each station's code and divides by 8",
+       "Each station uses its own frequency band",
+       "Each station sends only in its own time slot",
+       "The stations take turns holding a token"
+      ],
+      "a": 0
+     }
+    ],
+    "hint": "(a) Guard bands sit only between adjacent bands: 4 bands, 3 gaps. (b) bits = rate × slot time. (c) data rate = chip rate ÷ chips per bit.",
+    "why": "<b>(a)</b> The wording puts a 0.5 MHz guard band <b>between adjacent bands</b>: 4 bands have 3 gaps, so 3 × 0.5 = 1.5 MHz and (12 − 1.5) / 4 = <b>2.625 MHz</b> per station. This is the reading the wording supports. (If a guard band were also placed at each outer edge, there would be 5 of them: (12 − 2.5) / 4 = 2.375 MHz. Nothing in the question puts guard bands at the edges.) <b>(b)</b> 20 ms / 4 = <b>5 ms</b> per slot; 8 × 10<sup>6</sup> bps × 0.005 s = <b>40,000 bits</b> per station per frame. <b>(c)</b> 8 Mchips/s ÷ 8 chips per bit = <b>1 Mbps</b> per station. <b>(d)</b> <b>CDMA</b>: all stations send at the same time over the whole band. The codes are orthogonal, so the receiver multiplies the channel by one station's code chip by chip, adds, and divides by 8; the other stations' signals cancel to 0. FDMA sends at once but on different bands; TDMA shares the band but takes turns.",
+    "note": "The slides give no answer for the take-home activity. Part (a) follows the wording (guard bands only between adjacent bands, 3 gaps); the edge reading, 2.375 MHz, is shown in the explanation."
+   }
+  ]
+ },
+ "ch4": {
+  "file": "ch4/questions.js",
+  "entries": [],
+  "why": "261-Ch04-LANs.pdf has no labelled class activities. Its two worked \"Example\" slides (slide 8, address bits on the line; slide 15, Ethernet efficiency) are already covered by book P4-2 and P4-4."
+ },
+ "ch6": {
+  "file": "ch6/questions.js",
+  "entries": [
+   {
+    "id": "CA6-W1",
+    "label": "Act 1",
+    "act": "Activity 1: Shout, ask, or mail?",
+    "sec": 0,
+    "slideId": "ch6:shout-ask-or-mail",
+    "src": "Ch6 slides (Chapter6_Devices_VLANs.pdf), slide 3, activity 1 (warm-up)",
+    "kind": "fill",
+    "form": "Class activity: match",
+    "ansFrom": "slides",
+    "orig": "You must deliver one message to one person. Match each way to a network device. Shout across the open office; Ask a receptionist who knows every desk; Post office to another building. Word bank: Hub, Switch, Router",
+    "prompt": "<p>You must deliver one message to one person. Match each way to a network device.</p>",
+    "parts": [
+     {
+      "label": "Shout across the open office",
+      "sel": [
+       "Hub",
+       "Switch",
+       "Router"
+      ],
+      "a": 0
+     },
+     {
+      "label": "Ask a receptionist who knows every desk",
+      "sel": [
+       "Hub",
+       "Switch",
+       "Router"
+      ],
+      "a": 1
+     },
+     {
+      "label": "Post office to another building",
+      "sel": [
+       "Hub",
+       "Switch",
+       "Router"
+      ],
+      "a": 2
+     }
+    ],
+    "hint": "Who hears the message? Everyone, only the right desk, or someone in a different building?",
+    "why": "<b>Shout = hub</b>: everyone hears it and only the target keeps it. <b>Receptionist = switch</b>: it knows which desk (port) each person is at. <b>Post office = router</b>: it connects separate networks."
+   },
+   {
+    "id": "CA6-SW1",
+    "label": "Act 3",
+    "act": "Activity 3: Be the switch",
+    "sec": 2,
+    "slideId": "ch6:watch-the-table-fill",
+    "src": "Ch6 slides (Chapter6_Devices_VLANs.pdf), slide 17, activity 3 \"Be the switch\"",
+    "kind": "fill",
+    "form": "Class activity: trace the table",
+    "ansFrom": "slides",
+    "orig": "Table starts empty. Hosts A-D are on ports 1-4. For frames A→B, B→A, C→A, D→C: flood or forward? Learns?",
+    "prompt": "<p>Be the switch. Hosts <b>A to D are on ports 1 to 4</b> and the table <b>starts empty</b>. Four frames arrive in this order: <b>A→B</b>, <b>B→A</b>, <b>C→A</b>, <b>D→C</b>. For each, flood or forward, and what does the switch learn?</p>",
+    "parts": [
+     {
+      "label": "A→B: flood or forward?",
+      "sel": [
+       "Flood (ports 2, 3, 4)",
+       "Forward (port 1)",
+       "Forward (port 2)",
+       "Forward (port 3)"
+      ],
+      "a": 0
+     },
+     {
+      "label": "A→B: learns",
+      "sel": [
+       "A = port 1",
+       "B = port 2",
+       "C = port 3",
+       "D = port 4"
+      ],
+      "a": 0
+     },
+     {
+      "label": "B→A: flood or forward?",
+      "sel": [
+       "Flood (ports 1, 3, 4)",
+       "Forward (port 1)",
+       "Forward (port 2)",
+       "Forward (port 3)"
+      ],
+      "a": 1
+     },
+     {
+      "label": "B→A: learns",
+      "sel": [
+       "A = port 1",
+       "B = port 2",
+       "C = port 3",
+       "D = port 4"
+      ],
+      "a": 1
+     },
+     {
+      "label": "C→A: flood or forward?",
+      "sel": [
+       "Flood (ports 1, 2, 4)",
+       "Forward (port 1)",
+       "Forward (port 2)",
+       "Forward (port 3)"
+      ],
+      "a": 1
+     },
+     {
+      "label": "C→A: learns",
+      "sel": [
+       "A = port 1",
+       "B = port 2",
+       "C = port 3",
+       "D = port 4"
+      ],
+      "a": 2
+     },
+     {
+      "label": "D→C: flood or forward?",
+      "sel": [
+       "Flood (ports 1, 2, 3)",
+       "Forward (port 1)",
+       "Forward (port 2)",
+       "Forward (port 3)"
+      ],
+      "a": 3
+     },
+     {
+      "label": "D→C: learns",
+      "sel": [
+       "A = port 1",
+       "B = port 2",
+       "C = port 3",
+       "D = port 4"
+      ],
+      "a": 3
+     }
+    ],
+    "hint": "Unknown destination: flood. Known destination: one port. The switch always learns from the <b>source</b> address, never the destination.",
+    "why": "<b>A→B:</b> B is unknown, so <b>flood</b> on ports 2, 3, 4; learn <b>A = port 1</b>. <b>B→A:</b> A is known, so <b>forward on port 1</b>; learn <b>B = port 2</b>. <b>C→A:</b> forward on port 1; learn <b>C = port 3</b>. <b>D→C:</b> C was learned from the last frame, so <b>forward on port 3</b>; learn <b>D = port 4</b>. After 4 frames the switch knows all four stations."
+   },
+   {
+    "id": "CA6-ST1",
+    "label": "Act 4",
+    "act": "Activity 4: Find the tree",
+    "sec": 3,
+    "slideId": "ch6:move-the-root-cut-a-cable",
+    "src": "Ch6 slides (Chapter6_Devices_VLANs.pdf), slide 23, activity 4 \"Find the tree\"",
+    "kind": "fill",
+    "form": "Class activity: build the tree",
+    "ansFrom": "slides",
+    "figure": "Ch6 slides (Chapter6_Devices_VLANs.pdf), slide 23: S1 (ID 42) top, S2 (ID 17) left, S3 (ID 8) right, S4 (ID 25) below S3. Links S1-S2, S1-S3, S2-S3, S3-S4.",
+    "orig": "1 Which switch becomes the root? 2 Which link is blocked to remove the loop? Cost = hop count",
+    "prompt": "<p>Four switches: <b>S1 (ID 42)</b>, <b>S2 (ID 17)</b>, <b>S3 (ID 8)</b>, <b>S4 (ID 25)</b>. Links: S1–S2, S1–S3, S2–S3 and S3–S4. Cost = hop count.</p><p>1. Which switch becomes the root? 2. Which link is blocked to remove the loop?</p>",
+    "parts": [
+     {
+      "label": "1. Root",
+      "sel": [
+       "S1 (ID 42)",
+       "S2 (ID 17)",
+       "S3 (ID 8)",
+       "S4 (ID 25)"
+      ],
+      "a": 2
+     },
+     {
+      "label": "2. Blocked link",
+      "sel": [
+       "S1–S2",
+       "S1–S3",
+       "S2–S3",
+       "S3–S4"
+      ],
+      "a": 0
+     }
+    ],
+    "hint": "The root is the switch with the smallest ID. Then keep each switch's shortest path to the root; a link that is on nobody's shortest path only closes a loop.",
+    "why": "<b>Root = S3</b>: the smallest ID is 8. S1 and S2 each reach S3 in <b>1 hop</b> over their own links, and S4 hangs off S3. The <b>S1–S2</b> link is on no shortest path, it only closes the loop S1–S2–S3, so it is <b>blocked</b>.",
+    "note": "The deck shows this figure on the \"Find the tree\" slide; the card can reuse it."
+   },
+   {
+    "id": "CA6-TF1",
+    "label": "Act 5",
+    "act": "Activity 5: True or false?",
+    "sec": 4,
+    "slideId": "ch6:four-claims-about-who-changes-what",
+    "src": "Ch6 slides (Chapter6_Devices_VLANs.pdf), slide 29, activity 5",
+    "kind": "tf",
+    "form": "Class activity: true or false",
+    "ansFrom": "slides",
+    "prompt": "<p>True or false?</p>",
+    "st": [
+     {
+      "t": "A switch changes the MAC addresses in a frame.",
+      "a": false,
+      "why": "Switches never change MACs."
+     },
+     {
+      "t": "A router changes the MAC addresses when it forwards a packet.",
+      "a": true,
+      "why": "MACs are local, so routers rewrite them."
+     },
+     {
+      "t": "A hub checks the destination MAC address.",
+      "a": false,
+      "why": "A hub is physical layer only: it regenerates bits and looks at nothing."
+     },
+     {
+      "t": "A router has a network-layer address for each interface.",
+      "a": true,
+      "why": "Each interface has one link-layer and one network-layer address."
+     }
+    ],
+    "hint": "Place each device in its layers: hub = 1, switch = 1 + 2, router = 1 + 2 + 3. MAC addresses only have local jurisdiction.",
+    "why": "A <b>switch</b> reads MAC addresses but never changes them. A <b>router</b> works up to layer 3; MAC addresses are only meaningful on one link, so it <b>rewrites</b> source and destination MACs for the next link, and it has <b>two addresses per interface</b> (link-layer and network-layer). A <b>hub</b> works only at layer 1 and does not look at addresses at all."
+   },
+   {
+    "id": "CA6-VL1",
+    "label": "Act 6",
+    "act": "Activity 6: Match the scenario",
+    "sec": 5,
+    "slideId": "ch6:match-the-scenario",
+    "src": "Ch6 slides (Chapter6_Devices_VLANs.pdf), slide 39, activity 6",
+    "kind": "fill",
+    "form": "Class activity: match",
+    "ansFrom": "slides",
+    "orig": "Match the scenario. Word bank: Manual, Automatic, Semiautomatic, Interface numbers",
+    "prompt": "<p>Match each scenario to a word from the bank: <b>Manual</b>, <b>Automatic</b>, <b>Semiautomatic</b>, <b>Interface numbers</b>.</p>",
+    "parts": [
+     {
+      "label": "1. Admin types port numbers into the VLAN software and moves users by hand",
+      "sel": [
+       "Manual",
+       "Automatic",
+       "Semiautomatic",
+       "Interface numbers"
+      ],
+      "a": 0
+     },
+     {
+      "label": "2. A user changes projects and is moved to the new VLAN automatically",
+      "sel": [
+       "Manual",
+       "Automatic",
+       "Semiautomatic",
+       "Interface numbers"
+      ],
+      "a": 1
+     },
+     {
+      "label": "3. Initial setup is manual; later moves happen on their own",
+      "sel": [
+       "Manual",
+       "Automatic",
+       "Semiautomatic",
+       "Interface numbers"
+      ],
+      "a": 2
+     },
+     {
+      "label": "4. Ports 4, 10 and 12 are placed in VLAN 2",
+      "sel": [
+       "Manual",
+       "Automatic",
+       "Semiautomatic",
+       "Interface numbers"
+      ],
+      "a": 3
+     }
+    ],
+    "hint": "Three words are about who does the configuring (configuration types). One word is about what the grouping is based on (membership).",
+    "why": "<b>1. Manual</b>: the admin assigns stations at setup and moves them by hand. <b>2. Automatic</b>: stations join or leave a VLAN by admin-defined criteria, such as a project number. <b>3. Semiautomatic</b>: the initial setup is manual, migrations are automatic. <b>4. Interface numbers</b>: this one is a membership basis, not a configuration type; ports 4, 10, 12 → VLAN 2 is grouping by port."
+   },
+   {
+    "id": "CA6-PR1",
+    "label": "Act 7",
+    "act": "Activity 7: Cross-building project",
+    "sec": 5,
+    "slideId": "ch6:cross-building-project",
+    "src": "Ch6 slides (Chapter6_Devices_VLANs.pdf), slide 43, activity 7 \"Cross-building project\" (think, pair, share)",
+    "kind": "written",
+    "form": "Class activity: written",
+    "ansFrom": "ours",
+    "prompt": "<p>Prof. X (CS building) and Prof. Y (Physics building) share a project. They are on <b>different switches</b>.</p><p>1. How can a VLAN put them in one work group?<br>2. What must the two switches share, and how?<br>3. What do they gain in cost and security?</p>",
+    "model": "<p><b>1.</b> Define one VLAN that spans both switches (joined through the backbone switch) and put Prof. X's and Prof. Y's stations in it, by port, by MAC address or a combination. Same VLAN, different buildings: same work group.</p><p><b>2.</b> Each switch must know which stations on the <b>other</b> switch belong to which VLAN. They share VLAN membership by <b>table maintenance</b> (swapping membership tables periodically), <b>frame tagging</b> (an extra header names the destination VLAN; standardised as <b>IEEE 802.1Q</b>), or <b>time-division multiplexing</b> (the trunk is split into one channel per VLAN).</p><p><b>3.</b> <b>Cost and time:</b> nobody moves offices or re-runs cables; it is a software change. <b>Security:</b> the VLAN is a broadcast domain, so the project's broadcasts reach only the group and not the rest of either building.</p>",
+    "points": [
+     "Create one VLAN spanning both switches and assign both professors' stations to it (by port, MAC or a combination)",
+     "The switches must share VLAN membership information",
+     "Ways to share it: table maintenance, frame tagging (IEEE 802.1Q) or time-division multiplexing",
+     "Cost and time: a software change, no rewiring or moving",
+     "Security: broadcasts stay inside the VLAN, so only the group hears them"
+    ],
+    "hint": "Use three slides: VLANs across switches (backbone), Communication among switches (three methods), and Advantages of VLANs.",
+    "why": "The answer is built from slides 35, 41 and 42: a VLAN can group stations on different switches, the switches must exchange membership (802.1Q tagging is the standard), and the payoff is software moves instead of cabling plus broadcasts limited to the group.",
+    "note": "The slides have no answer slide for this activity (think, pair, share). The model answer is assembled from slides 35, 41 and 42. Book Q6-5 and Q6-6 ask the cost and security halves on their own."
+   },
+   {
+    "id": "CA6-EX1",
+    "label": "Act 8",
+    "act": "Activity 8: Exit ticket",
+    "sec": 6,
+    "slideId": "ch6:the-chapter-in-five-lines",
+    "src": "Ch6 slides (Chapter6_Devices_VLANs.pdf), slide 45, activity 8 (exit ticket)",
+    "kind": "fill",
+    "form": "Class activity: fill in the blanks",
+    "ansFrom": "ours",
+    "prompt": "<p>Fill in the blanks.</p>",
+    "parts": [
+     {
+      "label": "1. A ________ sends every frame out of all other ports.",
+      "ans": [
+       "hub",
+       "a hub",
+       "multiport repeater",
+       "multi-port repeater"
+      ],
+      "ph": "one word"
+     },
+     {
+      "label": "2. A switch learns addresses from the ________ address.",
+      "ans": [
+       "source",
+       "source mac",
+       "source mac address",
+       "source address"
+      ],
+      "ph": "one word",
+      "hints": [
+       {
+        "match": "^dest",
+        "msg": "The destination tells it where to send. It learns where the sender is."
+       }
+      ]
+     },
+     {
+      "label": "3. The ________ algorithm removes loops.",
+      "ans": [
+       "spanning tree",
+       "spanning-tree",
+       "spanningtree",
+       "spanning tree algorithm",
+       "stp"
+      ],
+      "ph": "two words"
+     },
+     {
+      "label": "4. IEEE ________ defines VLAN frame tagging.",
+      "ans": [
+       "802.1Q",
+       "8021q",
+       "ieee 802.1q"
+      ],
+      "ph": "e.g. 802.x"
+     }
+    ],
+    "hint": "All four answers are on the Key Takeaways slide and the Communication Among Switches slide.",
+    "why": "<b>1. Hub</b>: no filtering, every frame leaves every other port. <b>2. Source</b>: destination says where to send; source says what to learn. <b>3. Spanning tree</b>: it blocks ports so there is exactly one path between any two LANs. <b>4. 802.1Q</b> (1996) standardises frame tagging and multivendor VLANs.",
+    "note": "The slide has no answer slide; answers come from slides 41 and 44. The \"muddiest point\" prompt is personal and is not an item. Watch 802.1Q against 802.1d (transparent switches)."
+   }
+  ]
+ }
+}

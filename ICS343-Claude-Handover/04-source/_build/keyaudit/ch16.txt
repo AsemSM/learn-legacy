@@ -1,0 +1,428 @@
+ERR widgets.js document.head.appendChild is not a function
+##### ch16 CHECKS (13)
+
+[check-copies] Where did the fix go?
+Q: The capacity fix (> to >=) was made in UndergradRegistration. Then SummerRegistration was copied from Undergrad and VisitingRegistration from Grad. Which classes still let a 31st student into a 30-seat section?
+  0) Grad and Visiting
+  1) Summer only
+  2) None: the fix was made
+  3) All four
+ANS: 0
+WHY: Grad never got the fix, and Visiting was copied from Grad, so it copied the bug.
+WHYNOT: {"1":"Summer was copied from the fixed Undergrad class.","2":"The fix reached only one copy and whatever was copied from it.","3":"Undergrad and Summer have the fix."}
+
+[check-final] True or false
+Q: [Template Method] The template method is usually declared final so that subclasses cannot change the steps of the algorithm.
+  0) True
+  1) False
+ANS: 0
+WHY: final stops a subclass from overriding register() and skipping or reordering a step.
+WHYNOT: {"1":"That is exactly what final is for."}
+
+[check-exchange] A new student type
+Q: Exchange students arrive with a 15-credit limit and the undergraduate prerequisite rule. Which classes change?
+  0) Only a new class, ExchangeRegistration
+  1) Registration and a new class
+  2) Every existing subclass
+  3) Registration only
+ANS: 0
+WHY: A new subclass (for example extending UndergradRegistration) overrides maxCredits() to return 15; nothing else changes.
+WHYNOT: {"1":"The skeleton does not change for a new type.","2":"Existing subclasses are untouched.","3":"Registration has no student-specific limits."}
+
+[check-export] Find the template method
+Q: abstract class DataExporter {
+    public final void export(String file) {
+        openFile(file);
+        if (includeHeader()) {
+            writeHeader();
+        }
+        writeData();
+        closeFile();
+    }
+    private void openFile(String f) { System.out.println("Opening " + f); }
+    private void closeFile()        { System.out.println("Closing file"); }
+    protected abstract void writeHeader();
+    protected abstract void writeData();
+    protected boolean includeHeader() { return true; }
+}
+The template method is:
+  0) writeData
+  1) export
+  2) includeHeader
+  3) openFile
+ANS: 1
+WHY: export() is final and runs the steps in a fixed order: open, maybe header, data, close.
+WHYNOT: {"0":"writeData() is an abstract step the template calls.","2":"includeHeader() is a step with a default body (a hook, coming soon).","3":"openFile() is a private fixed step."}
+
+[check-hollywood] True or false
+Q: [Template Method] Subclasses call the template method of the parent class in order to control the order of the algorithm's steps.
+  0) True
+  1) False
+ANS: 1
+WHY: The parent's template method controls the order and calls the subclasses' steps (Hollywood Principle: "don't call us, we'll call you").
+WHYNOT: {"0":"Backwards on both counts: the order is fixed in the parent, and the parent calls the subclass."}
+
+[check-header] No header, please
+Q: In DataExporter, includeHeader() returns true and export() calls writeHeader() only if it is true. A subclass that does NOT want a header should:
+  0) override export
+  1) override includeHeader to return false
+  2) leave writeHeader unimplemented
+  3) override openFile
+ANS: 1
+WHY: includeHeader() is a boolean hook: override it and the template method skips the step.
+WHYNOT: {"0":"export() is final; it cannot be overridden.","2":"writeHeader() is abstract: a concrete subclass must implement it, or it will not compile.","3":"openFile() is private: not visible to subclasses."}
+
+[check-primitive] The primitive method
+Q: In SortTemplate (sort final; prepare and complete with empty default bodies; doSort protected final), the primitive method is:
+  0) sort
+  1) prepare
+  2) doSort
+  3) none of the above
+ANS: 3
+WHY: A primitive is a step subclasses must implement, normally abstract. Nothing here is abstract: prepare and complete are hooks, doSort is final.
+WHYNOT: {"0":"sort is the template method.","1":"prepare has a default body: a hook.","2":"doSort is final: a fixed step no subclass can change."}
+
+[check-comparator] True or false
+Q: True or False: in Arrays.sort(staff, comparator), the comparator is a template method.
+  0) True
+  1) False
+ANS: 1
+WHY: The comparator is a Strategy object passed in; the template method is sort().
+WHYNOT: {"0":"A template method is a method in a superclass that runs fixed steps. A comparator is an object plugged in: composition."}
+
+[check-vs] Which pattern fits?
+Q: The registrar wants to change a student's credit-limit rule while the program runs, without creating a new registration object. Which design fits?
+  0) Strategy: Registration holds a CreditRule object
+  1) Template Method: a new subclass
+  2) Make register() non-final
+  3) Add a hook
+ANS: 0
+WHY: Swapping behaviour at run time needs composition: a CreditRule object with a setter.
+WHYNOT: {"1":"A subclass is chosen at compile time; the object cannot change class.","2":"That only lets subclasses break the order; it still binds at compile time.","3":"A hook is still overridden in a subclass, fixed at compile time."}
+
+[check-hook-def] Find the hook
+Q: abstract class Game {
+    public final void play() {
+        initialize();
+        startPlay();
+        if (showScore()) {
+            printScore();
+        }
+        endPlay();
+    }
+    abstract void initialize();
+    abstract void startPlay();
+    abstract void endPlay();
+    void printScore()   { System.out.println("Score: 0"); }
+    boolean showScore() { return false; }
+}
+The hook method is:
+  0) play
+  1) initialize
+  2) showScore
+  3) endPlay
+ANS: 2
+WHY: showScore() has a default implementation (return false) that a subclass may override.
+WHYNOT: {"0":"play() is the final template method.","1":"initialize() is abstract: a primitive operation.","3":"endPlay() is abstract: a primitive operation."}
+
+[check-chess] What does Chess print?
+Q: class Chess extends Game {
+    void initialize() { System.out.println("Setting up board"); }
+    void startPlay()  { System.out.println("Playing chess"); }
+    void endPlay()    { System.out.println("Checkmate!"); }
+}
+Using the Game class above, what is printed by new Chess().play();?
+  0) Setting up board, Playing chess, Checkmate!
+  1) Setting up board, Playing chess, Score: 0, Checkmate!
+  2) Checkmate! only
+  3) Nothing: Game is abstract
+ANS: 0
+WHY: Chess does not override showScore(), so it stays false and printScore() is skipped.
+WHYNOT: {"1":"That would need showScore() to return true.","2":"play() runs initialize() and startPlay() first.","3":"Chess is concrete; play() is inherited from Game."}
+
+[check-hollywood-mcq] Which pattern applies Hollywood?
+Q: The Hollywood Principle ("Don't call us, we'll call you") is most directly applied in:
+  0) Singleton
+  1) Composite
+  2) Template Method
+  3) Facade
+ANS: 2
+WHY: The template method in the superclass calls the subclasses' steps; they never call it to drive the algorithm.
+WHYNOT: {"0":"Singleton controls the number of instances.","1":"Composite treats parts and wholes alike.","3":"Facade simplifies a subsystem; the client still calls it."}
+
+[check-uses] Abstract methods or hooks?
+Q: SortTemplate has a final sort(), empty-bodied prepare() and complete(), and a final doSort(). The implementation uses:
+  0) Abstract methods
+  1) Hooks
+  2) Both
+ANS: 1
+WHY: prepare and complete are optional steps with a default; nothing is abstract (the class itself is not abstract).
+WHYNOT: {"0":"No method is abstract; new SortTemplate() even compiles.","2":"There are no abstract methods, so not both."}
+
+##### ch16 QUESTIONS (21)
+
+[SW16-TM1a] mcq src=Old exam or quiz (in swe316-past-questions.md), question TM1 (a) ansFrom=ours
+Q: Consider the following code:
+/* 01 */ class SortTemplate {
+/* 02 */     public final void sort(int[] array) {
+/* 03 */         if (array == null || array.length == 0) {
+/* 04 */             return;
+/* 05 */         }
+/* 06 */         prepare(array);
+/* 07 */         doSort(array);
+/* 08 */         complete(array);
+/* 09 */     }
+/* 10 */     protected void prepare(int[] array) {
+/* 11 */         // Default implementation
+/* 12 */     }
+/* 13 */     protected final void doSort(int[] array) {
+/* 14 */         // Sorting logic e.g. Selection Sort
+/* 15 */     }
+/* 16 */     protected void complete(int[] array) {
+/* 17 */         // Default implementation
+/* 18 */     }
+/* 19 */ }
+/* 20 */ public class MyApp {
+/* 21 */     public static void main(String[] args) {
+/* 22 */         int[] array1 = {64, 34, 25, 12, 22, 11, 90};
+/* 23 */         SortTemplate sorter = new SortTemplate();
+/* 24 */         System.out.println("Original Array : " + java.util.Arrays.toString(array1));
+/* 25 */         sorter.sort(array1);
+/* 26 */         System.out.println("Sorted Array : " + java.util.Arrays.toString(array1));
+/* 27 */     }
+/* 28 */ }
+The template method is:
+  0) sort
+  1) main
+  2) prepare
+  3) doSort
+  +a: 0
+  +whyNot: {"1":"Not the best answer: the correct one is \"sort\".","2":"Not the best answer: the correct one is \"sort\".","3":"Not the best answer: the correct one is \"sort\"."}
+  +why: sort. It fixes the skeleton of the algorithm: check the input, then prepare, doSort, complete, always in that order. It is final so no subclass can change the order of the steps; that is the signature of a template method.
+
+[SW16-TM1b] mcq src=Old exam or quiz (in swe316-past-questions.md), question TM1 (b) ansFrom=ours
+Q: Same SortTemplate code as the previous question. The primitive method is:
+  0) sort
+  1) prepare
+  2) doSort
+  3) none of the above
+  +a: 3
+  +whyNot: {"0":"Not the best answer: the correct one is \"none of the above\".","1":"Not the best answer: the correct one is \"none of the above\".","2":"Not the best answer: the correct one is \"none of the above\"."}
+  +why: None of the above (my reading; this paper had no marking). A primitive operation is a step the template calls that subclasses must implement, so it is normally abstract. Here nothing is abstract: prepare and complete have default (empty) bodies, which makes them hooks, and doSort is final. If your slides call any step the template calls a "primitive", the answer would shift, so check the deck's definition.
+
+[SW16-TM1c] mcq src=Old exam or quiz (in swe316-past-questions.md), question TM1 (c) ansFrom=ours
+Q: Same SortTemplate code as the previous question. To extend the functionality of the SortTemplate class, the user can override:
+  0) main method
+  1) prepare method
+  2) doSort method
+  3) sort method
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"prepare method\".","2":"Not the best answer: the correct one is \"prepare method\".","3":"Not the best answer: the correct one is \"prepare method\"."}
+  +why: prepare. It is protected and not final, so a subclass can override it (so can complete, which is not listed). sort and doSort are final, and main is not in SortTemplate at all.
+
+[SW16-TM1d] mcq src=Old exam or quiz (in swe316-past-questions.md), question TM1 (d) ansFrom=ours
+Q: Same SortTemplate code as the previous question. The above implementation uses:
+  0) Abstract methods
+  1) Hooks
+  2) Both
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"Hooks\".","2":"Not the best answer: the correct one is \"Hooks\"."}
+  +why: Hooks only. prepare and complete are optional steps with a default that a subclass may override. There are no abstract methods; the class is not even abstract, which is why line 23 can say new SortTemplate(). (The third option was cut off in the photo; I read it as "Both".)
+
+[SW16-PF1j] tf src=Practice final exam (Term 251), question 1 (j) ansFrom=sol
+Q: Classify the following statement as True or False.
+  0) [Template Method] The template method is usually declared final so that subclasses cannot change the steps of the algorithm. => true | final locks the skeleton: the order of the steps stays fixed.
+  +why: Practice final, Q1 (j).
+
+[SW16-PF2b] mcq src=Practice final exam (Term 251), question 2 (b) ansFrom=sol
+Q: The Hollywood Principle ("Don't call us, we'll call you") is most directly applied in:
+  0) Singleton
+  1) Composite
+  2) Template Method
+  3) Facade
+  +a: 2
+  +whyNot: {"0":"Not the best answer: the correct one is \"Template Method\".","1":"Not the best answer: the correct one is \"Template Method\".","3":"Not the best answer: the correct one is \"Template Method\"."}
+  +why: Template Method: the parent calls the subclass steps, not the other way round.
+
+[SW16-PF12a] mcq src=Practice final exam (Term 251), question 12 (a) ansFrom=sol
+Q: Consider the following code:
+1 abstract class DataExporter {
+2     public final void export(String file) {
+3         openFile(file);
+4         if (includeHeader()) {
+5             writeHeader();
+6         }
+7         writeData();
+8         closeFile();
+9     }
+10     private void openFile(String f) { System.out.println("Opening " + f); }
+11     private void closeFile()        { System.out.println("Closing file"); }
+12     protected abstract void writeHeader();
+13     protected abstract void writeData();
+14     protected boolean includeHeader() { return true; }
+15 }
+16 //==================================================================
+17 class CsvExporter extends DataExporter {
+18     protected void writeHeader() { System.out.println("id,name,price"); }
+19     protected void writeData()   { System.out.println("1,Pen,2.5"); }
+20 }
+The template method is:
+  0) writeData
+  1) export
+  2) includeHeader
+  3) openFile
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"export\".","2":"Not the best answer: the correct one is \"export\".","3":"Not the best answer: the correct one is \"export\"."}
+  +why: export: it is final and fixes the order of the steps.
+
+[SW16-PF12b] mcq src=Practice final exam (Term 251), question 12 (b) ansFrom=sol
+Q: Same DataExporter code as the previous question. The hook is:
+  0) writeHeader
+  1) includeHeader
+  2) closeFile
+  3) export
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"includeHeader\".","2":"Not the best answer: the correct one is \"includeHeader\".","3":"Not the best answer: the correct one is \"includeHeader\"."}
+  +why: includeHeader has a default implementation that a subclass may override. writeHeader is abstract.
+
+[SW16-PF12c] mcq src=Practice final exam (Term 251), question 12 (c) ansFrom=sol
+Q: Same DataExporter code as the previous question. A subclass that does NOT want a header should:
+  0) override export
+  1) override includeHeader to return false
+  2) leave writeHeader unimplemented
+  3) override openFile
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"override includeHeader to return false\".","2":"Not the best answer: the correct one is \"override includeHeader to return false\".","3":"Not the best answer: the correct one is \"override includeHeader to return false\"."}
+  +why: Override the hook includeHeader to return false. export is final, and writeHeader is abstract so it must be implemented.
+
+[SW16-PF12d] written src=Practice final exam (Term 251), question 12 (d) ansFrom=sol
+Q: Same DataExporter and CsvExporter code as the previous question. (d) What is printed by new CsvExporter().export("items.csv"); [2 marks]
+  +model: Opening items.csv
+id,name,price
+1,Pen,2.5
+Closing file
+  +points: ["openFile prints first","includeHeader is true, so the header prints","then the data, then closeFile"]
+  +why: Practice final, Q12 (d).
+
+[SW16-PQ1gh] tf src=Practice quiz (Term 251), question 1 (g) and (h) ansFrom=sol
+Q: Classify the following statements as True or False.
+  0) [Template Method] A hook is a method in the abstract class with an empty or default implementation that subclasses may override. => true | Yes.
+  1) [Template Method] Subclasses call the template method of the parent class in order to control the order of the algorithm's steps. => false | The parent's template method controls the order and calls the subclasses' steps (Hollywood Principle: "don't call us, we'll call you").
+  +why: Practice quiz, Q1.
+
+[SW16-PQ2c] mcq src=Practice quiz (Term 251), question 2 (c) ansFrom=sol
+Q: The Template Method pattern is based on the:
+  0) Principle of Least Knowledge
+  1) Hollywood Principle
+  2) Single Responsibility Principle
+  3) none of the above
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"Hollywood Principle\".","2":"Not the best answer: the correct one is \"Hollywood Principle\".","3":"Not the best answer: the correct one is \"Hollywood Principle\"."}
+  +why: The Hollywood Principle: the parent calls the subclass steps.
+
+[SW16-PQ6a] mcq src=Practice quiz (Term 251), question 6 (a) ansFrom=sol
+Q: Consider the following code:
+1 abstract class Game {
+2     public final void play() {
+3         initialize();
+4         startPlay();
+5         if (showScore()) {
+6             printScore();
+7         }
+8         endPlay();
+9     }
+10     abstract void initialize();
+11     abstract void startPlay();
+12     abstract void endPlay();
+13     void printScore()   { System.out.println("Score: 0"); }
+14     boolean showScore() { return false; }
+15 }
+16 // =================================================================
+17 class Chess extends Game {
+18     void initialize() { System.out.println("Setting up board"); }
+19     void startPlay()  { System.out.println("Playing chess"); }
+20     void endPlay()    { System.out.println("Checkmate!"); }
+21 }
+The hook method is:
+  0) play
+  1) initialize
+  2) showScore
+  3) endPlay
+  +a: 2
+  +whyNot: {"0":"Not the best answer: the correct one is \"showScore\".","1":"Not the best answer: the correct one is \"showScore\".","3":"Not the best answer: the correct one is \"showScore\"."}
+  +why: showScore. It has a default implementation that a subclass may override.
+
+[SW16-PQ6b] written src=Practice quiz (Term 251), question 6 (b) ansFrom=sol
+Q: Same Game and Chess code as the previous question. (b) What is printed by new Chess().play();
+  +model: Chess does not override showScore(), so no score is printed:
+Setting up board
+Playing chess
+Checkmate!
+  +points: ["initialize, startPlay, then endPlay","showScore() is false, so printScore is skipped"]
+  +why: Practice quiz, Q6 (b).
+
+[SW16-PQ6c] written src=Practice quiz (Term 251), question 6 (c) ansFrom=sol
+Q: Same Game code as the previous question. (c) Write a Football class that extends Game and does print the score at the end of the game. [2 marks]
+  +model: class Football extends Game {
+    void initialize() { System.out.println("Teams on the field"); }
+    void startPlay()  { System.out.println("Kick-off"); }
+    void endPlay()    { System.out.println("Final whistle"); }
+    boolean showScore() { return true; }      // override the hook
+}
+  +points: ["Implement the three abstract steps [1]","Override the hook showScore to return true [1]"]
+  +why: Practice quiz, Q6 (c).
+
+[SW16-N1] mcq src=Generated: Lecture 16 slides (Template Method), intent ansFrom=undefined
+Q: Complete the intent: "Define the skeleton of an algorithm in an operation, ____. Template Method lets subclasses redefine certain steps of an algorithm without changing the algorithm's structure."
+  0) deferring some steps to subclasses
+  1) encapsulating each algorithm in its own object
+  2) letting clients swap the algorithm at run time
+  3) hiding the subsystem behind one interface
+  +a: 0
+  +why: The skeleton stays in the superclass; some steps are deferred to subclasses.
+  +whyNot: {"1":"That is Strategy.","2":"That is Strategy (composition, run time).","3":"That is Facade."}
+
+[SW16-N2] tf src=Generated: Lecture 16 slides (Template Method), hooks ansFrom=undefined
+Q: Mark each statement as true or false.
+  0) [Template Method] A primitive operation has a default body that subclasses may override. => false | That describes a hook. A primitive operation is abstract: subclasses must implement it.
+  1) [Template Method] A subclass must override every hook. => false | A hook has an empty or default body; a subclass overrides it only if it needs to.
+  2) [Template Method] Primitive operations are usually declared protected so that only the template method calls them. => true | Clients call the template method; the steps are protected.
+
+[SW16-N3] mcq src=Generated: Lecture 16 slides (Template Method), activity ansFrom=undefined
+Q: Which statement correctly contrasts Template Method and Strategy?
+  0) Template Method varies some steps through inheritance; Strategy varies a whole algorithm through composition
+  1) Template Method uses composition; Strategy uses inheritance
+  2) Both let the client swap the algorithm at run time
+  3) Strategy requires a final template method
+  +a: 0
+  +why: A subclass overrides steps (fixed at compile time); a strategy object is plugged in and can be swapped.
+  +whyNot: {"1":"Reversed.","2":"Only Strategy can be swapped at run time; a subclass is fixed at compile time.","3":"Strategy has no template method."}
+
+[SW16-N4] written src=Generated: Lecture 16 slides (Template Method), self-check question 3 ansFrom=undefined
+Q: Exchange students arrive with a 15-credit limit and the undergraduate prerequisite rule. Using the Registration design (register() final; prerequisitesMet() and maxCredits() abstract), write the new class. Which existing classes change?
+  +model: public class ExchangeRegistration extends UndergradRegistration {
+    @Override
+    protected int maxCredits() { return 15; }
+}
+No existing class changes.
+  +points: ["One new subclass overriding maxCredits() to return 15","Extends UndergradRegistration (or extends Registration and also implements prerequisitesMet())","No change to Registration or the other subclasses"]
+  +why: A new type is one new class: the skeleton is untouched.
+
+[SW16-N5] tf src=Generated: Lecture 16 slides (Template Method), self-check question 4 ansFrom=undefined
+Q: Mark the statement as true or false.
+  0) In Arrays.sort(staff, comparator), the comparator is a template method. => false | The comparator is a Strategy object; the template method is sort().
+
+[SW16-N6] written src=Generated: Lecture 16 slides (Template Method), design decisions ansFrom=undefined
+Q: Find two mistakes in this template-method design and fix them.
+public abstract class Registration {
+    public String register(Student s, Section sec) {
+        // holds, prerequisites, capacity, credits, enroll, notify
+    }
+    public abstract boolean prerequisitesMet(Student s, Section sec);
+    public abstract int maxCredits();
+}
+  +model: public final String register(Student s, Section sec) { ... }
+protected abstract boolean prerequisitesMet(Student s, Section sec);
+protected abstract int maxCredits();
+  +points: ["register() must be final, or a subclass can override it and skip or reorder steps","The primitive operations should be protected, not public: only the template method calls them"]
+  +why: Design decisions 1 and 2: final template method, protected primitives.

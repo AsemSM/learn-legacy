@@ -1,0 +1,85 @@
+/* Figures: textbook-like SVG, theme tokens only. */
+.fg{display:block;width:100%;height:auto;max-width:720px;overflow:visible}
+.fg-box{fill:var(--card);stroke:var(--qline);stroke-width:1.2}
+.fg-box.is-soft{fill:var(--soft)}
+.fg-box.is-acc{fill:var(--accent-soft);stroke:var(--accent-line)}
+.fg-box.is-hi{fill:var(--mark);stroke:var(--amber-dot)}
+.fg-box.is-hi+text{fill:var(--mark-ink)}
+.fg-box.is-bad{stroke:var(--bad)}
+.fg-fill{fill:var(--accent-soft);stroke:var(--accent-line);stroke-width:1.2;transition:width var(--t-med) var(--ease-out)}
+.fg-fill.is-bad{fill:var(--bad-soft);stroke:var(--bad-line)}
+.fg-pad{fill:var(--amber-soft);stroke:var(--amber-line);stroke-width:1.2;transition:x var(--t-med) var(--ease-out),width var(--t-med) var(--ease-out)}
+.fg-t{font:600 14px var(--f-ui);fill:var(--ink)}
+.fg-t.is-acc{fill:var(--accent)}
+.fg-h{font:700 15px var(--f-ui);fill:var(--ink)}
+.fg-s{font:600 12px var(--f-ui);fill:var(--ink)}
+.fg-m{font:500 13px var(--f-ui);fill:var(--muted)}
+.fg-n{font:600 13.5px var(--f-ui);fill:var(--muted);font-variant-numeric:tabular-nums}
+.fg-mono{font-family:var(--f-mono)}
+.fg-line{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.fg-line.is-acc{stroke:var(--accent);stroke-width:1.8}
+.fg-line.is-dash{stroke-dasharray:4 4;stroke:var(--qline)}
+.fg-line.is-faint{stroke:var(--qline)}
+.fgw{display:flex;flex-direction:column;gap:14px}
+.fg-ctl{display:flex;flex-direction:column;gap:10px;padding-top:12px;border-top:1px solid var(--line2)}
+.fg-slider{display:grid;grid-template-columns:auto minmax(0,1fr) 6.5em;align-items:center;gap:14px;font:600 14.5px var(--f-ui);color:var(--ink)}
+.fg-slider output{font:600 15px var(--f-ui);color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.fg-slider input{width:100%;height:44px;accent-color:var(--accent);cursor:pointer}
+.fg-read{font:400 16.5px/1.55 var(--f-read);color:var(--text)}
+.fg-read b{color:var(--ink)}
+.fg-read.is-bad{color:var(--bad)}
+.fig:has(.fg){padding:20px 22px;border-radius:16px;background:var(--elev);box-shadow:inset 0 1px 0 var(--hi),0 0 0 1px var(--ring)}
+/* bandwidth small multiples */
+.bw{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.bw-p{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:12px;background:var(--soft)}
+.bw-t{font:700 14px var(--f-ui);color:var(--ink)}
+.bw-doms{display:flex;flex-wrap:wrap;gap:4px;min-height:58px;align-content:flex-start}
+.bw-dom{display:flex;flex-wrap:wrap;gap:4px;padding:4px;border:1.2px dashed var(--accent-line);border-radius:7px}
+.bw-dom.is-fd{border-style:solid;border-color:var(--good-line)}
+.bw-dom i{width:10px;height:10px;border-radius:2px;background:var(--muted)}
+.bw-v{font:500 14px var(--f-ui);color:var(--muted)}
+.bw-v b{font:600 24px/1 var(--f-head);color:var(--ink);margin-right:2px}
+.bw-n{font:500 12.5px/1.4 var(--f-ui);color:var(--muted)}
+@media (max-width:899px){.bw{grid-template-columns:repeat(2,minmax(0,1fr))}.fg-slider{grid-template-columns:minmax(0,1fr) auto}.fg-slider span{grid-column:1/-1}}
+.steps-fig{padding-bottom:12px;border-bottom:1px solid var(--line2)}
+.fg-on,.fg-off,.fg-hide{transition:opacity var(--t-med) var(--ease-out)}
+.fg-off{opacity:.28}
+.fg-hide{opacity:0}
+.fg-line.is-good{stroke:var(--good);stroke-width:2}
+.fg-line.is-bad{stroke:var(--bad);stroke-width:2}
+.fg-t.is-good{fill:var(--good)} .fg-t.is-bad{fill:var(--bad)}
+.st{touch-action:none;user-select:none}
+.st-a{fill:color-mix(in srgb,var(--amber-dot) 32%,transparent);stroke:var(--amber-dot);stroke-width:1.2}
+.st-b{fill:color-mix(in srgb,var(--accent) 30%,transparent);stroke:var(--accent);stroke-width:1.2}
+.st-h{cursor:grab;outline:none}
+.st-h:active{cursor:grabbing}
+.st-hit{fill:transparent}
+.st-knob{fill:var(--fill);stroke:var(--bg);stroke-width:2;transition:r var(--t-fast) var(--ease-out)}
+.st-h:hover .st-knob,.st-h:focus-visible .st-knob{r:15px}
+.st-h:focus-visible .st-hit{stroke:var(--accent);stroke-width:2}
+.st-kt{fill:var(--fill-ink);font-size:12px;pointer-events:none}
+.st-dot.is-good{fill:var(--good)} .st-dot.is-bad{fill:var(--bad)}
+.fg-row{flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.fg-box.is-ok{stroke:var(--good)}
+.fg-box.is-okf{fill:var(--good-soft);stroke:var(--good)}
+.fg-box.is-cutoff{fill:var(--bad-soft);stroke:var(--bad)}
+.fg-box.is-badf{fill:var(--bad-soft);stroke:var(--bad)}
+.cutmark path{stroke:var(--bad);stroke-width:2.4;stroke-linecap:round;fill:none}
+.dom{fill:color-mix(in srgb,var(--accent) 7%,transparent);stroke:var(--accent-line);stroke-width:1.4;stroke-dasharray:6 5;transition:x var(--t-med) var(--ease-out),width var(--t-med) var(--ease-out)}
+.bridge{fill:var(--fill);stroke:var(--bg);stroke-width:2}
+.st-h:focus-visible .bridge{stroke:var(--accent);stroke-width:3}
+.burst{fill:var(--bad-soft);stroke:var(--bad);stroke-width:1.6}
+.fg-s.is-accf{fill:var(--accent)} .fg-s.is-goodf{fill:var(--good)}
+.wave{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round}
+.wave.is-ref{stroke:var(--muted)}
+.fg-bits{grid-template-columns:auto minmax(0,14em)}
+.fg-bits input{min-height:44px;padding:0 12px;border:0;border-radius:10px;background:var(--bg);color:var(--ink);font:500 17px var(--f-mono);letter-spacing:.12em;box-shadow:inset 0 1px 2px rgba(0,0,0,.18),0 0 0 1px var(--ring)}
+.fg-bits input:focus{outline:none;box-shadow:0 0 0 1px var(--accent),0 0 0 4px color-mix(in srgb,var(--accent) 20%,transparent)}
+.eff-cable{fill:var(--muted);transition:width var(--t-med) var(--ease-out)}
+.eff-frame{fill:var(--amber-dot);transition:width var(--t-med) var(--ease-out)}
+.eff-track{fill:var(--track)}
+.eff-bar{fill:var(--accent);transition:width var(--t-med) var(--ease-out)}
+.fg-ctl-row{display:flex;gap:10px;flex-wrap:wrap}
+.bus-line{stroke:var(--accent);stroke-width:5;stroke-linecap:round;transition:d var(--t-med) var(--ease-out)}
+.tt-a{fill:color-mix(in srgb,var(--amber-dot) 40%,transparent);stroke:var(--amber-dot);stroke-width:1}
+.tt-b{fill:color-mix(in srgb,var(--accent) 45%,transparent);stroke:var(--accent);stroke-width:1}

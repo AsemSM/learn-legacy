@@ -1,0 +1,15 @@
+{
+ "id": "swe316",
+ "code": "SWE 316",
+ "layout": "wide",
+ "public": true,
+ "title": "Software Design and Construction",
+ "school": "KFUPM",
+ "chapters": ["ch4", "ch8", "ch9", "ch11", "ch12", "ch13", "ch14", "ch15", "ch16", "review"],
+ "dirs": {"ch8": "ch8", "ch9": "ch9", "ch11": "ch11", "ch12": "ch12", "ch13": "ch13", "ch14": "ch14", "ch15": "ch15", "ch16": "ch16", "ch4": "ch4", "review": "review"},
+ "tutor": "tutor.md",
+ "synonyms": "synonyms.json",
+ "systems": [],
+ "search": "An interactive course on Software Design and Construction (SWE 316, KFUPM): object-oriented design principles (the Open-Closed Principle, coupling and cohesion) and the design patterns Singleton, Composite, State, Strategy, Observer, Facade, Command and Template Method, with class diagrams, Java examples, quick checks, practice questions on every chapter, and a built-in AI tutor.",
+ "qb": {"word": "Book", "words": {"past": "Past exam", "practice": "Practice exam", "new": "Generated"}, "srcNotes": {"ours": "Worked out here and checked against the lecture slides.", "mixed": "Partly taken from the given answers, partly worked out here and checked against the lecture slides.", "sol": "Answer checked against the given solution.", "slides": "Checked against the professor's slide."}}
+}

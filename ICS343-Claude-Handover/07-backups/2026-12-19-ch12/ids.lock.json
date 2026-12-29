@@ -1,0 +1,207 @@
+{
+ "chapter": "ch12",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 326 · Chapter 12|Logic coverage for source code: from the truth values you need to the inputs you type|",
+   "s": 0,
+   "t": "SWE 326 · Chapter 12",
+   "h": "Logic coverage for source code: from the truth values you need to the inputs you type",
+   "q": ""
+  },
+  {
+   "id": "four-steps",
+   "fp": "0|The procedure|Four steps from a program to its logic tests|",
+   "s": 0,
+   "t": "The procedure",
+   "h": "Four steps from a program to its logic tests",
+   "q": ""
+  },
+  {
+   "id": "pc-values",
+   "fp": "1|Satisfying values|A truth value becomes values for program variables|",
+   "s": 1,
+   "t": "Satisfying values",
+   "h": "A truth value becomes values for program variables",
+   "q": ""
+  },
+  {
+   "id": "acc-values",
+   "fp": "1|Satisfying values|Active clause rows come from the determination conditions|",
+   "s": 1,
+   "t": "Satisfying values",
+   "h": "Active clause rows come from the determination conditions",
+   "q": ""
+  },
+  {
+   "id": "infeasible-racc",
+   "fp": "1|Satisfying values|When the program rules out rows, RACC can fail where CACC succeeds|",
+   "s": 1,
+   "t": "Satisfying values",
+   "h": "When the program rules out rows, RACC can fail where CACC succeeds",
+   "q": ""
+  },
+  {
+   "id": "getting-there",
+   "fp": "2|Predicates from code|In programs, the hard part is getting there|",
+   "s": 2,
+   "t": "Predicates from code",
+   "h": "In programs, the hard part is getting there",
+   "q": ""
+  },
+  {
+   "id": "thermostat-code",
+   "fp": "2|Predicates from code|Thermostat: extract the predicates|",
+   "s": 2,
+   "t": "Predicates from code",
+   "h": "Thermostat: extract the predicates",
+   "q": ""
+  },
+  {
+   "id": "abbreviate",
+   "fp": "2|Predicates from code|Thermostat: abbreviate the clauses|",
+   "s": 2,
+   "t": "Predicates from code",
+   "h": "Thermostat: abbreviate the clauses",
+   "q": ""
+  },
+  {
+   "id": "reachability",
+   "fp": "3|Reachability and dTemp|Where each decision can be reached|",
+   "s": 3,
+   "t": "Reachability and dTemp",
+   "h": "Where each decision can be reached",
+   "q": ""
+  },
+  {
+   "id": "dtemp",
+   "fp": "3|Reachability and dTemp|dTemp is set through the program, not by the test|",
+   "s": 3,
+   "t": "Reachability and dTemp",
+   "h": "dTemp is set through the program, not by the test",
+   "q": ""
+  },
+  {
+   "id": "check-reach",
+   "fp": "3|Check · Reachability|Reaching line 35|<p>In turnHeaterOn(), which condition on the clauses must a test satisfy for line 35, timeNeeded = curTemp − overTemp, to run?</p>",
+   "s": 3,
+   "t": "Check · Reachability",
+   "h": "Reaching line 35",
+   "q": "<p>In turnHeaterOn(), which condition on the clauses must a test satisfy for line 35, timeNeeded = curTemp − overTemp, to run?</p>"
+  },
+  {
+   "id": "pc-backward",
+   "fp": "4|PC and CC on Thermostat|Predicate coverage, worked backward from the row|",
+   "s": 4,
+   "t": "PC and CC on Thermostat",
+   "h": "Predicate coverage, worked backward from the row",
+   "q": ""
+  },
+  {
+   "id": "pc-trace",
+   "fp": "4|PC and CC on Thermostat|Run the test and see the row|",
+   "s": 4,
+   "t": "PC and CC on Thermostat",
+   "h": "Run the test and see the row",
+   "q": ""
+  },
+  {
+   "id": "cc-values",
+   "fp": "4|PC and CC on Thermostat|Clause coverage: the false values|",
+   "s": 4,
+   "t": "PC and CC on Thermostat",
+   "h": "Clause coverage: the false values",
+   "q": ""
+  },
+  {
+   "id": "cc-short",
+   "fp": "4|PC and CC on Thermostat|Two tests satisfy CC, and short circuit hides clauses|",
+   "s": 4,
+   "t": "PC and CC on Thermostat",
+   "h": "Two tests satisfy CC, and short circuit hides clauses",
+   "q": ""
+  },
+  {
+   "id": "cacc-det",
+   "fp": "5|CACC on Thermostat|When each Thermostat clause determines the predicate|",
+   "s": 5,
+   "t": "CACC on Thermostat",
+   "h": "When each Thermostat clause determines the predicate",
+   "q": ""
+  },
+  {
+   "id": "cacc-table",
+   "fp": "5|CACC on Thermostat|Eight rows, two duplicates, six tests|",
+   "s": 5,
+   "t": "CACC on Thermostat",
+   "h": "Eight rows, two duplicates, six tests",
+   "q": ""
+  },
+  {
+   "id": "cacc-backward",
+   "fp": "5|CACC on Thermostat|Working a CACC row backward: when one clause breaks another|",
+   "s": 5,
+   "t": "CACC on Thermostat",
+   "h": "Working a CACC row backward: when one clause breaks another",
+   "q": ""
+  },
+  {
+   "id": "cacc-trace",
+   "fp": "5|CACC on Thermostat|The six CACC tests, run|",
+   "s": 5,
+   "t": "CACC on Thermostat",
+   "h": "The six CACC tests, run",
+   "q": ""
+  },
+  {
+   "id": "check-cacc",
+   "fp": "5|Check · CACC values|Making c false in test 1|<p>CACC test 1 is T t f t with dTemp = 69, curTemp = 63 and thresholdDiff = 5. Which overTemp makes clause c, curTemp &lt; overTemp − thresholdDiff, false?</p>",
+   "s": 5,
+   "t": "Check · CACC values",
+   "h": "Making c false in test 1",
+   "q": "<p>CACC test 1 is T t f t with dTemp = 69, curTemp = 63 and thresholdDiff = 5. Which overTemp makes clause c, curTemp &lt; overTemp − thresholdDiff, false?</p>"
+  },
+  {
+   "id": "transform-and",
+   "fp": "6|Transformation and side effects|Rewriting a predicate into nested ifs does not give ACC|",
+   "s": 6,
+   "t": "Transformation and side effects",
+   "h": "Rewriting a predicate into nested ifs does not give ACC",
+   "q": ""
+  },
+  {
+   "id": "transform-abc",
+   "fp": "6|Transformation and side effects|A bigger rewrite: neither criterion subsumes the other|",
+   "s": 6,
+   "t": "Transformation and side effects",
+   "h": "A bigger rewrite: neither criterion subsumes the other",
+   "q": ""
+  },
+  {
+   "id": "side-effects",
+   "fp": "6|Transformation and side effects|Side effects in predicates|",
+   "s": 6,
+   "t": "Transformation and side effects",
+   "h": "Side effects in predicates",
+   "q": ""
+  },
+  {
+   "id": "check-transform",
+   "fp": "6|Check · Transformation|What the nested version misses|<p>if (a &amp;&amp; b) S1; else S2; is rewritten as if (a) { if (b) S1; else S2; } else S2;. A tester covers every branch of the rewrite with (t, t), (t, f) and (f, f). Which CACC requirement of the original is not met?</p>",
+   "s": 6,
+   "t": "Check · Transformation",
+   "h": "What the nested version misses",
+   "q": "<p>if (a &amp;&amp; b) S1; else S2; is rewritten as if (a) { if (b) S1; else S2; } else S2;. A tester covers every branch of the rewrite with (t, t), (t, f) and (f, f). Which CACC requirement of the original is not met?</p>"
+  },
+  {
+   "id": "finish",
+   "fp": "6|Finish||",
+   "s": 6,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": []
+}

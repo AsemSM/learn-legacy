@@ -1,0 +1,20 @@
+[
+ {
+  "mod": 4,
+  "slide": 23,
+  "hook": "m4_dra",
+  "vp": 390,
+  "what": "70 fresh problems (61 distinct) by type {'vuln': 25, 'thru': 22, 'max': 9, 'boff': 14}, each solved independently from the on-screen text: wrong answers rejected with hints, correct accepted (button and Enter), alternative formats, shown working re-checked",
+  "ok": false,
+  "details": "[max] \"A pure ALOHA network has a data rate of 1 Mbps. What is the maximum number of 10,000-bit frames per second it can deliver successfully?\" hint \"That's the\" missing for wrong ['37']: Not quite. Capacity = 1 Mbps / 10,000 bits = 100 frames/s Pure: Smax = 0.184 Max = 0.184 × 100 ≈ 18 frames/s || NOTE: clicking Check with every box empty prints \"Not quite.\" plus the complete worked solution (seen on every problem tried)"
+ },
+ {
+  "mod": 4,
+  "slide": 48,
+  "hook": "m4_drc",
+  "vp": 390,
+  "what": "70 fresh problems (60 distinct) by type {'fmin': 14, 'detect': 11, 'who': 22, 'scale': 11, 'may': 9, 'follow': 3}, each solved independently from the on-screen text: wrong answers rejected with hints, correct accepted (button and Enter), alternative formats, shown working re-checked",
+  "ok": true,
+  "details": "NOTE: clicking Check with every box empty prints \"Not quite.\" plus the complete worked solution (seen on every problem tried)"
+ }
+]

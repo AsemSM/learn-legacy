@@ -1,0 +1,1 @@
+- Asim 2026-12-17: KEEP the messy yellow Remember highlighter in every look (incl. Dark glass): "good notebook feel". The blue band is reverted.

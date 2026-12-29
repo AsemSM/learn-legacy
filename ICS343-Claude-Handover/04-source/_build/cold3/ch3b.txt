@@ -1,0 +1,418 @@
+## start | Finding and fixing errors: how spare bits give a wrong bit away
+A frame crosses a noisy cable. Some of the bits that arrive may not be the bits that were sent, and nothing about them looks wrong.
+How can the receiver tell, and can it repair the damage without asking again?
+The answer starts with a few spare bits. The rest of the chapter is about choosing them well: count the 1s, divide, add, or let several small checks point at the wrong bit.
+Each method is worked once in full, the way you would write it on paper, first at the sender and then at the receiver.
+[figure] Section What you will be able to do Errors and spare bits Measure a burst and say when an error goes unnoticed Distance Say how many errors a code is sure to catch Parity Build and check parity in one and two directions CRC Divide in bits and in powers of x, at both ends What a CRC catches Judge a divisor and the bursts it stops Checksum Add 16-bit words in hexadecimal and wrap the carry Hamming code Find the wrong b
+[remember] Spare bits that must agree with the data let the receiver catch an error, and sometimes repair it.
+
+## burst | Noise rarely changes only one bit
+A link carries bits as a signal. Noise bends the signal, and the receiver reads a 0 as a 1 or a 1 as a 0. That wrong bit is an error.
+If exactly one bit of a frame or any other unit of data changes, it is a single-bit error. If two or more change, it is a burst error.
+On the right, three bits arrived wrong: the 4th, the 5th and the 8th. The length of the burst is counted from the first wrong bit to the last, both included:
+8 − 4 + 1 = 5 bits
+The length is 5 although only 3 bits are wrong: the good bits in between count too.
+[figure] Start Errors and spare bits Distance Parity CRC What a CRC catches Checksum Hamming code | 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 sent 0 1 0 0 0 1 0 0 0 1 0 0 0 0 1 1 ↓ ↓ ↓ received 0 1 0 1 1 1 0 1 0 1 0 0 0 0 1 1 burst, 5 bits long Sixteen bits as sent and as received.
+[remember] Burst length = last wrong bit − first wrong bit + 1, good bits in between included.
+
+## noise-rate | The same noise hits more bits on a faster link
+Noise lasts for some time, and every bit that passes during that time can be damaged. So count the bits that pass:
+bits hit = data rate × duration of the noise
+Take noise that lasts 1/100 of a second. On a link of 1 kbps, which is 1,000 bits per second, it covers 10 bits. On a link of 1 Mbps it covers 10,000 bits.
+At 1 Mbps one bit lasts a millionth of a second. Noise almost always lasts longer than that. That is why burst errors are more likely than single-bit errors.
+[figure] Noise of 1/100 s Noise of 2 ms 1 kbps the noise covers 10 bits 1 Mbps the same noise covers 10,000 bits data rate bits hit by 1/100 s of noise 1500 bps 15 12 kbps 120 100 kbps 1,000 100 Mbps 1,000,000 Time runs to the right. One cell is one bit.
+[remember] Bits hit = rate × duration. Noise outlasts one bit, so bursts are the usual case.
+
+## redundancy | Give the receiver something to compare
+Suppose the sender sends the data 1011 and 0011 arrives. The receiver has no reason to complain: 0011 is a possible message too.
+So the sender computes a few extra bits from the data and sends them along. These are the redundant bits.
+The receiver does the same computation on the data that arrived and compares. If the two do not agree, something changed on the way, and the data is rejected. If they agree, the receiver removes the extra bits and passes the data on.
+The redundant bits say nothing new. They help only because they must agree with the data.
+[figure] Sender Receiver 10110010 data compute 10110010 101 redundant bits 10110010 101 what arrives the link, with noise agree? yes 10110010 data, passed on no reject
+[remember] The sender adds bits computed from the data; the receiver recomputes, compares and removes them.
+
+## detect-or-correct | Finding out that something is wrong, and finding where
+Error detection asks one question: did anything change? The answer is yes or no. A wrong frame is thrown away, and the sender can send it again.
+Error correction repairs the frame on the spot. A wrong bit is repaired by flipping it, so the receiver needs to know exactly which bits are wrong.
+The figure shows how much harder that is for a unit of 8 bits. With one wrong bit there are 8 places to consider. With two wrong bits there are 28 possible pairs: 8 choices for one, 7 for the other, and each pair counted once, 8 × 7 / 2.
+Detection needs a yes or no. Correction needs the positions, so it costs more redundant bits. Most of this chapter detects; the last part corrects.
+[figure] One wrong bit Two wrong bits 28 places the two wrong bits could be. Each small strip is the same 8-bit unit. Dark cells are the wrong bits.
+[remember] Detection answers yes or no. Correction must also find the position of every wrong bit.
+
+## codewords | Send only some of the possible patterns
+Now make this exact. Cut the message into blocks of k bits. Each block is a dataword. Add r redundant bits to get a codeword of n bits. The method is called block coding.
+The table is a small code with 2 data bits and 1 redundant bit:
+n = k + r = 2 + 1 = 3
+Every dataword has exactly one codeword, so there are 2² = 4 valid codewords. But 3 bits can form 2³ = 8 patterns. The other four are never sent.
+If one of those invalid patterns arrives, the receiver knows there was an error.
+[figure] dataword k = 2 bits codeword n = 3 bits 00 000 01 011 10 101 11 110 never sent: 001 010 100 111 The last bit of each codeword is the redundant bit.
+[remember] 2 to the power k patterns are valid codewords. Receiving any other pattern proves an error.
+
+## cube | When an error goes unnoticed
+Here are all eight patterns of that code as the corners of a cube. One edge changes one bit. Filled corners are the valid codewords.
+The sender sends 011. If one bit changes, 111 may arrive. That corner is empty, so the receiver discards the word. Every edge from a filled corner ends at an empty one, so one wrong bit is always caught.
+If two bits change, 000 may arrive. It is a valid codeword. The receiver accepts it and reads the data 00 instead of 01.
+An error goes unnoticed only when it turns one valid codeword into another.
+[figure] One bit changes Two bits change 100 101 110 111 000 001 010 011 111 is not a codeword: the receiver discards it. Filled corners with a solid ring are codewords; empty, dashed corners are invalid patterns.
+[remember] One wrong bit always lands on an invalid pattern here; two wrong bits can land on another codeword and pass.
+
+## practice-s1 | Practice questions
+One key question from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## distance | Counting the bits that differ
+On the cube, the number of edges between two corners decided whether an error could be missed. For longer words nobody can draw the cube, but the number is easy to count: in how many positions do the two words differ?
+That count is the Hamming distance, written d(x, y). To find it, put the words under each other and take the XOR of each column, written ⊕: 1 where the bits differ, 0 where they are the same. Then count the 1s.
+10101 ⊕ 11110 = 01011d(10101, 11110) = 3
+If one word was sent and the other arrived, the distance is the number of wrong bits.
+[figure] Start Errors and spare bits Distance Parity CRC What a CRC catches Checksum Hamming code | Two 5-bit words Two codewords of the 3-bit code x 1 0 1 0 1 y 1 1 1 1 0 x ⊕ y 0 1 0 1 1 3 ones, so the words differ in 3 positions: d = 3. A 1 in the last row marks a position where the two words differ.
+[remember] XOR the two words and count the 1s: that is the Hamming distance.
+
+## dmin | The two closest codewords decide
+A codeword x is sent and at most s bits go wrong. The received word is at most s steps from x, so it lies inside the circle.
+The error is caught as long as no other codeword is in there. The danger is the nearest one, y. The smallest distance between any two codewords is the minimum Hamming distance of the code, dmin. To be sure of catching up to s wrong bits:
+dmin = s + 1
+The 3-bit code has dmin = 2, so it is sure to catch 1 wrong bit. A code with dmin = 4 is sure to catch 3.
+With more errors than that, some are still caught, but there is no guarantee.
+[figure] s = 1 s = 2 s = 3 x y distance 2 radius s Detect 1 error: the distance must be 1 + 1 = 2. Black squares are two codewords. Rings on the line are the words between them, one flipped bit apart.
+[remember] Guaranteed detection of s errors needs a minimum distance of s + 1.
+
+## linear | A shortcut to the minimum distance
+Finding dmin means comparing every pair. Four codewords make 6 pairs; 256 codewords make 32,640.
+The 3-bit code has a useful property. Take the XOR of two of its codewords and you get a third one:
+011 ⊕ 101 = 110
+A code where this holds for every pair is a linear block code. Almost every block code in use is linear.
+The 1s in an XOR mark where two codewords differ. In a linear code that XOR is itself a codeword, so every distance is the number of 1s in some codeword.
+So dmin is the number of 1s in the nonzero codeword that has the fewest. Here that is 2.
+[figure] codeword number of 1s 000 0, not counted 011 2 101 2 110 2 0 1 1 ⊕ 1 0 1 = 1 1 0 All codewords of the 3-bit code, and the XOR of two of them.
+[remember] Linear code: the minimum distance is the fewest 1s in any codeword except the all-zero one.
+
+## practice-s2 | Practice questions
+One key question from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## parity-bit | One extra bit that makes the number of 1s even
+The cheapest code adds a single bit. The sender counts the 1s in the dataword and adds a parity bit that makes the total even. This is even parity; odd parity makes the total odd.
+The dataword 1011 has three 1s, so the parity bit is 1 and the codeword is 10111.
+The receiver counts the 1s in all five bits. Its result is one bit: 0 if the count is even, 1 if it is odd. The result of the receiver's check is called the syndrome, and the word will return with other methods in this chapter.
+Syndrome 0: accept, and take the first four bits as the data. Syndrome 1: discard.
+[figure] Start Errors and spare bits Distance Parity CRC What a CRC catches Checksum Hamming code | sent 1 0 1 1 1 three 1s in the data, so the parity bit is 1 received; press a bit to flip it 1 0 1 1 1 4 ones: even. Syndrome 0. Accept the data 1011. The last bit is the parity bit.
+[remember] Even parity: the extra bit makes the count of 1s even. Syndrome 0 accepts, syndrome 1 discards.
+
+## parity-misses | Two wrong bits hide each other
+Send 10111 five times and let something different happen each time.
+One wrong data bit makes the count odd, so it is caught. If only the parity bit is wrong, the data is fine, but the word is still discarded: the receiver cannot tell which bit changed.
+Now two bits flip. Each flip changes the count by one, and together they bring it back to even. The syndrome is 0, and the receiver accepts the wrong data 0011. Three flips make the count odd again.
+Parity catches every odd number of wrong bits and misses every even number. Its dmin is 2, so only one error is guaranteed.
+[figure] what happens received 1s syndrome receiver No error 10111 4 0 accepts 1011 One data bit wrong 10011 3 1 discards Only the parity bit wrong 10110 3 1 discards Two bits wrong 00110 2 0 accepts 0011, wrong Three bits wrong 01011 3 1 discards The codeword 10111 sent five times. Underlined bits changed on the way.
+[remember] An odd number of wrong bits is always caught; an even number never is.
+
+## parity-2d | Parity along the rows and down the columns
+A burst easily changes two neighbouring bits, and plain parity misses that. A second set of parity bits, taken in another direction, helps.
+Write the data in rows, here four rows of seven bits. Put a parity bit at the end of every row. Then put one under every column, including the column of row parities. This is two-dimensional parity.
+Row 1 has five 1s, so its parity bit is 1. Column 1 has two 1s, so its parity bit is 0.
+Now every row and every column of the block has an even number of 1s.
+The price is 4 + 7 + 1 = 12 parity bits for 28 data bits. The sender sends the block row by row.
+[figure] 1 1 0 0 1 1 1 1 row parities 1 0 1 1 1 0 1 1 0 1 1 1 0 0 1 0 0 1 0 1 0 0 1 1 0 1 0 1 0 1 0 1 column parities Data on the left of the line and above it, parity bits in the last column and the last row.
+[remember] One parity bit per row, one per column, one in the corner: every row and column becomes even.
+
+## parity-2d-misses | The odd row and the odd column cross at the wrong bit
+The receiver counts the 1s in every row and column again. On the right, one bit changed on the way. Row 2 is odd and column 3 is odd. They cross at the wrong bit, so the receiver can even repair it.
+Two or three wrong bits always leave at least one odd row or column. The error is detected, though often not located.
+Now choose four wrong bits. Each row they touch has two changes, and so does each column, so every count stays even.
+Four wrong bits at the corners of a rectangle pass unnoticed. You can press any bit to flip it and see which checks fail.
+[figure] One wrong bit Three wrong bits A rectangle 1 1 0 0 1 1 1 1 1 0 0 1 1 0 1 1 ← odd 0 1 1 1 0 0 1 0 0 1 0 1 0 0 1 1 0 1 0 1 0 1 0 1 ↑ odd One odd row and one odd column: the bit in row 2, column 3.
+[remember] One wrong bit is located where the odd row meets the odd column; four at the corners of a rectangle are missed.
+
+## practice-s3 | Practice questions
+3 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## why-division | Three extra bits, and a recipe both sides know
+You want to send 1001. A CRC adds three check bits behind it, so 1001110 goes out.
+Where does 110 come from? From a recipe that the sender and the receiver both know. It uses one fixed pattern, the divisor. Here it is 1011.
+The receiver runs the recipe on everything that arrives:
+It ends in 000: keep the data.
+It ends in anything else: a bit changed, throw it away.
+That is all a CRC does. Do not worry yet about how 110 was found. The next slides build the recipe, one small step at a time.
+[figure] Start Errors and spare bits Distance Parity CRC What a CRC catches Checksum Hamming code | The sender sends 1 0 0 1 1 1 0 data check bits Arrives unchanged 1 0 0 1 1 1 0 the recipe ends in 000 keep 1001 One bit changed 1 0 0 0 1 1 0 the recipe ends in 011 throw it away
+[remember] The sender adds check bits so that the receiver's recipe ends in 000. Anything else means an error.
+
+## xor-cancel | The only tool you need: XOR
+The recipe uses one operation, XOR. Put two patterns under each other and look at one column at a time:
+same bits give 0
+different bits give 1
+No column affects another. There is nothing to carry or borrow.
+Look at the first column: 1 over 1 gives 0. So to erase a 1, put another 1 under it. The recipe does nothing but this.
+In the same way, a pattern erases itself: 110 ⊕ 110 = 000. Keep that in mind, it explains the receiver later.
+[figure] 1 0 0 1 ⊕ 1 0 1 1 = 0 0 1 0 same same different same Press a bit in the top row to change it.
+[remember] XOR: same gives 0, different gives 1. A 1 under a 1 erases it.
+
+## take-off | The recipe: erase the 1s from the left
+Make three empty places
+The data is 1001. Write three zeros behind it: 1001000. They are empty places that the check bits will fill. Why three? 1011 has four bits. You will stop when fewer than four places are left, so at most three bits remain, and they need three places. It is always one fewer than the bits of the divisor.
+Put 1011 under the first 1
+Find the first 1 from the left. Write 1011 so that it starts exactly under that 1.
+XOR the columns
+Four columns have two bits: 1 and 1 give 0, 0 and 0 give 0, 0 and 1 give 1, 1 and 1 give 0. The last three have nothing under them, so copy them down. The first 1 is erased.
+Do the same again
+The first 1 is now in the third place. Write 1011 under it and XOR again. That 1 is erased too.
+Stop when 1011 no longer fits
+The next 1 has only three places left, and 1011 needs four. So stop. The last three places hold 110. These are the check bits.
+On paper this recipe is called a division. 1011 is the divisor, and what is left at the end is the remainder.
+[figure] start 1 0 0 1 0 0 0 data and 3 empty places ⊕ 1 0 1 1 1011 under the first 1 = 0 0 1 0 0 0 0 the first 1 is erased ⊕ 1 0 1 1 1011 under the next 1 = 0 0 0 0 1 1 0 that 1 is erased too Data 1001, divisor 1011.
+[remember] Add the zeros. Put the divisor under the first 1, XOR, repeat. When it no longer fits, the last places are the remainder.
+
+## crc-why | Why the receiver ends in 000
+The recipe left 110. Write it into the three empty places and send 1001110.
+The receiver runs the recipe on that word. Compare the two sides. The first four places are equal, so 1011 goes under the same places, and the same 1s are erased.
+Only the last three places are different. The sender had 000 there and ended with 110. So all the XORs together put 110 on these places. At the receiver the same XORs put 110 on them again. But 110 is already there:
+110 ⊕ 110 = 000
+The pattern erases itself, so 000 is left.
+Each 1011 you write under a word is called a copy of the divisor. The codeword is made so that a few copies erase it completely. If a bit changes on the way, something usually stays.
+[figure] Sender: empty places 1 0 0 1 0 0 0 ⊕ 1 0 1 1 = 0 0 1 0 0 0 0 ⊕ 1 0 1 1 = 0 0 0 0 1 1 0 Receiver: 110 in them 1 0 0 1 1 1 0 ⊕ 1 0 1 1 = 0 0 1 0 1 1 0 ⊕ 1 0 1 1 = 0 0 0 0 0 0 0 1011 goes under the same places on both sides. Only the last three places differ.
+[remember] The remainder goes into the empty places. There it erases itself, and the receiver gets 000.
+
+## crc-sender | The same recipe, as you write it on paper
+Set it up
+Same numbers as before: data 1001, divisor 1011, and r = 4 − 1 = 3 zeros. The steps are the same too. But on paper you look at only four bits at a time and move along one place at a time, where the recipe jumped straight to the next 1.
+The first four bits
+Take 1001. It starts with 1, so write the divisor 1011 under it, and a 1 on top, in the row called the quotient. XOR gives 0010.
+Move one place to the right
+The first bit of 0010 is 0: it is done, so cross it out. 010 is left. Now you have three bits and need four, so copy the next bit of the word down to the end. This is called bringing down a bit. It is a 0: 0100.
+It starts with 0
+0100 starts with 0, so there is no 1 to erase. Write 0 on top and a row of zeros underneath. XOR changes nothing. Move on as before: cross out the first bit, bring down the next. That gives 1000.
+It starts with 1
+Write 1 on top and 1011 under 1000. XOR gives 0011. Cross out the first bit and bring down the last one: 0110.
+The last round
+0110 starts with 0: write 0 on top and a row of zeros underneath. Cross out the first bit. Nothing is left to bring down, so stop. The three bits left, 110, are the remainder.
+Build the codeword
+It is the same 110 as before. Put it where the zeros were. The quotient is not used.
+codeword = 1001 110
+The dataword followed by the remainder is sent: 1001110. Practice has this division with new numbers, at both ends.
+[figure] 1 0 1 0 quotient, not sent 1 0 1 1 1 0 0 1 0 0 0 the data, then 3 zeros 1 0 1 1 leading bit 1: write the divisor 0 0 1 0 0 0 0 0 0 leading bit 0: write zeros 0 1 0 0 0 1 0 1 1 0 0 1 1 0 0 0 0 0 leading bit 0: write zeros 0 1 1 0 remainder Dataword 1001, divisor 1011. Green bits are the ones brought down.
+[remember] Append r zeros, divide with XOR, then replace the zeros by the remainder.
+
+## crc-receiver | CRC at the receiver: divide and look at what is left
+The receiver divides the whole word that arrived by the same divisor, in the same way. It appends no zeros, because the last three bits are already there.
+What is left over is the syndrome. If it is all zeros, the receiver accepts the word and keeps the first four bits. If not, it discards the word.
+Here 1001110 was sent, but the 4th bit arrived as 0. The division leaves 011, so the word is discarded. Press that bit to repair it, and the syndrome becomes 000.
+Syndrome 000 means accept, anything else means discard.
+[figure] 1 0 0 0 1 1 0 the received word; press a bit to flip it 1 0 1 1 1 0 1 1 1 0 0 0 1 1 0 1 0 1 1 0 0 1 1 1 0 0 0 0 0 1 1 1 1 1 0 1 1 0 1 0 0 0 1 0 1 1 0 0 1 1 syndrome Syndrome 011: discard.
+[remember] The receiver divides the whole received word, with no zeros added. All-zero syndrome: accept.
+
+## cyclic-table | Why the code is called cyclic
+Run the sender for all 16 datawords and you get the table on the right: every codeword for the divisor 1011.
+Take 1011000 and rotate it one place to the left: the first bit moves to the end.
+1011000 becomes 0110001
+The result 0110001 is in the table too. Rotate again and again: you never leave the table. A linear code in which every rotation of a codeword is again a codeword is a cyclic code, and the CRC is the cyclic code that networks use.
+The XOR of two codewords is again a codeword, so the code is linear and dmin is the fewest 1s in a nonzero row: 3. Any two wrong bits are sure to be caught.
+[figure] codeword 1 0 1 1 0 0 0 rotated 0 1 1 0 0 0 1 Rotate one place data codeword data codeword 0000 0000000 1000 1000101 0001 0001011 1001 1001110 0010 0010110 1010 1010011 0011 0011101 1011 1011000 0100 0100111 1100 1100010 0101 0101100 1101 1101001 0110 0110001 1110 1110100 0111 0111010 1111 1111111 Divisor 1011. The last three bits of each codeword are the remainder.
+[remember] Cyclic: rotate any codeword and you get another codeword.
+
+## poly | Writing a long bit pattern as powers of x
+Real divisors have up to 33 bits, mostly zeros. It is shorter to say only where the 1s are.
+Number the bits from the right, starting at 0. Each 1 becomes x with its position as the power. A 0 is not written.
+1000011 = x⁶ + x + 1
+Here x is short for x¹, and 1 is x⁰. The x only marks a place; it never gets a value. The highest power is the degree, always one less than the number of bits.
+The divisor 1011 becomes x³ + x + 1, the generator polynomial g(x). Its degree, 3, is the number of redundant bits r.
+Adding is still XOR: a term that appears twice disappears.
+[figure] 1000011 1011, the divisor 1001000 6 5 4 3 2 1 0 1 0 0 0 0 1 1 ↓ ↓ ↓ x⁶ x 1 1000011 = x⁶ + x + 1, degree 6. Positions above the bits, powers of x below the 1s.
+[remember] Each 1 becomes x to its position, counted from 0 on the right. Two equal terms cancel.
+
+## poly-division | The same division, in powers of x
+Write both as polynomials
+The dataword 1001 is x³ + 1. Three zeros at the end move every 1 three places up, so the dividend is x⁶ + x³. The divisor is x³ + x + 1.
+Remove the highest term
+What turns x³ into x⁶? Multiply by x³. The whole divisor times x³ is x⁶ + x⁴ + x³. XOR it with the dividend: x⁶ and x³ appear twice and disappear. x⁴ is left.
+Do it again
+Multiply the divisor by x to reach x⁴: x⁴ + x² + x. After the XOR, x² + x is left.
+Stop below the divisor
+The degree is now 2, less than the 3 of the divisor, so this is the remainder: x² + x = 110, as before. The codeword is x⁶ + x³ + x² + x.
+Compare with the bits
+Every column of the bit layout is one power of x. The polynomial version has no rows of zeros, because you jump straight to the next term that is left.
+[figure] Powers of x Bits x³ + x quotient x³ + x + 1 ) x⁶ + x³ x⁶ + x⁴ + x³ x³ times the divisor x⁴ x⁴ + x² + x x times the divisor x² + x remainder Dataword 1001 divided by 1011, the same work in two notations.
+[remember] Multiply the divisor to match the highest term, XOR, repeat until the degree is below the divisor's.
+
+## practice-s4 | Practice questions
+3 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## error-pattern | The only errors a CRC misses
+One bit breaks on the way
+The sender sends 1101110110. On the way, noise changes the 5th bit from 1 to 0. So 1101010110 arrives.
+Write down where it broke
+Make a new word of the same length. Write 1 under every bit that changed, and 0 under every bit that did not. Only the 5th bit changed, so you get 0000100000.
+This word is the error pattern, called e for short. It is a map of the damage. Nobody sends it, and the receiver never sees it. We use it only to study which errors are found.
+Damage is an XOR
+XOR with 1 flips a bit, XOR with 0 leaves it alone. So the damage can be written as one line:
+received = codeword ⊕ e
+Check it in the figure, column by column.
+What the receiver finds
+The receiver divides what arrived by the divisor, here 10011. That word has two parts. The codeword part leaves 0000, as always. So everything that is left comes from e:
+syndrome = remainder of e
+Here e alone leaves 0110. The received word leaves the same 0110, so the error is caught.
+When is an error missed?
+Only when e itself leaves 0000. Then the receiver sees 0000 and thinks all is well.
+Let bits 3, 6 and 7 change. Read e from place 3 to place 7: 10011. By bad luck that is the divisor itself. One copy of the divisor erases it, so 0000 is left. Three bits are wrong, and the word is accepted.
+A small difference, and it is caught
+Now let only bits 3 and 7 change. The pattern is 10001, not the divisor. It leaves 0011, and the word is discarded.
+A CRC misses an error exactly when the error pattern is divisible by the divisor. Divisible means: the division ends in all zeros.
+[figure] Start Errors and spare bits Distance Parity CRC What a CRC catches Checksum Hamming code | One wrong bit Pattern 10011 Pattern 10001 codeword sent 1 1 0 1 1 1 0 1 1 0 error pattern e 0 0 0 0 1 0 0 0 0 0 received 1 1 0 1 0 1 0 1 1 0 divide by 10011 what is left the codeword 0000 e alone 0110 the received word 0110, discarded Divisor 10011, so there are 4 redundant bits.
+[remember] The syndrome depends only on the error pattern. It is zero when the divisor divides that pattern.
+
+## choose-divisor | Two quick tests for a divisor
+So a missed error pattern is built from copies of the divisor. What do such patterns look like? The figure puts two copies of 101101 together.
+One wrong bit. The first 1 and the last 1 have nothing above or below them to cancel with. So the pattern always has at least two 1s, and a single wrong bit is never missed. This needs a divisor of two bits or more that ends in 1: 100 and 1 may not be used.
+An odd number of wrong bits. Each copy has four 1s. XOR two copies: wherever a 1 meets a 1, both disappear. So the count drops by two each time, and an even count stays even. A missed pattern can never have 3, 5 or 7 wrong bits. A divisor with an even number of 1s catches every odd number of wrong bits. (Written in powers of x, such a divisor is divisible by x + 1. Books state the rule that way.)
+10011 has three 1s: it catches every single error, but not every odd number.
+[figure] copy 1 1 0 1 1 0 1 copy 2 1 0 1 1 0 1 together 1 0 0 1 1 0 0 1 divisor number of 1s catches every single error catches every odd number 101 2 yes yes 100 1 no, ends in 0 not usable 1 1 no, only one bit not usable 10111 4 yes yes 101101 4 yes yes 111 3 yes no 10011 3 yes no
+[remember] Starts and ends with 1: every single-bit error. Even number of 1s: every odd number of wrong bits.
+
+## burst-rule | How long a burst can a CRC stop?
+Let L be the length of a burst and r the number of redundant bits. CRC-8 is a standard code whose divisor is 100000111, so r = 8.
+A burst of 8 bits or fewer is always caught. A missed pattern is built from copies, and even one copy stretches over 9 bits from its first 1 to its last.
+A burst of 9 bits is as long as the divisor. Only one pattern of that length gets through: the divisor itself. A burst starts and ends with a wrong bit, so only the 7 bits between can be anything. Treat each as a coin, wrong or right with chance ½. All 7 must match the divisor, so the chance is (½)⁷.
+A longer burst can leave any of the 2⁸ remainders of 8 bits, all about equally likely. Only one of them, all zeros, is accepted: the chance is (½)⁸.
+Every burst of length r or less is caught, and almost every longer one.
+[figure] CRC-8 CRC-32 up to 8 bits always caught 9 bits missed (½)7 10 bits or more missed (½)8 burst length L rule chance of being caught 6 L ≤ r 1, always 9 L = r + 1 1 − (½)7 = 0.992 15 L > r + 1 1 − (½)8 = 0.996 Burst length grows to the right. r is the number of redundant bits.
+[remember] Up to r bits: always caught. Exactly r + 1: missed with chance (½)ʳ⁻¹. Longer: (½)ʳ.
+
+## crc32 | Reading the name CRC-32
+Divisors are standards, so that both ends agree. The number in the name is the degree, which is also the number of redundant bits. The divisor is one bit longer.
+CRC-32 protects frames on local networks (LANs). Put it to the tests:
+One wrong bit? Caught: its divisor has more than one term and ends in 1. A burst of 16 bits? Caught, since 16 is below 32. A burst of 33 bits? Missed with chance (½)³¹, about 465 in a million million. A burst of 55 bits? (½)³², about 233 in a million million.
+And it is fast: the division needs only shifting and XOR, which simple hardware does while the bits pass.
+[figure] name redundant bits bits in the divisor used in CRC-8 8 9 ATM headers CRC-10 10 11 ATM data CRC-16 16 17 HDLC CRC-32 32 33 LANs ATM and HDLC are other link technologies. Here they are only names in a table.
+[remember] CRC-32: degree 32, 32 redundant bits, a 33-bit divisor, every burst up to 32 bits caught.
+
+## practice-s5 | Practice questions
+One key question from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## checksum-idea | Higher up, add instead of dividing
+The CRC guards a frame on one link, in hardware. The network and transport layers check for errors too, in software, where adding is easier. Their redundant bits are a checksum.
+Send five 4-bit numbers. They add up to 36, which is 100100 and needs six bits. Wrap the two extra bits around: add them back at the right end. Now flip every bit. This is the complement, and 9 is sent as the checksum.
+The receiver adds all six numbers, wraps, and complements. A number plus its complement is all 1s, so a clean message ends at 0000.
+Sender: add, wrap, complement. Receiver: the same over everything, and expect 0.
+[figure] Start Errors and spare bits Distance Parity CRC What a CRC catches Checksum Hamming code | 7 11 12 0 6 9 Sender sum 36 = 100100 wrap 10 + 0100 = 0110 (6) flip = 1001 (9) 9 is the checksum Receiver sum 45 = 101101 wrap 10 + 1101 = 1111 (15) flip = 0000 (0) complement 0: accept Play Step back From the start Five 4-bit numbers and their checksum, the last box.
+[remember] Checksum = complement of the wrapped sum. At the receiver the complement must be 0.
+
+## checksum-hex | A 16-bit checksum, worked in hexadecimal
+The right column
+The Internet checksum adds 16-bit words, four hexadecimal digits each. Here they are 3456, ABCC, 02BC and EEEE. Start on the right: 6 + C + C + E is 6 + 12 + 12 + 14 = 44. That is 2 × 16 + 12, so write C and carry 2.
+The other columns
+Second column, with the carry first: 2 + 5 + 12 + 11 + 14 = 44, write C, carry 2. Third: 2 + 4 + 11 + 2 + 14 = 33, write 1, carry 2. Fourth: 2 + 3 + 10 + 0 + 14 = 29, write D, and 1 is left over. The sum is 1D1CC.
+Wrap the carry
+The sum has five digits and the word only four. Add the extra 1 back at the right end: D1CC + 1 = D1CD.
+Complement
+Replace every digit by 15 minus that digit: D gives 2, 1 gives E, C gives 3, D gives 2.
+checksum = 0x2E32
+The four words and 0x2E32 are sent. The drill in Practice has new words.
+[figure] carries 2 2 2 item 1 3 4 5 6 item 2 A B C C item 3 0 2 B C item 4 E E E E sum 1 D 1 C C add the overflow back 1 wrapped sum D 1 C D checksum 2 E 3 2 Four 16-bit words in hexadecimal. The small red digits are the carries.
+[remember] Add column by column in base 16, add the overflow back, then take 15 minus each digit.
+
+## checksum-receiver | The receiver sees only the total
+The receiver adds the four words and the checksum, wraps, and complements. With no error the wrapped sum is FFFF and the complement is 0000: accept.
+In the second case, item 2 arrives as ABCE, which is 2 too large. The complement becomes FFFD, not zero, so the error is detected.
+In the third case, item 3 is damaged as well and arrives 2 too small. The two changes cancel, the complement is 0000 again, and the wrong data is accepted.
+The same happens when two words change places, since order does not matter in a sum. A CRC does not have this weakness, because its division depends on position.
+A checksum misses every change that leaves the total the same.
+[figure] No error Item 2 damaged Items 2 and 3 damaged carries 2 2 2 item 1 3 4 5 6 item 2 A B C C item 3 0 2 B C item 4 E E E E checksum 2 E 3 2 sum 1 F F F E add the overflow back 1 wrapped sum F F F F complement 0 0 0 0 Complement 0000: accept.
+[remember] Complement 0000: accept. Errors that cancel in the sum, or swapped words, are not seen.
+
+## practice-s6 | Practice questions
+2 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## fec | When asking again takes too long
+So far a damaged frame is thrown away and sent again. On a short cable that costs almost nothing.
+Now think of a live video call over a satellite, and play the figure. A new copy needs a message back to the sender and another full trip. By the time it arrives, its picture should have been on the screen already.
+It is better to repair the frame on arrival. Sending enough redundant bits for that is called forward error correction, or FEC.
+FEC pays with extra bits in every frame to save the waiting. It suits links with a long delay and bandwidth to spare, and live sound and video, where a late frame is useless.
+[figure] Start Errors and spare bits Distance Parity CRC What a CRC catches Checksum Hamming code | Ask again sender receiver frame, damaged send it again frame, again waiting Repair it (FEC) sender receiver frame, damaged repaired here Play Step back From the start Asking again costs a trip back and a trip forth. Repairing costs no extra trip.
+[remember] FEC: the receiver repairs the frame itself, at the price of more redundant bits in every frame.
+
+## correct-distance | Repairing means choosing the nearest codeword
+An invalid word arrives. Few errors are more likely than many, so the best guess is the closest codeword. But is there only one?
+In the 3-bit code with the codewords 000, 011, 101 and 110, the word 111 is one step from 011, 101 and 110. There is no way to choose.
+Draw a circle of radius t around every codeword: all the words that up to t errors can produce. The guess is safe only if the circles do not touch. One step must lie between them:
+dmin = 2 × t + 1
+Correcting 1 error needs a distance of 3. Correcting 10 needs 21, which usually means too many redundant bits. Detecting needs s + 1, correcting needs 2t + 1.
+[figure] t = 1 t = 2 t = 3 x y distance 3 radius t Correct 1 error: the distance must be 2 × 1 + 1 = 3. Black squares are codewords. Rings on the line are the words between them, one flipped bit apart.
+[remember] To correct t errors the minimum distance must be 2t + 1.
+
+## overlap | Give every position its own set of alarms
+One parity bit says only that something is wrong. Use several, and let each check a different group of bits. A wrong bit then fails the checks it belongs to and passes the others. This is a Hamming code.
+Number the bits from the right, starting at 1. If bit 7 is wrong, which checks should fail? We may choose, so choose what is easiest to read: the number 7 itself, in binary.
+7 = 0111 = 4 + 2 + 1
+So bit 7 goes into the groups of check 4, check 2 and check 1, and stays out of check 8. Treat every position the same way: its column in the figure is its number in binary.
+The groups are chosen so that the failed checks spell the number of the wrong bit. Press another position and read its column from the top.
+[figure] position 11 10 9 8 7 6 5 4 3 2 1 check 8 1 1 1 1 0 0 0 0 0 0 0 passes check 4 0 0 0 0 1 1 1 1 0 0 0 fails check 2 1 1 0 0 1 1 0 0 1 1 0 fails check 1 1 0 1 0 1 0 1 0 1 0 1 fails Bit 7 is wrong: checks 4, 2 and 1 fail. From the top: 0111 = 7. Each column is the position in binary: 1 means that this check includes the position.
+[remember] Write a position as a sum of 1, 2, 4 and 8. Those are its checks, and no other position has the same set.
+
+## parity-places | Why the parity bits sit at 1, 2, 4 and 8
+Each check needs a parity bit that makes its group even. That bit must sit somewhere in the word too, and most places are trouble. Position 5 belongs to checks 4 and 1. A parity bit set there for one check would upset the other.
+Four positions belong to one check only, because their number is a single 1, 2, 4 or 8. So the parity bits go there, and each can be set without touching another group. They are called r1, r2, r4 and r8. Data bits, marked d, fill the rest.
+On paper, write each group as a row. r4 looks after positions 4, 5, 6 and 7, the numbers with a 4 in their sum. And position 7 stands in the rows of r4, r2 and r1.
+[figure] position 11 10 9 8 7 6 5 4 3 2 1 bit d d d r8 d d d r4 d r2 r1 r1 11 9 7 5 3 1 r2 11 10 7 6 3 2 r4 7 6 5 4 r8 11 10 9 8 An 11-bit codeword. Each lower row shows the positions that one parity bit looks after.
+[remember] Parity bits sit at 1, 2, 4, 8, where a bit belongs to one check only. All other positions hold data.
+
+## ham-size | How many parity bits are enough?
+Each check passes or fails, so r checks give 2 to the power r different results, written 2r. They must be able to name every position of the codeword, and one result is kept for "no error". With m data bits the codeword has m + r positions, so:
+2r ≥ m + r + 1
+Take m = 7 and try values of r. With 3 parity bits, 8 ≥ 11 is false. With 4, 16 ≥ 12 is true. So 4 parity bits, and a codeword of 11 bits.
+With 4 data bits, 3 parity bits fit exactly: 8 ≥ 8. This is the well-known Hamming (7, 4) code, 7 bits with 4 of data.
+Every Hamming code has dmin = 3: it corrects one wrong bit.
+[figure] data bits m parity bits r codeword m + r 2r and m + r + 1 1 2 3 4 ≥ 4 2 3 5 8 ≥ 6 3 3 6 8 ≥ 7 4 3 7 8 ≥ 8 5 4 9 16 ≥ 10 6 4 10 16 ≥ 11 7 4 11 16 ≥ 12 10 4 14 16 ≥ 15 The smallest r that satisfies the rule, for a few sizes.
+[remember] Take the smallest r with 2 to the power r at least m + r + 1.
+
+## ham-sender | Hamming code at the sender, worked in full
+Place the data
+The data is 1001101: 7 bits, so 4 parity bits and 11 positions. Keep 8, 4, 2 and 1 free and write the data from left to right into 11, 10, 9, 7, 6, 5 and 3.
+The first group
+r1 looks after the odd positions. The data bits at 3, 5, 7, 9 and 11 are 1, 0, 1, 0, 1. That is three 1s, so r1 = 1 makes the group even.
+The groups of 2 and 4
+Positions 3, 6, 7, 10 and 11 hold four 1s: r2 = 0. Positions 5, 6 and 7 hold two 1s: r4 = 0.
+The last group
+Positions 9, 10 and 11 hold one 1: r8 = 1.
+Read the codeword
+Read from position 11 down to 1.
+codeword = 10011100101
+Each parity bit makes its own group even, and each is computed from data bits only.
+[figure] position 11 10 9 8 7 6 5 4 3 2 1 codeword 1 0 0 1 1 1 0 0 1 0 1 r1 1 0 1 0 1 1 3 ones, so 1 r2 1 0 1 1 1 0 4 ones, so 0 r4 1 1 0 0 2 ones, so 0 r8 1 0 0 1 1 one, so 1 Data 1001101. The parity bit of each group is the shaded cell in its row.
+[remember] Place the data around positions 8, 4, 2, 1, then make every group even.
+
+## ham-receiver | The failed checks spell the position
+10011100101 was sent, and one bit went wrong. The receiver counts each group again, this time with its parity bit included. An even group gives 0, an odd group gives 1. The four results are called P1, P2, P4 and P8.
+Position 7 is 4 + 2 + 1, so its wrong bit made exactly these three groups odd. Write the results with P8 first:
+P8 P4 P2 P1 = 0111 = 7
+This syndrome, read as a binary number, is the position of the wrong bit. Flip bit 7 and the word is repaired. Syndrome 0000 means no error.
+Press any bit and watch the syndrome follow. Two wrong bits mix their alarms and point at a third, innocent one, or at a position that does not exist: this code repairs one error, not two. The drill in Practice has new words for it.
+[figure] position 11 10 9 8 7 6 5 4 3 2 1 received 1 0 0 1 0 1 0 0 1 0 1 P1 1 0 0 0 1 1 3 ones, so 1 P2 1 0 0 1 1 0 3 ones, so 1 P4 0 1 0 0 1 one, so 1 P8 1 0 0 1 2 ones, so 0 P8 P4 P2 P1 = 0111 = 7. Flip bit 7, and the word is repaired. Outlined in red: the bits that changed on the way.
+[remember] Read the failed checks as P8 P4 P2 P1. The number is the position to flip.
+
+## compare | The same damage against four methods
+Protect the same nine data bits, 101101011, in four ways and damage the same data bits each time.
+With two wrong bits next to each other, parity sees an even count and accepts. The rows and columns of two-dimensional parity and the division of the CRC both notice. The Hamming code was built for one wrong bit, and here it cannot repair the word.
+Now choose the pattern 10011, which is the CRC's own divisor. The CRC misses it, and the single parity bit catches it, because three is odd.
+No method catches everything. You choose which errors must not pass, and pay for it in redundant bits.
+[figure] One wrong bit Two neighbours Pattern 10011 data sent 1 0 1 1 0 1 0 1 1 data received 1 0 1 0 1 1 0 1 1 method extra bits what the receiver does even parity 1 accepts wrong data 2D parity, 3 rows of 3 7 detects the error CRC, divisor 10011 4 detects the error Hamming code 4 flips a wrong position Nine data bits, the same bits damaged for every method.
+[remember] Parity costs 1 bit and misses pairs; a CRC costs r bits and stops bursts; a Hamming code repairs one bit.
+
+## practice-s7 | Practice questions
+2 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## finish | 
+
+[figure] 
+[remember] 
+

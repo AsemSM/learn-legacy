@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prototype 1 · Ch4 · How an address goes on the wire</title>
+<script>(function(){var m=/theme=(light|dark)/.exec(location.search);if(m)document.documentElement.setAttribute('data-theme',m[1])})()</script>
+<style>/*FIGCSS*//*SHELLCSS*/</style></head>
+<body><div class="page">
+<p class="meta"><b>Prototype 1, Chapter 4, slide "Flip a bit, watch the wire".</b> Kind: an annotated static figure replaces an interactive. Now: 17 controls (address input, 2 presets, 6 byte buttons, 8 bit buttons), two tables and a 150-word readout; about 65 s before the idea lands. Proposed: no controls, one figure built on the professor's table (Ch4 slide 8, address 47:20:1B:2E:08:EE); about 10 s.</p>
+<div class="cmp">
+<section class="side"><h2>Proposed</h2>
+<div class="slide">
+<h1>How an address goes on the wire</h1>
+<p>The address is sent byte by byte, in the order you write it. Inside each byte the bits go out backwards, the last bit you wrote leaves first.</p>
+<figure class="fig" style="--fig-max:520px">
+<svg viewBox="0 0 440 372" role="img" aria-labelledby="p1t p1d">
+<title id="p1t">Address 47:20:1B:2E:08:EE on the wire</title>
+<desc id="p1d">The six bytes leave in written order. Byte 47, written 01000111, goes on the wire as 11100010: the bits inside the byte are reversed. The first bit out is 1, which marks the address as multicast.</desc>
+<!-- byte order arrow -->
+<text x="40" y="14" class="t-s">bytes leave in the order written</text>
+<path class="lead" d="M40 24H404"/><path d="M398 19.5l7 4.5-7 4.5" fill="none" stroke="var(--fig-ink2)" stroke-width="1"/>
+<!-- the six bytes -->
+<g font-size="19">
+<text x="71" y="56" text-anchor="middle" class="t-big" style="fill:var(--fig-a)">47</text>
+<text x="133" y="56" text-anchor="middle" class="t-big">20</text>
+<text x="195" y="56" text-anchor="middle" class="t-big">1B</text>
+<text x="257" y="56" text-anchor="middle" class="t-big">2E</text>
+<text x="319" y="56" text-anchor="middle" class="t-big">08</text>
+<text x="381" y="56" text-anchor="middle" class="t-big">EE</text>
+</g>
+<path d="M57 64H85" stroke="var(--fig-a)" stroke-width="2.5"/>
+<!-- magnifier from byte 47 -->
+<path d="M57 66L40 92M85 66L400 92" class="hair" stroke-dasharray="3 3"/>
+<text x="40" y="104" class="t-s">byte 1, 47, as you write it</text>
+<g id="written"></g>
+<!-- crossing lines are drawn by the small script below -->
+<g id="cross"></g>
+<rect id="lblbg" x="132" y="180" width="176" height="24" fill="var(--fig-paper)"/><text x="220" y="197" text-anchor="middle" class="note">reversed inside the byte</text>
+<g id="wire"></g>
+<text x="400" y="290" text-anchor="end" class="t-s">on the wire, in time order</text>
+<path class="lead" d="M40 300H404"/><path d="M398 295.5l7 4.5-7 4.5" fill="none" stroke="var(--fig-ink2)" stroke-width="1"/>
+<text x="406" y="318" text-anchor="end" class="t-s">time</text>
+<text x="40" y="290" class="t-s" style="fill:var(--fig-a);font-weight:600">first bit out</text>
+<!-- link to the next slide: the first bit is the multicast bit -->
+<path class="lead" d="M62 318V334H80"/><circle cx="62" cy="318" r="2" fill="var(--fig-ink2)"/>
+<text x="86" y="338" class="note">This first bit is the multicast bit.</text>
+<text x="86" y="358" class="note">It is 1 here, so the address is multicast.</text>
+</svg>
+<figcaption>Byte order stays. Bit order inside every byte flips.<span class="src">Built on Ch4 slide 8, "Transmission of Address Bits", same address and values.</span></figcaption>
+</figure>
+<div class="tbl"><table aria-label="The slide's table, all six bytes">
+<tr><th>Hexadecimal</th><th class="col">47</th><th>20</th><th>1B</th><th>2E</th><th>08</th><th>EE</th></tr>
+<tr><td>Binary</td><td class="col">01000111</td><td>00100000</td><td>00011011</td><td>00101110</td><td>00001000</td><td>11101110</td></tr>
+<tr><td>Transmitted</td><td class="col">11100010</td><td>00000100</td><td>11011000</td><td>01110100</td><td>00010000</td><td>01110111</td></tr>
+</table></div>
+</div></section>
+<section class="side now"><h2>Now</h2><img src="../audit/ch4-248-mac-1180.png" alt="Current slide: Flip a bit, watch the wire, with 17 controls"></section>
+</div></div>
+<script>/*FIGJS*/
+(function(){var svg=document.querySelector('svg'),W=document.getElementById('written'),X=document.getElementById('cross'),R=document.getElementById('wire');
+var bits='01000111',x0=40,w=45;
+for(var i=0;i<8;i++){
+  FIG.el('rect',{x:x0+w*i,y:110,width:w,height:36,class:'cell'},W);
+  FIG.text(W,x0+w*i+w/2,134,bits[i],i===7?'t-b':'','middle').setAttribute('font-size','17');
+  var j=7-i,first=(i===7);
+  FIG.el('path',{d:'M'+(x0+w*i+w/2)+' 150 C '+(x0+w*i+w/2)+' 190, '+(x0+w*j+w/2)+' 194, '+(x0+w*j+w/2)+' 232',
+    fill:'none',stroke:first?'var(--fig-a)':'var(--fig-hair)','stroke-width':first?2.5:1.2},X);
+  FIG.el('rect',{x:x0+w*i,y:236,width:w,height:36,class:'cell',style:i===0?'fill:var(--fig-a-fill);stroke:var(--fig-a);stroke-width:1.5':''},R);
+  FIG.text(R,x0+w*i+w/2,260,bits[7-i],i===0?'t-b':'','middle').setAttribute('font-size','17');
+}
+X.parentNode.insertBefore(X,document.getElementById('lblbg'));
+})();
+</script></body></html>

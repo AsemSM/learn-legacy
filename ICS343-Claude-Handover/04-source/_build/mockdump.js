@@ -1,0 +1,6 @@
+const fs=require('fs'),vm=require('vm');const any=new Proxy(function(){},{get:(t,k)=>k===Symbol.toPrimitive?()=>'':any,apply:()=>any,construct:()=>any});
+const t=x=>String(x==null?'':x).replace(/<sup>/g,'^').replace(/<\/(p|tr|td|th|li)>/g,' | ').replace(/<[^>]*>/g,'').replace(/&nbsp;/g,' ').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').replace(/\s+/g,' ').trim();
+let out='',K={};for(const id of ['mock-final-1','mock-final-2']){const c={QB:[],console,U1:any,K:any,use:()=>any,document:any,window:{}};vm.createContext(c);vm.runInContext(fs.readFileSync(`courses/net343/booklets/${id}/questions.js`,'utf8'),c);out+='\n##### '+id+'\n';
+for(const q of c.QB){K[q.id]=q.a;out+=`\n${q.id}${q.fig||/<svg/.test(q.prompt)?' [figure: '+(q.fig?JSON.stringify(q.fig).slice(0,600):'svg')+']':''}. ${t(q.prompt)}\n`+(q.o||[]).map((o,i)=>`   ${i}) ${t(o)}\n`).join('');
+if(q.kind==='np-grid')out+=[q.a.head||[]].concat(q.a.rows).map(r=>'   '+r.map(c=>c&&typeof c==='object'&&'a' in c?'[ ]':c&&c.parts?c.parts.map(x=>typeof x==='object'?'[ ]':t(x)).join(' '):t(c&&c.head||c)).join(' | ')).join('\n')+'\n'}}
+fs.writeFileSync('_build/mocks-key.json',JSON.stringify(K));fs.writeFileSync('_build/mocks-blind.txt',out);console.log(Object.keys(K).length)

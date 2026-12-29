@@ -1,0 +1,23 @@
+{
+ "id": "ch4",
+ "num": 4,
+ "short": "Open-Closed, Coupling and Cohesion",
+ "title": "Open-Closed, Coupling and Cohesion",
+ "files": [
+  "content.js",
+  "origfigs.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 4: Open-Closed Principle (Lecture 04: bookstore CookbookDiscount, BiographyDiscount, DiscountManager, BookDiscount interface, xDiscount) and coupling and cohesion (Lecture 06: content, common, control, stamp, data coupling and the other four; the seven cohesion types plus coincidental). The student is learning it for the final exam: true/false, multiple choice (name the coupling or cohesion in code) and short written answers (why it violates OCP, redesign, name + line + fix).",
+  "numbers": "This chapter has no calculations. Quote names and definitions exactly as on the slides (DiscountManager, processBookDiscount, getBookDiscount, routineX, Emailer.sendEmail, Database.executeQuery).",
+  "calcTopics": ""
+ }
+}

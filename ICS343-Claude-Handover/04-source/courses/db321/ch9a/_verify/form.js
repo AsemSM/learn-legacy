@@ -1,0 +1,21 @@
+/* Shared by ch9a/_verify/check.js and ch9b/_verify/check.js: compares the computed keys and checks the form of every item. */
+module.exports=function(c){const {src,QB,Q,E,bad,eq}=c;
+Object.keys(E).forEach(id=>{const q=Q[id];if(!q){bad(id,'no such item');return}let g;try{g=E[id]()}catch(e){bad(id,'check failed: '+e.message);return}c.ok();
+ const key=q.kind==='tf'?q.st[0].a:q.kind==='fill'?q.parts.map(p=>'num' in p?p.num:p.a):q.kind==='type'?('num' in q?q.num:q.answers[0]):q.kind==='order'?q.items:q.a;if(!eq(g,key))bad(id,'key '+JSON.stringify(key)+', computed '+JSON.stringify(g))});
+if(src.includes(String.fromCharCode(8212))||src.includes(String.fromCharCode(8211)))bad('file','a long dash');
+const starts={},strip=s=>s.replace(/<[^>]+>/g,''),norm=s=>strip(s).toLowerCase().replace(/[^a-z0-9 ]/g,'').trim(),sent={};
+QB.forEach(q=>{['id','sec','from','kind','form','src','ansFrom','prompt','why','idea','label'].forEach(k=>{if(q[k]==null||q[k]==='')bad(q.id,'no '+k)});
+ if(!q.id.startsWith(q.from==='new'?c.want.X:c.want.B))bad(q.id,'id prefix');if(!(q.sec>=1&&q.sec<=6))bad(q.id,'section');if(!/^[A-Za-z0-9-]+$/.test(q.id))bad(q.id,'id characters');if(/^Converted/.test(q.form)&&!q.orig)bad(q.id,'no orig');if(q.label.length>10)bad(q.id,'label longer than 10');
+ if(q.from==='new'&&(q.o.length!==4||new Set(q.o).size!==4))bad(q.id,'needs four different options');
+ const ms=q.kind==='mcq'?[[q.o.length,q.a,q.miss]]:q.kind==='tf'?q.st.map(s=>[0,0,{0:s.miss}]):q.kind==='fill'?q.parts.filter(p=>p.sel).map(p=>[p.sel.length,p.a,p.miss]):q.kind==='multi'?[[q.o.length,-1,q.miss]]:q.kind==='order'?[[q.items.length,-1,q.miss]]:[];
+ ms.forEach(([n,a,m])=>{for(let i=0;i<n;i++)if(i!==a&&!(m&&m[i]&&m[i].why&&m[i].tag))bad(q.id,'no miss for option '+i);if(n&&m&&m[a])bad(q.id,'miss on the right option');if(!n&&!(m[0]&&m[0].why&&m[0].tag))bad(q.id,'no miss')});
+ [].concat(q.kind==='type'?[q]:[],q.parts||[]).forEach(p=>{if(p.answers||'num' in p){if(!p.hints||!p.hints.length)bad(q.id,'no hints');(p.hints||[]).forEach(h=>{const r=new RegExp(h.match,'i');(p.answers||[String(p.num)]).forEach(a=>{if(r.test(a))bad(q.id,'a hint matches the right answer '+a)})})}});
+ ['why','idea'].forEach(k=>{const s=strip(q[k]).split(' ').slice(0,3).join(' ');(starts[s]=starts[s]||[]).push(q.id);strip(q[k]).split(/[.?!] /).map(norm).filter(x=>x.length>30).forEach(x=>(sent[x]=sent[x]||[]).push(q.id))});
+ [].concat(...['prompt','why','idea','model','note','alt'].map(k=>q[k]||[])).forEach(h=>{const o=(h.match(/<(p|b|i|ul|ol|li|code|pre)\b/g)||[]).length,z=(h.match(/<\/(p|b|i|ul|ol|li|code|pre)>/g)||[]).length;if(o!==z)bad(q.id,'tags do not match')})});
+Object.keys(starts).filter(s=>starts[s].length>2).forEach(s=>console.log('  same opening "'+s+'": '+starts[s].join(' ')));
+Object.keys(sent).filter(s=>sent[s].length>1).forEach(s=>console.log('  same sentence "'+s+'": '+sent[s].join(' ')));
+const X=QB.filter(q=>q.from==='new'),len=s=>strip(s).length,pos={},sec={},bsec={};let lo=0,sh=0,much=[],run=0;
+X.forEach((q,i)=>{const l=q.o.map(len),r=l[q.a],o=l.filter((_,i)=>i!==q.a);if(r>Math.max(...o)){lo++;if(r>1.3*Math.max(...o))much.push(q.id)}if(r<Math.min(...o))sh++;pos['ABCD'[q.a]]=(pos['ABCD'[q.a]]||0)+1;sec[q.sec]=(sec[q.sec]||0)+1;if(i>1&&X[i-1].a===q.a&&X[i-2].a===q.a)run++});
+QB.filter(q=>q.from==='book').forEach(q=>bsec[q.sec]=(bsec[q.sec]||0)+1);
+console.log(`${QB.length} items: ${QB.length-X.length} from the book ${JSON.stringify(bsec)}, ${X.length} new ${JSON.stringify(sec)}.`);
+console.log(`Right option alone longest ${lo}/${X.length} (${Math.round(100*lo/X.length)}%, chance 25%), alone shortest ${sh}, much longer: ${much.join(', ')||'none'}; positions ${JSON.stringify(pos)}, three in a row ${run}.`)};

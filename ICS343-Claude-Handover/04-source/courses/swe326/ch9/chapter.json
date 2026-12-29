@@ -1,0 +1,14 @@
+{
+ "id": "ch9",
+ "num": 9,
+ "short": "Graphs from use cases",
+ "title": "Graphs from use cases: activity graphs and scenarios",
+ "files": ["content.js", "widgets.js", "tutor.js", "questions.js"],
+ "exports": {"notes": "WIDGET_NOTE", "opdoc": "OPDOC", "scope": "SCOPE"},
+ "tutor": {
+  "focus": "Chapter 9: graph coverage for use cases (deck 9, book 7.6): use case diagrams, elaborated use cases (steps, alternatives), drawing the activity graph (action states, sequential branches, guards) for the ATM Withdraw Funds use case, node and edge coverage on it, test case values from node labels and guards, the infeasible 3-PIN path, scenarios and specified path coverage, and graph coverage at each design level. The final asks written problems (write a use case, draw its activity graph, give tests and scenarios) and MCQ.",
+  "numbers": "Counts follow the ATM graph as numbered here: 23 nodes, 28 edges, 4 final nodes, NC 4 tests, EC 9 tests (1 + 3 + 4 + 1 edges into final nodes), 23 complete paths, 19 scenarios. Show the arithmetic.",
+  "calcTopics": ""
+ },
+ "exam": "Final material"
+}

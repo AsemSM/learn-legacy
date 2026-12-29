@@ -1,0 +1,186 @@
+<h1>Module 4: Random access</h1>
+<p class="lede">Many stations share one channel. If two send at once, their signals add up and <b>both frames are destroyed</b>. In random access <b>nobody is in charge</b>: each station decides for itself, so the stations compete. The module is one story in four steps, and each step fixes a weakness of the one before: <b>ALOHA</b> sends blind, <b>CSMA</b> listens first, <b>CSMA/CD</b> keeps listening while it sends, and <b>CSMA/CA</b> avoids the collisions a wireless station cannot hear.</p>
+
+<nav class="toc"><b>Contents</b><ol>
+<li><a href="#mac">Why MAC exists</a></li>
+<li><a href="#families">Three families, four questions</a></li>
+<li><a href="#pure">Pure ALOHA and backoff</a></li>
+<li><a href="#vuln">Vulnerable time: pure vs slotted</a></li>
+<li><a href="#thr">Throughput</a></li>
+<li><a href="#csma">CSMA</a></li>
+<li><a href="#persist">Persistence methods</a></li>
+<li><a href="#cd">CSMA/CD</a></li>
+<li><a href="#minframe">Minimum frame size</a></li>
+<li><a href="#ca">CSMA/CA</a></li>
+<li><a href="#summary">The whole family compared</a></li>
+<li><a href="#mistakes">Common mistakes and errata</a></li>
+<li><a href="#activities">Class activities: final answers</a></li>
+</ol></nav>
+
+<h2 id="mac">1. Why MAC exists</h2>
+<p>The data-link layer has two sublayers. <b>DLC</b> (data link control) does framing, flow control and error control between two nodes. <b>MAC</b> (media access control) decides which station may use the medium at a given moment.</p>
+<p><mark>A point-to-point link needs only DLC. A broadcast (shared) link first uses MAC to decide who sends, then DLC to transfer the data.</mark></p>
+<p>When two stations overlap, the cable carries the <b>sum</b> of their signals, and the receiver can read neither frame. That overlap is a <b>collision</b>. A <b>multiple-access protocol</b> has two goals: prevent collisions, and handle the ones that happen anyway.</p>
+
+<p class="link">Multiple-access protocols differ in who decides which station sends. This module covers only the family in which nobody decides.</p>
+
+<h2 id="families">2. Three families, four questions</h2>
+<div class="tw"><table><tr><th>Family</th><th>Who decides</th><th>Members</th><th>Collisions?</th></tr>
+<tr><td><b>Random access</b> (this module)</td><td>Nobody: stations compete</td><td>ALOHA, CSMA, CSMA/CD, CSMA/CA</td><td>Yes</td></tr>
+<tr><td>Controlled access (Module 5)</td><td>Stations take turns</td><td>Reservation, polling, token passing</td><td>No</td></tr>
+<tr><td>Channelization (Module 5)</td><td>The channel is split</td><td>FDMA, TDMA, CDMA</td><td>No</td></tr></table></div>
+<p>Random access is also called <b>contention</b>: no station is superior and there is no schedule. <mark>Every random-access protocol is one set of answers to four questions: when may a station send, what does it do if the medium is busy, how does it learn whether it succeeded, and what does it do after a collision?</mark></p>
+<p>The line of descent: ALOHA is plain <b>multiple access</b> (MA). CSMA adds <b>carrier sense</b> (CS). CSMA/CD adds <b>collision detection</b> (wired LANs). CSMA/CA adds <b>collision avoidance</b> (wireless LANs).</p>
+
+<p class="link">ALOHA comes first because it gives the simplest possible answers to the four questions.</p>
+
+<h2 id="pure">3. Pure ALOHA and backoff</h2>
+<p>ALOHA (University of Hawaii, 1970) sends <b>whenever a station has a frame</b>, without checking the channel. <mark>Even a 1-bit overlap destroys both frames.</mark> In the professor's figure, four stations send eight frames and only <b>2 of 8 survive</b>.</p>
+<p>The sender cannot see a collision, so it waits for an <b>ACK</b>. If none arrives before the <b>time-out</b>, it assumes a collision. It must not resend at once (the two stations would collide again), so it waits a random <b>backoff time</b> whose range doubles after each failure: <b>binary exponential backoff</b>.</p>
+<div class="f"><div class="eq">T<sub>p</sub> = distance ÷ signal speed<br>time-out = 2 × T<sub>p</sub></div><div class="what">T<sub>p</sub> = maximum propagation time between the two farthest stations. The time-out is a round trip.</div></div>
+<div class="f"><div class="eq">R ∈ {0, 1, …, 2<sup>K</sup> − 1}<br>T<sub>B</sub> = R × T<sub>p</sub></div><div class="what">K = number of failed attempts so far; R = random whole number; T<sub>B</sub> = backoff time. Give up when K reaches K<sub>max</sub> = 15.<span>ALOHA uses T<sub>p</sub> as the unit; CSMA/CD uses T<sub>fr</sub>.</span></div></div>
+<div class="ex"><span class="lbl">Example (professor's numbers)</span>Stations at most 600 km apart, signal speed 3 × 10<sup>8</sup> m/s. T<sub>p</sub> = 600 × 10<sup>3</sup> ÷ (3 × 10<sup>8</sup>) = 2 × 10<sup>−3</sup> s = <b>2 ms</b>. For K = 2, R ∈ {0, 1, 2, 3}, so T<sub>B</sub> ∈ <b>{0, 2, 4, 6} ms</b>.</div>
+
+<p class="link">Backoff says what a station does after a collision. The next question is when a collision can happen at all, and that needs a second time measure, the frame time.</p>
+
+<h2 id="vuln">4. Vulnerable time: pure vs slotted ALOHA</h2>
+<div class="f"><div class="eq">T<sub>fr</sub> = frame bits ÷ data rate</div><div class="what">Frame transmission time: how long it takes to put one frame onto the channel. <b>Always compute it first.</b></div></div>
+<p>The <b>vulnerable time</b> is the window in which another station starting to send would destroy your frame. In pure ALOHA a frame can be hit by one that started up to T<sub>fr</sub> before it (that frame's end hits yours) or during it (your end hits its beginning). So the window is <b>2 × T<sub>fr</sub></b>.</p>
+<p><b>Slotted ALOHA</b> removes the first half. Time is divided into slots of length T<sub>fr</sub>, and a station may send <b>only at the start of a slot</b>. Two stations that pick the same slot still collide, but no frame can be hit halfway through. In the professor's slotted figure <b>4 of 8</b> frames survive (against 2 of 8). After a collision it uses the same backoff as pure ALOHA.</p>
+<div class="f"><div class="eq">pure: 2 × T<sub>fr</sub><br>slotted: T<sub>fr</sub></div><div class="what">Vulnerable times. Slotted halves the <b>pure</b> window; it does not halve T<sub>fr</sub>.</div></div>
+<div class="ex"><span class="lbl">Example (professor's numbers)</span>200-bit frames on a 200-kbps channel: T<sub>fr</sub> = 200 ÷ 200,000 = <b>1 ms</b>. Pure vulnerable time = <b>2 ms</b>: no other station may start in the 1 ms before this frame or during its 1 ms.</div>
+<div class="ex"><span class="lbl">Example: one slot</span>A slot carries a frame only when exactly one station sends. A sends with probability 0.5, B with 0.1. A succeeds 0.5 × 0.9 = 0.45, B succeeds 0.1 × 0.5 = 0.05, so the slot carries a frame <b>0.5</b> of the time.</div>
+<div class="act"><span class="lbl">Class activity D1</span>1000-bit frames at 1 Mbps. T<sub>fr</sub> = 1000 ÷ 1,000,000 = 1 ms. Pure ALOHA: <span class="ans">2 ms</span>. Slotted ALOHA: <span class="ans">1 ms</span> (not 0.5 ms).</div>
+
+<p class="link">The vulnerable time says when a frame is at risk. Throughput says how much of the channel's time ends up carrying frames that survive.</p>
+
+<h2 id="thr">5. Throughput</h2>
+<p><b>G</b> (offered load) = average number of frames the stations <b>try</b> to send per T<sub>fr</sub>, retransmissions included. <b>S</b> (throughput) = average number of frames per T<sub>fr</sub> that <b>get through</b>. S is also the fraction of the channel doing useful work. G can exceed 1; S never can.</p>
+<div class="f"><div class="eq">pure: S = G × e<sup>−2G</sup><br>S<sub>max</sub> = 0.184 at G = ½</div><div class="what">A frame survives only if no other frame starts in its 2T<sub>fr</sub> window; the chance of none is e<sup>−2G</sup>.</div></div>
+<div class="f"><div class="eq">slotted: S = G × e<sup>−G</sup><br>S<sub>max</sub> = 0.368 at G = 1</div><div class="what">The window is only T<sub>fr</sub>, so e<sup>−G</sup>. <mark>Halving the vulnerable time doubles the best throughput: 18.4% becomes 36.8%.</mark></div></div>
+<p>Two rules turn S into frames per second. Keep each to its own question:</p>
+<div class="f"><div class="eq">G = offered frames/s × T<sub>fr</sub><br>survivors = S × offered</div><div class="what">"The stations offer N frames per second; how many survive?" (the professor's tables).</div></div>
+<div class="f"><div class="eq">max frames/s = S<sub>max</sub> × (1 ÷ T<sub>fr</sub>)</div><div class="what">"What is the maximum number of frames per second the channel can deliver?" 1 ÷ T<sub>fr</sub> is the capacity in frames per second.</div></div>
+<div class="ex"><span class="lbl">Example (professor's table: 200-bit frames, 200 kbps, T<sub>fr</sub> = 1 ms)</span>
+<div class="tw"><table><tr><th>Offered frames/s</th><th>G</th><th>Pure S</th><th>Pure survive</th><th>Slotted S</th><th>Slotted survive</th></tr>
+<tr><td>1000</td><td>1</td><td>0.135</td><td>135</td><td><b>0.368</b></td><td><b>368</b></td></tr>
+<tr><td>500</td><td>½</td><td><b>0.184</b></td><td><b>92</b></td><td>0.303</td><td>151</td></tr>
+<tr><td>250</td><td>¼</td><td>0.152</td><td>38</td><td>0.195</td><td>49</td></tr></table></div>
+The slotted 500 row is exactly 151.6; the slide prints 151.</div>
+<div class="act"><span class="lbl">Class activity D2</span>Pure ALOHA at G = ½ (S = 0.184). At G = 1, S = e<sup>−2</sup> = 0.135 (more collisions). At G = ¼, S = 0.25 × e<sup>−½</sup> = 0.152 (idle channel). Answer: <span class="ans">B, the throughput falls in both cases</span>.</div>
+<div class="act"><span class="lbl">Class activity D3</span>10 Mbps, 1000-bit frames. T<sub>fr</sub> = 1000 ÷ 10<sup>7</sup> = 100 µs, capacity 10,000 frames/s. Pure: 0.184 × 10,000 = <span class="ans">1840 frames/s</span>. Slotted: 0.368 × 10,000 = <span class="ans">3680 frames/s</span>.</div>
+<div class="tw"><table><tr><th></th><th>Pure ALOHA</th><th>Slotted ALOHA</th></tr>
+<tr><td>When to send</td><td>Any time</td><td>Start of a slot only</td></tr>
+<tr><td>Vulnerable time</td><td>2 × T<sub>fr</sub></td><td>T<sub>fr</sub></td></tr>
+<tr><td>Throughput</td><td>S = G e<sup>−2G</sup></td><td>S = G e<sup>−G</sup></td></tr>
+<tr><td>Maximum</td><td>18.4% at G = ½</td><td>36.8% at G = 1</td></tr>
+<tr><td>Professor's 8 frames</td><td>2 survive</td><td>4 survive</td></tr></table></div>
+
+<p class="link">Both ALOHA versions send blind, and at best 36.8% of the channel is useful. The obvious fix is to listen first.</p>
+
+<h2 id="csma">6. CSMA (carrier sense multiple access)</h2>
+<p>CSMA <b>senses the medium before sending</b> ("listen before talk"). It reduces collisions but <b>cannot eliminate them</b>, because of <b>propagation delay</b>: a station senses idle until another station's first bit physically arrives.</p>
+<div class="f"><div class="eq">CSMA vulnerable time = T<sub>p</sub></div><div class="what">The time A's first bit needs to cross the whole medium. After it, every station hears A and holds off.<span>The ALOHA windows were frame times; this one is a propagation time, usually much shorter.</span></div></div>
+<div class="ex"><span class="lbl">Example</span>B starts a 10-µs frame at 0; C is T<sub>p</sub> = 5 µs away. If C wants to send before 5 µs, it hears silence and collides. From 5 to 15 µs it hears B and waits. After 15 µs B's last bit has passed and C sends safely.</div>
+<div class="act"><span class="lbl">Class activity D4</span>T<sub>p</sub> = 5 µs, T<sub>fr</sub> = 10 µs. First bit arrives after <span class="ans">5 µs</span>. Last bit arrives <span class="ans">10 µs</span> after the first (at 15). The medium carries the frame for T<sub>fr</sub> + T<sub>p</sub> = <span class="ans">15 µs</span>.</div>
+
+<p class="link">Carrier sense tells a station whether the channel is busy, but not what to do about it. The persistence methods answer that.</p>
+
+<h2 id="persist">7. Persistence methods</h2>
+<div class="tw"><table><tr><th>Method</th><th>Channel busy</th><th>Channel idle</th><th>Collisions</th><th>Efficiency</th></tr>
+<tr><td><b>1-persistent</b></td><td>Keep sensing</td><td>Send at once (probability 1)</td><td>Highest</td><td>High; used by Ethernet</td></tr>
+<tr><td><b>Nonpersistent</b></td><td>Wait a <b>random</b> time, sense again</td><td>Send at once</td><td>Low</td><td>Lower: medium left idle</td></tr>
+<tr><td><b>p-persistent</b></td><td>Keep sensing</td><td>Pick R in [0, 1]. If R ≤ p, send; otherwise wait one slot and sense again</td><td>Reduced</td><td>Good: best of both</td></tr></table></div>
+<p><mark>Only nonpersistent waits a random time when busy. Only p-persistent hesitates when idle.</mark> In p-persistent, if the channel is busy in the next slot, the station backs off as if a collision had occurred. A p-persistent slot is one T<sub>p</sub> (a slotted ALOHA slot is one T<sub>fr</sub>).</p>
+<div class="ex"><span class="lbl">Example</span>p = 0.2 and five stations waiting: on average 5 × 0.2 = <b>1</b> sends in the first idle slot, instead of all five under 1-persistent.</div>
+<p>On the professor's throughput chart (values read off curves, no formula): 1-persistent peaks at about 0.54 near G = 1; 0.5-persistent about 0.70 near G = 1.5; 0.1-persistent about 0.9 near G = 2.5; nonpersistent about 0.9 and 0.01-persistent about 0.99 at heavy load. <b>Cautious methods win under heavy load</b>; pure ALOHA is lowest at every load.</p>
+
+<p class="link">Every CSMA curve still assumes a collided frame is sent to its end. CSMA/CD stops that waste.</p>
+
+<h2 id="cd">8. CSMA/CD (collision detection)</h2>
+<p>A CSMA/CD station <b>keeps monitoring the medium while it sends</b>; transmitting and receiving are simultaneous. <mark>On a collision it stops, sends a jamming signal, backs off, and resends.</mark> It detects by <b>energy level</b>: zero = idle, normal = one frame (busy), double = collision.</p>
+<p><mark>A station detects the collision when the other station's first bit reaches it.</mark></p>
+<div class="ex"><span class="lbl">Example (professor's figure)</span>A and C are T<sub>p</sub> = 15 µs apart. A starts at t<sub>1</sub> = 0, C at t<sub>2</sub> = 10 µs (it still hears idle). C detects at t<sub>3</sub> = t<sub>1</sub> + T<sub>p</sub> = <b>15 µs</b> (sent 5 µs). A detects at t<sub>4</sub> = t<sub>2</sub> + T<sub>p</sub> = <b>25 µs</b> (sent 25 µs). With 60-µs frames and no CD, dead signal lasts until 85 µs; with CD the cable is clear by 40 µs.</div>
+<h3>The CSMA/CD procedure</h3>
+<ol><li>K = 0. Apply the persistence method (Ethernet: 1-persistent).</li>
+<li>Transmit and receive until the frame is done or a collision is detected.</li>
+<li>Done with no collision: <b>success</b> (no ACK, no time-out).</li>
+<li>Collision: send a jamming signal, K = K + 1. If K reaches 15, abort.</li>
+<li>Otherwise choose R from 0 to 2<sup>K</sup> − 1, wait <b>T<sub>B</sub> = R × T<sub>fr</sub></b>, and go back to step 1.</li></ol>
+<p>Throughput: about <b>50%</b> for 1-persistent at G = 1, and up to <b>90%</b> for nonpersistent at G between 3 and 8. <mark>Traditional 10-Mbps Ethernet is 1-persistent CSMA/CD.</mark></p>
+<div class="act"><span class="lbl">Class activity D6</span>A and B are 2000 m apart, 2 × 10<sup>8</sup> m/s, so T<sub>p</sub> = <b>10 µs</b>. At t<sub>1</sub> + 8 µs B senses idle and <span class="ans">may send, but a collision follows</span>. At t<sub>1</sub> + 11 µs B senses busy and <span class="ans">may not send</span>.</div>
+
+<p class="link">Detection has a catch: a station hears a collision only while it is still sending. So the frame must be long enough.</p>
+
+<h2 id="minframe">9. Minimum frame size</h2>
+<p>In the worst case B, at the far end, starts just before A's first bit arrives (almost T<sub>p</sub>), and B's signal needs another T<sub>p</sub> to get back. A must still be sending then.</p>
+<div class="f"><div class="eq">T<sub>fr</sub> ≥ 2 × T<sub>p</sub><br>F<sub>min</sub> = 2 × T<sub>p</sub> × rate</div><div class="what">The frame must last one full round trip. F<sub>min</sub> = minimum frame in bits.<span>Use for "can every collision be detected?" and "minimum frame size".</span></div></div>
+<div class="ex"><span class="lbl">Example: Ethernet's 64 bytes</span>10 Mbps, maximum T<sub>p</sub> = 25.6 µs. T<sub>fr</sub> = 2 × 25.6 = 51.2 µs. 10<sup>7</sup> × 51.2 × 10<sup>−6</sup> = <b>512 bits = 64 bytes</b>.</div>
+<p>The "snake" picture puts the same idea in bits: each meter of cable holds R ÷ V bits.</p>
+<div class="f"><div class="eq">n<sub>b/m</sub> = R ÷ V<br>L<sub>b</sub> = L<sub>m</sub> × R ÷ V<br>a = T<sub>p</sub> ÷ T<sub>fr</sub> = L<sub>b</sub> ÷ F<sub>b</sub></div><div class="what">R = rate, V = propagation speed, L<sub>m</sub> = cable length in meters, L<sub>b</sub> = bits the cable holds, F<sub>b</sub> = frame bits, a = frames in the medium.</div></div>
+<div class="ex"><span class="lbl">Example</span>100 Mbps, V = 2 × 10<sup>8</sup> m/s: 0.5 bit per meter. A 200 m cable holds <b>100 bits</b> (T<sub>p</sub> = 1 µs).</div>
+<div class="act"><span class="lbl">Class activity D5</span>
+<ol type="a"><li>T<sub>p</sub> = 3 µs, T<sub>fr</sub> = 5 µs. Need T<sub>fr</sub> ≥ 6 µs, so <span class="ans">no</span>: a collision near the far end is missed.</li>
+<li>512 bits at 10 Mbps = 51.2 µs. Same network, same time: 100 Mbps <span class="ans">5120 bits</span>, 1 Gbps <span class="ans">51,200 bits</span>, 10 Gbps <span class="ans">512,000 bits</span>.</li></ol></div>
+<div class="act"><span class="lbl">Class activity D7</span>T<sub>fr</sub> = 40 µs, T<sub>p</sub> = 25 µs; A starts at 0, B at 23 µs.
+<ol type="a"><li>Collide? <span class="ans">Yes</span>: A's first bit reaches B only at 25 µs.</li>
+<li>A detects? <span class="ans">No</span>: B's first bit reaches A at 48 µs, but A finished at 40.</li>
+<li>B detects? <span class="ans">Yes</span>, at 25 µs, while still sending (until 63).</li></ol>
+Root cause: T<sub>fr</sub> = 40 &lt; 2 × T<sub>p</sub> = 50.</div>
+
+<p class="link">Detection works on a cable. On a wireless link a station's own signal drowns any distant one, so it cannot hear a collision and must avoid it instead.</p>
+
+<h2 id="ca">10. CSMA/CA (collision avoidance)</h2>
+<p>Used in <b>wireless LANs</b>. Three tools: the <b>IFS</b> (interframe space, a short wait even after the channel is free), the <b>contention window</b> (a random number of slots, R from 0 to 2<sup>K</sup> − 1), and the <b>RTS/CTS</b> handshake (request to send, clear to send) that reserves the channel. <mark>Since no collision can be heard, the ACK is the only proof that a frame arrived.</mark></p>
+<ol><li>K = 0. Sense until the channel is free.</li>
+<li>Wait an IFS, then a random number of contention-window slots.</li>
+<li>Send RTS and start a timer. No CTS in time: K = K + 1, back off, start over (abort at K = 15).</li>
+<li>CTS received: wait an IFS, send the frame, start a timer.</li>
+<li>ACK before the time-out: success. Otherwise K = K + 1 and retry.</li></ol>
+
+<p class="link">Each protocol answered the same four questions. Side by side, the improvements are easy to see.</p>
+
+<h2 id="summary">11. The whole family compared</h2>
+<div class="tw"><table><tr><th></th><th>Pure ALOHA</th><th>Slotted ALOHA</th><th>CSMA</th><th>CSMA/CD</th><th>CSMA/CA</th></tr>
+<tr><td>When send?</td><td>Any time</td><td>Start of a slot</td><td>When sensed idle</td><td>When sensed idle (Ethernet: 1-persistent)</td><td>Idle, then IFS and contention window</td></tr>
+<tr><td>If busy?</td><td>Does not check</td><td>Does not check</td><td>Persistence method</td><td>Persistence method</td><td>Keep sensing</td></tr>
+<tr><td>Learns result</td><td>ACK before time-out 2T<sub>p</sub></td><td>ACK before time-out</td><td>Not defined</td><td>Listens while sending</td><td>ACK (and CTS)</td></tr>
+<tr><td>After collision</td><td>Backoff R × T<sub>p</sub></td><td>Backoff</td><td>Not defined</td><td>Jam, backoff R × T<sub>fr</sub></td><td>Backoff, retry</td></tr>
+<tr><td>Vulnerable time</td><td>2 × T<sub>fr</sub></td><td>T<sub>fr</sub></td><td>T<sub>p</sub></td><td>T<sub>p</sub>; needs T<sub>fr</sub> ≥ 2T<sub>p</sub></td><td></td></tr>
+<tr><td>Best throughput</td><td>18.4% at G = ½</td><td>36.8% at G = 1</td><td>Depends on persistence; about 0.9 for cautious methods at heavy load</td><td>About 50% (1-persistent, G = 1); up to 90% (nonpersistent, G = 3 to 8)</td><td></td></tr>
+<tr><td>Medium</td><td>Radio</td><td>Radio</td><td>Any</td><td>Wired</td><td>Wireless</td></tr></table></div>
+<div class="tw"><table><tr><th></th><th>CSMA/CD</th><th>CSMA/CA</th></tr>
+<tr><td>Idea</td><td>Detect a collision and stop</td><td>Avoid a collision before it happens</td></tr>
+<tr><td>How it knows</td><td>Energy level while sending (double = collision)</td><td>ACK after the frame</td></tr>
+<tr><td>Extra tools</td><td>Jamming signal, minimum frame</td><td>IFS, contention window, RTS/CTS</td></tr>
+<tr><td>Used in</td><td>Wired LANs (classic Ethernet)</td><td>Wireless LANs</td></tr></table></div>
+<p class="link">All of these let stations compete. Module 5 asks what happens if stations take turns instead, or split the channel so that they never meet.</p>
+
+<h2 id="mistakes">12. Common mistakes and errata</h2>
+<div class="warn"><span class="lbl">Watch out</span><ul>
+<li>Skipping T<sub>fr</sub>. Every ALOHA answer starts with T<sub>fr</sub> = bits ÷ rate, rate in bits per second.</li>
+<li>Halving twice: slotted vulnerable time is T<sub>fr</sub>, not T<sub>fr</sub> ÷ 2.</li>
+<li>Confusing G and S: slotted ALOHA peaks <b>at</b> G = 1 <b>with</b> S = 0.368.</li>
+<li>Thinking more load means more throughput. Away from the peak, S falls in both directions.</li>
+<li>Using S × offered for a "maximum" question. The maximum is S<sub>max</sub> × capacity.</li>
+<li>R range: 0 to 2<sup>K</sup> − 1, not 0 to 2<sup>K</sup>. K = 2 gives {0, 1, 2, 3}.</li>
+<li>Backoff unit: T<sub>p</sub> in ALOHA, T<sub>fr</sub> in CSMA/CD.</li>
+<li>Minimum frame with T<sub>p</sub> instead of 2T<sub>p</sub> (100 Mbps, T<sub>p</sub> = 5 µs: 1000 bits, not 500), or giving bytes when bits are asked.</li>
+<li>Thinking faster networks allow shorter frames. Same size network: more bits needed.</li>
+<li>Assuming both stations always detect. Each detects only if it is still sending when the other's first bit arrives.</li>
+<li>Mixing up "slot": T<sub>fr</sub> in slotted ALOHA, T<sub>p</sub> in p-persistent, a standard-set time in CSMA/CA.</li></ul></div>
+<div class="err"><span class="lbl">Errata</span><ul>
+<li><b>Slide 31 (p-persistent, channel busy):</b> the table says "wait for the next slot". The flow diagram (slide 30) and the textbook keep sensing while busy; the one-slot wait comes only after an idle slot the station did not take (R &gt; p). Write the flow-diagram version.</li>
+<li><b>Slide 45 (D7 answer):</b> it says "the rule of M4-27 is broken". The rule T<sub>fr</sub> ≥ 2 × T<sub>p</sub> is on slide 36.</li>
+<li>Slotted ALOHA at 500 frames/s: the slide prints 151 survivors; the exact value is 151.6.</li></ul></div>
+
+<h2 id="activities">13. Class activities: final answers</h2>
+<div class="tw"><table><tr><th>Activity</th><th>Final answer</th></tr>
+<tr><td>Backoff example</td><td>T<sub>p</sub> = 2 ms; T<sub>B</sub> ∈ {0, 2, 4, 6} ms</td></tr>
+<tr><td>D1 (vulnerable time)</td><td>Pure 2 ms, slotted 1 ms</td></tr>
+<tr><td>D2 (change G)</td><td>B: falls in both cases (0.135 and 0.152)</td></tr>
+<tr><td>D3 (max frames/s)</td><td>Pure 1840, slotted 3680</td></tr>
+<tr><td>D4 (follow a frame)</td><td>5 µs, 10 µs, 15 µs</td></tr>
+<tr><td>D5 (detect?)</td><td>a. No (needs 6 µs). b. 5120, 51,200, 512,000 bits</td></tr>
+<tr><td>D6 (may B send?)</td><td>At 8 µs yes, then collision; at 11 µs no</td></tr>
+<tr><td>D7 (who detects)</td><td>Collide yes; A no; B yes</td></tr></table></div>

@@ -1,0 +1,6 @@
+{
+ "id": "db-store",
+ "title": "Blocks, table structures, indexes and query cost",
+ "files": ["engine.js", "css.js", "core.js", "fig-storage.js", "fig-index.js", "fig-cost.js", "main.js"],
+ "registers": {"kinds": []}
+}

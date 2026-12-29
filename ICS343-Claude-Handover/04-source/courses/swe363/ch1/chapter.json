@@ -1,0 +1,13 @@
+{
+ "id": "ch1",
+ "num": 1,
+ "short": "The web in 10 minutes",
+ "title": "The web in 10 minutes",
+ "files": ["content.js", "widgets.js", "tutor.js", "questions.js"],
+ "exports": {"notes": "WIDGET_NOTE", "opdoc": "OPDOC", "scope": "SCOPE"},
+ "tutor": {
+  "focus": "Chapter 1: the web in 10 minutes, a fast read of how the web works: internet vs web, web history and standards (W3C, WHATWG), HTML/CSS/JavaScript roles, IP addresses, DNS, domain levels, URL parts, the HTTP request and response, request methods, status codes, caching with ETags, and HTTPS. The student has about ten minutes and wants exact facts for multiple-choice questions; answer briefly.",
+  "numbers": "This chapter has no calculations. Quote bit sizes, status codes and header names exactly as the slides give them.",
+  "calcTopics": ""
+ }
+}

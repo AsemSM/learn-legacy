@@ -1,0 +1,210 @@
+{
+ "chapter": "ch9b",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 321 · Chapter 9B|The power is back. What is true now?|",
+   "s": 0,
+   "t": "ICS 321 · Chapter 9B",
+   "h": "The power is back. What is true now?",
+   "q": ""
+  },
+  {
+   "id": "failures",
+   "fp": "1|Three kinds of failure|What exactly was lost?|",
+   "s": 1,
+   "t": "Three kinds of failure",
+   "h": "What exactly was lost?",
+   "q": ""
+  },
+  {
+   "id": "log",
+   "fp": "2|The recovery log|A diary of every change|",
+   "s": 2,
+   "t": "The recovery log",
+   "h": "A diary of every change",
+   "q": ""
+  },
+  {
+   "id": "rollback",
+   "fp": "2|The recovery log|A rollback reads the diary backwards|",
+   "s": 2,
+   "t": "The recovery log",
+   "h": "A rollback reads the diary backwards",
+   "q": ""
+  },
+  {
+   "id": "checkpoint",
+   "fp": "2|The recovery log|A point from which the past no longer matters|",
+   "s": 2,
+   "t": "The recovery log",
+   "h": "A point from which the past no longer matters",
+   "q": ""
+  },
+  {
+   "id": "redo",
+   "fp": "3|Redo and undo|First repeat everything, then remove what never finished|",
+   "s": 3,
+   "t": "Redo and undo",
+   "h": "First repeat everything, then remove what never finished",
+   "q": ""
+  },
+  {
+   "id": "read-log",
+   "fp": "3|Redo and undo|Read a log like the recovery system|",
+   "s": 3,
+   "t": "Redo and undo",
+   "h": "Read a log like the recovery system",
+   "q": ""
+  },
+  {
+   "id": "backups",
+   "fp": "4|Backups|When the disk itself is gone|",
+   "s": 4,
+   "t": "Backups",
+   "h": "When the disk itself is gone",
+   "q": ""
+  },
+  {
+   "id": "set-level",
+   "fp": "5|Transactions in SQL|For whom does the isolation level count?|",
+   "s": 5,
+   "t": "Transactions in SQL",
+   "h": "For whom does the isolation level count?",
+   "q": ""
+  },
+  {
+   "id": "boundaries",
+   "fp": "5|Transactions in SQL|Where does a transaction begin?|",
+   "s": 5,
+   "t": "Transactions in SQL",
+   "h": "Where does a transaction begin?",
+   "q": ""
+  },
+  {
+   "id": "chain",
+   "fp": "5|Transactions in SQL|Two extra words, and statements that commit by themselves|",
+   "s": 5,
+   "t": "Transactions in SQL",
+   "h": "Two extra words, and statements that commit by themselves",
+   "q": ""
+  },
+  {
+   "id": "savepoint",
+   "fp": "6|Savepoints and checkpoints|Go back a part of the way|",
+   "s": 6,
+   "t": "Savepoints and checkpoints",
+   "h": "Go back a part of the way",
+   "q": ""
+  },
+  {
+   "id": "flush",
+   "fp": "6|Savepoints and checkpoints|A checkpoint in SQL, and what MySQL does instead|",
+   "s": 6,
+   "t": "Savepoints and checkpoints",
+   "h": "A checkpoint in SQL, and what MySQL does instead",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "6|Finish||",
+   "s": 6,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-23"
+  },
+  {
+   "id": "memory-disk",
+   "fp": "1|Three kinds of failure|Two mistakes on one disk|",
+   "s": 1,
+   "t": "Three kinds of failure",
+   "h": "Two mistakes on one disk",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "undo",
+   "fp": "3|Redo and undo|Then remove what was never finished|",
+   "s": 3,
+   "t": "Redo and undo",
+   "h": "Then remove what was never finished",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "lab",
+   "fp": "6|Savepoints and checkpoints|Victor disappears and comes back|",
+   "s": 6,
+   "t": "Savepoints and checkpoints",
+   "h": "Victor disappears and comes back",
+   "q": "",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "q-failure",
+   "fp": "1|Check · Three kinds of failure|Which failure is it?|The operating system of the database server crashes and is restarted a minute later. The disks are undamaged. Three transactions were running. Which failure is this?",
+   "s": 1,
+   "t": "Check · Three kinds of failure",
+   "h": "Which failure is it?",
+   "q": "The operating system of the database server crashes and is restarted a minute later. The disks are undamaged. Three transactions were running. Which failure is this?",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "q-log",
+   "fp": "2|Check · The recovery log|Which line is missing?|T1 changes A from 10 to 20 and B from 5 to 6, and is then rolled back. The last three lines of the log are missing in the figure. What are they, in order?",
+   "s": 2,
+   "t": "Check · The recovery log",
+   "h": "Which line is missing?",
+   "q": "T1 changes A from 10 to 20 and B from 5 to 6, and is then rolled back. The last three lines of the log are missing in the figure. What are they, in order?",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "q-undo",
+   "fp": "3|Check · Redo and undo|Who is undone?|The system fails after the last line of this log. Which transactions are rolled back in the undo phase?",
+   "s": 3,
+   "t": "Check · Redo and undo",
+   "h": "Who is undone?",
+   "q": "The system fails after the last line of this log. Which transactions are rolled back in the undo phase?",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "q-backup",
+   "fp": "4|Check · Backups|Last night’s copy|A company makes a cold backup every night at 2:00. At 15:00 the disk of the database is destroyed. The recovery log is on another disk and is intact. What happens to the transactions committed between 2:00 and 15:00?",
+   "s": 4,
+   "t": "Check · Backups",
+   "h": "Last night’s copy",
+   "q": "A company makes a cold backup every night at 2:00. At 15:00 the disk of the database is destroyed. The recovery log is on another disk and is intact. What happens to the transactions committed between 2:00 and 15:00?",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "q-sql",
+   "fp": "5|Check · Transactions in SQL|What survives the rollback?|autocommit is ON. Which changes remain in the database after these lines?",
+   "s": 5,
+   "t": "Check · Transactions in SQL",
+   "h": "What survives the rollback?",
+   "q": "autocommit is ON. Which changes remain in the database after these lines?",
+   "retired": "2026-12-24"
+  },
+  {
+   "id": "q-save",
+   "fp": "6|Check · Savepoints and checkpoints|How many rows?|Item has 2 rows at the beginning. How many rows does it have after these lines?",
+   "s": 6,
+   "t": "Check · Savepoints and checkpoints",
+   "h": "How many rows?",
+   "q": "Item has 2 rows at the beginning. How many rows does it have after these lines?",
+   "retired": "2026-12-24"
+  }
+ ]
+}

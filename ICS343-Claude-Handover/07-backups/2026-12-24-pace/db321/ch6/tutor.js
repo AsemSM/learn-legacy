@@ -1,0 +1,38 @@
+/* ICS 321 Chapter 6: tutor data */
+var WIDGET_NOTE={
+"ch6_chain": "Building, Room (key BuildingCode, RoomNumber) and Bed (key BuildingCode, RoomNumber, BedNumber); one two-column foreign key from Bed to Room, cascade runs down the chain.",
+"ch6_readback": "Four tables Trip, Guide, Bus and TripGuide: BusNumber R in Trip is many-one, TripGuide with two foreign keys as its key is many-many.",
+"ch6_start": "Flight arrives at Airport, with its tables beside it; pressing a mark changes the tables.",
+"ch6_attrs": "Entity Passenger with R, U and a composite U, above three example rows.",
+"ch6_marks": "Aircraft AssignedTo Flight: beside Aircraft circle and bar (a flight has none or one), beside Flight circle and crow's foot (an aircraft has none or many).",
+"ch6_qmarks": "Passenger Provides PassengerContact: two bars beside Passenger, circle and bar beside PassengerContact.",
+"ch6_words": "Table diagram and rows of Flight and Airport; ArrivalAirportCode points to Airport.",
+"ch6_stable": "PartCode RED-12 becomes BLU-12 and every order line that stores it must change too.",
+"ch6_part": "PartNumber is chosen as the key of Part; PartCode alone repeats. Below it, table Passenger with the artificial key PassengerKey, and the bracket with U stays.",
+"ch6_artificial": "Entity Passenger, then its table with the artificial key PassengerKey.",
+"ch6_qkey": "Entity Room: RoomCode R U, WingName R, PhoneNumber U, BedQuantity.",
+"ch6_weak": "Project and Task; pressing the crow’s foot beside Task gives at most one task and the key becomes ProjectCode alone. Below, columns of Task can be covered.",
+"ch6_weakone": "The same with at most one task: the key is ProjectCode alone.",
+"ch6_cascade": "Four changes on Project and Task: rename and delete a project cascade, adding or moving a task to missing P5 is refused.",
+"ch6_booking": "Flight and Passenger identify Booking; key (FlightCode, PassengerKey, BookingNumber); a key tester on four bookings.",
+"ch6_subtype": "RewardsPassenger inside Passenger; both tables have the key PassengerKey, cascade and restrict.",
+"ch6_qweak": "Hall identifies Seat, many seats.",
+"ch6_manyone": "Flight ArrivesAt Airport; rows compare the foreign key in Flight (works) and in Airport (three values in one cell).",
+"ch6_fkreq": "Pressing the minimum beside Airport changes R and NOT NULL; the minimum beside Flight changes nothing.",
+"ch6_qm1": "Employee (many, required) IsAssignedTo Department (one, optional).",
+"ch6_oneone": "Airport LocatedAt Address: AirportAddressID R U in Airport; the other placement leaves four of six cells NULL.",
+"ch6_manymany": "AirlineFlight between Airline and Flight, with AirlineFlightNumber as a plain column outside the key.",
+"ch6_pairfacts": "AirlineFlightNumber is a plain column of AirlineFlight, outside the key.",
+"ch6_same": "Doctor WorksIn Clinic: all four marks can be pressed, tables and SQL follow.",
+"ch6_qrel": "Student Uses Locker, one-one, foreign key in Student, required and unique.",
+"ch6_plural": "FlightMealType for the plural attribute MealType, and the shortcut Meal1Type to Meal3Type.",
+"ch6_pluralmax": "Meals in a table of their own, or in Meal1Type to Meal3Type.",
+"ch6_types": "Glossary: Code is CHAR(3), Name is VARCHAR(30), and CREATE TABLE Airport.",
+"ch6_create": "Table Passenger and its CREATE TABLE with UNIQUE (IDNumber, IDType).",
+"ch6_fksql": "customer.phone_id points to phone: unique, optional, ON DELETE SET NULL ON UPDATE CASCADE.",
+"ch6_person": "customer and staff before, then person, customer and staff sharing person_id.",
+"ch6_steps": "Steps 5A to 7D of logical design, and step 8, the third normal form review.",
+"ch6_qsql": "Table Loan and SQL whose CopyBarcode line says UNIQUE instead of NOT NULL."
+};
+var OPDOC={};
+var SCOPE="Chapter 6: reading R, U, P and the marks on relationships; choosing primary keys and artificial keys; strong, weak and subtype tables; cascade, restrict and set null; many-one, one-one and many-many relationships; plural attributes; attribute types; CREATE TABLE constraints; the steps of logical design";

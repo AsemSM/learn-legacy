@@ -1,0 +1,113 @@
+Q1. Room has the columns BuildingCode and DoorNumber, and a bracket around both is marked U. The rows (B1, 101), (B1, 102) and (B2, 101) are stored. Then the designer removes the bracket and marks each of the two columns with its own U. Which of the three rows can stand in the new table together?
+   A) At most two, (B1, 101) and (B1, 102)
+   B) All three, because no two of the rows are equal
+   C) At most one, because the three rows share their values
+   D) At most two, (B1, 102) and (B2, 101)
+
+Q2. In the entity Employee the attribute BadgeNumber has the mark U and no other mark. Three facts are reported. First, two employees have no badge. Second, two employees share one badge. Third, one employee has two badges. Which of these facts does the drawing allow?
+   A) Only the first
+   B) None of them
+   C) The first and the third
+   D) The second and the third
+
+Q3. Every car of a dealer has a PlateNumber, which changes when the car is sold. It has a ChassisNumber of 17 characters, which never changes and contains the maker, the country and the year. RegistrationNumber is a small number without meaning, but cars that are still on a ship have none. No two cars share any of these values. What should be the primary key?
+   A) ChassisNumber, because it is unique, required and never changes
+   B) RegistrationNumber, because it is unique, simple and without meaning
+   C) PlateNumber, because it is unique and every car has one
+   D) A new artificial key, because each of the three has a weakness
+
+Q4. One designer uses PhoneNumber as the primary key of Client, since every client has one and no two share it. Another uses a code such as RUH-2019-07 for each project, made of the city, the year and a number. The code is short, and the company never changes it. Which property of a good key does each of them lack?
+   A) The phone number is not required, and the code is not stable.
+   B) The phone number is not unique, and the code is not simple.
+   C) The phone number is not stable, and the code is not meaningless.
+   D) Only the phone number lacks one, because the code never changes.
+
+Q5. Two lines join Student and Course, and both have a crow's foot at each end. One says that students attend courses, the other that students tutor in courses. Then the school decides that a student may tutor in at most one course. What do the tables look like now, by the rules of the chapter?
+   A) One of the two extra tables is left, and Course gets an optional foreign key.
+   B) One of the two extra tables is left, and Student gets an optional foreign key.
+   C) Both extra tables are left, because a course can still have several tutors.
+   D) Neither extra table is left, and Student gets two foreign keys.
+
+Q6. A pupil may give two contact numbers. Design 1 has the columns Contact1Number and Contact2Number in Pupil. Design 2 has a table PupilContactNumber with one row for each number. A new rule says that no two pupils may give the same number. In which design can the mark U guard this rule?
+   A) Only in design 2, because in design 1 a number can stand once in each of the two columns
+   B) In both, if U is written after each column with a contact number
+   C) Only in design 1, because in design 2 the number is already a part of the primary key
+   D) In neither, because the values of a plural attribute may always repeat
+
+Q7. Parcel has the columns ParcelID, CityName, CourierID and CourierPhone. Each courier has one phone. Courier C4 carries parcels 1 and 2, C7 carries parcel 3, and C9 carries parcel 4. After which change is the phone of a courier no longer known, although the table does not contradict itself?
+   A) Parcel 1 is deleted.
+   B) In the row of parcel 1 the phone is changed.
+   C) Parcel 4 is deleted.
+   D) Parcel 4 is sent to another city.
+
+Q8. Branch has the only key BranchCode and the columns CityName and TaxOffice. In all rows of today, equal cities have equal tax offices. The company says that this is an accident. A year later it makes it a rule that every city has one tax office. Many branches lie in the same city. What is the highest normal form before and after the new rule?
+   A) Second before, and second after
+   B) Boyce-Codd before, and Boyce-Codd after
+   C) Third before, and second after
+   D) Boyce-Codd before, and second after
+
+Q9. Booking(● PassengerNumber, ● FlightCode, FareClass) and Passenger(● PassengerNumber, PassengerName) are merged into one wide table with the key of Booking. A bullet marks a primary key column. What is true of the wide table?
+   A) Bookings can be listed with names without a join, and a passenger with several bookings cannot be stored.
+   B) Bookings can be listed with names without a join, and a passenger without a booking cannot be stored.
+   C) Bookings can be listed with names without a join, and a new name still has to be written in only one row.
+   D) Bookings can be listed with names only by a join, and a passenger without a booking can be stored.
+
+Q10. In Book the long column Description is moved to a separate area, and each row keeps a link to it. Before, only one row fitted in a block, and now many do. The block of a wanted row is always known. How does the number of blocks change for three queries: the average price of all books, the title of one book, and the title and description of one book?
+   A) Fewer for the average, fewer for the title, more with the description
+   B) The same for the average, fewer for the title, more with the description
+   C) Fewer for the average, the same for the title, more with the description
+   D) Fewer for the average, the same for the title, the same with the description
+
+Q11. Person is sorted on the pair (CityName, LastName). Query A asks for the people of Taif in the order of LastName. Query B asks for everybody with the last name Zaki. Query C asks for all people in the order of LastName. For which queries do the wanted rows already stand together in the needed order?
+   A) For A and B
+   B) Only for A
+   C) For A and C
+   D) For all three
+
+Q12. An index on a unique column could be built as a B+tree or as a B-tree. A team chooses the B-tree. What gets better by this choice?
+   A) The space of the index, and a list of all values in order
+   B) A search for a value in the bottom level, and the work of an insert
+   C) The space of the index, and a search for a value in the top block
+   D) A list of all values in order, and the work of an insert
+
+Q13. In the slow query log every query with a condition on PostalCode shows PostalIndex under possible_keys and NULL under key. The table gets many inserts. The administrator wants to drop the index. What follows from EXPLAIN so far?
+   A) It can be dropped safely, because it was considered each time and never used.
+   B) It is not certain yet that nobody needs it, because fast queries may have it under key.
+   C) It must stay, because possible_keys shows that these queries need it.
+   D) It can be dropped, and the slow queries will then be faster, because less is read.
+
+Q14. After the indexes have been tuned, four queries are still slow. For which one is it the best next step to divide the table into partitions by ranges of ReadingDate?
+   A) One station of a table with 900 million rows, with a condition on StationCode
+   B) One month of a table with 900 rows, with a condition on ReadingDate
+   C) The averages of all 900 million rows, one for each ReadingDate
+   D) One month of a table with 900 million rows, with a condition on ReadingDate
+
+Q15. T1 moves 100 from account A to account B and commits. Then T2 begins to move 50 from B to A. It has taken 50 from B when the power fails. Afterwards somebody notices that the transfer of T1 went to the wrong account. What happens to the two transactions?
+   A) T2 is rolled back, and then T1 can be rolled back as well.
+   B) Both are rolled back, because T2 used the money of T1.
+   C) T2 is completed, and the mistake of T1 needs a new transaction.
+   D) T2 is rolled back, and the mistake of T1 needs a new transaction.
+
+Q16. A transaction at the level REPEATABLE READ adds up the salaries of department 10 and later does it again. What can another transaction do in between so that the second sum is different?
+   A) Raise the salary of an employee of department 10 and commit
+   B) Insert an employee into department 10 and not commit yet
+   C) Raise the salary of an employee of department 20 and commit
+   D) Move an employee from department 20 to department 10 and commit
+
+Q17. T1 changes X and is then rolled back. Later the system fails. Before recovery begins, the disk still holds the value that T1 had written. How is this possible?
+   A) A rollback puts back only the values of transactions that have committed.
+   B) The changed block was saved before the rollback, and the old value was put back only in memory.
+   C) Blocks are saved only at a commit, so T1 must have committed before its rollback.
+   D) The rollback was not in the log, because a log holds only the changes of committed transactions.
+
+Q18. Three companies lose the disk with their database. The first has a storage system with two copies, the second a cold backup, and the third a hot backup. All three were busy with transactions at that moment, and the recovery logs are safe on other media. Where must log records be processed before the work can go on?
+   A) Only with the cold backup, because the second database of a hot backup is complete
+   B) Only with the hot backup, because a cold backup is a copy of the whole database
+   C) With the cold and with the hot backup
+   D) With all three, because each of them lost a disk
+
+Q19. A transaction changes row 1, sets savepoint S and changes row 2. Then the database takes a checkpoint. After that the transaction runs ROLLBACK TO S, changes row 3 and commits. The power fails immediately after the commit. Which of its changes are there after recovery?
+   A) Rows 1 and 3
+   B) Rows 1, 2 and 3
+   C) Row 1 only
+   D) None of them

@@ -1,0 +1,3 @@
+- The public build strips every key named src from chapter and system code, so never call an option or a field "src" (it arrives empty).
+- A quick check's after-hook does not run: put the picture in the question as a string (net-route's html(), or an inline SVG).
+- Wide tables read better under their graph than beside it: side by side, the graph's labels fall to 10 px in the figure column at 1600 px.

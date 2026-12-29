@@ -1,0 +1,409 @@
+{
+ "chapter": "ch5",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 363 · Chapter 5|React: live data on a screen that keeps up|",
+   "s": 0,
+   "t": "SWE 363 · Chapter 5",
+   "h": "React: live data on a screen that keeps up",
+   "q": ""
+  },
+  {
+   "id": "opener",
+   "fp": "0|The problem|Where did 82 come from?|",
+   "s": 0,
+   "t": "The problem",
+   "h": "Where did 82 come from?",
+   "q": ""
+  },
+  {
+   "id": "journey",
+   "fp": "0|The plan|The route of a number|",
+   "s": 0,
+   "t": "The plan",
+   "h": "The route of a number",
+   "q": ""
+  },
+  {
+   "id": "third-party",
+   "fp": "1|Data from another server|Someone else's data|",
+   "s": 1,
+   "t": "Data from another server",
+   "h": "Someone else's data",
+   "q": ""
+  },
+  {
+   "id": "api-key",
+   "fp": "1|Data from another server|The API key|",
+   "s": 1,
+   "t": "Data from another server",
+   "h": "The API key",
+   "q": ""
+  },
+  {
+   "id": "rest-call",
+   "fp": "1|Data from another server|One request, one JSON reply|",
+   "s": 1,
+   "t": "Data from another server",
+   "h": "One request, one JSON reply",
+   "q": ""
+  },
+  {
+   "id": "check-api",
+   "fp": "1|Check · Web APIs|True about API keys|A page calls a weather API from the browser with its key in the query string. Which statement is true?",
+   "s": 1,
+   "t": "Check · Web APIs",
+   "h": "True about API keys",
+   "q": "A page calls a weather API from the browser with its key in the query string. Which statement is true?"
+  },
+  {
+   "id": "json-values",
+   "fp": "1|Data from another server|JSON's six kinds of value|",
+   "s": 1,
+   "t": "Data from another server",
+   "h": "JSON's six kinds of value",
+   "q": ""
+  },
+  {
+   "id": "json-strict",
+   "fp": "1|Data from another server|Strict on purpose|",
+   "s": 1,
+   "t": "Data from another server",
+   "h": "Strict on purpose",
+   "q": ""
+  },
+  {
+   "id": "json-parse",
+   "fp": "1|Data from another server|parse in, stringify out|",
+   "s": 1,
+   "t": "Data from another server",
+   "h": "parse in, stringify out",
+   "q": ""
+  },
+  {
+   "id": "json-drops",
+   "fp": "1|Data from another server|What stringify leaves out|",
+   "s": 1,
+   "t": "Data from another server",
+   "h": "What stringify leaves out",
+   "q": ""
+  },
+  {
+   "id": "json-options",
+   "fp": "1|Data from another server|Reviver, replacer, spacer|",
+   "s": 1,
+   "t": "Data from another server",
+   "h": "Reviver, replacer, spacer",
+   "q": ""
+  },
+  {
+   "id": "check-json",
+   "fp": "1|Check · JSON|One stringify call|What does this print?<pre class=\"code\">console.log(JSON.stringify({a: 1, b: undefined, c: [undefined]}));</pre>",
+   "s": 1,
+   "t": "Check · JSON",
+   "h": "One stringify call",
+   "q": "What does this print?<pre class=\"code\">console.log(JSON.stringify({a: 1, b: undefined, c: [undefined]}));</pre>"
+  },
+  {
+   "id": "cors",
+   "fp": "1|Data from another server|Asking across origins|",
+   "s": 1,
+   "t": "Data from another server",
+   "h": "Asking across origins",
+   "q": ""
+  },
+  {
+   "id": "xhr",
+   "fp": "1|Data from another server|The first weather page|",
+   "s": 1,
+   "t": "Data from another server",
+   "h": "The first weather page",
+   "q": ""
+  },
+  {
+   "id": "recap-a",
+   "fp": "1|Data from another server|Recap A: the data|",
+   "s": 1,
+   "t": "Data from another server",
+   "h": "Recap A: the data",
+   "q": ""
+  },
+  {
+   "id": "react-root",
+   "fp": "2|React building blocks|Describe the screen, do not edit it|",
+   "s": 2,
+   "t": "React building blocks",
+   "h": "Describe the screen, do not edit it",
+   "q": ""
+  },
+  {
+   "id": "react-project",
+   "fp": "2|React building blocks|A real project|",
+   "s": 2,
+   "t": "React building blocks",
+   "h": "A real project",
+   "q": ""
+  },
+  {
+   "id": "jsx-js",
+   "fp": "2|React building blocks|JSX is JavaScript|",
+   "s": 2,
+   "t": "React building blocks",
+   "h": "JSX is JavaScript",
+   "q": ""
+  },
+  {
+   "id": "jsx-rules",
+   "fp": "2|React building blocks|The rules of JSX|",
+   "s": 2,
+   "t": "React building blocks",
+   "h": "The rules of JSX",
+   "q": ""
+  },
+  {
+   "id": "check-jsx",
+   "fp": "2|Check · JSX|A fragment inside a list|What DOM does <code>App</code> render?<pre class=\"code\">function App() {\n   const groceryList = (\n      &lt;&gt;\n         &lt;li&gt;Bananas&lt;/li&gt;\n         &lt;li&gt;Corn&lt;/li&gt;\n      &lt;/&gt;\n   );\n   return &lt;ol&gt;{groceryList}&lt;/ol&gt;;\n}</pre>",
+   "s": 2,
+   "t": "Check · JSX",
+   "h": "A fragment inside a list",
+   "q": "What DOM does <code>App</code> render?<pre class=\"code\">function App() {\n   const groceryList = (\n      &lt;&gt;\n         &lt;li&gt;Bananas&lt;/li&gt;\n         &lt;li&gt;Corn&lt;/li&gt;\n      &lt;/&gt;\n   );\n   return &lt;ol&gt;{groceryList}&lt;/ol&gt;;\n}</pre>"
+  },
+  {
+   "id": "components",
+   "fp": "2|React building blocks|Components|",
+   "s": 2,
+   "t": "React building blocks",
+   "h": "Components",
+   "q": ""
+  },
+  {
+   "id": "props",
+   "fp": "2|React building blocks|Props flow down|",
+   "s": 2,
+   "t": "React building blocks",
+   "h": "Props flow down",
+   "q": ""
+  },
+  {
+   "id": "composition",
+   "fp": "2|React building blocks|Building from parts|",
+   "s": 2,
+   "t": "React building blocks",
+   "h": "Building from parts",
+   "q": ""
+  },
+  {
+   "id": "check-modules",
+   "fp": "2|Check · Components|Importing a component|A new component <code>Comment</code> is saved as <code>Comment.js</code> in the same folder as <code>App.js</code>. Which line imports it into <code>App.js</code>?",
+   "s": 2,
+   "t": "Check · Components",
+   "h": "Importing a component",
+   "q": "A new component <code>Comment</code> is saved as <code>Comment.js</code> in the same folder as <code>App.js</code>. Which line imports it into <code>App.js</code>?"
+  },
+  {
+   "id": "events",
+   "fp": "3|Events and state|Click|",
+   "s": 3,
+   "t": "Events and state",
+   "h": "Click",
+   "q": ""
+  },
+  {
+   "id": "event-target",
+   "fp": "3|Events and state|Which button?|",
+   "s": 3,
+   "t": "Events and state",
+   "h": "Which button?",
+   "q": ""
+  },
+  {
+   "id": "check-events",
+   "fp": "3|Check · Events|A button that says Hola|<code>greetClick(greeting)</code> shows an alert with its argument. Which button shows \"Hola, Jose!\" when it is clicked, and not before?",
+   "s": 3,
+   "t": "Check · Events",
+   "h": "A button that says Hola",
+   "q": "<code>greetClick(greeting)</code> shows an alert with its argument. Which button shows \"Hola, Jose!\" when it is clicked, and not before?"
+  },
+  {
+   "id": "state",
+   "fp": "3|Events and state|Why \"Hi!\" never changes|",
+   "s": 3,
+   "t": "Events and state",
+   "h": "Why \"Hi!\" never changes",
+   "q": ""
+  },
+  {
+   "id": "setters",
+   "fp": "3|Events and state|One click on Add 3: what changes?|",
+   "s": 3,
+   "t": "Events and state",
+   "h": "One click on Add 3: what changes?",
+   "q": ""
+  },
+  {
+   "id": "object-state",
+   "fp": "3|Events and state|State as an object|",
+   "s": 3,
+   "t": "Events and state",
+   "h": "State as an object",
+   "q": ""
+  },
+  {
+   "id": "check-state",
+   "fp": "3|Check · State|Captain Marvel|<code>movie</code> starts as <code>{ title: \"Inception\", rating: \"PG-13\", releaseYear: 2010 }</code> and the screen shows <code>{movie.title}, {movie.rating}, {movie.releaseYear}</code>. A button calls <code>setMovie({ title: \"Captain Marvel\" });</code> What does the line show after the click?",
+   "s": 3,
+   "t": "Check · State",
+   "h": "Captain Marvel",
+   "q": "<code>movie</code> starts as <code>{ title: \"Inception\", rating: \"PG-13\", releaseYear: 2010 }</code> and the screen shows <code>{movie.title}, {movie.rating}, {movie.releaseYear}</code>. A button calls <code>setMovie({ title: \"Captain Marvel\" });</code> What does the line show after the click?"
+  },
+  {
+   "id": "conditional",
+   "fp": "3|Events and state|Show this or that|",
+   "s": 3,
+   "t": "Events and state",
+   "h": "Show this or that",
+   "q": ""
+  },
+  {
+   "id": "and-zero",
+   "fp": "3|Events and state|What shows when the balance is zero?|",
+   "s": 3,
+   "t": "Events and state",
+   "h": "What shows when the balance is zero?",
+   "q": ""
+  },
+  {
+   "id": "check-conditional",
+   "fp": "3|Check · Conditional rendering|No days remaining|<pre class=\"code\">function DaysRemaining(props) {\n   if (props.days === 0) {\n      return &lt;p&gt;No days remaining!&lt;/p&gt;;\n   }\n   else if (props.days === 1) {\n      return &lt;p&gt;One day remains.&lt;/p&gt;;\n   }\n   else {\n      return &lt;p&gt;{props.days} days remain.&lt;/p&gt;;\n   }\n}</pre>Which element renders \"No days remaining!\"?",
+   "s": 3,
+   "t": "Check · Conditional rendering",
+   "h": "No days remaining",
+   "q": "<pre class=\"code\">function DaysRemaining(props) {\n   if (props.days === 0) {\n      return &lt;p&gt;No days remaining!&lt;/p&gt;;\n   }\n   else if (props.days === 1) {\n      return &lt;p&gt;One day remains.&lt;/p&gt;;\n   }\n   else {\n      return &lt;p&gt;{props.days} days remain.&lt;/p&gt;;\n   }\n}</pre>Which element renders \"No days remaining!\"?"
+  },
+  {
+   "id": "recap-b1",
+   "fp": "3|Events and state|Recap B: the screen|",
+   "s": 3,
+   "t": "Events and state",
+   "h": "Recap B: the screen",
+   "q": ""
+  },
+  {
+   "id": "forms",
+   "fp": "4|Forms|Forms|",
+   "s": 4,
+   "t": "Forms",
+   "h": "Forms",
+   "q": ""
+  },
+  {
+   "id": "controlled",
+   "fp": "4|Forms|Controlled inputs|",
+   "s": 4,
+   "t": "Forms",
+   "h": "Controlled inputs",
+   "q": ""
+  },
+  {
+   "id": "many-inputs",
+   "fp": "4|Forms|Many inputs, one state object|",
+   "s": 4,
+   "t": "Forms",
+   "h": "Many inputs, one state object",
+   "q": ""
+  },
+  {
+   "id": "check-forms",
+   "fp": "4|Check · Forms|The state after typing|In the two-input form, <code>inputs</code> starts as <code>{}</code>. The user types <code>snoopy</code> in the username box and nothing in the email box. What is <code>inputs</code>?",
+   "s": 4,
+   "t": "Check · Forms",
+   "h": "The state after typing",
+   "q": "In the two-input form, <code>inputs</code> starts as <code>{}</code>. The user types <code>snoopy</code> in the username box and nothing in the email box. What is <code>inputs</code>?"
+  },
+  {
+   "id": "fetch",
+   "fp": "5|Fetching data|fetch and await|",
+   "s": 5,
+   "t": "Fetching data",
+   "h": "fetch and await",
+   "q": ""
+  },
+  {
+   "id": "effect",
+   "fp": "5|Fetching data|After the render|",
+   "s": 5,
+   "t": "Fetching data",
+   "h": "After the render",
+   "q": ""
+  },
+  {
+   "id": "deps",
+   "fp": "5|Fetching data|How many requests does this effect send?|",
+   "s": 5,
+   "t": "Fetching data",
+   "h": "How many requests does this effect send?",
+   "q": ""
+  },
+  {
+   "id": "zip-form",
+   "fp": "5|Fetching data|A new ZIP, a new fetch|",
+   "s": 5,
+   "t": "Fetching data",
+   "h": "A new ZIP, a new fetch",
+   "q": ""
+  },
+  {
+   "id": "check-effect",
+   "fp": "5|Check · Effects|What caused the second render?|In the App with <code>useEffect(() => { ... fetchForecast(); }, [])</code>, the screen first shows \"Day 1 high is 0.\" and then \"Day 1 high is 82.\". Which call caused the second render?",
+   "s": 5,
+   "t": "Check · Effects",
+   "h": "What caused the second render?",
+   "q": "In the App with <code>useEffect(() => { ... fetchForecast(); }, [])</code>, the screen first shows \"Day 1 high is 0.\" and then \"Day 1 high is 82.\". Which call caused the second render?"
+  },
+  {
+   "id": "finished",
+   "fp": "5|Fetching data|The finished forecast|",
+   "s": 5,
+   "t": "Fetching data",
+   "h": "The finished forecast",
+   "q": ""
+  },
+  {
+   "id": "summary",
+   "fp": "6|Summary|The chapter in twelve rules|",
+   "s": 6,
+   "t": "Summary",
+   "h": "The chapter in twelve rules",
+   "q": ""
+  },
+  {
+   "id": "concept-index",
+   "fp": "6|Concept index|Jump to the slide that explains each idea|",
+   "s": 6,
+   "t": "Concept index",
+   "h": "Jump to the slide that explains each idea",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "6|Finish||",
+   "s": 6,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-16"
+  }
+ ]
+}

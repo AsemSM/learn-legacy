@@ -1,0 +1,57 @@
+routers | taught ch7:total-delay | used first ch7:across-networks, ch7:datagrams, ch7:virtual-circuit
+n | taught ch7:prefix-suffix | used first ch7:total-delay
+block | taught ch7:slash | used first ch7:start, ch7:class-waste
+subnet | taught ch7:equal-subnets | used first ch7:start, ch7:usable
+address | taught ch7:across-networks | used first ch7:start
+cost | taught ch8:weighted-graph | used first ch7:network-address, ch8:start
+N routers | taught ch8:least-cost-tree | used first ch7:total-delay
+RIP | taught ch8:rip-hops | used first ch8:start, ch8:count-to-infinity, ch8:autonomous-systems
+OSPF | taught ch8:ospf-cost | used first ch8:start, ch8:autonomous-systems
+area | taught ch8:ospf-areas | used first ch7:the-carrier
+BGP | taught ch8:ebgp | used first ch8:start, ch8:autonomous-systems
+n routers | taught ch8:ibgp | used first ch7:total-delay, ch8:least-cost-tree, ch8:dijkstra
+cell | taught ch3a:where-ends | used first ch8:link-fails, ch8:lsdb, ch8:dijkstra, ch8:path-vector +3
+buffer | taught ch3a:flow-error | used first ch7:packet-loss
+D | taught ch3a:byte-flag | used first ch7:classes, ch8:weighted-graph, ch8:tree-to-table, ch8:distance-vector +7
+F | taught ch3a:byte-flag | used first ch7:notations, ch8:hop-by-hop, ch8:weighted-graph, ch8:least-cost-tree +6
+E | taught ch3a:byte-flag | used first ch7:classes, ch7:class-waste, ch8:weighted-graph, ch8:least-cost-tree +9
+error | taught ch3b:burst | used first ch7:inside-router, ch8:ospf-cost, ch8:bgp-choice, ch3a:new-frame +4
+k | taught ch3b:codewords | used first ch8:dv-rounds
+r | taught ch3b:codewords | used first ch8:link-fails
+s | taught ch3b:dmin | used first ch7:across-networks, ch7:the-carrier, ch7:datagrams, ch7:two-delays +31
+x | taught ch3b:poly | used first ch8:least-cost-tree, ch8:bellman-ford, ch8:count-to-infinity, ch8:split-horizon +4
+e | taught ch3b:error-pattern | used first ch7:classes, ch7:class-waste, ch8:weighted-graph, ch8:least-cost-tree +12
+wrap | taught ch3b:checksum-idea | used first ch3a:new-frame
+m | taught ch3b:ham-size | used first ch7:which-knob
+R | taught ch3c:backoff | used first ch8:link-fails
+G | taught ch3c:load | used first ch8:weighted-graph, ch8:least-cost-tree, ch8:dv-update, ch8:dv-rounds +2
+S | taught ch3c:load | used first ch8:link-fails
+p | taught ch3c:p-persistent | used first ch3c:stations
+d | taught ch3c:cdma-send | used first ch7:classes, ch8:weighted-graph, ch8:tree-to-table, ch8:distance-vector +14
+LAN | taught ch4:one-cable | used first ch8:ospf-areas, ch3b:crc32, ch3c:avoid
+station | taught ch4:one-cable | used first ch3c:start, ch3c:shared-room, ch3c:pure-aloha, ch3c:backoff +24
+Ethernet | taught ch4:one-cable | used first ch3c:patience, ch4:start
+Token Ring | taught ch4:rivals | used first ch3c:rings
+ARP | taught ch4:arp | used first ch4:frame, ch4:read-hex
+hub | taught ch4:names10 | used first ch3c:rings
+switch | taught ch4:switch-domains | used first ch8:start
+a | taught ch4:efficiency | used first ch7:start, ch7:across-networks, ch7:the-carrier, ch7:datagrams +159
+gateway | taught ch6:three-ways | used first ch8:ebgp
+physical layer | taught ch2:bits-to-signals | used first ch4:frame, ch6:three-ways
+signal | taught ch2:bits-to-signals | used first ch7:which-knob, ch3b:burst, ch3c:start, ch3c:shared-room +27
+digital | taught ch2:analog-digital | used first ch4:names10
+periodic | taught ch2:periodic | used first ch8:rip-timers
+phase | taught ch2:phase | used first ch7:virtual-circuit
+time t | taught ch2:wavelength | used first ch3c:danger-time
+bandwidth | taught ch2:bandwidth | used first ch3b:fec, ch4:bridge, ch6:loop
+noise | taught ch2:noise | used first ch3a:why-frames, ch3a:flow-error, ch3b:burst, ch3b:noise-rate +4
+NRZ | taught ch2:line-coding | used first ch4:gigabit-cables
+self-synchronizing | taught ch2:sync | used first ch4:manchester
+signal rate | taught ch2:signal-elements | used first ch4:manchester
+Differential Manchester | taught ch2:diff-manchester | used first ch4:manchester
+multiplexing | taught ch2:multiplexing | used first ch6:trunk
+FDM | taught ch2:fdm | used first ch2:multiplexing
+carrier | taught ch2:fdm | used first ch3c:listen-first, ch4:gigabit-mac
+WDM | taught ch2:wdm | used first ch2:multiplexing
+TDM | taught ch2:tdm | used first ch2:multiplexing
+slot | taught ch2:tdm | used first ch3c:slotted, ch3c:stations, ch3c:p-persistent, ch3c:avoid +3

@@ -1,0 +1,3 @@
+(ch13) A list-like topic stays a story when one attacker move carries over: the digest figure has a button where Eve wins, and the next slide shows the same button failing once a key is added (`flow(id, mac)` in ch13/widgets.js).
+(ch13) SVG boxes with a translucent role colour need a paper-coloured rect underneath, or arrows show through them; the helper `B()` does it. On phones raise `.s` text with a doubled class (`.ch13-fk.ch13-fk svg .s`), since the figure kit's own media rule has the same weight and loads later.
+(ch13) Problem sets with many blanks: one generator (`ch13/_verify/gen_sets.js`) builds every np-grid and its steps from the engine and checks the calculation keys of questions.js in the same run.

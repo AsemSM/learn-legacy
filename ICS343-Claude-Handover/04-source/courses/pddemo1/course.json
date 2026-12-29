@@ -1,0 +1,50 @@
+{
+ "id": "pddemo1",
+ "code": "ICS 321",
+ "title": "Database Systems",
+ "school": "KFUPM",
+ "chapters": [
+  "one",
+  "two"
+ ],
+ "dirs": {
+  "one": "one",
+  "two": "two"
+ },
+ "tutor": "tutor.md",
+ "synonyms": "synonyms.json",
+ "systems": [
+  "test-practice",
+  "ui-palette",
+  "reading"
+ ],
+ "search": "Demo of the petrol look.",
+ "layout": "wide",
+ "look": "petrol",
+ "public": true,
+ "glossary": "glossary.json",
+ "notation": [],
+ "qb": {
+  "word": "Book",
+  "guessMark": true,
+  "title": "Practice questions",
+  "setWord": "the book's activities",
+  "words": {
+   "book": "Book activity",
+   "new": "Extra"
+  },
+  "srcNotes": {},
+  "hideSkipped": true,
+  "setsOneChapter": true,
+  "sure": true,
+  "think": true,
+  "pages": true,
+  "flow": true
+ },
+ "home": {
+  "open": "home",
+  "layout": "split",
+  "lead": "From a diagram to tables, from messy tables to clean ones, then how the disk stores them and how many people share them safely.",
+  "next": true
+ }
+}

@@ -1,0 +1,329 @@
+{
+ "chapter": "ch3c",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 343 · Chapter 3C|Sharing the channel|",
+   "s": 0,
+   "t": "ICS 343 · Chapter 3C",
+   "h": "Sharing the channel",
+   "q": ""
+  },
+  {
+   "id": "shared-room",
+   "fp": "1|Send when you like|The rules of a meeting|",
+   "s": 1,
+   "t": "Send when you like",
+   "h": "The rules of a meeting",
+   "q": ""
+  },
+  {
+   "id": "pure-aloha",
+   "fp": "1|Send when you like|Just send, and see what happens|",
+   "s": 1,
+   "t": "Send when you like",
+   "h": "Just send, and see what happens",
+   "q": ""
+  },
+  {
+   "id": "backoff",
+   "fp": "1|Send when you like|Do not come back at the same time|",
+   "s": 1,
+   "t": "Send when you like",
+   "h": "Do not come back at the same time",
+   "q": ""
+  },
+  {
+   "id": "danger-time",
+   "fp": "1|Send when you like|How long is a frame in danger?|",
+   "s": 1,
+   "t": "Send when you like",
+   "h": "How long is a frame in danger?",
+   "q": ""
+  },
+  {
+   "id": "slotted",
+   "fp": "1|Send when you like|Start on the beat|",
+   "s": 1,
+   "t": "Send when you like",
+   "h": "Start on the beat",
+   "q": ""
+  },
+  {
+   "id": "check-danger",
+   "fp": "1|Check · Vulnerable time|Who can hit the frame?|<p>Frames last 2 ms in a pure ALOHA network. One station starts sending at 10 ms. Which other start destroys its frame?</p>",
+   "s": 1,
+   "t": "Check · Vulnerable time",
+   "h": "Who can hit the frame?",
+   "q": "<p>Frames last 2 ms in a pure ALOHA network. One station starts sending at 10 ms. Which other start destroys its frame?</p>"
+  },
+  {
+   "id": "load",
+   "fp": "1|Send when you like|More frames, less traffic|",
+   "s": 1,
+   "t": "Send when you like",
+   "h": "More frames, less traffic",
+   "q": ""
+  },
+  {
+   "id": "aloha-work",
+   "fp": "1|Send when you like|How many frames get through, on paper|",
+   "s": 1,
+   "t": "Send when you like",
+   "h": "How many frames get through, on paper",
+   "q": ""
+  },
+  {
+   "id": "stations",
+   "fp": "1|Send when you like|Three stations, one slot|",
+   "s": 1,
+   "t": "Send when you like",
+   "h": "Three stations, one slot",
+   "q": ""
+  },
+  {
+   "id": "check-load",
+   "fp": "1|Check · ALOHA numbers|Survivors per second|<p>A slotted ALOHA network sends 500-bit frames at 1 Mbps. All stations together start 2000 frames per second. About how many get through each second? (e<sup>−1</sup> = 0.368)</p>",
+   "s": 1,
+   "t": "Check · ALOHA numbers",
+   "h": "Survivors per second",
+   "q": "<p>A slotted ALOHA network sends 500-bit frames at 1 Mbps. All stations together start 2000 frames per second. About how many get through each second? (e<sup>−1</sup> = 0.368)</p>"
+  },
+  {
+   "id": "listen-first",
+   "fp": "2|Listen first|Listening helps, but news travels|",
+   "s": 2,
+   "t": "Listen first",
+   "h": "Listening helps, but news travels",
+   "q": ""
+  },
+  {
+   "id": "first-bit",
+   "fp": "2|Listen first|Until the first bit has arrived|",
+   "s": 2,
+   "t": "Listen first",
+   "h": "Until the first bit has arrived",
+   "q": ""
+  },
+  {
+   "id": "patience",
+   "fp": "2|Listen first|The line is busy. What now?|",
+   "s": 2,
+   "t": "Listen first",
+   "h": "The line is busy. What now?",
+   "q": ""
+  },
+  {
+   "id": "p-persistent",
+   "fp": "2|Listen first|Throw a die in every slot|",
+   "s": 2,
+   "t": "Listen first",
+   "h": "Throw a die in every slot",
+   "q": ""
+  },
+  {
+   "id": "check-start",
+   "fp": "2|Check · CSMA|May B send?|<p>A and B are 2000 m apart on one cable, and signals travel at 2 × 10<sup>8</sup> m/s. A starts sending at time 0. B gets a frame at 8 μs and listens. What happens?</p>",
+   "s": 2,
+   "t": "Check · CSMA",
+   "h": "May B send?",
+   "q": "<p>A and B are 2000 m apart on one cable, and signals travel at 2 × 10<sup>8</sup> m/s. A starts sending at time 0. B gets a frame at 8 μs and listens. What happens?</p>"
+  },
+  {
+   "id": "detect",
+   "fp": "2|Listen first|Stop as soon as you hear trouble|",
+   "s": 2,
+   "t": "Listen first",
+   "h": "Stop as soon as you hear trouble",
+   "q": ""
+  },
+  {
+   "id": "energy",
+   "fp": "2|Listen first|What a collision sounds like|",
+   "s": 2,
+   "t": "Listen first",
+   "h": "What a collision sounds like",
+   "q": ""
+  },
+  {
+   "id": "bad-news",
+   "fp": "2|Listen first|How late can the bad news come?|",
+   "s": 2,
+   "t": "Listen first",
+   "h": "How late can the bad news come?",
+   "q": ""
+  },
+  {
+   "id": "min-frame",
+   "fp": "2|Listen first|Why a frame must not be too short|",
+   "s": 2,
+   "t": "Listen first",
+   "h": "Why a frame must not be too short",
+   "q": ""
+  },
+  {
+   "id": "min-frame-work",
+   "fp": "2|Listen first|From a distance to a number of bits|",
+   "s": 2,
+   "t": "Listen first",
+   "h": "From a distance to a number of bits",
+   "q": ""
+  },
+  {
+   "id": "cd-work",
+   "fp": "2|Listen first|Who notices the collision, on paper|",
+   "s": 2,
+   "t": "Listen first",
+   "h": "Who notices the collision, on paper",
+   "q": ""
+  },
+  {
+   "id": "check-cd",
+   "fp": "2|Check · CSMA/CD timing|How long did it send?|<p>Two stations are 12 μs apart on a CSMA/CD cable, with frames of 100 μs. A starts at 0 and B at 5 μs. How long does <b>A</b> send before it stops?</p>",
+   "s": 2,
+   "t": "Check · CSMA/CD timing",
+   "h": "How long did it send?",
+   "q": "<p>Two stations are 12 μs apart on a CSMA/CD cable, with frames of 100 μs. A starts at 0 and B at 5 μs. How long does <b>A</b> send before it stops?</p>"
+  },
+  {
+   "id": "cd-procedure",
+   "fp": "2|Listen first|The whole life of one frame|",
+   "s": 2,
+   "t": "Listen first",
+   "h": "The whole life of one frame",
+   "q": ""
+  },
+  {
+   "id": "avoid",
+   "fp": "2|Listen first|In the air you cannot hear a collision|",
+   "s": 2,
+   "t": "Listen first",
+   "h": "In the air you cannot hear a collision",
+   "q": ""
+  },
+  {
+   "id": "reservation",
+   "fp": "3|Ask first|Raise your hand before you speak|",
+   "s": 3,
+   "t": "Ask first",
+   "h": "Raise your hand before you speak",
+   "q": ""
+  },
+  {
+   "id": "polling",
+   "fp": "3|Ask first|One station asks all the others|",
+   "s": 3,
+   "t": "Ask first",
+   "h": "One station asks all the others",
+   "q": ""
+  },
+  {
+   "id": "token",
+   "fp": "3|Ask first|Only the one with the token speaks|",
+   "s": 3,
+   "t": "Ask first",
+   "h": "Only the one with the token speaks",
+   "q": ""
+  },
+  {
+   "id": "rings",
+   "fp": "3|Ask first|A ring does not have to look like one|",
+   "s": 3,
+   "t": "Ask first",
+   "h": "A ring does not have to look like one",
+   "q": ""
+  },
+  {
+   "id": "check-turns",
+   "fp": "3|Check · Taking turns|Whose turn?|<p>Four stations use reservation. The reservation frame of this round is <b>0 1 0 1</b>, for stations 1 to 4. During the round station 3 gets a frame to send. When may it go out?</p>",
+   "s": 3,
+   "t": "Check · Taking turns",
+   "h": "Whose turn?",
+   "q": "<p>Four stations use reservation. The reservation frame of this round is <b>0 1 0 1</b>, for stations 1 to 4. During the round station 3 gets a frame to send. When may it go out?</p>"
+  },
+  {
+   "id": "own-channel",
+   "fp": "4|A channel of your own|Split the channel and never meet|",
+   "s": 4,
+   "t": "A channel of your own",
+   "h": "Split the channel and never meet",
+   "q": ""
+  },
+  {
+   "id": "chips",
+   "fp": "4|A channel of your own|All at once, in different languages|",
+   "s": 4,
+   "t": "A channel of your own",
+   "h": "All at once, in different languages",
+   "q": ""
+  },
+  {
+   "id": "walsh",
+   "fp": "4|A channel of your own|Where the codes come from|",
+   "s": 4,
+   "t": "A channel of your own",
+   "h": "Where the codes come from",
+   "q": ""
+  },
+  {
+   "id": "cdma-send",
+   "fp": "4|A channel of your own|Sending with CDMA, on paper|",
+   "s": 4,
+   "t": "A channel of your own",
+   "h": "Sending with CDMA, on paper",
+   "q": ""
+  },
+  {
+   "id": "cdma-read",
+   "fp": "4|A channel of your own|Reading one station out of the sum|",
+   "s": 4,
+   "t": "A channel of your own",
+   "h": "Reading one station out of the sum",
+   "q": ""
+  },
+  {
+   "id": "cdma-why",
+   "fp": "4|A channel of your own|Where the other stations went|",
+   "s": 4,
+   "t": "A channel of your own",
+   "h": "Where the other stations went",
+   "q": ""
+  },
+  {
+   "id": "check-cdma",
+   "fp": "4|Check · CDMA|Read station 4|<p>The channel carries <b>[−1 −1 −3 +1]</b>. Station 4 has the code [+1 −1 −1 +1]. What did station 4 send?</p>",
+   "s": 4,
+   "t": "Check · CDMA",
+   "h": "Read station 4",
+   "q": "<p>The channel carries <b>[−1 −1 −3 +1]</b>. Station 4 has the code [+1 −1 −1 +1]. What did station 4 send?</p>"
+  },
+  {
+   "id": "families",
+   "fp": "4|A channel of your own|Which way for which network?|",
+   "s": 4,
+   "t": "A channel of your own",
+   "h": "Which way for which network?",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "4|Finish||",
+   "s": 4,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-19"
+  }
+ ]
+}

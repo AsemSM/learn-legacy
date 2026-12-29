@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v3: reading slide</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,300..800;1,7..72,400..500&family=Source+Sans+3:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="v3.css"><script src="v3.js"></script></head>
+<body>
+<div class="app" data-rail="rev" data-mode="learn" data-crumb="<span class='hide-s'>SWE 326</span><span class='sep hide-s'>/</span><span class='hide-s'>Revision</span><span class='sep hide-s'>/</span><b>Data flow</b><span>1 of 7</span>" data-prog="45 of 60" data-progw="75%" data-next="Def-clear paths and du-paths, on patternIndex">
+<main class="main"><div class="sheet"><article class="slide">
+  <h1>Definitions, uses and du-pairs</h1>
+  <div class="cols">
+    <div class="prose">
+      <p class="lede">Structural criteria ignore what the code computes. <span class="key"><b>Data flow</b> criteria check that values are created and then used correctly.</span></p>
+      <ol class="beats">
+        <li class="beat done"><div><div class="bt">Defs and uses</div><div class="bs">A def stores a value of a variable; a use reads it.</div></div></li>
+        <li class="beat now"><div><div class="bt">Read them off the graph</div><div class="bb">
+          <p><span class="lk" data-ref="n1">Node 1</span> runs <span class="ntx">X = 42</span>; <span class="lk on" data-ref="n5">node 5</span> and <span class="lk" data-ref="n6">node 6</span> read X and set Z. So the <span class="peekwrap"><span class="lk on">def</span><span class="peek" role="tooltip"><b>definition (def)</b>A location where a value for a variable is stored into memory.</span></span> and use sets are:</p>
+          <div class="disp"><div>def(1) = {X}</div><div>def(5) = def(6) = {Z}</div><div>use(5) = use(6) = {X}</div></div>
+        </div></div></li>
+        <li class="beat later"><div><div class="bt">du-pairs: a def and a use it can reach</div></div></li>
+      </ol>
+      <div class="stepper"><span class="dots"><i class="on"></i><i class="on"></i><i></i></span><span>Step 2 of 3</span><button class="btn quiet">Next step</button></div>
+      <aside class="remember"><span class="label">Remember</span><p>Def: a value stored. Use: a value read. du-pair: a def of <i class="mv">v</i> at <i class="mv">l<sub>i</sub></i> and a use of <i class="mv">v</i> at <i class="mv">l<sub>j</sub></i>.</p></aside>
+    </div>
+    <figure class="fig" aria-label="Control flow graph with defs and uses of X">
+      <svg viewBox="0 0 560 330" width="100%" style="max-width:600px">
+        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="arrow" d="M0 1 10 5 0 9z"/></marker></defs>
+        <g class="edges">
+          <path class="edge" marker-end="url(#ah)" d="M8 165H46"/>
+          <path class="edge" marker-end="url(#ah)" d="M88 150 152 104"/>
+          <path class="edge" marker-end="url(#ah)" d="M88 180 152 226"/>
+          <path class="edge" marker-end="url(#ah)" d="M198 104 262 150"/>
+          <path class="edge" marker-end="url(#ah)" d="M198 226 262 180"/>
+          <path class="edge" marker-end="url(#ah)" d="M308 150 372 104"/>
+          <path class="edge" marker-end="url(#ah)" d="M308 180 372 226"/>
+          <path class="edge" marker-end="url(#ah)" d="M418 104 482 150"/>
+          <path class="edge" marker-end="url(#ah)" d="M418 226 482 180"/>
+        </g>
+        <circle class="node d" cx="68" cy="165" r="21"/><text class="nid" x="68" y="171" text-anchor="middle">1</text>
+        <circle class="node" cx="175" cy="90" r="21"/><text class="nid" x="175" y="96" text-anchor="middle">2</text>
+        <circle class="node" cx="175" cy="240" r="21"/><text class="nid" x="175" y="246" text-anchor="middle">3</text>
+        <circle class="node" cx="285" cy="165" r="21"/><text class="nid" x="285" y="171" text-anchor="middle">4</text>
+        <circle class="halo" cx="395" cy="90" r="27"/><circle class="node u lit" cx="395" cy="90" r="21"/><text class="nid" x="395" y="96" text-anchor="middle">5</text>
+        <circle class="node u" cx="395" cy="240" r="21"/><text class="nid" x="395" y="246" text-anchor="middle">6</text>
+        <circle class="node" cx="505" cy="165" r="21"/><circle class="node" cx="505" cy="165" r="16" style="fill:none"/><text class="nid" x="505" y="171" text-anchor="middle">7</text>
+        <text class="stmt" x="68" y="214" text-anchor="middle">X = 42</text>
+        <text class="du d" x="68" y="236" text-anchor="middle">def X</text>
+        <text class="stmt" x="395" y="40" text-anchor="middle">Z = X*2</text>
+        <text class="du u" x="395" y="60" text-anchor="middle">use X, def Z</text>
+        <text class="stmt" x="395" y="290" text-anchor="middle">Z = X-8</text>
+        <text class="du u" x="395" y="310" text-anchor="middle">use X, def Z</text>
+      </svg>
+      <figcaption>Hover a dotted term to light its node. Solid ring: def of X. Dashed ring: use of X.</figcaption>
+    </figure>
+  </div>
+</article></div></main>
+</div>
+</body></html>

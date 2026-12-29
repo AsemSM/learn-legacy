@@ -1,0 +1,505 @@
+ERR widgets.js document.head.appendChild is not a function
+##### ch4 CHECKS (16)
+
+[check-ocp-def] True or false
+Q: Single Responsibility means that you should never modify classes, interfaces, and other code units that already exist.
+  0) True
+  1) False
+ANS: 1
+WHY: That sentence is the closed part of the Open-Closed Principle. Single Responsibility means a class has one responsibility, one reason to change.
+WHYNOT: {"0":"The wording matches Open-Closed (\"closed for modification\"), not Single Responsibility."}
+
+[check-shelf] Which principle does the revision follow?
+Q: A team is building bookstore software. In the first design, Shelf points to Book and to DVD. In the team leader's revised design, Shelf points to the interface Item, which Book and DVD implement. Which principle does the revised design follow?
+  0) Single Responsibility Principle
+  1) Open-Closed Principle
+  2) Coupling
+  3) Encapsulation
+ANS: 1
+WHY: A new product, say Magazine, implements Item and Shelf is not modified. It is the same move as BookDiscount.
+WHYNOT: {"0":"Single Responsibility is about one reason to change per class; no responsibility was split here.","2":"Coupling is a measure, not a design principle. The revision does lower it, but the principle it follows is Open-Closed.","3":"Encapsulation hides data behind methods; nothing here hides data."}
+
+[check-area] What changes for a Triangle now?
+Q: In the redesigned code (interface Shape with area(), classes Circle and Rectangle, and AreaCalculator.area(Shape s) returning s.area()), what must change to support a Triangle?
+  0) Add a Triangle class that implements Shape; nothing else changes
+  1) Add an else-if for "triangle" in AreaCalculator
+  2) Add base and height fields to Shape
+  3) Add Triangle and also edit AreaCalculator.area()
+ANS: 0
+WHY: AreaCalculator only calls s.area(), so it works for any Shape. The new type is one new class.
+WHYNOT: {"1":"That was the old design; after the redesign there is no branch on the type.","2":"Shape is an interface with only area(); each class keeps its own fields.","3":"AreaCalculator does not need to change: polymorphism calls Triangle's area()."}
+
+[check-payment] The payment processor
+Q: You are required to implement a payment processor. The current design: OrderProcessor with processOrder(paymentType : String) uses a PaymentProcessor that has processMadaPayment(amount, paymentInfo) and processVisaPayment(amount, paymentInfo). More payment types are coming. Which design pattern can you use to make your implementation more maintainable?
+  0) Decorator
+  1) Strategy
+  2) Singleton
+  3) Factory method
+  4) None of the above
+ANS: 1
+WHY: Each payment type becomes its own class behind one interface (for example pay(amount, info)). A new type is a new class, not a new method plus another branch on the paymentType string, which today breaks Open-Closed and is control coupling.
+WHYNOT: {"0":"Decorator adds responsibilities around an object; here we choose one of several algorithms.","2":"Singleton limits a class to one instance; it does not help add payment types.","3":"A factory could create the payment object, but the pattern that removes the per-type methods is Strategy.","4":"Strategy fits."}
+
+[check-database] The Database helper methods
+Q: Instead of calling executeQuery, the developer of DataConsumer called the helper methods connect(), runQuery(query) and closeConnection() of Database directly. Select the type of coupling present here.
+  0) Stamp coupling
+  1) Control coupling
+  2) Content coupling
+ANS: 2
+WHY: DataConsumer reaches into the internal workings of Database, which should be hidden. On the exam, add why it is a problem and the fix (make the helpers private), since a choice with no explanation gets zero.
+WHYNOT: {"0":"Stamp coupling needs an application class as a parameter type; none is passed.","1":"Control coupling needs a flag that decides what the callee does; there is none."}
+
+[check-content-fix] Which principle helps avoid content coupling?
+Q: Which design principle helps avoid content coupling?
+  0) Encapsulation
+  1) Aggregation
+  2) Polymorphism
+  3) Global variables
+ANS: 0
+WHY: Encapsulation hides the data and the internal steps behind methods, so no other module can modify them.
+WHYNOT: {"1":"Aggregation is a whole-part relationship; it hides nothing.","2":"Polymorphism is the fix for control coupling, not content coupling.","3":"Global variables cause common coupling."}
+
+[check-control] routineX
+Q: This code suffers from:
+public void routineX(String command) {
+    if (command.equals("drawCircle")) {
+        drawCircle();
+    } else {
+        drawRectangle();
+    }
+}
+  0) Stamp coupling
+  1) Control coupling
+  2) Content coupling
+  3) None of the above
+ANS: 1
+WHY: The command string controls what the method does. Fix with polymorphism.
+WHYNOT: {"0":"No application class is a parameter type; the parameter is a String.","2":"No internal data of another module is modified.","3":"It is the lecture's own example of control coupling."}
+
+[check-stamp] The Emailer
+Q: public class Emailer {
+    public void sendEmail(Employee e, String text) { ... }
+}
+The method uses only the employee's name and e-mail address. Which coupling is this, and how can it be reduced?
+  0) Stamp; pass only the name and address, or a small interface
+  1) Control; use polymorphism
+  2) Content; make Employee's fields private
+  3) Data; it is already the loosest
+ANS: 0
+WHY: An application class (Employee) is the type of a method argument: stamp coupling. Passing simple data or an interface removes the dependency on Employee.
+WHYNOT: {"1":"No flag decides what sendEmail does.","2":"Emailer does not modify Employee's internal data.","3":"Data coupling would mean only simple data is passed; Employee is a whole class."}
+
+[check-ladder] True or false
+Q: [Coupling] Content coupling, where one module directly changes the internal data of another module, is the loosest type of coupling.
+  0) True
+  1) False
+ANS: 1
+WHY: The definition part is right, but content coupling is the tightest (worst) type. Data coupling is the loosest.
+WHYNOT: {"0":"Read to the end: \"loosest\" is the swapped word."}
+
+[check-data] Only simple parameters
+Q: Two modules communicate only by passing simple parameters (e.g., int, String). This is:
+  0) Content coupling
+  1) Common coupling
+  2) Control coupling
+  3) Data coupling
+ANS: 3
+WHY: Method arguments that are simple data: data coupling, the loosest kind.
+WHYNOT: {"0":"Nothing internal is modified.","1":"No global variables are shared.","2":"No flag controls the callee."}
+
+[check-demeter] Its key benefit
+Q: What is a key benefit of adhering to the Principle of Least Knowledge in software design?
+  0) Improves runtime performance by minimizing method calls
+  1) Reduces coupling between classes
+  2) Promotes the Single Responsibility Principle
+  3) Reduces the lines of code in a class, making it more cohesive
+ANS: 1
+WHY: A class talks only to its immediate friends, so a change deep inside another class's structure does not ripple to it.
+WHYNOT: {"0":"It usually adds small wrapper methods, so it can mean more calls, not fewer.","2":"Its aim is fewer dependencies, not one responsibility per class.","3":"Wrapper methods add lines; the benefit is about coupling."}
+
+[check-cohesion-def] True or false
+Q: Cohesion measures the link between different components.
+  0) True
+  1) False
+ANS: 1
+WHY: The link between components is coupling. Cohesion measures how well the things inside one module belong together.
+WHYNOT: {"0":"One swapped word: \"between different components\" describes coupling."}
+
+[check-cohesion-types] Grouped for no reason
+Q: A module whose elements are grouped together for no meaningful reason has:
+  0) Functional cohesion
+  1) Sequential cohesion
+  2) Coincidental cohesion
+  3) Communicational cohesion
+ANS: 2
+WHY: No meaningful relation is coincidental cohesion, the weakest kind.
+WHYNOT: {"0":"Functional means one well-defined task, the strongest.","1":"Sequential means the output of one part is the input of the next.","3":"Communicational means the parts work on the same data."}
+
+[check-content-reduce] Reducing content coupling
+Q: How can content coupling be reduced in a software system to get a better design?
+  0) By using direct data access
+  1) By using interfaces and encapsulation
+  2) By sharing global variables
+  3) By increasing module interdependence
+ANS: 1
+WHY: Hide the data and the internal steps; expose methods (and interfaces) instead.
+WHYNOT: {"0":"Direct data access is content coupling itself.","2":"Global variables are common coupling.","3":"More interdependence is more coupling."}
+
+[check-functional] True or false
+Q: [Cohesion] Functional cohesion, where every element of a module contributes to a single well-defined task, is the strongest type of cohesion.
+  0) True
+  1) False
+ANS: 0
+WHY: Functional cohesion is the strongest type.
+WHYNOT: {"1":"Nothing is swapped here: functional is the top of the list."}
+
+[check-decorator-ocp] Open-Closed inside a pattern
+Q: [Decorator Pattern, coffee example] To add a new flavor, you have to add a single class and modify the base object (Beverage).
+  0) True
+  1) False
+ANS: 1
+WHY: You add one decorator class; Beverage is not touched. That is Open-Closed at work.
+WHYNOT: {"0":"The second half is wrong: Beverage stays closed for modification."}
+
+##### ch4 QUESTIONS (28)
+
+[SW4-P01] tf src=Old exam or quiz (in swe316-past-questions.md), question P01 ansFrom=ours
+Q: Mark each statement as true or false.
+  0) The concept of "Abstraction" means utilizing abstract classes in Java or any other object-oriented language. => false | Abstraction means keeping only what matters to the application and hiding the rest. Abstract classes are one tool for it, not its meaning.
+  1) Single Responsibility means that you should never modify classes, interfaces, and other code units that already exist. => false | That describes the closed part of open-closed. SRP means a class has one responsibility, one reason to change.
+  2) The concept of polymorphism can be applied only if we have classes inheriting from each other. => false | Polymorphism also works through interfaces: unrelated classes implementing the same interface.
+  3) Design patterns are special arrangements of classes and objects that promote one or more design principles. => true | Yes, that is what a pattern is.
+  4) If A extends B and B implements C, then A is of type C. => true | A is a B, and every B is a C, so an A can be used wherever a C is expected.
+  5) When creating multiple objects of a class X, they will all have the same functions but each one might have different values of the attributes. => true | Same class means same behaviour; each object has its own state.
+  6) Cohesion measures the link between different components. => false | That is coupling. Cohesion measures how well the things inside one module belong together.
+  7) Design patterns are specific to a programming language. => false | Patterns are language-independent design ideas.
+  +why: Midterm Term 241, P01 (a) to (h). Topics beyond the final scope (abstraction, SRP, polymorphism basics) are here for completeness.
+
+[SW4-P02a] mcq src=Old exam (in swe316-past-questions.md), question P02 (a) ansFrom=ours
+Q: When we utilize the concept of polymorphism, which of the following decides which function to run?
+  0) The compiler
+  1) The virtual machine (JVM)
+  2) All of the above
+  3) None of the above
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"The virtual machine (JVM)\".","2":"Not the best answer: the correct one is \"The virtual machine (JVM)\".","3":"Not the best answer: the correct one is \"The virtual machine (JVM)\"."}
+  +why: The JVM. Overriding is resolved at runtime from the actual object, not at compile time.
+
+[SW4-P02b] mcq src=Old exam (in swe316-past-questions.md), question P02 (b) ansFrom=ours
+Q: Static attributes represent:
+  0) Attributes of an interface
+  1) Shared values across multiple objects
+  2) All of the above
+  3) None of the above
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"Shared values across multiple objects\".","2":"Not the best answer: the correct one is \"Shared values across multiple objects\".","3":"Not the best answer: the correct one is \"Shared values across multiple objects\"."}
+  +why: One copy belongs to the class and is shared by all its objects.
+
+[SW4-P02c] mcq src=Old exam (in swe316-past-questions.md), question P02 (c) ansFrom=ours
+Q: In abstract classes, we can declare:
+  0) Concrete methods
+  1) Abstract methods
+  2) All of the above
+  3) None of the above
+  +a: 2
+  +whyNot: {"0":"Not the best answer: the correct one is \"All of the above\".","1":"Not the best answer: the correct one is \"All of the above\".","3":"Not the best answer: the correct one is \"All of the above\"."}
+  +why: An abstract class can have both concrete and abstract methods.
+
+[SW4-P02e] mcq src=Old exam (in swe316-past-questions.md), question P02 (e) ansFrom=ours
+Q: A team is building bookstore software. Figure 2 shows the first design and the team leader's revised design. Which principle does the revised design follow?
+Figure 2 (in words): first design, Shelf points to Book and to DVD. Revised design, Shelf points to the interface Item, which Book and DVD implement.
+  0) Single Responsibility Principle
+  1) Open-Closed Principle
+  2) Coupling
+  3) Encapsulation
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"Open-Closed Principle\".","2":"Not the best answer: the correct one is \"Open-Closed Principle\".","3":"Not the best answer: the correct one is \"Open-Closed Principle\"."}
+  +why: A new product type implements Item and Shelf does not change: open for extension, closed for modification.
+
+[SW4-P02g] mcq src=Old exam (in swe316-past-questions.md), question P02 (g) ansFrom=ours
+Q: How can content coupling be reduced in a software system to get a better design?
+  0) By using direct data access
+  1) By using interfaces and encapsulation
+  2) By sharing global variables
+  3) By increasing module interdependence
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"By using interfaces and encapsulation\".","2":"Not the best answer: the correct one is \"By using interfaces and encapsulation\".","3":"Not the best answer: the correct one is \"By using interfaces and encapsulation\"."}
+  +why: Hide the data and expose methods.
+
+[SW4-P02h] mcq src=Old exam (in swe316-past-questions.md), question P02 (h) ansFrom=ours
+Q: Which design principle helps avoid content coupling?
+  0) Encapsulation
+  1) Aggregation
+  2) Polymorphism
+  3) Global variables
+  +a: 0
+  +whyNot: {"1":"Not the best answer: the correct one is \"Encapsulation\".","2":"Not the best answer: the correct one is \"Encapsulation\".","3":"Not the best answer: the correct one is \"Encapsulation\"."}
+  +why: Content coupling is fixed with encapsulation (control coupling is the one fixed with polymorphism).
+
+[SW4-P02i] mcq src=Old exam (in swe316-past-questions.md), question P02 (i) ansFrom=ours
+Q: Which relationship allows shared attributes and behaviors in object-oriented design?
+  0) Composition
+  1) Generalization
+  2) Aggregation
+  3) Association
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"Generalization\".","2":"Not the best answer: the correct one is \"Generalization\".","3":"Not the best answer: the correct one is \"Generalization\"."}
+  +why: Generalization is inheritance: subclasses share the superclass's attributes and behaviour.
+
+[SW4-P03] written src=Old exam or quiz (in swe316-past-questions.md), question P03 ansFrom=ours
+Q: Identify two concepts or principles this code violates. Give the line number, the concept or principle, and an explanation.
+/* 01 */ public class Movie {
+/* 02 */     public String name;
+/* 03 */     public String director;
+/* 04 */
+/* 05 */     public Movie(String name, String director) {
+/* 06 */         this.name = name;
+/* 07 */         this.director = director;
+/* 08 */     }
+/* 09 */     public String getName() { return name; }
+/* 10 */     public void setName(String name) { this.name = name; }
+/* 11 */     public String getDirector() { return director; }
+/* 12 */     public void setDirector(String director) { this.director = director; }
+/* 13 */
+/* 14 */     public void searchMovie(String name) {
+/* 15 */         // some code here
+/* 16 */     }
+/* 17 */ }
+  +model: First violation, lines 2-3: encapsulation. The fields are public, so any class can read and change them directly, bypassing the getters and setters. Make them private.
+Second violation, line 14: single responsibility. A Movie should manage one movie's data. Searching for a movie is a job about the whole collection, a second reason to change. Move it to a separate class such as MovieCatalog (the same idea as Book and BookCollection).
+  +points: ["Lines 2-3: public fields break encapsulation; make them private","Line 14: searchMovie is a second responsibility (SRP); move it to a catalog class"]
+  +why: Midterm Term 241, P03. SRP is outside the final scope; encapsulation is not.
+
+[SW4-P04a] mcq src=Old exam or quiz (in swe316-past-questions.md), question P04 (a) ansFrom=ours
+Q: The Database class offers one service to its users: execute a query. Internally it uses three helper methods (connect, runQuery, closeConnection), all public. DataConsumer ignores executeQuery and calls them directly:
+public class DataConsumer {
+    public void getData(String query) {
+        Database db = new Database();
+        db.connect();
+        String result = db.runQuery(query);
+        db.closeConnection();
+        System.out.println("Data is ready");
+    }
+}
+Select the type of coupling present here.
+  0) Stamp coupling
+  1) Control coupling
+  2) Content coupling
+  +a: 2
+  +whyNot: {"0":"No application class is passed as a parameter.","1":"No flag decides what the callee does."}
+  +why: Content coupling: DataConsumer reaches into the internal workings of Database (its helper steps), which should be hidden.
+
+[SW4-P04bc] written src=Old exam or quiz (in swe316-past-questions.md), question P04 (b) and (c) ansFrom=ours
+Q: Same Database and DataConsumer code as the previous question. (b) Describe the problem with this type of coupling (a selection with no explanation gets zero). (c) Describe the changes needed to fix this coupling. No code needed, just explain.
+  +model: (b) DataConsumer depends on how Database does its job internally, the steps and their order. If Database changes its internals (for example connection pooling, or merging the steps), DataConsumer breaks. It can also misuse the steps, for example forget to close the connection.
+(c) Make connect, runQuery and closeConnection private, so they are hidden inside Database (encapsulation). DataConsumer then calls only the public service executeQuery(query).
+  +points: ["Problem: the consumer depends on internal steps and their order; internal changes break it","Fix: make the helpers private (encapsulation)","The consumer calls only executeQuery(query)"]
+  +why: Midterm Term 241, P04 (b) and (c).
+
+[SW4-P05a] written src=Old exam or quiz (in swe316-past-questions.md), question P05 (a) ansFrom=ours
+Q: An order is fully processed when it is paid for. The app supports Mada and Visa; marketing plans more payment types soon.
+Figure (in words): OrderProcessor (orderAmount, paymentInfo, paymentProcessor; processOrder(paymentType : String) : boolean) aggregates PaymentProcessor (processMadaPayment(amount, paymentInfo), processVisaPayment(amount, paymentInfo)).
+In the current design, if we add a new payment type, what changes do we need to make, if any? Assume PaymentInfo already has every attribute a new payment type needs.
+  +model: Two existing classes must be modified: PaymentProcessor gets a new processXPayment method, and OrderProcessor.processOrder must add another branch on the paymentType string to call it. That breaks the open-closed principle, and the string that selects the behaviour is control coupling.
+A better design: a Payment interface with process(amount, info), implemented by MadaPayment, VisaPayment and any new type, so OrderProcessor just calls payment.process(...) and never changes.
+  +points: ["Modify PaymentProcessor (new method) and OrderProcessor (new branch)","Breaks open-closed; the string is control coupling","Fix: a Payment interface, one class per type"]
+  +why: Midterm Term 241, P05. The same design is the Strategy question in ch12.
+
+[SW4-P20a] mcq src=Old exam or quiz (in swe316-past-questions.md), question P20 (a) ansFrom=ours
+Q: Consider this code:
+/* 01 */ public class BankAccount {
+/* 02 */     public double balance;
+/* 03 */     public BankAccount() { this.balance = 0.0; }
+/* 04 */     public void deposit(double amount) { this.balance += amount; }
+/* 05 */     public void withdraw(double amount) { this.balance -= amount; }
+/* 06 */     public void setBalance(double balance) { this.balance = balance; }
+/* 07 */     public double getBalance() { return this.balance; }
+/* 08 */ }
+SavingAccount and CheckingAccount extend BankAccount. The BankAccount class violates this concept:
+  0) Abstraction
+  1) Encapsulation
+  2) Inheritance
+  3) Polymorphism
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"Encapsulation\".","2":"Not the best answer: the correct one is \"Encapsulation\".","3":"Not the best answer: the correct one is \"Encapsulation\"."}
+  +why: Encapsulation: the balance is public and has an unchecked setter.
+
+[SW4-P20b] written src=Old exam or quiz (in swe316-past-questions.md), question P20 (b) ansFrom=ours
+Q: Same BankAccount code as the previous question. Explain how it violates encapsulation. A selection without justification gets zero.
+  +model: balance is public (line 2), so any outside class can read and change it directly and bypass deposit and withdraw. The public setBalance (line 6) has the same effect, setting any value with no checks. Make balance private and remove setBalance, so the balance only changes through deposit and withdraw.
+  +points: ["Line 2: public field, direct access","Line 6: setBalance sets any value with no checks","Fix: private balance, no setBalance"]
+  +why: Midterm (earlier term), P20 (b).
+
+[SW4-P14ae] tf src=Old exam or quiz (in swe316-past-questions.md), question P14 (a) to (e) ansFrom=ours
+Q: Mark (a) to (e) true or false.
+  0) With object-oriented languages, we encapsulate both data and behaviour into special modules called classes. => true | Yes.
+  1) If carA and carB are both objects from the same class, they will have the same values of their attributes. => false | Same class, same attributes, but each object has its own values.
+  2) Abstraction means making things in simpler form by using abstract classes. => false | Abstraction is keeping the essential details and dropping the irrelevant ones; abstract classes are just one tool.
+  3) A good information hiding practice is to make all fields and methods private. => false | Fields are private, but the methods other classes need must stay public; that public interface is how the object is used.
+  4) Inheritance allows you to reuse structure and behaviour from another class and focus on adding the extra behaviour of the subclass. => true | Yes.
+  +why: Quiz 1, Term 232, P14.
+
+[SW4-P14f] mcq src=Old exam or quiz (in swe316-past-questions.md), question P14 (f) ansFrom=ours
+Q: Figure (in words): BankAccount (accountNumber, balance, deposit(), withdraw()); CheckingAccount and SavingAccount inherit from it; BankApplication (accounts, search(id)) is associated with BankAccount, 1 to n.
+The relationship between SavingAccount and BankAccount is:
+  0) Encapsulation
+  1) Inheritance
+  2) Polymorphism
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"Inheritance\".","2":"Not the best answer: the correct one is \"Inheritance\"."}
+  +why: Inheritance: a SavingAccount is a BankAccount.
+
+[SW4-P14g] mcq src=Old exam or quiz (in swe316-past-questions.md), question P14 (g) ansFrom=ours
+Q: Figure (in words): BankAccount (accountNumber, balance, deposit(), withdraw()); CheckingAccount and SavingAccount inherit from it; BankApplication (accounts, search(id)) is associated with BankAccount, 1 to n.
+Polymorphism can be applied to:
+  0) deposit() method
+  1) search() method
+  2) accountNumber
+  +a: 0
+  +whyNot: {"1":"Not the best answer: the correct one is \"deposit() method\".","2":"Not the best answer: the correct one is \"deposit() method\"."}
+  +why: deposit() is a method in the hierarchy that subclasses can override. search() is in BankApplication, which has no subclasses, and accountNumber is an attribute.
+
+[SW4-P15ac] tf src=Old exam or quiz (in swe316-past-questions.md), question P15 (a) to (c) ansFrom=ours
+Q: Mark (a) to (c) true or false.
+  0) A static attribute in a class is the one with a fixed value. => false | Static means one shared value for the class, and it can still change. A fixed value would be a constant (final).
+  1) An abstract class works as a template for subclasses but it can't be instantiated. => true | Yes.
+  2) By applying the Single Responsibility Principle, every class should focus on a single attribute (primitive types or objects). => false | SRP is about one responsibility (one reason to change), not one attribute.
+  +why: Quiz 2, Term 231, P15.
+
+[SW4-P15d] mcq src=Old exam or quiz (in swe316-past-questions.md), question P15 (d) ansFrom=ours
+Q: Figure (in words): Book and DVD each connect to Item with a dashed line and hollow triangle; Shelf has a solid arrow to Item.
+In the diagram, "Item" is a/an:
+  0) Interface
+  1) Abstract class
+  2) Class
+  +a: 0
+  +whyNot: {"1":"Not the best answer: the correct one is \"Interface\".","2":"Not the best answer: the correct one is \"Interface\"."}
+  +why: A dashed line with a hollow triangle is realization: the classes implement an interface.
+
+[SW4-P15e] mcq src=Old exam or quiz (in swe316-past-questions.md), question P15 (e) ansFrom=ours
+Q: Figure (in words): Book and DVD each connect to Item with a dashed line and hollow triangle; Shelf has a solid arrow to Item.
+The relationship between Shelf and Item can be described as:
+  0) Item has a Shelf
+  1) Shelf is a subclass of Item
+  2) Shelf has an Item
+  +a: 2
+  +whyNot: {"0":"Not the best answer: the correct one is \"Shelf has an Item\".","1":"Not the best answer: the correct one is \"Shelf has an Item\"."}
+  +why: A solid arrow is an association from Shelf to Item: Shelf has an Item.
+
+[SW4-P06bc] tf src=Old exam or quiz (in swe316-past-questions.md), question P06 (b) and (c) ansFrom=ours
+Q: Mark each statement as true or false.
+  0) Cohesion measures the link between different components. => false | That is coupling.
+  1) Content coupling happens when you declare class variables as public. => false | Most likely false: declaring a field public only makes content coupling possible. Content coupling happens when another module actually modifies that internal data (slide 13). My reading: the wording is loose, so if the exam says "another class modifies public variables", that is true.
+  +why: Final Term 232, P06 (b) and (c).
+
+[SW4-P07c] mcq src=Old exam or quiz (in swe316-past-questions.md), question P07 (c) ansFrom=ours
+Q: This code suffers from:
+public void routineX(String command) {
+    if (command.equals("drawCircle")) {
+        drawCircle();
+    } else {
+        drawRectangle();
+    }
+}
+  0) Stamp coupling
+  1) Control coupling
+  2) Content coupling
+  3) None of the above
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"Control coupling\".","2":"Not the best answer: the correct one is \"Control coupling\".","3":"Not the best answer: the correct one is \"Control coupling\"."}
+  +why: The command string controls what the method does (slide 14). Fix with polymorphism.
+
+[SW4-PF1abc] tf src=Practice final exam (Term 251), question 1 (a) to (c) ansFrom=sol
+Q: Classify the following statements as True or False.
+  0) [Open-Closed Principle] Software entities should be open for extension but closed for modification. => true | That is the principle.
+  1) [Coupling] Content coupling, where one module directly changes the internal data of another module, is the loosest type of coupling. => false | Content coupling is the tightest (worst) type.
+  2) [Cohesion] Functional cohesion, where every element of a module contributes to a single well-defined task, is the strongest type of cohesion. => true | Yes, it is the best type.
+  +why: Practice final, Q1.
+
+[SW4-PF2d] mcq src=Practice final exam (Term 251), question 2 (d) ansFrom=sol
+Q: Two modules communicate only by passing simple parameters (e.g., int, String). This is:
+  0) Content coupling
+  1) Common coupling
+  2) Control coupling
+  3) Data coupling
+  +a: 3
+  +whyNot: {"0":"Not the best answer: the correct one is \"Data coupling\".","1":"Not the best answer: the correct one is \"Data coupling\".","2":"Not the best answer: the correct one is \"Data coupling\"."}
+  +why: Data coupling: only simple data is passed.
+
+[SW4-PF2e] mcq src=Practice final exam (Term 251), question 2 (e) ansFrom=sol
+Q: A module whose elements are grouped together for no meaningful reason has:
+  0) Functional cohesion
+  1) Sequential cohesion
+  2) Coincidental cohesion
+  3) Communicational cohesion
+  +a: 2
+  +whyNot: {"0":"Not the best answer: the correct one is \"Coincidental cohesion\".","1":"Not the best answer: the correct one is \"Coincidental cohesion\".","3":"Not the best answer: the correct one is \"Coincidental cohesion\"."}
+  +why: Coincidental cohesion: the elements are unrelated.
+
+[SW4-PF3] written src=Practice final exam (Term 251), question 3 ansFrom=sol
+Q: Consider the following code:
+1 class Shape {
+2     String type;
+3     double radius, width, height;
+4 }
+5 class AreaCalculator {
+6     public double area(Shape s) {
+7         if (s.type.equals("circle"))
+8             return Math.PI * s.radius * s.radius;
+9         else if (s.type.equals("rectangle"))
+10             return s.width * s.height;
+11         return 0;
+12     }
+13 }
+(a) We now need to support a Triangle. Explain why the design above violates the Open-Closed Principle. [2 marks]
+(b) Redesign the code so that it follows the Open-Closed Principle. Write the new code. [3 marks]
+  +model: (a) To add a Triangle we must modify AreaCalculator (add another else-if, plus new fields in Shape). The class is not closed for modification: every new shape changes already-tested code and risks breaking it.
+(b) Make each shape compute its own area behind an abstraction. New shapes are new classes; AreaCalculator never changes.
+interface Shape {
+    double area();
+}
+class Circle implements Shape {
+    private double radius;
+    public Circle(double radius) { this.radius = radius; }
+    public double area() { return Math.PI * radius * radius; }
+}
+class Rectangle implements Shape {
+    private double width, height;
+    public Rectangle(double w, double h) { width = w; height = h; }
+    public double area() { return width * height; }
+}
+class Triangle implements Shape {          // the extension: new class only
+    private double base, height;
+    public Triangle(double b, double h) { base = b; height = h; }
+    public double area() { return 0.5 * base * height; }
+}
+class AreaCalculator {
+    public double area(Shape s) { return s.area(); }
+}
+  +points: ["(a) Adding a Triangle forces edits to AreaCalculator and Shape: not closed for modification","(b) A Shape interface with area()","Circle, Rectangle and Triangle each implement area()","AreaCalculator just calls s.area()"]
+  +why: Practice final, Q3 (answer key).
+
+[SW4-PF4a] written src=Practice final exam (Term 251), question 4 (a) ansFrom=sol
+Q: Consider the following class:
+1 class ReportService {
+2     public void process(Report r, boolean printMode) {
+3         if (printMode) {
+4             print(r);
+5         } else {
+6             saveToDisk(r);
+7         }
+8     }
+9     public double calculateTax(double amount) { ... }
+10     public void sendEmail(String to, String message) { ... }
+11     public void resizeImage(Image img, int w, int h) { ... }
+12 }
+(a) The process() method and its callers are an example of: Data coupling, Stamp coupling, Control coupling or Content coupling? Explain your choice and how to reduce this coupling. [2 marks]
+  +model: Control coupling. The caller passes a boolean flag (printMode) that decides which logic runs inside process(), so the caller must know about process()'s internal behaviour. Fix: split it into two methods, print(Report) and save(Report), and let the caller call the one it needs.
+  +points: ["Control coupling","The flag printMode decides the callee's logic","Fix: two methods, print(Report) and save(Report)"]
+  +why: Practice final, Q4 (a).
+
+[SW4-PF4b] written src=Practice final exam (Term 251), question 4 (b) ansFrom=sol
+Q: Same ReportService class as the previous question. (b) The cohesion of ReportService is best described as: Functional, Coincidental or Sequential? Explain your choice and how to improve the cohesion. [2 marks]
+  +model: Coincidental cohesion. Reports, tax, e-mail and image resizing are unrelated jobs placed in one class. Fix: split it into focused classes (ReportService, TaxCalculator, EmailService, ImageService), each with functional cohesion.
+  +points: ["Coincidental cohesion: unrelated jobs in one class","Fix: split into focused classes, each functional"]
+  +why: Practice final, Q4 (b).

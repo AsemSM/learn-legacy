@@ -1,0 +1,14 @@
+{
+ "id": "eve",
+ "num": "Eve",
+ "short": "Exam review",
+ "title": "The night before the final",
+ "files": ["content.js", "widgets.js", "tutor.js"],
+ "exports": {"notes": "WIDGET_NOTE", "opdoc": "OPDOC", "scope": "SCOPE"},
+ "tutor": {
+  "focus": "Exam-eve review of every final chapter (7, 8, 3A, 3B, 3C, 4, 6, 2, 13): the method for each kind of question, one worked example with numbers, and the mistakes that cost marks.",
+  "numbers": "Use the method of the chapter that owns the topic. Show each step.",
+  "calcTopics": ""
+ },
+ "exam": "Final material"
+}

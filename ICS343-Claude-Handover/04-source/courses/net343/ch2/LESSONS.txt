@@ -1,0 +1,4 @@
+Draw SVG figures at the real width of their box (net-line NLF.box): one unit is one pixel, so labels keep their size on a phone and no second drawing is needed.
+A formula and its average case must be reconciled on the slide that introduces it (S = N/r is the most, the average is half): the cold reader stopped exactly there.
+Write powers with Unicode superscripts (10⁸), not <sup>, so exports and readers never see 108.
+Labels that sit on lines: break the line around the label. A paper-coloured patch behind the text shows as a black box in Dark glass.

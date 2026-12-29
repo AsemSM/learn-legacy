@@ -1,0 +1,25 @@
+{
+ "id": "ch3c",
+ "num": "3C",
+ "short": "Sharing",
+ "title": "Sharing the channel",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js",
+  "bank.js",
+  "finals.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 3C: Sharing the channel: pure and slotted ALOHA, vulnerable time, load and throughput, backoff, CSMA and its persistence methods, CSMA/CD with the minimum frame and collision timing, CSMA/CA, reservation, polling, token passing, FDMA, TDMA and CDMA with Walsh tables, encoding and decoding. Practice uses multiple choice and short written parts with one mark per blank.",
+  "numbers": "Survivors per second = S times the number of frame times per second (not times the offered frames). News of a collision reaches a station at the other start + T_p. Minimum frame = rate x 2 x T_p. CDMA: 1 is +1, 0 is -1, silence is 0. Show each step.",
+  "calcTopics": ""
+ },
+ "exam": "Final material"
+}

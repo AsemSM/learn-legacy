@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: problem set in paper mode with step reveal (Direction A)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="practice.css">
+</head>
+<body>
+<header class="top" data-view="Practice" data-crumb="Problem set 8.1"></header>
+<main class="ps">
+  <div class="ps-head">
+    <a class="back" href="04-practice.html">Practice</a>
+    <h1 class="page-title">Exercise 4 (ii): clauses, determination and pairs</h1>
+    <p class="meta"><span class="tag">Book exercise 8.1, Q4 (ii)</span><span class="tag src">Key: authors' published solution</span><span class="muted">Parts (g) and (h) ask for inactive clause coverage, which this course leaves out.</span></p>
+  </div>
+  <div class="ps-grid">
+    <section class="artifact" aria-label="The exercise">
+      <p class="lbl">Predicate</p>
+      <p class="formula big">p = a ∨ (b ∧ c)</p>
+      <p class="lbl">Work these on paper first</p>
+      <ol class="brief">
+        <li>(a) List the clauses.</li>
+        <li>(b) Compute and simplify the condition under which each clause determines p.</li>
+        <li>(c) Write the full truth table, row 1 all true, with a column for p and for each p<sub>c</sub>.</li>
+        <li>(d) to (f) List the row pairs that satisfy GACC, CACC and RACC for each clause.</li>
+      </ol>
+      <div class="paper-mode">
+        <label class="switch"><input type="checkbox" checked><span></span></label>
+        <div><b>Paper mode</b><br><span class="muted">No hints, highlights or answers until you ask for them.</span></div>
+      </div>
+    </section>
+
+    <section class="parts" aria-label="Parts">
+      <article class="part done">
+        <header><span class="pl">(a)</span><span class="pq">The clauses</span><span class="st good">Checked</span></header>
+      </article>
+
+      <article class="part open">
+        <header><span class="pl">(b)</span><span class="pq">When each clause determines p</span><span class="st">Comparing, step 2 of 4</span></header>
+        <div class="answer">
+          <label class="ans-row"><span class="formula">p<sub>a</sub> =</span><input value="not b or not c" aria-label="Your p sub a"><button class="btn quiet">Check</button></label>
+          <p class="fb good">Equivalent to the key, ¬b ∨ ¬c.</p>
+          <label class="ans-row"><span class="formula">p<sub>b</sub> =</span><input placeholder="type it with and, or, not" aria-label="Your p sub b"><button class="btn quiet">Check</button></label>
+          <label class="ans-row"><span class="formula">p<sub>c</sub> =</span><input placeholder="" aria-label="Your p sub c"><button class="btn quiet">Check</button></label>
+        </div>
+        <div class="worked">
+          <p class="lbl">Worked solution for p<sub>a</sub>, one step at a time</p>
+          <ol class="steps">
+            <li class="step shown"><span class="why">Set a to true</span><span class="formula">p<sub>a=true</sub> = true ∨ (b ∧ c) = true</span></li>
+            <li class="step shown"><span class="why">Set a to false</span><span class="formula">p<sub>a=false</sub> = false ∨ (b ∧ c) = b ∧ c</span></li>
+            <li class="step"><span class="why">XOR the two</span><span class="formula">p<sub>a</sub> = true ⊕ (b ∧ c) = ¬(b ∧ c)</span></li>
+            <li class="step"><span class="why">De Morgan</span><span class="formula">p<sub>a</sub> = ¬b ∨ ¬c</span></li>
+          </ol>
+          <div class="step-ctl"><button class="btn" id="nextStep">Show step 3</button><button class="btn quiet" id="allSteps">Show all</button><span class="muted">Stop when your own working matches.</span></div>
+        </div>
+      </article>
+
+      <article class="part open">
+        <header><span class="pl">(c)</span><span class="pq">The truth table</span><span class="st">Compared with the key</span></header>
+        <div class="tt-wrap">
+        <table class="tt">
+          <thead><tr><th></th><th>a</th><th>b</th><th>c</th><th class="sp">p</th><th class="sp">p<sub>a</sub></th><th>p<sub>b</sub></th><th>p<sub>c</sub></th></tr></thead>
+          <tbody>
+            <tr><td class="r">1</td><td>T</td><td>T</td><td>T</td><td class="sp">T</td><td class="sp f">F</td><td class="f">F</td><td class="f">F</td></tr>
+            <tr><td class="r">2</td><td>T</td><td>T</td><td class="f">F</td><td class="sp">T</td><td class="sp">T</td><td class="f">F</td><td class="f">F</td></tr>
+            <tr><td class="r">3</td><td>T</td><td class="f">F</td><td>T</td><td class="sp">T</td><td class="sp">T</td><td class="f">F</td><td class="f">F</td></tr>
+            <tr><td class="r">4</td><td>T</td><td class="f">F</td><td class="f">F</td><td class="sp">T</td><td class="sp">T</td><td class="f">F</td><td class="f">F</td></tr>
+            <tr><td class="r">5</td><td class="f">F</td><td>T</td><td>T</td><td class="sp">T</td><td class="sp f">F</td><td>T</td><td>T</td></tr>
+            <tr><td class="r">6</td><td class="f">F</td><td>T</td><td class="f">F</td><td class="sp f">F</td><td class="sp">T</td><td class="f">F</td><td>T</td></tr>
+            <tr><td class="r">7</td><td class="f">F</td><td class="f">F</td><td>T</td><td class="sp f">F</td><td class="sp">T</td><td>T</td><td class="f">F</td></tr>
+            <tr><td class="r">8</td><td class="f">F</td><td class="f">F</td><td class="f">F</td><td class="sp f">F</td><td class="sp">T</td><td class="f">F</td><td class="f">F</td></tr>
+          </tbody>
+        </table>
+        <p class="tt-note">Rows count down from all true, as on the slides. A true p<sub>c</sub> marks a row where c alone decides p.</p>
+        </div>
+      </article>
+
+      <article class="part"><header><span class="pl">(d)</span><span class="pq">GACC pairs for each clause</span><span class="st">On paper</span></header></article>
+      <article class="part"><header><span class="pl">(e)</span><span class="pq">CACC pairs for each clause</span><span class="st">Not started</span></header></article>
+      <article class="part"><header><span class="pl">(f)</span><span class="pq">RACC pairs for each clause</span><span class="st">Not started</span></header></article>
+    </section>
+  </div>
+</main>
+<script src="shell.js"></script>
+<script>
+(function(){var b=document.getElementById('nextStep');function upd(){var h=document.querySelectorAll('.step:not(.shown)');if(!h.length){b.disabled=true;b.textContent='All steps shown'}else b.textContent='Show step '+(5-h.length)}
+b.addEventListener('click',function(){var h=document.querySelector('.step:not(.shown)');if(h)h.classList.add('shown');upd()});
+document.getElementById('allSteps').addEventListener('click',function(){document.querySelectorAll('.step').forEach(function(s){s.classList.add('shown')});upd()})})();
+</script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+# Platform plan: from three deck files to a course platform
+
+Written 2026-12-12 from the architect agent's design (full text is in the session transcript; this is the binding summary).
+
+## Decisions taken (by the assistant, under Asim's "act like a manager" rule; tell him, he can override)
+- One artifact per course (ICS 343 = Ch3 + Ch4 + Ch6 for now). Chapters are packages inside it. A cross-subject hub comes later.
+- Single-file packing first; multi-file with lazy-loaded chapters when a course passes ~2.5 MB or fonts need self-hosting.
+- Publish the combined deck to the Ch3 slug (0cd8f732-...), which holds the most progress. Ch4/Ch6 links get a pointer to it.
+- Progress bar is per chapter; rail shows course > chapter > section > slide.
+- Storage behind an adapter so the `db` capability (per-person, server-side) can later sync progress between laptop and phone.
+
+## Layers
+engine/ (shell, engine.js, registry U1, store with slide-id translation, router for #hash, migrate.js, loader), design/ (lesson.css, qbank.js, tutor2.js unchanged location), systems/<domain>-<name>/ (plug-ins: models, calc ops, question kinds, synonyms, css; promoted from a chapter on the "rule of two"), courses/<course>/ (course.json, tutor.md, synonyms.json, legacy/), courses/<course>/<ch>/ (chapter.json + content).
+
+## Key mechanics
+- Build wraps each chapter's files in `U1.chapter(id, function(K){...})` so chapters cannot collide; kit K = esc, lead, plain, predict, typeCheck, stepPlayer, typeset, use(system). predict/typeCheck on a teaching slide fails the tests (enforces Asim's rule).
+- Stable slide ids: legacy slides get derived ids kept in ids.lock.json; new chapters must write `id:` on every slide.
+- Tutor: 3 tools (calc, lesson, student). calc description built per chapter, <= 1000 bytes UTF-8, with `help` and `find`; dispatcher resolves ns.op, bare names in current chapter first.
+- Storage keys u1:<course>:...; migration from ics343-ch3-datalink-v1 / ch4-lans-v1 / ch6-devices-vlans-v1 using legacy/<ch>.order.json (snapshot of the live decks, taken 2026-12-12 BEFORE the Ch3 rebuild ships). Old keys never deleted.
+- Deep links: #home #ch4 #ch4-<slide-id> #practice #practice-ch4 #mixed #q-P4-5.
+
+## Phases
+0. Snapshot (DONE 2026-12-12: tools/legacy_order.py -> courses/ics343/legacy/ch{3,4,6}.order.json) and a probe of localStorage scope / relative scripts / fonts (pending; needs Asim to open a probe page).
+1. Combined ICS 343 deck, single file: new engine/*, courses/ics343/*, tools/build.py, tests/test_course.py, tests/test_migrate.py. Does not edit design/qbank.js, design/tutor2.js, ch3 parts or ch4/ch6 questions.js (other agents). Ship target.
+2. Practice across chapters (chapter chips, mixed queue, routes) and tutor polish in qbank.js/tutor2.js, after the KEY agent lands.
+3. Course home + study set; first system (net-stp, moving the `ports` kind out of qbank.js); synonyms to course.
+4. Normalize folders, retire build_all.py and the three .tpl.html files after a parity build.
+5. Multi-file + lazy loading when triggered.
+6. Second course (ICS 321 likely) via tools/new_course.py and docs/BRIEF-NEW-CHAPTER.md.
+
+## Risks
+localStorage scope across artifacts unknown (probe); old index-based progress partly misaligned already; hidden single-chapter assumptions in the engine (finish, hero, tutor progress, hooks reading s.s); global CSS classes across chapters (build overlap check); fonts from fonts.googleapis.com may be blocked by CSP; real tutor quality still untested.

@@ -1,0 +1,11 @@
+console.log(["Tigers","Bisons"]); console.log("teams: "+["Tigers","Bisons"]); console.log({title:"Sing",rating:"PG"}); console.log(""+{a:1});
+console.log(new Date(2035,9,21,7,28,0)); console.log("d: "+new Date(2035,9,21,7,28,0));
+console.log(new Map([["AR","Little Rock"]])); console.log(Object.keys({AR:1,CO:2}));
+console.log("abc", 5, undefined); console.log(`${[1,2]}`, `${{a:1}}`); console.log(String(null)+1, null+1, undefined+1, true+1, "3"-"1"+"2");
+console.log([1,2,3]+[4]); console.log(typeof (1+"")); console.log([10,1,5,undefined,2].sort());
+console.log(Math.round(-0.4)); console.log(0.1*3, 0.3===0.1*3, (0.1+0.2).toFixed(2));
+let a=[1,2,3]; let r=a.splice(1,1); console.log(a,r); let b=[1,2,3].slice(1); console.log(b);
+console.log([3,1,2].reverse(), [1,2].concat([3]), [1,2,3].join("-"), [1,2,3].includes("2"));
+let s = "hello"; console.log(s.length, s.toUpperCase(), s);
+let obj={}; obj["first name"]="Ann"; console.log(obj["first name"], Object.keys(obj));
+let k="CO"; let sc={CO:"Denver"}; console.log(sc.k, sc[k], sc["k"]);

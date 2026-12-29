@@ -1,0 +1,14 @@
+{
+ "id": "final",
+ "num": 13,
+ "short": "Before the final: the written problems, drilled",
+ "title": "Before the final: the written problems, drilled",
+ "files": ["content.js", "widgets.js", "tutor.js", "questions.js"],
+ "exports": {"notes": "WIDGET_NOTE", "opdoc": "OPDOC", "scope": "SCOPE"},
+ "tutor": {
+  "focus": "Chapter 13: Before the final: the written problems, drilled. The student has studied every chapter and is drilling the written problems of the paper final (chapters 7, 8, 9, 11, 12) and the multiple-choice questions on the whole course. Point back to the recipe and to the chapter slide it links; never re-teach from scratch unless asked.",
+  "numbers": "every computed value must come from the calc tool (ops final.*) when it is available. Never do arithmetic in your head.",
+  "calcTopics": ""
+ },
+ "exam": "Final material"
+}

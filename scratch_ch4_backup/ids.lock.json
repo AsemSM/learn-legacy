@@ -1,0 +1,343 @@
+{
+ "chapter": "ch4",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 316 · Chapter 4|Design so the next change touches as little old code as possible|",
+   "s": 0,
+   "t": "SWE 316 · Chapter 4",
+   "h": "Design so the next change touches as little old code as possible",
+   "q": ""
+  },
+  {
+   "id": "journey",
+   "fp": "0|The whole chapter as one story|One bookstore, one change request, three ideas|",
+   "s": 0,
+   "t": "The whole chapter as one story",
+   "h": "One bookstore, one change request, three ideas",
+   "q": ""
+  },
+  {
+   "id": "cookbook",
+   "fp": "1|Open-Closed|It starts with one discount that works|",
+   "s": 1,
+   "t": "Open-Closed",
+   "h": "It starts with one discount that works",
+   "q": ""
+  },
+  {
+   "id": "biography",
+   "fp": "1|Open-Closed|A second discount forces an edit to DiscountManager|",
+   "s": 1,
+   "t": "Open-Closed",
+   "h": "A second discount forces an edit to DiscountManager",
+   "q": ""
+  },
+  {
+   "id": "ocp-definition",
+   "fp": "1|Open-Closed|The Open-Closed Principle, word for word|",
+   "s": 1,
+   "t": "Open-Closed",
+   "h": "The Open-Closed Principle, word for word",
+   "q": ""
+  },
+  {
+   "id": "check-ocp-def",
+   "fp": "1|Check · The definition|True or false|Single Responsibility means that you should never modify classes, interfaces, and other code units that already exist.",
+   "s": 1,
+   "t": "Check · The definition",
+   "h": "True or false",
+   "q": "Single Responsibility means that you should never modify classes, interfaces, and other code units that already exist."
+  },
+  {
+   "id": "ocp-fix",
+   "fp": "1|Open-Closed|The fix: DiscountManager talks to an interface|",
+   "s": 1,
+   "t": "Open-Closed",
+   "h": "The fix: DiscountManager talks to an interface",
+   "q": ""
+  },
+  {
+   "id": "ocp-extend",
+   "fp": "1|Open-Closed|Count the edits, before and after the interface|",
+   "s": 1,
+   "t": "Open-Closed",
+   "h": "Count the edits, before and after the interface",
+   "q": ""
+  },
+  {
+   "id": "ocp-smell",
+   "fp": "1|Open-Closed|Spot the violation anywhere: one branch per type|",
+   "s": 1,
+   "t": "Open-Closed",
+   "h": "Spot the violation anywhere: one branch per type",
+   "q": ""
+  },
+  {
+   "id": "check-area",
+   "fp": "1|Check · Extending|What changes for a Triangle now?|In the redesigned code (interface <code>Shape</code> with <code>area()</code>, classes Circle and Rectangle, and <code>AreaCalculator.area(Shape s)</code> returning <code>s.area()</code>), what must change to support a Triangle?",
+   "s": 1,
+   "t": "Check · Extending",
+   "h": "What changes for a Triangle now?",
+   "q": "In the redesigned code (interface <code>Shape</code> with <code>area()</code>, classes Circle and Rectangle, and <code>AreaCalculator.area(Shape s)</code> returning <code>s.area()</code>), what must change to support a Triangle?"
+  },
+  {
+   "id": "ocp-patterns",
+   "fp": "1|Open-Closed|Every pattern makes the same move: a new type is one new class|",
+   "s": 1,
+   "t": "Open-Closed",
+   "h": "Every pattern makes the same move: a new type is one new class",
+   "q": ""
+  },
+  {
+   "id": "check-payment",
+   "fp": "1|Check · Which pattern|The payment processor|You are required to implement a payment processor. The current design: <code>OrderProcessor</code> with <code>processOrder(paymentType : String)</code> uses a <code>PaymentProcessor</code> that has <code>processMadaPayment(amount, paymentInfo)</code> and <code>processVisaPayment(amount, paymentInfo)</code>. More payment types are coming. Which design pattern can you use to make your implementation more maintainable?",
+   "s": 1,
+   "t": "Check · Which pattern",
+   "h": "The payment processor",
+   "q": "You are required to implement a payment processor. The current design: <code>OrderProcessor</code> with <code>processOrder(paymentType : String)</code> uses a <code>PaymentProcessor</code> that has <code>processMadaPayment(amount, paymentInfo)</code> and <code>processVisaPayment(amount, paymentInfo)</code>. More payment types are coming. Which design pattern can you use to make your implementation more maintainable?"
+  },
+  {
+   "id": "coupling-def",
+   "fp": "2|Coupling|Coupling: a change here forces a change there|",
+   "s": 2,
+   "t": "Coupling",
+   "h": "Coupling: a change here forces a change there",
+   "q": ""
+  },
+  {
+   "id": "coupling-types",
+   "fp": "2|Coupling|Kinds of coupling, from tightest to loosest|",
+   "s": 2,
+   "t": "Coupling",
+   "h": "Kinds of coupling, from tightest to loosest",
+   "q": ""
+  },
+  {
+   "id": "content",
+   "fp": "2|Coupling|Content coupling: changing another module's internal data|",
+   "s": 2,
+   "t": "Coupling",
+   "h": "Content coupling: changing another module's internal data",
+   "q": ""
+  },
+  {
+   "id": "content-database",
+   "fp": "2|Coupling|Content coupling through internal steps|",
+   "s": 2,
+   "t": "Coupling",
+   "h": "Content coupling through internal steps",
+   "q": ""
+  },
+  {
+   "id": "check-database",
+   "fp": "2|Check · Name the coupling|The Database helper methods|Instead of calling <code>executeQuery</code>, the developer of <code>DataConsumer</code> called the helper methods <code>connect()</code>, <code>runQuery(query)</code> and <code>closeConnection()</code> of <code>Database</code> directly. Select the type of coupling present here.",
+   "s": 2,
+   "t": "Check · Name the coupling",
+   "h": "The Database helper methods",
+   "q": "Instead of calling <code>executeQuery</code>, the developer of <code>DataConsumer</code> called the helper methods <code>connect()</code>, <code>runQuery(query)</code> and <code>closeConnection()</code> of <code>Database</code> directly. Select the type of coupling present here."
+  },
+  {
+   "id": "control",
+   "fp": "2|Coupling|Control coupling: a flag tells the callee what to do|",
+   "s": 2,
+   "t": "Coupling",
+   "h": "Control coupling: a flag tells the callee what to do",
+   "q": ""
+  },
+  {
+   "id": "stamp",
+   "fp": "2|Coupling|Stamp coupling: a whole application class as a parameter|",
+   "s": 2,
+   "t": "Coupling",
+   "h": "Stamp coupling: a whole application class as a parameter",
+   "q": ""
+  },
+  {
+   "id": "check-stamp",
+   "fp": "2|Check · Name the coupling|The Emailer|<pre class=\"code\">public class Emailer {\n    public void sendEmail(Employee e, String text) { ... }\n}</pre>The method uses only the employee's name and e-mail address. Which coupling is this, and how can it be reduced?",
+   "s": 2,
+   "t": "Check · Name the coupling",
+   "h": "The Emailer",
+   "q": "<pre class=\"code\">public class Emailer {\n    public void sendEmail(Employee e, String text) { ... }\n}</pre>The method uses only the employee's name and e-mail address. Which coupling is this, and how can it be reduced?"
+  },
+  {
+   "id": "data-and-others",
+   "fp": "2|Coupling|Data coupling, common coupling and the other four|",
+   "s": 2,
+   "t": "Coupling",
+   "h": "Data coupling, common coupling and the other four",
+   "q": ""
+  },
+  {
+   "id": "check-data",
+   "fp": "2|Check · The ladder|Only simple parameters|Two modules communicate only by passing simple parameters (e.g., int, String). This is:",
+   "s": 2,
+   "t": "Check · The ladder",
+   "h": "Only simple parameters",
+   "q": "Two modules communicate only by passing simple parameters (e.g., int, String). This is:"
+  },
+  {
+   "id": "coupling-patterns",
+   "fp": "2|Coupling|Patterns that cut coupling: Facade and the Law of Demeter|",
+   "s": 2,
+   "t": "Coupling",
+   "h": "Patterns that cut coupling: Facade and the Law of Demeter",
+   "q": ""
+  },
+  {
+   "id": "check-demeter",
+   "fp": "2|Check · Least Knowledge|Its key benefit|What is a key benefit of adhering to the Principle of Least Knowledge in software design?",
+   "s": 2,
+   "t": "Check · Least Knowledge",
+   "h": "Its key benefit",
+   "q": "What is a key benefit of adhering to the Principle of Least Knowledge in software design?"
+  },
+  {
+   "id": "cohesion-def",
+   "fp": "3|Cohesion|Cohesion: what lives inside one module|",
+   "s": 3,
+   "t": "Cohesion",
+   "h": "Cohesion: what lives inside one module",
+   "q": ""
+  },
+  {
+   "id": "cohesion-types",
+   "fp": "3|Cohesion|Types of cohesion: functional is the strongest|",
+   "s": 3,
+   "t": "Cohesion",
+   "h": "Types of cohesion: functional is the strongest",
+   "q": ""
+  },
+  {
+   "id": "check-cohesion-types",
+   "fp": "3|Check · Name the cohesion|Grouped for no reason|A module whose elements are grouped together for no meaningful reason has:",
+   "s": 3,
+   "t": "Check · Name the cohesion",
+   "h": "Grouped for no reason",
+   "q": "A module whose elements are grouped together for no meaningful reason has:"
+  },
+  {
+   "id": "worked-report",
+   "fp": "3|Cohesion|Putting it together: coupling and cohesion in one class|",
+   "s": 3,
+   "t": "Cohesion",
+   "h": "Putting it together: coupling and cohesion in one class",
+   "q": ""
+  },
+  {
+   "id": "check-content-reduce",
+   "fp": "4|Check · Mixed|Reducing content coupling|How can content coupling be reduced in a software system to get a better design?",
+   "s": 4,
+   "t": "Check · Mixed",
+   "h": "Reducing content coupling",
+   "q": "How can content coupling be reduced in a software system to get a better design?"
+  },
+  {
+   "id": "check-decorator-ocp",
+   "fp": "4|Check · Mixed|Open-Closed inside a pattern|[Decorator Pattern, coffee example] To add a new flavor, you have to add a single class and modify the base object (Beverage).",
+   "s": 4,
+   "t": "Check · Mixed",
+   "h": "Open-Closed inside a pattern",
+   "q": "[Decorator Pattern, coffee example] To add a new flavor, you have to add a single class and modify the base object (Beverage)."
+  },
+  {
+   "id": "story-recap",
+   "fp": "4|Recap|Explain the three ideas in your own words|",
+   "s": 4,
+   "t": "Recap",
+   "h": "Explain the three ideas in your own words",
+   "q": ""
+  },
+  {
+   "id": "summary",
+   "fp": "4|Summary|Chapter 4 on one page|",
+   "s": 4,
+   "t": "Summary",
+   "h": "Chapter 4 on one page",
+   "q": ""
+  },
+  {
+   "id": "concept-index",
+   "fp": "4|Concept index|Jump to the slide that explains each idea|",
+   "s": 4,
+   "t": "Concept index",
+   "h": "Jump to the slide that explains each idea",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "4|Finish||",
+   "s": 4,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-14"
+  },
+  {
+   "id": "check-shelf",
+   "fp": "1|Check · Recognise it|Which principle does the revision follow?|A team is building bookstore software. In the first design, <code>Shelf</code> points to <code>Book</code> and to <code>DVD</code>. In the team leader's revised design, <code>Shelf</code> points to the interface <code>Item</code>, which Book and DVD implement. Which principle does the revised design follow?",
+   "s": 1,
+   "t": "Check · Recognise it",
+   "h": "Which principle does the revision follow?",
+   "q": "A team is building bookstore software. In the first design, <code>Shelf</code> points to <code>Book</code> and to <code>DVD</code>. In the team leader's revised design, <code>Shelf</code> points to the interface <code>Item</code>, which Book and DVD implement. Which principle does the revised design follow?",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-content-fix",
+   "fp": "2|Check · The fix|Which principle helps avoid content coupling?|Which design principle helps avoid content coupling?",
+   "s": 2,
+   "t": "Check · The fix",
+   "h": "Which principle helps avoid content coupling?",
+   "q": "Which design principle helps avoid content coupling?",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-control",
+   "fp": "2|Check · Name the coupling|routineX|This code suffers from:<pre class=\"code\">public void routineX(String command) {\n    if (command.equals(\"drawCircle\")) {\n        drawCircle();\n    } else {\n        drawRectangle();\n    }\n}</pre>",
+   "s": 2,
+   "t": "Check · Name the coupling",
+   "h": "routineX",
+   "q": "This code suffers from:<pre class=\"code\">public void routineX(String command) {\n    if (command.equals(\"drawCircle\")) {\n        drawCircle();\n    } else {\n        drawRectangle();\n    }\n}</pre>",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-ladder",
+   "fp": "2|Check · The ladder|True or false|[Coupling] Content coupling, where one module directly changes the internal data of another module, is the loosest type of coupling.",
+   "s": 2,
+   "t": "Check · The ladder",
+   "h": "True or false",
+   "q": "[Coupling] Content coupling, where one module directly changes the internal data of another module, is the loosest type of coupling.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-cohesion-def",
+   "fp": "3|Check · Cohesion or coupling|True or false|Cohesion measures the link between different components.",
+   "s": 3,
+   "t": "Check · Cohesion or coupling",
+   "h": "True or false",
+   "q": "Cohesion measures the link between different components.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-functional",
+   "fp": "4|Check · Mixed|True or false|[Cohesion] Functional cohesion, where every element of a module contributes to a single well-defined task, is the strongest type of cohesion.",
+   "s": 4,
+   "t": "Check · Mixed",
+   "h": "True or false",
+   "q": "[Cohesion] Functional cohesion, where every element of a module contributes to a single well-defined task, is the strongest type of cohesion.",
+   "retired": "2026-12-15"
+  }
+ ]
+}

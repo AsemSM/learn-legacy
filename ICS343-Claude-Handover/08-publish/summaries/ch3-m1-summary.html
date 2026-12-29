@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICS 343 Ch3 M1 summary: Module 1: Data-link basics and framing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;--card:#FFFFFF;--soft:#F2F4F6;--ink:#15181C;--text:#2B2F35;--muted:#5F656D;--line:#DDE1E6;--line2:#EBEDF0;
+  --accent:#2E4A66;--accent-soft:#EBF0F5;--accent-line:#B7C6D5;
+  --amber:#9A7300;--amber-soft:#FAF1CF;--amber-line:#E6D184;--amber-ink:#6B5000;
+  --good:#2A7049;--good-soft:#EEF5F0;--good-line:#B6D5C2;--bad:#B03A2E;--bad-soft:#FBF0EE;--bad-line:#EAC3BC;
+  --mark:#FFE36E;--mark-ink:#15181C;
+  --f-head:"Literata",Georgia,"Times New Roman",serif;--f-read:"Literata",Georgia,"Times New Roman",serif;
+  --f-ui:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--r:12px}
+[data-theme="dark"]{
+  --bg:#141518;--card:#1B1D21;--soft:#212429;--ink:#E6E7E9;--text:#C8CACD;--muted:#8F949B;--line:#2B2F35;--line2:#22252A;
+  --accent:#A0B4C8;--accent-soft:#1F2731;--accent-line:#3A4B5D;
+  --amber:#D9B65A;--amber-soft:#29241A;--amber-line:#4F4426;--amber-ink:#DCC27A;
+  --good:#86C29C;--good-soft:#18211C;--good-line:#2E4838;--bad:#E39184;--bad-soft:#251B1A;--bad-line:#55322C;
+  --mark:#DCC04F;--mark-ink:#141518}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 var(--f-read);-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;font:600 14px/1.3 var(--f-ui);color:var(--muted)}
+.tgl{font:600 14px var(--f-ui);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer}
+.tgl:hover{border-color:var(--accent-line)}
+h1{font:700 34px/1.2 var(--f-head);color:var(--ink);margin:18px 0 8px;letter-spacing:-.01em}
+.lede{font-size:18px;color:var(--text);margin:0 0 18px}
+h2{font:700 24px/1.25 var(--f-head);color:var(--ink);margin:48px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font:600 18.5px/1.3 var(--f-ui);color:var(--ink);margin:26px 0 6px}
+p{margin:0 0 12px}
+b,strong{color:var(--ink)}
+ul,ol{margin:0 0 12px;padding-left:1.3em} li+li{margin-top:.35em} li::marker{color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:.04em .2em;margin:0 -.06em;border-radius:.2em .35em .25em .3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark b,mark strong,mark code{color:var(--mark-ink);background:none}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+code{background:var(--soft);padding:.08em .32em;border-radius:5px;color:var(--ink)}
+.toc{font:15px/1.5 var(--f-ui);background:var(--soft);border-radius:var(--r);padding:14px 18px;margin:8px 0 6px}
+.toc b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.toc ol{margin:0;columns:2;column-gap:28px}
+.toc a{color:var(--accent);text-decoration:none} .toc a:hover{text-decoration:underline}
+.link{font-style:italic;color:var(--muted);border-left:3px solid var(--accent-line);padding:2px 0 2px 12px;margin:14px 0 4px}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font:15.5px/1.45 var(--f-ui)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--ink);font-weight:700;background:var(--soft)}
+td.n,th.n{font-family:var(--f-mono);font-size:14px;white-space:nowrap}
+.tw{overflow-x:auto}
+.f{display:grid;grid-template-columns:minmax(180px,38%) 1fr;gap:4px 18px;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--r);padding:12px 16px;margin:10px 0 14px}
+.f .eq{font:600 16px/1.5 var(--f-mono);color:var(--ink)}
+.f .what{font:15.5px/1.5 var(--f-ui)}
+.f .what span{display:block;color:var(--muted)}
+.ex{background:var(--soft);border-radius:var(--r);padding:12px 16px;margin:10px 0 16px;font-size:16px}
+.ex>.lbl,.act>.lbl,.warn>.lbl,.err>.lbl{display:block;font:700 12.5px/1.2 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ex pre{font:14px/1.5 var(--f-mono);color:var(--ink);margin:6px 0;white-space:pre-wrap}
+.act{border:1px solid var(--good-line);background:var(--good-soft);border-radius:var(--r);padding:12px 16px;margin:12px 0 16px;font-size:16px}
+.act>.lbl{color:var(--good)}
+.warn{border:1px solid var(--bad-line);background:var(--bad-soft);border-radius:var(--r);padding:12px 16px;margin:12px 0 16px;font-size:16px}
+.warn>.lbl{color:var(--bad)}
+.err{border:1px solid var(--amber-line);background:var(--amber-soft);border-radius:var(--r);padding:12px 16px;margin:12px 0 16px;font-size:16px}
+.err>.lbl{color:var(--amber-ink)}
+.ans{font-weight:700;color:var(--ink)}
+footer{margin-top:50px;font:14px var(--f-ui);color:var(--muted)}
+@media (max-width:620px){.f{grid-template-columns:1fr}.toc ol{columns:1}h1{font-size:28px}body{font-size:16.5px}}
+@media print{
+  :root,[data-theme="dark"]{--bg:#fff;--card:#fff;--soft:#F2F4F6;--ink:#000;--text:#1b1b1b;--muted:#555;--line:#ccc;--accent:#2E4A66;--accent-soft:#F3F6F9;--accent-line:#B7C6D5;--amber-soft:#FBF4DA;--amber-line:#E6D184;--amber-ink:#6B5000;--good:#2A7049;--good-soft:#F2F8F4;--good-line:#B6D5C2;--bad:#B03A2E;--bad-soft:#FCF3F1;--bad-line:#EAC3BC;--mark:#FFE36E;--mark-ink:#000}
+  body{font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:none;padding:0}
+  .tgl,.toc{display:none}
+  h2{break-after:avoid;margin-top:26px}
+  h3{break-after:avoid}
+  .f,.ex,.act,.warn,.err,table{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>ICS 343 · Chapter 3 · Module summary</span><button class="tgl" id="tgl" type="button">Light mode</button></div>
+<h1>Module 1: Data-link basics and framing</h1>
+<p class="lede">The physical layer pushes bits down a wire, but a raw bit stream does not say where one message ends, who it is for, or whether anything was lost. <mark>The data-link layer packs bits into frames and delivers them node to node, one link at a time.</mark> This module sets up the vocabulary of the chapter (nodes, links, DLC and MAC), then teaches the main skill, <b>framing</b>: how the receiver finds a frame's edges, and how <b>byte stuffing</b> and <b>bit stuffing</b> stop the data from faking an edge.</p>
+
+<nav class="toc"><b>Contents</b><ol>
+<li><a href="#nodes">Nodes, links and hop-by-hop frames</a></li>
+<li><a href="#links">Point-to-point vs broadcast; DLC vs MAC</a></li>
+<li><a href="#framing">Why frames, fixed vs variable size</a></li>
+<li><a href="#byte">Character-oriented framing and byte stuffing</a></li>
+<li><a href="#bit">Bit-oriented framing and bit stuffing</a></li>
+<li><a href="#unstuff">The receiver: unstuffing</a></li>
+<li><a href="#compare">Byte stuffing vs bit stuffing</a></li>
+<li><a href="#flow">Flow and error control, stop-and-wait</a></li>
+<li><a href="#mistakes">Common mistakes and errata</a></li>
+<li><a href="#activities">Class activities: final answers</a></li>
+</ol></nav>
+
+<h2 id="nodes">1. Nodes, links and hop-by-hop frames</h2>
+<p><b>Hosts and routers are nodes.</b> The networks between them are <b>links</b>; a LAN between two routers, or a point-to-point line, is one link.</p>
+<div class="tw"><table><tr><th>Layers</th><th>Scope</th><th>Moves</th></tr>
+<tr><td>Application, transport, network</td><td><b>End-to-end</b> (source host to destination host)</td><td>Messages, segments, datagrams</td></tr>
+<tr><td>Data link</td><td><b>Node-to-node</b> (one link)</td><td>Frames</td></tr>
+<tr><td>Physical</td><td><b>Node-to-node</b> (one link)</td><td>Bits</td></tr></table></div>
+<p>Every link has its own data-link connection. A <b>host</b> uses one data-link layer; a <b>router</b> uses <b>two</b>, one for the link the data comes in on and one for the link it leaves on. A switch sits inside one link and creates no new data-link connection.</p>
+<div class="ex"><span class="lbl">Example (professor's figure)</span>Alice's data passes routers R2, R4, R5, R7 to reach Bob: <b>5 links</b>, so <b>5 separate data-link connections</b>.</div>
+<p>Like a parcel that changes couriers at every city, the sender <b>encapsulates</b> the datagram in a frame for link 1. <mark>Every router decapsulates the frame, reads the datagram, and encapsulates it again in a new frame for the next link</mark>, whose format may differ (type 1 frame on link 1, type 2 frame on link 2).</p>
+<div class="f"><div class="eq">links = routers + 1<br>frames = links</div><div class="what">For a chain of routers between two hosts. The source builds one frame, and each router builds one more.</div></div>
+<div class="ex"><span class="lbl">Example</span>3 routers between two hosts: 4 links, so <b>4 frames</b> carry the datagram.</div>
+
+<p class="link">Not every link is the same: some join exactly two devices, others are shared. That difference splits the data-link layer in two.</p>
+
+<h2 id="links">2. Point-to-point vs broadcast; DLC vs MAC</h2>
+<div class="tw"><table><tr><th></th><th>Point-to-point link</th><th>Broadcast link</th></tr>
+<tr><td>Devices</td><td>Dedicated to <b>two</b></td><td><b>Shared</b> by several pairs</td></tr>
+<tr><td>Capacity</td><td>The two use the <b>whole</b> capacity</td><td>Each pair gets <b>part</b> (half when two pairs talk)</td></tr>
+<tr><td>Examples</td><td>Home phone line, leased line, PPP line</td><td>Cellular, Wi-Fi, hub-based LAN</td></tr>
+<tr><td>Sublayers needed</td><td>DLC only</td><td>DLC + MAC</td></tr></table></div>
+<div class="tw"><table><tr><th>Sublayer</th><th>Job</th><th>Needed on</th></tr>
+<tr><td><b>DLC</b> (data-link control)</td><td>Framing, flow control, error control</td><td>Every link</td></tr>
+<tr><td><b>MAC</b> (media access control)</td><td>Decides which station may use the medium now</td><td>Broadcast links only</td></tr></table></div>
+<p><mark>A point-to-point link needs no MAC sublayer.</mark> Modules 2 and 3 are DLC; Modules 4 and 5 are MAC.</p>
+<div class="act"><span class="lbl">Class activity A1 (poll)</span>Wi-Fi: <span class="ans">broadcast, DLC + MAC</span>. Ethernet hub: <span class="ans">broadcast, DLC + MAC</span>. PPP line: <span class="ans">point-to-point, DLC only</span>. Leased line: <span class="ans">point-to-point, DLC only</span>.</div>
+
+<p class="link">With the sublayers named, the main DLC job comes first: framing.</p>
+
+<h2 id="framing">3. Why frames, fixed vs variable size</h2>
+<p>A frame, like an envelope, <b>separates one message from the next</b> and carries the <b>destination and source addresses</b>. Frames are kept small because an error costs the whole frame: one damaged bit means resending that frame only. One giant frame would make flow and error control inefficient.</p>
+<div class="tw"><table><tr><th></th><th>Fixed-size framing</th><th>Variable-size framing</th></tr>
+<tr><td>Boundary</td><td><mark>The size itself is the delimiter</mark>: the receiver counts</td><td>The sender marks each boundary with a flag</td></tr>
+<tr><td>Example</td><td>ATM cell: 5-byte header + 48 data = 53 bytes</td><td>Character-oriented (flag byte) or bit-oriented (01111110)</td></tr>
+<tr><td>Stuffing</td><td>Not needed</td><td>Byte stuffing or bit stuffing</td></tr></table></div>
+
+<p class="link">With variable-size frames the receiver reads until it sees the flag again. The catch is that the data can contain the flag pattern too.</p>
+
+<h2 id="byte">4. Character-oriented framing and byte stuffing</h2>
+<p>For 8-bit characters, the frame is whole bytes: <b>Flag, Header, Data, Trailer, Flag</b>. The 1-byte flag marks both ends; the header holds addresses and control; the trailer holds error-detection bits. Because the data can be anything (text, an image, a program), <b>the flag byte may appear inside the data</b> and end the frame early.</p>
+<p>The fix is an escape byte, <b>ESC</b>, like the backslash in <code>\"</code>.</p>
+<ul><li><b>Sender:</b> <mark>add one ESC before every flag and every ESC in the data.</mark> Ordinary bytes are never touched.</li>
+<li><b>Receiver:</b> on seeing an ESC, remove it and keep the next byte as data, whatever it is. A flag not after an ESC is a real boundary.</li></ul>
+<p>The ESC bytes must be stuffed too: the receiver deletes every ESC it sees, so a bare data ESC would be deleted and the byte after it wrongly treated as escaped.</p>
+<div class="f"><div class="eq">stuffed size = payload + flags + ESCs</div><div class="what">One extra byte for each flag byte and each ESC byte in the data.</div></div>
+<div class="tw"><table><tr><th>Data</th><th>Sent</th><th>Extra bytes</th></tr>
+<tr><td class="n">A FLAG B</td><td class="n">A ESC FLAG B</td><td>+1</td></tr>
+<tr><td class="n">A ESC B</td><td class="n">A ESC ESC B</td><td>+1</td></tr>
+<tr><td class="n">A ESC FLAG B</td><td class="n">A ESC ESC ESC FLAG B</td><td>+2</td></tr>
+<tr><td class="n">A ESC ESC B</td><td class="n">A ESC ESC ESC ESC B</td><td>+2</td></tr></table></div>
+<div class="ex"><span class="lbl">Example</span>A 20-byte payload with 3 flags and 2 ESCs: 20 + 3 + 2 = <b>25 bytes</b>.</div>
+<div class="act"><span class="lbl">Class activity A2 (book P3-1). E = escape, F = flag, D = data</span>Payload <code>D E D D F D D E E D F D</code> (12 bytes, 5 special). Stuffed: <span class="ans"><code>D E E D D E F D D E E E E D E F D</code></span>, 12 + 5 = <span class="ans">17 bytes</span>.</div>
+
+<p class="link">Byte stuffing assumes the data is whole bytes. When the data is just a sequence of bits, the fix must work on single bits.</p>
+
+<h2 id="bit">5. Bit-oriented framing and bit stuffing</h2>
+<p>The flag is the bit pattern <b>01111110</b> (a 0, six 1s, a 0) at both ends. Data can fake it only by containing six 1s in a row, so the sender makes that impossible.</p>
+<p><mark>Rule: after five 1s in a row in the data, the sender inserts a 0, whatever the next bit is, and restarts the count.</mark> The real flags at the two ends are never stuffed. A run at the very start of the data counts too.</p>
+<div class="f"><div class="eq">stuffed 0s in a run of n ones = ⌊n ÷ 5⌋</div><div class="what">One 0 per complete group of five 1s. A run of exactly five still gets one; a run of eleven gets two.</div></div>
+<div class="ex"><span class="lbl">Example (professor's slide)</span><pre>Data:    0001111111001111101000        (22 bits)
+Stuffed: 000111110110011111001000      (24 bits)</pre>The run of seven 1s gets a 0 after its fifth 1; the run of exactly five gets a 0 even though the next bit is already 0. Flag-like data 01111110 is sent as 011111010.</div>
+<div class="ex"><span class="lbl">Example</span>A 0 followed by fifteen 1s: groups end at the 5th, 10th and 15th 1, so <b>3</b> zeros are stuffed (the last one even though no data follows).</div>
+<div class="ex"><span class="lbl">Example: why stuffing exists</span>Payload 0011011111101 contains 01111110. With stuffing it is sent as 00110111110101 and arrives intact. Without stuffing, the receiver takes the inner 01111110 as the closing flag and delivers only 0011.</div>
+<div class="act"><span class="lbl">Class activity A3 (book P3-2)</span>Payload <code>0001111111001111101000111111111110000111</code> (40 bits; runs of 7, 5 and 11 ones get 1, 1 and 2 zeros).<br>Stuffed: <span class="ans"><code>00011111011001111100100011111011111010000111</code></span>, 40 + 4 = <span class="ans">44 bits</span>.</div>
+
+<p class="link">The receiver must undo exactly what the sender did, and that explains why the sender stuffs even when the next bit is already 0.</p>
+
+<h2 id="unstuff">6. The receiver: unstuffing</h2>
+<p>The receiver keeps the same count of 1s. <mark>After five 1s in a row it looks at the next bit: a 0 was stuffed, so it removes it and restarts the count; a 1 makes six 1s, which only a flag has, so the frame ends there.</mark></p>
+<p>The receiver removes the 0 after every five 1s with no exceptions, because it cannot know what the sender's next bit was. If the sender skipped stuffing for <code>0111110</code>, the receiver would delete the real 0 and deliver <code>011111</code>, one bit short.</p>
+<div class="ex"><span class="lbl">Example</span>Received between flags: 01111101111101001111100. Remove the 0 after each run of five 1s (3 removed): delivered <b>01111111111100111110</b> (20 bits). If noise turns a stuffed 0 into 1, the receiver sees six 1s and aborts the frame.</div>
+
+<h2 id="compare">7. Byte stuffing vs bit stuffing</h2>
+<div class="tw"><table><tr><th></th><th>Byte stuffing</th><th>Bit stuffing</th></tr>
+<tr><td>Framing</td><td>Character-oriented (8-bit characters)</td><td>Bit-oriented (any number of bits)</td></tr>
+<tr><td>Flag</td><td>A special flag byte</td><td>01111110</td></tr>
+<tr><td>Sender adds</td><td>One ESC byte before every flag and every ESC in the data</td><td>One 0 bit after every five 1s in a row</td></tr>
+<tr><td>Receiver removes</td><td>Each ESC; keeps the byte after it</td><td>The 0 after five 1s (a 1 there means a flag)</td></tr>
+<tr><td>Overhead</td><td>+1 byte per flag or ESC in the data</td><td>+1 bit per group of five 1s</td></tr>
+<tr><td>Used by</td><td>PPP (Module 3)</td><td>HDLC (Module 3)</td></tr></table></div>
+
+<p class="link">Once frames exist, DLC has two more jobs: keep the sender from overwhelming the receiver, and get lost or damaged frames sent again.</p>
+
+<h2 id="flow">8. Flow and error control, stop-and-wait</h2>
+<div class="tw"><table><tr><th></th><th>Flow control</th><th>Error control</th></tr>
+<tr><td>Problem</td><td>A fast <b>producer</b> (sender) overflows a slow <b>consumer</b> (receiver) with a limited buffer</td><td>Frames are <b>lost</b> or <b>damaged</b> on the way</td></tr>
+<tr><td>Fix</td><td>Feedback from receiver to sender: "slow down"</td><td>Detect the lost or damaged frame and have it <b>sent again</b></td></tr></table></div>
+<p><mark>At the data-link layer both are done with ARQ (Automatic Repeat Request).</mark></p>
+<p><b>Stop-and-wait</b> is the simplest ARQ: the sender sends <b>one frame</b>, then waits for its <b>ACK</b> before sending the next. That is flow control, since the receiver never holds more than one frame. Error control comes from two tools: a <b>CRC</b> in every frame reveals damage, and a <b>timer</b> reveals loss.</p>
+<div class="tw"><table><tr><th>Scenario</th><th>What happens</th></tr>
+<tr><td>Normal</td><td>Frame arrives, ACK returns, next frame is sent</td></tr>
+<tr><td>Frame lost</td><td>No ACK; timer expires; sender resends</td></tr>
+<tr><td>Frame damaged</td><td>CRC fails; receiver discards it and sends no ACK; timer expires; sender resends</td></tr></table></div>
+<p>A CRC only <b>detects</b>; it cannot say which bits are wrong. How detection works is Module 2.</p>
+
+<h2 id="mistakes">9. Common mistakes and errata</h2>
+<div class="warn"><span class="lbl">Watch out</span><ul>
+<li>Counting routers instead of links: links = routers + 1, and every link carries its own frame.</li>
+<li>Saying a router has one data-link layer. It has two (in and out).</li>
+<li>Putting MAC on a point-to-point link. MAC is only for broadcast links.</li>
+<li>Stuffing only the flags. ESC bytes in the data also get an ESC (20 bytes with 3 flags and 2 ESCs becomes 25, not 23).</li>
+<li>Adding two bytes per special byte. It is one ESC each.</li>
+<li>Skipping the stuffed 0 when the next bit is already 0. The rule is "whatever the next bit is".</li>
+<li>Stuffing once per run. The count restarts after each stuffed 0, so a run of eleven 1s gets two 0s.</li>
+<li>Stuffing the real flags at the ends of the frame. They are never stuffed.</li>
+<li>Confusing flow control (receiver too slow) with error control (frame lost or damaged).</li>
+<li>Thinking a CRC repairs bits. It only detects; stop-and-wait resends.</li></ul></div>
+<div class="err"><span class="lbl">Errata</span><ul>
+<li><b>Slide 20 (A3 answer):</b> it says "one in each run of five 1s". The first run is <b>seven</b> 1s; it still gets one stuffed 0, after its fifth 1. The answer (44 bits) is correct.</li>
+<li><b>Slide 21 (flow control figure):</b> both nodes are labelled "Producer". The receiving node is the <b>consumer</b>.</li></ul></div>
+
+<h2 id="activities">10. Class activities: final answers</h2>
+<div class="tw"><table><tr><th>Activity</th><th>Final answer</th></tr>
+<tr><td>Alice to Bob</td><td>5 links, 5 data-link connections; host 1 data-link layer, router 2</td></tr>
+<tr><td>A1 (poll)</td><td>Wi-Fi and hub: broadcast (DLC + MAC); PPP and leased line: point-to-point (DLC only)</td></tr>
+<tr><td>A2 (byte stuffing)</td><td>D E E D D E F D D E E E E D E F D (17 bytes)</td></tr>
+<tr><td>A3 (bit stuffing)</td><td>00011111011001111100100011111011111010000111 (44 bits)</td></tr></table></div>
+
+<footer>Summary built from the Chapter 3 lesson deck and the professor's slides. Numbers recomputed.</footer>
+</div>
+<script>
+(function(){var h=document.documentElement,b=document.getElementById('tgl');
+try{var s=localStorage.getItem('ics343-sum-theme');if(s)h.setAttribute('data-theme',s);}catch(e){}
+function lab(){b.textContent=h.getAttribute('data-theme')==='dark'?'Light mode':'Dark mode';}
+lab();b.addEventListener('click',function(){var t=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',t);try{localStorage.setItem('ics343-sum-theme',t);}catch(e){}lab();});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+0 start rem513 
+1 three-ways rem795 
+2 repeater rem689 
+3 hub rem672 
+4 switch-table rem673 
+5 two-at-once rem711 
+8 who-fills rem818 
+9 learning rem0 
+10 odd-cases rem688 
+13 loop rem807 
+14 block-a-port rem726 
+15 tree-steps rem0 
+16 tree-fails rem672 
+17 tree-lans rem0 
+20 broadcast-domain rem770 
+21 router-rewrites rem749 
+22 three-devices rem699 
+25 regroup rem770 
+26 vlan rem689 
+27 vlan-broadcast rem689 
+28 membership rem690 
+29 configuration rem724 
+31 two-buildings rem737 
+32 trunk rem772 
+33 gains rem699 
+35 finish rem0 
+ERR []

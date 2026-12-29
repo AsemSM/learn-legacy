@@ -1,0 +1,6 @@
+const fs=require("fs"),W=s=>s.replace(/<[^>]+>/g,' ').trim().split(/\s+/).filter(Boolean),X={"top-in-memory":"reads","scope":"locks"};let A=0,B=0,a1=0,b1=0;
+for(const c of ['ch6','ch7','ch8a','ch8b','ch9a','ch9b']){const L=d=>{const S=[];new Function('S','window','document',fs.readFileSync(d+'/'+c+'/content.js','utf8'))(S,{},{});return S},o=L('../07-backups/2026-12-24-deep/db321'),n=L('courses/db321');let x=0,y=0;const G={};
+for(const s of o)if(s.idea){const k=X[s.id]||(s.id==='lab'&&c==='ch8b'?'tuning':s.id==='lab'&&c==='ch9b'?'savepoint':s.id);G[k]=(G[k]||'')+' '+s.idea+' '+(s.key||'');x+=W(s.idea+' '+(s.key||'')).length;a1++}
+for(const s of n)if(s.idea){const t=s.idea+' '+(s.key||'');y+=W(t).length;b1++;const p=(re)=>[...new Set([...G[s.id].matchAll(re)].map(m=>m[1]))].filter(v=>!new Set([...t.matchAll(re)].map(m=>m[1])).has(v));const l=p(/data-(?:ln|t)="([^"]+)"/g);if(l.length)console.log('lost',c,s.id,l.join(' | '));if(/<p>\s*<\/p>|  |\. \.|,,|\.\./.test(t))console.log('odd',c,s.id)
+const bo=[...G[s.id].matchAll(/<b>(.*?)<\/b>/g)].map(m=>m[1]).filter(v=>!t.toLowerCase().includes(v.replace(/[.,]$/,'').toLowerCase()));if(bo.length)console.log('bold',c,s.id,bo.join(' | '))}
+A+=x;B+=y;console.log(c,x,'>',y)}console.log(A,B,a1,b1)

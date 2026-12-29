@@ -1,0 +1,317 @@
+[
+ {
+  "mod": 2,
+  "slide": 2,
+  "hook": "m2_burstrow",
+  "vp": 1180,
+  "what": "flipped single, pair with gap, unflip, slide example, reset, all 16, edges, adjacent",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 3,
+  "hook": "m2_burst",
+  "vp": 1180,
+  "what": "calculator: default, 8 computed cases incl. all units, sub-bit, 0/negative/empty/junk/huge; fill-in m2-b1: empty, correct sets [['3', '24', '200', '200000'], ['3 bits', '24 bits', '200 bits', '200,000'], [' 3', '24.0', '2e2', '200 000']], 4 wrong sets (marks+hints), show answers, Enter key",
+  "ok": true,
+  "details": "NOTE: huge input shows: bits = rate × time = 1,000,000,000,000,000,100,000,000,000,000,000 bits/s × 1e+24 s = 1,000,000,000,000,000,00 || NOTE: \"5x\" silently read as 5: bits = rate × time = 5,000 bits/s × 0.000002 s = 0.01 bits Less than one bit: th || NOTE: 0.5 µs shows: bits = rate × time = 1,000,000 bits/s × 5e-7 s = 0.5 bits Less than one bit: the noise is "
+ },
+ {
+  "mod": 2,
+  "slide": 7,
+  "hook": "m2_cases",
+  "vp": 1180,
+  "what": "predict m2-cases: right first, wrong then right, wrong twice (4 options)",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 8,
+  "hook": "m2_b2a",
+  "vp": 1180,
+  "what": "fill-in m2-b2a: empty, correct sets [['20', '25', '5', '256', '768'], ['20 bits', '25 bits', '5', '256', '768']], 3 wrong sets (marks+hints), show answers, Enter key",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 10,
+  "hook": "m2_chan",
+  "vp": 1180,
+  "what": "all 4 datawords × all 8 error patterns, compared with independent table",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 12,
+  "hook": "m2_hd",
+  "vp": 1180,
+  "what": "XOR tool: default, 12 random pairs vs independent calc, spaces, zero, unequal length, empty/non-binary, 60-bit; typeCheck m2-hdq: empty/blank, correct formats ['3', ' 3 '], 4 wrong answers (hints checked), junk ['abc', '???', '-1', '9999999'], show answer",
+  "ok": true,
+  "details": "NOTE: \"three\" not accepted || NOTE: \"3.0\" not accepted || NOTE: \"d=3\" not accepted || NOTE: \"03\" not accepted"
+ },
+ {
+  "mod": 2,
+  "slide": 13,
+  "hook": "m2_dminp",
+  "vp": 1180,
+  "what": "predict m2-dminp: right first, wrong then right, wrong twice (4 options)",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 14,
+  "hook": "m2_code",
+  "vp": 1180,
+  "what": "4 presets verified (dmin, s, t, linear, cyclic, counterexample, table cells), 10 random codes vs independent calc, comma/brace input, empty/single/unequal/non-binary/duplicate/64-word",
+  "ok": false,
+  "details": "duplicate codewords \"101 101\" shows \"d 101 101 101 · 0 101 0 · dmin = 0 (closest pair: 101 and 101). So it is guaranteed to detect up to -1 errors and to correct up to -1. Not linear: 101 ⊕ 101 = 000, which \" (negative error counts; should say codewords must be distinct)"
+ },
+ {
+  "mod": 2,
+  "slide": 15,
+  "hook": "m2_b2",
+  "vp": 1180,
+  "what": "fill-in m2-b2: empty, correct sets [['1', '2', '5', '0', '3'], ['1', '2', '5', '0.0', ' 3 ']], 4 wrong sets (marks+hints), show answers, Enter key",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 18,
+  "hook": "m2_c54",
+  "vp": 1180,
+  "what": "typeCheck m2-c54: empty/blank, correct formats ['11011', '1101 1', ' 11011 '], 5 wrong answers (hints checked), junk ['abc', '???', '2', '11011000'], show answer",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 20,
+  "hook": "m2_par5",
+  "vp": 1180,
+  "what": "predict m2-par5p: right first, wrong then right, wrong twice (3 options); 5 scenario buttons, all 32 flip patterns vs independent parity calc",
+  "ok": true,
+  "details": "NOTE: bit labels: ['a3', 'a2', 'a1', 'a0', 'q0']; scenario buttons: ['No error', 'One data bit', 'Parity bit r0', 'r0 and a3', 'a3, a2, a1']"
+ },
+ {
+  "mod": 2,
+  "slide": 22,
+  "hook": "m2_p2ds",
+  "vp": 1180,
+  "what": "stepped to last step (3), back to first, reset",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 23,
+  "hook": "m2_p2d",
+  "vp": 1180,
+  "what": "predict m2-p2dp: right first, wrong then right, wrong twice (3 options); initial grid vs independent calc, 4 presets, reset, 25 random flips (fail marks + verdict), 5 single errors incl. parity cells",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 24,
+  "hook": "m2_b3",
+  "vp": 1180,
+  "what": "fill-in m2-b3: empty, correct sets [['0', '0', '1', '0']], 3 wrong sets (marks+hints), show answers, Enter key",
+  "ok": true,
+  "details": "NOTE: field a (answer 0) also accepts ['20', 'x0', '-0'] because non-binary characters are stripped"
+ },
+ {
+  "mod": 2,
+  "slide": 27,
+  "hook": "m2_cyc",
+  "vp": 1180,
+  "what": "all 16 codewords rotated 4× left and 4× right, 48 XOR pairs, table vs independent CRC codewords",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 28,
+  "hook": "m2_x",
+  "vp": 1180,
+  "what": "typeCheck m2-x: empty/blank, correct formats ['0010', '0 0 1 0'], 5 wrong answers (hints checked), junk ['abc', '2', '00100'], show answer",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 29,
+  "hook": "m2_enc",
+  "vp": 1180,
+  "what": "stepped to last step (5), back to first, reset",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 31,
+  "hook": "m2_dec",
+  "vp": 1180,
+  "what": "stepped to last step (2), back to first, reset",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 33,
+  "hook": "m2_b4",
+  "vp": 1180,
+  "what": "fill-in m2-b4: empty, correct sets [['4', '0101', '1010011110101'], ['4', '0 1 0 1', '101001111 0101']], 5 wrong sets (marks+hints), show answers, Enter key",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 36,
+  "hook": "m2_poly",
+  "vp": 1180,
+  "what": "converter: 10 random bit strings both directions, 7 named polynomials incl. CRC-32, leading zeros, empty/junk/too-large; typeCheck m2-polyq: empty/blank, correct formats ['x^4+x^2+x+1', 'x^4 + x^2 + x + 1', 'X^4+X^2+X+1', '1+x+x^2+x^4', 'x4+x2+x+1'], 5 wrong answers (hints checked), junk ['abc', '???', '23'], show answer",
+  "ok": true,
+  "details": "NOTE: input \"0\" shows: 0 = 0. Degree 0, so 1 bits. || NOTE: input \"1\" shows: 1 = 1. Degree 0, so 1 bits. || NOTE: input \"x^2 + x^2\" shows: 0 = 0. Each power from 0 down to 0 gets a bit: 1 if the term is there, 0 if not. || NOTE: input \"x² + 1\" shows: I cannot read the term \"x²\". Use terms like x^3, x or 1. || NOTE: input \"x^2 + x + 1 + 1\" shows: x2 + x = 110. Each power from 2 down to 0 gets a bit: 1 if the term is there, 0 if not. || NOTE: equivalent form \"x⁴ + x² + x + 1\" rejected || NOTE: equivalent form \"x**4+x**2+x+1\" rejected || NOTE: equivalent form \"x^4 + x^2 + x + 1.\" rejected"
+ },
+ {
+  "mod": 2,
+  "slide": 37,
+  "hook": "m2_std",
+  "vp": 1180,
+  "what": "fill-in m2-std: empty, correct sets [['32', '33', '32'], ['32', '33 bits', '32 bits']], 3 wrong sets (marks+hints), show answers, Enter key",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 38,
+  "hook": "m2_perf",
+  "vp": 1180,
+  "what": "6 presets × 6 burst lengths vs independent rules; invalid L and generator inputs (texts in perf_out)",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 39,
+  "hook": "m2_c32",
+  "vp": 1180,
+  "what": "stepped to last step (4), back to first, reset",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 40,
+  "hook": "m2_b5",
+  "vp": 1180,
+  "what": "fill-in m2-b5: empty, correct sets [[0, 2, '0.992', '0.996'], [0, 2, '0.9921875', '0.99609375'], [0, 2, '.992', '.996'], [0, 2, '0.9922', '0.9961']], 5 wrong sets (marks+hints), show answers, Enter key",
+  "ok": true,
+  "details": "NOTE: probability typed as \"99.2%\" / \"99.6%\" → marks ['✗', '✗'] || NOTE: probability typed as \"127/128\" / \"255/256\" → marks ['✗', '✗'] || NOTE: probability typed as \"0.99\" / \"1.0\" → marks ['✗', '✗'] || NOTE: probability typed as \"1-(1/2)^7\" / \"1-(1/2)^8\" → marks ['✗', '✗'] || NOTE: probability typed as \"99.2\" / \"99.6\" → marks ['✗', '✗']"
+ },
+ {
+  "mod": 2,
+  "slide": 42,
+  "hook": "m2_ck4",
+  "vp": 1180,
+  "what": "stepped to last step (4), back to first, reset",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 43,
+  "hook": "m2_wrapq",
+  "vp": 1180,
+  "what": "typeCheck m2-wrapq: empty/blank, correct formats ['D1CD', 'd1cd', '0xD1CD', '0xd1cd', ' D1CD '], 5 wrong answers (hints checked), junk ['xyz', '???', '53709', '-1'], show answer",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 44,
+  "hook": "m2_cks",
+  "vp": 1180,
+  "what": "16-bit: sender values, 4 scenarios, 8 random edits (3 hex formats), all-FFFF, invalid; 4-bit: same; receiver sum/wrap/complement vs independent calc",
+  "ok": true,
+  "details": "NOTE: all-zero block (4-bit) verdict: Complement is not 0, so the receiver rejects the data. Error detected."
+ },
+ {
+  "mod": 2,
+  "slide": 45,
+  "hook": "m2_swap",
+  "vp": 1180,
+  "what": "predict m2-swap: right first, wrong then right, wrong twice (3 options)",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 49,
+  "hook": "m2_corr",
+  "vp": 1180,
+  "what": "fill-in m2-corr: empty, correct sets [['5', '21', '1'], ['5', '21', '1 error']], 4 wrong sets (marks+hints), show answers, Enter key",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 51,
+  "hook": "m2_hamr",
+  "vp": 1180,
+  "what": "18 values of m incl. boundaries vs independent r; 0/negative/empty/junk/too large",
+  "ok": true,
+  "details": "NOTE: \"10.9\" →  15? yes So r = 4 parity bits, and the codeword has 14 bits."
+ },
+ {
+  "mod": 2,
+  "slide": 52,
+  "hook": "m2_hcov",
+  "vp": 1180,
+  "what": "r1/r2/r4/r8 coverage and highlighted cells vs independent calc; binary and holds rows; fill-in m2-hcovq: empty, correct sets [['r1 r2 r8'], ['r8 r2 r1'], ['1,2,8'], ['1 2 8'], ['r1, r2, r8'], ['r1,r2 and r8'], ['R1 R2 R8'], ['128']], 6 wrong sets (marks+hints), show answers, Enter key",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 53,
+  "hook": "m2_hsend",
+  "vp": 1180,
+  "what": "stepped to last step (5), back to first, reset",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 54,
+  "hook": "m2_hrecv",
+  "vp": 1180,
+  "what": "stepped to last step (5), back to first, reset",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 55,
+  "hook": "m2_ham",
+  "vp": 1180,
+  "what": "default; every single-bit error (11) located and fixed; 12 multi-bit patterns; 9 other datawords (1–11 bits) encoded vs independent Hamming + flips; invalid input",
+  "ok": true,
+  "details": "NOTE: multi-error text example: Syndrome (P8 P4 P2 P1) = 1110 = 14. Position 14 does not exist in an 11-bit codeword, so there must be more than one error. Detected, but not correctable. || NOTE: pressing Enter in the dataword box does not encode (must click Encode)"
+ },
+ {
+  "mod": 2,
+  "slide": 56,
+  "hook": "m2_b7",
+  "vp": 1180,
+  "what": "fill-in m2-b7: empty, correct sets [['7', '4', '4', '14']], 3 wrong sets (marks+hints), show answers, Enter key",
+  "ok": true,
+  "details": ""
+ }
+]

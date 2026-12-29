@@ -1,0 +1,261 @@
+## ch6 start s0 69 | A drawing cannot store a booking 
+An airline has drawn its world: a box for flights, a box for airports, and a line that says each flight arrives somewhere. A database cannot store a drawing, only tables, so this chapter translates one into the other. If you can read the marks, you can say what the tables must look like.
+Press the small mark at either end of the line and watch the tables below.
+KEY Boxes become tables, lines become foreign keys or new tables, and marks become rules on columns.
+## ch6 attributes s1 147 | What the letters after an attribute promise 
+A box in the drawing is an entity: a kind of thing the airline wants to remember, such as a passenger. The words inside are its attributes, the facts it keeps about each one.
+A letter after an attribute is a promise about every passenger. R, required, promises that the value is never missing, and U, unique, that no two passengers share it. The two are independent. Every passenger has a name but two people can both be called Sara Ali, so FullName is only R. Nobody shares a rewards number but many passengers never joined the program, so RewardsNumber is only U.
+A bracket with one U makes the promise about a pair. A passport and a driving licence may carry the same number, but the same number with the same type cannot repeat. The letter P, plural, says that one passenger can have several values.
+KEY R: never missing. U: never shared. No letter: may be missing and may repeat.
+## ch6 line-marks s1 155 | Two marks at each end of the line 
+A line between two entities is a relationship, here that aircraft are assigned to flights. How many there can be, and whether there must be one, is called cardinality, and each end of the line shows it with two marks.
+The mark that touches the box is the maximum. A bar means one, or singular, and a crow’s foot means many, or plural. The mark behind it is the minimum. A circle means there may be none, so the entity beside it is optional. A second bar means at least one, so that entity is required.
+Stand at one box and look across the line: the marks you see at the far end are your answer. From Flight you see a circle and a bar, so one flight has no aircraft yet or one, never two. From Aircraft you see a circle and a crow’s foot, so one aircraft may have no flights or many.
+KEY Nearest the box: maximum. Behind it: minimum. Read them from the other box.
+-- ch6 q-marks (no text)
+## ch6 table-words s2 158 | From a box to a table, and what a NULL is 
+An entity becomes a table with the same name, each attribute becomes a column, and every passenger is then one row. A missing value is stored as NULL, which means “no value here” and is not the same as zero or an empty word.
+Rows have no fixed order, so there is no “third passenger”. To talk about one row we need a column whose value picks out that row and no other, the primary key. Table diagrams mark it with a bullet, a small dot.
+It must be unique, because a value found in two rows picks out neither, and required, because a row with NULL there could not be picked out at all. The bullet already says both, so we never write R or U after a primary key column.
+A column that points at a row of another table by storing its key value is a foreign key, drawn with an arrow to that table.
+KEY Bullet: primary key. Arrow: from a foreign key to the table it points to.
+## ch6 must-should s2 195 | Two things a key must be, three things it should be 
+When several columns are unique and required, any of them could be the primary key, so the book gives three more wishes to choose between them.
+A good key is stable, because other tables store copies of it in their foreign keys. If it changes, every copy and every saved query that mentions it must change too. It is simple, because it is typed and compared very often, and a small whole number is easier for people and faster for the machine than a long word.
+It is also meaningless. Suppose a door handle has the code RED-12 because it is red. When the factory paints it blue, the code has to change, and with it every order that mentions the handle. So meaning is what makes a key unstable.
+Unique and required are conditions, but the other three are preferences that designers sometimes break. A question that asks for a good key means all five. A bank account number of 24 characters that begins with the country and the bank is unique, required and never changes, so it is allowed, but it is not a good key, because it is long and describes something.
+KEY Must: unique and required. Should: stable, simple, meaningless.
+## ch6 part-key s2 259 | Choosing a key for Part and for Passenger 
+A factory gives each part a name, a code, a size and a number. PartName is marked R and U, so it is allowed to be the key, but it is long and describes the part, so the wording may change. PartCode alone is not unique, because the code B7 is used for several sizes. (PartCode, PartSize) is unique as a pair, and a key made of several columns is called composite. This one is legal but poor, since a size is a description that can change. That leaves PartNumber, a small number that says nothing about the part.
+In Passenger no attribute is good enough. FullName is not unique, and RewardsNumber is NULL for a passenger who never joined the program. The pair (IdentificationNumber, IdentificationType) is unique and required, but not stable: a passenger who shows a passport today may show a licence next year. So the designer adds a column that was never in the drawing, PassengerKey. This is an artificial key, usually an integer that the database counts up by itself as rows arrive.
+Choosing one key does not cancel the other promises, so all R and U marks stay. If somebody enters the same passport twice, the second row gets a new PassengerKey and looks like a different passenger. The bracket with U on the two identification columns still catches that.
+An entity whose rows can be told apart without any other table, like Part and Passenger, is called a strong entity, and its table a strong table. A number we added ourselves counts too.
+KEY No suitable key in the entity: create an integer one, and keep the old U marks.
+-- ch6 q-key (no text)
+## ch6 weak-idea s3 221 | Task 1 of which project? 
+A company runs projects, and the tasks are numbered 1, 2, 3 inside each project. “Task 1 is late” does not tell you which row is meant, because every project has a task 1.
+An entity that needs another one to be identified is a weak entity, and the other one, here Project, is often called its parent. The line between them is an identifying relationship, drawn with a diamond beside the parent.
+The weak table borrows the key of its parent. ProjectCode in Task is a foreign key to Project and also a part of the primary key. If the weak entity is plural, the usual case, one more column is needed, because P7 stands in several rows. So the key is the pair (ProjectCode, TaskNumber). Press a column in the last table to cover it, and two rows look the same.
+Now press the crow’s foot beside Task, so that a project has at most one task. The weak entity is then singular. P7 can stand in only one row, so ProjectCode is unique by itself, and TaskNumber leaves the key and stays as an ordinary column.
+If every task also had a code that is required and unique across all projects, that code alone could be the primary key, and ProjectCode would stay as an ordinary foreign key.
+KEY Weak and plural: foreign key plus another column. Weak and singular: foreign key alone.
+## ch6 cascade s3 176 | What happens to the tasks when the project changes 
+If a project is renamed or deleted, its tasks would point at a project that no longer exists. The database never allows that, so for each foreign key we decide in advance what it does instead. The book calls these decisions referential integrity actions.
+When the change is made in Project, the usual action is cascade, which carries the change along, because a task without its project is not a task. Rename P7 to P9 and its tasks are renamed too. Delete P8 and its tasks are deleted.
+When the change is made in Task, the usual action is restrict, which refuses. If you insert a task for P5, a project that does not exist, or change a task’s ProjectCode to P5, the statement is rejected.
+The diagram writes PK cascade and FK restrict beside the arrow. The PK (primary key) rule is for changes in the parent, and the FK (foreign key) rule for changes in the table that points, also called the child. Deleting a task needs no action, because nothing points at it.
+KEY Change in the parent: cascade. Child pointing at no parent: restrict.
+## ch6 weak-chain s3 140 | A weak table can be a parent too 
+In a hospital, rooms are numbered from 1 in each building, and beds from 1 in each room. Room is weak and borrows the key of Building, so its own key is (BuildingCode, RoomNumber).
+Bed is weak too, and its parent is Room. A foreign key must pick out exactly one parent row, and room 1 alone picks out several. So Bed copies every column of the key it points to, BuildingCode and RoomNumber. Together they are one foreign key with one arrow, not two arrows to two tables, and with BedNumber they form the key of Bed. The same happens with every composite key you point to, also outside weak tables.
+Delete building N and cascade deletes its rooms, and then their beds. Deleting a bed does nothing to the room, since a parent does not need its children.
+KEY A foreign key copies the whole key it points to. Cascade never runs upwards.
+## ch6 booking s3 121 | A booking has two parents 
+A booking makes no sense without its flight or without its passenger, so the drawing has two diamonds, and Booking takes one foreign key for each parent, FlightCode and PassengerKey.
+Whether the pair is enough as a key depends on a rule of the airline, not on the number of parents. If a passenger books a flight at most once, the pair is the key. But if passenger 31 books a second seat on flight XY10, for a cello, two rows carry the same pair.
+So we add a column that was not in the drawing, BookingNumber, and the primary key becomes (FlightCode, PassengerKey, BookingNumber). The number may start again at 1 for every pair, so BookingNumber alone is not unique.
+KEY Add the extra column only if the same parents can meet more than once.
+## ch6 subtype s3 157 | A rewards passenger is still a passenger 
+Only passengers who join the rewards program have a status and a number of miles. These two columns would be NULL for everybody else, so the drawing puts a smaller box inside Passenger. The inner box is a subtype and the outer one its supertype. The book calls the link between them IsA, because a rewards passenger is a passenger.
+Both become tables, and the two extra facts go into RewardsPassenger. Its row describes the same person as the row in Passenger, so PassengerKey is the primary key of both tables, and in the subtype table it is also a foreign key to Passenger.
+This looks like a weak table with a singular entity, and the actions are the same, cascade and restrict. But a task and its project are two different things, while these two rows are one and the same person.
+The supertype itself can be strong, as here, or weak, like any other entity.
+KEY A subtype shares its supertype’s primary key, which is also its foreign key.
+-- ch6 q-weak (no text)
+## ch6 many-one s4 135 | Which table should hold the foreign key? 
+Weak tables already store the lines with a diamond, but the other lines still need a place. Here each flight arrives at one airport, and each airport has many arriving flights, which is a many-one relationship.
+If each airport row stored its flights, the cell for Riyadh would have to hold three values, and a cell holds one. A flight row needs only one airport. So the foreign key goes in the table on the many side, the one beside the crow’s foot, and points to the one side.
+It is named after the key it points to, with an optional prefix from the relationship: ArrivalAirportCode. The prefix helps because a flight also departs from an airport. That second line gives Flight a second foreign key, DepartureAirportCode, and without prefixes both would be called AirportCode.
+KEY Many-one: foreign key on the many side.
+## ch6 fk-required s4 147 | One mark makes the column required, another changes nothing 
+May a flight be saved before its airport is known? The minimum in the marks beside Airport answers that. Two bars mean a flight always has an airport, so the foreign key gets R. A circle means it may have none, so the column may be NULL and gets no letter.
+Now press the minimum mark beside Flight, the one behind the crow’s foot. It says whether an airport must have at least one arriving flight. The tables do not change, because the foreign key sits in Flight. It can insist that every flight has an airport, but a new airport with no flights simply has no row pointing at it, and nothing in these tables can object.
+So when a question changes a minimum mark, find the foreign key and follow its arrow. Only the minimum mark beside the table it points to has an effect.
+KEY Minimum beside the table pointed to: R or not. The other leaves no trace.
+-- ch6 q-m1 (no text)
+## ch6 one-one s4 164 | One-one: both tables could hold it, so count the empty cells 
+An airport has one address, and an address belongs to at most one airport. So a foreign key would fit in either table.
+The Address table also stores the homes of passengers, so it has six rows against two in Airport. With the key in Airport, both cells are filled. Press “Key in Address” and four of the six rows hold NULL. So the foreign key usually goes in the table with fewer rows. Also, a key in Address could be NULL, because some addresses belong to no airport, and nothing would force an airport to have an address.
+The column is written AirportAddressID R U. An airport must have an address, so it is required, R, which comes from the minimum mark beside Address, the table the key points to. Two airports may not share one, so it is unique, U, which comes from the maximum mark beside Airport, the table that holds the key. Without the U, the relationship would be many-one.
+KEY One-one: a unique foreign key, usually in the table with fewer rows.
+## ch6 many-many s4 222 | Many on both sides needs a table of its own 
+Airlines often share a plane, so an airline has many flights and one flight can belong to several airlines. (Flights here have one simple key, FlightID.) A foreign key fails in both tables, because one cell would need many values.
+So we store pairs. A new table, AirlineFlight, gets one row for each airline and flight that belong together. Airline and Flight get no new column. Each row holds two foreign keys, one to each table, and the two together are the primary key, because no pair is stored twice. The new table is weak with two parents, so both arrows usually carry PK cascade and FK restrict.
+Each airline also gives the shared flight its own number. Flight 501 is 1020 for SV and 6400 for BA. This is a fact about the pair, not about one of them, so AirlineFlightNumber becomes an ordinary column of the new table. It does not join the key. Booking needed a third key column because the same passenger and flight could meet twice, but here an airline and a flight meet once.
+The name of the new table joins the two table names. If that is not clear, a word from the relationship may stand between them, as in AirlineSchedulesFlight. The book calls that word a qualifier, and it never stands at the end.
+KEY Many-many: a new weak table whose key is two foreign keys. A fact about the pair is a column outside the key.
+## ch6 same-boxes s4 101 | The same two boxes, a different database each time 
+Only the marks on the line between Doctor and Clinic change here. Before each press, say what will happen in the tables.
+The maximums decide the shape. One crow’s foot puts a foreign key on that side. Two crow’s feet open a third table. No crow’s foot leaves one foreign key with a U, in Doctor here because that table has fewer rows.
+The minimums decide only R, and only where a foreign key points at that entity. When both sides are many, neither minimum matters: the two foreign keys are part of a primary key, so they are required anyway.
+KEY Maximums decide the shape. Minimums decide only whether a foreign key may be NULL.
+-- ch6 q-rel (no text)
+## ch6 plural s5 198 | An attribute with several values 
+A flight serves several kinds of meals, so MealType carries the letter P, for plural attribute. One cell cannot hold many values, so each value gets a row in a table of its own.
+The new table is called FlightMealType, the entity’s name followed by the attribute’s. (The book’s own drawing shortens it to FlightMeal, but follow the rule in a question.) It holds a foreign key to Flight and one meal, and the primary key is the pair (FlightNumber, MealType), because the same meal is not listed twice for one flight. A meal row means nothing without its flight, so this is a weak table, with cascade and restrict.
+Attributes with only one value, called singular attributes, stay in Flight. Flight keeps no trace of meals: no column, and no arrow leaving it.
+If the maximum is small and fixed, the book allows a shortcut: Meal1Type, Meal2Type and Meal3Type in Flight. It saves a table, but to find the vegetarian meals you must search three columns, a flight with one meal leaves two cells NULL, and a fourth meal needs a new column instead of one more row. So the separate table is usually the better design.
+KEY Plural attribute: a new weak table, keyed by the foreign key and the attribute.
+## ch6 read-back s5 179 | From the tables back to the drawing 
+An exam can also show you the tables and ask what was drawn. Start at an arrow, and look at the column where it begins.
+In Trip, BusNumber is an ordinary column, outside the key. Many trips may store the same bus, so Trip is the many side and Bus the one side. With a U, no bus could repeat, and the line would be one-one. Its R says that every trip must have a bus.
+In TripGuide the key is two foreign keys and nothing else, which is what a many-many line leaves behind. (A weak entity with two parents and nothing else in its key looks the same.)
+A key made of one foreign key and one more column, like (ProjectCode, TaskNumber) or (FlightNumber, MealType), was a plural weak entity or a plural attribute. A key that is a foreign key was a singular weak entity or a subtype, and only the meaning can tell you which.
+Whether every bus must have a trip never reached the tables. So “cannot be determined” is sometimes the correct answer.
+KEY The minimum of the table that holds the foreign key is lost.
+## ch6 types s5 142 | The last word of a name decides the type 
+In SQL each column needs a data type. If one designer gives an airport code 3 characters and another 30, the same kind of value is stored in two ways. So the designers agree on a list of attribute types, such as Code and Name, and choose one SQL data type for each. The list is kept in a document called the glossary, at the top right.
+In this design method every attribute name ends in its attribute type. In this glossary Code means CHAR(3), exactly three characters, and Name means VARCHAR(30), up to thirty. So AirportCode and CountryCode are both CHAR(3).
+Whether a Code is required, unique or plural is a separate decision, and it never changes the data type. Data types also differ between database systems, so a team that leaves MySQL may need a different SQL type beside Code.
+KEY The last word of a name gives the attribute type, and the glossary its SQL type.
+## ch6 create s5 141 | Writing the marks as SQL 
+CREATE TABLE repeats the table diagram in words. The bullet becomes PRIMARY KEY, R becomes NOT NULL and U becomes UNIQUE. A column with no mark, like BirthDate, gets only its type. UNIQUE compares real values only, so many passengers may have NULL as their rewards number.
+The bracket says that the two identification columns, here under shorter names, are unique as a pair, so the constraint needs its own line at the end: UNIQUE (IDNumber, IDType). Writing UNIQUE after each column would make each one unique alone. No type could then appear in two rows, so the whole table could hold only one passenger with a passport.
+A composite primary key gets its own line too, for Task PRIMARY KEY (ProjectCode, TaskNumber). Writing PRIMARY KEY after both columns is an error, because a table can have only one primary key.
+KEY Anything about two columns together gets its own line.
+## ch6 fk-sql s5 166 | A foreign key in SQL, and what may happen to it 
+A foreign key gets NOT NULL if the entity it points to is required, and UNIQUE if the entity that holds it is singular. The arrow becomes a FOREIGN KEY line in the table that holds the key, followed by the actions for changes in the other table, ON DELETE and ON UPDATE.
+For an ordinary relationship, cascade can be far too strong. In a shop, a customer may have a phone or not, and the customer row holds the foreign key phone_id. With cascade, deleting a phone deletes the customer as well.
+The first lab of this chapter uses a gentler action, ON DELETE SET NULL: the customer stays and only the foreign key is emptied. On a required column it cannot work, because NULL is forbidden there, and MySQL refuses to create such a foreign key. For updates the lab keeps CASCADE, so if a phone’s id changes, the customer follows. Each phone belongs to at most one customer, so phone_id is also UNIQUE.
+KEY SET NULL keeps the row but needs an optional column. Cascade deletes the row.
+## ch6 person s5 173 | Two tables that repeat each other 
+In the second lab of this chapter, a shop has the tables customer and staff, and both store a first name, a last name, an address and an email. If a staff member who also shops there moves house, the new address must be written twice. Customers and staff are all persons, so the common facts can move up into a supertype table, person.
+First create person with a new key person_id and the common columns. Then remove those columns from customer and staff. One of them, address_id, is a foreign key to the address table, and the database will not remove a column that a constraint still uses. So the constraint must be dropped before the column, with ALTER TABLE customer DROP FOREIGN KEY and the name of the constraint.
+Last, the old keys customer_id and staff_id are dropped, and person_id becomes the primary key of both tables and also their foreign key to person, with CASCADE. Delete a person, and the customer row goes too, because it is the same person.
+KEY Common columns move up. The subtypes keep their own and share the supertype’s key.
+## ch6 steps s5 170 | Where this chapter sits in the whole design 
+Making the drawing is called conceptual design, steps 1 to 4 in the book. Turning it into tables is logical design: step 5 for entities, step 6 for relationships and step 7 for attributes.
+Designers go back and forth between the steps, may handle a many-many line before a many-one, and in a small project may skip the formal drawing and begin with tables. Step 5 gives every entity its table and key, but later a relationship may add a foreign key to that table, and a plural attribute moves a column out into its own table.
+Some choices depend on the database system. If it can number rows by itself, artificial keys become more attractive. But the foreign key of a many-one relationship goes on the many side in every system.
+After step 7 every table can be written in SQL, but one step of logical design is left, reviewing the tables for third normal form, which means looking for facts stored more than once. That is Chapter 7.
+KEY The order of the steps is a guide, not a law.
+-- ch6 q-sql (no text)
+-- ch6 finish (no text)
+## ch7 start s0 93 | One passenger, two names 
+The airline keeps its bookings in one table. Passenger 222 has booked three flights, so her name, Elvira Yin, is written in three rows. When she marries and changes her name, an employee corrects only one of them.
+Press the button: one passenger number now has two names, and nothing tells you which is right. The database accepted this, because no key was broken.
+This chapter shows how to see such a table in advance, find the column that causes the trouble, and split the table so that every fact is written once.
+KEY A fact stored in several rows can be changed in one and forgotten in the others.
+## ch7 repeated-fact s1 106 | A repeated value is fine, a repeated fact is not 
+In the table Booking, GC848 appears three times. That is harmless, because three people are on the same flight and each row says something new.
+But 222 and Elvira Yin also appear together three times, and each time they say the same thing. The book calls this redundancy, the repetition of related values. First and 1, a fare class and its boarding zone, are repeated in the same way, because first class always boards from zone 1.
+Redundancy makes updates slower and harder to write, because every copy must be changed. If one is missed, the table holds two answers and nobody knows which to believe.
+KEY Redundancy is the same pair of related values in several rows, not just the same value.
+## ch7 depends s2 128 | Which column decides which? 
+Passenger 222 always comes with the same name but with three different flights. The airline gives each passenger number to one person, so the number settles the name. The book says that PassengerName depends on PassengerNumber, and writes it with an arrow that starts at the column that decides:
+PassengerNumber → PassengerName
+This functional dependence means that each value on the left goes with at most one value on the right. To test it, see whether one value on the left ever has two different values on the right.
+The direction matters. Fare class decides the boarding zone, because First always goes with 1, Economy with 3 and Business with 3. But zone 3 goes with both Economy and Business, so the zone does not decide the class.
+KEY B → A is read “A depends on B” or “B decides A”: each B value goes with at most one A value.
+## ch7 rows-cannot-prove s2 133 | Rows can break a rule but never prove it 
+In the five rows of Booking, each name goes with only one number. But the name does not decide the number, because a second Mary Hutcher may arrive tomorrow with number 910. Press the button to add her, and this one row breaks the arrow.
+A dependence is a statement about every row there will ever be, so it comes from a business rule, such as “each passenger number belongs to one person” or “each student receives one letter grade in a course”.
+Rows can only show that a column does not depend on another. Two rows with the same value on the left and different values on the right make the arrow false for ever.
+So in an exam, take the arrows from the sentence above the table, not from its rows.
+KEY One pair of rows can disprove a dependence. Only a rule about the business can establish it.
+## ch7 two-on-the-left s2 148 | When it takes two columns to decide 
+The fare class of a booking needs two columns to decide it. Passenger 222 flies in three different classes, and the three people on GC848 sit in different classes, so you must know both:
+(PassengerNumber, FlightCode) → FareClass
+These two columns are also the primary key of Booking. (In Chapter 6 a passenger could book the same flight twice, so the key needed a booking number. Here that is not possible.) A primary key value appears in one row only, and that row has one value in each column, so every column depends on the primary key, always.
+But PassengerName does not need the whole key, because the number alone settles it. Second normal form is about this difference.
+An arrow like (FlightCode, FareClass) → FareClass is true but useless, because the answer is already on the left. It is called a trivial dependence, and we ignore those.
+KEY Every column depends on the primary key. Ask whether it needs the whole key or only a part.
+## ch7 why-repeated s2 96 | The cause of every repeated fact in this chapter 
+In Booking, PassengerNumber decides the name, and passenger 222 has three rows, so the same name is copied into each. (PassengerNumber, FlightCode) decides the fare class, but that pair occurs in one row only, so the fare class is written once.
+Both arrows are true, and the difference is on their left side: a fact is repeated when the column that decides it is not unique.
+A table with such an arrow may show no repetition yet, because a name is repeated only when its passenger books again. So judge the arrows, not only today’s rows.
+KEY Dependence on a unique column is harmless. Dependence on a column that is not unique causes redundancy.
+-- ch7 q-dep (no text)
+## ch7 candidate s3 140 | Unique is not enough, a key must also be minimal 
+A fact is copied when the column that decides it is not unique, so we must know everything in a table that is unique. In the table Course, each course has its own CourseCode. Two departments may both teach Discrete Mathematics, but inside one department a course name is never used twice, so (DepartmentCode, CourseName) is unique too.
+A candidate key is unique and minimal, which means that no column can be removed without losing uniqueness. Both pass. (CourseCode, DepartmentCode) is unique but not minimal, because the code alone is enough, so it is not a candidate key.
+Minimal does not mean shortest. The pair is a composite key, with several columns, and CourseCode is a simple key, with one, but both are minimal. The designer picks one candidate key as the primary key, and the others stay candidate keys.
+KEY Candidate key: unique, and it stops being unique if you remove any column. A table can have several.
+## ch7 find-keys s3 181 | The key that hides behind an arrow 
+The table Employee stores an employee ID, a name, a postal code, a licence number and the state that issued the licence. Licence numbers are unique only inside a state, and each postal code lies in one state.
+Two keys are easy to see: EmployeeID and (LicenseNumber, State). Most people miss the third, (LicenseNumber, PostalCode). The postal code settles the state, and the licence number with the state settles the employee and so everything else. Each column alone repeats, because Texas and New York both issued licence 8242103 and two employees live in 10028-4316, so the pair is also minimal.
+For any table, start with a few columns, follow the arrows and keep adding what they settle. If you end up with every column, the set you started from is unique. Then try to remove each column from it.
+If no arrow points to a column, nothing else can give it to you, so it is part of every key. (Employee has no such column.) Sometimes only all the columns together are unique, and then all of them form the key.
+KEY If the arrows lead from a set to every column, the set is unique. If also no column can be removed, it is a candidate key.
+## ch7 non-key s3 90 | A non-key column is in no key at all 
+A non-key column belongs to no candidate key. It does not mean “every column except the primary key”, and this decides many exam answers, because some normal forms protect only non-key columns.
+In Course, with the keys CourseCode and (DepartmentCode, CourseName), only DepartmentChair is a non-key column. A typical mistake is to list CourseName too, because it is not in the primary key.
+In Employee, with the keys EmployeeID, (LicenseNumber, State) and (LicenseNumber, PostalCode), it is only Name. If you miss the third key, PostalCode looks like a non-key column.
+KEY First list every candidate key, then the non-key columns, which are in none of them, and only then judge the normal form.
+-- ch7 q-keys (no text)
+## ch7 first s4 217 | First normal form: the table has a primary key 
+A normal form is a rule that a table must pass, and each higher form allows less redundancy. The lowest is first normal form, and a table is in it when it has a primary key.
+Without one, two rows could be exactly the same, and you could not remove just one of them. With one, each key value has one row and each cell one value, so every non-key column depends on the key. A primary key may not contain NULL, so a table can always be given one if it has no duplicate rows and no NULLs: at worst, all its columns together.
+First normal form is described in four ways: a primary key, non-key columns that depend on it, no duplicate rows, and exactly one value in each cell. The first three mean the same. The last one is weaker, because it is true of any table in a relational database, even one with duplicate rows and no key. (Elvira Yin is one value, although it has many letters.)
+In relational theory a table is a set of rows, which never holds the same row twice, so every table is in first normal form. In practice tables with duplicate rows exist, for example a temporary table for outside data that is not cleaned yet.
+KEY First normal form forbids duplicate rows, but it still allows redundancy.
+## ch7 second s4 123 | Second normal form: no column may need only a part of the key 
+The primary key of Booking is (PassengerNumber, FlightCode), but PassengerName needs only the first half of it. That half is not unique by itself, so the name is repeated.
+A table is in second normal form when no non-key column is decided by only a part of the primary key. To repair Booking, PassengerName moves to a new table, Passenger, together with PassengerNumber, which is the primary key there. PassengerNumber also stays in Booking as a foreign key, because otherwise we could not find the name again.
+A primary key with a single column has no parts, so such a table is in second normal form automatically. But it can still have redundancy, and may pass only because of the key somebody picked.
+KEY Second: every non-key column needs the whole primary key. A one-column primary key passes by itself.
+## ch7 third s4 144 | Third normal form: nothing but the key 
+In Booking, fare class First and zone 1 stand together in three rows. No part of the key is to blame, because BoardingZoneNumber depends on FareClass, another non-key column.
+When the primary key is the only key, third normal form means that no non-key column depends on another non-key column. One sentence holds the first three forms: every non-key column depends on the key, the whole key, and nothing but the key. These three parts are first, second and third normal form.
+BoardingZoneNumber leaves with a copy of FareClass, and the new table Fare says once that First is zone 1, Economy 3 and Business 3. FareClass stays in Booking as a foreign key. Zone 3 appears twice in Fare, but that is not redundancy, because the two rows are about different classes. (Here both tables also pass Boyce-Codd, the stricter form after third.)
+KEY The column that decides goes with the new table as its key and stays behind as a foreign key.
+## ch7 third-formal s4 216 | The exact definition, for tables with several keys 
+The rule “no non-key column depends on another non-key column” is enough only when a table has one key. Course has two, CourseCode and (DepartmentCode, CourseName). DepartmentCode decides DepartmentChair, so the chair is repeated for every course of the department. The rule misses this, because DepartmentCode belongs to a candidate key and so is not a non-key column.
+The exact definition asks whether the deciding column is unique. A table is in third normal form if, whenever a non-key column A depends on a column B, then B is unique.
+So take one arrow at a time. If it ends at a key column, third leaves it alone, because moving that column out would tear a key apart. If it ends at a non-key column, its left side must be unique. DepartmentCode repeats, so Course fails, and the chair has to move out.
+Unique does not mean minimal here. (CourseCode, DepartmentCode) also decides the chair with one column too many, but the pair never repeats, so no rule is broken.
+Third never mentions the primary key, so choosing another primary key cannot change the verdict. Second asks about parts of the primary key, so there it can. With (DepartmentCode, CourseName) as primary key, the chair depends on a part of it, and Course fails second already.
+KEY Third: whatever a non-key column depends on is unique.
+-- ch7 q-form (no text)
+## ch7 bcnf s5 153 | What third normal form lets through 
+In this company an employee has at most one task on each project, and a task name is never used in two projects. The primary key is (EmployeeID, ProjectName).
+The project Performance reviews and its task Review Jiho Chen stand together in three rows, so a fact is repeated. The task settles its project, but several employees share one task, so TaskName is not unique.
+Yet the table is in third normal form, which looks only at arrows that end in a non-key column, and ProjectName is part of the primary key.
+Boyce-Codd normal form takes the same definition and removes the word “non-key”: whenever any column A depends on B, B is unique. Now the arrow from TaskName counts, and the table fails. ProjectName leaves with a copy of TaskName, which is unique in the new table. In the remaining table, EmployeeTask, both columns form the key and no arrow is left.
+KEY Boyce-Codd: whatever any column depends on is unique. Third asks this only for non-key columns.
+## ch7 bcnf-employee s5 162 | One arrow, two verdicts 
+In Employee each postal code lies in one state, so PostalCode → State, and PostalCode is not unique, because two pairs of employees share one.
+Third normal form asks whether State is a non-key column. It belongs to the candidate key (LicenseNumber, State), so this arrow is excused. The only non-key column, Name, depends on nothing but the three candidate keys. Third normal form: yes.
+Boyce-Codd does not care what State is, only that the left side repeats. Boyce-Codd: no. The redundancy is real, because the table says twice that 94015-1648 lies in California.
+If State moves out to a table with PostalCode as its key, Employee reaches Boyce-Codd. The price is that LicenseNumber and State now live in different tables, so one UNIQUE constraint can no longer watch over the pair.
+The two verdicts can differ only when a non-unique column decides a column inside a candidate key. So when the only candidate key is a single column, they always agree.
+KEY Third excuses an arrow that ends inside a candidate key. Boyce-Codd excuses nothing.
+## ch7 ladder s5 236 | Turn the arrows on and off 
+A table that passes one normal form has passed all the earlier ones, so exam questions ask for the highest form. The table in the figure has the primary key (A, B) and two ordinary columns, C and D. With no arrow switched on, it is in Boyce-Codd.
+With C → D, one ordinary column decides another, which third forbids, so the table is only in second. With B → D, a part of the key decides an ordinary column, which second forbids, so it is only in first. With both, it is in first, because the worse one counts.
+Leave both on and add D → B, and the table climbs to third, because an arrow can create a new key. A and D now give B, so (A, D) is a candidate key too, and D is a key column. (So is C, because A and C give D.) Second and third protect only non-key columns, so they ignore the arrows that end at D. Boyce-Codd protects every column, and D is not unique, so it fails. If you judge the arrows before finding all the candidate keys, you answer “first” when the answer is “third”.
+Above Boyce-Codd stand fourth normal form, which removes multivalued dependencies, and fifth, which removes join dependencies. Both involve three or more columns and are rare, so the book calls Boyce-Codd the gold standard for tables that change often.
+KEY Key (A, B) with one arrow: B → D stops at first, C → D at second, D → B at third.
+-- ch7 q-bcnf (no text)
+## ch7 normalize s6 164 | From a wide table to clean ones 
+Splitting tables to reach a higher normal form is called normalization, and it is the last step of logical design. In the table Registration, each registration of a student for a course in a term has its own code.
+First find what is unique and minimal: RegistrationCode, and also (StudentID, CourseNumber, Term), since nobody registers twice for the same course in a term.
+Then find columns that depend on anything else. CourseName and Credit depend on CourseNumber alone, and many students take Math 240, so its name and credit are repeated.
+The primary key is the single column RegistrationCode, so second is passed and third fails. With the three columns as primary key, second would fail already. In both cases CourseName and Credit leave together, because one column decides both. CourseNumber becomes the primary key of the new table Course and stays in Registration as a foreign key.
+Nothing is lost, because a join on CourseNumber still finds the course name of any registration.
+KEY Move out what depends on a column that is not unique, with a copy of the column that decides it.
+## ch7 two-causes s6 139 | Two causes, so two new tables 
+A garage writes one row for each repair. A car is repaired at most once a day, so RepairID and (PlateNumber, RepairDate) are both unique. Each plate belongs to one car model, and each mechanic has one name.
+PlateNumber, a part of the unique pair, repeats and decides CarModel. MechanicID, which is in no key, repeats and decides MechanicName. With RepairID as the primary key, both break third normal form.
+So CarModel moves to a table Car with PlateNumber, and MechanicName to a table Mechanic with MechanicID. PlateNumber and MechanicID also stay in the original, so there are three tables.
+Do not put car and mechanic facts in one new table, because many mechanics can serve one car and its model would be repeated again. One new table for each repeating column that decides something, not one for all.
+KEY Each non-unique column that decides something becomes the key of a new table.
+## ch7 lossy s6 148 | A split that invents rows 
+A hospital keeps the floor and the phone number of each doctor. Doctors D1 and D2 both work on floor 2, and each has a phone of their own. Suppose somebody splits this into (DoctorID, FloorNumber) and (FloorNumber, PhoneNumber).
+Now ask for the phone of D1. The first table says floor 2, and the second has two phones for floor 2, so the join returns both. Two rows went in and four come out, and two of them were never true. The information that was lost is which phone belongs to which doctor, although no value was deleted.
+A split is safe when the shared column is unique in one of the two new tables. CourseNumber is the primary key of Course, so each registration finds one course, but FloorNumber is unique in neither table. So always move a column out together with the column that decides it.
+KEY If the shared column is not the key of either new table, the join invents rows.
+## ch7 lab s6 167 | Three repairs on one table 
+The lab’s one table holds StudentID, CourseDepartment, CourseNumber, Term, Grade, Credit, ProfessorID and ProfessorName. A grade belongs to one student in one course in one term, so the first four columns form the primary key.
+The department and number, only a part of the key, decide Credit, which breaks second normal form, so Credit moves to a table Course.
+ProfessorID decides ProfessorName, stands outside the key and repeats, which breaks third, so the name moves to a table Professor.
+A professor teaches at most one course in a term, so (ProfessorID, Term) decides the department and the number. Both are key columns, so third does not look at this arrow, but the pair repeats for every student in the class, which breaks Boyce-Codd. They move to ProfessorCourse, whose key is (ProfessorID, Term).
+The first table, now StudentCourse, keeps StudentID, Term, ProfessorID and Grade. The professor and the term still tell you the course, so (StudentID, Term, ProfessorID) becomes its new primary key. One table has become four.
+KEY When key columns move out, the old table needs a new primary key.
+## ch7 denormalize s6 152 | When repeated facts are worth it 
+Joining split tables back together on purpose is called denormalization. Redundancy hurts when data changes, but a database used mostly for reports is loaded and then read thousands of times. There a forgotten copy is a small danger, while joining tables costs time in every report. So Booking, Passenger and Fare can be stored as one wide table.
+The price is a lower normal form, and how low depends on the table you join back. Passenger is joined on PassengerNumber, a part of the key of Booking, so the wide table is only in first. With only Fare joined back, on the ordinary column FareClass, it would be in second. A database that changes often may have one such table too, but needs more care.
+Only queries that used to join gain. The rows are wider, so a query that never needed the join, such as counting bookings, now reads more data.
+KEY Denormalize only what is read much and changed rarely, because the redundancy comes back.
+-- ch7 q-split (no text)
+-- ch7 finish (no text)

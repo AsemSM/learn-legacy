@@ -1,0 +1,6 @@
+{
+ "id": "net-code",
+ "title": "Error codes: parity, CRC, checksum and Hamming code",
+ "files": ["engine.js", "figures.js", "main.js"],
+ "registers": {"kinds": []}
+}

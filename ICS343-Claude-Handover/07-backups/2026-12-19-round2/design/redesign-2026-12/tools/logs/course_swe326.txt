@@ -1,0 +1,12 @@
+built C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\_build\swe326\index.html 1216 KB
+1180 slides 105 [('rev', 60), ('ch7', 3), ('ch8', 3), ('ch11', 39)]
+1180 click-through 16 s
+390 slides 105 [('rev', 60), ('ch7', 3), ('ch8', 3), ('ch11', 39)]
+390 click-through 14 s
+note: ('tutor', 'rev', 3, [430, 392, 488])
+note: ('tutor', 'ch7', 3, [478, 392, 488])
+note: ('tutor', 'ch8', 3, [460, 392, 488])
+note: ('tutor', 'ch11', 3, [451, 392, 488])
+note: ('calc dispatcher checks', 0)
+ERRORS []
+exit 0

@@ -1,0 +1,722 @@
+8.4 Multi-level indexes
+Multi-level indexes
+A multi-level index stores column values and row pointers in a hierarchy. The bottom level of the hierarchy is a sorted single-level index. The bottom
+level is sparse for primary indexes, or dense for secondary indexes.
+Each level above the bottom is a sparse sorted index to the level below. Since all levels above the bottom are sparse, levels rapidly become smaller.
+The top level always fits in one block.
+To locate a row containing an indexed value, the database first reads the top-level block. The database compares the indexed value to entries in the
+block and locates the next level block containing the value. Continuing in this manner, the database eventually locates the bottom-level block
+containing the value. The bottom-level block contains a pointer to the correct table block.
+1
+@@8 p47
+PARTICIPATION
+ACTIVITY
+8.4.1: Multi-level indexes.
+666 United Airlines 6:00 ATL Airbus 321
+140 Aer Lingus 10:30 ATL Boeing 737
+799 Air China 3:20 DFW Boeing 777
+698 Air India 3:15 DME Boeing 747
+552 Lufthansa 18:00 DUB MD 111
+1107 Air China 3:20 DXB Boeing 787
+971 Air India 19:35 DXB Boeing 747
+702 American Airlines 5:05 EUG Airbus 323
+1154 American Airlines 13:50 FLL MD 111
+803 British Airways 13:50 FRA Airbus 323
+1222 Delta Air Lines 8:25 FSM Boeing 747
+1001 Southwest Airlines 5:05 FSM Airbus 323
+ATL
+MIN
+SEA
+ATL
+DUB
+FLL
+GRB
+HKG
+IAH
+index top level sorted table
+blocks
+MIN
+SEA
+index bottom level
+Animation content:
+Static figure:
+A sorted table has four blocks. Each block contains four rows. Each row contains flight number, airline name, departure time, airport code, and
+@@8 p48
+PARTICIPATION
+ACTIVITY
+8.4.2: Multi-level indexes.
+aircraft type. The rows are sorted on airport code.
+An index has entries containing an airport code and a pointer. The index has two levels. Entries in both levels are sorted by airport code. Bottomlevel entries point to the table block containing the entry's airport code. Top-level entries point to the bottom-level block containing the entry's
+airport code.
+Both index levels are sparse - entries point to index or table blocks rather than index entries or table rows.
+Step 1: Flight table is sorted on non-unique column DepartureAirport. The sorted table appears. Airport codes are highlighted.
+Step 2: The bottom level is a sparse index on DepartureAirport. If the table is not sorted on the index column, the bottom level must be dense. The
+bottom index level appears. Each entry is highlighted, along with the first row of the table block that the entry points to.
+Step 3: The next higher level is a sparse index to the lower level. The top index level appears. Each entry is highlighted, along with the first entry of
+the bottom-level block that the entry points to.
+Animation captions:
+1. Flight table is sorted on non-unique column DepartureAirport.
+2. The bottom level is a sparse index on DepartureAirport. If the table is not sorted on the index column, the bottom level must be dense.
+3. The next higher level is a sparse index to the lower level.
+1) The bottom level of a multi-level index is always sparse.
+True
+False
+@@8 p49
+Number of levels
+A dense index has more bottom-level entries than a sparse index, and may have more levels. Assuming a table with 10 million rows and 400 index
+entries per block, a dense index has three levels:
+Level 3 is dense and has 25,000 blocks = 10 million rows / 400 index entries per block
+Level 2 is sparse and has 63 blocks = 25,000 level 3 blocks / 400 index entries per block
+Level 1 is sparse and has one block containing 63 index entries.
+The number of index entries per block is called the fan-out of a multi-level index. The number of levels in a multi-level index can be computed from fanout, number of rows, and rows per block:
+For a dense index, number of levels = log (number of rows)
+For a sparse index, number of levels = log (number of rows / rows per block)
+In both cases, log is a fractional number and must be rounded up to the nearest integer. Both formulas assume minimal free space in the index.
+Dense indexes usually have four levels or less. Sparse indexes usually have three levels or less.
+2) Levels above the bottom of a multi-level index are always sparse.
+True
+False
+3) Each column value appears at most once in a multi-level index.
+True
+False
+4) In a sparse multi-level index, each table block pointer appears exactly
+once.
+True
+False
+fan-out
+fan-out
+@@8 p50
+Table 8.4.1: Number of levels.
+dense index
+rows
+1 million 1 billion
+index entries
+per block
+100 3 5
+400 3 4
+sparse index
+rows
+1 million 1 billion
+index entries
+per block
+100 3 4
+400 2 3
+PARTICIPATION
+ACTIVITY 8.4.3: Number of levels.
+Assume a table has 1,000,000 rows. Index entries are 26 bytes, and index blocks are 8 kilobytes. Use a calculator to compute logs.
+1) What is the fan-out for a multi-level index?
+Approximately 200
+Approximately 300
+Approximately 400
+@@8 p51
+Query processing
+Multi-level indexes are faster than single-level indexes on most queries. Consider the following scenario:
+A table has 10 million rows.
+Each row is 100 bytes.
+Each index entry is 10 bytes.
+Table and index blocks are 4 kilobytes.
+The table contains 250,000 blocks = 10 million rows × 100 bytes per row / 4,000 bytes per block.
+A dense, single-level index contains 25,000 blocks = 10 million entries × 10 bytes per entry / 4,000 bytes per block.
+A dense, multi-level index contains 3 levels = log 10,000,000 rows, rounded up.
+A query searches for rows containing a specific value of an indexed column. Assuming query hit ratio is low:
+A table scan reads at most 250,000 table blocks.
+A single-level index scan reads at most 25,000 index blocks plus one table block.
+A binary search of a sorted, single-level index reads at most 15 index blocks (= log 25,000, rounded up) plus one table block.
+A multi-level index search reads 3 index blocks plus one table block.
+2) How many levels does a dense multi-level index have?
+2
+3
+4
+3) If table blocks are 2 kilobytes and rows are 100 bytes, how many
+levels does a sparse multi-level index have?
+2
+3
+4
+400 entries per index block
+2
+@@8 p52
+The multi-level index search reads one index block per level. Usually the top two levels are small and retained in memory. Since the index has three
+levels, the query reads just one index block from storage media.
+Because multi-level indexes are faster than single-level indexes on most queries, databases commonly use multi-level rather than single-level indexes.
+PARTICIPATION
+ACTIVITY
+@@8 p53
+Animation content:
+Static figure:
+A sorted table has four blocks. Each block contains four rows. Each row contains flight number, airline name, departure time, airport code,
+and aircraft type. The rows are sorted on airport code.
+An index has entries containing an airport code and a pointer. The index has two levels. Entries in both levels are sorted by airport code.
+Bottom-level entries point to the table block containing the entry's airport code. Top-level entries point to the bottom-level block containing the
+entry's airport code.
+Both index levels are sparse - entries point to index or table blocks rather than index entries or table rows.
+An SQL statement appears.
+Begin SQL code:
+SELECT AirlineName
+FROM Flight
+WHERE DepartureAirport = 'FRA';
+End SQL code.
+Step 1: A query searches for rows containing 'FRA'. The WHERE clause is highlighted.
+Step 2: The database reads the index's top level. 'FRA' is between 'ATL' and 'MIN'. FRA appears between top-level entries for ATL and MIN. The
+top-level ATL entry is highlighted.
+Step 3: The database follows the 'ATL' pointer and reads the bottom-level block. 'FRA' is between 'FLL' and 'GRB'. The top-level entry for ATL
+points to a bottom-level block containing entries for FLL and GRM. FRA appears between the FLL and GRM entries. The bottom-level FLL
+entry is highlighted.
+@@8 p54
+PARTICIPATION
+ACTIVITY
+8.4.5: Query processing.
+Match the search type to the maximum number of blocks read.
+Number of rows / rows per table block
+Number of index blocks plus referenced table blocks.
+log base 2 (number of index blocks) plus referenced table blocks.
+log base fan-out (number of rows), rounded up, plus referenced table blocks.
+Step 4: The database follows the 'FLL' pointer, reads the table block, and locates the row containing 'FRA'. FRA appears next to the table block
+that the bottom-level index block containing FLL points to. The row in this table block containing FRA is highlighted.
+Animation captions:
+1. A query searches for rows containing 'FRA'.
+2. The database reads the index's top level. 'FRA' is between 'ATL' and 'MIN'.
+3. The database follows the 'ATL' pointer and reads the bottom-level block. 'FRA' is between 'FLL' and 'GRB'.
+4. The database follows the 'FLL' pointer, reads the table block, and locates the row containing 'FRA'.
+Table scan Single-level index binary search Single-level index scan Multi-level dense index search
+Multi-level sparse index search
+@@8 p55
+log base fan-out (number of rows / rows per table block), rounded up, plus
+referenced table blocks.
+Balanced indexes
+Each path from the top-level block to a bottom-level block is called a branch. Multi-level indexes are called balanced when all branches are the same
+length and imbalanced when branches are different lengths.
+Imbalanced indexes are undesirable, since processing time is unpredictable. If a query follows a long branch, the query is relatively slow. For this
+reason, inserts are managed to maintain balanced indexes:
+1. In a dense index, inserts always generate new bottom-level index entries. In a sparse index, inserts generate new bottom-level index entries when
+table blocks split.
+2. If the new index entry goes in a full index block, the block splits. Half of the rows move to the new block, creating space for the entry.
+3. The new block in the bottom level generates a new index entry the next level up. If the block in the next level up is full, the block splits and the
+process repeats.
+4. If blocks are full at all index levels, the split propagates to the top level. In this case, the top-level block splits and a new level is created.
+New levels are always added at the top of the hierarchy rather than the bottom of one branch. As a result, all branches are always the same length, and
+the index is always balanced.
+Deletes may cause block mergers. Block mergers are the reverse of block splits and potentially eliminate the top level of the index. Consequently,
+deletes also maintain a balanced index.
+Updates to an indexed column behave like a delete of the initial value followed by an insert of a new value. Since updates are implemented as deletes
+and inserts, updates also leave the index balanced.
+PARTICIPATION
+ACTIVITY
+8.4.6: Balancing a sparse index when inserting.
+@@8 p56
+Animation content:
+Static figure:
+A sorted table has four blocks. Each block contains four rows. Each row contains flight number, airline name, departure time, airport code,
+and aircraft type. The rows are sorted on airport code.
+@@8 p57
+An index has entries containing an airport code and a pointer. The index has three levels. Entries in all levels are sorted by airport code.
+Bottom-level entries point to the table block containing the entry's airport code. Middle-level entries point to the bottom-level block containing
+the entry's airport code. Top-level entries point to the middle-level block containing the entry's airport code.
+All index levels are sparse - entries point to index or table blocks rather than index entries or table rows.
+An SQL statement appears.
+Begin SQL code:
+INSERT INTO Flight
+VALUES (3942, 'Japan Airlines', 8:35, 'FSK', 'Airbus 321');
+End SQL code.
+Step 1: The Flight table is sorted on DepartureAirport. A row is inserted with DepartureAirport 'FSK'. The index, table, and statement appear.
+The index has two levels, labeled top level and bottom level.
+Step 2: The table block is full and splits to create space for the new row. Table block 2 splits into two blocks. The last two rows of block 2
+move to the new block 3. A new row is inserted to the new space created in table block 2:
+3942, Japan Airlines, 8:35, FSK, Airbus 321
+Step 3: The new table block generates a new entry in the index's bottom level. The airport code FSM, from the first row of the new block 3,
+appears between the FLL and GRB entries in the bottom index level.
+Step 4: The bottom-level index block is full and splits. Bottom-level index block 0 splits into two blocks. The last three entries of index block 0
+move to the new index block 1. A new entry for FSM is inserted to the new space created in index block 0. The new entry points to the new
+table block 2, containing the new row.
+Step 5: The new bottom-level block generates a new entry for the index's top level. Airport code GRB, from the first entry of the new index
+block 1, appears between entries for ATL and MIN of the index top level.
+Step 6: The top-level index is full and splits. The index top level is renamed index middle level. A new level appears with caption index top level.
+Middle-level block 0 splits into two blocks. The last three entries of middle-level block 0 move to the new middle-level block 1. A new GRB
+@@8 p58
+PARTICIPATION
+ACTIVITY
+8.4.7: Balanced indexes.
+A table has a multi-level index with no free space in any index blocks.
+entry is inserted to middle-level block 0, pointing to the corresponding bottom-level block. The new top-level index has one block with entries
+for ATL and THR, pointing to the corresponding middle-level blocks.
+Animation captions:
+1. The Flight table is sorted on DepartureAirport. A row is inserted with DepartureAirport 'FSK'.
+2. The table block is full and splits to create space for the new row.
+3. The new table block generates a new entry in the index's bottom level.
+4. The bottom-level index block is full and splits.
+5. The new bottom-level block generates a new entry for the index's top level.
+6. The top-level index is full and splits. A new top level is created containing entries for two blocks in the middle level.
+1) If the index is sparse, an insert to the table always generates a new
+index level.
+True
+False
+2) If the index is dense, an insert to the table always generates a new
+index level.
+True
+False
+@@8 p59
+B-tree and B+tree indexes
+The balanced multi-level index described above is called a B+tree. B+tree structure is derived from an earlier approach called a B-tree. The two differ as
+follows:
+B+tree. All indexed values appear in the bottom level. Pointers to table blocks appear only in the bottom level. Since some indexed values also
+appear in higher levels, values are occasionally repeated in the index.
+B-tree. If an indexed value appears in a higher level, the value is not repeated at lower levels. Instead, a pointer to the corresponding table block
+appears in the higher level along with the value.
+B-trees are more compact than B+trees since index values are not repeated. However, B+trees are simpler, since all pointers to table blocks appear in
+the same (bottom) level. The B+tree structure has two benefits:
+The bottom level of a B+tree is a single-level index and can be scanned or searched.
+In a B-tree, inserts, updates, and deletes may cause a table pointer to change levels, which is hard to implement. B+trees do not have this
+problem, since table pointers are always in the bottom level.
+Because of the advantages above, multi-level indexes are usually implemented as B+trees.
+Terminology
+Although most multi-level indexes are implemented as B+trees, the term B-tree is commonly used and often refers to a B+tree structure.
+B+tree is commonly written as B+-tree or B -tree.
+3) If the index is dense, an update to the indexed column always
+generates a new index level.
+True
+False
++
+@@8 p60
+PARTICIPATION
+ACTIVITY
+8.4.8: B-tree index.
+1107 Air China 3:20 Boeing 787 DXB
+666 United Airlines 6:00 ATL Airbus 321
+140 Aer Lingus 10:30 ATL Boeing 737
+799 Air China 3:20 DFW Boeing 777
+698 Air India 3:15 DME Boeing 747
+552 Lufthansa 18:00 DUB MD 111
+971 Air India 19:35 DXB Boeing 747
+702 American Airlines 5:05 EUG Airbus 323
+1154 American Airlines 13:50 FLL MD 111
+803 British Airways 13:50 FRA Airbus 323
+1222 Delta Air Lines 8:25 FSM Boeing 747
+1001 Southwest Airlines 5:05 FSM Airbus 323
+MIN
+SEA
+ATL
+DUB
+FLL
+GRB
+index top level index bottom level sorted table
+ATL
+ATL
+DFW
+DME
+DUB
+DXB
+EUG
+FLL
+FRA
+FSM
+FSM
+467 Alaska Airlines 22:44 MIN MD 242 MIN
+Animation content:
+@@8 p61
+PARTICIPATION
+ACTIVITY
+8.4.9: B-tree and B+tree indexes.
+Static figure:
+A sorted table has four blocks. Each block contains four rows. Each row contains flight number, airline name, departure time, airport code, and
+aircraft type. The rows are sorted on airport code.
+An index has entries containing an airport code and a pointer. The index has two levels. Entries in both levels are sorted by airport code. Bottomlevel entries point to the table block containing the entry's airport code. The bottom level is identical to the bottom level in prior animations in this
+section.
+The top level is different from prior animations in this section. The top level has five entries. Entries 0, 2, and 4 contain a pointer only, pointing to
+bottom-level index blocks 0, 1, and 2, respectively. Entries 1 and 3 contain an airport code and a pointer. These entries point to the table block that
+begins with the corresponding airport code.
+Both index levels are sparse - entries point to index or table blocks rather than index entries or table rows.
+Step 1: The bottom level of a B-tree is like the bottom level of a B+tree. The table and index bottom level appear.
+Step 2: Higher levels of a B-tree alternate index block pointers and table block pointers. The index top level appears. Each top-level entry is
+highlighted, along with the table or index block that the entry points to.
+Step 3: Entries that appear in higher levels are not repeated in the bottom level. Top-level entries 1 and 3, containing an airport code and a pointer
+to a table block, are highlighted. These entries point directly to the corresponding table block, and do not appear in the index bottom level.
+Animation captions:
+1. The bottom level of a B-tree is like the bottom level of a B+tree.
+2. Higher levels of a B-tree alternate index block pointers and table block pointers.
+3. Entries that appear in higher levels are not repeated in the bottom level.
+@@8 p62
+CHALLENGE
+ACTIVITY
+8.4.1: Multi-level indexes.
+1) Which type of index can have table block pointers at any level?
+B-tree
+B+tree
+Both B-tree and B+tree
+2) In informal use, the term 'B-tree' commonly means:
+B-tree index
+B+tree index
+Either a B-tree or a B+tree index
+3) Which index structure enables an index scan using the bottom level
+only?
+B-tree
+B+tree
+Both B-tree and B+tree
+Start
+@@8 p63
+2 3 4 5 6
+The table is sorted on Airport.
+The index on Airport is sparse.
+Check any blocks read by the following query:
+SELECT Flight, Airport
+FROM FlightTable
+WHERE Airport = 'THR' OR Airport = 'VAA';
+8.5 Physical design
+MySQL storage engines
+Logical design specifies tables, columns, and keys. The logical design process is described elsewhere in this material. Physical design specifies
+indexes, table structures, and partitions. Physical design affects query performance but never affects query results.
+1
+@@8 p64
+A storage engine or storage manager translates instructions generated by a query processor into low-level commands that access data on storage
+media. Storage engines support different index and table structures, so physical design is dependent on a specific storage engine.
+MySQL can be configured with several different storage engines, including:
+InnoDB is the default storage engine installed with the MySQL download. InnoDB has full support for transaction management, foreign keys,
+referential integrity, and locking.
+MyISAM has limited transaction management and locking capabilities. MyISAM is commonly used for analytic applications with limited data
+updates.
+MEMORY stores all data in main memory. MEMORY is used for fast access with databases small enough to fit in main memory.
+Different databases and storage engines support different table structures and index types. Ex:
+Table structure. Oracle Database supports heap, sorted, hash, and cluster tables. MySQL with InnoDB supports only heap and sorted tables.
+Index type. MySQL with InnoDB or MyISAM supports only B+tree indexes. MySQL with MEMORY supports both B+tree and hash indexes.
+This section describes the physical design process and statements for MySQL with InnoDB. The process and statements can be adapted to other
+databases and storage engines, but details depend on supported index and table structures.
+PARTICIPATION
+ACTIVITY
+8.5.1: Logical and physical design.
+@@8 p65
+Animation content:
+Static figure:
+A table diagram has caption logical design. A sorted table and index has caption physical design.
+The table diagram has tables Flight and Airport. Flight has columns FlightNumber, AirlineName, DepartureTime, DepartureAirportCode, and
+AircraftType. FlightNumber is the primary key. Airport has column AirportCode. AirportCode is the primary key. An arrow points from
+DepartureAirportCode of the Flight table to the Airport table.
+The sorted table has three blocks. Each block contains four rows. Each row contains flight number, airline name, departure time, airport code,
+and aircraft type. The rows are sorted on flight number.
+The index has one level and is sparse. Index entries contain flight number and a pointer to the table block beginning with the corresponding
+row.
+Step 1: Logical design specifies tables and columns. The logical design caption and Flight table appear.
+Step 2: Logical design also specifies primary and foreign keys. The Airport table appears. Primary and foreign key columns are highlighted.
+@@8 p66
+PARTICIPATION
+ACTIVITY
+8.5.2: Logical and physical design.
+Indicate whether each task is a logical or physical design activity.
+Step 3: Physical design specifies table structure. The Flight table is sorted on FlightNumber. The physical design caption and sorted table
+appear.
+Step 4: Physical design also specifies indexes and index types. The index appears.
+Animation captions:
+1. Logical design specifies tables and columns.
+2. Logical design also specifies primary and foreign keys.
+3. Physical design specifies table structure. The Flight table is sorted on FlightNumber.
+4. Physical design also specifies indexes and index types.
+1) Select a storage engine for MySQL.
+Logical design
+Physical design
+2) Specify a column is UNIQUE.
+Logical design
+Physical design
+3) Specify an index is CLUSTERED.
+Logical design
+Physical design
+@@8 p67
+CREATE INDEX, DROP INDEX, and SHOW INDEX statements
+In MySQL with InnoDB:
+Indexes are always B+tree indexes.
+A primary index is automatically created on every primary key.
+A secondary index is automatically created on every foreign key.
+Additional secondary indexes are created manually with the CREATE INDEX statement.
+Tables with a primary key have sorted structure. Tables with no primary key have a heap structure.
+The CREATE INDEX statement creates an index by specifying the index name and table columns that compose the index. Most indexes specify just
+one column, but a composite index specifies multiple columns.
+The DROP INDEX statement deletes a table's index.
+The SHOW INDEX statement displays a table's index. SHOW INDEX generates a result table with one row for each column of each index. A multicolumn index has multiple rows in the result table.
+The SQL standard includes logical design statements such as CREATE TABLE but not physical design statements such as CREATE INDEX.
+Nevertheless, CREATE INDEX and many other physical design statements are similar in most relational databases.
+Table 8.5.1: INDEX statements.
+Statement Description Syntax
+4) Determine foreign keys.
+Logical design
+Physical design
+@@8 p68
+CREATE INDEX Create an index
+CREATE INDEX IndexName
+ON TableName (Column1, Column2, ..., ColumnN);
+DROP INDEX Delete an index DROP INDEX IndexName ON TableName;
+SHOW INDEX Show an index SHOW INDEX FROM TableName;
+Table 8.5.2: SHOW INDEX result table (selected columns).
+Column Name Column Meaning
+Table Name of indexed table
+Non_unique
+0 if index is on unique column
+1 if index is on non-unique column
+Key_name Name of index as specified in CREATE INDEX statement or created by MySQL
+Seq_in_index
+1 for single-column indexes
+Numeric order of column in multi-column indexes
+Column_name Name of indexed column
+Cardinality Number of distinct values in indexed column
+Null
+YES if NULLs are allowed in column
+Blank if NULLs are not allowed in column
+Index_type Always BTREE for InnoDB storage engine
+@@8 p69
+PARTICIPATION
+ACTIVITY
+8.5.3: INDEX Statements.
+Animation content:
+Static figure:
+The Address table has columns AddressID, Street, District, CityID, and PostalCode. AddressID is the primary key. Address has five rows.
+Two SQL statements appear.
+Begin SQL code:
+CREATE INDEX PostalCodeIndex
+@@8 p70
+ON Address (PostalCode);
+SHOW INDEX FROM Address;
+End SQL code.
+The result table for the SHOW statement appears, with column Table, Non_unique, Key_name, Seq_in_index, Column_name, Cardinality, Null,
+and Index_type. The table has caption (selected columns). The table has three rows. The first two rows have no value in column Null:
+Address, 0, PRIMARY, 1, AddressID, 603, , BTREE
+Address, 0, idx_fk_city_id, 1, CityID, 99, , BTREE
+Address, 0, PostalCodeIndex, 1, PostalCode, 597, YES, BTREE
+Step 1: The Address table has primary key AddressID and foreign key CityID. The Address table appears.
+Step 2: The CREATE INDEX statement creates a secondary index on PostalCode. The PostalCode column is highlighted. The CREATE INDEX
+statement appears.
+Step 3: The SHOW INDEX statement displays all indexes on the Address table. Some columns of the result table have been omitted. The
+SHOW INDEX statement and result table appear.
+Step 4: MySQL automatically creates indexes on primary and foreign keys. AddressID has 603 distinct values. CityID has 99 distinct values.
+The first two result rows are highlighted.
+Step 5: PostalCodeIndex was created with the CREATE INDEX statement. PostalCode is not unique and has 597 distinct values. The third
+result row is highlighted.
+Animation captions:
+1. The Address table has primary key AddressID and foreign key CityID.
+2. The CREATE INDEX statement creates a secondary index on PostalCode.
+3. The SHOW INDEX statement displays all indexes on the Address table. Some columns of the result table have been omitted.
+4. MySQL automatically creates indexes on primary and foreign keys. AddressID has 603 distinct values. CityID has 99 distinct values.
+5. PostalCodeIndex was created with the CREATE INDEX statement. PostalCode is not unique and has 597 distinct values.
+@@8 p71
+PARTICIPATION
+ACTIVITY
+8.5.4: INDEX statements.
+Indexes are created on the Flight table as follows:
+CREATE INDEX FirstIndex
+ON Flight (FlightNumber, AirlineName);
+CREATE INDEX SecondIndex
+ON Flight (DepartureAirportCode);
+The questions below refer to the result table of the following statement:
+SHOW INDEX FROM Flight;
+1) How many result table rows have 'FirstIndex' in the Key_name
+column?
+2) FlightNumber is the primary key of Flight. Flight has 90 rows. In the
+row with Column_name = "FlightNumber", what is the value of
+Cardinality?
+@@8 p72
+EXPLAIN statement
+The EXPLAIN statement generates a result table that describes how a statement is executed by the storage engine. EXPLAIN syntax is simple and
+uniform in most databases: EXPLAIN statement; The statement can be any SELECT, INSERT, UPDATE, or DELETE statement.
+Although the EXPLAIN statement is supported by most relational databases, the result table varies significantly. In MySQL with InnoDB, the result table
+has one row for each table in the statement. If the statement contains multiple queries, such as a main query and a subquery, the result table has one
+row for each table in each query.
+The type column of the EXPLAIN result table indicates how MySQL processes a join query. Processing join queries efficiently is a complex problem, so
+the type column has many alternative values. Example values appear in the table below. For more information, see MySQL EXPLAIN result table.
+Table 8.5.3: EXPLAIN result table (selected columns).
+Column Name Column Meaning
+select_type
+The query type. Example query types:
+SIMPLE indicates query is neither nested nor union
+PRIMARY indicates query is the outer SELECT of nested query
+SUBQUERY indicates query is an inner SELECT of nested query
+table Name of table described in row of EXPLAIN result table
+type The join type. Example join types:
+const indicates the table has at most one matching row
+3) In the row with Column_name = "AirlineName", what is the value of
+Seq_in_index?
+@@8 p73
+range indicates a join column is compared to a constant using operators such as BETWEEN, LIKE, or IN()
+eq_ref indicates one table row is read for each combination of rows from other tables (typically, an equijoin)
+ALL indicates a table scan is executed for each combination of rows from other tables
+possible_keys All available indexes that might be used to process the query
+key
+The index selected to process the query
+NULL indicates a table scan is performed
+ref The constant, column, or expression to which the selected index is compared
+rows Estimated number of rows read from table
+filtered Estimated number of rows selected by WHERE clause / estimated number of rows read from table
+PARTICIPATION
+ACTIVITY 8.5.5: EXPLAIN statement.
+@@8 p74
+Animation content:
+Static figure:
+The Address table has columns AddressID, Street, District, CityID, and PostalCode. AddressID is the primary key. Address has four rows and
+caption (603 rows total). The City table has columns CityID and CityName. CityID is the primary key. City has four rows and caption (57 rows
+total). An arrow points from column CityID of the Address table to column CityID of the City table.
+An SQL statement appears.
+Begin SQL code:
+EXPLAIN SELECT Street, CityName, PostalCode
+FROM Address, City
+WHERE Address.CityID = City.CityID AND Address.PostalCode > 40000;
+End SQL code.
+A Join result table has columns Street, CityName, and PostalCode. Join result is the result of the SELECT statement embedded in the
+EXPLAIN statement. Join result has five rows.
+An Explain result table, with caption (selected columns), has columns select_type, table, type, possible_keys, key, ref, rows, and filtered. Explain
+@@8 p75
+PARTICIPATION
+ACTIVITY
+8.5.6: EXPLAIN statement.
+result has two rows:
+SIMPLE, Address, ALL, idx_fk_city_id PostalCodeIndex, NULL, NULL, 603, 33.3
+SIMPLE, City, eq_ref, PRIMARY, PRIMARY, sakila.address.city_id, 1, 100.00
+Step 1: Address table has 603 rows. City table has 57 rows. The Address and City tables appear with captions and arrow.
+Step 2: The SELECT statement joins Address and City tables. The SELECT statement appears without the EXPLAIN keyword. The Join result
+table appears.
+Step 3: EXPLAIN generates a results table with one row for each table in the SELECT statement. The EXPLAIN keyword appears prior to the
+SELECT statement. The Explain result table appears. Values in the column table are highlighted.
+Step 4: Since 33% of Address rows are selected, hit ratio is high. A table scan (type = ALL) is more efficient than an index scan. In the first row
+of Explain result, values in columns table, type, key, and filtered are highlighted:
+Address, ALL, NULL, 33.33
+Step 5: The City table is accessed via primary index. One City row is read and selected for each Address row. In the second row of Explain
+result, values in columns table, key, rows, and filtered are highlighted:
+City, PRIMARY, 1, 100.00
+Animation captions:
+1. Address table has 603 rows. City table has 57 rows.
+2. The SELECT statement joins Address and City tables.
+3. EXPLAIN generates a results table with one row for each table in the SELECT statement.
+4. Since 33% of Address rows are selected, hit ratio is high. A table scan (type = ALL) is more efficient than an index scan.
+5. The City table is accessed via primary index. One City row is read and selected for each Address row.
+@@8 p76
+The Flight table has 90 rows and primary key FlightNumber. No CREATE INDEX statements are executed on Flight. The questions below refer to
+the result table of the following statement:
+EXPLAIN
+ SELECT FlightNumber
+ FROM Flight
+ WHERE AirportCode IN
+ (SELECT AirportCode
+ FROM Airport
+ WHERE Country = "Cuba");
+Physical design process
+A database administrator may take a simple approach to physical design for MySQL with InnoDB:
+1) In the row with table = "Airport", what is the value of select_type?
+2) In the row with table = "Flight", the _____ column contains NULL
+because no indexes exist that might be used to process the query.
+3) Assume the Airport table contains an AirportCode for Cuba. In the
+row with table = "Flight", what is the value of rows?
+@@8 p77
+1. Create initial physical design. Create a primary index on primary keys and a secondary index on foreign keys. In MySQL with InnoDB, these
+indexes are created automatically for all tables. In other databases, this step is necessary for tables larger than roughly 100 kilobytes, but can be
+omitted for smaller tables.
+2. Identify slow queries. The MySQL slow query log is a file that records all long-running queries submitted to the database. Identify slow queries by
+inspecting the log. Most other relational databases have similar query logs.
+3. EXPLAIN slow queries. Run EXPLAIN on each slow query to assess the effectiveness of indexes. A high value for rows and a low value for filtered
+indicates either a table scan or an ineffective index.
+4. Create and drop indexes based on the EXPLAIN result table. Consider creating an index when the rows value is high and the filtered value is low.
+Consider dropping indexes that are never used.
+5. Partition large tables. If some queries are still slow after indexes are created, consider partitions. Partition when slow queries access a small
+subset of rows of a large table. The partition column should appear in the WHERE clause of slow queries. Often, a range partition is best.
+Steps 2 through 5 are ongoing activities. As the database grows and usage increases, the database administrator periodically reviews the query log,
+runs EXPLAIN, and adjusts the physical design for optimal performance. Additional tuning techniques can be found in the "Exploring further" section.
+The five steps above can be adapted to other databases and storage engines, but the details depend on supported table structures, index types, and
+partition types.
+PARTICIPATION
+ACTIVITY
+8.5.7: Physical design for MySQL with InnoDB.
+@@8 p78
+Animation content:
+Static figure:
+The Address table has columns AddressID, Street, District, CityID, and PostalCode. AddressID is the primary key. Address has four rows and
+caption (603 rows total). The City table has columns CityID and CityName. CityID is the primary key. City has four rows and caption (600 rows
+total). An arrow points from column CityID of the Address table to column CityID of the City table.
+An SQL statement appears with caption slow query log.
+Begin SQL code:
+EXPLAIN SELECT District
+FROM Address, City
+WHERE Address.CityID = City.CityID AND CityName = 'Aurora';
+End SQL code.
+A result table, with caption (selected columns), has columns select_type, table, type, possible_keys, key, ref, rows, and filtered. The result table
+@@8 p79
+has two rows:
+SIMPLE, City, ALL, PRIMARY, PRIMARY, NULL, 600, 10.00
+SIMPLE, Address, ref, idx_fk_city_id, idx_fk_city_id, sakila.city.city_id, 1, 100.00
+In the first row, values in columns key, rows, and filtered are highlighted:
+NULL, 600, 10.00
+A second SQL statement creates an index.
+Begin SQL code:
+CREATE INDEX CityNameIndex
+ON City (CityName);
+End SQL code.
+A second result table, with caption (selected columns), has columns select_type, table, type, possible_keys, key, ref, rows, and filtered. The
+result table has two rows:
+SIMPLE, City, ALL, PRIMARY CityNameIndex, CityNameIndex, const, 1, 100.00
+SIMPLE, Address, ref, idx_fk_city_id, idx_fk_city_id, sakila.city.city_id, 1, 100.00
+In the first row, values in columns key, rows, and filtered are highlighted:
+CityNameIndex, 1, 100.00
+Step 1: The SELECT statement appears in the MySQL slow query log. The Address and City tables appear, with captions and arrow. The first
+SQL statement appears, with caption but without the EXPLAIN keyword.
+Step 2: The database administrator runs EXPLAIN on the SELECT query. The first result table appears.
+Step 3: The EXPLAIN result shows no index was used, many rows were read, and few rows were selected. In the first row of the result, values
+in columns key, rows, and filtered are highlighted:
+NULL, 600, 10.00
+Step 4: To speed up the SELECT query, the database administrator creates an index on the CityName column. The CREATE INDEX statement
+appears.
+Step 5: Running EXPLAIN again shows the query uses CityNameIndex, reads only one row, and executes faster. The second result table
+@@8 p80
+PARTICIPATION
+ACTIVITY 8.5.8: Physical design process for MySQL.
+appears. In the first row, values in columns key, rows, and filtered are highlighted:
+CityNameIndex, 1, 100.00
+Animation captions:
+1. The SELECT statement appears in the MySQL slow query log.
+2. The database administrator runs EXPLAIN on the SELECT query.
+3. The EXPLAIN result shows no index was used, many rows were read, and few rows were selected.
+4. To speed up the SELECT query, the database administrator creates an index on the CityName column.
+5. Running EXPLAIN again shows the query uses CityNameIndex, reads only one row, and executes faster.
+1) An index never appears in the key column of the EXPLAIN result table
+for any slow query. Should this index always be dropped?
+Yes
+No
+2) In the EXPLAIN result table for one slow query, the key column is
+NULL, the filtered column is 1%, and the rows column is 10 million.
+Should an index be created?
+Yes
+No
+3) Additional indexes never slow performance of SELECT queries.
+True
+False
+@@8 p81
+Exploring further:
+MySQL InnoDB storage engine
+MySQL CREATE INDEX syntax
+MySQL EXPLAIN result table
+MySQL slow query log
+Optimizing MySQL queries with EXPLAIN
+4) In step 1 of physical design for MySQL with InnoDB, the database
+administrator determines table structures.
+True
+False
+8.6 LAB - Create index and explain (Sakila)
+LAB
+ACTIVITY 8.6.1: LAB - Create index and explain (Sakila) 0 / 10
+This lab illustrates the use of indexes and EXPLAIN to optimize query performance. Refer to EXPLAIN Output Format for information about
+EXPLAIN result columns.
+Write and run six statements, using the Sakila film table. The statements must appear in the following order:
+Step 1. Explain the query SELECT * FROM film WHERE title = 'ALONE TRIP';.
+In the result, column key has value idx_title, indicating the query uses the index on title. Column rows is 1, indicating only one table
+row is read. The query executes an index scan and is relatively fast.
+@@8 p82
+Step 2. Drop the index idx_title on the film table.
+Step 3. Explain the query of step 1 again.
+In the result, column key is null, indicating no index is available for the query. Column rows is 1000, indicating all rows are read. The query
+executes a table scan.
+Step 4. Explain the query SELECT rating, count(*) FROM film GROUP BY rating;
+In the result, column key is null, indicating no index is available for the query. Column rows is 1000, indicating all rows are read. The query
+executes a table scan.
+Step 5. Create an index idx_rating on the rating column.
+Step 6. Explain the query of step 4 again.
+In the result, column key has value idx_rating, indicating the query executes an index scan. Although the query reads all 1000 rows, rows
+are read in order of rating value. The query uses the index to quickly locate rows containing each rating value.
+@@8 p83
+1
+2
+3
+4
+5
+-- Initialize database
+source Initialize.sql
+-- Your SQL statements go here
+@@8 p84

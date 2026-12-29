@@ -1,0 +1,47 @@
+Q1. City is a heap table. It has a sorted dense index of many blocks on CityName. A query asks for one name that does not exist, and it would come before all others in the alphabet. How much must be read until this is certain?
+   A) An index scan can stop after the first index block, a binary search reads several, and a table scan reads the whole table.
+   B) An index scan reads the whole index, a binary search reads several blocks, and a table scan reads the whole table.
+   C) An index scan and a binary search can both stop after the first index block, and a table scan reads the whole table.
+   D) An index scan and a table scan can both stop after the first block, and a binary search reads several.
+
+Q2. A table has a sorted dense single-level index on one column. A binary search of this index has a certain worst case, counted in index blocks. After which change is this worst case surely the same as before?
+   A) The table grows until it has many times more rows.
+   B) The rows of the table become longer through a new column.
+   C) The values in the indexed column become much longer.
+   D) The table is sorted on the column, and the index becomes sparse.
+
+Q3. Loan is an InnoDB table with a primary key. One change can make a later insert into Loan fail, and it also gives the table a new index. Which one?
+   A) CREATE INDEX MemberIndex ON Loan (MemberID); is run.
+   B) MemberID becomes a foreign key that refers to Member.
+   C) LoanDate, which allowed NULL before, becomes NOT NULL.
+   D) Loan is divided into partitions by ranges of LoanDate.
+
+Q4. T1 reads the salary of Ali. T2 raises it and has not committed yet. T1 reads the salary again, and after that T2 commits. How do you describe the reads of T1 in the words of the chapter?
+   A) The second read is dirty, and the two reads are also nonrepeatable.
+   B) They are only nonrepeatable, because T2 commits in the end.
+   C) The second read is only dirty, because the first read was correct.
+   D) They are a phantom read, because a new value appears during T1.
+
+Q5. T1 counts the employees of department 10 and later counts them again. In between, T2 makes one change and commits. T2 only updates rows and inserts or deletes none. Which change causes a phantom read?
+   A) Employee 7 of department 10 gets a higher salary.
+   B) Employee 9 is moved from department 20 to department 30.
+   C) Employee 9 is moved from department 20 to department 10.
+   D) None, because a phantom needs an INSERT or a DELETE.
+
+Q6. Program 1 sends a confirmation email and then commits the reservation. Program 2 commits the reservation and then sends the email, once. Both now hand the email to a message server that repeats it until it is delivered. Which problem is solved?
+   A) Only that of program 2, a reserved seat whose customer hears nothing.
+   B) Only that of program 1, a confirmed customer whose seat was rolled back.
+   C) Both, because in the end every email reaches its customer.
+   D) Neither, because the ACID properties do not hold for an action.
+
+Q7. In case 1 an order is committed, and the customer gets the email an hour later. In case 2 a transfer is running, and at this moment the money is on neither account. In case 3 a sale is committed and leaves a stock of −2, which the shop forbids. In which cases is the ACID property consistent violated?
+   A) In cases 2 and 3
+   B) In cases 1 and 3
+   C) Only in case 3
+   D) In all three cases
+
+Q8. Three companies lose the disk with their database. The first has a storage system with two copies, the second a cold backup, and the third a hot backup. The recovery logs are safe on other media. Where must log records be processed before the work can go on?
+   A) Only with the cold backup, because the second database of a hot backup is complete
+   B) Only with the hot backup, because a cold backup is a copy of the whole database
+   C) With the cold and with the hot backup
+   D) With all three, because each of them lost a disk

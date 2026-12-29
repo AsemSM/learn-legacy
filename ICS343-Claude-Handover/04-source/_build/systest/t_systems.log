@@ -1,0 +1,15 @@
+  capture index.html 1180 P6-6
+  capture index.before.html 1180 P6-6
+  capture ch6.html 1180 P6-6
+P6-6 1180 checked first, wrong, tie, solution, show, reload against before, legacy ch6 deck (after)
+  capture index.html 390 P6-6
+  capture index.before.html 390 P6-6
+P6-6 390 checked first, wrong, tie, solution, show, reload against before
+  capture index.html 1180 P6-7
+  capture index.before.html 1180 P6-7
+  capture ch6.html 1180 P6-7
+P6-7 1180 checked first, wrong, tie, solution, show, reload against before, legacy ch6 deck (after)
+  capture index.html 390 P6-7
+  capture index.before.html 390 P6-7
+P6-7 390 checked first, wrong, tie, solution, show, reload against before
+ERRORS []

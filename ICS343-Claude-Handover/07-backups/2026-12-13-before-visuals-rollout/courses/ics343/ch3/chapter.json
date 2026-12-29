@@ -1,0 +1,16 @@
+{
+ "id": "ch3",
+ "num": 3,
+ "short": "Data link",
+ "title": "The Data-Link Layer",
+ "legacy": true,
+ "legacy_ids": true,
+ "legacyKey": "ics343-ch3-datalink-v1",
+ "files": ["head.js", "parts/m*.js", "tail.js", "questions.js"],
+ "exports": {"notes": "WN3", "ops": "DL", "scope": "CH3_SCOPE"},
+ "tutor": {
+  "focus": "Chapter 3: The Data-Link Layer (book chapter 3). The student is studying this chapter from these slides, partly as the groundwork for Chapter 4 (Ethernet LANs) and Chapter 6 (switches and VLANs).",
+  "numbers": "every computed value (stuffed bits or bytes, parity, Hamming distance and code bits, CRC remainders, checksums, ALOHA throughput, vulnerable times, timing) must come from the calc tool (ops ch3.*) when it is available. Never do arithmetic in your head.",
+  "calcTopics": "framing, stuffing, CRC, checksum, Hamming, ALOHA, CSMA, backoff, polling, token, FDMA, TDMA, CDMA"
+ }
+}

@@ -1,0 +1,272 @@
+Q1. A line joins Nurse and Ward. Beside Nurse there is a crow's foot nearest the box and a circle behind it. Beside Ward there are two bars. The hospital changes two rules. A nurse may now be without a ward, and every ward must have at least one nurse. How do the marks change?
+   A) No mark changes, because the circle beside Nurse and the bars beside Ward say this already.
+   B) The second mark beside Ward becomes a circle, and the second mark beside Nurse becomes a bar.
+   C) The mark nearest Ward becomes a circle, and the mark nearest Nurse becomes a bar.
+   D) The two pairs change places, so that the crow's foot and the circle stand beside Ward.
+
+Q2. Beside Book the line has a crow's foot nearest the box and a circle behind it, and beside Publisher it has two bars. Then the crow's foot and the bar nearest Publisher change places, while the second marks stay where they are. What do the tables look like now?
+   A) BookNumber stands in Publisher, is required, and may repeat.
+   B) PublisherCode stays in Book, is required, and is now unique.
+   C) BookNumber stands in Publisher, may be NULL, and may repeat.
+   D) A new table holds BookNumber and PublisherCode together.
+
+Q3. A company has 300 employees and 12 departments. Two lines join Employee and Department. Every employee works in exactly one department, and a department has many employees. Every department is headed by exactly one employee, and an employee heads at most one department. Which foreign keys follow the rules of the chapter?
+   A) One in Employee, required, and one in Department, required and unique
+   B) Two in Employee, one of them required, the other optional and unique
+   C) One in Employee, required, and one in Department, optional and unique
+   D) Two in Department, both of them required, and one of them unique
+
+Q4. Cafe has the plural attribute DrinkName, so there is a table CafeDrinkName. Then the owner also wants to store the origin of each drink. Drink becomes an entity of its own with the primary key DrinkCode, and a line with a crow's foot at both ends joins it to Cafe. What happens to CafeDrinkName?
+   A) It gets the column DrinkOrigin outside the key, and everything else in it stays as it was.
+   B) It disappears, because Drink now holds the drinks and receives CafeCode as a foreign key.
+   C) It gets DrinkCode as a third key column beside CafeCode and DrinkName.
+   D) Its column DrinkName gives way to DrinkCode, a second foreign key, and the key still has two columns.
+
+Q5. A table has the columns ApartmentCode, OwnerID and OwnerPhone. Each apartment has one owner, and an owner may have several apartments. Each owner has one phone, and the members of a family may share it. Then a new rule says that no two owners may have the same phone. Which arrow is certain now and was not certain before?
+   A) Only OwnerPhone → ApartmentCode
+   B) Both OwnerPhone → OwnerID and OwnerPhone → ApartmentCode
+   C) None, because ApartmentCode → OwnerPhone was true before
+   D) Only OwnerPhone → OwnerID
+
+Q6. A bus company stores BusNumber, TripDate, DriverID and DriverPhone. On one date a bus has one driver, and on another date it may have a different one. Each driver has one phone. Then a new rule says that a bus always keeps the same driver. What is true about DriverPhone after the change?
+   A) Only DriverID decides it, both before and after the change.
+   B) BusNumber alone decides it now, and before the date was needed too.
+   C) BusNumber and TripDate are still both needed, since the date is still in the table.
+   D) It decides BusNumber now, because each bus leads to one phone.
+
+Q7. A table has the primary key (A, B) and the non-key columns C and D. A → C is true, so the table is only in first normal form. A designer declares all four columns together as the primary key and says: "No column is outside the key now, so nothing can break second normal form." What is right?
+   A) It is in second now, because without non-key columns nothing can depend on a part of a key.
+   B) It stays in first. The four columns are not minimal, so C is still a non-key column.
+   C) It is in second but not in third now, because A still decides C.
+   D) It leaves first normal form, because a primary key may not hold every column.
+
+Q8. A booking system lies on flash memory with pages of 4 kilobytes. Most queries open one row by its key, and once a year a report reads whole tables. The administrator lowers the block size from 16 to 4 kilobytes. What is the effect?
+   A) Each booking carries fewer useless bytes, and the report needs fewer trips.
+   B) Each booking carries fewer useless bytes, and the report needs more trips.
+   C) Each booking needs four trips instead of one, and the report needs fewer trips.
+   D) Nothing changes for a booking, because the controller sent only the needed page before.
+
+Q9. A heap table and a table sorted on FlightNumber hold the same rows, with some free space in every block of the sorted one. In both, flight 640 is deleted, and then flight 205 is inserted. Where is flight 205 written?
+   A) In the heap into the space of 640. In the sorted table into free space of the block for its range, and links are changed.
+   B) In both into the space of 640, because it is the space that was freed last.
+   C) In the heap at the end. In the sorted table between its neighbours, after the later rows have moved down.
+   D) In the heap into the space of 640. In the sorted table between its neighbours, after the later rows have moved down.
+
+Q10. Every Friday a table receives five million rows, in no particular order. During the week it only answers queries for a period, from one date to another. Which plan follows the advice of the chapter?
+   A) Load into a heap, then restructure it into a table sorted on the date.
+   B) Load straight into a table sorted on the date, since the queries decide the structure.
+   C) Load into a heap and leave it, since loading is the heaviest work of the week.
+   D) Load into a heap, then restructure it into a hash table with the date as hash key.
+
+Q11. Flight is sorted on DepartureAirport, and many flights leave from the same airport. A sparse index holds the first airport of each block: ATL, FRA, ORD, SEA. A query wants all flights from ORD, and none may be missed. Which table blocks must be read?
+   A) Only the ORD block, because the index names it.
+   B) The ORD block and the SEA block, because flights from ORD may go on behind the entry.
+   C) The FRA block and the ORD block, because flights from ORD may begin before the entry.
+   D) All four, because a sparse index cannot be used when values repeat.
+
+Q12. In row-oriented storage, a new column makes every row longer. The number of rows and the block size stay the same. What is certain about a complete table scan?
+   A) It must read more blocks than before.
+   B) It cannot read fewer blocks than before.
+   C) It reads the same blocks, because it uses only the old columns.
+   D) It leaves more unused space at the end of each block.
+
+Q13. Two hash tables with a fixed number of buckets have long chains. In the first the rows are spread evenly, but the table has grown very large. In the second nearly all keys fall into two of the buckets. The administrator gives both tables more buckets and spreads the rows again. For which table does this surely help?
+   A) Both, because more buckets always mean shorter chains.
+   B) The second. In the first all buckets were equally full already.
+   C) The first. In the second the same keys may fall together again.
+   D) Neither, because a row can never leave its bucket.
+
+Q14. Customer has a dense index on CityName. Three long columns that nobody uses are removed from the table, and the number of rows stays the same. What happens to the advantage that a scan of the whole index has over a table scan?
+   A) It becomes larger, because the index shrinks together with the table.
+   B) It stays the same, because both files still list the same rows.
+   C) It disappears, because a dense index now has as many blocks as the table.
+   D) It becomes smaller, because the table shrinks and the index does not.
+
+Q15. A sorted dense index has many blocks, and the wanted value stands in the very first one. The column is unique. How do an index scan and a binary search compare for this value?
+   A) The index scan reads fewer index blocks here, because the binary search opens the middle first.
+   B) The binary search reads fewer index blocks, as it does for every value in a large index.
+   C) Both read one index block, because the value stands in the first one.
+   D) The binary search cannot reach the value, because its halves never end at the first block.
+
+Q16. A table has a sorted dense single-level index on one column. Which change surely leaves the largest number of index blocks that a binary search reads as it is?
+   A) The table grows until it has many times more rows.
+   B) The rows of the table become longer through a new column.
+   C) The values in the indexed column become much longer.
+   D) The table is sorted on the column, and the index becomes sparse.
+
+Q17. A multi-level index has three levels. Where can a pointer that stands in the middle level lead?
+   A) In a B+tree to an index block or to a table block, in a B-tree only to an index block
+   B) In a B+tree only to an index block, in a B-tree to an index block or to a table block
+   C) In both only to an index block, because the table is reached from the bottom level
+   D) In both to an index block or to a table block, depending on whether the index is dense
+
+Q18. For an InnoDB table SHOW INDEX prints BTREE in the column Index_type. The index has three levels, and a query asks for a value that also stands in the top block. How does the search go on?
+   A) It ends at the top, since a B-tree has the table pointer of this value there.
+   B) It ends at the top only if the index is primary, since a secondary one is dense.
+   C) It goes on in the bottom level only if the value appears in several rows.
+   D) It goes down to the bottom level, since the word stands for a B+tree here.
+
+Q19. After one of these changes a query can return rows tomorrow that would have been impossible before the change. Which one?
+   A) The secondary index on Price is dropped.
+   B) The UNIQUE constraint on Email is removed.
+   C) The table is divided into partitions by year.
+   D) The heap is turned into a table sorted on Price.
+
+Q20. A team needs a hash index, because its queries always name one exact code. It moves a table from InnoDB to the storage engine MEMORY. What does the team win, and what does it lose?
+   A) It wins faster searches for a range of codes, and it loses the rows when the power fails.
+   B) It wins nothing, because InnoDB offers hash indexes too, and it loses the foreign keys.
+   C) It wins a direct way to one code, and it loses nothing, because an engine changes only the speed.
+   D) It wins a direct way to one code, and it loses the rows when the power fails.
+
+Q21. Rental is an InnoDB table with the primary key RentalID. Many queries ask for a period of StartDate. A developer runs CREATE INDEX DateIndex ON Rental (StartDate);. What does the table have afterwards?
+   A) A secondary index with a dense bottom level, while the rows stay in the order of RentalID
+   B) A primary index with a sparse bottom level, while the rows move into the order of StartDate
+   C) A secondary index with a sparse bottom level, since a period needs only the first date of each block
+   D) A primary index with a dense bottom level, since dates can repeat
+
+Q22. A dense index has a fan-out of 400 and three levels, and its top block holds only a few entries. The table doubles. What happens to the number of levels, and what happens to a binary search of the bottom level?
+   A) There are four levels, and the binary search may need one more read.
+   B) There are still three levels, and the binary search needs twice as many reads.
+   C) There are still three levels, and the binary search may need one more read.
+   D) There are six levels, and the binary search needs twice as many reads.
+
+Q23. Two tables are sorted on their key and have the same number of rows, but the rows of the second are ten times as long. Each table has two multi-level indexes on the key, one dense and one sparse. All entries have the same length. Which index has a larger bottom level for the second table than for the first?
+   A) Only the dense one, because it has an entry for every row
+   B) Only the sparse one, because there are more table blocks to list
+   C) Both, because a larger table needs a larger index
+   D) Neither, because both tables have the same number of rows
+
+Q24. An index on a unique column has three levels, and the upper two are in main memory. A query asks for a value that does not exist in the table. How many blocks come from storage if the bottom level is dense, and how many if it is sparse?
+   A) 2 if it is dense, 1 if it is sparse
+   B) 2 in both cases
+   C) 1 in both cases
+   D) 1 if it is dense, 2 if it is sparse
+
+Q25. A table grows until it is a hundred times as large, and its indexes grow with it. For which ways of finding one row does the largest number of blocks also grow about a hundred times?
+   A) Table scan and index scan
+   B) Table scan only
+   C) Binary search and multi-level search
+   D) All four ways
+
+Q26. A programmer writes a transfer as one transaction. It takes 100 from account A, and the programmer has forgotten the statement that adds 100 to account B. The transaction runs alone, nothing fails, and it commits. Which property does the result violate?
+   A) Atomic, because only one half of the transfer has been saved.
+   B) Consistent, because the rule that a transfer loses no money is broken.
+   C) Durable, because the 100 are lost after the commit.
+   D) None, because every statement of the transaction was carried out.
+
+Q27. T1 has written X and is still running. The concurrency system lets no other transaction read X before T1 has ended. This keeps T1 isolated. Which other property does it support, and why?
+   A) Durable, because X reaches the disk before anybody can read it.
+   B) Atomic, because a rollback of T1 then concerns no other transaction.
+   C) Durable, because the commit of T1 can no longer be rolled back.
+   D) None, because failures are the work of the recovery system alone.
+
+Q28. T1 reads the salary of Ali. T2 raises it and has not committed yet. T1 reads the salary again, and after that T2 commits. How do you describe the reads of T1?
+   A) The second read is dirty, and the two reads are also nonrepeatable.
+   B) They are only nonrepeatable, because T2 commits in the end.
+   C) The second read is only dirty, because nonrepeatable needs a committed change.
+   D) They are a phantom read, because a new value appears during T1.
+
+Q29. T1 counts the employees of department 10 and later counts them again. In between, T2 makes one change and commits. T2 only updates rows and inserts or deletes none. Which change causes a phantom read?
+   A) Employee 7 of department 10 gets a higher salary.
+   B) Employee 9 is moved from department 20 to department 30.
+   C) Employee 7 is moved from department 10 to department 20.
+   D) None, because a phantom needs an INSERT or a DELETE.
+
+Q30. An action first commits the reservation of a seat and then gives the confirmation to a message server, which sends it again and again until it arrives. Which situation can still occur?
+   A) The seat is reserved, and for some time the customer does not know it.
+   B) The customer has a confirmation for a seat that was rolled back.
+   C) The seat becomes free again, because the message could not be delivered.
+   D) The customer is never told, because the internet failed at the first attempt.
+
+Q31. A shop commits an order, and every rule about the data holds. The email to the customer is delayed and arrives an hour later through a message server. How is the word consistent used correctly during this hour?
+   A) The transaction is not consistent until the email has arrived.
+   B) Both are consistent, because the order has been committed.
+   C) The transaction is consistent, and the database and the customer do not agree yet.
+   D) Neither is consistent, because one part of the action is still missing.
+
+Q32. T1 runs at READ COMMITTED and T2 at SERIALIZABLE, at the same time. T1 reads a row. Then T2 updates this row and commits, and T1 reads it again and gets the new value. Is this allowed?
+   A) No, because a SERIALIZABLE transaction rules out all three wrong reads in the database.
+   B) No, because transactions with different levels cannot run at the same time.
+   C) Yes, because the level of T1 decides what may happen to the reads of T1.
+   D) No, because READ COMMITTED promises the same value for a repeated read.
+
+Q33. T1 counts the orders of one day twice and gets 8 and then 9, although nobody could change a row that T1 had already read. T2 reads one price twice and gets two different values, both committed. What is the strictest isolation level that each of them can have?
+   A) T1: REPEATABLE READ, T2: READ COMMITTED
+   B) T1: READ COMMITTED, T2: REPEATABLE READ
+   C) T1: SERIALIZABLE, T2: REPEATABLE READ
+   D) T1: REPEATABLE READ, T2: READ UNCOMMITTED
+
+Q34. T1 and T2 both hold a shared lock on X, and T3 waits for an exclusive lock on X. T1 and T2 have taken all their locks and do not need X any more, but both still have work to do. T1 follows rigorous two-phase locking, and T2 follows strict. What does T3 have to wait for?
+   A) For the end of T2, while T1 can release its lock earlier
+   B) For the end of T1, while T2 can release its lock earlier
+   C) For the end of both, because no lock is released before a commit
+   D) For neither, because an exclusive lock can stand beside shared ones
+
+Q35. Which technique makes a deadlock impossible, although a transaction may hold one lock while it waits for another?
+   A) Data ordering
+   B) Aggressive locking
+   C) Cycle detection
+   D) Rigorous two-phase locking
+
+Q36. Four accidents happen to four databases. Which one does the chapter call a storage media failure?
+   A) The network between the application and the database server breaks.
+   B) An attack on the server destroys the contents of its main memory.
+   C) One of two copies of a disk breaks, and the storage system uses the other.
+   D) The disk is full, and a transaction cannot store its new rows.
+
+Q37. A storage system keeps two copies of all data. At 10:00 one copy breaks, and the system goes on with the other by itself. At 10:05 the operating system of the database server crashes. What does the recovery system have to do?
+   A) Handle a storage media failure first and a system failure afterwards
+   B) Handle one storage media failure, by bringing back a backup
+   C) Nothing, because the second copy holds all committed changes
+   D) Handle one system failure, with redo and then undo
+
+Q38. A company makes a cold backup every night and keeps the recovery log on the same disk as the database. It can accept some hours without the database, but no committed transaction may be lost if this disk is destroyed. Which single change is enough?
+   A) Make the cold backup every hour and not every night
+   B) Keep the recovery log on another storage medium
+   C) Take a checkpoint after every commit
+   D) Keep the nightly backup on the database disk as well
+
+Q39. A database has a hot backup. By mistake an employee deletes 500 correct rows and commits. An hour later the mistake is noticed. How does the second database help?
+   A) It takes over, because the 500 rows are still in it.
+   B) It rolls the delete back, because it still has the original values.
+   C) It starts the undo phase, which removes changes that should not have happened.
+   D) Not at all, because it has applied the same delete from the log.
+
+Q40. Which sentence describes a hot backup, and neither a cold backup nor a storage system with two copies?
+   A) A second copy takes over, and the database does not notice it.
+   B) A copy is made at a checkpoint, while processing is paused.
+   C) Log records keep a second, running database nearly up to date.
+   D) A copy is brought back, and then the log is processed.
+
+Q41. Autocommit is ON, and the table is empty. Which rows are stored at the end?START TRANSACTION;
+INSERT row 1;
+COMMIT AND CHAIN;
+INSERT row 2;
+INSERT row 3;
+ROLLBACK;
+INSERT row 4;
+ROLLBACK;
+   A) 1, 2, 3 and 4
+   B) 1 only
+   C) 1 and 4
+   D) 1, 3 and 4
+
+Q42. The table is empty. Which rows are stored at the end?START TRANSACTION;
+INSERT row 1;
+SAVEPOINT A;
+INSERT row 2;
+SAVEPOINT B;
+INSERT row 3;
+RELEASE SAVEPOINT A;
+ROLLBACK TO B;
+COMMIT;
+   A) 1 and 2
+   B) 1 only
+   C) 1, 2 and 3
+   D) None
+
+Q43. In MySQL an administrator runs FLUSH LOGS and then FLUSH TABLES, and nobody else is working in the meantime. How does the result differ from a checkpoint?
+   A) There is no difference, because the two statements are the two halves of a checkpoint.
+   B) The dirty blocks are still only in memory, because FLUSH saves only log records.
+   C) The open transactions are committed, which a checkpoint would not do.
+   D) The same data is on the disk, but the log has no record that says so.

@@ -1,0 +1,30 @@
+{
+ "id": "ch4:P4-6",
+ "num": "P4-6",
+ "section": "s6",
+ "key": false,
+ "keyNote": "",
+ "book": "In a Standard Ethernet LAN, the average size of a frame is 1000 bytes. If a noise of 2 ms occurs on the LAN, how many frames are destroyed?",
+ "explanation": "Standard Ethernet is 10 Mbps, so one frame takes 8000 bits ÷ 10^7 bps = **0.8 ms**. The noise covers 2 ÷ 0.8 = **2.5** frame times. A frame hit even partly is destroyed, so at least **3 frames** are lost. (If the noise starts late inside a frame, it can touch 4.)",
+ "note": "",
+ "src": "Book (Forouzan 6e), Ch. 4, P4-6",
+ "prompt": "On a Standard Ethernet LAN the average frame is **1000 bytes**. A burst of noise lasts **2 ms**. Work it out in steps.",
+ "kind": "numeric",
+ "parts": [
+  {
+   "label": "Time to send one frame (ms)",
+   "answer": 0.8,
+   "tol": 0.01
+  },
+  {
+   "label": "How many frame times the noise covers",
+   "answer": 2.5,
+   "tol": 0.01
+  },
+  {
+   "label": "At least how many frames are destroyed?",
+   "answer": 3.0,
+   "tol": 0.0
+  }
+ ]
+}

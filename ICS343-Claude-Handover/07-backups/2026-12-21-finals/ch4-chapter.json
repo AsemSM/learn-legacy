@@ -1,0 +1,14 @@
+{
+ "id": "ch4",
+ "num": 4,
+ "short": "Ethernet",
+ "title": "Ethernet LANs",
+ "files": ["content.js", "widgets.js", "tutor.js", "questions.js", "bank.js"],
+ "exports": {"notes": "WIDGET_NOTE", "opdoc": "OPDOC", "scope": "SCOPE"},
+ "tutor": {
+  "focus": "Chapter 4: Ethernet LANs: Manchester, the frame and its sizes, link-layer addresses and bit order, unicast, multicast and broadcast, reading a frame from hex, ARP, 10Base cables, efficiency, bridge, switch, full duplex, then Fast, Gigabit and 10 Gigabit Ethernet and what each had to change. Practice uses multiple choice and short written parts with one mark per blank.",
+  "numbers": "Sizes in bytes, times in microseconds, rates with k = 1000. Frame = data (at least 46) + 18 bytes. Show each step.",
+  "calcTopics": ""
+ },
+ "exam": "Final material"
+}

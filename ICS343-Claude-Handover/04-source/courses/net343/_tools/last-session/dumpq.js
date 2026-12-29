@@ -1,0 +1,4 @@
+const fs=require('fs');let out=[];const cl=x=>String(x==null?'':x).replace(/<svg[\s\S]*?<\/svg>/g,'[fig]').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+for(const c of fs.readdirSync('courses/net343')){const f=`courses/net343/${c}/finals.js`;if(!fs.existsSync(f))continue;const QB=[];try{new Function('QB','K','window',fs.readFileSync(f,'utf8'))(QB,{use:()=>new Proxy({},{get:()=>()=>''})},{})}catch(e){console.log(c,e.message)}
+for(const q of QB)out.push({c,id:q.id,kind:q.kind,p:cl(q.prompt),o:(q.o||[]).map(cl),a:q.o?q.a:JSON.stringify(q.a||q.parts||'').slice(0,250),why:cl(q.why),miss:q.miss?Object.keys(q.miss).length:0,steps:(q.steps||[]).length,keys:Object.keys(q).join(',')})}
+fs.writeFileSync(process.argv[2],JSON.stringify(out));const n={};out.forEach(q=>{const k=q.c+' '+q.kind;n[k]=n[k]||[0,0,0];n[k][0]++;n[k][1]+=q.why.length;n[k][2]+=q.miss?1:0});console.log(out.length,n);console.log(out[5].keys)

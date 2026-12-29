@@ -1,0 +1,19 @@
+===== test_qb.py on the combined course =====
+ITEMS 150 NOT OK {}
+ERRORS []
+===== test_tutor2.py on the combined course =====
+ics343 1180 {'lead': 1, 'side': 1, 'table': 2, 'steps': 1, 'calc': 1, 'viz': 6, 'quiz': 1, 'rule': 1, 'save': 1, 'go': 2, 'asks': 2, 'verdict': 1, 'anim': 1, 'bad': 2}
+ tools ['calc', 'lesson', 'student']  outs ['{"ns":"ch3","title":"The Data-Link Layer","current":true,"op', '[{"slide":179,"title":"The full loop, with backoff","text":"', '{"slide":3,"chapter":"ch3","section":"Basics and framing","t', '[{"section":"Start","slides":["1 The Data-Link Layer"]},{"se', '{"chapter":"Chapter 3: The Data-Link Layer","slides_seen":"3', '{"id":"P4-3","context":"BOOK QUESTION P4-3 (Converted: multi', '[]']
+ anim step label 4 / 4 cap D keeps it.
+ after go slide 3 / 234
+ chapter chips 4
+ q mode title Book P4-3 chips ['Give me a hint', 'Explain the idea', 'Show me visually', 'Another like it']
+ q ctx has CORRECT True
+ics343 390 {'lead': 1, 'side': 1, 'table': 2, 'steps': 1, 'calc': 1, 'viz': 6, 'quiz': 1, 'rule': 1, 'save': 1, 'go': 2, 'asks': 2, 'verdict': 1, 'anim': 1, 'bad': 2}
+ tools ['calc', 'lesson', 'student']  outs ['{"ns":"ch3","title":"The Data-Link Layer","current":true,"op', '[{"slide":179,"title":"The full loop, with backoff","text":"', '{"slide":3,"chapter":"ch3","section":"Basics and framing","t', '[{"section":"Start","slides":["1 The Data-Link Layer"]},{"se', '{"chapter":"Chapter 3: The Data-Link Layer","slides_seen":"3', '{"id":"P4-3","context":"BOOK QUESTION P4-3 (Converted: multi', '[]']
+ anim step label 4 / 4 cap D keeps it.
+ after go slide 3 / 234
+ chapter chips 4
+ q mode title Book P4-3 chips ['Give me a hint', 'Explain the idea', 'Show me visually', 'Another like it']
+ q ctx has CORRECT True
+ERRORS []

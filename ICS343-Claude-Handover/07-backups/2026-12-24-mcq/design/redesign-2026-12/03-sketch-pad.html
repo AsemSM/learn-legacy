@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: sketch pad after a check (Direction A)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="practice.css">
+<style>
+.sk-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s9);align-items:start}
+.pad{border:var(--line);border-radius:var(--r-box);overflow:hidden;background:var(--canvas)}
+.pad-bar{display:flex;gap:var(--s3);align-items:center;padding:var(--s3);border-bottom:var(--line);background:var(--subtle);flex-wrap:wrap}
+.pad-bar .hint{margin-left:auto;font-size:var(--t-small);color:var(--muted)}
+.pad svg{display:block;width:100%;height:auto;max-height:440px;touch-action:none;
+  background-image:radial-gradient(var(--border) 1px,transparent 1px);background-size:24px 24px}
+.pad .n circle{fill:var(--canvas);stroke:var(--text);stroke-width:1.5}
+.pad .n text{font:600 15px var(--f-ui);fill:var(--text);text-anchor:middle;dominant-baseline:central}
+.pad .e{stroke:var(--text);stroke-width:1.5;fill:none}
+.pad .miss{stroke:var(--bad);stroke-width:2;stroke-dasharray:6 5;fill:none}
+.pad .extra{stroke:var(--bad);stroke-width:2;fill:none}
+.pad .tag-t{font:600 13px var(--f-ui);fill:var(--bad)}
+.pad .ah{fill:var(--text)} .pad .ahb{fill:var(--bad)}
+.pad .fin{fill:none;stroke:var(--text);stroke-width:1.5}
+.pad-foot{display:flex;gap:var(--s3);padding:var(--s4);border-top:var(--line);flex-wrap:wrap}
+.result{margin-top:var(--s6)}
+.result h2{font:600 var(--t-h3)/var(--lh-h3) var(--f-ui);color:var(--text);margin-bottom:var(--s3)}
+.result ul{margin:0;padding:0;list-style:none}
+.result li{display:grid;grid-template-columns:20px 1fr;gap:var(--s3);padding:var(--s3) 0;border-bottom:var(--line)}
+.result li .k{width:10px;height:10px;border-radius:50%;margin-top:6px;background:var(--good)}
+.result li.no .k{background:var(--bad)}
+.result p.note{font-size:var(--t-small);color:var(--muted);margin-top:var(--s4)}
+@media (max-width:760px){.sk-grid{grid-template-columns:minmax(0,1fr);gap:var(--s6)}.pad-bar .hint{display:none}}
+</style>
+</head>
+<body>
+<header class="top" data-view="Practice" data-crumb="Drawing practice"></header>
+<main class="ps">
+  <div class="ps-head">
+    <a class="back" href="04-practice.html">Practice</a>
+    <h1 class="page-title">Draw the control flow graph</h1>
+    <p class="meta"><span class="tag">Book exercise 7.3, Q1 (a)</span><span class="tag src">Key: authors' published solution</span><span class="muted">Use the node numbers given in the comments.</span></p>
+  </div>
+  <div class="sk-grid">
+    <section aria-label="The code">
+      <p class="lbl">Program fragment</p>
+      <div class="listing" role="region" aria-label="Code with node numbers" tabindex="0">
+        <div class="ln"><i>1</i>w = x;           // node 1</div>
+        <div class="ln"><i></i>if (m &gt; 0)</div>
+        <div class="ln"><i></i>{</div>
+        <div class="ln"><i>2</i>   w++;          // node 2</div>
+        <div class="ln"><i></i>}</div>
+        <div class="ln"><i></i>else</div>
+        <div class="ln"><i></i>{</div>
+        <div class="ln hit"><i>3</i>   w = 2*w;      // node 3</div>
+        <div class="ln"><i></i>}</div>
+        <div class="ln"><i>4</i>// node 4 (no executable statement)</div>
+        <div class="ln"><i></i>if (y &lt;= 10)</div>
+        <div class="ln"><i></i>{</div>
+        <div class="ln"><i>5</i>   x = 5*y;      // node 5</div>
+        <div class="ln"><i></i>}</div>
+        <div class="ln"><i></i>else</div>
+        <div class="ln"><i></i>{</div>
+        <div class="ln"><i>6</i>   x = 3*y+5;    // node 6</div>
+        <div class="ln"><i></i>}</div>
+        <div class="ln"><i>7</i>z = w + x;       // node 7</div>
+      </div>
+      <p class="note muted" style="font-size:var(--t-small);margin-top:var(--s4)">The gutter shows node numbers, not line numbers, because the exercise numbers the nodes. The marked line is where your missing edge starts.</p>
+    </section>
+    <section aria-label="Sketch pad">
+      <div class="pad">
+        <div class="pad-bar">
+          <div class="seg small" role="group" aria-label="Tool"><button aria-pressed="true">Node</button><button aria-pressed="false">Edge</button><button aria-pressed="false">Initial and final</button></div>
+          <button class="btn quiet" style="height:28px;font-size:var(--t-small)">Undo</button>
+          <span class="hint">Click to place a node, drag from node to node for an edge</span>
+        </div>
+        <svg viewBox="120 0 300 460" role="img" aria-labelledby="skT">
+          <title id="skT">Your sketch after the check: nodes 1 to 7; the edge from 3 to 4 is missing and an edge from 2 to 3 is extra.</title>
+          <defs>
+            <marker id="a1" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0 0L8 4L0 8z"/></marker>
+            <marker id="a2" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ahb" d="M0 0L8 4L0 8z"/></marker>
+          </defs>
+          <path class="e" d="M232 14V36" marker-end="url(#a1)"/>
+          <path class="e" d="M218 72L170 126" marker-end="url(#a1)"/>
+          <path class="e" d="M250 74L300 128" marker-end="url(#a1)"/>
+          <path class="e" d="M166 172L222 226" marker-end="url(#a1)"/>
+          <path class="miss" d="M302 174L252 226" marker-end="url(#a2)"/>
+          <text class="tag-t" x="300" y="214">missing: 3 to 4</text>
+          <path class="extra" d="M180 150H284" marker-end="url(#a2)"/>
+          <text class="tag-t" x="198" y="140">extra: 2 to 3</text>
+          <path class="e" d="M222 262L172 316" marker-end="url(#a1)"/>
+          <path class="e" d="M250 262L300 316" marker-end="url(#a1)"/>
+          <path class="e" d="M172 356L220 404" marker-end="url(#a1)"/>
+          <path class="e" d="M300 358L252 404" marker-end="url(#a1)"/>
+          <g class="n"><circle cx="232" cy="56" r="20"/><text x="232" y="56">1</text></g>
+          <g class="n"><circle cx="156" cy="150" r="20"/><text x="156" y="150">2</text></g>
+          <g class="n"><circle cx="308" cy="152" r="20"/><text x="308" y="152">3</text></g>
+          <g class="n"><circle cx="236" cy="244" r="20"/><text x="236" y="244">4</text></g>
+          <g class="n"><circle cx="160" cy="338" r="20"/><text x="160" y="338">5</text></g>
+          <g class="n"><circle cx="312" cy="340" r="20"/><text x="312" y="340">6</text></g>
+          <g class="n"><circle cx="236" cy="424" r="20"/><circle class="fin" cx="236" cy="424" r="25"/><text x="236" y="424">7</text></g>
+        </svg>
+        <div class="pad-foot"><button class="btn primary">Check my graph</button><button class="btn">Show the worked graph</button></div>
+      </div>
+      <div class="result" aria-live="polite">
+        <h2>6 of 8 edges right</h2>
+        <ul>
+          <li><span class="k"></span><span>Nodes 1 to 7, grouped as the comments number them.</span></li>
+          <li><span class="k"></span><span>Initial node 1 and final node 7.</span></li>
+          <li class="no"><span class="k"></span><span>Missing edge from 3 to 4. The else branch rejoins at node 4 like the then branch does.</span></li>
+          <li class="no"><span class="k"></span><span>Extra edge from 2 to 3. The two branches of one if never run one after the other.</span></li>
+        </ul>
+        <p class="note">Only structure is checked. Where you put the nodes never counts.</p>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="shell.js"></script>
+</body>
+</html>

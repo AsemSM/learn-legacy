@@ -1,0 +1,542 @@
+Q1. Every driver in a company has exactly one parking space. A parking space is given to at most one driver, and some spaces are empty. Which marks belong on the line between Driver and ParkingSpace? Each option names the mark nearest the box first and the mark behind it second.
+   A) Beside ParkingSpace a bar and a circle, beside Driver a bar and a bar.
+   B) Beside ParkingSpace a bar and a circle, beside Driver a bar and a circle.
+   C) Beside ParkingSpace a bar and a bar, beside Driver a bar and a circle.
+   D) Beside ParkingSpace a bar and a bar, beside Driver a crow's foot and a circle.
+
+Q2. [FIGURE DATA [{"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Room","attrs":["BuildingCode R","DoorNumber R","PhoneNumber U","SeatQuantity"],"uniq":[["BuildingCode","DoorNumber"]],"pk":["BuildingCode","DoorNumber"]}],"rels":[]}},{"sys":"db-kit","kind":"rows","tables":[{"name":"Room","cols":["BuildingCode","DoorNumber","PhoneNumber","SeatQuantity"],"pk":["BuildingCode","DoorNumber"],"rows":[["B1",101,5550,30],["B1",102,"NULL",30],["B2",101,"NULL","NULL"]]}]}]]
+A university stores its rooms by the marks in the drawing. The table already holds the three rows shown. Which new row breaks a promise of the drawing?
+   A) (B2, 102, NULL, 30)
+   B) (B3, 101, 5551, NULL)
+   C) (B1, 104, NULL, NULL)
+   D) (B1, 103, 5550, 40)
+
+Q3. [FIGURE DATA {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Restaurant","attrs":["RestaurantCode R U"]},{"name":"DiningTable","attrs":["TableNumber R","SeatQuantity R"]}],"rels":[{"a":"Restaurant","b":"DiningTable","am":"one","ar":true,"bm":"one","br":true,"id":"b"}]}}]
+In a chain of restaurants, table numbers start again at 1 in every restaurant. A student wants to show that a dining table is identified by its restaurant, and draws the line below. What does the drawing really say?
+   A) DiningTable is weak and is identified by Restaurant.
+   B) Both are weak, since each one needs the other.
+   C) Restaurant is weak and is identified by DiningTable.
+   D) Both are strong, since the diamond only means required.
+
+Q4. [FIGURE DATA {"sys":"db-kit","kind":"tables","tables":[{"name":"Box","cols":["*OrderNumber >Orders.OrderNumber","*BoxNumber","TrackingCode U","WeightQuantity","CarrierCode R >Carrier.CarrierCode"]},{"name":"Orders","cols":["*OrderNumber"]},{"name":"Carrier","cols":["*CarrierCode","CarrierName R"]}]}]
+How many of the five columns in this table diagram may hold the same value in two different rows, but may never be NULL?
+   A) One
+   B) Two
+   C) Three
+   D) Four
+
+Q5. [FIGURE DATA {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Recipe","attrs":["RecipeCode R U","RecipeTitle R","TagName P","VideoNumber U"]}],"rels":[]}}]
+A cooking site describes its recipes with this entity. Which situation does the drawing allow?
+   A) Two recipes have the same TagName.
+   B) Two recipes have the same VideoNumber.
+   C) One recipe has two values of RecipeTitle.
+   D) One recipe has no value of RecipeTitle.
+
+Q6. [FIGURE DATA {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Member","attrs":["EmailAddress R U","CardNumber R U","PassportNumber U","FullName R","BirthDate R"]}],"rels":[]}}]
+A gym stores its members. Members change their email address now and then. A card number is a small number that the gym gives out once and never reuses, and it says nothing about the member. By the chapter's method, what becomes the primary key of Member?
+   A) A new artificial key, MemberKey
+   B) CardNumber
+   C) EmailAddress
+   D) (FullName, BirthDate)
+
+Q7. [FIGURE DATA {"sys":"db-kit","kind":"tables","tables":[{"name":"Helper","cols":["*HelperKey","PhoneNumber R U","PassportNumber U","FullName R"]}]}]
+A charity stores its helpers with an artificial key, because no attribute was suitable. People change their phone number, and a passport number changes when the passport is renewed. Which new fact would make the artificial key unnecessary?
+   A) Every helper must now have a passport.
+   B) No two helpers may have the same FullName.
+   C) PhoneNumber is now stored as an integer.
+   D) Every helper has a permanent badge number of their own.
+
+Q8. [FIGURE DATA [{"sys":"db-kit","kind":"tables","tables":[{"name":"Patient","cols":["*EmailAddress","PatientName R"]},{"name":"Visit","cols":["*VisitNumber","VisitDate R","EmailAddress R >Patient.EmailAddress"]},{"name":"Invoice","cols":["*InvoiceNumber","TotalAmount R","EmailAddress R >Patient.EmailAddress"]}]},{"sys":"db-kit","kind":"tables","tables":[{"name":"Patient","cols":["*PatientKey","EmailAddress R U","PatientName R"]},{"name":"Visit","cols":["*VisitNumber","VisitDate R","PatientKey R >Patient.PatientKey"]},{"name":"Invoice","cols":["*InvoiceNumber","TotalAmount R","PatientKey R >Patient.PatientKey"]}]}]]
+In design 1 a dentist uses the email address as the primary key of Patient, and Visit and Invoice store it as a foreign key. In design 2 the key is the integer PatientKey, and the email is an ordinary column of Patient. One patient has 3 visits and 2 invoices and gets a new email address. How many stored rows must change in each design?
+   A) 6 in design 1 and 1 in design 2
+   B) 5 in design 1 and 1 in design 2
+   C) 6 in design 1 and 6 in design 2
+   D) 1 in design 1 and 1 in design 2
+
+Q9. [FIGURE DATA {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Product","attrs":["ProductNumber R U","BarcodeNumber R U","SupplierCode R","ItemCode R","ProductTitle"],"uniq":[["SupplierCode","ItemCode"]]}],"rels":[]}}]
+The designer chooses ProductNumber as the primary key of Product. Which list of columns is the correct table diagram? A bullet marks a primary key column.
+   A) ● ProductNumber, ● BarcodeNumber, (SupplierCode R, ItemCode R) U, ProductTitle
+   B) ● ProductNumber, BarcodeNumber R, SupplierCode R, ItemCode R, ProductTitle
+   C) ● ProductNumber, BarcodeNumber R U, SupplierCode R U, ItemCode R U, ProductTitle
+   D) ● ProductNumber, BarcodeNumber R U, (SupplierCode R, ItemCode R) U, ProductTitle
+
+Q10. [FIGURE DATA {"sys":"db-kit","kind":"tables","tables":[{"name":"Ticket","cols":["*TicketNumber","*SeatCode","PriceAmount R"]}]}]
+Every concert ticket has a TicketNumber that is never repeated. A designer still writes the key as (TicketNumber, SeatCode), "to be safe". Which pair of rows can now be stored that a key on TicketNumber alone would refuse?
+   A) (700, A1, 50) and (700, A1, 60)
+   B) (700, A1, 50) and (700, A2, 50)
+   C) (700, A1, 50) and (701, A1, 50)
+   D) (700, A1, 50) and (701, NULL, 50)
+
+Q11. A furniture shop uses a five-character ShelfCode such as F2S14 (floor 2, shelf 14) as the primary key of Product. Each shelf holds one product, and every product has a shelf. What is the best criticism of this key?
+   A) It is not unique, because many products are on floor 2.
+   B) It is not simple, because five characters are too long.
+   C) It is not stable, because moving a product changes its key.
+   D) It has no weakness, because it is unique and required.
+
+Q12. [FIGURE DATA {"sys":"db-kit","kind":"tables","tables":[{"name":"Guest","cols":["*GuestKey","FullName R","DocumentNumber R","DocumentType R"]}]}]
+A hotel adds the artificial key GuestKey, which the database counts up by itself. The designer then deletes the U from the bracket on (DocumentNumber, DocumentType), saying that GuestKey is unique anyway. What can go wrong now?
+   A) The same passport can be entered twice, under two values of GuestKey.
+   B) Two guests can receive the same value of GuestKey.
+   C) A guest can be entered without a document number.
+   D) Nothing, because no two rows can be equal any more.
+
+Q13. [FIGURE DATA {"sys":"db-kit","kind":"rows","tables":[{"name":"Room","cols":["HotelCode","RoomNumber","FloorNumber"],"rows":[["H1",101,1],["H1",102,1],["H2",101,1]]}]}]
+Three hotel rooms are inserted in the order shown, row 1 first. Compare two wrong keys for this table. What would each of them refuse?
+   A) HotelCode alone refuses row 3, and RoomNumber alone refuses row 2.
+   B) Both keys refuse row 3 and accept row 2.
+   C) Both keys refuse row 2 and row 3.
+   D) HotelCode alone refuses row 2, and RoomNumber alone refuses row 3.
+
+Q14. [FIGURE DATA {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Purchase","attrs":["PurchaseNumber R U","PurchaseDate R"]},{"name":"Receipt","attrs":["ReceiptNumber R","PrintDate R"]}],"rels":[{"a":"Purchase","b":"Receipt","am":"one","ar":true,"bm":"one","br":false,"id":"a"}]}}]
+Today each order has at most one receipt. The shop decides to print several receipts for one order, numbered 1, 2, 3 inside the order, so the bar beside Receipt becomes a crow's foot. What changes in the tables?
+   A) PurchaseNumber leaves the primary key of Receipt and becomes an ordinary foreign key.
+   B) ReceiptNumber joins PurchaseNumber in the primary key of Receipt.
+   C) A new table PurchaseReceipt holds the pairs of numbers.
+   D) PurchaseNumber in Receipt gets a U, because it is now shared.
+
+Q15. [FIGURE DATA {"sys":"db-kit","kind":"tables","tables":[{"name":"Member","cols":["*MemberNumber"]},{"name":"Review","cols":["*MemberNumber >Member.MemberNumber","*GameCode >Game.GameCode","*ReviewNumber","ScoreQuantity R"]},{"name":"Game","cols":["*GameCode"]}]}]
+Members of a site review games. Review is weak and has two parents, Member and Game. Review numbers start again at 1 for each member and game. Which rule would make ReviewNumber unnecessary in the primary key?
+   A) A game is reviewed by at most one member.
+   B) A member reviews at most one game.
+   C) A member reviews the same game at most once.
+   D) A review must always have a score.
+
+Q16. [FIGURE DATA {"sys":"db-kit","kind":"tables","tables":[{"name":"Hotel","cols":["*HotelCode","HotelName R"]},{"name":"Suite","cols":["*HotelCode >Hotel.HotelCode","*SuiteNumber","PriceAmount R"]}]}]
+In this table diagram somebody adds a U after HotelCode in the table Suite. What does the diagram say now that it did not say before?
+   A) Nothing new, because a primary key column is unique already.
+   B) A suite belongs to only one hotel.
+   C) A suite number cannot be used in two hotels.
+   D) A hotel can have at most one suite.
+
+Q17. [FIGURE DATA {"sys":"db-kit","kind":"rows","tables":[{"name":"Album","cols":["AlbumCode","AlbumName"],"pk":["AlbumCode"],"rows":[["A1","Dunes"],["A2","Rain"]]},{"name":"Track","cols":["AlbumCode","TrackNumber"],"pk":["AlbumCode","TrackNumber"],"rows":[["A1",1],["A1",2],["A2",1]]},{"name":"Clip","cols":["AlbumCode","TrackNumber","ClipNumber"],"pk":["AlbumCode","TrackNumber","ClipNumber"],"rows":[["A1",1,1],["A1",1,2],["A1",2,1],["A2",1,1]]}]}]
+Track is weak and identified by Album. Clip is weak and identified by Track. All foreign keys have the usual actions of a weak table. Somebody deletes album A1. How many rows disappear from the three tables together?
+   A) 6
+   B) 3
+   C) 1
+   D) 0
+
+Q18. [FIGURE DATA {"sys":"db-kit","kind":"rows","tables":[{"name":"Course","cols":["CourseCode","CourseName"],"pk":["CourseCode"],"rows":[["C1","Drawing"],["C2","Music"]]},{"name":"Lesson","cols":["CourseCode","LessonNumber","TopicName"],"pk":["CourseCode","LessonNumber"],"rows":[["C1",1,"Lines"],["C1",2,"Shade"],["C2",1,"Rhythm"]]}]}]
+Lesson is a weak table identified by Course, with the usual actions PK cascade and FK restrict. Which of these changes does the database refuse?
+   A) Deleting course C2 from Course.
+   B) Changing the code C1 to C7 in Course.
+   C) Changing the course of lesson (C1, 2) to C2.
+   D) Changing the course of lesson (C1, 2) to C5.
+
+Q19. [FIGURE DATA {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Account","attrs":["AccountNumber R U","BalanceAmount R"]},{"name":"SavingsAccount","attrs":["InterestRate R","ContractNumber R"]}],"rels":[],"subs":[{"sub":"SavingsAccount","sup":"Account"}]}}]
+SavingsAccount is a subtype of Account. Which columns does the SavingsAccount table get? A bullet marks a primary key column.
+   A) ● AccountNumber (foreign key to Account), InterestRate R, ContractNumber R
+   B) ● SavingsAccountKey, InterestRate R, ContractNumber R, AccountNumber R U (foreign key to Account)
+   C) ● AccountNumber (foreign key to Account), ● ContractNumber, InterestRate R
+   D) ● AccountNumber (foreign key to Account), BalanceAmount R, InterestRate R, ContractNumber R
+
+Q20. [FIGURE DATA {"sys":"db-kit","kind":"rows","tables":[{"name":"Employee","cols":["EmployeeNumber","FullName"],"pk":["EmployeeNumber"],"rows":[[1,"Huda"],[2,"Omar"],[3,"Lina"]]},{"name":"Driver","cols":["EmployeeNumber","LicenseType"],"pk":["EmployeeNumber"],"rows":[[2,"B"],[3,"C"]]}]}]
+Driver is a subtype of Employee, with the usual actions. First the row with EmployeeNumber 2 is deleted from Driver. Then the row with EmployeeNumber 3 is deleted from Employee. How many rows are left?
+   A) 1 in Employee and 0 in Driver
+   B) 2 in Employee and 0 in Driver
+   C) 2 in Employee and 1 in Driver
+   D) 3 in Employee and 1 in Driver
+
+Q21. [FIGURE DATA {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Park","attrs":["ParkCode R U","ParkName R"]},{"name":"Facility","attrs":["FacilityNumber R","OpeningTime R"],"pk":["FacilityNumber"]},{"name":"Pool","attrs":["DepthMeters R"]}],"rels":[{"a":"Park","b":"Facility","am":"one","ar":true,"bm":"many","br":false,"id":"a"}],"subs":[{"sub":"Pool","sup":"Facility"}]}}]
+A city numbers the facilities of each park 1, 2, 3, so Facility is weak and identified by Park. Some facilities are pools, and Pool is a subtype of Facility. What is the primary key of the Pool table, and which table does it point to?
+   A) FacilityNumber, which points to Facility
+   B) ParkCode, which points to Park
+   C) (ParkCode, FacilityNumber), which points to Facility
+   D) (ParkCode, FacilityNumber, PoolNumber), which points to Facility
+
+Q22. [FIGURE DATA {"sys":"db-kit","kind":"tables","tables":[{"name":"Building","cols":["*BuildingCode","BuildingName R"]},{"name":"Studio","cols":["*BuildingCode >Building.BuildingCode","AreaQuantity R"]}]}]
+You find these two tables but not the drawing they came from. In the drawing, Studio may have been a weak entity, a subtype, or an entity at the end of a plain line. Which two drawings give exactly these tables?
+   A) Studio as a plural weak entity, and Studio as a subtype of Building.
+   B) Studio as a singular weak entity, and Studio at the end of a plain one-one line.
+   C) Studio as a plural weak entity, and Studio at the end of a plain many-one line.
+   D) Studio as a singular weak entity, and Studio as a subtype of Building.
+
+Q23. [FIGURE DATA {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Team","attrs":["TeamCode R U","TeamName R"]},{"name":"Player","attrs":["PlayerNumber R U","FullName R"]}],"rels":[{"a":"Team","b":"Player","name":"PlaysFor","am":"one","ar":true,"bm":"many","br":true}]}}]
+One mark of this drawing is changed. Which change leaves the tables exactly as they were?
+   A) The bar behind the crow's foot beside Player becomes a circle.
+   B) The second bar beside Team becomes a circle.
+   C) The crow's foot beside Player becomes a bar.
+   D) The bar nearest Team becomes a crow's foot.
+
+Q24. [FIGURE DATA {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Employee","attrs":["EmployeeNumber R U","FullName R"]},{"name":"CompanyCar","attrs":["CarNumber R U","ModelName R"]}],"rels":[{"a":"Employee","b":"CompanyCar","name":"Drives","am":"one","ar":true,"bm":"one","br":false}]}}]
+A company has 900 employees and 40 company cars. Every car is given to exactly one employee, and an employee has at most one car. Which foreign key follows the chapter's rules?
+   A) CarNumber in Employee, unique and optional
+   B) EmployeeNumber in CompanyCar, unique and required
+   C) EmployeeNumber in CompanyCar, required but not unique
+   D) EmployeeNumber in CompanyCar, unique but optional
+
+Q25. [FIGURE DATA {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Member","attrs":["MemberNumber R U","FullName R"]},{"name":"Boat","attrs":["BoatNumber R U","BoatName R"]}],"rels":[{"a":"Member","b":"Boat","name":"Owns","am":"one","ar":false,"bm":"one","br":false,"fkIn":"b"}]}}]
+A club has fewer boats than members, so the foreign key MemberNumber is placed in Boat. It is unique and optional. Which single change of the drawing makes this column required, with nothing else changing?
+   A) The circle beside Member becomes a bar.
+   B) The circle beside Boat becomes a bar.
+   C) The bar beside Member becomes a crow's foot.
+   D) The bar beside Boat becomes a crow's foot.
+
+Q26. [FIGURE DATA {"sys":"db-kit","kind":"tables","tables":[{"name":"Citizen","cols":["*CitizenNumber","FullName R"]},{"name":"Passport","cols":["*PassportNumber","IssueDate R","CitizenNumber R U >Citizen.CitizenNumber"]}]}]
+The column CitizenNumber in Passport is a required and unique foreign key. The U is removed and nothing else changes. Which situation can be stored now that was refused before?
+   A) One passport belongs to two citizens.
+   B) One citizen has two passports.
+   C) One passport belongs to nobody.
+   D) One citizen has no passport.
+
+Q27. [FIGURE DATA {"sys":"db-kit","kind":"tables","tables":[{"name":"Actor","cols":["*ActorNumber","ActorName R"]},{"name":"ActorFilm","cols":["*ActorNumber >Actor.ActorNumber","*FilmCode >Film.FilmCode","RoleName"]},{"name":"Film","cols":["*FilmCode","FilmTitle R"]}]}]
+This table implements a many-many relationship between actors and films, and also stores the role. Which fact can it not store?
+   A) Two actors play the same role in one film.
+   B) An actor plays the same role in two films.
+   C) An actor plays two roles in one film.
+   D) An actor is in a film, but the role is not known yet.
+
+Q28. [FIGURE DATA {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Student","attrs":["StudentNumber R U"]},{"name":"Course","attrs":["CourseCode R U"]}],"rels":[{"a":"Student","b":"Course","name":"Attends","am":"many","ar":false,"bm":"many","br":false,"qualifier":"Attendance"},{"a":"Student","b":"Course","name":"Tutors","am":"many","ar":false,"bm":"many","br":false,"qualifier":"Tutoring"}]}}]
+Between Student and Course there are two many-many relationships: students attend courses, and older students tutor in courses. By the book's naming rule, which names are correct for the two new tables?
+   A) Attends and Tutors
+   B) StudentAttendanceCourse and StudentTutoringCourse
+   C) StudentCourseAttendance and StudentCourseTutoring
+   D) StudentCourse and CourseStudent
+
+Q29. [FIGURE DATA {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"TrainingGroup","attrs":["GroupNumber R U","GroupName R"],"pk":["GroupNumber"]},{"name":"Gym","attrs":["GymCode R U","GymName R"]}],"rels":[{"a":"TrainingGroup","b":"Gym","name":"MeetsIn","am":"many","ar":false,"bm":"one","br":true}]}}]
+Each training group meets in exactly one gym, so TrainingGroup holds a required column GymCode. From next term a group may use several gyms, and the bar nearest Gym becomes a crow's foot. What happens to the tables?
+   A) GymCode stays in TrainingGroup but may now be NULL.
+   B) GymCode stays in TrainingGroup and joins its primary key.
+   C) GymCode leaves TrainingGroup, and GroupNumber becomes a foreign key in Gym.
+   D) GymCode leaves TrainingGroup, and a new table holds pairs of group and gym.
+
+Q30. [FIGURE DATA {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Ticket","attrs":["TicketNumber R U","PriceAmount R"]},{"name":"Showing","attrs":["CinemaCode R","ShowingNumber R","StartTime R"],"uniq":[["CinemaCode","ShowingNumber"]],"pk":["CinemaCode","ShowingNumber"]}],"rels":[{"a":"Ticket","b":"Showing","name":"IsFor","am":"many","ar":false,"bm":"one","br":true}]}}]
+Showing has the primary key (CinemaCode, ShowingNumber), because each cinema numbers its own showings. Ticket is a strong entity, and each ticket is for exactly one showing. What is added to the Ticket table?
+   A) ShowingNumber as a required column, which is the foreign key
+   B) CinemaCode and ShowingNumber, each as its own foreign key
+   C) CinemaCode and ShowingNumber, both required, as one foreign key
+   D) CinemaCode and ShowingNumber, both added to the primary key
+
+Q31. [FIGURE DATA {"sys":"db-kit","kind":"tables","tables":[{"name":"Stall","cols":["*StallCode","AreaQuantity R","VendorNumber U >Vendor.VendorNumber"]},{"name":"Vendor","cols":["*VendorNumber","VendorName R"]}]}]
+These tables were made from a drawing with a line between Stall and Vendor. What can you say about the marks on that line?
+   A) Stall is singular, Vendor is optional, and the minimum of Stall is unknown.
+   B) Stall is singular, Vendor is optional, and Stall is optional as well.
+   C) Stall is singular, Vendor is required, and the minimum of Stall is unknown.
+   D) Stall is plural, Vendor is optional, and the minimum of Stall is unknown.
+
+Q32. [FIGURE DATA {"sys":"db-kit","kind":"rows","tables":[{"name":"Student","cols":["StudentNumber","FullName"],"pk":["StudentNumber"],"rows":[[1,"Reem"],[2,"Ali"]]},{"name":"StudentClub","cols":["StudentNumber","ClubCode"],"pk":["StudentNumber","ClubCode"],"rows":[[1,"CH"],[1,"FB"],[2,"CH"]]},{"name":"Club","cols":["ClubCode","ClubName"],"pk":["ClubCode"],"rows":[["CH","Chess"],["FB","Football"]]}]}]
+StudentClub implements a many-many relationship, and its foreign keys have the usual actions. Somebody deletes the club CH. How many rows are left in each table?
+   A) Student 1, StudentClub 1, Club 1
+   B) Student 2, StudentClub 1, Club 1
+   C) Student 2, StudentClub 3, Club 1
+   D) Student 2, StudentClub 3, Club 2
+
+Q33. [FIGURE DATA {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Hotel","attrs":["HotelCode R U"]},{"name":"Room","attrs":["RoomNumber R","FeatureName P"],"pk":["RoomNumber"]}],"rels":[{"a":"Hotel","b":"Room","am":"one","ar":true,"bm":"many","br":false,"id":"a"}]}}]
+Room is weak and has the primary key (HotelCode, RoomNumber). It also has the plural attribute FeatureName, with values such as balcony and bath. How many columns are in the primary key of the new table RoomFeatureName, and how many arrows start at that table?
+   A) 3 columns and 2 arrows
+   B) 3 columns and 1 arrow
+   C) 2 columns and 1 arrow
+   D) 2 columns and 2 arrows
+
+Q34. [FIGURE DATA {"sys":"db-kit","kind":"tables","tables":[{"name":"Pupil","cols":["*PupilNumber","FullName R","Contact1Number","Contact2Number"]}]}]
+A school allows at most two contact numbers for each pupil. Design 1 has the columns Contact1Number and Contact2Number in Pupil. Design 2 has a table PupilContactNumber. Which new wish forces a change of the tables in design 1 but not in design 2?
+   A) A pupil may now give up to five numbers.
+   B) A pupil may now give no number at all.
+   C) Two pupils may now give the same number.
+   D) A pupil may now change one of the numbers.
+
+Q35. [FIGURE DATA [{"sys":"db-kit","kind":"tables","tables":[{"name":"Shelf","cols":["*ShelfKey","AisleCode R","LevelNumber R","LabelName U","WeightQuantity R"],"uniq":[["AisleCode","LevelNumber"]]}]},{"sys":"db-kit","kind":"sql","text":"CREATE TABLE Shelf (\n  ShelfKey INT PRIMARY KEY,\n  AisleCode CHAR(3) NOT NULL UNIQUE,\n  LevelNumber INT NOT NULL UNIQUE,\n  LabelName VARCHAR(30) UNIQUE,\n  WeightQuantity INT NOT NULL\n);"}]]
+The SQL was written for the table diagram beside it, but it contains a mistake. Which shelf does the diagram allow and the SQL refuse?
+   A) A second shelf in the same aisle and on the same level
+   B) A second shelf in the same aisle but on another level
+   C) A second shelf without a label
+   D) A second shelf in another aisle and on another level
+
+Q36. [FIGURE DATA {"sys":"db-kit","kind":"sql","text":"CREATE TABLE TeamPlayer (\n  TeamCode CHAR(3),\n  PlayerNumber INT,\n  JoinDate DATE,\n  ShirtNumber INT NOT NULL,\n  PRIMARY KEY (TeamCode, PlayerNumber),\n  UNIQUE (TeamCode, ShirtNumber),\n  FOREIGN KEY (TeamCode) REFERENCES Team(TeamCode),\n  FOREIGN KEY (PlayerNumber) REFERENCES Player(PlayerNumber)\n);"}]
+Which statement about this table is wrong?
+   A) One player can belong to several teams.
+   B) Two players of one team cannot have the same shirt number.
+   C) A row can be stored without a TeamCode, because NOT NULL is not written there.
+   D) A row can be stored without a JoinDate, because NOT NULL is not written there.
+
+Q37. Pet holds the foreign key OwnerNumber, which points to Owner. A designer wants ON DELETE SET NULL for it. For which drawing can this action work?
+   A) Pet is weak and identified by Owner, and an owner has many pets.
+   B) Pet is a strong entity with a plain line to Owner, and beside Owner there are two bars.
+   C) Pet is weak and identified by Owner, and an owner has at most one pet.
+   D) Pet is a strong entity with a plain line to Owner, and beside Owner there are a bar and a circle.
+
+Q38. [FIGURE DATA {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Tour","attrs":["TourCode R U","GuideName R","CityName R"]}],"rels":[]}}]
+The glossary says that Code is CHAR(3) and Name is VARCHAR(30). In the entity Tour, the attribute CityName changes from CityName R to CityName P. What happens to the column CityName?
+   A) It moves to a new table and keeps the type VARCHAR(30).
+   B) It moves to a new table and gets a longer type for the list.
+   C) It stays in Tour and gets a longer type for the list.
+   D) It stays in Tour, keeps VARCHAR(30) and loses NOT NULL.
+
+Q39. [FIGURE DATA {"sys":"db-kit","kind":"er","er":{"entities":[{"name":"Doctor","attrs":["DoctorNumber R U","DoctorName R"]},{"name":"Patient","attrs":["PatientNumber R U","PatientName R","AllergyName P"]},{"name":"Visit","attrs":["VisitNumber R","VisitDate R"],"pk":["VisitNumber"]},{"name":"Skill","attrs":["SkillCode R U","SkillName R"]}],"rels":[{"a":"Doctor","b":"Patient","name":"Treats","am":"one","ar":false,"bm":"many","br":false},{"a":"Patient","b":"Visit","am":"one","ar":true,"bm":"many","br":false,"id":"a"},{"a":"Doctor","b":"Skill","name":"Has","am":"many","ar":false,"bm":"many","br":false}]}}]
+This is the whole drawing of a small clinic. By the usual rules of the chapter, how many tables does it become, and how many arrows are in the table diagram?
+   A) 5 tables and 4 arrows
+   B) 6 tables and 5 arrows
+   C) 6 tables and 4 arrows
+   D) 7 tables and 6 arrows
+
+Q40. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Parcel","cols":["ParcelID","CityName","CourierID","CourierPhone"],"pk":["ParcelID"],"rows":[["1","Jeddah","C4","0551"],["2","Riyadh","C4","0551"],["3","Jeddah","C7","0662"],["4","Dammam","C9","0773"]],"deps":[]}}]
+Each parcel goes to one city. Each courier has one phone number, but two couriers may share a phone. An employee changes the cells of one row. After which change does the table give two answers to the same question?
+   A) Row 3: the city becomes Riyadh
+   B) Row 4: the phone becomes 0551
+   C) Row 2: the phone becomes 0559
+   D) Row 1: the courier becomes C7 and the phone 0662
+
+Q41. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Lesson","cols":["LessonID","TeacherID","TeacherName","RoomCode","FloorNumber"],"pk":["LessonID"],"rows":[["1","T1","Huda","R1","2"],["2","T1","Huda","R2","2"],["3","T2","Huda","R1","2"],["4","T2","Huda","R3","1"],["5","T1","Huda","R1","2"]],"deps":[]}}]
+Each teacher has one name, each room is on one floor, and two teachers may have the same name. Which facts are written more than once?
+   A) (T1, Huda) and (R1, 2)
+   B) (T1, Huda), (T2, Huda) and (R1, 2)
+   C) (T1, Huda), (T2, Huda), (R1, 2) and (Huda, 2)
+   D) (Huda) and (2)
+
+Q42. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Duty","cols":["WardCode","NurseID","ShiftName"],"pk":["WardCode","NurseID"],"rows":[["W1","N5","Night"],["W2","N5","Night"],["W2","N8","Day"]],"deps":[]}}]
+These are three rows of a hospital plan, and no rule is given. Which conclusion follows from the rows?
+   A) WardCode does not depend on NurseID.
+   B) ShiftName depends on NurseID.
+   C) NurseID depends on WardCode.
+   D) NurseID does not depend on ShiftName.
+
+Q43. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Tour","cols":["GuideID","DayName","CityName"],"pk":["GuideID","DayName"],"rows":[["G1","Mon","Jeddah"],["G1","Tue","Taif"],["G2","Mon","Jeddah"]],"deps":[]}}]
+The rule is that a guide works in one city per day. Somebody looks at the rows and claims that the day alone decides the city. Which new row obeys the rule and shows that the claim is wrong?
+   A) (G1, Mon, Taif)
+   B) (G2, Tue, Taif)
+   C) (G3, Mon, Taif)
+   D) (G3, Wed, Taif)
+
+Q44. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Result","cols":["StudentID","CourseCode","GradeLetter","CourseTitle"],"pk":["StudentID","CourseCode"],"rows":[["11","C1","B","Algebra"],["11","C2","A","Statistics"],["12","C1","A","Algebra"],["12","C5","A","Algebra"]],"deps":[]}}]
+A student gets one grade in each course. Each course has one title, and two courses may have the same title. Which statement is right?
+   A) CourseTitle does not depend on the primary key, because CourseCode is enough.
+   B) GradeLetter depends on CourseCode, because CourseCode is in the key.
+   C) CourseCode depends on CourseTitle, because each course has one title.
+   D) CourseTitle depends on the primary key, although half of it is enough.
+
+Q45. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Visit","cols":["VisitID","PatientID","PatientCity"],"pk":["VisitID"],"rows":[["1","P8","Riyadh"],["2","P3","Jeddah"],["3","P5","Riyadh"]],"deps":[]}}]
+Each patient lives in one city. So far, every patient has come once. What is true about this table?
+   A) A fact will be repeated as soon as a patient comes again.
+   B) No fact can be repeated, because every patient is there once.
+   C) PatientID is unique, so PatientCity depends on a unique column.
+   D) A fact is repeated already, because Riyadh is there twice.
+
+Q46. For a table with the columns A, B, C and D you know two arrows: A → B and (B, C) → D. Which arrow follows from them?
+   A) A → D
+   B) C → D
+   C) (A, C) → D
+   D) D → (B, C)
+
+Q47. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"ExamSeat","cols":["ExamID","HallCode","SeatNumber","StudentID"],"pk":["ExamID","HallCode","SeatNumber"],"rows":[["E1","H1","1","501"],["E1","H2","1","502"],["E1","H1","2","503"],["E2","H1","1","501"]],"deps":[]}}]
+In each exam, a student has one seat, and a seat of a hall is given to one student. Every hall numbers its seats from 1, and a student sits several exams. What are all the candidate keys?
+   A) (ExamID, HallCode, SeatNumber) only
+   B) (ExamID, HallCode, SeatNumber) and (ExamID, StudentID)
+   C) (ExamID, SeatNumber) and (ExamID, StudentID)
+   D) (ExamID, HallCode, SeatNumber) and StudentID
+
+Q48. A table has the columns A, B, C, D and E and only these arrows: A → B, (B, C) → D and D → E. What is the only candidate key?
+   A) (B, C)
+   B) (A, B, C)
+   C) A
+   D) (A, C)
+
+Q49. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Flat","cols":["FlatID","HouseCode","DoorNumber","RentAmount"],"pk":["FlatID"],"rows":[["1","H1","1","900"],["2","H1","2","900"],["3","H2","1","900"],["4","H2","2","1200"]],"deps":[]}}]
+FlatID is unique. Inside one house, no door number is used twice. Many flats have the same rent. Which set of columns is unique but not a candidate key?
+   A) (FlatID, RentAmount)
+   B) (HouseCode, DoorNumber)
+   C) (HouseCode, RentAmount)
+   D) (DoorNumber, RentAmount)
+
+Q50. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Lecture","cols":["LectureID","RoomCode","SlotCode","LecturerID","RoomFloor"],"pk":["LectureID"],"rows":[["1","R1","S1","81","2"],["2","R2","S1","82","2"],["3","R1","S2","82","2"],["4","R3","S2","81","1"]],"deps":[]}}]
+LectureID is unique. A room holds one lecture per slot, a lecturer gives one lecture per slot, and each room is on one floor. What are the non-key columns?
+   A) RoomCode, SlotCode, LecturerID and RoomFloor
+   B) LecturerID and RoomFloor
+   C) RoomFloor
+   D) None
+
+Q51. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Parcel","cols":["ParcelID","CourierID","RouteCode","DropNumber"],"pk":["ParcelID"],"rows":[["1","C4","North","1"],["2","C4","North","2"],["3","C6","North","3"],["4","C7","South","1"]],"deps":[]}}]
+ParcelID is unique. Within a route, a drop number is used for one parcel. Each courier works on one route, and several couriers may work on the same route. What are the non-key columns?
+   A) CourierID
+   B) CourierID and RouteCode
+   C) CourierID, RouteCode and DropNumber
+   D) There are none
+
+Q52. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Rental","cols":["CarPlate","RentDate","CustomerID"],"pk":["CarPlate","RentDate"],"rows":[["K12","3 May","70"],["K12","4 May","71"],["M55","3 May","71"]],"deps":[]}}]
+A car is rented to one customer per day, so (CarPlate, RentDate) is the primary key. Then the company adds a rule: a customer rents at most one car per day. What happens to the list of non-key columns?
+   A) It stays as it was, because the primary key is the same.
+   B) CustomerID leaves it, so the list is now empty.
+   C) CarPlate joins it, because a new key replaces the old one.
+   D) RentDate leaves it, because it is now in two keys.
+
+Q53. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"PrintJob","cols":["PrinterCode","JobDate","UserID","PageCount"],"pk":[],"rows":[["P1","3 May","U2","10"],["P1","3 May","U5","4"],["P2","3 May","U2","10"],["P1","4 May","U2","7"]],"deps":[]}}]
+No rules are given for this table. Which of these sets can still be a candidate key, as far as the rows show?
+   A) (PrinterCode, JobDate)
+   B) (JobDate, UserID)
+   C) (PrinterCode, JobDate, UserID)
+   D) (PrinterCode, UserID)
+
+Q54. A table has the columns A, B, C, D and E and only these arrows: A → B, B → C, (C, D) → E and E → A. What are all the candidate keys?
+   A) (A, D), (B, D), (C, D) and (D, E)
+   B) (A, D), (B, D) and (C, D)
+   C) (A, D) and (C, D)
+   D) (A, B, C, D)
+
+Q55. A table has two candidate keys, OfferID and (ShopCode, ProductCode). The designer changes the primary key from the first to the second. No rule about the data changes. What can be different afterwards?
+   A) Which columns are non-key columns
+   B) Which sets of columns are candidate keys
+   C) Whether the table is in second normal form
+   D) Whether the table is in third normal form
+
+Q56. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Membership","cols":["StudentID","ClubCode","StudentName","RoleName","RoleFee"],"pk":["StudentID","ClubCode"],"rows":[["5","CH","Lina","Leader","0"],["5","FB","Lina","Member","50"],["6","CH","Omar","Member","50"],["6","FB","Omar","Leader","0"]],"deps":["StudentID -> StudentName","RoleName -> RoleFee"]}}]
+The only key is (StudentID, ClubCode). The only other arrows are StudentID → StudentName and RoleName → RoleFee. A designer moves RoleFee to a new table with RoleName as its key, and does nothing else. What is the highest normal form of the remaining table Membership?
+   A) First normal form
+   B) Second normal form
+   C) Third normal form
+   D) Boyce-Codd normal form
+
+Q57. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Attendance","cols":["AttendanceNumber","EmployeeID","CourseCode","EmployeeName","ScoreNumber"],"pk":["AttendanceNumber"],"rows":[["1","31","C1","Majed","80"],["2","31","C2","Majed","92"],["3","44","C1","Rana","80"]],"deps":[]}}]
+Attendance has the key (EmployeeID, CourseCode), and EmployeeName depends on EmployeeID. To repair it, a designer adds a column AttendanceNumber, unique for each row, and makes it the primary key. Which statement describes the new table?
+   A) It is still only in first, because EmployeeName needs only EmployeeID.
+   B) It is in second, and the names of employees are still repeated.
+   C) It is in third, because the primary key is now a single column.
+   D) It is in Boyce-Codd, because AttendanceNumber decides every column.
+
+Q58. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Invoice","cols":["InvoiceNumber","BranchCode","ClerkID","ClerkName"],"pk":["InvoiceNumber"],"rows":[["901","B1","17","Sara"],["902","B1","17","Sara"],["903","B2","20","Adel"]],"deps":[]}}]
+InvoiceNumber is the only candidate key. A branch has many clerks, and a clerk writes many invoices. All four arrows are true. Which one breaks third normal form?
+   A) (InvoiceNumber, BranchCode) → ClerkName
+   B) InvoiceNumber → ClerkID
+   C) (ClerkID, ClerkName) → ClerkName
+   D) ClerkID → ClerkName
+
+Q59. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"OrderLine","cols":["OrderNumber","ProductCode","OrderDate","ProductName","QuantityNumber"],"pk":["OrderNumber","ProductCode"],"rows":[["70","P1","3 May","Lamp","2"],["70","P4","3 May","Desk","1"],["71","P1","5 May","Lamp","6"]],"deps":[]}}]
+The primary key is (OrderNumber, ProductCode). Each order has one date and each product has one name. The quantity needs the whole key. Which step takes the table to second normal form without creating a new problem of the same kind?
+   A) ProductName moves to a new table, and OrderDate stays.
+   B) ProductName and OrderDate move to two different new tables.
+   C) ProductName and OrderDate move together to one new table.
+   D) All three non-key columns move, each to its own new table.
+
+Q60. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Pupil","cols":["SchoolCode","ClassNumber","PupilNumber","ClassTeacher","AbsenceCount"],"pk":["SchoolCode","ClassNumber","PupilNumber"],"rows":[["S1","1","1","Hala","3"],["S1","1","2","Hala","0"],["S1","2","1","Badr","3"],["S2","1","1","Nora","1"]],"deps":[]}}]
+Classes are numbered from 1 in every school, and pupils are numbered from 1 in every class. Each class has one teacher, and a teacher may have several classes. AbsenceCount needs the whole key. What is the highest normal form?
+   A) First, because two of the three key columns settle ClassTeacher
+   B) Second, because ClassTeacher needs more than one key column
+   C) Third, because ClassTeacher depends on no non-key column
+   D) Boyce-Codd, because every arrow starts at columns of the key
+
+Q61. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Rental","cols":["RentalID","BikeCode","StationName","DayPrice"],"pk":["RentalID"],"rows":[["1","K7","Harbor","30"],["2","K9","Harbor","30"],["3","K7","Museum","30"],["4","K2","Museum","45"]],"deps":[]}}]
+RentalID is the only candidate key, and nothing else decides anything. The table is in Boyce-Codd normal form. Which new business rule moves it down to second normal form?
+   A) A bike is rented at most once at each station.
+   B) Rentals with the same RentalID have the same price.
+   C) A bike may be rented at several different stations.
+   D) All rentals of one bike have the same price per day.
+
+Q62. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"StudentCourse","cols":["StudentID","CourseDepartment","CourseNumber","Term","Grade","ProfessorID","ProfessorName"],"pk":["StudentID","Term","ProfessorID"],"rows":[["2855","MATH","101","Fall 2023","C","186","Parker"],["3091","MATH","101","Fall 2023","A","331","Banner"],["3091","ART","232","Spring 2024","B","186","Parker"],["4480","ART","232","Spring 2024","A","186","Parker"]],"deps":[]}}]
+In StudentCourse, a professor has one name and teaches at most one course per term. Credit has already been moved out. (StudentID, CourseDepartment, CourseNumber, Term) and (StudentID, Term, ProfessorID) are both candidate keys. The designer now picks the second one as the primary key. What is the highest normal form?
+   A) Second, because the choice of a primary key changes no verdict
+   B) First, because ProfessorName depends on a part of this key
+   C) Third, because ProfessorID now belongs to the primary key
+   D) Boyce-Codd, because the primary key decides all the columns
+
+Q63. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Membership","cols":["CountryCode","YearNumber","CountryName","MemberCount"],"pk":["CountryCode","YearNumber"],"rows":[["SA","2024","Saudi Arabia","310"],["SA","2025","Saudi Arabia","355"],["JO","2024","Jordan","120"],["JO","2025","Jordan","120"]],"deps":[]}}]
+Each country has one code and one name, and no two countries share either. The table stores the number of members per country and year. MemberCount depends on the country and the year together. What is the highest normal form?
+   A) First, because CountryName depends on a part of the primary key
+   B) Second, because CountryName depends on CountryCode, which repeats
+   C) Third, because CountryName itself belongs to a candidate key
+   D) Boyce-Codd, because both country columns belong to candidate keys
+
+Q64. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Office","cols":["OfficeID","StreetName","CityName","PostCode","ManagerName"],"pk":["OfficeID"],"rows":[["1","Palm","Jeddah","23511","Aziz"],["2","Olaya","Riyadh","12211","Mona"],["3","Tahlia","Jeddah","23511","Fares"],["4","Palm","Riyadh","12244","Aziz"]],"deps":[]}}]
+A company has at most one office on each street of a city. Each postal code lies in one city. Office has the primary key OfficeID. The designer changes the primary key to (StreetName, CityName), and all business rules stay the same. What are the verdicts now?
+   A) Both third and Boyce-Codd fail, because PostCode repeats.
+   B) Third passes and Boyce-Codd fails, exactly as before.
+   C) Both pass, because CityName is now in the primary key.
+   D) Third passed before, and now it fails, as Boyce-Codd does.
+
+Q65. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Shift","cols":["GuardID","ShiftDate","GateCode"],"pk":["GuardID","ShiftDate"],"rows":[["G1","3 May","North"],["G1","4 May","East"],["G2","3 May","South"],["G2","4 May","South"]],"deps":[]}}]
+A guard works at one gate per day, so (GuardID, ShiftDate) decides GateCode. There is no other rule yet, and the table is in Boyce-Codd normal form. Which new rule leaves it in third but not Boyce-Codd?
+   A) Each gate always has the same guard.
+   B) On one day, each gate has at most one guard.
+   C) Each guard always works at the same gate.
+   D) A guard may work at a different gate each day.
+
+Q66. A table with the columns A, B, C and D has two candidate keys, A and (B, C), and no other arrows. Which one of these arrows, added alone, breaks Boyce-Codd but not third normal form?
+   A) B → D
+   B) D → A
+   C) (B, C) → D
+   D) D → C
+
+Q67. TicketID is the only candidate key of a table, and it is one column. The table is in third normal form. What can you say about Boyce-Codd?
+   A) It may fail, because third excuses arrows that end in a key.
+   B) It is certain that the table is in Boyce-Codd as well.
+   C) It fails if some value outside the key is in two rows.
+   D) Nothing can be said until all the arrows are listed.
+
+Q68. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Tutoring","cols":["StudentID","LanguageCode","TutorID","TutorRoom"],"pk":["StudentID","LanguageCode"],"rows":[["1","FR","T3","12"],["1","DE","T5","14"],["2","FR","T3","12"],["3","FR","T8","12"]],"deps":[]}}]
+A student has one tutor per language. Each tutor teaches one language and has one room. TutorRoom is moved to a new table with TutorID as its key. What is the highest normal form of the table that remains?
+   A) First normal form
+   B) Second normal form
+   C) Third normal form
+   D) Boyce-Codd normal form
+
+Q69. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Branch","cols":["BranchCode","CityName","OpeningYear"],"pk":["BranchCode"],"rows":[["B1","Riyadh","2019"],["B2","Riyadh","2019"],["B3","Jeddah","2021"],["B4","Riyadh","2022"]],"deps":[]}}]
+BranchCode is unique, and the company says that there is no other rule about these columns. What is the highest normal form?
+   A) First, because Riyadh and 2019 are together in two rows
+   B) Second, because the opening year decides the city
+   C) Third, because two columns outside the key have repeats
+   D) Boyce-Codd, because only BranchCode decides anything
+
+Q70. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Staff","cols":["StaffID","EmailAddress","StaffName","OfficeCode"],"pk":["StaffID"],"rows":[["1","ali@ex.com","Ali","O1"],["2","maha@ex.com","Maha","O1"],["3","ali2@ex.com","Ali","O2"]],"deps":[]}}]
+StaffID is the primary key. No two people have the same email address, and every person has one. Many people work in one office. What is the highest normal form?
+   A) Boyce-Codd, because EmailAddress is unique as well
+   B) Third, because EmailAddress is not the primary key
+   C) Second, because StaffName depends on EmailAddress too
+   D) First, because StaffID and EmailAddress are both unique
+
+Q71. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Staff","cols":["StaffID","OfficeCode","OfficeFloor"],"pk":["StaffID"],"rows":[["1","O1","3"],["2","O1","3"],["3","O2","3"],["4","O4","5"]],"deps":[]}}]
+Each office is on one floor, so OfficeFloor is copied for all people in the same office, and the table is in second normal form. Suppose the company adds a new rule and first changes the rows that break it. Which rule takes the table to Boyce-Codd without a split?
+   A) Each floor has at most one office.
+   B) Each person may change to another office.
+   C) Each office is used by at most one person.
+   D) Each person has exactly one office.
+
+Q72. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Ticket","cols":["TicketID","ShowNumber","SeatCode","FilmTitle","BuyerID","BuyerPhone"],"pk":["TicketID"],"rows":[["1","S1","A1","Night Bus","70","0551"],["2","S1","A2","Night Bus","70","0551"],["3","S2","A1","Night Bus","81","0662"]],"deps":[]}}]
+TicketID is unique, and a seat is sold once per show. Each show has one film and each buyer has one phone. Which split is in Boyce-Codd and loses nothing? A bullet marks a primary key column.
+   A) Ticket(● TicketID, ShowNumber, SeatCode, BuyerID), Detail(● ShowNumber, ● BuyerID, FilmTitle, BuyerPhone)
+   B) Ticket(● TicketID, ShowNumber, SeatCode), Show(● ShowNumber, FilmTitle), Buyer(● BuyerID, BuyerPhone)
+   C) Ticket(● TicketID, SeatCode, FilmTitle, BuyerID), Show(● ShowNumber, FilmTitle), Buyer(● BuyerID, BuyerPhone)
+   D) Ticket(● TicketID, ShowNumber, SeatCode, BuyerID), Show(● ShowNumber, FilmTitle), Buyer(● BuyerID, BuyerPhone)
+
+Q73. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Coach","cols":["CoachID","SportName","GymCode"],"pk":["CoachID"],"rows":[["K1","Judo","G1"],["K2","Judo","G2"],["K3","Swimming","G1"]],"deps":[]}}]
+Somebody splits this table into (CoachID, SportName) and (SportName, GymCode), and later joins the two on SportName. How many rows does the join give?
+   A) 3 rows, the same as before
+   B) 4 rows, one of them false
+   C) 5 rows, two of them false
+   D) 9 rows, six of them false
+
+Q74. [FIGURE DATA [{"sys":"db-nf","kind":"table","table":{"name":"Office","cols":["OfficeID","StreetName","PostCode"],"pk":["OfficeID"],"rows":[["1","Palm","23511"],["2","Olaya","12211"]],"deps":[]}},{"sys":"db-nf","kind":"table","table":{"name":"Post","cols":["PostCode","CityName"],"pk":["PostCode"],"rows":[["23511","Jeddah"],["23522","Jeddah"],["12211","Riyadh"]],"deps":[]}}]]
+Office once had UNIQUE (StreetName, CityName), because the company allows one office per street of a city. To reach Boyce-Codd, CityName moved to the table Post. The two tables now have the primary keys and the foreign key you would expect, and Office has UNIQUE (StreetName, PostCode). Which mistake can they accept?
+   A) A new office 3 in Palm with the code 23522
+   B) A new row in Post with 23511 and Riyadh
+   C) A new office 3 in Palm with the code 23511
+   D) A new office 3 in Palm with the code 99999
+
+Q75. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"ClubPlayer","cols":["PlayerID","SportName","ClubCode"],"pk":["PlayerID","SportName"],"rows":[["1","Judo","T3"],["1","Tennis","T5"],["2","Judo","T3"],["3","Judo","T8"]],"deps":[]}}]
+A player is in one club per sport, and each club offers one sport. To reach Boyce-Codd, SportName moves out to a table with the key ClubCode. What is the primary key of the table that remains?
+   A) PlayerID
+   B) (PlayerID, ClubCode)
+   C) ClubCode
+   D) (PlayerID, SportName)
+
+Q76. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Visit","cols":["VisitID","PatientID","DoctorID","DoctorName","DoctorPhone","WardCode","WardFloor"],"pk":["VisitID"],"rows":[["1","P1","D4","Samir","101","W1","2"],["2","P2","D4","Samir","101","W2","3"],["3","P1","D6","Layla","108","W1","2"]],"deps":[]}}]
+VisitID is the only candidate key. A doctor has one name and one phone. A ward has one floor. How many tables does the Boyce-Codd design have?
+   A) 1 table
+   B) 2 tables
+   C) 3 tables
+   D) 4 tables
+
+Q77. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Staff","cols":["StaffID","TeamCode","OfficeCode","OfficeFloor"],"pk":["StaffID"],"rows":[["1","T1","O1","3"],["2","T1","O1","3"],["3","T2","O1","3"],["4","T3","O2","3"]],"deps":[]}}]
+Each employee is in one team, each team sits in one office, and each office is on one floor. Offices are shared by teams, and a floor has many offices. Which design is in Boyce-Codd and still tells you everybody's floor?
+   A) Staff(● StaffID, TeamCode, OfficeCode), Office(● OfficeCode, OfficeFloor)
+   B) Staff(● StaffID, TeamCode), Team(● TeamCode, OfficeCode, OfficeFloor)
+   C) Staff(● StaffID, TeamCode), Office(● OfficeCode, OfficeFloor)
+   D) Staff(● StaffID, TeamCode), Team(● TeamCode, OfficeCode), Office(● OfficeCode, OfficeFloor)
+
+Q78. For a reporting database, two clean tables are merged into one. Each new table keeps the key of the first table. Which merge gives a table that is only in first normal form? A bullet marks a primary key column.
+   A) OrderLine(● OrderNumber, ● ProductCode, QuantityNumber) with Product(● ProductCode, ProductName)
+   B) Staff(● StaffID, BranchCode) with Branch(● BranchCode, CityName)
+   C) Stay(● GuestID, ● StayDate, RoomType) with Room(● RoomType, NightPrice)
+   D) Shop(● ShopCode, ManagerID unique) with Manager(● ManagerID, ManagerName)
+
+Q79. [FIGURE DATA {"sys":"db-nf","kind":"table","table":{"name":"Booking","cols":["PassengerNumber","PassengerName","FlightCode","FareClass","BoardingZoneNumber"],"pk":["PassengerNumber","FlightCode"],"rows":[["222","Elvira Yin","AZ312","First","1"],["222","Elvira Yin","BF999","Economy","3"],["222","Elvira Yin","GC848","Business","3"],["333","Deepak Chopra","GC848","First","1"],["444","Mary Hutcher","GC848","First","1"]],"deps":["PassengerNumber -> PassengerName","FareClass -> BoardingZoneNumber"]}}]
+Booking, Passenger and Fare are merged into the wide Booking table of this figure. Which query needed no join before and gains nothing from the merge?
+   A) List every booking with the name of its passenger
+   B) Count the bookings of each flight
+   C) List the boarding zone of every booking
+   D) List the names of all passengers who board from zone 1

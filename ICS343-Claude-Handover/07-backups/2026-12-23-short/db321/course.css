@@ -1,0 +1,349 @@
+/* db321 on the desk look with its themes (course.json home.looks): Dark glass, Light glass, Classic light and dark, Workbench.
+   What the themes already do well is left alone. This file adds, for this course only:
+   1 the colours of the database figures in every theme, and the stage a figure stands on
+   2 the shape of a slide and of a quick check with a figure   3 Sure / Not sure, think first and the explanation
+   4 Practice as pages   5 Back and Next   6 the phone   7 the course home
+   The theme is always written on <html> (data-pal and data-theme), so no rule here has to ask the device. */
+
+/* ===== 1. figures ===== */
+html.course-db321{--ease:cubic-bezier(.23,1,.32,1);
+ --fk-ink:#1C222B;--fk-ink2:#535D6B;--fk-hair:#CDD5DE;--fk-paper:#FFFFFF;--fk-a:#24639B;--fk-a-fill:rgba(36,99,155,.13);--fk-b:#8A5A00;--fk-b-fill:rgba(156,106,6,.15);
+ --fk-hit:#B8321A;--fk-hit-fill:rgba(192,57,31,.12);--fk-ok:#236A41;--fk-ok-fill:rgba(43,113,73,.12);--fk-mark:rgba(250,206,64,.62);--fk-domain:#A8326A;--fk-domain-fill:rgba(184,61,114,.07);
+ --fk-f-label:var(--f-ui);--fk-f-note:var(--f-read);--fk-f-mono:var(--f-mono,"IBM Plex Mono",ui-monospace,Consolas,monospace);
+ --st-bg:#F6F8FA;--st-line:#DFE4EA;--st-sh:none;--st-solid:#F6F8FA;--bx-bg:#FFFFFF;--bx-hd:color-mix(in srgb,var(--fk-a) 15%,#FFFFFF);--bx-line:color-mix(in srgb,var(--fk-a) 58%,#FFFFFF);--bx-sh:0 1px 2px rgba(20,30,45,.07),0 8px 18px -12px rgba(20,30,45,.3);--st-r:14px}
+html.course-db321[data-theme="dark"]{
+ --fk-ink:#ECEFF4;--fk-ink2:#AEB7C4;--fk-hair:#363C47;--fk-paper:#1A1D23;--fk-a:#93C5F7;--fk-a-fill:rgba(147,197,247,.17);--fk-b:#EBBE62;--fk-b-fill:rgba(235,190,98,.17);
+ --fk-hit:#FF9C88;--fk-hit-fill:rgba(255,140,118,.17);--fk-ok:#86D3A4;--fk-ok-fill:rgba(134,211,164,.15);--fk-mark:rgba(240,196,74,.36);--fk-domain:#EE9AC0;--fk-domain-fill:rgba(238,154,192,.09);
+ --st-bg:#17191D;--st-line:#2A2D33;--st-solid:#17191D;--bx-bg:#1F2329;--bx-hd:#2B3A4C;--bx-line:#56789B;--bx-sh:0 1px 0 rgba(255,255,255,.05) inset,0 10px 22px -14px rgba(0,0,0,.8)}
+/* Dark glass: the stage is a pane with light in it; the boxes are thicker pieces of the same glass, lit along the top edge */
+html.course-db321[data-pal="aglass"][data-theme="dark"]{--fk-paper:#191C24;--fk-hair:rgba(255,255,255,.12);--st-r:26px;--st-solid:#13161C;
+ --st-bg:radial-gradient(90% 70% at 12% -8%,rgba(150,184,240,.17),transparent 62%),radial-gradient(70% 60% at 100% 108%,rgba(74,170,170,.13),transparent 68%),linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018) 46%,rgba(255,255,255,.035)),rgba(18,20,26,.46);
+ --st-line:rgba(255,255,255,.05);--st-sh:0 24px 60px -30px #000;
+ --bx-bg:linear-gradient(180deg,#262B36,#1B1F27);--bx-hd:linear-gradient(180deg,#42597A,#2F415B);--bx-line:rgba(160,198,240,.44);--bx-sh:inset 0 1px 0 rgba(255,255,255,.34),0 1px 2px rgba(0,0,0,.5),0 16px 30px -16px #000}
+html.course-db321[data-pal="aglass"][data-theme="light"]{--fk-hair:rgba(16,30,54,.13);--st-r:26px;--st-solid:#F4F7FB;
+ --st-bg:radial-gradient(90% 70% at 10% -10%,rgba(120,176,255,.26),transparent 62%),radial-gradient(70% 60% at 100% 110%,rgba(84,190,196,.2),transparent 68%),linear-gradient(180deg,rgba(255,255,255,.86),rgba(255,255,255,.6));
+ --st-line:rgba(255,255,255,.95);--st-sh:0 0 0 .5px rgba(16,30,54,.12),0 24px 50px -30px rgba(16,40,90,.42);
+ --bx-bg:linear-gradient(180deg,#FFFFFF,#F8FAFD);--bx-hd:linear-gradient(180deg,#E3EEFB,#D2E3F7);--bx-line:#8FB3DA;--bx-sh:inset 0 1px 0 #FFFFFF,0 1px 2px rgba(16,40,90,.10),0 14px 26px -16px rgba(16,40,90,.42)}
+html.course-db321[data-pal="work"]{--fk-paper:#1F3E37;--fk-mark:rgba(255,190,90,.34);--st-bg:transparent;--st-line:#4C7064;--st-solid:#1B3630;--st-r:3px;--bx-bg:#23443C;--bx-hd:#35605A;--bx-line:#8FB9A9;--bx-sh:0 3px 0 #122822}
+html.course-db321.look-desk[data-pal="work"][data-pal="work"][data-pal="work"]{--fk-mark:rgba(255,190,90,.34)}
+
+/* the materials of the figures' controls: trough, raised piece, corner */
+html.course-db321{--db-rad:9px;--db-ctl:9px;--db-trough:rgba(28,44,66,.055);--db-trough-sh:inset 0 0 0 1px rgba(28,44,66,.07);--db-piece:#FFFFFF;--db-piece-sh:0 0 0 1px rgba(28,44,66,.13),0 1px 2px rgba(20,30,45,.10),0 5px 12px -7px rgba(20,30,45,.32);--db-thead:color-mix(in srgb,var(--fk-a) 11%,#FFFFFF);--db-knob:#FFFFFF}
+html.course-db321[data-theme="dark"]{--db-trough:rgba(0,0,0,.26);--db-trough-sh:inset 0 0 0 1px rgba(255,255,255,.06);--db-piece:#2B2F37;--db-piece-sh:inset 0 0 0 1px rgba(255,255,255,.12),0 1px 2px rgba(0,0,0,.4);--db-thead:color-mix(in srgb,var(--fk-a) 15%,#1A1D23)}
+html.course-db321[data-pal="aglass"][data-theme="dark"]{--db-rad:11px;--db-ctl:999px;--db-trough:linear-gradient(180deg,rgba(0,0,0,.42),rgba(0,0,0,.24));--db-trough-sh:inset 0 1px 2px rgba(0,0,0,.6),inset 0 0 0 1px rgba(255,255,255,.045),0 1px 0 rgba(255,255,255,.07);--db-piece:linear-gradient(180deg,#3A4150,#292E39);--db-piece-sh:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 1px rgba(255,255,255,.08),0 1px 2px rgba(0,0,0,.5),0 8px 16px -9px #000;--db-thead:linear-gradient(180deg,#2C3A4F,#243042)}
+html.course-db321[data-pal="aglass"][data-theme="light"]{--db-rad:11px;--db-ctl:999px;--db-trough:linear-gradient(180deg,rgba(22,50,96,.11),rgba(22,50,96,.055));--db-trough-sh:inset 0 1px 2px rgba(16,40,90,.13),0 1px 0 rgba(255,255,255,.9);--db-piece:linear-gradient(180deg,#FFFFFF,#F6F9FD);--db-piece-sh:inset 0 1px 0 #FFFFFF,0 0 0 .5px rgba(16,40,90,.2),0 1px 2px rgba(16,40,90,.12),0 8px 16px -9px rgba(16,40,90,.42);--db-thead:linear-gradient(180deg,#EDF4FC,#E0ECF9)}
+html.course-db321[data-pal="work"]{--db-rad:3px;--db-ctl:3px;--db-trough:#142A25;--db-trough-sh:inset 0 0 0 1px #35564C;--db-piece:#35605A;--db-piece-sh:0 2px 0 #10231E;--db-thead:#2B5049}
+
+html.course-db321.look-desk[data-pal] :is(.qb-item,.tp-bk,.tp-part){--fk-paper:inherit}
+html.course-db321 .db-kit{--db-band:color-mix(in srgb,var(--fk-a) 20%,var(--fk-paper));--db-edge:var(--bx-line)}
+html.course-db321 .db-kit .db-kit-b{background:var(--bx-bg);border-color:var(--bx-line);box-shadow:var(--bx-sh)}
+html.course-db321 .db-kit .db-kit-e,html.course-db321 .db-kit .db-kit-e .db-kit-b{border-radius:10px}
+html.course-db321 .db-kit .db-kit-e>.db-kit-h{border-radius:9px 9px 0 0}
+html.course-db321 .db-kit .db-kit-h{background:var(--bx-hd)}
+html.course-db321 .db-kit .db-kit-b.db-kit-chg>.db-kit-h{background-image:linear-gradient(var(--fk-mark),var(--fk-mark)),var(--bx-hd)}
+html.course-db321 .db-kit .db-kit-b.db-kit-here{border-color:var(--fk-a);box-shadow:0 0 0 1.5px var(--fk-a),var(--bx-sh)}
+html.course-db321 .db-kit svg.db-kit-w text{stroke:var(--st-solid)}
+html.course-db321.look-desk[data-pal] .db-kit .db-kit-d table,html.course-db321.look-desk[data-pal] #slide .db-kit .db-kit-d table{border:1px solid var(--bx-line);background:var(--fk-paper);box-shadow:var(--bx-sh);overflow:visible}
+html.course-db321.look-desk[data-pal] #slide .db-kit .db-kit-d table :is(td,th):first-child:not(#_){padding-left:12px}
+html.course-db321.look-desk[data-pal] #slide .db-kit .db-kit-d table :is(td,th).db-kit-pk:not(#_){padding-left:23px}
+html.course-db321.look-desk[data-pal] #slide .db-kit .db-kit-d table :is(td,th){border-color:var(--db-hair)}
+/* the stage: one pane for the slide's drawing, so text and drawing are two clear places */
+html.course-db321 .slide>.panel:is(.fk-bare,.rd-fig):not(#_),html.course-db321 .qc-fig,html.course-db321 .qb-fig{box-sizing:border-box;padding:24px 22px 22px!important;border:1px solid var(--st-line)!important;border-radius:var(--st-r)!important;background:var(--st-bg)!important;box-shadow:var(--st-sh)!important}
+html.course-db321[data-pal="aglass"] .slide>.panel:is(.fk-bare,.rd-fig),html.course-db321[data-pal="aglass"] :is(.qc-fig,.qb-fig){position:relative}
+html.course-db321[data-pal="aglass"] .slide>.panel:is(.fk-bare,.rd-fig)::after,html.course-db321[data-pal="aglass"] :is(.qc-fig,.qb-fig)::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:var(--lg-rim);opacity:.8;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@media (max-width:899px){html.course-db321 .slide>.panel:is(.fk-bare,.rd-fig):not(#_),html.course-db321 .qc-fig,html.course-db321 .qb-fig{padding:16px 10px 14px!important;border-radius:min(var(--st-r),18px)!important;margin-inline:-8px}}
+
+@media (min-width:1000px){html.course-db321 #ch7-denorm .db-kit-body{min-height:0!important}} /* nothing stands under it, so no room is kept for the taller state */
+
+/* ===== 2. slide and quick check ===== */
+html.course-db321 .try-cue{display:none!important}
+html.course-db321 .slide h1{text-wrap:pretty}
+/* an arrow such as A to B stays on one line, together with the comma or full stop after it */
+html.course-db321 .ch7-dep{display:inline;white-space:nowrap}
+html.course-db321 .card .body p+p{margin-top:.7em}
+@media (min-width:1000px){
+ html.course-db321.lay-wide .slide{max-width:min(1440px,100%)}
+ html.course-db321.lay-wide .slide:has(>.panel):not(:has(.qwrap,.fin)):not(#_){grid-template-columns:minmax(410px,1fr) minmax(0,1fr);column-gap:clamp(30px,2.8vw,48px);grid-template-rows:auto auto auto auto 1fr;align-items:start}
+ html.course-db321.lay-wide .slide:has(>.panel):not(:has(.qwrap,.fin)):not(#_)>.panel{grid-row:3/span 8!important;margin-top:2px;align-self:start!important;height:auto!important}
+ /* the row of section names on the first slide of a section keeps a line of its own above text and figure */
+ html.course-db321.lay-wide .slide:has(>.jr-route):not(:has(.qwrap,.fin)):not(#_):not(#_)>.panel{grid-row:4/span 8!important}
+ html.course-db321.lay-wide .slide:has(>.panel):not(:has(.qwrap,.fin)) .card .body{font-size:18px;line-height:1.56;max-width:66ch}
+ html.course-db321.lay-wide .slide:not(#_)>.fig-stick{position:sticky!important;top:82px;align-self:start}
+ html.course-db321.lay-wide body.t-open .slide:not(#_)>.fig-stick{position:static!important}
+ html.course-db321 #tutor:not(.full){top:66px;height:calc(100vh - 66px)}
+ html.course-db321 body.t-open:not(.t-full) :is(.main,.qbv){padding-right:calc(min(var(--tw,420px),100vw) + 28px)}
+}
+@media (min-width:1000px) and (max-width:1799px){html.course-db321.lay-wide body.t-open .slide:not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important}
+ html.course-db321.lay-wide body.t-open .slide:not(#_):not(#_)>*{grid-column:1!important;grid-row:auto!important}}
+@media (min-width:1000px) and (max-width:1179px){html.course-db321.lay-wide body:not(.rail-on) .slide:not(#_):not(#_){grid-template-columns:minmax(0,1fr)!important}
+ html.course-db321.lay-wide body:not(.rail-on) .slide:not(#_):not(#_)>*{grid-column:1!important;grid-row:auto!important}
+ html.course-db321.lay-wide body:not(.rail-on) .slide:not(#_)>.fig-stick{position:static!important}}
+/* a check: question and options left, the figure and then the feedback right, so an answer is read without scrolling. The options
+   keep one width before and after the answer. On a narrow screen the order is question, figure, options, feedback. */
+html.course-db321 .slide .qwrap.qwrap{max-width:none!important;grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+html.course-db321 .qc-r{display:flex;flex-direction:column;gap:18px;min-width:0}
+html.course-db321 .qc-fig{min-width:0}
+@media (min-width:1180px){
+ html.course-db321.lay-wide .slide .qwrap.qwrap{grid-template-columns:minmax(0,1.08fr) minmax(0,1fr)!important;column-gap:clamp(30px,3vw,52px)!important;align-items:start}
+ html.course-db321 .qwrap:not(:has(#cont,.qc-r))>aside{grid-column:1}
+}
+@media (max-width:1179px){html.course-db321 .slide .qwrap.qwrap{max-width:800px!important}
+ html.course-db321 .qwrap:has(.qc-r){display:flex!important;flex-direction:column;align-items:stretch!important}
+ html.course-db321 .qwrap:has(.qc-r)>div{display:contents!important}
+ html.course-db321 .qwrap:has(.qc-r)>div>*{order:3}html.course-db321 .qwrap:has(.qc-r)>div>h1{order:1}html.course-db321 .qwrap:has(.qc-r) .qc-fig{order:2}html.course-db321 .qwrap:has(.qc-r) aside{order:4}
+ html.course-db321 .qwrap:has(.qc-r)>div>:is(.opts,h1),html.course-db321 .qwrap:has(.qc-r) aside{width:100%}}
+html.course-db321 .opt.multi{counter-increment:opt}html.course-db321 .opts:has(.opt.multi){counter-reset:opt}
+html.course-db321 .opt.multi .let.box{display:grid!important;place-items:center!important;width:32px;height:32px;margin:0}
+html.course-db321 .opt.multi .let.box::before{display:none}
+html.course-db321 .opt.multi .let.box::after{content:counter(opt,upper-alpha)!important;position:static;width:auto;height:auto;border:0;background:none;transform:none;opacity:1;color:inherit;font:inherit;margin:0;inset:auto}
+html.course-db321 .fb-idea{padding-left:16px;border-left:4px solid var(--mark);max-width:62ch}
+html.course-db321 .fb p{max-width:64ch}
+html.course-db321 .others span:not(.lbl){font-size:16px!important;line-height:1.5;color:var(--text)}
+
+/* the answer: the right option lights up, a wrong one gives a short shake, then the text arrives */
+html.course-db321 .opt.right{box-shadow:inset 0 0 0 1px var(--good),0 0 34px -10px var(--good)!important}
+@media (prefers-reduced-motion:no-preference){
+ html.course-db321 :is(.slide:has(#cont),.qb-item:has(.qb-res.just)) .opt.right{position:relative;overflow:hidden;animation:ok-in .5s var(--ease)}
+ html.course-db321 :is(.slide:has(#cont),.qb-item:has(.qb-res.just)) .opt.right::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 30%,color-mix(in srgb,var(--good) 42%,transparent) 50%,transparent 70%);transform:translateX(-100%);animation:ok-run .75s .05s ease-out;pointer-events:none}
+ html.course-db321 :is(.slide:has(#cont),.qb-item:has(.qb-res.just)) .opt.wrong{animation:no-in .32s ease-out}
+ html.course-db321 .slide:has(#cont) .qwrap .fb{animation:db-up .36s .1s var(--ease) both}}
+@keyframes ok-in{0%{transform:scale(.985)}55%{transform:scale(1.008)}}@keyframes ok-run{to{transform:translateX(100%)}}@keyframes no-in{25%{transform:translateX(-4px)}60%{transform:translateX(3px)}}
+/* the letter of a marked option keeps its colour (the glass look painted it over, so the letter was dark on dark) */
+html.course-db321 .opt.right .let:not(#_){background:var(--good)!important;color:var(--bg)!important}html.course-db321 .opt.wrong .let:not(#_){background:var(--bad)!important;color:var(--bg)!important}
+html.course-db321[data-theme="light"] .opt:is(.right,.wrong) .let:not(#_){color:#fff!important}
+html.course-db321 .opt:disabled{opacity:1!important}
+html.course-db321 .opt:disabled:not(.right):not(.wrong):not(.missed){color:var(--muted)}
+/* after a check the way on is Continue, so Next steps back: one filled button on the screen */
+
+/* ===== 3. sure or not, think first, explanation ===== */
+html.course-db321 .qb-conf{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:14px 0 2px;font-family:var(--f-ui)}
+html.course-db321 .qb-conf-t{color:var(--muted);font-size:16px;padding-left:4px}
+html.course-db321 .qb-conf.on .qb-conf-t{color:var(--ink);font-weight:560}
+html.course-db321 .qb-conf button,html.course-db321 .qb-hold button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:128px;min-height:46px;padding:0 18px;border:1px solid var(--line);border-radius:999px;background:var(--m-row,var(--soft));color:var(--muted);font:620 16px/1 var(--f-ui);cursor:default;transition:background-color .18s,box-shadow .2s,color .18s,transform .2s var(--ease)}
+html.course-db321 .qb-conf.on button,html.course-db321 .qb-hold button{cursor:pointer;color:var(--ink);border-color:var(--line-ctl);background:var(--lg-body-h,var(--elev))}
+html.course-db321 .qb-conf.on [data-c="s"],html.course-db321 .qb-hold button{background:var(--pr-body,var(--fill));border-color:transparent;color:var(--pr-ink,var(--fill-ink));box-shadow:var(--pr-cues,0 0 #0000),var(--pr-drop,0 0 #0000)}
+html.course-db321 .qb-conf.on [data-c="s"]:hover,html.course-db321 .qb-hold button:hover{background:var(--pr-body-h,var(--fill-hover))}
+html.course-db321 :is(.qb-conf.on,.qb-hold) button:active{transform:scale(.97)}
+html.course-db321[data-pal="work"] :is(.qb-conf,.qb-hold) button{border-radius:3px}
+html.course-db321 :is(.qb-conf,.qb-hold) button :is(kbd,.kb){opacity:.72}
+html.course-db321 .qb-work.held>:is(.opts,.qb-conf,.ctl){display:none}
+html.course-db321 .qb-hold{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding:22px 0 6px}
+html.course-db321 .qb-hold p{color:var(--muted);font-size:17px}
+html.course-db321 .qb-think{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 8px;border:0;background:none;color:var(--muted);font:500 15px var(--f-ui);cursor:pointer}
+html.course-db321 .qb-think i{position:relative;flex:none;width:34px;height:20px;border-radius:10px;background:var(--line-ctl);opacity:.8;transition:background-color .16s}
+html.course-db321 .qb-think i::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:transform .2s var(--ease)}
+html.course-db321 .qb-think[aria-checked="true"]{color:var(--ink)}
+html.course-db321 .qb-think[aria-checked="true"] i{background:var(--good);opacity:1}html.course-db321 .qb-think[aria-checked="true"] i::after{transform:translateX(14px)}
+html.course-db321 .xq{padding-top:22px;font-family:var(--f-read)}
+html.course-db321 .xq-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin:0 0 14px;font:16px var(--f-ui);color:var(--muted)}
+html.course-db321 .xq-h b{font:680 23px/1.2 var(--f-head);letter-spacing:-.01em;color:var(--ink)}
+html.course-db321 .xq.ok .xq-h b{color:var(--good)}html.course-db321 .xq.no .xq-h b{color:var(--bad)}html.course-db321 .xq.mid .xq-h b{color:var(--amber-ink)}
+html.course-db321 .xq-b{display:flex;flex-direction:column;gap:14px;font-size:17.5px;line-height:1.6;color:var(--text)}
+html.course-db321 .xq-r{position:relative;padding-left:46px}html.course-db321 .xq-r>div{max-width:62ch}
+html.course-db321 .xq-r :is(p+p,p+table,table+p){margin-top:.6em}
+html.course-db321 .xq-l{position:absolute;left:8px;top:2px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:680 14px/1 var(--f-ui);border:1.5px solid var(--line-ctl);color:var(--muted)}
+html.course-db321 .xq-r.ok .xq-l{background:var(--good);border-color:var(--good);color:var(--bg)}html.course-db321 .xq-r.no .xq-l{background:var(--bad);border-color:var(--bad);color:var(--bg)}html.course-db321 .xq-r.miss .xq-l{border-color:var(--good);border-style:dashed;color:var(--good)}
+html.course-db321 .xq-i::before{content:"";position:absolute;left:18px;top:7px;bottom:7px;width:6px;background:var(--mark);border-radius:2px}
+html.course-db321 .xq-o{margin-left:46px;font-size:16.5px}
+html.course-db321 .xq-o summary{display:inline-flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;color:var(--ink);font:580 16px var(--f-ui);list-style:none}
+html.course-db321 .xq-o summary::-webkit-details-marker{display:none}html.course-db321 .xq-o[open] summary .qb-ic{transform:rotate(180deg)}
+html.course-db321 .xq-o .xq-r{margin:0 0 12px -46px}html.course-db321 .xq-n{font-size:16px;color:var(--muted);padding-left:46px}html.course-db321 .xq-f{padding:8px 0 0 46px}
+html.course-db321 .qb-stm{font:640 19px/1.45 var(--f-ui);color:var(--ink);margin:4px 0 14px}
+@media (prefers-reduced-motion:no-preference){html.course-db321 .qb-res.just :is(.xq-h,.xq-b>*){animation:db-up .34s var(--ease) both}html.course-db321 .qb-res.just .xq-b>:nth-child(2){animation-delay:.06s}html.course-db321 .qb-res.just .xq-b>:nth-child(n+3){animation-delay:.12s}}
+@keyframes db-up{from{opacity:0;transform:translateY(8px)}}
+
+/* ===== 4. Practice as pages: one place to go from, so no second list of the same sections at the side ===== */
+html.course-db321.qb-pages body.practice .layout{grid-template-columns:minmax(0,1fr)}
+html.course-db321.qb-pages body.practice :is(.side-wrap,#sideToggle,#openContents){display:none!important}
+html.course-db321.qb-pages body.practice .nav.qp-nav{left:0}
+html.course-db321.qb-pages .qbv{grid-column:1/-1!important;padding:34px 24px calc(130px + env(safe-area-inset-bottom,0px))}
+html.course-db321 .qp.pg{max-width:1080px;gap:22px}
+html.course-db321 .qp-qp{max-width:880px}
+@media (min-width:900px){html.course-db321.qb-pages .qbv:has(.qp-qp){padding-top:22px}html.course-db321 .qp-strip{gap:5px!important}html.course-db321 .qp-strip .qp-sq{flex:1 1 27px;min-width:27px!important;max-width:38px;width:auto!important}}
+html.course-db321 .pg h2{font:680 38px/1.14 var(--f-head);letter-spacing:-.016em;color:var(--ink);outline:none;text-wrap:balance}
+.pg-h{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.pg-up{display:inline-flex;align-items:center;gap:7px;align-self:flex-start;min-height:44px;margin:-14px 0 -2px;padding:0 10px 0 0;border:0;background:none;color:var(--muted);font:560 15.5px var(--f-ui);cursor:pointer}.pg-up:hover{color:var(--ink)}
+.pg-hd{display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.pg-sub{margin-top:8px;font:16.5px var(--f-ui);color:var(--muted);font-variant-numeric:tabular-nums}
+.pg-rv{color:var(--bad);font-weight:600}.pg-ok{color:var(--good);font-weight:600}
+.pg-go{flex:none;min-width:132px}
+.pg-f{display:flex;align-items:center;gap:10px;min-height:54px;padding:0 7px 0 18px;border-radius:18px;background:var(--lg-well,var(--card));box-shadow:inset 0 0 0 1px var(--lg-well-edge,var(--line-ctl)),inset 0 1px 2px rgba(0,0,0,.10);color:var(--muted);transition:box-shadow .15s}
+.pg-f:focus-within{box-shadow:inset 0 0 0 1.5px var(--focus,var(--accent)),0 0 0 4px var(--accent-soft)}
+.pg-f>svg{flex:none}
+.pg-f input#pgI{flex:1;min-width:90px;height:48px;border:0;outline:none!important;background:none!important;box-shadow:none!important;font:17px var(--f-ui);color:var(--ink);-webkit-appearance:none;appearance:none}
+.pg-f input::placeholder{color:var(--muted)}
+.pg-fs{display:flex;gap:3px}
+.pg-fs button{min-height:40px;padding:0 13px;border:0;border-radius:12px;background:none;color:var(--text);font:540 15px var(--f-ui);cursor:pointer;white-space:nowrap;transition:background-color .14s}
+.pg-fs button span{color:var(--muted);font-variant-numeric:tabular-nums;margin-left:2px}
+.pg-fs button:hover{background:var(--m-row-h,var(--soft))}
+.pg-fs button[aria-pressed="true"]{background:var(--lg-body-h,var(--accent-soft));color:var(--ink);box-shadow:var(--lg-cues,inset 0 0 0 1px var(--accent-line))}.pg-fs button[aria-pressed="true"] span{color:inherit}
+.pg-cs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.pg-cs li{margin:0;min-width:0;display:flex}.pg-cs li::before,.pg-l li::before{display:none!important}
+html.course-db321 .pg-cd{width:100%;min-height:196px;padding:20px 22px 16px;gap:8px;font-family:var(--f-ui)}
+.pg-ov{font:500 14.5px/1.3 var(--f-ui);color:var(--muted)}
+.pg-ct{font:640 22px/1.24 var(--f-head);letter-spacing:-.008em;color:var(--ink);text-wrap:balance}
+.pg-nx{font:15.5px/1.48 var(--f-ui);color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.pg-nx b{color:var(--ink);font-weight:640}
+.pg-ft{display:flex;align-items:center;gap:10px;margin-top:auto;padding-top:12px;font:15px/1.3 var(--f-ui);color:var(--text);font-variant-numeric:tabular-nums}.pg-ft svg{margin-left:auto;color:var(--muted);transition:transform .2s var(--ease)}
+button:hover>.pg-ft svg{transform:translateX(3px)}
+.pg-ring{flex:none;width:24px;height:24px;border-radius:50%;background:conic-gradient(var(--good) 0 var(--a),var(--bad) var(--a) var(--b),var(--track) var(--b));-webkit-mask:radial-gradient(circle,transparent 8px,#000 8.6px);mask:radial-gradient(circle,transparent 8px,#000 8.6px)}
+.pg-ring.all{-webkit-mask:none;mask:none}
+.pg-soon{flex-direction:column;gap:8px;padding:20px 22px;border:1px dashed var(--line);border-radius:22px}.pg-soon .pg-ct{color:var(--muted)}
+.pg-g{font:640 18px/1.3 var(--f-head);color:var(--ink);margin:24px 0 10px}.pg-body>.pg-g:first-child{margin-top:4px}
+/* the questions of a section: one pane, a row each */
+.pg-l{list-style:none;margin:0;padding:6px;border-radius:22px;border:1px solid var(--m-edge,var(--line));border-top-color:var(--m-edge-top,var(--line));background:var(--m-sheen,linear-gradient(transparent,transparent)),var(--m-card,var(--card));box-shadow:var(--m-drop,var(--card-drop,none))}
+.pg-l li{margin:0;border-top:1px solid var(--hair,var(--line2))}.pg-l li:first-child{border-top-color:transparent}
+.pg-q{display:flex;align-items:center;gap:14px;width:100%;min-height:62px;padding:12px 16px;border:0;border-radius:16px;background:none;color:var(--text);font:16.5px/1.42 var(--f-ui);text-align:left;cursor:pointer;transition:background-color .14s}
+.pg-q:hover{background:var(--m-row-h,var(--soft))}
+.pg-s{flex:none;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--line-ctl);box-sizing:border-box}
+.pg-s.ok{background:var(--good);border-color:var(--good)}.pg-s.no{background:var(--bad);border-color:var(--bad)}.pg-s:is(.half,.gs){background:linear-gradient(90deg,var(--amber-dot) 50%,transparent 50%);border-color:var(--amber-dot)}
+.pg-q .pg-n{flex:none;min-width:22px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pg-t{flex:1;min-width:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink)}
+.pg-d{font-weight:640}
+.pg-w{flex:none;font-size:15px;font-weight:560;color:var(--muted)}.pg-w.ok{color:var(--good)}.pg-w.no{color:var(--bad)}.pg-w:is(.half,.gs){color:var(--amber-ink)}
+.pg-k{flex:none;font:640 13.5px/1 var(--f-ui);padding:4px 8px;background:var(--mark);color:var(--mark-ink);border-radius:5px}
+.pg-k.mk{background:none;border:1px solid var(--line-ctl);color:var(--muted)}
+.pg-none{padding:28px 0;display:flex;flex-direction:column;align-items:flex-start;gap:10px;color:var(--text);font:16.5px/1.5 var(--f-ui)}.pg-none p{max-width:52ch}
+.pg-mix{margin-top:22px}.pg-mix>summary{display:inline-flex;align-items:center;gap:8px;min-height:48px;cursor:pointer;list-style:none;color:var(--ink);font:600 16.5px var(--f-ui)}
+.pg-mix>summary::-webkit-details-marker{display:none}.pg-mix[open]>summary .qb-ic{transform:rotate(180deg)}
+:is(.pg-q,.pg-up,.pg-fs button):focus-visible{outline:2px solid var(--focus,var(--accent));outline-offset:-2px}
+html.course-db321[data-pal="work"] :is(.pg-l,.pg-q,.pg-f,.pg-fs button,.pg-soon){border-radius:3px}
+html.course-db321[data-pal="work"] .pg-l{background:var(--plate);border-color:var(--line)}
+html.course-db321[data-pal="classic"] :is(.pg-l,.pg-soon){border-radius:14px}html.course-db321[data-pal="classic"] :is(.pg-q,.pg-f){border-radius:10px}html.course-db321[data-pal="classic"] .pg-fs button{border-radius:7px}
+@media (max-width:1000px){.pg-cs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ===== 5. Back and Next =====
+   In the glass themes they are one dock in the middle under the reading area (it follows the chapter list when that closes), standing on a band of its own. Its width never changes, so Next stays under the pointer from slide to slide. The page dissolves into the band, and the
+   end of every slide stops above it, so the dock never lies on a figure or a line of text. Workbench and Classic keep a solid bar. */
+@media (min-width:900px){
+ html.course-db321[data-pal="aglass"] .nav{bottom:12px;padding:0 24px!important;pointer-events:none}
+ html.course-db321[data-pal="aglass"] .nav::after{display:none!important}
+ html.course-db321[data-pal="aglass"] .nav::before{content:"";display:block!important;position:fixed!important;z-index:-1;inset:auto 0 0 0!important;width:auto!important;height:106px!important;transform:none!important;pointer-events:none;border:0!important;box-shadow:none!important;background:linear-gradient(180deg,transparent,var(--band) 30px)!important;-webkit-mask:linear-gradient(180deg,transparent,#000 26px);mask:linear-gradient(180deg,transparent,#000 26px);opacity:1!important}
+ html.course-db321[data-pal="aglass"][data-theme="dark"]{--band:rgba(6,7,10,.94)}html.course-db321[data-pal="aglass"][data-theme="light"]{--band:rgba(233,239,247,.95)}
+ html.course-db321[data-pal="aglass"] .nav .in{pointer-events:auto;position:relative;width:min(600px,100%);max-width:none;margin:0 auto;padding:7px!important;gap:6px;border-radius:999px;background:var(--dock);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:var(--dock-sh)}
+ html.course-db321[data-pal="aglass"][data-theme="dark"]{--dock:linear-gradient(180deg,rgba(255,255,255,.11),rgba(255,255,255,.03) 55%),rgb(24,26,33);--dock-sh:inset 0 1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.09),0 2px 4px rgba(0,0,0,.5),0 22px 44px -16px #000}
+ html.course-db321[data-pal="aglass"][data-theme="light"]{--dock:linear-gradient(180deg,rgba(255,255,255,.94),rgba(250,252,255,.8));--dock-sh:inset 0 1px 0 #fff,0 0 0 .5px rgba(16,30,54,.16),0 2px 4px rgba(16,40,90,.08),0 22px 44px -16px rgba(16,40,90,.42)}
+ html.course-db321[data-pal="aglass"] .nav .btn{height:44px;padding:0 20px}
+ html.course-db321[data-pal="aglass"] .nav .btn:not(.primary){background:transparent!important;box-shadow:none!important}
+ html.course-db321[data-pal="aglass"] .nav .btn:not(.primary)::after{display:none}
+ html.course-db321[data-pal="aglass"] .nav .btn:not(.primary):hover:not(:disabled){background:var(--sel)!important}
+ html.course-db321[data-pal="aglass"] .nav .mid{flex:1 1 auto;padding:0 8px;font-size:15px;color:var(--text);text-align:center;align-items:center}
+ html.course-db321[data-pal="aglass"] .nav .mid .kbd-hint{display:none!important}
+ html.course-db321[data-pal="aglass"].lay-wide .main{padding-bottom:78px}
+}
+
+/* ===== 6. phone ===== */
+.pg-fs:empty{display:none}
+@media (max-width:899px){
+ html.course-db321.qb-pages .qbv{padding:22px 16px calc(110px + env(safe-area-inset-bottom,0px))}
+ html.course-db321 .pg h2{font-size:29px}html.course-db321 .pg-cs{grid-template-columns:minmax(0,1fr);gap:12px}html.course-db321 .pg-cd{min-height:0}
+ .pg-hd{flex-direction:column;align-items:stretch;gap:14px}.pg-go{width:100%}
+ .pg-f{flex-wrap:wrap;padding:0 8px 7px 16px}.pg-f input#pgI{flex-basis:60%}.pg-fs{width:calc(100% + 8px);margin-left:-8px;overflow-x:auto;scrollbar-width:none}.pg-fs button{min-height:44px}
+ .pg-q{padding:12px 10px;gap:11px}.pg-t{-webkit-line-clamp:6}
+ html.course-db321 .qb-conf{grid-template-columns:1fr 1fr}html.course-db321 .qb-conf-t{grid-column:1/-1;padding:0}html.course-db321 .qb-conf button{min-width:0}
+ html.course-db321 .qb-conf.on{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:3;margin:0 -8px;padding:12px;border-radius:20px;background:var(--elev-2,var(--card));box-shadow:0 12px 34px -10px rgba(0,0,0,.6)}
+ html.course-db321[data-pal="aglass"][data-theme="dark"] .qb-conf.on{background:#24262E}
+ html.course-db321 .xq-r,html.course-db321 .xq-n,html.course-db321 .xq-f{padding-left:36px}html.course-db321 .xq-l{left:0}html.course-db321 .xq-i::before{left:9px}html.course-db321 .xq-o{margin-left:36px}html.course-db321 .xq-o .xq-r{margin-left:-36px}
+ html.course-db321 .nav:not(.qp-nav) .mid{display:none!important}
+ html.course-db321 .nav:not(.qp-nav) .in{gap:12px!important;padding-right:0!important;justify-content:space-between}
+ html.course-db321 .nav #next{min-width:148px}
+}
+
+/* ===== 7. course home: the chapter being read with its drawing, practice in one line, then the chapters filling the row ===== */
+html.course-db321 .u1-cp-in{max-width:1120px}
+html.course-db321 .u1-cp{padding-top:36px}
+html.course-db321 .u1-lead{max-width:62ch}
+html.course-db321.look-desk.lay-wide .u1-cp-top{grid-template-columns:minmax(0,1fr)!important;margin-top:26px;gap:14px}
+html.course-db321.look-desk.lay-wide .u1-hero{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr)!important;grid-template-rows:1fr auto auto auto 1fr!important;gap:14px 34px!important;padding:26px 28px 26px 32px!important;overflow:hidden}
+html.course-db321.look-desk.lay-wide .u1-hero>:is(.u1-hx,.u1-hp,.u1-hf){grid-column:1!important}
+html.course-db321.look-desk.lay-wide .u1-hero .u1-hx{grid-row:2}html.course-db321.look-desk.lay-wide .u1-hero .u1-hp{grid-row:3}html.course-db321.look-desk.lay-wide .u1-hero .u1-hf{grid-row:4}
+html.course-db321.look-desk.lay-wide .u1-hero .u1-w{font-size:16px}
+html.course-db321.look-desk.lay-wide .u1-hero .u1-t{font-size:34px;line-height:1.16;letter-spacing:-.014em}
+html.course-db321 .u1-art{grid-column:2;grid-row:1/-1;align-self:center;display:block;min-width:0}
+.ha{display:block;width:100%;height:auto;overflow:visible}
+.ha text{stroke:none;font:500 14px var(--f-ui);fill:var(--fk-ink)}.ha .b{font-weight:680}.ha .m{text-anchor:middle}.ha .i{font:italic 14px var(--f-read);fill:var(--fk-ink2)}.ha .l{font-size:16px}
+.ha .bg{fill:var(--fk-paper)}.ha .hb{fill:color-mix(in srgb,var(--fk-a) 26%,var(--fk-paper))}.ha .ol{fill:none;stroke:var(--bx-line);stroke-width:1.5}.ha .hr{stroke:var(--fk-hair);fill:none}
+.ha .mk{fill:var(--fk-mark)}.ha .tb{fill:color-mix(in srgb,var(--fk-a) 24%,var(--fk-paper))}.ha .ta{fill:color-mix(in srgb,var(--fk-b) 26%,var(--fk-paper))}.ha .tr{fill:color-mix(in srgb,var(--fk-hit) 20%,var(--fk-paper))}
+.ha .ha-b{filter:drop-shadow(0 7px 9px rgba(0,0,0,.28))}html.course-db321[data-theme="light"] .ha .ha-b{filter:drop-shadow(0 5px 7px rgba(30,60,110,.15))}html.course-db321[data-pal="work"] .ha .ha-b{filter:none}
+.ha .w{fill:none;stroke:var(--fk-ink);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.ha .hd{fill:var(--fk-ink)}
+.ha .w.q{stroke:var(--fk-ink2);stroke-width:1.6}.ha .hd.q{fill:var(--fk-ink2)}.ha .w:is(.a,.b){stroke:var(--fk-a)}.ha .hd.a{fill:var(--fk-a)}.ha .w.o{stroke:var(--fk-b)}.ha .w.r{stroke:var(--fk-hit)}.ha .hd.r{fill:var(--fk-hit)}
+.ha-s{flex:none;fill:none;stroke:var(--fk-a);stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;opacity:.9}
+@media (prefers-reduced-motion:no-preference){.ha .w{stroke-dasharray:1;animation:ha-w .7s cubic-bezier(.6,0,.2,1) calc(.12s + var(--i)*.22s) both}.ha .hd{animation:ha-h .2s ease-out calc(.7s + var(--i)*.22s) both}@keyframes ha-w{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes ha-h{from{opacity:0}}}
+/* practice: one line, not a second hero */
+html.course-db321.look-desk.lay-wide .u1-cp-top>button.u1-prac{display:grid!important;grid-template-columns:auto minmax(0,1fr) auto;align-items:baseline;gap:4px 14px;padding:18px 32px!important}
+html.course-db321 .u1-cp-top>button.u1-prac>.u1-pt{font-size:19px}
+html.course-db321 .u1-cp-top>button.u1-prac>.u1-big{grid-column:3;font:640 19px/1.2 var(--f-head);margin:0}
+html.course-db321 .u1-cp-top>button.u1-prac>.u1-big+.u1-s{display:none}
+html.course-db321.look-desk.lay-wide .u1-ccg{grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:16px}
+html.course-db321 .u1-ccg .u1-cc-t{font-size:21px}
+@media (max-width:899px){html.course-db321.look-desk.lay-wide .u1-hero{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:none!important;padding:20px!important;gap:14px!important}
+ html.course-db321 .u1-art{grid-column:1;grid-row:1;margin:0 auto;max-width:400px;width:100%}html.course-db321.look-desk.lay-wide .u1-hero .u1-t{font-size:26px}html.course-db321.look-desk.lay-wide .u1-hero>:is(.u1-hx,.u1-hp,.u1-hf){grid-row:auto}
+ html.course-db321.look-desk.lay-wide .u1-cp-top>button.u1-prac{grid-template-columns:minmax(0,1fr) auto;padding:18px 20px!important}html.course-db321 .u1-cp-top>button.u1-prac>.u1-s{display:none}html.course-db321 .u1-cp-top>button.u1-prac>.u1-big{grid-column:2}
+ html.course-db321.look-desk.lay-wide .u1-ccg{grid-template-columns:minmax(0,1fr)}}
+
+/* 8 small repairs on every theme */
+/* the finish slide: one filled button, the way on in the bottom bar; the others are quiet */
+html.course-db321 .slide .fin .ctl button.go{background:var(--lg-body,transparent)!important;color:var(--ink)!important;border:1px solid var(--line-ctl)!important;box-shadow:var(--lg-cues,0 0 #0000)!important}
+html.course-db321 .nav .mid .kbd-hint{color:var(--muted)!important;opacity:1!important}
+html.course-db321[data-pal="aglass"][data-theme="light"] #modeSw button:not([aria-pressed="true"],[aria-selected="true"],.on){color:#45484F!important}
+@media (max-width:600px){
+ html.course-db321 :is(.chip,.jr-pill){min-width:44px;justify-content:center}
+ html.course-db321 .jr-pill{position:relative}html.course-db321 .jr-pill::after{content:"";position:absolute;inset:-10px 0}
+}
+@media (min-width:1000px){
+ /* the tutor stands beside the slide: the dock moves with it */
+ html.course-db321[data-pal="aglass"] body:has(#tutor:not([hidden],.full)) .nav:not(.qp-nav){right:calc(var(--db-tw,400px) + 20px)!important}
+}
+/* Next is in view on every screen and does what Continue does, so an answered check has one way on */
+html.course-db321 .slide #cont{display:none!important}
+/* Practice: the chapters stay one press away, and the chapter shows how far it is */
+.pg-tabs{display:flex;gap:4px;width:fit-content;max-width:100%;box-sizing:border-box;margin:0 0 18px;padding:4px;overflow-x:auto;scrollbar-width:none;border-radius:calc(var(--db-ctl) + 4px);background:var(--db-trough);box-shadow:var(--db-trough-sh)}
+.pg-tabs button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:var(--db-ctl);background:none;color:var(--muted);font:560 15px var(--f-ui);white-space:nowrap;cursor:pointer}.pg-tabs button b{margin-right:7px;font-weight:680;color:inherit}.pg-tabs button:hover{color:var(--ink)}
+.pg-tabs button[aria-current]{color:var(--ink);background:var(--db-piece);box-shadow:var(--db-piece-sh)}.pg-tabs button:focus-visible{outline:2px solid var(--focus,var(--accent));outline-offset:-3px}
+.pg-pr{display:flex;align-items:center;gap:14px;margin-top:12px;font:500 16px var(--f-ui);color:var(--muted);font-variant-numeric:tabular-nums}.pg-pr b{color:var(--ink);font-weight:680}
+.pg-bar{display:flex;width:min(260px,34vw);height:6px;border-radius:3px;overflow:hidden;background:var(--track)}.pg-bar i{display:block;height:100%;background:var(--good)}.pg-bar i+i{background:var(--bad,var(--amber-ink))}
+/* pointing at a phrase (systems/reading, .rd-calm): the other marked groups step back with their rows, the column names stay readable,
+   and the key under the table answers with weight and not with a box */
+html.course-db321 .rd-calm .db-kit .db-kit-d td:is(.db-nf-m,.db-kit-hit,.db-kit-bad,.db-kit-tw):not(.rd-hov){background:color-mix(in srgb,var(--db-c,var(--fk-a)) 6%,transparent)}
+html.course-db321 .rd-calm .db-kit .db-kit-d td::after{transition:opacity .16s ease-out}
+html.course-db321 .rd-calm .db-kit .db-kit-d tr:not(.rd-hov)>td:not(.rd-hov)::after{opacity:.28}
+html.course-db321 .rd-fig.rd-calm .db-kit .db-kit-d thead tr:not(.rd-hov)>th:not(.rd-hov):not(#_){color:color-mix(in srgb,currentColor 72%,transparent)!important}
+html.course-db321 .db-nf-key span{transition:opacity .16s ease-out}
+html.course-db321 .rd-calm .db-nf-key span.rd-hov{outline:0!important;box-shadow:none!important;background:none!important;font-weight:620}
+html.course-db321 .rd-calm .db-nf-key:has(.rd-hov) span:not(.rd-hov){opacity:.5}
+html.course-db321[data-pal="classic"][data-theme="dark"] :is(.u1-cc-n,.u1-cc-nx span,.pg-ov,.qp-id){color:#A3A8B1!important}
+html.course-db321[data-pal="aglass"][data-theme="dark"] .chip .n{color:inherit;opacity:.8}
+
+/* ===== 20. speed =====
+   The page background is a smooth gradient, so blurring it behind a card changes nothing you can see and costs a repaint of every card
+   on every scrolled frame. Only surfaces that open over text (tutor, sheets, pop-ups) keep the blur. */
+html.course-db321[data-pal="aglass"] :is([data-lens],.btn,.chip,.pill,.mode-sw,.mode-sw button,.side-wrap,.qp-rail,.qp-rail-c,.u1-card,.u1-cc,.qp-card,.qp-mx,figure.wl,.panel):not(#tutor *,.sheet *,[role=dialog] *,#tutor,.sheet,[role=dialog]){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+
+/* ===== 21. a card always anchors its own glass edge =====
+   When a figure grows taller than the window its card stops being sticky; without this the edge was drawn round the whole page. */
+html.course-db321 :is(.panel,figure.wl,.card,.qc-fig,.qb-fig):not([style*="position"]){position:relative}
+html.course-db321.lay-wide .panel.fk-bare{position:relative!important}
+
+/* ===== 22. Practice: the paper stands in the middle, and a chapter without questions (the review) has no empty card ===== */
+html.course-db321 .qp.qp-mk.qp-mk-paper{display:flex!important;width:100%!important;max-width:900px!important;margin-inline:auto!important}
+html.course-db321 .qp-mk-start{max-width:none}
+html.course-db321 .pg-soon{display:none}
+
+/* 23. text inside a drawing uses the label font of the slide (an older shared rule gave it another one) */
+html.course-db321 #slide :is(.st,.db-tx,.db-kit) svg text{font-family:var(--fk-f-label)!important}
+
+/* 24. Back and Next stand together in the middle in Workbench and Classic too; the solid bar behind them stays. One rule for each theme, because ui-lean switches rules by the theme they name */
+@media (min-width:900px){
+ html.course-db321[data-pal="work"] .nav .in{width:min(600px,100%);max-width:none}html.course-db321[data-pal="work"] .nav .mid{flex:1 1 auto;padding:0 8px;text-align:center;align-items:center}
+ html.course-db321[data-pal="classic"] .nav .in{width:min(600px,100%);max-width:none}html.course-db321[data-pal="classic"] .nav .mid{flex:1 1 auto;padding:0 8px;text-align:center;align-items:center}
+}
+/* 25. three words that stood just under the contrast limit */
+html.course-db321[data-pal="work"] .db-tx .db-tx-lv button.db-tx-yes[aria-pressed=true]{color:color-mix(in srgb,var(--no) 62%,#fff)}
+html.course-db321[data-pal="classic"][data-theme="light"] .db-kit .db-kit-sql .y{color:color-mix(in srgb,var(--fk-ok) 86%,#000)}
+
+/* 26. Questions the exam will not ask: a quiet outlined tag, and the row steps back a little without losing contrast */
+.pg-k.out,.qb-out{flex:none;display:inline-block;font:600 13px/1 var(--f-ui);padding:4px 8px;border-radius:5px;background:none;border:1px dashed var(--line-ctl);color:var(--muted);white-space:nowrap}
+.pg-k.gen,.qb-gen{flex:none;display:inline-block;font:600 13px/1 var(--f-ui);padding:4px 8px;border-radius:5px;background:none;border:1px solid var(--line-ctl);color:var(--text);white-space:nowrap}
+.pg-tg{flex:none;display:flex;gap:6px}.pg-tg:empty{display:none}
+/* on a phone the tags get a line of their own, so the question keeps the whole width */
+@media (max-width:640px){.pg-k:is(.out,.gen){font-size:12px;padding:3px 6px}.pg-q{flex-wrap:wrap;row-gap:8px}.pg-q .pg-tg{order:9;flex:1 0 100%;padding-left:58px}.pg-fs{flex-wrap:wrap;overflow-x:visible}
+#qbank .qb-meta:has(.qb-out,.qb-gen),html.lay-wide .qp .qb-item .qb-meta:has(.qb-out,.qb-gen){flex-wrap:wrap;row-gap:10px}html.lay-wide .qp .qb-item .qb-meta>.qb-keyg:has(.qb-out,.qb-gen){order:9;flex:1 0 100%}}

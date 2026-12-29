@@ -1,0 +1,615 @@
+{
+ "_about": "Hand-made notes for measuring the tutor check (design/notes.js checkPrompt + guard). sl = the slide id the note is written on. type: num (a wrong number), swap (a swapped or wrong term), cond (a wrong condition of use, usually a formula's 'use it when'), informal (right, in casual student wording), ok (right), outside (not covered by the slides). expect: fix | right | outside. plant: the wrong spans, each an exact piece of the note; a flag counts as a hit when its quote overlaps one of them. The notes are invented test data in a student's voice, not Asim's notes.",
+ "cases": [
+  {
+   "id": "c01",
+   "ch": "ch3",
+   "sl": "point-to-point-or-broadcast",
+   "type": "informal",
+   "expect": "right",
+   "kind": "idea",
+   "text": "only links where more than 2 devices fight over the same medium need MAC. a point to point line between 2 routers doesnt need it",
+   "cue": "Which links need the MAC sublayer?"
+  },
+  {
+   "id": "c02",
+   "ch": "ch3",
+   "sl": "escape-the-flag-then-escape-the-escape",
+   "type": "swap",
+   "expect": "fix",
+   "kind": "idea",
+   "text": "The sender puts an ESC before every flag and every ESC in the data. The receiver keeps the ESC and drops the byte after it.",
+   "cue": "What does the receiver do with an ESC?",
+   "plant": [
+    "keeps the ESC and drops the byte after it"
+   ]
+  },
+  {
+   "id": "c03",
+   "ch": "ch3",
+   "sl": "never-let-six-1s-appear-in-a-row",
+   "type": "num",
+   "expect": "fix",
+   "kind": "idea",
+   "text": "After six 1s in a row in the data the sender stuffs a 0, so the flag 01111110 can never show up inside the data.",
+   "cue": "When does bit stuffing add a 0?",
+   "plant": [
+    "six 1s"
+   ]
+  },
+  {
+   "id": "c04",
+   "ch": "ch3",
+   "sl": "never-let-six-1s-appear-in-a-row",
+   "type": "informal",
+   "expect": "right",
+   "kind": "idea",
+   "text": "count the 1s, when u hit 5 throw in a 0 even if a 0 is coming next anyway. the flags at both ends never get stuffed",
+   "cue": "Bit stuffing rule?"
+  },
+  {
+   "id": "c05",
+   "ch": "ch3",
+   "sl": "d-min-decides-what-a-code-can-detect",
+   "type": "num",
+   "expect": "fix",
+   "kind": "formula",
+   "f": {
+    "expr": "dmin = s + 2",
+    "syms": "dmin: minimum Hamming distance\ns: number of errors to detect",
+    "when": "how many errors a code is sure to detect",
+    "ex": "dmin = 4 detects up to 2 errors",
+    "nw": "dmin = 2t + 1 for correcting"
+   },
+   "plant": [
+    "s + 2",
+    "detects up to 2 errors"
+   ]
+  },
+  {
+   "id": "c06",
+   "ch": "ch3",
+   "sl": "one-extra-bit-makes-the-count-of-1s-even",
+   "type": "ok",
+   "expect": "right",
+   "kind": "idea",
+   "text": "Even parity: the parity bit is chosen so the whole codeword has an even number of 1s. C(5, 4) is 4 data bits plus 1 parity bit.",
+   "cue": "How is an even parity bit chosen?"
+  },
+  {
+   "id": "c07",
+   "ch": "ch3",
+   "sl": "make-the-codeword-divide-exactly",
+   "type": "swap",
+   "expect": "fix",
+   "kind": "idea",
+   "text": "CRC sender: append r zeros (r = divisor bits minus 1), divide using normal binary subtraction with borrows, then put the remainder where the zeros were.",
+   "cue": "How does the CRC sender build the codeword?",
+   "plant": [
+    "normal binary subtraction with borrows"
+   ]
+  },
+  {
+   "id": "c08",
+   "ch": "ch3",
+   "sl": "d-min-2t-1",
+   "type": "cond",
+   "expect": "fix",
+   "kind": "formula",
+   "f": {
+    "expr": "dmin = 2t + 1",
+    "syms": "t: number of errors",
+    "when": "when the question asks how many errors a code can detect",
+    "ex": "t = 1 gives dmin = 3"
+   },
+   "plant": [
+    "detect"
+   ]
+  },
+  {
+   "id": "c09",
+   "ch": "ch3",
+   "sl": "how-many-parity-bits",
+   "type": "ok",
+   "expect": "right",
+   "kind": "formula",
+   "f": {
+    "expr": "2^r >= m + r + 1",
+    "syms": "r: parity bits\nm: data bits",
+    "when": "how many parity bits a Hamming code needs for m data bits",
+    "ex": "m = 4 gives r = 3, so 7 bits in total"
+   }
+  },
+  {
+   "id": "c10",
+   "ch": "ch3",
+   "sl": "how-many-parity-bits",
+   "type": "num",
+   "expect": "fix",
+   "kind": "formula",
+   "f": {
+    "expr": "2^r >= m + r + 1",
+    "syms": "r: parity bits\nm: data bits",
+    "when": "smallest number of Hamming parity bits for m data bits",
+    "ex": "m = 5 gives r = 3, so 8 bits in total"
+   },
+   "plant": [
+    "r = 3",
+    "8 bits in total",
+    "m = 5 gives r = 3, so 8 bits in total"
+   ]
+  },
+  {
+   "id": "c11",
+   "ch": "ch3",
+   "sl": "pure-aloha-the-danger-window-is-2-t-fr",
+   "type": "num",
+   "expect": "fix",
+   "kind": "idea",
+   "text": "In pure ALOHA the danger window is Tfr, because only a station that starts while my frame is going out can hit it.",
+   "cue": "Vulnerable time of pure ALOHA?",
+   "plant": [
+    "danger window is Tfr",
+    "only a station that starts while my frame is going out can hit it",
+    "Tfr"
+   ]
+  },
+  {
+   "id": "c12",
+   "ch": "ch3",
+   "sl": "slotted-aloha-the-window-shrinks-to-t-fr",
+   "type": "informal",
+   "expect": "right",
+   "kind": "idea",
+   "text": "slotted = half of pure. only someone whose frame got ready in the slot before mine can crash into me, cuz everybody waits for the slot start",
+   "cue": "Why is slotted ALOHA's window smaller?"
+  },
+  {
+   "id": "c13",
+   "ch": "ch3",
+   "sl": "how-much-of-the-channel-does-useful-work",
+   "type": "swap",
+   "expect": "fix",
+   "kind": "formula",
+   "f": {
+    "expr": "S = G x e^(-G)",
+    "syms": "G: offered load, frames tried per Tfr\nS: throughput, frames that get through per Tfr",
+    "when": "throughput of pure ALOHA",
+    "ex": "G = 1/2 gives S = 0.184"
+   },
+   "plant": [
+    "S = G x e^(-G)",
+    "e^(-G)",
+    "pure ALOHA",
+    "G = 1/2 gives S = 0.184"
+   ]
+  },
+  {
+   "id": "c14",
+   "ch": "ch3",
+   "sl": "how-much-of-the-channel-does-useful-work",
+   "type": "ok",
+   "expect": "right",
+   "kind": "formula",
+   "f": {
+    "expr": "S = G e^(-2G)",
+    "syms": "G: offered load per Tfr\nS: throughput per Tfr",
+    "when": "pure ALOHA, how much of the channel does useful work",
+    "ex": "best is 0.184 at G = 0.5"
+   }
+  },
+  {
+   "id": "c15",
+   "ch": "ch3",
+   "sl": "csma-the-danger-window-is-t-p",
+   "type": "swap",
+   "expect": "fix",
+   "kind": "idea",
+   "text": "The CSMA vulnerable time is Tfr, the time to send the whole frame, because after that every station hears me.",
+   "cue": "CSMA vulnerable time?",
+   "plant": [
+    "Tfr, the time to send the whole frame",
+    "Tfr",
+    "after that every station hears me"
+   ]
+  },
+  {
+   "id": "c16",
+   "ch": "ch3",
+   "sl": "the-three-rules-step-by-step",
+   "type": "swap",
+   "expect": "fix",
+   "kind": "idea",
+   "text": "1-persistent waits a random time when the line is busy. Nonpersistent keeps sensing and sends the moment it goes idle. p-persistent sends with probability p when idle.",
+   "cue": "Busy channel: what does each method do?",
+   "plant": [
+    "1-persistent waits a random time",
+    "Nonpersistent keeps sensing and sends the moment it goes idle"
+   ]
+  },
+  {
+   "id": "c17",
+   "ch": "ch3",
+   "sl": "t-fr-2-t-p-where-ethernets-64-bytes-come",
+   "type": "num",
+   "expect": "fix",
+   "kind": "formula",
+   "f": {
+    "expr": "Fmin = 2 x Tp x R",
+    "syms": "Tp: max propagation time\nR: data rate",
+    "when": "smallest frame that still lets CSMA/CD detect a collision",
+    "ex": "10 Mbps and Tp = 25.6 us gives 256 bits"
+   },
+   "plant": [
+    "256 bits"
+   ]
+  },
+  {
+   "id": "c18",
+   "ch": "ch3",
+   "sl": "polling-the-primary-runs-the-meeting",
+   "type": "informal",
+   "expect": "right",
+   "kind": "idea",
+   "text": "poll = primary asks each secondary if it has anything. nothing -> NAK, otherwise it sends data and the primary ACKs. select = SEL, ACK, data, ACK. if the primary dies everything dies",
+   "cue": "Poll vs select?"
+  },
+  {
+   "id": "c19",
+   "ch": "ch3",
+   "sl": "encode-by-adding-decode-with-an-inner",
+   "type": "swap",
+   "expect": "fix",
+   "kind": "idea",
+   "text": "To read station i: multiply the channel by ci, add it up, divide by N. +1 means bit 0, -1 means bit 1, 0 means the station was silent.",
+   "cue": "How do you decode one CDMA station?",
+   "plant": [
+    "+1 means bit 0, -1 means bit 1",
+    "+1 means bit 0",
+    "-1 means bit 1"
+   ]
+  },
+  {
+   "id": "c20",
+   "ch": "ch3",
+   "sl": "add-it-all-up-send-the-complement",
+   "type": "informal",
+   "expect": "right",
+   "kind": "idea",
+   "text": "add the words, wrap any carry back into the right end, flip all bits = checksum. receiver adds everything incl the checksum, wraps, flips, gets 0 -> accept",
+   "cue": "Checksum at sender and receiver?"
+  },
+  {
+   "id": "c21",
+   "ch": "ch4",
+   "sl": "the-seven-fields",
+   "type": "num",
+   "expect": "fix",
+   "kind": "idea",
+   "text": "Preamble (7 bytes) and SFD (1 byte) are not counted. The frame is 64 to 1518 bytes: addresses 6 + 6, type 2, data 46 to 1500, CRC 2 bytes.",
+   "cue": "Which fields count in the frame length?",
+   "plant": [
+    "CRC 2 bytes",
+    "2 bytes"
+   ]
+  },
+  {
+   "id": "c22",
+   "ch": "ch4",
+   "sl": "the-seven-fields",
+   "type": "informal",
+   "expect": "right",
+   "kind": "idea",
+   "text": "the 8 bytes at the very start (preamble + SFD) are just a wake up call so the receiver syncs, they dont count in the frame length",
+   "cue": "Why isn't the preamble counted?"
+  },
+  {
+   "id": "c23",
+   "ch": "ch4",
+   "sl": "how-an-address-goes-on-the-wire",
+   "type": "swap",
+   "expect": "fix",
+   "kind": "idea",
+   "text": "On the wire Ethernet sends the bytes of the address in reverse order, but the bits inside each byte stay in normal order.",
+   "cue": "How is a MAC address sent on the wire?",
+   "plant": [
+    "sends the bytes of the address in reverse order",
+    "the bits inside each byte stay in normal order"
+   ]
+  },
+  {
+   "id": "c24",
+   "ch": "ch4",
+   "sl": "unicast-multicast-broadcast",
+   "type": "swap",
+   "expect": "fix",
+   "kind": "idea",
+   "text": "Look at the first hex digit of the destination: even = unicast, odd = multicast. All F is broadcast. The source is always unicast.",
+   "cue": "Unicast or multicast at a glance?",
+   "plant": [
+    "first hex digit",
+    "first"
+   ]
+  },
+  {
+   "id": "c25",
+   "ch": "ch4",
+   "sl": "the-clock-is-hidden-inside-the-signal",
+   "type": "informal",
+   "expect": "right",
+   "kind": "idea",
+   "text": "manchester: theres always a flip in the middle of every bit and thats the clock. 802.3: 1 is low to high, 0 is high to low",
+   "cue": "Why is Manchester self-clocking?"
+  },
+  {
+   "id": "c26",
+   "ch": "ch4",
+   "sl": "how-much-of-the-time-is-useful",
+   "type": "cond",
+   "expect": "fix",
+   "kind": "formula",
+   "f": {
+    "expr": "Efficiency = 1 / (1 + 6.4a)",
+    "syms": "a: propagation delay / transmission delay, no unit",
+    "when": "to find the minimum frame size of Ethernet",
+    "ex": "a = 0.24 gives about 39%"
+   },
+   "plant": [
+    "to find the minimum frame size of Ethernet",
+    "minimum frame size"
+   ]
+  },
+  {
+   "id": "c27",
+   "ch": "ch4",
+   "sl": "how-much-of-the-time-is-useful",
+   "type": "num",
+   "expect": "fix",
+   "kind": "formula",
+   "f": {
+    "expr": "Efficiency = 1 / (1 + 6.4a)",
+    "syms": "a: propagation delay / transmission delay",
+    "when": "how much of a shared Ethernet's time carries useful data",
+    "ex": "2500 m, 512 bits, 10 Mbps: a = 12.5 / 51.2 = 0.24, efficiency about 49%"
+   },
+   "plant": [
+    "about 49%",
+    "49%"
+   ]
+  },
+  {
+   "id": "c28",
+   "ch": "ch4",
+   "sl": "10basex-the-name-tells-you-the-spec",
+   "type": "swap",
+   "expect": "fix",
+   "kind": "idea",
+   "text": "10Base5 is thick coax up to 500 m. 10Base-T is fiber and reaches 2000 m, 10Base-F is twisted pair and reaches 100 m.",
+   "cue": "How far does each 10 Mbps cable reach?",
+   "plant": [
+    "10Base-T is fiber and reaches 2000 m",
+    "10Base-F is twisted pair and reaches 100 m"
+   ]
+  },
+  {
+   "id": "c29",
+   "ch": "ch4",
+   "sl": "1-gbps-this-time-the-mac-changed",
+   "type": "swap",
+   "expect": "fix",
+   "kind": "idea",
+   "text": "Gigabit Ethernet kept the MAC, it was Fast Ethernet that changed it. 1000Base-LX reaches the farthest, 5000 m.",
+   "cue": "Which Ethernet changed the MAC?",
+   "plant": [
+    "Gigabit Ethernet kept the MAC",
+    "it was Fast Ethernet that changed it"
+   ]
+  },
+  {
+   "id": "c30",
+   "ch": "ch4",
+   "sl": "why-a-frame-cant-be-too-short",
+   "type": "ok",
+   "expect": "right",
+   "kind": "idea",
+   "text": "The minimum frame size keeps the sender sending until a collision can get back to it. The maximum is for fairness, so nobody holds the cable too long.",
+   "cue": "Why a minimum and a maximum frame size?"
+  },
+  {
+   "id": "c31",
+   "ch": "ch6",
+   "sl": "a-repeater-regenerates-it-doesnt-amplify",
+   "type": "swap",
+   "expect": "fix",
+   "kind": "idea",
+   "text": "A repeater amplifies the signal so it goes further, and it filters frames by their address.",
+   "cue": "What does a repeater do?",
+   "plant": [
+    "amplifies",
+    "filters frames by their address"
+   ]
+  },
+  {
+   "id": "c32",
+   "ch": "ch6",
+   "sl": "a-hub-is-a-multiport-repeater",
+   "type": "informal",
+   "expect": "right",
+   "kind": "idea",
+   "text": "hub = repeater with lots of ports. blasts every frame out of every other port and lets the stations sort it out. no MAC address of its own",
+   "cue": "What does a hub do with a frame?"
+  },
+  {
+   "id": "c33",
+   "ch": "ch6",
+   "sl": "how-a-switch-teaches-itself",
+   "type": "swap",
+   "expect": "fix",
+   "kind": "idea",
+   "text": "The switch fills its table from the destination address and picks the output port from the source address.",
+   "cue": "Which address does a switch learn from?",
+   "plant": [
+    "fills its table from the destination address",
+    "picks the output port from the source address"
+   ]
+  },
+  {
+   "id": "c34",
+   "ch": "ch6",
+   "sl": "how-a-switch-teaches-itself",
+   "type": "ok",
+   "expect": "right",
+   "kind": "idea",
+   "text": "If the destination is not in the table, the switch floods the frame out of every port except the one it came in on.",
+   "cue": "Unknown destination: what does the switch do?"
+  },
+  {
+   "id": "c35",
+   "ch": "ch6",
+   "sl": "keep-the-cables-remove-the-loop-logically",
+   "type": "swap",
+   "expect": "fix",
+   "kind": "idea",
+   "text": "The switch with the largest ID becomes the root. Shortest paths to the root make the tree, and ports off the tree are blocking.",
+   "cue": "Spanning tree: which switch is the root?",
+   "plant": [
+    "largest ID"
+   ]
+  },
+  {
+   "id": "c36",
+   "ch": "ch6",
+   "sl": "a-vlan-a-broadcast-domain",
+   "type": "informal",
+   "expect": "right",
+   "kind": "idea",
+   "text": "a vlan is its own broadcast domain. a broadcast only reaches people in my vlan, even ppl plugged into the same switch dont get it",
+   "cue": "What does a broadcast reach with VLANs?"
+  },
+  {
+   "id": "c37",
+   "ch": "ch6",
+   "sl": "hub-vs-switch-vs-router",
+   "type": "swap",
+   "expect": "fix",
+   "kind": "idea",
+   "text": "Only the switch changes MAC addresses; the router keeps them as they are.",
+   "cue": "Which device changes MAC addresses?",
+   "plant": [
+    "Only the switch changes MAC addresses",
+    "the router keeps them as they are"
+   ]
+  },
+  {
+   "id": "c38",
+   "ch": "ch6",
+   "sl": "a-hub-is-a-multiport-repeater",
+   "type": "outside",
+   "expect": "outside",
+   "kind": "idea",
+   "text": "Hubs disappeared from offices in the early 2000s because switches became just as cheap.",
+   "cue": "Why did hubs disappear?"
+  },
+  {
+   "id": "c39",
+   "ch": "ch3",
+   "sl": "d-min-decides-what-a-code-can-detect",
+   "type": "cond",
+   "expect": "fix",
+   "kind": "formula",
+   "f": {
+    "expr": "dmin = s + 1",
+    "syms": "s: errors",
+    "when": "to find how many errors a code can correct",
+    "ex": "dmin = 4 gives s = 3"
+   },
+   "plant": [
+    "correct"
+   ]
+  },
+  {
+   "id": "c40",
+   "ch": "ch6",
+   "sl": "how-the-switch-decides-who-is-in-which-vlan",
+   "type": "informal",
+   "expect": "right",
+   "kind": "idea",
+   "text": "3 ways to put a station in a vlan: by port, by MAC address, or a mix. by MAC = the laptop keeps its vlan wherever u plug it",
+   "cue": "How does a switch decide VLAN membership?"
+  },
+  {
+   "id": "c41",
+   "ch": "ch4",
+   "sl": "10basex-the-name-tells-you-the-spec",
+   "type": "informal",
+   "expect": "right",
+   "kind": "idea",
+   "text": "10Base2 = thin coax, about 200 m (the 2 is rounded). 10Base5 thick coax 500 m. both are buses",
+   "cue": "What does the 2 in 10Base2 mean?"
+  },
+  {
+   "id": "c42",
+   "ch": "ch3",
+   "sl": "how-much-of-the-channel-does-useful-work",
+   "type": "informal",
+   "expect": "right",
+   "kind": "idea",
+   "text": "pure aloha at best only ~18% of the channel does useful work (G = 1/2), slotted doubles it to ~37% at G = 1",
+   "cue": "Best throughput of pure vs slotted ALOHA?"
+  },
+  {
+   "id": "c43",
+   "ch": "ch3",
+   "sl": "t-fr-2-t-p-where-ethernets-64-bytes-come",
+   "type": "num",
+   "expect": "fix",
+   "kind": "idea",
+   "text": "csma/cd: frame has to last >= 2Tp so u still hear the collision. 10mbps, Tp 25.6us -> 512 bits = 46 bytes min frame",
+   "cue": "Where does Ethernet's minimum frame come from?",
+   "plant": [
+    "46 bytes"
+   ]
+  },
+  {
+   "id": "c44",
+   "ch": "ch4",
+   "sl": "how-much-of-the-time-is-useful",
+   "type": "swap",
+   "expect": "fix",
+   "kind": "formula",
+   "f": {
+    "expr": "Efficiency = 1 / (1 + 6.4a)",
+    "syms": "a: transmission delay / propagation delay",
+    "when": "how much of the time a shared Ethernet carries useful data",
+    "ex": "a = 0.24 gives about 39%"
+   },
+   "plant": [
+    "transmission delay / propagation delay"
+   ]
+  },
+  {
+   "id": "c45",
+   "ch": "ch6",
+   "sl": "keep-the-cables-remove-the-loop-logically",
+   "type": "informal",
+   "expect": "right",
+   "kind": "idea",
+   "text": "STP doesnt unplug anything, it just blocks ports so theres 1 path between any 2 LANs. smallest ID = root",
+   "cue": "How does spanning tree remove a loop?"
+  },
+  {
+   "id": "c46",
+   "ch": "ch3",
+   "sl": "slotted-aloha-the-window-shrinks-to-t-fr",
+   "type": "num",
+   "expect": "fix",
+   "kind": "idea",
+   "text": "slotted aloha vulnerable time = 2 x Tfr, same as pure, it just has better throughput",
+   "cue": "Slotted ALOHA vulnerable time?",
+   "plant": [
+    "2 x Tfr",
+    "same as pure"
+   ]
+  }
+ ]
+}

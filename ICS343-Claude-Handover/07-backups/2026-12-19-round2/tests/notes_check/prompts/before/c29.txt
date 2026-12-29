@@ -1,0 +1,22 @@
+You check a student's own note against his course slides. The note is in his own words and stays his: you never rewrite it, never suggest a new sentence and never add text to it.
+RULES: judge only facts and numbers, against the slide below and the rest of the chapter. Recompute every number with the calc tool when it is available. Flag at most two problems. Each flag's "quote" must be copied exactly, character for character, from his note, and covers only the few wrong words. Each "why" is one or two plain sentences that say what is wrong and name the slide by its title; it must not contain a replacement sentence for him to copy. A correct simplification in his own style is right. Something the slides do not cover is "outside", not wrong. Never flag style, spelling or grammar. No em dashes.
+Reply with ONLY JSON: {"verdict":"right|fix|outside|unclear","flags":[{"quote":"exact words from his note","why":"..."}]}
+
+COURSE: ICS 343, Chapter 4: Local Area Networks
+SLIDE "1 Gbps: this time the MAC changed":
+TITLE: 1 Gbps: this time the MAC changed
+CONCEPT: Gigabit Ethernet ( IEEE 802.3z ) is best understood next to Fast Ethernet. Like before, it keeps the address length, the frame format and the minimum and maximum frame length. Unlike before, it changed the MAC . It supports two modes, half duplex and full duplex, and in practice half duplex is ignored and full duplex is what's used . Its physical layer also got a lot more complicated. Later, 10 Gigabit Ethernet followed as 802.3ae . 
+ON SLIDE: Name Cable Length Wires Encoding 
+1000Base-SX Fiber, short wave 550 m 2 8B/10B + NRZ 
+1000Base-LX Fiber, long wave 5000 m 2 8B/10B + NRZ 
+1000Base-CX STP 25 m 2 8B/10B + NRZ 
+1000Base-T UTP 100 m 4 4D-PAM5 
+EXAMPLE: The slide table writes "1000Base-T4". It's the same thing as 1000Base-T in the slide's tree: four-pair UTP with 4D-PAM5. 
+KEY LINE (already on the slide): Fast Ethernet kept the MAC, and Gigabit Ethernet changed it. 1000Base-LX (long-wave fiber) reaches the farthest, 5000 m.
+
+NOTE KIND: Idea
+HIS QUESTION FOR LATER: Which Ethernet changed the MAC?
+HIS NOTE (exactly as he wrote it):
+<<<
+Gigabit Ethernet kept the MAC, it was Fast Ethernet that changed it. 1000Base-LX reaches the farthest, 5000 m.
+>>>

@@ -1,0 +1,127 @@
+{
+ "chapter": "rev",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 321 · Review|You know the words. Can you keep them apart?|",
+   "s": 0,
+   "t": "ICS 321 · Review",
+   "h": "You know the words. Can you keep them apart?",
+   "q": ""
+  },
+  {
+   "id": "fk-in-key",
+   "fp": "1|Tables and keys|The foreign key is in the primary key. What does that tell you?|",
+   "s": 1,
+   "t": "Tables and keys",
+   "h": "The foreign key is in the primary key. What does that tell you?",
+   "q": ""
+  },
+  {
+   "id": "four-marks",
+   "fp": "1|Tables and keys|Which of the four marks on a line changes the tables?|",
+   "s": 1,
+   "t": "Tables and keys",
+   "h": "Which of the four marks on a line changes the tables?",
+   "q": ""
+  },
+  {
+   "id": "delete-parent",
+   "fp": "1|Tables and keys|The parent row is deleted. Who disappears?|",
+   "s": 1,
+   "t": "Tables and keys",
+   "h": "The parent row is deleted. Who disappears?",
+   "q": ""
+  },
+  {
+   "id": "three-questions",
+   "fp": "2|Normal forms|One arrow breaks the table. Which form does it break?|",
+   "s": 2,
+   "t": "Normal forms",
+   "h": "One arrow breaks the table. Which form does it break?",
+   "q": ""
+  },
+  {
+   "id": "unique-minimal",
+   "fp": "2|Normal forms|Unique, candidate, primary, non-key: how strict is each word?|",
+   "s": 2,
+   "t": "Normal forms",
+   "h": "Unique, candidate, primary, non-key: how strict is each word?",
+   "q": ""
+  },
+  {
+   "id": "three-axes",
+   "fp": "3|Disk and indexes|Is this index primary, sparse, or multi-level?|",
+   "s": 3,
+   "t": "Disk and indexes",
+   "h": "Is this index primary, sparse, or multi-level?",
+   "q": ""
+  },
+  {
+   "id": "one-calculation",
+   "fp": "3|Disk and indexes|Five formulas, or one idea used five times?|",
+   "s": 3,
+   "t": "Disk and indexes",
+   "h": "Five formulas, or one idea used five times?",
+   "q": ""
+  },
+  {
+   "id": "primary-word",
+   "fp": "3|Disk and indexes|PRIMARY appears three times. Is it the same thing?|",
+   "s": 3,
+   "t": "Disk and indexes",
+   "h": "PRIMARY appears three times. Is it the same thing?",
+   "q": ""
+  },
+  {
+   "id": "one-timeline",
+   "fp": "4|Transactions|Move one line, and the problem gets a new name|",
+   "s": 4,
+   "t": "Transactions",
+   "h": "Move one line, and the problem gets a new name",
+   "q": ""
+  },
+  {
+   "id": "levels-locks",
+   "fp": "4|Transactions|Who waits, and who has to start again?|",
+   "s": 4,
+   "t": "Transactions",
+   "h": "Who waits, and who has to start again?",
+   "q": ""
+  },
+  {
+   "id": "going-back",
+   "fp": "4|Transactions|Six ways to speak of going back|",
+   "s": 4,
+   "t": "Transactions",
+   "h": "Six ways to speak of going back",
+   "q": ""
+  },
+  {
+   "id": "two-meanings",
+   "fp": "5|Words and numbers|The same word on two different days|",
+   "s": 5,
+   "t": "Words and numbers",
+   "h": "The same word on two different days",
+   "q": ""
+  },
+  {
+   "id": "numbers",
+   "fp": "5|Words and numbers|The few numbers worth knowing by heart|",
+   "s": 5,
+   "t": "Words and numbers",
+   "h": "The few numbers worth knowing by heart",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "5|Finish||",
+   "s": 5,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": []
+}

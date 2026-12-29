@@ -1,0 +1,403 @@
+ERR widgets.js document.head.appendChild is not a function
+##### ch15 CHECKS (12)
+
+[check-holds-receiver] True or false
+Q: [Command Pattern] A concrete command holds a reference to its receiver and calls the receiver's methods inside execute().
+  0) True
+  1) False
+ANS: 0
+WHY: LightOnCommand keeps private final Light light and its execute() calls light.turnOn(). That is how the request reaches the receiver.
+WHYNOT: {"1":"Without that reference the command could not reach the device. The switch has no reference to the light, so the command must."}
+
+[check-new-device] Which classes change?
+Q: We add a TV with on() and off() to the command-based design. Which existing classes must be edited?
+  0) None: we add TvOnCommand and TvOffCommand and wire them in main
+  1) Switch
+  2) Command
+  3) Light and Fan
+ANS: 0
+WHY: Switch knows only Command, and the devices know nothing about commands. Two new command classes plus a few lines in main are enough.
+WHYNOT: {"1":"Switch only calls execute(); it never names a device.","2":"Command still has the one method every command needs.","3":"Devices are independent receivers; a new device does not touch them."}
+
+[check-intent] Name the pattern
+Q: Which pattern wraps a request in an object so it can be queued, logged, or undone?
+  0) Strategy
+  1) Command
+  2) Observer
+  3) Facade
+ANS: 1
+WHY: Command: the request becomes an object (with execute and, for undo, undo).
+WHYNOT: {"0":"Strategy wraps a way of doing a task (an algorithm), not a request to store or undo.","2":"Observer notifies dependents when a subject changes.","3":"Facade gives one simpler interface to a subsystem."}
+
+[check-creates] True or false
+Q: True or false: [Command] The Invoker is responsible for creating Concrete Commands.
+  0) True
+  1) False
+ANS: 1
+WHY: The client creates the concrete command, tells it its receiver, and hands it to the invoker. The invoker only stores the command and calls execute().
+WHYNOT: {"0":"Switch receives its commands in the constructor; main creates them. Creating is the Client row."}
+
+[check-invoker-knows] True or false
+Q: [Command Pattern] The invoker must know which receiver will carry out the request.
+  0) True
+  1) False
+ANS: 1
+WHY: The invoker only calls execute(); it does not know the receiver. Only the concrete command does.
+WHYNOT: {"0":"Switch has two Command fields and no Light field. Watch for \"must\" in a true-or-false statement."}
+
+[check-decouple] What does Command decouple?
+Q: The purpose of the command pattern is to decouple:
+  0) Invoker from App
+  1) Receiver from Invoker
+  2) Concrete command from Invoker
+  3) App from receiver
+ANS: 1
+WHY: The invoker (a switch, a button, a remote slot) knows only the Command interface, never who does the work. So receivers can change without touching the invoker.
+WHYNOT: {"0":"The app (client) still creates the invoker and hands it commands.","2":"The invoker holds and calls the command, through the Command interface.","3":"The app creates the receiver and passes it to the command, so it knows it."}
+
+[check-fc3] Find the concrete command
+Q: Consider the following code:
+/* 01 */ public class MyFrame extends Frame {
+/* 02 */     TextField text = new TextField(20);
+/* 03 */     Button b;
+/* 04 */     public static void main(String[] args) {
+/* 05 */         MyFrame myWindow = new MyFrame("My first window");
+/* 06 */         myWindow.setSize(350, 100);
+/* 07 */         myWindow.setVisible(true);
+/* 08 */     }
+/* 09 */     public MyFrame(String title) {
+/* 10 */         super(title);
+/* 11 */         b = new Button("Click me");
+/* 12 */         add(b);
+/* 13 */         add(text);
+/* 14 */         b.addActionListener(new MyActionListener(text));
+/* 15 */     }
+/* 16 */ }
+/* 17 */ class MyActionListener implements ActionListener {
+/* 18 */     TextField t;
+/* 19 */     public MyActionListener(TextField _t) {
+/* 20 */         t = _t;
+/* 21 */     }
+/* 22 */     public void actionPerformed(ActionEvent e) {
+/* 23 */         t.setText("Button Clicked");
+/* 24 */     }
+/* 25 */ }
+Identify the Concrete Command.
+  0) MyFrame
+  1) Button
+  2) TextField
+  3) MyActionListener
+  4) ActionListener
+ANS: 3
+WHY: MyActionListener implements the command interface (ActionListener, whose actionPerformed plays execute()), keeps its receiver (line 18) and calls it (line 23). The other roles: Button is the invoker, TextField the receiver, ActionListener the Command interface, MyFrame the client that wires everything (line 14).
+WHYNOT: {"0":"MyFrame is the client: it creates the listener and gives it to the button (line 14).","1":"Button is the invoker: it holds the listener and calls it on a click.","2":"TextField is the receiver: setText does the real work.","4":"ActionListener is the Command interface, not a concrete class."}
+
+[check-remote-roles] Fill in the roles
+Q: In the smart-home design, RemoteControl is the ______ and Light is the ______.
+  0) Invoker, Receiver
+  1) Receiver, Invoker
+  2) Client, Receiver
+  3) Invoker, Concrete Command
+ANS: 0
+WHY: RemoteControl stores and triggers commands (Invoker). Light does the real work (Receiver).
+WHYNOT: {"1":"Swapped: the remote asks, the light does the work.","2":"The client is the code that calls setCommand with new commands; the remote only stores and triggers them.","3":"Light implements no Command interface; LightOnCommand is the concrete command."}
+
+[check-macro] True or false
+Q: [Command Pattern] A macro command can execute a list of other commands with a single call to execute().
+  0) True
+  1) False
+ANS: 0
+WHY: MacroCommand holds a list of commands and its execute() runs them all: leave.execute() turned off the light and the fan and closed the door.
+WHYNOT: {"1":"That one call is exactly what the leaving-home button does."}
+
+[check-lambda] Find the invoker
+Q: In button.addActionListener(e -> label.setText("Hi")), which object is the invoker?
+  0) button
+  1) the lambda
+  2) label
+  3) ActionListener
+ANS: 0
+WHY: The JButton holds the listener and calls it on a click without knowing what it does. The lambda is the concrete command, ActionListener the Command interface, and label the receiver.
+WHYNOT: {"1":"The lambda is the concrete command, without a name.","2":"label does the work: it is the receiver.","3":"ActionListener is the Command interface."}
+
+[check-tv-role] Name the role
+Q: In the TV design (TVOnCommand holds a TV and calls tv.on()), the TV class plays the role of the:
+  0) Invoker
+  1) Receiver
+  2) Client
+  3) Command
+ANS: 1
+WHY: Receiver. The TV does the real work when the command executes.
+WHYNOT: {"0":"The invoker is whatever holds TVOnCommand and calls execute(), such as a remote.","2":"The client creates TVOnCommand and gives it the TV.","3":"Command is the interface TVOnCommand implements."}
+
+[check-prevspeed] Why save first?
+Q: Why does FanHighCommand save the fan speed in execute(), before changing it?
+  0) Because undo must restore the speed from before execute() ran
+  1) Because the switch needs the speed to choose a command
+  2) Because Fan cannot store its own speed
+  3) Because execute() must return the old speed
+ANS: 0
+WHY: After fan.setSpeed(Fan.HIGH) the old speed is gone, so undo could not know what to put back.
+WHYNOT: {"1":"The switch never looks at the fan; it only calls execute().","2":"Fan does store its speed; the command needs the old value.","3":"execute() returns void."}
+
+##### ch15 QUESTIONS (19)
+
+[SW15-FC1bc] tf src=Old exam or quiz (in swe316-past-questions.md), question FC1 (b) and (c) ansFrom=ours
+Q: Mark each statement as true or false.
+  0) [Command] The Invoker is responsible for creating Concrete Commands. => false | The client (the app) creates the concrete command, tells it its receiver, and hands it to the invoker. The invoker only stores the command and calls execute().
+  1) [Command] The benefit of the Command pattern is to decouple invoker from receiver. => true | The invoker (a button, a remote slot) only knows the Command interface. It never knows who actually does the work, so you can swap receivers without touching the invoker.
+  +why: Old quiz, FC1.
+
+[SW15-FC4c] mcq src=Old exam or quiz (in swe316-past-questions.md), question FC4 (c) ansFrom=ours
+Q: The purpose of the command pattern is to decouple:
+  0) Invoker from App
+  1) Receiver from Invoker
+  2) Concrete command from Invoker
+  3) App from receiver
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"Receiver from Invoker\".","2":"Not the best answer: the correct one is \"Receiver from Invoker\".","3":"Not the best answer: the correct one is \"Receiver from Invoker\"."}
+  +why: Receiver from Invoker, which matches the graded quiz statement "decouple invoker from receiver" (True).
+
+[SW15-FC3a] mcq src=Old exam or quiz (in swe316-past-questions.md), question FC3 (a) ansFrom=ours
+Q: Consider the following code:
+/* 01 */ public class MyFrame extends Frame {
+/* 02 */     TextField text = new TextField(20);
+/* 03 */     Button b;
+/* 04 */     public static void main(String[] args) {
+/* 05 */         MyFrame myWindow = new MyFrame("My first window");
+/* 06 */         myWindow.setSize(350, 100);
+/* 07 */         myWindow.setVisible(true);
+/* 08 */     }
+/* 09 */     public MyFrame(String title) {
+/* 10 */         super(title);
+/* 11 */         b = new Button("Click me");
+/* 12 */         add(b);
+/* 13 */         add(text);
+/* 14 */         b.addActionListener(new MyActionListener(text));
+/* 15 */     }
+/* 16 */ }
+/* 17 */ class MyActionListener implements ActionListener {
+/* 18 */     TextField t;
+/* 19 */     public MyActionListener(TextField _t) {
+/* 20 */         t = _t;
+/* 21 */     }
+/* 22 */     public void actionPerformed(ActionEvent e) {
+/* 23 */         t.setText("Button Clicked");
+/* 24 */     }
+/* 25 */ }
+Identify the Invoker.
+  0) MyFrame
+  1) Button
+  2) TextField
+  3) MyActionListener
+  4) ActionListener
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"Button\".","2":"Not the best answer: the correct one is \"Button\".","3":"Not the best answer: the correct one is \"Button\".","4":"Not the best answer: the correct one is \"Button\"."}
+  +why: Button. It holds the command (line 14) and triggers it when clicked, without knowing what it does.
+
+[SW15-FC3b] mcq src=Old exam or quiz (in swe316-past-questions.md), question FC3 (b) ansFrom=ours
+Q: Same code as the previous question. Identify the Receiver.
+  0) MyFrame
+  1) Button
+  2) TextField
+  3) MyActionListener
+  4) ActionListener
+  +a: 2
+  +whyNot: {"0":"Not the best answer: the correct one is \"TextField\".","1":"Not the best answer: the correct one is \"TextField\".","3":"Not the best answer: the correct one is \"TextField\".","4":"Not the best answer: the correct one is \"TextField\"."}
+  +why: TextField. It does the actual work (setText, line 23).
+
+[SW15-FC3c] mcq src=Old exam or quiz (in swe316-past-questions.md), question FC3 (c) ansFrom=ours
+Q: Same code as the previous question. Identify the Concrete Command.
+  0) MyFrame
+  1) Button
+  2) TextField
+  3) MyActionListener
+  4) ActionListener
+  +a: 3
+  +whyNot: {"0":"Not the best answer: the correct one is \"MyActionListener\".","1":"Not the best answer: the correct one is \"MyActionListener\".","2":"Not the best answer: the correct one is \"MyActionListener\".","4":"Not the best answer: the correct one is \"MyActionListener\"."}
+  +why: MyActionListener. It implements the command interface (ActionListener, whose actionPerformed plays execute()), keeps its receiver (line 18) and calls it. ActionListener is the Command interface, and MyFrame is the client that wires everything (line 14).
+
+[SW15-PF1i] tf src=Practice final exam (Term 251), question 1 (i) ansFrom=sol
+Q: Classify the following statement as True or False.
+  0) [Command Pattern] The invoker must know which receiver will carry out the request. => false | The invoker only calls execute(); it does not know the receiver.
+  +why: Practice final, Q1 (i).
+
+[SW15-PF2a] mcq src=Practice final exam (Term 251), question 2 (a) ansFrom=sol
+Q: Which pattern wraps a request in an object so it can be queued, logged, or undone?
+  0) Strategy
+  1) Command
+  2) Observer
+  3) Facade
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"Command\".","2":"Not the best answer: the correct one is \"Command\".","3":"Not the best answer: the correct one is \"Command\"."}
+  +why: Command: the request becomes an object (with execute and undo).
+
+[SW15-PF11a] written src=Practice final exam (Term 251), question 11 (a) ansFrom=sol
+Q: A smart-home remote control has several slots and one Undo button. Consider the following code:
+1 interface Command {
+2     void execute();
+3     void undo();
+4 }
+5 class Light {
+6     public void on()  { System.out.println("Light is ON"); }
+7     public void off() { System.out.println("Light is OFF"); }
+8 }
+9 class LightOnCommand implements Command {
+10     private Light light;
+11     public LightOnCommand(Light light) { this.light = light; }
+12     public void execute() { light.on(); }
+13     public void undo()    { light.off(); }
+14 }
+(a) Write the LightOffCommand class. [2 marks]
+  +model: class LightOffCommand implements Command {
+    private Light light;
+    public LightOffCommand(Light light) { this.light = light; }
+    public void execute() { light.off(); }
+    public void undo()    { light.on(); }    // undo = the opposite action
+}
+  +points: ["Same shape as LightOnCommand","execute calls light.off()","undo is the opposite: light.on()"]
+  +why: Practice final, Q11 (a).
+
+[SW15-PF11b] written src=Practice final exam (Term 251), question 11 (b) ansFrom=sol
+Q: Same Command and Light code as the previous question. (b) Write the RemoteControl class. It stores a command for each slot and remembers the last command executed. It needs setCommand(int slot, Command c), buttonPressed(int slot) and undoButtonPressed(). [3 marks]
+  +model: class RemoteControl {
+    private Command[] slots;
+    private Command lastCommand;
+    public RemoteControl(int numberOfSlots) {
+        slots = new Command[numberOfSlots];
+    }
+    public void setCommand(int slot, Command c) { slots[slot] = c; }
+    public void buttonPressed(int slot) {
+        if (slots[slot] != null) {
+            slots[slot].execute();
+            lastCommand = slots[slot];
+        }
+    }
+    public void undoButtonPressed() {
+        if (lastCommand != null)
+            lastCommand.undo();
+    }
+}
+  +points: ["Array of Command slots and a lastCommand field","setCommand stores a command in a slot","buttonPressed executes and remembers it","undoButtonPressed calls undo on the last command"]
+  +why: Practice final, Q11 (b).
+
+[SW15-PF11c] mcq src=Practice final exam (Term 251), question 11 (c) ansFrom=sol
+Q: In the smart-home design, RemoteControl is the ______ and Light is the ______.
+  0) Invoker, Receiver
+  1) Receiver, Invoker
+  2) Client, Receiver
+  3) Invoker, Concrete Command
+  +a: 0
+  +whyNot: {"1":"Not the best answer: the correct one is \"Invoker, Receiver\".","2":"Not the best answer: the correct one is \"Invoker, Receiver\".","3":"Not the best answer: the correct one is \"Invoker, Receiver\"."}
+  +why: RemoteControl = Invoker (stores and triggers commands), Light = Receiver (does the real work).
+
+[SW15-PQ1cd] tf src=Practice quiz (Term 251), question 1 (c) and (d) ansFrom=sol
+Q: Classify the following statements as True or False.
+  0) [Command Pattern] A macro command can execute a list of other commands with a single call to execute(). => true | A MacroCommand holds a list of commands and runs them all.
+  1) [Command Pattern] A concrete command holds a reference to its receiver and calls the receiver's methods inside execute(). => true | Yes: that is how the request reaches the receiver.
+  +why: Practice quiz, Q1.
+
+[SW15-PQ2b] mcq src=Practice quiz (Term 251), question 2 (b) ansFrom=sol
+Q: The Command pattern mainly decouples:
+  0) the invoker from the receiver
+  1) the subject from its observers
+  2) the client from a subsystem
+  3) a subclass from its parent
+  +a: 0
+  +whyNot: {"1":"Not the best answer: the correct one is \"the invoker from the receiver\".","2":"Not the best answer: the correct one is \"the invoker from the receiver\".","3":"Not the best answer: the correct one is \"the invoker from the receiver\"."}
+  +why: The invoker from the receiver. B is Observer, C is Facade.
+
+[SW15-PQ4a] written src=Practice quiz (Term 251), question 4 (a) ansFrom=sol
+Q: Consider the following code:
+1 class TV {
+2     public void on()  { System.out.println("TV is ON"); }
+3     public void off() { System.out.println("TV is OFF"); }
+4 }
+5 interface Command {
+6     void execute();
+7     void undo();
+8 }
+9 // =================================================================
+10 public class TVOnCommand implements Command {
+11     ____                                    // blank 1
+12     public TVOnCommand(TV tv) {
+13         ____                                // blank 2
+14     }
+15     public void execute() {
+16         ____                                // blank 3
+17     }
+18     public void undo() {
+19         ____                                // blank 4
+20     }
+21 }
+(a) Complete the missing parts. [2 marks]
+  +model: private TV tv;          // line 11
+this.tv = tv;           // line 13
+tv.on();                // line 16
+tv.off();               // line 19  (undo = the opposite action)
+  +points: ["A TV field","Constructor stores the receiver","execute calls tv.on()","undo calls tv.off()"]
+  +why: Practice quiz, Q4 (a).
+
+[SW15-PQ4b] mcq src=Practice quiz (Term 251), question 4 (b) ansFrom=sol
+Q: In the TV design (TVOnCommand holds a TV and calls tv.on()), the TV class plays the role of the:
+  0) Invoker
+  1) Receiver
+  2) Client
+  3) Command
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"Receiver\".","2":"Not the best answer: the correct one is \"Receiver\".","3":"Not the best answer: the correct one is \"Receiver\"."}
+  +why: Receiver. The TV does the real work when the command executes.
+
+[SW15-PQ4c] written src=Practice quiz (Term 251), question 4 (c) ansFrom=sol
+Q: Write a MacroCommand class that runs a group of commands with a single call to execute(), and undoes all of them in reverse order when undo() is called. [3 marks]
+  +model: public class MacroCommand implements Command {
+    private Command[] commands;
+    public MacroCommand(Command[] commands) {
+        this.commands = commands;
+    }
+    public void execute() {
+        for (int i = 0; i < commands.length; i++)
+            commands[i].execute();
+    }
+    public void undo() {
+        for (int i = commands.length - 1; i >= 0; i--)
+            commands[i].undo();
+    }
+}
+  +points: ["Store the commands [1]","execute all of them in order [1]","undo in reverse order [1]"]
+  +why: Practice quiz, Q4 (c).
+
+[SW15-N1] mcq src=Generated: written for this deck from Lecture 15, slides 11 and 26 ansFrom=undefined
+Q: In the command-based switch design, we add a TV with on() and off(). Which existing classes must be edited?
+  0) None of Switch, the devices or the old commands; we add TvOnCommand and TvOffCommand and wire them in main
+  1) Switch
+  2) The Command interface
+  3) Light and Fan
+  +a: 0
+  +whyNot: {"1":"Switch knows only Command and calls execute(); it never names a device.","2":"Command already has the one method every command needs.","3":"Devices are independent receivers; a new device does not touch them."}
+  +why: Open for extension, closed for modification: new commands are new classes.
+
+[SW15-N2] mcq src=Generated: written for this deck from Lecture 15, slides 16 and 26 ansFrom=undefined
+Q: In button.addActionListener(e -> label.setText("Hi")), which object is the invoker?
+  0) button
+  1) the lambda
+  2) label
+  3) ActionListener
+  +a: 0
+  +whyNot: {"1":"The lambda is the concrete command, without a name.","2":"label does the work: it is the receiver.","3":"ActionListener is the Command interface."}
+  +why: The JButton holds the listener and calls it on a click without knowing what it does.
+
+[SW15-N3] written src=Generated: written for this deck from Lecture 15, slide 21 ansFrom=undefined
+Q: A FanHighCommand saves prevSpeed = fan.getSpeed() in execute() and restores it in undo(). (a) Why must it save the speed before calling fan.setSpeed(Fan.HIGH)? (b) The fan starts OFF. The same FanHighCommand object is executed twice (with a FanLowCommand in between) and pushed twice onto the switch's history. What goes wrong on undo, and how is it fixed? [3 marks]
+  +model: (a) After setSpeed(HIGH) the old speed is gone, and undo must restore the speed from before execute() ran.
+(b) The second execute() overwrites prevSpeed (OFF becomes LOW), so both history entries share one saved value; undoing the older entry restores LOW instead of OFF. Fix: copy the command before putting it on the history (Prototype), or create a new command object for each request.
+  +points: ["Save before the change because the old value is lost afterwards","The second execute overwrites prevSpeed; both entries share it","Fix: copy the command before pushing it, or a fresh command per request"]
+  +why: Undo needs state saved before the change, and stored stateful commands need care.
+
+[SW15-N4] tf src=Generated: written for this deck from Lecture 15, slides 12, 17 and 19 ansFrom=undefined
+Q: Classify each statement as True or False.
+  0) [Command] The client creates a ConcreteCommand and sets its receiver. => true | That is the Client row of the participants: main does new LightOnCommand(lamp).
+  1) [Command] A receiver must implement the Command interface. => false | Any class can be a receiver; Light implements nothing special. The concrete command implements Command.
+  2) [Command] Undo in a MacroCommand runs the commands in the same order as execute(). => false | Undo runs them in reverse order, so the last thing done is undone first.
+  3) [Command] One liability of the Command pattern is a large number of small classes. => true | One class per action per device: 10 devices with on and off is 20 classes.
+  +why: Roles, receivers, macro undo order and the main liability.

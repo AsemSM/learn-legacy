@@ -1,0 +1,515 @@
+{
+ "kinds": {},
+ "terms": {
+  "sec confidentiality": {
+   "name": "confidentiality",
+   "def": "Information stays hidden from people who have no right to see it.",
+   "home": "ch13:goals"
+  },
+  "sec integrity": {
+   "name": "integrity",
+   "def": "Information is not changed by people who have no right to change it.",
+   "home": "ch13:goals"
+  },
+  "sec availability": {
+   "name": "availability",
+   "def": "Information and services are there for the people entitled to them.",
+   "home": "ch13:goals"
+  },
+  "sec snooping": {
+   "name": "snooping",
+   "def": "An attack: reading data that was meant for someone else.",
+   "home": "ch13:attacks"
+  },
+  "sec traffic analysis": {
+   "name": "traffic analysis",
+   "def": "An attack: learning from who writes to whom, when and how often, without reading the contents.",
+   "home": "ch13:attacks"
+  },
+  "sec modification": {
+   "name": "modification",
+   "def": "An attack: changing a message on its way.",
+   "home": "ch13:attacks"
+  },
+  "sec masquerading": {
+   "name": "masquerading",
+   "def": "An attack: pretending to be someone else. Also called spoofing.",
+   "home": "ch13:attacks"
+  },
+  "sec replaying": {
+   "name": "replaying",
+   "def": "An attack: sending a copy of a genuine message again later.",
+   "home": "ch13:attacks"
+  },
+  "sec repudiation": {
+   "name": "repudiation",
+   "def": "The sender denies having sent a message, or the receiver denies having received it.",
+   "home": "ch13:attacks"
+  },
+  "sec denial of service": {
+   "name": "denial of service",
+   "def": "An attack that slows or stops a service, for example by flooding it with requests.",
+   "home": "ch13:attacks"
+  },
+  "sec cryptography": {
+   "name": "cryptography",
+   "def": "Secret writing: transforming a message so that outsiders cannot read it.",
+   "home": "ch13:hide-or-cover"
+  },
+  "sec steganography": {
+   "name": "steganography",
+   "def": "Covered writing: hiding the message itself inside something innocent.",
+   "home": "ch13:hide-or-cover"
+  },
+  "sec plaintext": {
+   "name": "plaintext",
+   "def": "The readable message before encryption.",
+   "home": "ch13:symmetric-key"
+  },
+  "sec P": {
+   "name": "P, the plaintext",
+   "def": "The readable message, or its number, before encryption.",
+   "home": "ch13:symmetric-key"
+  },
+  "sec ciphertext": {
+   "name": "ciphertext",
+   "def": "The scrambled message after encryption.",
+   "home": "ch13:symmetric-key"
+  },
+  "sec C": {
+   "name": "C, the ciphertext",
+   "def": "The scrambled message, or its number, that travels on the wire.",
+   "home": "ch13:symmetric-key"
+  },
+  "sec cipher": {
+   "name": "cipher",
+   "def": "An encryption algorithm together with its decryption algorithm. It is public.",
+   "home": "ch13:symmetric-key"
+  },
+  "sec key": {
+   "name": "key",
+   "def": "The secret value that a cipher uses. Whoever has it can decrypt.",
+   "home": "ch13:symmetric-key"
+  },
+  "sec k": {
+   "name": "k, the key",
+   "def": "The shared secret value used to encrypt and decrypt.",
+   "home": "ch13:symmetric-key"
+  },
+  "sec substitution cipher": {
+   "name": "substitution cipher",
+   "def": "A cipher that replaces each letter by another.",
+   "home": "ch13:additive"
+  },
+  "sec monoalphabetic": {
+   "name": "monoalphabetic cipher",
+   "def": "A substitution cipher in which a letter always gets the same substitute.",
+   "home": "ch13:additive"
+  },
+  "sec brute-force attack": {
+   "name": "brute-force attack",
+   "def": "Trying every possible key until the result makes sense.",
+   "home": "ch13:break-additive"
+  },
+  "sec autokey cipher": {
+   "name": "autokey cipher",
+   "def": "A substitution cipher whose key stream is one agreed number followed by the plaintext's own values.",
+   "home": "ch13:autokey"
+  },
+  "sec polyalphabetic": {
+   "name": "polyalphabetic cipher",
+   "def": "A substitution cipher in which the same letter can get different substitutes.",
+   "home": "ch13:autokey"
+  },
+  "sec transposition cipher": {
+   "name": "transposition cipher",
+   "def": "A cipher that moves the letters to other places and changes none of them.",
+   "home": "ch13:transposition"
+  },
+  "sec XOR": {
+   "name": "XOR",
+   "def": "An operation on two bits: 0 if they are equal, 1 if they differ.",
+   "home": "ch13:one-time-pad"
+  },
+  "sec one-time pad": {
+   "name": "one-time pad",
+   "def": "A stream cipher that XORs each bit with a random key bit that is never used again.",
+   "home": "ch13:one-time-pad"
+  },
+  "sec stream cipher": {
+   "name": "stream cipher",
+   "def": "A cipher that encrypts one symbol, such as a letter or a bit, at a time.",
+   "home": "ch13:one-time-pad"
+  },
+  "sec block cipher": {
+   "name": "block cipher",
+   "def": "A cipher that encrypts a fixed number of bits together, with the same key for every block.",
+   "home": "ch13:block-cipher"
+  },
+  "sec block": {
+   "name": "block",
+   "def": "The fixed number of bits a block cipher takes at once.",
+   "home": "ch13:block-cipher"
+  },
+  "sec n block": {
+   "name": "n, the block size",
+   "def": "The number of bits in one block.",
+   "home": "ch13:block-cipher"
+  },
+  "sec P-box": {
+   "name": "P-box",
+   "def": "A permutation box: fixed wiring that moves bits to other places.",
+   "home": "ch13:components"
+  },
+  "sec S-box": {
+   "name": "S-box",
+   "def": "A substitution box: a small fixed table that replaces a few bits by other bits.",
+   "home": "ch13:components"
+  },
+  "sec round": {
+   "name": "round",
+   "def": "One pass through the same small set of steps inside a block cipher.",
+   "home": "ch13:des"
+  },
+  "sec DES": {
+   "name": "DES, Data Encryption Standard",
+   "def": "A symmetric block cipher: 64-bit blocks, a 56-bit key, 16 rounds.",
+   "home": "ch13:des"
+  },
+  "sec round key": {
+   "name": "round key",
+   "def": "The part of the key material that one round uses; 48 bits in DES.",
+   "home": "ch13:des"
+  },
+  "sec L half": {
+   "name": "L, the left half",
+   "def": "The left 32 bits of a DES block.",
+   "home": "ch13:des"
+  },
+  "sec R half": {
+   "name": "R, the right half",
+   "def": "The right 32 bits of a DES block.",
+   "home": "ch13:des"
+  },
+  "sec 3DES": {
+   "name": "3DES, triple DES",
+   "def": "DES used three times, the middle time in reverse.",
+   "home": "ch13:aes"
+  },
+  "sec AES": {
+   "name": "AES, Advanced Encryption Standard",
+   "def": "A symmetric block cipher: 128-bit blocks, keys of 128, 192 or 256 bits.",
+   "home": "ch13:aes"
+  },
+  "sec ECB": {
+   "name": "ECB, electronic codebook",
+   "def": "A mode that encrypts every block by itself, so equal blocks give equal results.",
+   "home": "ch13:ecb-cbc"
+  },
+  "sec CBC": {
+   "name": "CBC, cipher block chaining",
+   "def": "A mode that XORs each plaintext block with the previous ciphertext block before encrypting.",
+   "home": "ch13:ecb-cbc"
+  },
+  "sec IV": {
+   "name": "IV, initialization vector",
+   "def": "The agreed starting block that the first block is XORed with in CBC.",
+   "home": "ch13:ecb-cbc"
+  },
+  "sec n people": {
+   "name": "n, the number of people",
+   "def": "How many people want to talk to each other.",
+   "home": "ch13:key-count"
+  },
+  "sec asymmetric-key cryptography": {
+   "name": "asymmetric-key cryptography",
+   "def": "Encryption with a pair of keys: what one locks, only the other unlocks. Also called public-key cryptography.",
+   "home": "ch13:two-keys"
+  },
+  "sec RSA": {
+   "name": "RSA",
+   "def": "An asymmetric cipher that encrypts with a power and a remainder.",
+   "home": "ch13:rsa-keys"
+  },
+  "sec p prime": {
+   "name": "p",
+   "def": "The first of Bob's two secret prime numbers.",
+   "home": "ch13:rsa-keys"
+  },
+  "sec q prime": {
+   "name": "q",
+   "def": "The second of Bob's two secret prime numbers.",
+   "home": "ch13:rsa-keys"
+  },
+  "sec n": {
+   "name": "n, the RSA modulus",
+   "def": "The product of the two primes. It is in both the public and the private key.",
+   "home": "ch13:rsa-keys"
+  },
+  "sec phi": {
+   "name": "φ(n)",
+   "def": "(p - 1)(q - 1), the number Bob needs to compute d. It stays secret.",
+   "home": "ch13:rsa-keys"
+  },
+  "sec e": {
+   "name": "e, the public exponent",
+   "def": "A number with no common factor with φ(n). It is published.",
+   "home": "ch13:rsa-keys"
+  },
+  "sec d": {
+   "name": "d, the private exponent",
+   "def": "The number for which e times d leaves remainder 1 when divided by φ(n). Only the owner knows it.",
+   "home": "ch13:rsa-keys"
+  },
+  "sec t column": {
+   "name": "t",
+   "def": "The helper value in the extended Euclid table; next to remainder 1 it gives d.",
+   "home": "ch13:rsa-find-d"
+  },
+  "sec cryptographic hash function": {
+   "name": "cryptographic hash function",
+   "def": "A function that turns an input of any length into a short digest of fixed length.",
+   "home": "ch13:hash"
+  },
+  "sec digest": {
+   "name": "digest",
+   "def": "The short fixed-length output of a hash function, the fingerprint of a message.",
+   "home": "ch13:hash"
+  },
+  "sec h": {
+   "name": "h, the hash function",
+   "def": "The function that computes the digest.",
+   "home": "ch13:hash-properties"
+  },
+  "sec one-way": {
+   "name": "one-way, pre-image resistant",
+   "def": "From the digest nobody can find the input.",
+   "home": "ch13:hash-properties"
+  },
+  "sec weak collision resistance": {
+   "name": "weak collision resistance",
+   "def": "Given one message, nobody can find another with the same digest.",
+   "home": "ch13:hash-properties"
+  },
+  "sec strong collision resistance": {
+   "name": "strong collision resistance",
+   "def": "Nobody can find any two messages with the same digest.",
+   "home": "ch13:hash-properties"
+  },
+  "sec K": {
+   "name": "K, the shared key",
+   "def": "The secret that only Alice and Bob know.",
+   "home": "ch13:mac"
+  },
+  "sec MAC": {
+   "name": "MAC, message authentication code",
+   "def": "A digest computed from the message and a shared secret key. Not the MAC address of Ethernet.",
+   "home": "ch13:mac"
+  },
+  "sec non-repudiation": {
+   "name": "non-repudiation",
+   "def": "Proof that the sender cannot later deny, because only the sender could have made it.",
+   "home": "ch13:signature"
+  },
+  "sec digital signature": {
+   "name": "digital signature",
+   "def": "A value made from a message with the sender's private key and checked with the sender's public key.",
+   "home": "ch13:signature"
+  },
+  "sec D digest": {
+   "name": "D, the digest",
+   "def": "The hash value of the message, as a number.",
+   "home": "ch13:sign-digest"
+  },
+  "sec S": {
+   "name": "S, the signature",
+   "def": "The digest after the private-key operation.",
+   "home": "ch13:sign-digest"
+  },
+  "sec trusted center": {
+   "name": "trusted center",
+   "def": "A third party that both sides trust; it checks, records and signs messages.",
+   "home": "ch13:trusted-center"
+  },
+  "sec entity authentication": {
+   "name": "entity authentication",
+   "def": "Proving who is at the other end right now, for a whole session.",
+   "home": "ch13:who-is-there"
+  },
+  "sec claimant": {
+   "name": "claimant",
+   "def": "The party that must prove its identity.",
+   "home": "ch13:who-is-there"
+  },
+  "sec verifier": {
+   "name": "verifier",
+   "def": "The party that checks the claimant's identity.",
+   "home": "ch13:who-is-there"
+  },
+  "sec nonce": {
+   "name": "nonce",
+   "def": "A number used only once.",
+   "home": "ch13:challenge"
+  },
+  "sec R_B": {
+   "name": "R_B",
+   "def": "The nonce that Bob sends as his question.",
+   "home": "ch13:challenge"
+  },
+  "sec challenge-response": {
+   "name": "challenge-response",
+   "def": "The verifier sends something new; the claimant answers in a way only the holder of the secret can.",
+   "home": "ch13:challenge"
+  },
+  "sec KDC": {
+   "name": "KDC, key distribution center",
+   "def": "A trusted server that shares a key with every member and makes session keys on request.",
+   "home": "ch13:kdc"
+  },
+  "sec session key": {
+   "name": "session key",
+   "def": "A temporary key for one conversation or one message.",
+   "home": "ch13:kdc"
+  },
+  "sec K_A": {
+   "name": "K_A",
+   "def": "The key that Alice shares with the KDC.",
+   "home": "ch13:kdc-ticket"
+  },
+  "sec K_B": {
+   "name": "K_B",
+   "def": "The key that Bob shares with the KDC.",
+   "home": "ch13:kdc-ticket"
+  },
+  "sec ticket": {
+   "name": "ticket",
+   "def": "Two names and a session key, locked with Bob's key. Alice carries it and cannot open it.",
+   "home": "ch13:kdc-ticket"
+  },
+  "sec Diffie-Hellman": {
+   "name": "Diffie-Hellman",
+   "def": "A method by which two people compute the same secret key from numbers they exchange in public.",
+   "home": "ch13:diffie-hellman"
+  },
+  "sec CA": {
+   "name": "CA, certification authority",
+   "def": "An organisation that checks who owns a public key and signs a certificate saying so.",
+   "home": "ch13:certificate"
+  },
+  "sec IPSec": {
+   "name": "IPSec, IP Security",
+   "def": "A set of protocols that protects IP packets at the network layer.",
+   "home": "ch13:ipsec-modes"
+  },
+  "sec transport mode": {
+   "name": "transport mode",
+   "def": "IPSec protects only the payload that comes from the transport layer.",
+   "home": "ch13:ipsec-modes"
+  },
+  "sec tunnel mode": {
+   "name": "tunnel mode",
+   "def": "IPSec protects the whole IP packet and adds a new IP header.",
+   "home": "ch13:ipsec-modes"
+  },
+  "sec AH": {
+   "name": "AH, Authentication Header",
+   "def": "The IPSec protocol that gives source authentication and integrity. Protocol number 51.",
+   "home": "ch13:ah-esp"
+  },
+  "sec ESP": {
+   "name": "ESP, Encapsulating Security Payload",
+   "def": "The IPSec protocol that gives source authentication, integrity and confidentiality. Protocol number 50.",
+   "home": "ch13:ah-esp"
+  },
+  "sec VPN": {
+   "name": "VPN, virtual private network",
+   "def": "A private network that runs over the public Internet, protected by encryption.",
+   "home": "ch13:vpn"
+  },
+  "sec SSL": {
+   "name": "SSL, Secure Sockets Layer",
+   "def": "A protocol between the application and TCP that protects one connection.",
+   "home": "ch13:tls-place"
+  },
+  "sec TLS": {
+   "name": "TLS, Transport Layer Security",
+   "def": "The Internet standard version of SSL.",
+   "home": "ch13:tls-place"
+  },
+  "sec session": {
+   "name": "session",
+   "def": "In SSL, the agreement between client and server: algorithms, certificates, master secret.",
+   "home": "ch13:tls-place"
+  },
+  "sec connection": {
+   "name": "connection",
+   "def": "In SSL, the channel that carries data, with keys of its own.",
+   "home": "ch13:tls-place"
+  },
+  "sec Handshake Protocol": {
+   "name": "Handshake Protocol",
+   "def": "The part of SSL in which the two sides agree on algorithms, prove identities and exchange keys.",
+   "home": "ch13:tls-handshake"
+  },
+  "sec cipher suite": {
+   "name": "cipher suite",
+   "def": "The chosen set of three algorithms: key exchange, encryption, hash.",
+   "home": "ch13:tls-handshake"
+  },
+  "sec pre-master secret": {
+   "name": "pre-master secret",
+   "def": "The first value the client and the server share; all SSL keys grow from it.",
+   "home": "ch13:tls-secrets"
+  },
+  "sec Record Protocol": {
+   "name": "Record Protocol",
+   "def": "The part of SSL that cuts, compresses, authenticates and encrypts data and passes it to TCP.",
+   "home": "ch13:tls-record"
+  },
+  "sec PGP": {
+   "name": "PGP, Pretty Good Privacy",
+   "def": "A system that signs and encrypts single e-mails.",
+   "home": "ch13:email-pgp"
+  },
+  "sec key ring": {
+   "name": "key ring",
+   "def": "In PGP, a user's collection of keys.",
+   "home": "ch13:pgp-smime"
+  },
+  "sec web of trust": {
+   "name": "web of trust",
+   "def": "Trust in keys through people who sign each other's keys, with no central authority.",
+   "home": "ch13:pgp-smime"
+  },
+  "sec S/MIME": {
+   "name": "S/MIME",
+   "def": "A system that adds signed and encrypted content to MIME e-mail.",
+   "home": "ch13:pgp-smime"
+  },
+  "sec firewall": {
+   "name": "firewall",
+   "def": "A router or computer at the edge of a site that forwards some packets and drops others.",
+   "home": "ch13:packet-filter"
+  },
+  "sec packet-filter firewall": {
+   "name": "packet-filter firewall",
+   "def": "A firewall that decides by addresses, ports and protocol.",
+   "home": "ch13:packet-filter"
+  },
+  "sec proxy firewall": {
+   "name": "proxy firewall",
+   "def": "A firewall that reads the message at the application layer before it decides.",
+   "home": "ch13:proxy-firewall"
+  }
+ },
+ "symbols": [],
+ "synonyms": {
+  "encryption": "cipher symmetric asymmetric RSA AES DES",
+  "eavesdropping": "snooping",
+  "spoofing": "masquerading",
+  "fingerprint": "digest hash",
+  "HTTPS": "SSL TLS",
+  "tag": "MAC",
+  "public key": "asymmetric RSA certificate"
+ }
+}

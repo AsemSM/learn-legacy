@@ -1,0 +1,36 @@
+# Lost and Found: keys checked on Node v24.13.0, Express 5.3.0, Mongoose 9.13.6, jwt-simple 0.6.1 (mongodb-memory-server), React 18.3.1 in Chromium (playwright-core 1.66.0)
+
+- first screen: ["Black wallet (Library, reported by omar)Mark returnedDelete","Calculator (Gym, reported by sara)Mark returnedDelete","Water bottle (Cafeteria, reported by sara)Mark returnedDelete"]
+- PUT Calculator: route saw: [{"id":"6b232fecc1d5ac679fbe17ff","idType":"string","body":{"returned":true},"returnedType":"boolean","username":"sara"}]
+- PUT Calculator: network: ["GET /api/items 200","PUT /api/items/6b232fecc1d5ac679fbe17ff 204"]
+- PUT Calculator: screen: ["Black wallet (Library, reported by omar)Mark returnedDelete","Calculator (Gym, reported by sara) ReturnedDelete","Water bottle (Cafeteria, reported by sara)Mark returnedDelete"]
+- after refresh: ["Black wallet (Library, reported by omar)Mark returnedDelete","Water bottle (Cafeteria, reported by sara)Mark returnedDelete"]
+- database: ["Black wallet:omar:false","Calculator:sara:true","Water bottle:sara:false"]
+- PUT Black wallet (omar): network: ["GET /api/items 200","PUT /api/items/6b232fecc1d5ac679fbe17fe 401"], updateOne calls 0
+- PUT Black wallet (omar): screen row: "Black wallet (Library, reported by omar)Mark returnedDelete\n\nOnly the reporter can change this item"
+- PUT Black wallet raw: 401 {"error":"Not your item"}
+- database: ["Black wallet:omar:false","Calculator:sara:false","Water bottle:sara:false"]
+- DELETE Black wallet (omar): network: ["GET /api/items 200","DELETE /api/items/6b232fecc1d5ac679fbe17fe 404"]
+- DELETE Black wallet (omar): screen: ["Calculator (Gym, reported by sara)Mark returnedDelete","Water bottle (Cafeteria, reported by sara)Mark returnedDelete"]
+- DELETE Black wallet: after refresh: ["Black wallet (Library, reported by omar)Mark returnedDelete","Calculator (Gym, reported by sara)Mark returnedDelete","Water bottle (Cafeteria, reported by sara)Mark returnedDelete"]
+- Report empty name: network: ["GET /api/items 200","POST /api/items 400"]
+- Report empty name: form error: "Item validation failed: name: Path `name` is required.", place select Library
+- Report Umbrella: network (all /api requests after the click): ["POST /api/items 201"]
+- Report Umbrella: screen: ["Black wallet (Library, reported by omar)Mark returnedDelete","Calculator (Gym, reported by sara)Mark returnedDelete","Water bottle (Cafeteria, reported by sara)Mark returnedDelete","Umbrella (Gym, reported by sara)Mark returnedDelete"], name box "", select Gym, error shown 0
+- Report Umbrella: after refresh: ["Black wallet (Library, reported by omar)Mark returnedDelete","Calculator (Gym, reported by sara)Mark returnedDelete","Umbrella (Gym, reported by sara)Mark returnedDelete","Water bottle (Cafeteria, reported by sara)Mark returnedDelete"]
+- POST empty name raw: 400 {"errors":{"name":{"name":"ValidatorError","message":"Path `name` is required.","properties":{"message":"Path `name` is required.","type":"required","path":"name","value":"","length":0},"kind":"required","path":"name","value":""}},"_message":"Item validation failed","name":"ValidationError","message
+- POST with reporter "omar" in the body: 201 stored reporter sara
+- Without return, Black wallet: network: ["GET /api/items 200","PUT /api/items/6b232fecc1d5ac679fbe17fe 401"]
+- Without return, Black wallet: screen row: "Black wallet (Library, reported by omar)Mark returnedDelete\n\nOnly the reporter can change this item"
+- Without return: server errors: ["Error [ERR_HTTP_HEADERS_SENT]: Cannot set headers after they are sent to the client"]
+- Without return: database: ["Black wallet:omar:true","Calculator:sara:false","Water bottle:sara:false"]
+- Without return: after refresh: ["Calculator (Gym, reported by sara)Mark returnedDelete","Water bottle (Cafeteria, reported by sara)Mark returnedDelete"]
+- removeFromList A setItems(items.filter(...!==)): screen: ["Black wallet (Library, reported by omar)Mark returnedDelete","Calculator (Gym, reported by sara)Mark returnedDelete"]
+- removeFromList B splice then setItems(items): screen: ["Black wallet (Library, reported by omar)Mark returnedDelete","Calculator (Gym, reported by sara)Mark returnedDelete","Water bottle (Cafeteria, reported by sara)Mark returnedDelete"]
+- removeFromList C prev.filter(=== itemId): screen: ["Water bottle (Cafeteria, reported by sara)Mark returnedDelete"]
+- removeFromList D updater with braces, no return: screen: [], page error: Cannot read properties of undefined (reading 'map')
+- Q12 A try await, catch note: Delete Black wallet then Water bottle: ["Calculator (Gym, reported by sara)Mark returnedDelete"] ["GET /api/items 200","DELETE /api/items/6b232ffac1d5ac679fbe180e 404","DELETE /api/items/6b232ffac1d5ac679fbe1810 204"], page error: Failed to load resource: the server responded with a status of 404 (Not Found)
+- Q12 B if (deleteItem(...)) without await: Delete Black wallet then Water bottle: ["Calculator (Gym, reported by sara)Mark returnedDelete"] ["GET /api/items 200","DELETE /api/items/6b232ffcc1d5ac679fbe1811 404","DELETE /api/items/6b232ffcc1d5ac679fbe1813 204"], page error: Failed to load resource: the server responded with a status of 404 (Not Found)
+- Q12 C if (await deleteItem(...)) (key): Delete Black wallet then Water bottle: ["Black wallet (Library, reported by omar)Mark returnedDelete Only the reporter can delete this item","Calculator (Gym, reported by sara)Mark returnedDelete"] ["GET /api/items 200","DELETE /api/items/6b232ffdc1d5ac679fbe1814 404","DELETE /api/items/6b232ffdc1d5ac679fbe1816 204"], page error: Failed to load resource: the server responded with a status of 404 (Not Found)
+- Q12 D if (deleteItem(...).ok): Delete Black wallet then Water bottle: ["Black wallet (Library, reported by omar)Mark returnedDelete Only the reporter can delete this item","Calculator (Gym, reported by sara)Mark returnedDelete","Water bottle (Cafeteria, reported by sara)Mark returnedDelete Only the reporter can delete this item"] ["GET /api/items 200","DELETE /api/items/6b232fffc1d5ac679fbe1817 404","DELETE /api/items/6b232fffc1d5ac679fbe1819 204"], page error: Failed to load resource: the server responded with a status of 404 (Not Found)
+- page errors in the base runs: (see the lines above; none unless listed)

@@ -1,0 +1,24 @@
+/* avoid-ai-design-ignore: SD2 (dark ground #141518 is the app's approved dark mode; red is the professor's collision colour, a data role, not an accent) */
+/* Comparison page shell: mimics the lesson column so the figure is judged in place. */
+:root{--bg:#fff;--ink:#16191d;--muted:#5d6570;--line:#e3e6ea;color-scheme:light}
+:root[data-theme=dark]{--bg:#141518;--ink:#e6e8eb;--muted:#9aa3ae;--line:#2a2d33;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141518;--ink:#e6e8eb;--muted:#9aa3ae;--line:#2a2d33;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.6 "Literata",Georgia,serif}
+::selection{background:var(--fig-mark)}
+.page{max-width:1280px;margin:0 auto;padding:28px 20px 60px}
+.meta{font:400 14px/1.5 "Source Sans 3","Segoe UI",system-ui,sans-serif;color:var(--muted);max-width:70ch;margin:0 0 26px}
+.meta b{color:var(--ink)}
+.cmp{display:grid;grid-template-columns:1fr;gap:40px}
+@media (min-width:1100px){.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.side{min-width:0}
+.side h2{font:600 13px/1 "Source Sans 3","Segoe UI",system-ui,sans-serif;color:var(--muted);margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.now img{display:block;width:100%;height:auto;border:1px solid var(--line)}
+.slide{max-width:700px}
+.slide h1{font:700 clamp(28px,4vw,40px)/1.15 "Literata",Georgia,serif;margin:0 0 14px;letter-spacing:-.01em}
+.slide p{margin:0 0 12px;max-width:36em}
+.slide table{border-collapse:collapse;font:400 14px/1.4 "Source Sans 3","Segoe UI",system-ui,sans-serif;margin:18px auto 0;font-variant-numeric:tabular-nums}
+.slide th,.slide td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:center}
+.slide th:first-child,.slide td:first-child{text-align:left}
+.slide .tbl{overflow-x:auto;max-width:100%}
+.slide td.col,.slide th.col{background:var(--fig-mark)}

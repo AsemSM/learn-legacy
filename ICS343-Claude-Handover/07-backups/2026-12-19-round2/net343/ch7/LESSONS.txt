@@ -1,0 +1,3 @@
+- A figure with a row of choice buttons: put class "sm" on the group (and restyle it), or test_figures.py counts every button as its own control.
+- np-grid tables wider than 4 columns clip in a problem set at 1600 px. Split sizes and places into two parts, or turn the table (steps down, cases across, order "col").
+- Generate sets from the engines (ch7/_verify/gen_sets.js): keys, named slips and steps come from one run, and keys.js proves that no slip is accepted as right.

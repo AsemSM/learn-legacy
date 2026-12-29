@@ -1,0 +1,666 @@
+### B7-1-2-1 [tf]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Booking","cols":["PassengerNumber","PassengerName","FlightCode","FareClass","BoardingZoneNumber"],"pk":["PassengerNumber","FlightCode"],"rows":[["222","Elvira Yin","AZ312","First","1"],["222","Elvira Yin","BF999","Economy","3"],["222","Elvira Yin","GC848","Business","3"],["333","Deepak Chopra","GC848","First","1"],["444","Mary Hutcher","GC848","First","1"]],"deps":["PassengerNumber -> PassengerName","FareClass -> BoardingZoneNumber"]}}
+Refer to the Booking table.
+statement 0: B → A means each value of A relates to at most one value of B.
+
+### B7-1-2-2 [tf]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Booking","cols":["PassengerNumber","PassengerName","FlightCode","FareClass","BoardingZoneNumber"],"pk":["PassengerNumber","FlightCode"],"rows":[["222","Elvira Yin","AZ312","First","1"],["222","Elvira Yin","BF999","Economy","3"],["222","Elvira Yin","GC848","Business","3"],["333","Deepak Chopra","GC848","First","1"],["444","Mary Hutcher","GC848","First","1"]],"deps":["PassengerNumber -> PassengerName","FareClass -> BoardingZoneNumber"]}}
+Refer to the Booking table.
+statement 0: 'PassengerName depends on PassengerNumber' means each name is related to at most one number.
+
+### B7-1-2-3 [tf]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Booking","cols":["PassengerNumber","PassengerName","FlightCode","FareClass","BoardingZoneNumber"],"pk":["PassengerNumber","FlightCode"],"rows":[["222","Elvira Yin","AZ312","First","1"],["222","Elvira Yin","BF999","Economy","3"],["222","Elvira Yin","GC848","Business","3"],["333","Deepak Chopra","GC848","First","1"],["444","Mary Hutcher","GC848","First","1"]],"deps":["PassengerNumber -> PassengerName","FareClass -> BoardingZoneNumber"]}}
+Refer to the Booking table.
+statement 0: "Column A does not depend on column B" can, in some cases, be inferred from static data in columns A and B.
+
+### B7-1-2-4 [tf]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Booking","cols":["PassengerNumber","PassengerName","FlightCode","FareClass","BoardingZoneNumber"],"pk":["PassengerNumber","FlightCode"],"rows":[["222","Elvira Yin","AZ312","First","1"],["222","Elvira Yin","BF999","Economy","3"],["222","Elvira Yin","GC848","Business","3"],["333","Deepak Chopra","GC848","First","1"],["444","Mary Hutcher","GC848","First","1"]],"deps":["PassengerNumber -> PassengerName","FareClass -> BoardingZoneNumber"]}}
+Refer to the Booking table.
+statement 0: FareClass depends on BoardingZoneNumber.
+
+### B7-1-2-5 [tf]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Booking","cols":["PassengerNumber","PassengerName","FlightCode","FareClass","BoardingZoneNumber"],"pk":["PassengerNumber","FlightCode"],"rows":[["222","Elvira Yin","AZ312","First","1"],["222","Elvira Yin","BF999","Economy","3"],["222","Elvira Yin","GC848","Business","3"],["333","Deepak Chopra","GC848","First","1"],["444","Mary Hutcher","GC848","First","1"]],"deps":["PassengerNumber -> PassengerName","FareClass -> BoardingZoneNumber"]}}
+Refer to the Booking table.
+statement 0: FareClass depends on PassengerNumber.
+
+### B7-1-2-6 [tf]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Booking","cols":["PassengerNumber","PassengerName","FlightCode","FareClass","BoardingZoneNumber"],"pk":["PassengerNumber","FlightCode"],"rows":[["222","Elvira Yin","AZ312","First","1"],["222","Elvira Yin","BF999","Economy","3"],["222","Elvira Yin","GC848","Business","3"],["333","Deepak Chopra","GC848","First","1"],["444","Mary Hutcher","GC848","First","1"]],"deps":["PassengerNumber -> PassengerName","FareClass -> BoardingZoneNumber"]}}
+Refer to the Booking table.
+statement 0: FareClass depends on the primary key (PassengerNumber, FlightCode).
+
+### B7-1-3-1 [tf]
+Redundancy.
+statement 0: Redundancy is the repetition of an individual value.
+
+### B7-1-3-2 [tf]
+Redundancy.
+statement 0: Tables that allow redundancy might contain inconsistent data.
+
+### B7-1-3-3 [tf]
+Redundancy.
+statement 0: Dependence on a primary key can cause redundancy.
+
+### B7-1-4-1 [fill]
+Match each normal form to a description.
+part 0: Eliminates multivalued dependencies and associated redundancy. options 0=Boyce-Codd normal form; 1=Fifth normal form; 2=First normal form; 3=Fourth normal form
+part 1: Eliminates all redundancy arising from dependencies on non-unique columns. options 0=Boyce-Codd normal form; 1=Fifth normal form; 2=First normal form; 3=Fourth normal form
+part 2: Allows the most redundancy of any normal form. options 0=Boyce-Codd normal form; 1=Fifth normal form; 2=First normal form; 3=Fourth normal form
+part 3: Eliminates join dependencies and associated redundancy. options 0=Boyce-Codd normal form; 1=Fifth normal form; 2=First normal form; 3=Fourth normal form
+
+### B7-1-6-1 [tf]
+First normal form.
+statement 0: Since a string contains multiple characters, a string represents multiple values in a table cell.
+
+### B7-1-6-2 [tf]
+First normal form.
+statement 0: In a table that cannot have duplicate rows or null values, a primary key can always be specified.
+
+### B7-1-6-3 [tf]
+First normal form.
+statement 0: In a first normal form table, non-key columns depend only on the primary key.
+
+### B7-1-6-4 [tf]
+First normal form.
+statement 0: In relational theory, all tables are in first normal form.
+
+### B7-1-8-1 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"StudentRecord","cols":["StudentNumber","CourseNumber","ScoreNumber","EmailAddress","GradeLetter"],"pk":["StudentNumber","CourseNumber"],"rows":[["8034","Math 100","95","john@gmail.com","A"],["2111","Math 100","73","sammy@icloud.com","C"],["9930","Spanish 22A","89","abc@hotmail.com","B"],["8034","History 11","89","john@gmail.com","B"],["5091","Biology 200B","41","maria@sbc.net","F"]],"deps":[]}}
+The table below lists courses taken by students, along with student scores in the course, student email addresses, and letter grades. Each student has exactly one email address.
+Which pair of related values is repeated?
+0) (8034, john@gmail.com)
+1) (2111, Math 100)
+2) (Math 100)
+
+### B7-1-8-2 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"StudentRecord","cols":["StudentNumber","CourseNumber","ScoreNumber","EmailAddress","GradeLetter"],"pk":["StudentNumber","CourseNumber"],"rows":[["8034","Math 100","95","john@gmail.com","A"],["2111","Math 100","73","sammy@icloud.com","C"],["9930","Spanish 22A","89","abc@hotmail.com","B"],["8034","History 11","89","john@gmail.com","B"],["5091","Biology 200B","41","maria@sbc.net","F"]],"deps":[]}}
+The table below lists courses taken by students, along with student scores in the course, student email addresses, and letter grades. Each student has exactly one email address.
+Which non-key column does not depend on the whole primary key?
+0) EmailAddress
+1) StudentNumber
+2) ScoreNumber
+
+### B7-1-8-3 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"StudentRecord","cols":["StudentNumber","CourseNumber","ScoreNumber","EmailAddress","GradeLetter"],"pk":["StudentNumber","CourseNumber"],"rows":[["8034","Math 100","95","john@gmail.com","A"],["2111","Math 100","73","sammy@icloud.com","C"],["9930","Spanish 22A","89","abc@hotmail.com","B"],["8034","History 11","89","john@gmail.com","B"],["5091","Biology 200B","41","maria@sbc.net","F"]],"deps":[]}}
+The table below lists courses taken by students, along with student scores in the course, student email addresses, and letter grades. Each student has exactly one email address.
+Which column must be removed to achieve second normal form?
+0) ScoreNumber
+1) CourseNumber
+2) EmailAddress
+
+### B7-1-8-4 [mcq]
+A table with a simple primary key must be in _____.
+0) first but not second normal form
+1) second normal form or higher
+2) third normal form
+
+### B7-1-10-1 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"StudentRecord","cols":["StudentNumber","CourseNumber","ScoreNumber","GradeLetter"],"pk":["StudentNumber","CourseNumber"],"rows":[["8034","Math 100","95","A"],["2111","Math 100","88","B"],["9930","Spanish 22A","72","C"],["8034","History 11","88","B"],["5091","Biology 200B","41","F"]],"deps":[]}}
+Refer to the second normal form table, below. Scores of 90 and above receive an A grade, 80 to 89 a B, and so on.
+Which fact is repeated?
+0) (8034)
+1) (88, B)
+2) (9930, Spanish 22A)
+
+### B7-1-10-2 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"StudentRecord","cols":["StudentNumber","CourseNumber","ScoreNumber","GradeLetter"],"pk":["StudentNumber","CourseNumber"],"rows":[["8034","Math 100","95","A"],["2111","Math 100","88","B"],["9930","Spanish 22A","72","C"],["8034","History 11","88","B"],["5091","Biology 200B","41","F"]],"deps":[]}}
+Refer to the second normal form table, below. Scores of 90 and above receive an A grade, 80 to 89 a B, and so on.
+Which non-key column depends on another non-key column?
+0) GradeLetter
+1) ScoreNumber
+2) CourseNumber
+
+### B7-1-10-3 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"StudentRecord","cols":["StudentNumber","CourseNumber","ScoreNumber","GradeLetter"],"pk":["StudentNumber","CourseNumber"],"rows":[["8034","Math 100","95","A"],["2111","Math 100","88","B"],["9930","Spanish 22A","72","C"],["8034","History 11","88","B"],["5091","Biology 200B","41","F"]],"deps":[]}}
+Refer to the second normal form table, below. Scores of 90 and above receive an A grade, 80 to 89 a B, and so on.
+Which column must be removed to achieve third normal form?
+0) GradeLetter
+1) ScoreNumber
+2) CourseNumber
+
+### B7-2-2-1 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Booking","cols":["PassengerNumber","PassengerName","FlightCode","FareClass","BoardingZoneNumber"],"pk":["PassengerNumber","FlightCode"],"rows":[["222","Elvira Yin","AZ312","First","1"],["222","Elvira Yin","BF999","Economy","3"],["222","Elvira Yin","GC848","Business","3"],["333","Deepak Chopra","GC848","First","1"],["444","Mary Hutcher","GC848","First","1"]],"deps":["PassengerNumber -> PassengerName","FareClass -> BoardingZoneNumber"]}}
+Refer to the Booking table.
+What column does BoardingZoneNumber depend on?
+0) PassengerName
+1) FlightCode
+2) FareClass
+
+### B7-2-2-2 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Booking","cols":["PassengerNumber","PassengerName","FlightCode","FareClass","BoardingZoneNumber"],"pk":["PassengerNumber","FlightCode"],"rows":[["222","Elvira Yin","AZ312","First","1"],["222","Elvira Yin","BF999","Economy","3"],["222","Elvira Yin","GC848","Business","3"],["333","Deepak Chopra","GC848","First","1"],["444","Mary Hutcher","GC848","First","1"]],"deps":["PassengerNumber -> PassengerName","FareClass -> BoardingZoneNumber"]}}
+Refer to the Booking table.
+Is FareClass unique?
+0) Yes
+1) No
+2) Cannot determine from table data
+
+### B7-2-2-3 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Booking","cols":["PassengerNumber","PassengerName","FlightCode","FareClass","BoardingZoneNumber"],"pk":["PassengerNumber","FlightCode"],"rows":[["222","Elvira Yin","AZ312","First","1"],["222","Elvira Yin","BF999","Economy","3"],["222","Elvira Yin","GC848","Business","3"],["333","Deepak Chopra","GC848","First","1"],["444","Mary Hutcher","GC848","First","1"]],"deps":["PassengerNumber -> PassengerName","FareClass -> BoardingZoneNumber"]}}
+Refer to the Booking table.
+Does the dependency FareClass → BoardingZoneNumber create redundancy?
+0) Yes
+1) No
+2) Cannot determine from table data
+
+### B7-2-2-4 [mcq]
+A table with a dependency on a non-unique column _____ contains redundant data.
+0) always
+1) often
+2) never
+
+### B7-2-3-1 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Course","cols":["CourseCode","DepartmentCode","CourseName","DepartmentChair"],"pk":["CourseCode"],"rows":[["8451","MATH","Discrete Mathematics","Azim Rafiq"],["8452","CS","Discrete Mathematics","Je Soomin"],["2391","SPAN","Introduction to Spanish","Susan Williams"],["5505","BIO","Genetics and Evolution","Susan Williams"],["8449","MATH","Calculus I","Azim Rafiq"],["8036","MATH","Differential Equations","Azim Rafiq"]],"deps":[]}}
+Refer to the following table.
+Each department has one chair, but the same person occasionally chairs several departments. Course names can be repeated in different departments, but never within the same department.
+Which fact is repeated?
+0) Discrete Mathematics
+1) (MATH, Differential Equations)
+2) (MATH, Azim Rafiq)
+
+### B7-2-3-2 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Course","cols":["CourseCode","DepartmentCode","CourseName","DepartmentChair"],"pk":["CourseCode"],"rows":[["8451","MATH","Discrete Mathematics","Azim Rafiq"],["8452","CS","Discrete Mathematics","Je Soomin"],["2391","SPAN","Introduction to Spanish","Susan Williams"],["5505","BIO","Genetics and Evolution","Susan Williams"],["8449","MATH","Calculus I","Azim Rafiq"],["8036","MATH","Differential Equations","Azim Rafiq"]],"deps":[]}}
+Refer to the following table.
+Each department has one chair, but the same person occasionally chairs several departments. Course names can be repeated in different departments, but never within the same department.
+What are the candidate keys?
+0) CourseCode only
+1) CourseCode and (DepartmentCode, CourseName)
+2) CourseCode, (DepartmentCode, CourseName), and (CourseName, DepartmentChair)
+
+### B7-2-3-3 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Course","cols":["CourseCode","DepartmentCode","CourseName","DepartmentChair"],"pk":["CourseCode"],"rows":[["8451","MATH","Discrete Mathematics","Azim Rafiq"],["8452","CS","Discrete Mathematics","Je Soomin"],["2391","SPAN","Introduction to Spanish","Susan Williams"],["5505","BIO","Genetics and Evolution","Susan Williams"],["8449","MATH","Calculus I","Azim Rafiq"],["8036","MATH","Differential Equations","Azim Rafiq"]],"deps":[]}}
+Refer to the following table.
+Each department has one chair, but the same person occasionally chairs several departments. Course names can be repeated in different departments, but never within the same department.
+What are the non-key columns?
+0) None
+1) DepartmentChair only
+2) CourseName and DepartmentChair
+
+### B7-2-3-4 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Course","cols":["CourseCode","DepartmentCode","CourseName","DepartmentChair"],"pk":["CourseCode"],"rows":[["8451","MATH","Discrete Mathematics","Azim Rafiq"],["8452","CS","Discrete Mathematics","Je Soomin"],["2391","SPAN","Introduction to Spanish","Susan Williams"],["5505","BIO","Genetics and Evolution","Susan Williams"],["8449","MATH","Calculus I","Azim Rafiq"],["8036","MATH","Differential Equations","Azim Rafiq"]],"deps":[]}}
+Refer to the following table.
+Each department has one chair, but the same person occasionally chairs several departments. Course names can be repeated in different departments, but never within the same department.
+What dependency violates the definition of third normal form?
+0) DepartmentChair depends on DepartmentCode
+1) DepartmentChair depends on CourseName
+2) CourseName depends on CourseCode
+
+### B7-2-3-5 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Course","cols":["CourseCode","DepartmentCode","CourseName","DepartmentChair"],"pk":["CourseCode"],"rows":[["8451","MATH","Discrete Mathematics","Azim Rafiq"],["8452","CS","Discrete Mathematics","Je Soomin"],["2391","SPAN","Introduction to Spanish","Susan Williams"],["5505","BIO","Genetics and Evolution","Susan Williams"],["8449","MATH","Calculus I","Azim Rafiq"],["8036","MATH","Differential Equations","Azim Rafiq"]],"deps":[]}}
+Refer to the following table.
+Each department has one chair, but the same person occasionally chairs several departments. Course names can be repeated in different departments, but never within the same department.
+Which column should be removed to achieve third normal form?
+0) DepartmentChair
+1) CourseCode
+2) DepartmentCode
+
+### B7-2-5-1 [tf]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Employee","cols":["EmployeeID","DriversLicenseNumber","DriversLicenseState","Name","PostalCode"],"pk":["EmployeeID"],"rows":[["489","AB7325","IL","Lisa Ellison","60415-1922"],["517","N3259211","CA","Sam Snead","94015-1648"],["600","B16629045","CA","Malia Efrenza","94015-1648"],["777","8242103","TX","Nadia Shah","78758-4414"],["929","8242103","NY","Maria Rodriguez","10028-4316"],["933","AX493200","NY","Jiho Chen","10028-4316"]],"deps":[]}}
+Refer to the following table.
+Each postal code, in United States zip+4 format, is located in one state only.
+statement 0: EmployeeID is the only candidate key.
+
+### B7-2-5-2 [tf]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Employee","cols":["EmployeeID","DriversLicenseNumber","DriversLicenseState","Name","PostalCode"],"pk":["EmployeeID"],"rows":[["489","AB7325","IL","Lisa Ellison","60415-1922"],["517","N3259211","CA","Sam Snead","94015-1648"],["600","B16629045","CA","Malia Efrenza","94015-1648"],["777","8242103","TX","Nadia Shah","78758-4414"],["929","8242103","NY","Maria Rodriguez","10028-4316"],["933","AX493200","NY","Jiho Chen","10028-4316"]],"deps":[]}}
+Refer to the following table.
+Each postal code, in United States zip+4 format, is located in one state only.
+statement 0: Name is the only non-key column.
+
+### B7-2-5-3 [tf]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Employee","cols":["EmployeeID","DriversLicenseNumber","DriversLicenseState","Name","PostalCode"],"pk":["EmployeeID"],"rows":[["489","AB7325","IL","Lisa Ellison","60415-1922"],["517","N3259211","CA","Sam Snead","94015-1648"],["600","B16629045","CA","Malia Efrenza","94015-1648"],["777","8242103","TX","Nadia Shah","78758-4414"],["929","8242103","NY","Maria Rodriguez","10028-4316"],["933","AX493200","NY","Jiho Chen","10028-4316"]],"deps":[]}}
+Refer to the following table.
+Each postal code, in United States zip+4 format, is located in one state only.
+statement 0: All non-key columns depend only on unique columns.
+
+### B7-2-5-4 [tf]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Employee","cols":["EmployeeID","DriversLicenseNumber","DriversLicenseState","Name","PostalCode"],"pk":["EmployeeID"],"rows":[["489","AB7325","IL","Lisa Ellison","60415-1922"],["517","N3259211","CA","Sam Snead","94015-1648"],["600","B16629045","CA","Malia Efrenza","94015-1648"],["777","8242103","TX","Nadia Shah","78758-4414"],["929","8242103","NY","Maria Rodriguez","10028-4316"],["933","AX493200","NY","Jiho Chen","10028-4316"]],"deps":[]}}
+Refer to the following table.
+Each postal code, in United States zip+4 format, is located in one state only.
+statement 0: Employee is in third normal form.
+
+### B7-2-5-5 [tf]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Employee","cols":["EmployeeID","DriversLicenseNumber","DriversLicenseState","Name","PostalCode"],"pk":["EmployeeID"],"rows":[["489","AB7325","IL","Lisa Ellison","60415-1922"],["517","N3259211","CA","Sam Snead","94015-1648"],["600","B16629045","CA","Malia Efrenza","94015-1648"],["777","8242103","TX","Nadia Shah","78758-4414"],["929","8242103","NY","Maria Rodriguez","10028-4316"],["933","AX493200","NY","Jiho Chen","10028-4316"]],"deps":[]}}
+Refer to the following table.
+Each postal code, in United States zip+4 format, is located in one state only.
+statement 0: All columns depend only on unique columns.
+
+### B7-2-5-6 [tf]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Employee","cols":["EmployeeID","DriversLicenseNumber","DriversLicenseState","Name","PostalCode"],"pk":["EmployeeID"],"rows":[["489","AB7325","IL","Lisa Ellison","60415-1922"],["517","N3259211","CA","Sam Snead","94015-1648"],["600","B16629045","CA","Malia Efrenza","94015-1648"],["777","8242103","TX","Nadia Shah","78758-4414"],["929","8242103","NY","Maria Rodriguez","10028-4316"],["933","AX493200","NY","Jiho Chen","10028-4316"]],"deps":[]}}
+Refer to the following table.
+Each postal code, in United States zip+4 format, is located in one state only.
+statement 0: Employee is in Boyce-Codd normal form.
+
+### B7-2-5-7 [tf]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Employee","cols":["EmployeeID","DriversLicenseNumber","DriversLicenseState","Name","PostalCode"],"pk":["EmployeeID"],"rows":[["489","AB7325","IL","Lisa Ellison","60415-1922"],["517","N3259211","CA","Sam Snead","94015-1648"],["600","B16629045","CA","Malia Efrenza","94015-1648"],["777","8242103","TX","Nadia Shah","78758-4414"],["929","8242103","NY","Maria Rodriguez","10028-4316"],["933","AX493200","NY","Jiho Chen","10028-4316"]],"deps":[]}}
+Refer to the following table.
+Each postal code, in United States zip+4 format, is located in one state only.
+statement 0: Removing DriversLicenseState eliminates all redundancy from Employee.
+
+### B7-2-C1 [multi]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Country","cols":["TLD","CountryName","ContinentCode","ContinentName"],"pk":["TLD"],"rows":[[".lt","Lithuania","EU","Europe"],[".bz","Belize","NA","NAmerica"],[".gn","Guinea","AF","Africa"],[".mw","Malawi","AF","Africa"],[".na","Namibia","AF","Africa"]],"deps":[]}}
+What columns depend on TLD?
+What columns depend on ContinentName?
+Tick every box that is true for its question.
+0) On TLD: CountryName
+1) On TLD: ContinentCode
+2) On TLD: ContinentName
+3) On ContinentName: TLD
+4) On ContinentName: CountryName
+5) On ContinentName: ContinentCode
+
+### B7-3-2-1 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Shipment","cols":["TrackingID","OrderCode","ProductNumber","ProductName","ShipperCode","ShipperName"],"pk":["TrackingID"],"rows":[["201","A37","8024","Slip Sandal","FX","Federal Express"],["202","A37","9119","Zephyr T-Shirt","UPS","United Parcel Service"],["203","C28","9119","Zephyr T-Shirt","FX","Federal Express"],["204","R43","3558","Cool Hat","FX","Federal Express"]],"deps":[]}}
+Refer to the Shipment table.
+Which simple or composite column(s) are unique and minimal?
+0) TrackingID only
+1) TrackingID and (OrderCode, ProductNumber)
+2) TrackingID and (OrderCode, ProductNumber, ShipperCode)
+
+### B7-3-2-2 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Shipment","cols":["TrackingID","OrderCode","ProductNumber","ProductName","ShipperCode","ShipperName"],"pk":["TrackingID"],"rows":[["201","A37","8024","Slip Sandal","FX","Federal Express"],["202","A37","9119","Zephyr T-Shirt","UPS","United Parcel Service"],["203","C28","9119","Zephyr T-Shirt","FX","Federal Express"],["204","R43","3558","Cool Hat","FX","Federal Express"]],"deps":[]}}
+Refer to the Shipment table.
+Which column depends on part of the composite unique column (OrderCode, ProductNumber)?
+0) ProductName
+1) ShipperCode
+2) ShipperName
+
+### B7-3-2-3 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Shipment","cols":["TrackingID","OrderCode","ProductNumber","ProductName","ShipperCode","ShipperName"],"pk":["TrackingID"],"rows":[["201","A37","8024","Slip Sandal","FX","Federal Express"],["202","A37","9119","Zephyr T-Shirt","UPS","United Parcel Service"],["203","C28","9119","Zephyr T-Shirt","FX","Federal Express"],["204","R43","3558","Cool Hat","FX","Federal Express"]],"deps":[]}}
+Refer to the Shipment table.
+Which column depends on a column that is external to unique columns?
+0) ProductName
+1) TrackingID
+2) ShipperName
+
+### B7-3-2-4 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Shipment","cols":["TrackingID","OrderCode","ProductNumber","ProductName","ShipperCode","ShipperName"],"pk":["TrackingID"],"rows":[["201","A37","8024","Slip Sandal","FX","Federal Express"],["202","A37","9119","Zephyr T-Shirt","UPS","United Parcel Service"],["203","C28","9119","Zephyr T-Shirt","FX","Federal Express"],["204","R43","3558","Cool Hat","FX","Federal Express"]],"deps":[]}}
+Refer to the Shipment table.
+When Shipment is normalized, which columns remain?
+0) TrackingID, OrderCode, ProductNumber, ShipperCode
+1) TrackingID, OrderCode, ProductNumber
+2) OrderCode, ProductNumber, ShipperCode
+
+### B7-3-2-5 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Shipment","cols":["TrackingID","OrderCode","ProductNumber","ProductName","ShipperCode","ShipperName"],"pk":["TrackingID"],"rows":[["201","A37","8024","Slip Sandal","FX","Federal Express"],["202","A37","9119","Zephyr T-Shirt","UPS","United Parcel Service"],["203","C28","9119","Zephyr T-Shirt","FX","Federal Express"],["204","R43","3558","Cool Hat","FX","Federal Express"]],"deps":[]}}
+Refer to the Shipment table.
+How many tables are in the normalized design?
+0) 2
+1) 3
+2) 4
+
+### B7-3-3-1 [tf]
+Denormalization.
+statement 0: Denormalization never results in second-normal-form tables.
+
+### B7-3-3-2 [tf]
+Denormalization.
+statement 0: Denormalization improves performance of all SELECT queries.
+
+### B7-3-3-3 [tf]
+Denormalization.
+statement 0: Occasionally, tables are denormalized in a frequently updated database.
+
+### B7-3-4-1 [fill]
+Match the activity with the resulting normal form.
+part 0: Consider denormalizing tables in reporting databases. options 0=First or second normal form; 1=Boyce-Codd normal form; 2=Second normal form
+part 1: Eliminate dependencies on columns contained within a composite unique column. options 0=First or second normal form; 1=Boyce-Codd normal form; 2=Second normal form
+part 2: Eliminate dependencies on non-unique columns. options 0=First or second normal form; 1=Boyce-Codd normal form; 2=Second normal form
+
+### B7-4-1-1 [fill]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"StudentCourse","cols":["StudentID","CourseDepartment","CourseNumber","Term","Credit","Grade","ProfessorID","ProfessorName"],"pk":["StudentID","CourseDepartment","CourseNumber","Term"],"rows":[["2855","MATH","101","Fall 2023","4","C","186","Parker"],["2855","BIOLOGY","98","Fall 2024","2","A","299","Mandela"],["3091","MATH","101","Fall 2023","4","A","331","Banner"],["3091","BIOLOGY","98","Fall 2024","2","C","299","Mandela"],["3091","ART","232","Spring 2024","3","B","186","Parker"],["4480","ART","232","Spring 2024","3","A","186","Parker"],["4480","ART","232","Summer 2022","3","D","331","Banner"]],"deps":[]}}
+The table records grades and credits. The university has these rules:
+Courses are identified by (CourseDepartment, CourseNumber).
+Each course has a fixed number of credits.
+A student can take the same course in different terms.
+Each professor teaches at most one course per term.
+Each course may be taught by many professors in the same term.
+Which columns leave StudentCourse in each step, and what is its new primary key at the end?
+part 0: Step 1, to second normal form options 0=Credit; 1=Grade; 2=ProfessorName; 3=CourseDepartment and CourseNumber
+part 1: Step 2, to third normal form options 0=Grade; 1=ProfessorID; 2=ProfessorName; 3=Term
+part 2: Step 3, to Boyce-Codd normal form options 0=ProfessorID and Term; 1=CourseDepartment and CourseNumber; 2=Term only; 3=StudentID
+part 3: New primary key of StudentCourse options 0=(StudentID, Term); 1=(ProfessorID, Term); 2=(StudentID, ProfessorID); 3=(StudentID, Term, ProfessorID)
+
+### B7-4-1-2 [written]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"StudentCourse","cols":["StudentID","CourseDepartment","CourseNumber","Term","Credit","Grade","ProfessorID","ProfessorName"],"pk":["StudentID","CourseDepartment","CourseNumber","Term"],"rows":[["2855","MATH","101","Fall 2023","4","C","186","Parker"],["2855","BIOLOGY","98","Fall 2024","2","A","299","Mandela"],["3091","MATH","101","Fall 2023","4","A","331","Banner"],["3091","BIOLOGY","98","Fall 2024","2","C","299","Mandela"],["3091","ART","232","Spring 2024","3","B","186","Parker"],["4480","ART","232","Spring 2024","3","A","186","Parker"],["4480","ART","232","Summer 2022","3","D","331","Banner"]],"deps":[]}}
+Write the CREATE TABLE statements for the four Boyce-Codd tables Course, Professor, ProfessorCourse and StudentCourse, with primary keys and foreign keys. The lab gives the data types in a file that is not printed, so use INT for the IDs, the course number and the credit, VARCHAR(20) for names, department and term, and CHAR(1) for the grade.
+
+
+### X7-1 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Parcel","cols":["ParcelID","CityName","CourierID","CourierPhone"],"pk":["ParcelID"],"rows":[["1","Jeddah","C4","0551"],["2","Riyadh","C4","0551"],["3","Jeddah","C7","0662"],["4","Dammam","C9","0773"]],"deps":[]}}
+Each parcel goes to one city. Each courier has one phone number, but two couriers may share a phone. An employee changes the cells of one row. After which change does the table give two answers to the same question?
+0) Row 3: the city becomes Riyadh
+1) Row 4: the phone becomes 0551
+2) Row 2: the phone becomes 0559
+3) Row 1: the courier becomes C7 and the phone 0662
+
+### X7-2 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Lesson","cols":["LessonID","TeacherID","TeacherName","RoomCode","FloorNumber"],"pk":["LessonID"],"rows":[["1","T1","Huda","R1","2"],["2","T1","Huda","R2","2"],["3","T2","Huda","R1","2"],["4","T2","Huda","R3","1"],["5","T1","Huda","R1","2"]],"deps":[]}}
+Each teacher has one name, each room is on one floor, and two teachers may have the same name. Which facts are written more than once?
+0) (T1, Huda) and (R1, 2)
+1) (T1, Huda), (T2, Huda) and (R1, 2)
+2) (T1, Huda), (T2, Huda), (R1, 2) and (Huda, 2)
+3) (Huda) and (2)
+
+### X7-3 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Duty","cols":["WardCode","NurseID","ShiftName"],"pk":["WardCode","NurseID"],"rows":[["W1","N5","Night"],["W2","N5","Night"],["W2","N8","Day"]],"deps":[]}}
+These are three rows of a hospital plan, and no rule is given. Which conclusion follows from the rows?
+0) WardCode does not depend on NurseID.
+1) ShiftName depends on NurseID.
+2) NurseID depends on WardCode.
+3) NurseID does not depend on ShiftName.
+
+### X7-4 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Apartment","cols":["ApartmentCode","OwnerID","OwnerPhone"],"pk":["ApartmentCode"],"rows":[["A1","61","0551"],["A2","61","0551"],["A3","75","0880"]],"deps":[]}}
+Each apartment has one owner, and an owner may have several apartments. Each owner has one phone number, but the members of a family may share one phone. Which arrow is certain?
+0) OwnerPhone → OwnerID
+1) OwnerID → ApartmentCode
+2) OwnerPhone → ApartmentCode
+3) ApartmentCode → OwnerPhone
+
+### X7-5 [mcq]
+A bus company says: "On any date, a bus has one driver. A bus may have another driver the next day, and a driver may drive two buses on the same day." Which arrow does this give?
+0) BusNumber → DriverID
+1) (BusNumber, TripDate) → DriverID
+2) (DriverID, TripDate) → BusNumber
+3) (BusNumber, DriverID) → TripDate
+
+### X7-6 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Tour","cols":["GuideID","DayName","CityName"],"pk":["GuideID","DayName"],"rows":[["G1","Mon","Jeddah"],["G1","Tue","Taif"],["G2","Mon","Jeddah"]],"deps":[]}}
+The rule is that a guide works in one city per day. Somebody looks at the rows and claims that the day alone decides the city. Which new row obeys the rule and shows that the claim is wrong?
+0) (G1, Mon, Taif)
+1) (G2, Tue, Taif)
+2) (G3, Mon, Taif)
+3) (G3, Wed, Taif)
+
+### X7-7 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Result","cols":["StudentID","CourseCode","GradeLetter","CourseTitle"],"pk":["StudentID","CourseCode"],"rows":[["11","C1","B","Algebra"],["11","C2","A","Statistics"],["12","C1","A","Algebra"],["12","C5","A","Algebra"]],"deps":[]}}
+A student gets one grade in each course. Each course has one title, and two courses may have the same title. Which statement is right?
+0) CourseTitle does not depend on the primary key, because CourseCode is enough.
+1) GradeLetter depends on CourseCode, because CourseCode is in the key.
+2) CourseCode depends on CourseTitle, because each course has one title.
+3) CourseTitle depends on the primary key, although half of it is enough.
+
+### X7-8 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Visit","cols":["VisitID","PatientID","PatientCity"],"pk":["VisitID"],"rows":[["1","P8","Riyadh"],["2","P3","Jeddah"],["3","P5","Riyadh"]],"deps":[]}}
+Each patient lives in one city. So far, every patient has come once. What is true about this table?
+0) A fact will be repeated as soon as a patient comes again.
+1) No fact can be repeated, because every patient is there once.
+2) PatientID is unique, so PatientCity depends on a unique column.
+3) A fact is repeated already, because Riyadh is there twice.
+
+### X7-9 [mcq]
+For a table with the columns A, B, C and D you know two arrows: A → B and (B, C) → D. Which arrow follows from them?
+0) A → D
+1) C → D
+2) (A, C) → D
+3) D → (B, C)
+
+### X7-10 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"ExamSeat","cols":["ExamID","HallCode","SeatNumber","StudentID"],"pk":["ExamID","HallCode","SeatNumber"],"rows":[["E1","H1","1","501"],["E1","H2","1","502"],["E1","H1","2","503"],["E2","H1","1","501"]],"deps":[]}}
+In each exam, a student has one seat, and a seat of a hall is given to one student. Every hall numbers its seats from 1, and a student sits several exams. What are all the candidate keys?
+0) (ExamID, HallCode, SeatNumber) only
+1) (ExamID, HallCode, SeatNumber) and (ExamID, StudentID)
+2) (ExamID, SeatNumber) and (ExamID, StudentID)
+3) (ExamID, HallCode, SeatNumber) and StudentID
+
+### X7-11 [mcq]
+A table has the columns A, B, C, D and E and only these arrows: A → B, (B, C) → D and D → E. What is the only candidate key?
+0) (B, C)
+1) (A, B, C)
+2) A
+3) (A, C)
+
+### X7-12 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Flat","cols":["FlatID","HouseCode","DoorNumber","RentAmount"],"pk":["FlatID"],"rows":[["1","H1","1","900"],["2","H1","2","900"],["3","H2","1","900"],["4","H2","2","1200"]],"deps":[]}}
+FlatID is unique. Inside one house, no door number is used twice. Many flats have the same rent. Which set of columns is unique but not a candidate key?
+0) (FlatID, RentAmount)
+1) (HouseCode, DoorNumber)
+2) (HouseCode, RentAmount)
+3) (DoorNumber, RentAmount)
+
+### X7-13 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Lecture","cols":["LectureID","RoomCode","SlotCode","LecturerID","RoomFloor"],"pk":["LectureID"],"rows":[["1","R1","S1","81","2"],["2","R2","S1","82","2"],["3","R1","S2","82","2"],["4","R3","S2","81","1"]],"deps":[]}}
+LectureID is unique. A room holds one lecture per slot, a lecturer gives one lecture per slot, and each room is on one floor. What are the non-key columns?
+0) RoomCode, SlotCode, LecturerID and RoomFloor
+1) LecturerID and RoomFloor
+2) RoomFloor
+3) None
+
+### X7-14 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Parcel","cols":["ParcelID","CourierID","RouteCode","DropNumber"],"pk":["ParcelID"],"rows":[["1","C4","North","1"],["2","C4","North","2"],["3","C6","North","3"],["4","C7","South","1"]],"deps":[]}}
+ParcelID is unique. Within a route, a drop number is used for one parcel. Each courier works on one route, and several couriers may work on the same route. What are the non-key columns?
+0) CourierID
+1) CourierID and RouteCode
+2) CourierID, RouteCode and DropNumber
+3) There are none
+
+### X7-15 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Rental","cols":["CarPlate","RentDate","CustomerID"],"pk":["CarPlate","RentDate"],"rows":[["K12","3 May","70"],["K12","4 May","71"],["M55","3 May","71"]],"deps":[]}}
+A car is rented to one customer per day, so (CarPlate, RentDate) is the primary key. Then the company adds a rule: a customer rents at most one car per day. What happens to the list of non-key columns?
+0) It stays as it was, because the primary key is the same.
+1) CustomerID leaves it, so the list is now empty.
+2) CarPlate joins it, because a new key replaces the old one.
+3) RentDate leaves it, because it is now in two keys.
+
+### X7-16 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"PrintJob","cols":["PrinterCode","JobDate","UserID","PageCount"],"pk":[],"rows":[["P1","3 May","U2","10"],["P1","3 May","U5","4"],["P2","3 May","U2","10"],["P1","4 May","U2","7"]],"deps":[]}}
+No rules are given for this table. Which of these sets can still be a candidate key, as far as the rows show?
+0) (PrinterCode, JobDate)
+1) (JobDate, UserID)
+2) (PrinterCode, JobDate, UserID)
+3) (PrinterCode, UserID)
+
+### X7-17 [mcq]
+A table has the columns A, B, C, D and E and only these arrows: A → B, B → C, (C, D) → E and E → A. What are all the candidate keys?
+0) (A, D), (B, D), (C, D) and (D, E)
+1) (A, D), (B, D) and (C, D)
+2) (A, D) and (C, D)
+3) (A, B, C, D)
+
+### X7-18 [mcq]
+A table has two candidate keys, OfferID and (ShopCode, ProductCode). The designer changes the primary key from the first to the second. No rule about the data changes. What can be different afterwards?
+0) Which columns are non-key columns
+1) Which sets of columns are candidate keys
+2) Whether the table is in second normal form
+3) Whether the table is in third normal form
+
+### X7-19 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Membership","cols":["StudentID","ClubCode","StudentName","RoleName","RoleFee"],"pk":["StudentID","ClubCode"],"rows":[["5","CH","Lina","Leader","0"],["5","FB","Lina","Member","50"],["6","CH","Omar","Member","50"],["6","FB","Omar","Leader","0"]],"deps":["StudentID -> StudentName","RoleName -> RoleFee"]}}
+The only key is (StudentID, ClubCode). The only other arrows are StudentID → StudentName and RoleName → RoleFee. A designer moves RoleFee to a new table with RoleName as its key, and does nothing else. What is the highest normal form of the remaining table Membership?
+0) First normal form
+1) Second normal form
+2) Third normal form
+3) Boyce-Codd normal form
+
+### X7-20 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Attendance","cols":["AttendanceNumber","EmployeeID","CourseCode","EmployeeName","ScoreNumber"],"pk":["AttendanceNumber"],"rows":[["1","31","C1","Majed","80"],["2","31","C2","Majed","92"],["3","44","C1","Rana","80"]],"deps":[]}}
+Attendance has the key (EmployeeID, CourseCode), and EmployeeName depends on EmployeeID. To repair it, a designer adds a column AttendanceNumber, unique for each row, and makes it the primary key. Which statement describes the new table?
+0) It is still only in first, because EmployeeName needs only EmployeeID.
+1) It is in second, and the names of employees are still repeated.
+2) It is in third, because the primary key is now a single column.
+3) It is in Boyce-Codd, because AttendanceNumber decides every column.
+
+### X7-21 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Invoice","cols":["InvoiceNumber","BranchCode","ClerkID","ClerkName"],"pk":["InvoiceNumber"],"rows":[["901","B1","17","Sara"],["902","B1","17","Sara"],["903","B2","20","Adel"]],"deps":[]}}
+InvoiceNumber is the only candidate key. A branch has many clerks, and a clerk writes many invoices. All four arrows are true. Which one breaks third normal form?
+0) (InvoiceNumber, BranchCode) → ClerkName
+1) InvoiceNumber → ClerkID
+2) (ClerkID, ClerkName) → ClerkName
+3) ClerkID → ClerkName
+
+### X7-22 [mcq]
+Which of these tables is not in first normal form?
+0) A table with a key of four columns, one of which decides a non-key column
+1) A table filled from a file, in which two whole rows are the same
+2) A table with a key, in which the same city stands in 900 rows
+3) A table with a key, in which one cell holds a first and a last name
+
+### X7-23 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"OrderLine","cols":["OrderNumber","ProductCode","OrderDate","ProductName","QuantityNumber"],"pk":["OrderNumber","ProductCode"],"rows":[["70","P1","3 May","Lamp","2"],["70","P4","3 May","Desk","1"],["71","P1","5 May","Lamp","6"]],"deps":[]}}
+The primary key is (OrderNumber, ProductCode). Each order has one date and each product has one name. The quantity needs the whole key. Which step takes the table to second normal form without creating a new problem of the same kind?
+0) ProductName moves to a new table, and OrderDate stays.
+1) ProductName and OrderDate move to two different new tables.
+2) ProductName and OrderDate move together to one new table.
+3) All three non-key columns move, each to its own new table.
+
+### X7-24 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Pupil","cols":["SchoolCode","ClassNumber","PupilNumber","ClassTeacher","AbsenceCount"],"pk":["SchoolCode","ClassNumber","PupilNumber"],"rows":[["S1","1","1","Hala","3"],["S1","1","2","Hala","0"],["S1","2","1","Badr","3"],["S2","1","1","Nora","1"]],"deps":[]}}
+Classes are numbered from 1 in every school, and pupils are numbered from 1 in every class. Each class has one teacher, and a teacher may have several classes. AbsenceCount needs the whole key. What is the highest normal form?
+0) First, because two of the three key columns settle ClassTeacher
+1) Second, because ClassTeacher needs more than one key column
+2) Third, because ClassTeacher depends on no non-key column
+3) Boyce-Codd, because every arrow starts at columns of the key
+
+### X7-25 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Rental","cols":["RentalID","BikeCode","StationName","DayPrice"],"pk":["RentalID"],"rows":[["1","K7","Harbor","30"],["2","K9","Harbor","30"],["3","K7","Museum","30"],["4","K2","Museum","45"]],"deps":[]}}
+RentalID is the only candidate key, and nothing else decides anything. The table is in Boyce-Codd normal form. Which new business rule moves it down to second normal form?
+0) A bike is rented at most once at each station.
+1) Rentals with the same RentalID have the same price.
+2) A bike may be rented at several different stations.
+3) All rentals of one bike have the same price per day.
+
+### X7-26 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"StudentCourse","cols":["StudentID","CourseDepartment","CourseNumber","Term","Grade","ProfessorID","ProfessorName"],"pk":["StudentID","Term","ProfessorID"],"rows":[["2855","MATH","101","Fall 2023","C","186","Parker"],["3091","MATH","101","Fall 2023","A","331","Banner"],["3091","ART","232","Spring 2024","B","186","Parker"],["4480","ART","232","Spring 2024","A","186","Parker"]],"deps":[]}}
+In StudentCourse, a professor has one name and teaches at most one course per term. Credit has already been moved out. (StudentID, CourseDepartment, CourseNumber, Term) and (StudentID, Term, ProfessorID) are both candidate keys. The designer now picks the second one as the primary key. What is the highest normal form?
+0) Second, because the choice of a primary key changes no verdict
+1) First, because ProfessorName depends on a part of this key
+2) Third, because ProfessorID now belongs to the primary key
+3) Boyce-Codd, because the primary key decides all the columns
+
+### X7-27 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Membership","cols":["CountryCode","YearNumber","CountryName","MemberCount"],"pk":["CountryCode","YearNumber"],"rows":[["SA","2024","Saudi Arabia","310"],["SA","2025","Saudi Arabia","355"],["JO","2024","Jordan","120"],["JO","2025","Jordan","120"]],"deps":[]}}
+Each country has one code and one name, and no two countries share either. The table stores the number of members per country and year. MemberCount depends on the country and the year together. What is the highest normal form?
+0) First, because CountryName depends on a part of the primary key
+1) Second, because CountryName depends on CountryCode, which repeats
+2) Third, because CountryName itself belongs to a candidate key
+3) Boyce-Codd, because both country columns belong to candidate keys
+
+### X7-28 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Office","cols":["OfficeID","StreetName","CityName","PostCode","ManagerName"],"pk":["OfficeID"],"rows":[["1","Palm","Jeddah","23511","Aziz"],["2","Olaya","Riyadh","12211","Mona"],["3","Tahlia","Jeddah","23511","Fares"],["4","Palm","Riyadh","12244","Aziz"]],"deps":[]}}
+A company has at most one office on each street of a city. Each postal code lies in one city. Office has the primary key OfficeID. The designer changes the primary key to (StreetName, CityName), and all business rules stay the same. What are the verdicts now?
+0) Both third and Boyce-Codd fail, because PostCode repeats.
+1) Third passes and Boyce-Codd fails, exactly as before.
+2) Both pass, because CityName is now in the primary key.
+3) Third passed before, and now it fails, as Boyce-Codd does.
+
+### X7-29 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Shift","cols":["GuardID","ShiftDate","GateCode"],"pk":["GuardID","ShiftDate"],"rows":[["G1","3 May","North"],["G1","4 May","East"],["G2","3 May","South"],["G2","4 May","South"]],"deps":[]}}
+A guard works at one gate per day, so (GuardID, ShiftDate) decides GateCode. There is no other rule yet, and the table is in Boyce-Codd normal form. Which new rule leaves it in third but not Boyce-Codd?
+0) Each gate always has the same guard.
+1) On one day, each gate has at most one guard.
+2) Each guard always works at the same gate.
+3) A guard may work at a different gate each day.
+
+### X7-30 [mcq]
+A table with the columns A, B, C and D has two candidate keys, A and (B, C), and no other arrows. Which one of these arrows, added alone, breaks Boyce-Codd but not third normal form?
+0) B → D
+1) D → A
+2) (B, C) → D
+3) D → C
+
+### X7-31 [mcq]
+TicketID is the only candidate key of a table, and it is one column. The table is in third normal form. What can you say about Boyce-Codd?
+0) It may fail, because third excuses arrows that end in a key.
+1) It is certain that the table is in Boyce-Codd as well.
+2) It fails if some value outside the key is in two rows.
+3) Nothing can be said until all the arrows are listed.
+
+### X7-32 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Tutoring","cols":["StudentID","LanguageCode","TutorID","TutorRoom"],"pk":["StudentID","LanguageCode"],"rows":[["1","FR","T3","12"],["1","DE","T5","14"],["2","FR","T3","12"],["3","FR","T8","12"]],"deps":[]}}
+A student has one tutor per language. Each tutor teaches one language and has one room. TutorRoom is moved to a new table with TutorID as its key. What is the highest normal form of the table that remains?
+0) First normal form
+1) Second normal form
+2) Third normal form
+3) Boyce-Codd normal form
+
+### X7-33 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Branch","cols":["BranchCode","CityName","OpeningYear"],"pk":["BranchCode"],"rows":[["B1","Riyadh","2019"],["B2","Riyadh","2019"],["B3","Jeddah","2021"],["B4","Riyadh","2022"]],"deps":[]}}
+BranchCode is unique, and the company says that there is no other rule about these columns. What is the highest normal form?
+0) First, because Riyadh and 2019 are together in two rows
+1) Second, because the opening year decides the city
+2) Third, because two columns outside the key have repeats
+3) Boyce-Codd, because only BranchCode decides anything
+
+### X7-34 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Staff","cols":["StaffID","EmailAddress","StaffName","OfficeCode"],"pk":["StaffID"],"rows":[["1","ali@ex.com","Ali","O1"],["2","maha@ex.com","Maha","O1"],["3","ali2@ex.com","Ali","O2"]],"deps":[]}}
+StaffID is the primary key. No two people have the same email address, and every person has one. Many people work in one office. What is the highest normal form?
+0) Boyce-Codd, because EmailAddress is unique as well
+1) Third, because EmailAddress is not the primary key
+2) Second, because StaffName depends on EmailAddress too
+3) First, because StaffID and EmailAddress are both unique
+
+### X7-35 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Staff","cols":["StaffID","OfficeCode","OfficeFloor"],"pk":["StaffID"],"rows":[["1","O1","3"],["2","O1","3"],["3","O2","3"],["4","O4","5"]],"deps":[]}}
+Each office is on one floor, so OfficeFloor is copied for all people in the same office, and the table is in second normal form. Suppose the company adds a new rule and first changes the rows that break it. Which rule takes the table to Boyce-Codd without a split?
+0) Each floor has at most one office.
+1) Each person may change to another office.
+2) Each office is used by at most one person.
+3) Each person has exactly one office.
+
+### X7-36 [mcq]
+Order has 600 rows and the five columns OrderID, OrderDate, CustomerID, CustomerName and CustomerCity. The orders come from 40 different customers, and each CustomerID has one name and one city. The table is split to reach Boyce-Codd. How many cells are stored before and after?
+0) 3,000 before and 1,800 after
+1) 3,000 before and 1,920 after
+2) 3,000 before and 1,320 after
+3) 3,000 before and 1,880 after
+
+### X7-37 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Ticket","cols":["TicketID","ShowNumber","SeatCode","FilmTitle","BuyerID","BuyerPhone"],"pk":["TicketID"],"rows":[["1","S1","A1","Night Bus","70","0551"],["2","S1","A2","Night Bus","70","0551"],["3","S2","A1","Night Bus","81","0662"]],"deps":[]}}
+TicketID is unique, and a seat is sold once per show. Each show has one film and each buyer has one phone. Which split is in Boyce-Codd and loses nothing? A bullet marks a primary key column.
+0) Ticket(● TicketID, ShowNumber, SeatCode, BuyerID), Detail(● ShowNumber, ● BuyerID, FilmTitle, BuyerPhone)
+1) Ticket(● TicketID, ShowNumber, SeatCode), Show(● ShowNumber, FilmTitle), Buyer(● BuyerID, BuyerPhone)
+2) Ticket(● TicketID, SeatCode, FilmTitle, BuyerID), Show(● ShowNumber, FilmTitle), Buyer(● BuyerID, BuyerPhone)
+3) Ticket(● TicketID, ShowNumber, SeatCode, BuyerID), Show(● ShowNumber, FilmTitle), Buyer(● BuyerID, BuyerPhone)
+
+### X7-38 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Coach","cols":["CoachID","SportName","GymCode"],"pk":["CoachID"],"rows":[["K1","Judo","G1"],["K2","Judo","G2"],["K3","Swimming","G1"]],"deps":[]}}
+Somebody splits this table into (CoachID, SportName) and (SportName, GymCode), and later joins the two on SportName. How many rows does the join give?
+0) 3 rows, the same as before
+1) 4 rows, one of them false
+2) 5 rows, two of them false
+3) 9 rows, six of them false
+
+### X7-39 [mcq]
+FIGURE [{"sys":"db-nf","kind":"table","table":{"name":"Office","cols":["OfficeID","StreetName","PostCode"],"pk":["OfficeID"],"rows":[["1","Palm","23511"],["2","Olaya","12211"]],"deps":[]}},{"sys":"db-nf","kind":"table","table":{"name":"Post","cols":["PostCode","CityName"],"pk":["PostCode"],"rows":[["23511","Jeddah"],["23522","Jeddah"],["12211","Riyadh"]],"deps":[]}}]
+Office once had UNIQUE (StreetName, CityName), because the company allows one office per street of a city. To reach Boyce-Codd, CityName moved to the table Post. The two tables now have the primary keys and the foreign key you would expect, and Office has UNIQUE (StreetName, PostCode). Which mistake can they accept?
+0) A new office 3 in Palm with the code 23522
+1) A new row in Post with 23511 and Riyadh
+2) A new office 3 in Palm with the code 23511
+3) A new office 3 in Palm with the code 99999
+
+### X7-40 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"ClubPlayer","cols":["PlayerID","SportName","ClubCode"],"pk":["PlayerID","SportName"],"rows":[["1","Judo","T3"],["1","Tennis","T5"],["2","Judo","T3"],["3","Judo","T8"]],"deps":[]}}
+A player is in one club per sport, and each club offers one sport. To reach Boyce-Codd, SportName moves out to a table with the key ClubCode. What is the primary key of the table that remains?
+0) PlayerID
+1) (PlayerID, ClubCode)
+2) ClubCode
+3) (PlayerID, SportName)
+
+### X7-41 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Visit","cols":["VisitID","PatientID","DoctorID","DoctorName","DoctorPhone","WardCode","WardFloor"],"pk":["VisitID"],"rows":[["1","P1","D4","Samir","101","W1","2"],["2","P2","D4","Samir","101","W2","3"],["3","P1","D6","Layla","108","W1","2"]],"deps":[]}}
+VisitID is the only candidate key. A doctor has one name and one phone. A ward has one floor. How many tables does the Boyce-Codd design have?
+0) 1 table
+1) 2 tables
+2) 3 tables
+3) 4 tables
+
+### X7-42 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Staff","cols":["StaffID","TeamCode","OfficeCode","OfficeFloor"],"pk":["StaffID"],"rows":[["1","T1","O1","3"],["2","T1","O1","3"],["3","T2","O1","3"],["4","T3","O2","3"]],"deps":[]}}
+Each employee is in one team, each team sits in one office, and each office is on one floor. Offices are shared by teams, and a floor has many offices. Which design is in Boyce-Codd and still tells you everybody's floor?
+0) Staff(● StaffID, TeamCode, OfficeCode), Office(● OfficeCode, OfficeFloor)
+1) Staff(● StaffID, TeamCode), Team(● TeamCode, OfficeCode, OfficeFloor)
+2) Staff(● StaffID, TeamCode), Office(● OfficeCode, OfficeFloor)
+3) Staff(● StaffID, TeamCode), Team(● TeamCode, OfficeCode), Office(● OfficeCode, OfficeFloor)
+
+### X7-43 [mcq]
+For a reporting database, two clean tables are merged into one. Each new table keeps the key of the first table. Which merge gives a table that is only in first normal form? A bullet marks a primary key column.
+0) OrderLine(● OrderNumber, ● ProductCode, QuantityNumber) with Product(● ProductCode, ProductName)
+1) Staff(● StaffID, BranchCode) with Branch(● BranchCode, CityName)
+2) Stay(● GuestID, ● StayDate, RoomType) with Room(● RoomType, NightPrice)
+3) Shop(● ShopCode, ManagerID unique) with Manager(● ManagerID, ManagerName)
+
+### X7-44 [mcq]
+FIGURE {"sys":"db-nf","kind":"table","table":{"name":"Booking","cols":["PassengerNumber","PassengerName","FlightCode","FareClass","BoardingZoneNumber"],"pk":["PassengerNumber","FlightCode"],"rows":[["222","Elvira Yin","AZ312","First","1"],["222","Elvira Yin","BF999","Economy","3"],["222","Elvira Yin","GC848","Business","3"],["333","Deepak Chopra","GC848","First","1"],["444","Mary Hutcher","GC848","First","1"]],"deps":["PassengerNumber -> PassengerName","FareClass -> BoardingZoneNumber"]}}
+Booking, Passenger and Fare are merged into the wide Booking table of this figure. Which query needed no join before and gains nothing from the merge?
+0) List every booking with the name of its passenger
+1) Count the bookings of each flight
+2) List the boarding zone of every booking
+3) List the names of all passengers who board from zone 1

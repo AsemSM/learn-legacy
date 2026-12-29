@@ -1,0 +1,40 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Lesson plan for one module (courses/<course>/<ch>/plan/<module>.plan.json)",
+ "description": "Read by tools/teaching.py (checks T1 to T7, links) and by the agent gates. Page numbers are hidden coverage data, never shown to the student and never a reason for one slide per page.",
+ "type": "object",
+ "required": ["module", "source", "chain", "concepts", "pageMap", "assessment"],
+ "anyOf": [{"required": ["section"]}, {"required": ["sections"]}],
+ "properties": {
+  "module": {"type": "string", "description": "Module id, e.g. m2"},
+  "title": {"type": "string"},
+  "section": {"type": "integer", "minimum": 0, "description": "Index into the chapter's LESSON.sections; the module's slides are the slides of this section"},
+  "sections": {"type": "array", "items": {"type": "integer", "minimum": 0}, "description": "A whole-chapter plan: the LESSON.sections indexes it covers, instead of section"},
+  "method": {"enum": ["v1", "v2"], "default": "v1", "description": "v2: written with the teaching method; check findings are errors. v1: findings are warnings"},
+  "links": {"type": "boolean", "default": false, "description": "Show 'Builds on' and 'Used later in' links on the slides, from teaches, uses and usedLater"},
+  "note": {"type": "string"},
+  "source": {"type": "object", "required": ["pages"], "properties": {"file": {"type": "string"}, "pages": {"type": "integer", "minimum": 1}}},
+  "chain": {"type": "array", "items": {"type": "string"}, "description": "The module's causal chain, 5 to 10 sentences joined by so, but, because"},
+  "concepts": {"type": "array", "items": {"type": "object", "required": ["id"], "properties": {
+   "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+   "name": {"type": "string"},
+   "needs": {"type": "array", "items": {"type": "string"}, "description": "Prerequisite concept ids; another chapter's as <ch>:<id>"},
+   "usedLater": {"type": "array", "items": {"type": "string"}, "description": "Concept ids or <ch>:<slide id> where this idea returns"},
+   "misconceptions": {"type": "array", "items": {"type": "string"}}}}},
+  "pageMap": {"type": "array", "items": {"type": "object", "required": ["pages"], "properties": {
+   "pages": {"type": "array", "items": {"type": "integer"}, "minItems": 1},
+   "slides": {"type": "array", "items": {"type": "string"}, "description": "Slide ids that teach these pages; a page may appear on several slides and a slide may carry several pages"},
+   "cut": {"type": "string", "description": "Why these pages are not taught (instead of slides)"},
+   "reorder": {"type": "string", "description": "Why these pages are taught out of the professor's order"}}}},
+  "outline": {"type": "array", "items": {"type": "object", "properties": {"slide": {"type": "string"}, "does": {"type": "string"}}}, "description": "Optional: what each slide does for the story (free text)"},
+  "slideInfo": {"type": "object", "additionalProperties": {"type": "object", "properties": {
+   "pages": {"type": "array", "items": {"type": "integer"}},
+   "teaches": {"type": "array", "items": {"type": "string"}},
+   "uses": {"type": "array", "items": {"type": "string"}},
+   "extraWhy": {"type": "string"}}}, "description": "Per-slide data for slides that do not carry the fields themselves (slide fields win)"},
+  "assessment": {"type": "array", "items": {"type": "object", "required": ["item"], "properties": {
+   "item": {"type": "string", "description": "QB:<book question id>, CA:<activity>, or EX:<generated exam item id>"},
+   "needs": {"type": "array", "items": {"type": "string"}},
+   "taughtOn": {"type": "array", "items": {"type": "string"}}}}}
+ }
+}

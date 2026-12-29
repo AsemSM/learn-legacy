@@ -1,0 +1,211 @@
+##### ch14 CHECKS (4)
+
+[check-purpose] What is Facade for?
+Q: What is the main purpose of the Facade pattern?
+  0) To add new functionality to existing classes
+  1) To simplify the interface to a complex system
+  2) To allow multiple inheritance
+  3) To convert one interface to another
+ANS: 1
+WHY: Facade gives a higher-level, simpler interface to a subsystem.
+WHYNOT: {"0":"That describes Decorator.","2":"Facade is not about inheritance.","3":"That describes Adapter."}
+
+[check-coupling] True or false
+Q: [Facade] The client becomes more dependent on subsystem classes.
+  0) True
+  1) False
+ANS: 1
+WHY: The client depends on one facade instead of many classes, so it is less dependent.
+WHYNOT: {"0":"It is the opposite: coupling goes down."}
+
+[check-demeter] Which call breaks the principle?
+Q: Which call inside CarApp violates the Principle of Least Knowledge?
+  0) car.readFuelLevel()
+  1) car.getEngine().getFuelInjector().readFuelLevel()
+  2) new Car().start()
+  3) this.log("start")
+ANS: 1
+WHY: It calls methods on objects returned from other calls (Engine, FuelInjector), which are not friends.
+WHYNOT: {"0":"Car is a parameter or component: a friend.","2":"An object the method creates is a friend.","3":"The object itself is a friend."}
+
+[check-facade-adapter] Facade or Adapter?
+Q: A class wraps ten legacy classes and offers two methods so new code can use them easily. Which pattern is it?
+  0) Adapter
+  1) Decorator
+  2) Facade
+  3) Singleton
+ANS: 2
+WHY: Many objects behind one simpler interface is Facade.
+WHYNOT: {"0":"Adapter converts one interface to another expected one.","1":"Decorator adds responsibilities and keeps the interface.","3":"Singleton limits instances."}
+
+##### ch14 QUESTIONS (15)
+
+[SW14-FC1a] tf src=Old exam or quiz (in swe316-past-questions.md), question FC1 (a) ansFrom=ours
+Q: Mark the statement as true or false.
+  0) [Facade] The client becomes more dependent on subsystem classes. => false | The opposite: the client talks to one facade instead of many subsystem classes, so it depends on fewer classes. That is the point of the pattern.
+  +why: Old quiz, FC1 (a).
+
+[SW14-FC1d] mcq src=Old exam or quiz (in swe316-past-questions.md), question FC1 (d) ansFrom=ours
+Q: What is the main purpose of the Facade pattern?
+  0) To add new functionality to existing classes
+  1) To simplify the interface to a complex system
+  2) To allow multiple inheritance
+  3) To convert one interface to another
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"To simplify the interface to a complex system\".","2":"Not the best answer: the correct one is \"To simplify the interface to a complex system\".","3":"Not the best answer: the correct one is \"To simplify the interface to a complex system\"."}
+  +why: Simplify. A is Decorator, D is Adapter (convert one interface to another), C is not a pattern at all. Facade and Adapter are the usual confused pair: Adapter changes an interface to match what a client expects; Facade simplifies many interfaces into one.
+
+[SW14-FC4a] tf src=Old exam or quiz (in swe316-past-questions.md), question FC4 (a) ansFrom=ours
+Q: Mark the statement as true or false.
+  0) The purpose of the facade pattern is to increase cohesion of a certain package or sub-system. => false | Most likely false. Facade gives clients one simple interface to a subsystem, which reduces coupling between the clients and the subsystem; cohesion inside the subsystem does not change. My reading: this paper had no marking. If the slides word its purpose in terms of cohesion, go with the slides.
+  +why: Old final, FC4 (a).
+
+[SW14-FC4b] mcq src=Old exam or quiz (in swe316-past-questions.md), question FC4 (b) ansFrom=ours
+Q: If A and B are two classes, the Law of Demeter states that A can invoke methods of B if:
+  0) A extends B
+  1) A is part of B
+  2) A is passed as a parameter to a method in B
+  3) None of the above
+  +a: 0
+  +whyNot: {"1":"Not the best answer: the correct one is \"A extends B\".","2":"Not the best answer: the correct one is \"A extends B\".","3":"Not the best answer: the correct one is \"A extends B\"."}
+  +why: Best fit: A extends B, because then B's methods are A's own ("the object itself" is one of the allowed friends). The allowed list from A's method: the object itself, objects passed in as parameters, objects it creates, and its own components. Options B and C are those rules reversed, which is the trap. My reading of an unmarked, blurry photo; the options may be worded slightly differently on the paper.
+
+[SW14-FC5a] mcq src=Old exam or quiz (in swe316-past-questions.md), question FC5 (a) ansFrom=ours
+Q: Assume you have implemented a new system using pipe and filter architecture, where each filter is comprised of multiple classes. You realize that you might be needing some of the filters in a different system. Which design pattern would you use to help you reuse it?
+  0) Decorator
+  1) Factory method
+  2) Facade
+  3) Observer
+  +a: 2
+  +whyNot: {"0":"Not the best answer: the correct one is \"Facade\".","1":"Not the best answer: the correct one is \"Facade\".","3":"Not the best answer: the correct one is \"Facade\"."}
+  +why: Facade. Each filter is several classes; put a facade in front of each so the other system uses one simple class per filter instead of reaching into all of them. My reading; no marking visible.
+
+[SW14-FC5b] mcq src=Old exam or quiz (in swe316-past-questions.md), question FC5 (b) ansFrom=ours
+Q: What is a key benefit of adhering to the Principle of Least Knowledge in software design?
+  0) Improves runtime performance by minimizing method calls
+  1) Reduces coupling between classes
+  2) Promotes the Single Responsibility Principle
+  3) Reduces the lines of code in a class, making it more cohesive
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"Reduces coupling between classes\".","2":"Not the best answer: the correct one is \"Reduces coupling between classes\".","3":"Not the best answer: the correct one is \"Reduces coupling between classes\"."}
+  +why: Reduces coupling: a class talks only to its immediate friends, so a change deep inside another class's structure does not ripple to it. A is wrong; the law usually adds small wrapper methods, so it can mean more calls, not fewer.
+
+[SW14-FC2] written src=Old exam or quiz (in swe316-past-questions.md), question FC2 ansFrom=ours
+Q: Consider the following code:
+/* 01 */ public class CarApp {
+/* 02 */     private Car car;
+/* 03 */     public float getFuelLevel() {
+/* 04 */         return car.getEngine().getFuelInjector().readFuelLevel();
+/* 05 */     }
+/* 06 */ }
+(a) By drawing a detailed class diagram (showing methods), show how this code is violating the Principle of Least Knowledge.
+(b) Fix the getFuelLevel method so that it applies the Principle of Least Knowledge.
+  +model: (a) Four classes in a chain, each with the method used: CarApp to Car (getEngine(): Engine) to Engine (getFuelInjector(): FuelInjector) to FuelInjector (readFuelLevel(): float). The violation is the extra dependencies (draw them dashed) from CarApp straight to Engine and to FuelInjector: CarApp only owns a Car, but line 4 makes it depend on two classes it has no business knowing.
+(b) return car.readFuelLevel(); Car gets a new method readFuelLevel() that does the digging itself, so CarApp talks only to its friend Car.
+  +points: ["(a) Chain CarApp, Car, Engine, FuelInjector with their methods","(a) Extra dependencies from CarApp to Engine and FuelInjector are the violation","(b) return car.readFuelLevel(); with Car doing the digging"]
+  +why: Old quiz, FC2. Same idea on the final: only talk to your immediate friends.
+
+[SW14-FC6] written src=Old exam or quiz (in swe316-past-questions.md), question FC6 ansFrom=ours
+Q: One developer wrote this getTemp function in the application class:
+public float getTemp() {
+    return station.getThermometer().getTemperature();
+}
+(a) This code clearly violates the "Principle of Least Knowledge". Explain how by drawing its class diagram (showing ALL attributes, methods, and links).
+  +model: Same shape as the CarApp question. Application (attribute station : WeatherStation, getTemp(): float) links to WeatherStation (getThermometer(): Thermometer), which links to Thermometer (getTemperature(): float). The violation is the extra link from Application to Thermometer: Application only owns a station but now depends on a Thermometer it got back from a call. Fix: give WeatherStation a getTemperature() and call station.getTemperature().
+  +points: ["Chain Application, WeatherStation, Thermometer with attributes and methods","Extra link Application to Thermometer is the violation","Fix: station.getTemperature()"]
+  +why: Old final, FC6.
+
+[SW14-PF1h] tf src=Practice final exam (Term 251), question 1 (h) ansFrom=sol
+Q: Classify the following statement as True or False.
+  0) [Facade Pattern] A facade prevents clients from accessing the subsystem classes directly, even when they need to. => false | A facade simplifies access but does not hide the subsystem.
+  +why: Practice final, Q1 (h).
+
+[SW14-PF2c] mcq src=Practice final exam (Term 251), question 2 (c) ansFrom=sol
+Q: Which pattern best supports the Principle of Least Knowledge by giving clients one simplified interface to a subsystem?
+  0) Facade
+  1) Composite
+  2) State
+  3) Command
+  +a: 0
+  +whyNot: {"1":"Not the best answer: the correct one is \"Facade\".","2":"Not the best answer: the correct one is \"Facade\".","3":"Not the best answer: the correct one is \"Facade\"."}
+  +why: Facade: the client talks to one class instead of many.
+
+[SW14-PF10a] written src=Practice final exam (Term 251), question 10 (a) ansFrom=sol
+Q: To watch a movie, a client currently has to call many classes of a home theater subsystem in the right order. The subsystem classes are:
+1 class Amplifier       { void on();  void setVolume(int level);  void off(); }
+2 class Projector       { void on();  void wideScreenMode();      void off(); }
+3 class Lights          { void dim(int percent);  void on(); }
+4 class StreamingPlayer { void on();  void play(String movie);    void off(); }
+(a) Write a HomeTheaterFacade class with a constructor and a watchMovie(String movie) method that dims the lights to 10%, turns on the projector in wide-screen mode, turns on the amplifier at volume 5, and plays the movie. [3 marks]
+  +model: class HomeTheaterFacade {
+    private Amplifier amp;
+    private Projector projector;
+    private Lights lights;
+    private StreamingPlayer player;
+    public HomeTheaterFacade(Amplifier amp, Projector projector,
+                             Lights lights, StreamingPlayer player) {
+        this.amp = amp;  this.projector = projector;
+        this.lights = lights;  this.player = player;
+    }
+    public void watchMovie(String movie) {
+        lights.dim(10);
+        projector.on();
+        projector.wideScreenMode();
+        amp.on();
+        amp.setVolume(5);
+        player.on();
+        player.play(movie);
+    }
+}
+  +points: ["Fields for the four subsystem objects and a constructor","watchMovie calls them in order: lights, projector, amplifier, player"]
+  +why: Practice final, Q10 (a).
+
+[SW14-PF10b] written src=Practice final exam (Term 251), question 10 (b) ansFrom=sol
+Q: Which design principle does the Facade pattern help us follow? Explain in one sentence. [1 mark]
+  +model: The Principle of Least Knowledge (talk only to your immediate friends): the client depends on one facade instead of four subsystem classes, which reduces coupling.
+  +points: ["Least Knowledge","Client depends on one facade, less coupling"]
+  +why: Practice final, Q10 (b).
+
+[SW14-PQ1ef] tf src=Practice quiz (Term 251), question 1 (e) and (f) ansFrom=sol
+Q: Classify the following statements as True or False.
+  0) [Facade Pattern] Once a facade is added, clients can no longer call the subsystem classes directly. => false | A facade simplifies access but does not hide the subsystem.
+  1) [Facade Pattern] The Facade pattern converts the interface of one class into another interface that the client expects. => false | Converting one interface into another is the Adapter pattern; a facade simplifies a set of interfaces.
+  +why: Practice quiz, Q1.
+
+[SW14-PQ5a] mcq src=Practice quiz (Term 251), question 5 (a) ansFrom=sol
+Q: Consider the following client code:
+1 public class ShopApp {
+2     public static void main(String[] args) {
+3         Inventory inventory = new Inventory();
+4         Payment payment = new Payment();
+5         Shipping shipping = new Shipping();
+6         inventory.reserve("Laptop");
+7         payment.charge("4111-1111", 3500);
+8         shipping.schedule("Laptop", "Dhahran");
+9     }
+10 }
+This client violates the following principle:
+  0) Single Responsibility
+  1) Least Knowledge
+  2) Hollywood Principle
+  +a: 1
+  +whyNot: {"0":"Not the best answer: the correct one is \"Least Knowledge\".","2":"Not the best answer: the correct one is \"Least Knowledge\"."}
+  +why: Least Knowledge. The client talks to three subsystem classes and has to know their methods and the order to call them, so it is tightly coupled to the subsystem.
+
+[SW14-PQ5b] written src=Practice quiz (Term 251), question 5 (b) ansFrom=sol
+Q: Same ShopApp client as the previous question. (b) Justify your choice, then show how a facade fixes it: write the facade method and the new client call (a selection without justification gains zero grade).
+  +model: Put the steps in one facade method; the client talks only to the facade:
+class OrderFacade {
+    private Inventory inventory = new Inventory();
+    private Payment payment = new Payment();
+    private Shipping shipping = new Shipping();
+    public void placeOrder(String item, String card, double amount, String city) {
+        inventory.reserve(item);
+        payment.charge(card, amount);
+        shipping.schedule(item, city);
+    }
+}
+// new client call
+new OrderFacade().placeOrder("Laptop", "4111-1111", 3500, "Dhahran");
+  +points: ["Justify: three subsystem classes and their order known by the client","OrderFacade.placeOrder does the three steps","Client makes one call"]
+  +why: Practice quiz, Q5 (b).

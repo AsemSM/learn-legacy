@@ -1,0 +1,94 @@
+{
+ "module": "5",
+ "checks": [
+  {
+   "id": "m5-c6",
+   "a": 0,
+   "why": "Line the bits up with their labels: 5→0, 4→0, 3→1, 2→1, 1→0. The 1s are in minislots <b>3 and 2</b>, so stations 2 and 3 send.",
+   "whyNot": {
+    "1": "That reads the bits as if the leftmost were station 1. The labels run 5 4 3 2 1, so the leftmost bit is station 5.",
+    "2": "Those are the stations with a 0. A 0 means \"nothing to send\".",
+    "3": "Every station owns a minislot, but only the ones that wrote a 1 get a data slot."
+   },
+   "hint": "Write the label above each bit before you read it."
+  },
+  {
+   "id": "m5-c7",
+   "a": 1,
+   "why": "Delivering data to a secondary is <b>select</b>: SEL first, wait for ACK (B is ready), then Data, then ACK.",
+   "whyNot": {
+    "0": "Poll is for the other direction: the primary asking a secondary if it has data to send.",
+    "2": "The primary has to know B is ready to receive before it sends data. That's what SEL and the first ACK are for.",
+    "3": "A NAK is a secondary's answer to a Poll (\"nothing to send\"). It has nothing to do with the primary sending."
+   },
+   "hint": "Which direction is the data going: into the primary or out of it?"
+  },
+  {
+   "id": "m5-c12",
+   "a": 0,
+   "why": "In <b>CSMA/CD</b> each station decides on its own when to send (sense, send, detect collisions). That's random access, from module 4.",
+   "whyNot": {
+    "1": "Polling is controlled access: the primary gives permission.",
+    "2": "TDMA is channelization: each station owns a time slot.",
+    "3": "Token passing is controlled access: the token is the permission."
+   },
+   "hint": "In which one can a station send without anyone, or any schedule, allowing it?"
+  },
+  {
+   "id": "m5-c17",
+   "a": 0,
+   "why": "In channelization the share is fixed in advance. Slot 3 belongs to station 3 in every frame, so it's <b>wasted</b> when station 3 is silent.",
+   "whyNot": {
+    "1": "Nobody else may use another station's slot. That flexibility is what reservation offers, not TDMA.",
+    "2": "Then two stations could collide. TDMA has no contention at all.",
+    "3": "The frame length is fixed, which is what lets every station find its slot."
+   },
+   "hint": "Who owns slot 3, even when it's idle?"
+  },
+  {
+   "id": "m5-c25",
+   "a": 2,
+   "why": "0 ÷ N = 0, and the value 0 stands for <b>silence</b>. Bit 0 would have given −N, which divides to −1.",
+   "whyNot": {
+    "0": "The trap. Bit 0 is sent as −1, so it decodes to channel·c = −N, not 0.",
+    "1": "Bit 1 is +1, so it would give +N.",
+    "3": "CDMA stations all send at once on purpose. Orthogonal codes separate them, so there's no collision."
+   },
+   "hint": "What number does CDMA use for bit 0?"
+  },
+  {
+   "id": "m5-c26",
+   "a": 2,
+   "why": "Walsh tables only double (W<sub>2N</sub> is built from W<sub>N</sub>), so N must be a power of 2. The first one with at least 5 rows is <b>W<sub>8</sub></b>, and 3 rows go unused.",
+   "whyNot": {
+    "0": "W<sub>4</sub> has only 4 rows, so one station would have no code.",
+    "1": "There is no W<sub>5</sub>: 5 isn't a power of 2.",
+    "3": "There is no W<sub>10</sub> either, and it would be bigger than needed anyway."
+   },
+   "hint": "How is each Walsh table built from the previous one?"
+  },
+  {
+   "id": "m5-c30",
+   "a": 0,
+   "why": "The signals really do overlap and add. They're still recoverable because the codes are <b>orthogonal</b>: the inner product with c<sub>i</sub> cancels every other station to 0.",
+   "whyNot": {
+    "1": "Taking turns in time is TDMA.",
+    "2": "Polling is controlled access. CDMA has no primary.",
+    "3": "Separate bands is FDMA. CDMA uses the whole band for everyone."
+   },
+   "hint": "What property of the codes makes the other stations vanish when you decode?"
+  }
+ ],
+ "book": [
+  {
+   "id": "Q3-25",
+   "model": "<p>In <b>random access</b> no station is in charge and there is no schedule: each station decides <b>on its own</b> when to send (ALOHA, CSMA, CSMA/CD, CSMA/CA). Two stations can make that decision at the same time, so their signals overlap on the shared medium and collide.</p><p>In <b>controlled access</b> a station may send only after it has <b>permission</b>: its own reserved minislot, a poll from the primary, or the token. Only one station holds the right at a time, so two never start together.</p><p>In <b>channelization</b> the channel is <b>divided ahead of time</b>, and each station has its own frequency band (FDMA), time slot (TDMA) or code (CDMA). No station competes for another's share. In CDMA the signals do add up, but the orthogonal codes let the receiver separate them, so nothing is lost.</p>",
+   "points": [
+    "Random access: each station decides independently when to send (no permission, no schedule), so two can send at once and collide",
+    "Controlled access: a station sends only with permission (reservation, polling or token), so only one station sends at a time",
+    "Channelization: each station has its own pre-assigned band, slot or code, so stations do not compete for the same share"
+   ],
+   "why": "The deciding question is who decides when a station sends. Alone: collisions possible. Permission or a fixed share: no collisions."
+  }
+ ]
+}

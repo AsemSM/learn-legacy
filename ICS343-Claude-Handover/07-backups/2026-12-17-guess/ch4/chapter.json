@@ -1,0 +1,22 @@
+{
+ "id": "ch4",
+ "num": 4,
+ "short": "JavaScript",
+ "title": "JavaScript",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 4: JavaScript. The student already writes JavaScript and studies this chapter for a multiple-choice final that asks exactly what short programs print: conversions, equality, references, in-place vs new, maps, dates and exception order.",
+  "numbers": "Every output the tutor states must match the live panels or be worked out step by step from the code; never guess an output.",
+  "calcTopics": ""
+ }
+}

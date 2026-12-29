@@ -1,0 +1,6 @@
+{
+ "id": "db-nf",
+ "title": "Functional dependence, candidate keys and normal forms",
+ "files": ["engine.js", "css.js", "figures.js", "main.js"],
+ "registers": {"kinds": []}
+}

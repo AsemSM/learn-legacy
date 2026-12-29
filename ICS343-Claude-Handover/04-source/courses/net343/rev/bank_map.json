@@ -1,0 +1,795 @@
+{
+ "sec": {
+  "1-4": 1,
+  "6-9": 1,
+  "52": 1,
+  "14-16": 2,
+  "38-42": 2,
+  "10-13": 3,
+  "26": 3,
+  "28-29": 3,
+  "43-44": 3,
+  "47-48": 3,
+  "22-23": 4,
+  "25": 4,
+  "27": 4,
+  "30-31": 4,
+  "35-37": 4,
+  "46": 4,
+  "49": 4,
+  "51": 4,
+  "34": 5,
+  "45": 5,
+  "50": 5,
+  "5": 6,
+  "17-21": 6,
+  "24": 6,
+  "32-33": 6
+ },
+ "imp": "2,7,16,25,31,37",
+ "fix": {
+  "1": {
+   "why": "Tele is Greek for far: telecommunication is communication at a distance, such as telephone and television.",
+   "miss": {
+    "2": {
+     "why": "A network can carry it, but the word itself only says that the two sides are far apart.",
+     "tag": "term-meaning"
+    }
+   },
+   "prompt": "<p>What does the term \"telecommunication\" refer to?</p>"
+  },
+  "2": {
+   "why": "Each of the 6 computers has 5 links, and every link is counted at both ends: 6 × 5 / 2 = 15.",
+   "miss": {
+    "0": {
+     "why": "That is one link per computer, as in a ring or a star.",
+     "tag": "mesh-count"
+    },
+    "1": {
+     "why": "That is 6 × 6. A computer has no link to itself, and each link joins two computers.",
+     "tag": "mesh-count"
+    }
+   },
+   "prompt": "<p>In a fully connected mesh with six computers, how many links are needed?</p>",
+   "keyWhy": "Asked with numbers in the midterm"
+  },
+  "3": {
+   "why": "A router joins different networks and directs packets from one to the next.",
+   "miss": {
+    "1": {
+     "why": "Computers within one LAN are joined by a switch or a hub.",
+     "tag": "router-vs-switch"
+    }
+   }
+  },
+  "4": {
+   "why": "Synchronization belongs to the session layer. Presentation translates, encrypts and compresses.",
+   "miss": {
+    "2": {
+     "why": "Translation between data formats is exactly a presentation job.",
+     "tag": "osi-presentation"
+    },
+    "3": {
+     "why": "Encryption is a presentation job in OSI.",
+     "tag": "osi-presentation"
+    }
+   },
+   "prompt": "<p>Which of these is not a job of the presentation layer in the OSI model?</p>"
+  },
+  "6": {
+   "why": "A path is reserved from end to end before the data flows, and it belongs to that pair until they finish.",
+   "miss": {
+    "0": {
+     "why": "Packet switching is the other way to share a network.",
+     "tag": "circuit-vs-packet"
+    },
+    "2": {
+     "why": "Sharing one link among many users is what packet switching does.",
+     "tag": "circuit-vs-packet"
+    }
+   }
+  },
+  "7": {
+   "why": "IP addresses are network-layer addresses. They say which machine sends and which machine receives.",
+   "miss": {
+    "1": {
+     "why": "The transport layer adds port numbers, which name the programs.",
+     "tag": "port-vs-ip"
+    },
+    "3": {
+     "why": "The data-link layer adds link-layer addresses, which change on every link.",
+     "tag": "ip-vs-link-address"
+    }
+   },
+   "prompt": "<p>Which layer in the TCP/IP model adds a header with the source and destination IP addresses?</p>",
+   "keyWhy": "Which layer adds which address is asked in several forms"
+  },
+  "8": {
+   "why": "A port number picks the program on a machine, and delivery to a program is the transport layer's job.",
+   "miss": {
+    "2": {
+     "why": "The network layer uses IP addresses: they end at the machine, not at the program.",
+     "tag": "port-vs-ip"
+    }
+   }
+  },
+  "9": {
+   "why": "The data-link layer adds a trailer to every frame so that errors on the link can be found, and in some protocols corrected.",
+   "miss": {
+    "0": {
+     "why": "The physical layer only moves the bits. It does not look at them.",
+     "tag": "layer-jobs"
+    },
+    "2": {
+     "why": "IP delivers packets as well as it can and does not check the data.",
+     "tag": "layer-jobs"
+    }
+   },
+   "prompt": "<p>Which layer of the TCP/IP model is primarily responsible for detecting and correcting errors on a link?</p>"
+  },
+  "52": {
+   "why": "The network layer moves packets from network to network, through routers, up to the destination machine.",
+   "miss": {
+    "2": {
+     "why": "The transport layer delivers between two programs. It relies on the network layer for the trip.",
+     "tag": "host-vs-process"
+    },
+    "3": {
+     "why": "The data-link layer covers one link only.",
+     "tag": "one-link-vs-end-to-end"
+    }
+   }
+  },
+  "14": {
+   "why": "A zone is the part of the name tree that one server stores and is responsible for.",
+   "miss": {
+    "2": {
+     "why": "A zone can lie at any level. The root, com and besttoys.com can each be a zone.",
+     "tag": "zone-vs-domain"
+    }
+   },
+   "prompt": "<p>What defines a DNS zone?</p>"
+  },
+  "15": {
+   "why": "In recursive resolution the one who is asked must come back with the final answer, so it asks other servers itself.",
+   "miss": {
+    "1": {
+     "why": "It gives an error only when the name does not exist.",
+     "tag": "referral-vs-error"
+    }
+   },
+   "prompt": "<p>In recursive resolution, what does a resolver do if it does not know the IP address?</p>"
+  },
+  "16": {
+   "why": "Each server answers with a referral, \"ask that one\", and the one who asked goes on to the next server itself.",
+   "miss": {
+    "0": {
+     "why": "That is the recursive way: somebody else does the whole search.",
+     "tag": "recursive-vs-iterative"
+    },
+    "2": {
+     "why": "Waiting for the full answer is the recursive way.",
+     "tag": "recursive-vs-iterative"
+    }
+   },
+   "prompt": "<p>In iterative resolution, the side that is looking for the address:</p>",
+   "o": [
+    "Asks the first server to find the whole answer",
+    "Contacts each server in turn, following referrals",
+    "Waits until the first server has resolved everything",
+    "Does not contact any server"
+   ],
+   "keyWhy": "Recursive against iterative is asked as multiple choice and as a written ordering"
+  },
+  "38": {
+   "why": "Four fields of 2 bytes: source port, destination port, length and checksum.",
+   "miss": {
+    "1": {
+     "why": "That is the number of bits in one field.",
+     "tag": "bits-bytes"
+    },
+    "3": {
+     "why": "That is the number of bits in one row of the header drawing.",
+     "tag": "bits-bytes"
+    }
+   },
+   "prompt": "<p>UDP packets have a fixed-size header. How many bytes is it?</p>"
+  },
+  "39": {
+   "why": "UDP only adds port numbers and an optional checksum. The checksum detects damage, but nothing is repaired.",
+   "miss": {
+    "2": {
+     "why": "The checksum finds a damaged datagram, which is then dropped. Nothing is acknowledged or sent again.",
+     "tag": "checksum-vs-recovery"
+    }
+   },
+   "o": [
+    "Flow control",
+    "Connection-oriented delivery",
+    "Error control with resending",
+    "None of the choices are correct"
+   ]
+  },
+  "40": {
+   "why": "Well-known ports are fixed for services, registered ports are assigned on request, and dynamic ports are lent to clients.",
+   "miss": {
+    "0": {
+     "why": "Well-known ports are the lowest range: 80, 53 and 21 are all below 1024.",
+     "tag": "port-ranges"
+    },
+    "3": {
+     "why": "Dynamic ports are the highest range. A client gets one for a short time.",
+     "tag": "port-ranges"
+    }
+   },
+   "prompt": "<p>Ports from 0 to 1023 are called ____ ports, ports from 1024 to 49,151 are called ____ ports, and ports from 49,152 to 65,535 are called ____ ports.</p>"
+  },
+  "41": {
+   "why": "A UDP packet is a user datagram: each one is independent of the others.",
+   "miss": {
+    "0": {
+     "why": "Segment is the name of a TCP packet.",
+     "tag": "unit-names"
+    },
+    "1": {
+     "why": "Frame is the name used at the data-link layer.",
+     "tag": "unit-names"
+    }
+   },
+   "prompt": "<p>What is a UDP packet called?</p>"
+  },
+  "42": {
+   "why": "In a live call a picture that arrives late is useless, so resending would not help. UDP sends without waiting.",
+   "miss": {
+    "2": {
+     "why": "A file must arrive complete, so it needs the resending of TCP.",
+     "tag": "udp-vs-tcp-use"
+    },
+    "3": {
+     "why": "Nothing of a payment may be lost. That needs TCP.",
+     "tag": "udp-vs-tcp-use"
+    }
+   },
+   "prompt": "<p>Which application is best suited for UDP?</p>"
+  },
+  "10": {
+   "why": "AF stands for address family, and AF_INET is the family of IPv4 addresses.",
+   "miss": {
+    "0": {
+     "why": "The IPv6 family has its own constant, AF_INET6.",
+     "tag": "af-inet"
+    }
+   }
+  },
+  "11": {
+   "why": "TCP opens a connection, numbers the bytes and resends what is lost. Its socket type is SOCK_STREAM.",
+   "miss": {
+    "0": {
+     "why": "UDP has no connection and no resending.",
+     "tag": "udp-vs-tcp"
+    },
+    "3": {
+     "why": "HTTP is an application protocol. It relies on TCP for this.",
+     "tag": "layer-jobs"
+    }
+   },
+   "prompt": "<p>Which protocol is connection-oriented and provides reliable, ordered delivery?</p>",
+   "o": [
+    "UDP (<code>SOCK_DGRAM</code>)",
+    "TCP (<code>SOCK_STREAM</code>)",
+    "ICMP",
+    "HTTP"
+   ]
+  },
+  "12": {
+   "why": "SOCK_DGRAM means datagrams, which is UDP. SOCK_STREAM means a stream of bytes, which is TCP.",
+   "miss": {
+    "0": {
+     "why": "SOCK_STREAM creates a TCP socket.",
+     "tag": "stream-vs-dgram"
+    }
+   },
+   "prompt": "<p>Which line creates a UDP socket in Python?</p>",
+   "o": [
+    "<code>s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)</code>",
+    "<code>s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)</code>",
+    "<code>s = socket.socket(socket.UDP, socket.DATAGRAM)</code>",
+    "<code>s = socket.socket(socket.IP, socket.UDP)</code>"
+   ]
+  },
+  "13": {
+   "why": "The client starts the conversation, so nobody needs to know its port in advance. The operating system lends it a free one.",
+   "miss": {
+    "0": {
+     "why": "A server chooses its port itself, and it must be the known one.",
+     "tag": "ephemeral-vs-well-known"
+    },
+    "2": {
+     "why": "Port 53 is the fixed, well-known port of DNS.",
+     "tag": "ephemeral-vs-well-known"
+    }
+   },
+   "prompt": "<p>In which case does the operating system have to assign an ephemeral port?</p>"
+  },
+  "26": {
+   "why": "HTTP/1.0 uses nonpersistent connections by default, so the server closes after the response.",
+   "miss": {
+    "0": {
+     "why": "That is the default since HTTP/1.1. Look at the version in the request line.",
+     "tag": "persistent-vs-nonpersistent"
+    }
+   },
+   "prompt": "<p>A server receives this request, with no other headers:</p><pre style=\"white-space:pre-wrap\">GET /index.html HTTP/1.0\nHost: www.example.com</pre><p>What will it assume about the connection?</p>",
+   "o": [
+    "It will keep the connection open by default",
+    "It will close the connection by default",
+    "It must ask the client first",
+    "It will always pipeline requests"
+   ]
+  },
+  "28": {
+   "why": "A nonpersistent connection carries one request and one response, so 4 objects need 4 connections.",
+   "miss": {
+    "0": {
+     "why": "One connection for all objects is the persistent case.",
+     "tag": "persistent-vs-nonpersistent"
+    }
+   },
+   "prompt": "<p>With nonpersistent HTTP, what does downloading 4 objects from the same server require?</p>"
+  },
+  "29": {
+   "why": "HTTP/1.1 keeps the connection open unless one side asks to close it.",
+   "miss": {
+    "1": {
+     "why": "HTTP/1.0 closes after every response unless told otherwise.",
+     "tag": "persistent-vs-nonpersistent"
+    }
+   },
+   "prompt": "<p>Which version of HTTP made the persistent connection the default?</p>"
+  },
+  "43": {
+   "why": "The client starts with a SYN segment that carries its first sequence number.",
+   "miss": {
+    "0": {
+     "why": "An ACK confirms something. At the very beginning there is nothing to confirm.",
+     "tag": "syn-ack-order"
+    },
+    "1": {
+     "why": "FIN ends a connection.",
+     "tag": "syn-vs-fin"
+    }
+   },
+   "prompt": "<p>Which flag does the first step of opening a TCP connection set?</p>"
+  },
+  "44": {
+   "why": "TCP hands over a stream of bytes. The borders between the pieces that were written are not kept.",
+   "miss": {
+    "3": {
+     "why": "Separate datagrams are the way of UDP.",
+     "tag": "stream-vs-dgram"
+    },
+    "0": {
+     "why": "UDP keeps the borders between messages. TCP does not.",
+     "tag": "stream-vs-dgram"
+    }
+   },
+   "prompt": "<p>Which type of delivery does TCP provide?</p>"
+  },
+  "47": {
+   "why": "SCTP, a third transport protocol, joins the separate messages of UDP with the reliability of TCP. It was made with multimedia in mind.",
+   "miss": {
+    "3": {
+     "why": "HTTP is an application protocol that runs on top of TCP.",
+     "tag": "layer-jobs"
+    }
+   },
+   "prompt": "<p>Which protocol combines features of TCP and UDP for multimedia?</p>"
+  },
+  "48": {
+   "why": "FIN tells the other side that this direction has nothing more to send.",
+   "miss": {
+    "0": {
+     "why": "SYN opens a connection.",
+     "tag": "syn-vs-fin"
+    }
+   }
+  },
+  "22": {
+   "why": "An ACK is cumulative: it confirms everything before its number, so one ACK can move the window by several places.",
+   "miss": {
+    "0": {
+     "why": "One ACK can confirm several packets, for example when earlier ACKs were lost.",
+     "tag": "cumulative-ack"
+    },
+    "1": {
+     "why": "On a time-out the packets are sent again, but the window stays where it is.",
+     "tag": "window-direction"
+    }
+   },
+   "prompt": "<p>How does the sender's window move in Go-Back-N?</p>",
+   "o": [
+    "By one place for every ACK",
+    "Backward on a time-out",
+    "By the number of packets the ACK confirms",
+    "Without regard to the ACKs"
+   ]
+  },
+  "23": {
+   "why": "The receiver accepts only packet 1, so packet 2 is dropped, and ACK 1 repeats what is expected.",
+   "miss": {
+    "0": {
+     "why": "Keeping it would be Selective Repeat. Here the receiver window is 1.",
+     "tag": "gbn-vs-sr"
+    },
+    "1": {
+     "why": "ACK 3 would say that packets 1 and 2 have both arrived.",
+     "tag": "cumulative-ack"
+    }
+   },
+   "prompt": "<p>Go-Back-N with a sender window of 4 and a receiver window of 1. Packet 2 arrives while packet 1 is missing. What happens?</p>",
+   "o": [
+    "Packet 2 is stored in a buffer",
+    "The receiver sends ACK 3",
+    "The receiver drops packet 2 and sends ACK 1",
+    "The receiver sends a negative acknowledgment for 2"
+   ]
+  },
+  "25": {
+   "why": "Packet 0 was confirmed. The receiver dropped 2, 3 and 4 because 1 was missing, so everything from 1 on goes out again.",
+   "miss": {
+    "0": {
+     "why": "Only Selective Repeat would manage with packet 1 alone.",
+     "tag": "gbn-vs-sr"
+    },
+    "1": {
+     "why": "The lost packet itself must be sent too, and first.",
+     "tag": "gbn-from-lost"
+    },
+    "2": {
+     "why": "Packet 0 arrived and was acknowledged with ACK 1. The window has already passed it.",
+     "tag": "gbn-from-lost"
+    }
+   },
+   "prompt": "<p>A Go-Back-N sender sends packets 0, 1, 2, 3 and 4. Packet 1 is lost. Which packets are sent again after the time-out?</p>",
+   "o": [
+    "Packet 1 only",
+    "Packets 2, 3, 4",
+    "Packets 0, 1, 2, 3, 4",
+    "Packets 1, 2, 3, 4"
+   ],
+   "keyWhy": "What is sent again after a loss is asked three times in one midterm"
+  },
+  "27": {
+   "why": "The window size is the limit: 4 packets may wait for an ACK at the same time.",
+   "miss": {
+    "1": {
+     "why": "That is how many sequence numbers exist, not how many packets may be on the way.",
+     "tag": "window-vs-numbers"
+    },
+    "2": {
+     "why": "That would be the largest window of Go-Back-N with 3-bit numbers. The window here is 4.",
+     "tag": "window-vs-numbers"
+    }
+   },
+   "prompt": "<p>Selective Repeat with a window of 4 and sequence numbers from 0 to 7. How many packets can be unacknowledged at one time, at most?</p>"
+  },
+  "30": {
+   "why": "The receiver keeps 2 and 3 and waits. Only when packet 1 arrives can it deliver all three in order.",
+   "miss": {
+    "0": {
+     "why": "It has no reason to throw them away. They arrived well and lie inside its window.",
+     "tag": "gbn-vs-sr"
+    },
+    "1": {
+     "why": "The program above must get the data in order, so nothing is delivered before packet 1.",
+     "tag": "deliver-in-order"
+    },
+    "3": {
+     "why": "In Selective Repeat each ACK confirms one packet.",
+     "tag": "cumulative-ack"
+    }
+   },
+   "prompt": "<p>Selective Repeat: packets 0 to 3 are sent, packet 1 is lost, and packets 2 and 3 wait in the buffer. Packet 1 is sent again and lost again. What happens?</p>"
+  },
+  "31": {
+   "why": "The window covers S<sub>f</sub> to S<sub>f</sub> + 3, which is 5, 6, 7, 8. Packets 5 to 7 are out already, so only 8 is left.",
+   "miss": {
+    "1": {
+     "why": "Packet 9 lies outside: the window starts at 5 and is 4 wide.",
+     "tag": "window-start"
+    },
+    "2": {
+     "why": "That counts the window from the next packet. It starts at the oldest unacknowledged one, 5.",
+     "tag": "window-start"
+    },
+    "3": {
+     "why": "Only three packets, 5, 6 and 7, are on the way. One place is still free.",
+     "tag": "window-count"
+    }
+   },
+   "prompt": "<p>In Selective Repeat the oldest unacknowledged packet is S<sub>f</sub> = 5, the next to send is S<sub>n</sub> = 8, and the window size is 4. Which packets can the sender still send?</p>",
+   "o": [
+    "Packet 8",
+    "Packets 8 and 9",
+    "Packets 8, 9, 10, 11",
+    "None"
+   ],
+   "keyWhy": "Window position from its two pointers, asked with numbers"
+  },
+  "35": {
+   "why": "Packets that arrive early wait in the buffer until the missing one comes.",
+   "miss": {
+    "0": {
+     "why": "Cumulative ACKs belong to Go-Back-N. Here each ACK names one packet.",
+     "tag": "cumulative-ack"
+    },
+    "1": {
+     "why": "That is Go-Back-N.",
+     "tag": "gbn-vs-sr"
+    },
+    "2": {
+     "why": "It needs more memory: Go-Back-N stores nothing at the receiver.",
+     "tag": "sr-buffer"
+    }
+   },
+   "prompt": "<p>Which statement about Selective Repeat is true?</p>"
+  },
+  "36": {
+   "why": "Only the Selective Repeat receiver stores packets that arrive out of order, up to a whole window.",
+   "miss": {
+    "1": {
+     "why": "Its receiver window is 1. Early packets are dropped, not stored.",
+     "tag": "gbn-vs-sr"
+    }
+   },
+   "prompt": "<p>Which method needs the largest buffer at the receiver?</p>"
+  },
+  "37": {
+   "why": "In Selective Repeat an ACK confirms one packet and says nothing about the others.",
+   "miss": {
+    "0": {
+     "why": "That would be a cumulative ACK.",
+     "tag": "cumulative-ack"
+    },
+    "2": {
+     "why": "That is what ACK 5 means in Go-Back-N: everything before 5.",
+     "tag": "cumulative-ack"
+    },
+    "3": {
+     "why": "\"Expected next\" is the meaning in Go-Back-N and in TCP.",
+     "tag": "cumulative-ack"
+    }
+   },
+   "prompt": "<p>In Selective Repeat, what does an ACK for packet 5 mean?</p>",
+   "o": [
+    "Packets 0 to 5 are received",
+    "Packet 5 is received",
+    "Packets 0 to 4 are received",
+    "Packet 5 is expected next"
+   ],
+   "keyWhy": "The two meanings of an ACK number decide most loss questions"
+  },
+  "46": {
+   "why": "Its ACKs are cumulative, as in Go-Back-N. Segments that arrive early are stored, as in Selective Repeat.",
+   "miss": {
+    "0": {
+     "why": "A pure Go-Back-N receiver would drop early segments. TCP stores them.",
+     "tag": "tcp-mix"
+    },
+    "1": {
+     "why": "In pure Selective Repeat every ACK confirms one packet. TCP's ACKs are cumulative.",
+     "tag": "tcp-mix"
+    }
+   },
+   "prompt": "<p>Which mechanisms does TCP use for reliability?</p>",
+   "o": [
+    "Go-Back-N only",
+    "Selective Repeat only",
+    "A combination of Go-Back-N and Selective Repeat",
+    "None of them"
+   ]
+  },
+  "49": {
+   "why": "One program writes faster than the other reads. The buffers hold the difference.",
+   "prompt": "<p>TCP has a sending and a receiving buffer. Which difference between the two programs makes them necessary?</p>",
+   "o": [
+    "They use different port numbers",
+    "They write and read at different rates",
+    "They run on different operating systems",
+    "They send segments of a fixed size"
+   ]
+  },
+  "51": {
+   "why": "The sender sees no valid ACK for that packet, so its timer runs out and the packet is sent again. The receiver acknowledges it once more.",
+   "miss": {
+    "0": {
+     "why": "A damaged ACK is worthless. The sender can not know what it said.",
+     "tag": "lost-ack"
+    },
+    "1": {
+     "why": "The receiver does not know that its ACK was damaged.",
+     "tag": "lost-ack"
+    }
+   },
+   "prompt": "<p>In Selective Repeat an ACK arrives damaged. How is this repaired?</p>"
+  },
+  "34": {
+   "why": "Flow control fits the speed of the sender to what the receiver can still store.",
+   "miss": {
+    "0": {
+     "why": "That is congestion control. It protects the network, not the receiver.",
+     "tag": "flow-vs-congestion"
+    },
+    "1": {
+     "why": "That is error control.",
+     "tag": "flow-vs-error"
+    }
+   }
+  },
+  "45": {
+   "why": "The receiver writes its free space, rwnd, into the window size field of every segment.",
+   "miss": {
+    "1": {
+     "why": "The acknowledgment number says which byte is expected next, not how much space is left.",
+     "tag": "ack-vs-window"
+    }
+   },
+   "prompt": "<p>Which TCP field tells how much data the receiver can still accept?</p>",
+   "o": [
+    "Sequence number",
+    "Acknowledgment number",
+    "Window size (rwnd)",
+    "Urgent pointer"
+   ]
+  },
+  "50": {
+   "why": "With flow control the sender never has more unacknowledged data on the way than the receiver has room for.",
+   "miss": {
+    "1": {
+     "why": "Congestion control watches the network in between. The receiver's buffer is the job of flow control.",
+     "tag": "flow-vs-congestion"
+    }
+   },
+   "prompt": "<p>Which TCP feature keeps the sender from overflowing the receiver's buffer?</p>",
+   "o": [
+    "Window scaling",
+    "Congestion control",
+    "The time-wait timer",
+    "Flow control"
+   ]
+  },
+  "5": {
+   "why": "The reader fetches the mail when it is ready: the client pulls it from the server.",
+   "miss": {
+    "2": {
+     "why": "SMTP pushes mail toward the mailbox. IMAP4 works at the other end.",
+     "tag": "push-vs-pull"
+    }
+   },
+   "prompt": "<p>Which strategy does IMAP4 follow?</p>",
+   "o": [
+    "Both push and pull at once",
+    "Push first, then pull",
+    "Push",
+    "Pull"
+   ]
+  },
+  "17": {
+   "why": "In active mode the client names a port, and the server connects to it from its port 20.",
+   "miss": {
+    "0": {
+     "why": "The client opens the data connection in passive mode.",
+     "tag": "active-vs-passive"
+    }
+   },
+   "prompt": "<p>Which side opens the data connection in FTP active mode?</p>"
+  },
+  "18": {
+   "why": "SMTP pushes a message from mail server to mail server until it lies in the recipient's mailbox.",
+   "miss": {
+    "0": {
+     "why": "The step from the mailbox to the reader is a pull, with POP3 or IMAP4.",
+     "tag": "push-vs-pull"
+    },
+    "2": {
+     "why": "Storing is done by the mail server itself. SMTP only moves the message.",
+     "tag": "smtp-job"
+    }
+   },
+   "prompt": "<p>What is the main job of SMTP?</p>",
+   "o": [
+    "Deliver mail from the mailbox to the reader",
+    "Encrypt mail on its way",
+    "Store mail on the mail server",
+    "Transfer mail between mail servers"
+   ]
+  },
+  "19": {
+   "why": "The sender pushes the message to its server, and the servers push it on: SMTP twice. The recipient pulls it with POP3 or IMAP4.",
+   "miss": {
+    "1": {
+     "why": "Between two mail servers the message is pushed, so B is SMTP as well.",
+     "tag": "push-vs-pull"
+    },
+    "2": {
+     "why": "POP3 pulls mail out of a mailbox. The sender needs to push.",
+     "tag": "push-vs-pull"
+    }
+   },
+   "prompt": "<p>The figure shows the path of an e-mail from Alice to Bob. Which protocols are A, B and C?</p>",
+   "o": [
+    "A: SMTP, B: SMTP, C: POP3 or IMAP4",
+    "A: SMTP, B: POP3, C: IMAP4",
+    "A: POP3, B: SMTP, C: IMAP4",
+    "A: HTTP, B: POP3, C: SMTP"
+   ],
+   "figjs": "{sys:'net-switch',fig:'topo',w:560,h:130,title:'Alice, her mail server, the mail server of Bob, and Bob, joined by the steps A, B and C',nodes:[{id:'U',x:50,y:70,label:'Alice'},{id:'M1',t:'server',x:200,y:70,label:'mail server'},{id:'M2',t:'server',x:360,y:70,label:'mail server'},{id:'V',x:510,y:70,label:'Bob'}],links:[{a:'U',b:'M1',arrow:'b',label:'A',dy:-14,lc:'b'},{a:'M1',b:'M2',arrow:'b',label:'B',dy:-14,lc:'b'},{a:'M2',b:'V',arrow:'b',label:'C',dy:-14,lc:'b'}]}"
+  },
+  "20": {
+   "why": "After PASV the server names a port, and the client opens the data connection to it.",
+   "miss": {
+    "0": {
+     "why": "That is active mode.",
+     "tag": "active-vs-passive"
+    },
+    "2": {
+     "why": "Port 20 is used in active mode. In passive mode the server chooses a port.",
+     "tag": "active-vs-passive"
+    },
+    "3": {
+     "why": "FTP always keeps control and data on two connections.",
+     "tag": "control-vs-data"
+    }
+   },
+   "prompt": "<p>Which statement is true for the passive mode of FTP?</p>"
+  },
+  "21": {
+   "why": "Port 21 is for the commands. Port 20 is for the data in active mode.",
+   "miss": {
+    "0": {
+     "why": "Port 20 is the data connection in active mode.",
+     "tag": "control-vs-data"
+    },
+    "1": {
+     "why": "Port 22 is SSH.",
+     "tag": "port-numbers"
+    },
+    "2": {
+     "why": "Port 23 is TELNET.",
+     "tag": "port-numbers"
+    }
+   },
+   "prompt": "<p>Which TCP port does the FTP control connection use by default?</p>"
+  },
+  "24": {
+   "why": "With two connections, commands can still be sent while a file is moving.",
+   "miss": {
+    "2": {
+     "why": "It uses more ports, not fewer.",
+     "tag": "control-vs-data"
+    }
+   },
+   "prompt": "<p>Why does FTP keep control and data on separate connections?</p>"
+  },
+  "32": {
+   "why": "HTTP forgets every request. The cookie comes back with each one, so the server recognizes the client.",
+   "miss": {
+    "0": {
+     "why": "Sharing one connection is the job of persistent connections.",
+     "tag": "cookie-vs-connection"
+    }
+   },
+   "prompt": "<p>What are cookies mainly used for?</p>"
+  },
+  "33": {
+   "why": "Max-Age gives the life of the cookie in seconds: 3600 seconds, one hour.",
+   "miss": {
+    "0": {
+     "why": "That is the case when no Max-Age and no expiry date is given.",
+     "tag": "cookie-age"
+    }
+   },
+   "prompt": "<p>A browser receives this response:</p><pre style=\"white-space:pre-wrap\">HTTP/1.1 200 OK\nSet-Cookie: theme=dark; Max-Age=3600</pre><p>How long does the cookie live?</p>"
+  }
+ }
+}

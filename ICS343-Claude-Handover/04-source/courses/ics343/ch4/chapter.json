@@ -1,0 +1,16 @@
+{
+ "id": "ch4",
+ "num": 4,
+ "short": "LANs",
+ "title": "Local Area Networks",
+ "legacy": true,
+ "legacy_ids": true,
+ "legacyKey": "ics343-ch4-lans-v1",
+ "files": ["content.js", "widgets.js", "widgets2.js", "widgets3.js", "questions.js", "@tutor.js"],
+ "exports": {"notes": "WIDGET_NOTE", "ops": "LAN", "opdoc": "OPDOC", "scope": "SCOPE"},
+ "tutor": {
+  "focus": "Chapter 4: Local Area Networks (book chapters 3 and 4). The student is learning this chapter from these slides, often for the first time, and wants to understand it.",
+  "numbers": "every computed number (bit reversal, address type, efficiency, delays, dmax, Fmin, padding, Manchester levels) must come from the calc tool (ops ch4.*) when it is available. Never do arithmetic in your head.",
+  "calcTopics": "MAC bits and type, efficiency, CSMA/CD dmax and Fmin, frame padding, Manchester"
+ }
+}

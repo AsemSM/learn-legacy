@@ -1,0 +1,363 @@
+{
+ "chapter": "ch8",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 316 · Chapter 8|Singleton: one object for the whole program|",
+   "s": 0,
+   "t": "SWE 316 · Chapter 8",
+   "h": "Singleton: one object for the whole program",
+   "q": ""
+  },
+  {
+   "id": "journey",
+   "fp": "0|The whole pattern as one story|The ID generator story|",
+   "s": 0,
+   "t": "The whole pattern as one story",
+   "h": "The ID generator story",
+   "q": ""
+  },
+  {
+   "id": "many-objects-problem",
+   "fp": "1|Why only one|Two generators hand out the same ID|",
+   "s": 1,
+   "t": "Why only one",
+   "h": "Two generators hand out the same ID",
+   "q": ""
+  },
+  {
+   "id": "intent",
+   "fp": "1|Why only one|The intent, word for word|",
+   "s": 1,
+   "t": "Why only one",
+   "h": "The intent, word for word",
+   "q": ""
+  },
+  {
+   "id": "check-intent",
+   "fp": "1|Check · Intent|True or false|[Singleton] The intent of the Singleton pattern is to ensure a class only has one instance, and provide a local point of access to it.",
+   "s": 1,
+   "t": "Check · Intent",
+   "h": "True or false",
+   "q": "[Singleton] The intent of the Singleton pattern is to ensure a class only has one instance, and provide a local point of access to it."
+  },
+  {
+   "id": "structure",
+   "fp": "2|Structure|One class that holds itself|",
+   "s": 2,
+   "t": "Structure",
+   "h": "One class that holds itself",
+   "q": ""
+  },
+  {
+   "id": "consequences",
+   "fp": "2|Structure|What you gain: control, correctness, and a variable number|",
+   "s": 2,
+   "t": "Structure",
+   "h": "What you gain: control, correctness, and a variable number",
+   "q": ""
+  },
+  {
+   "id": "check-structure",
+   "fp": "2|Check · Structure|How clients reach the instance|In the Singleton pattern, clients access the Singleton instance:",
+   "s": 2,
+   "t": "Check · Structure",
+   "h": "How clients reach the instance",
+   "q": "In the Singleton pattern, clients access the Singleton instance:"
+  },
+  {
+   "id": "three-lines",
+   "fp": "3|The code|Three lines make a Singleton|",
+   "s": 3,
+   "t": "The code",
+   "h": "Three lines make a Singleton",
+   "q": ""
+  },
+  {
+   "id": "why-static",
+   "fp": "3|The code|Why getInstance must be static|",
+   "s": 3,
+   "t": "The code",
+   "h": "Why getInstance must be static",
+   "q": ""
+  },
+  {
+   "id": "lazy-trace",
+   "fp": "3|The code|Lazy: create on the first call|",
+   "s": 3,
+   "t": "The code",
+   "h": "Lazy: create on the first call",
+   "q": ""
+  },
+  {
+   "id": "activity-id-generator",
+   "fp": "3|The code|Building it: a unique ID generator|",
+   "s": 3,
+   "t": "The code",
+   "h": "Building it: a unique ID generator",
+   "q": ""
+  },
+  {
+   "id": "gui-example",
+   "fp": "3|The code|Singleton in GUI components: one frame|",
+   "s": 3,
+   "t": "The code",
+   "h": "Singleton in GUI components: one frame",
+   "q": ""
+  },
+  {
+   "id": "check-past-p17a",
+   "fp": "3|Check · The code|Two mistakes in SingletonLogger: the first|Identify two mistakes in this code. Give the line number, the issue, and the code fix.<pre class=\"code\">/* 01 */ public class SingletonLogger {\n/* 02 */     private static SingletonLogger instance;\n/* 03 */     private static SingletonLogger() {\n/* 04 */         //\n/* 05 */     }\n/* 06 */     public static SingletonLogger getInstance() {\n/* 07 */         if (instance == null) {\n/* 08 */             System.out.println(\"New logger object created!\");\n/* 09 */             instance = new SingletonLogger();\n/* 10 */         }\n/* 11 */         return instance;\n/* 12 */     }\n/* 13 */ }\n/* 14 */ // =====================\n/* 15 */ class App {\n/* 16 */     public static void main(String[] args) {\n/* 17 */         SingletonLogger sing = new SingletonLogger().getInstance();\n/* 18 */     }\n/* 19 */ }\n</pre>(a) First mistake. Choose the correct answer.",
+   "s": 3,
+   "t": "Check · The code",
+   "h": "Two mistakes in SingletonLogger: the first",
+   "q": "Identify two mistakes in this code. Give the line number, the issue, and the code fix.<pre class=\"code\">/* 01 */ public class SingletonLogger {\n/* 02 */     private static SingletonLogger instance;\n/* 03 */     private static SingletonLogger() {\n/* 04 */         //\n/* 05 */     }\n/* 06 */     public static SingletonLogger getInstance() {\n/* 07 */         if (instance == null) {\n/* 08 */             System.out.println(\"New logger object created!\");\n/* 09 */             instance = new SingletonLogger();\n/* 10 */         }\n/* 11 */         return instance;\n/* 12 */     }\n/* 13 */ }\n/* 14 */ // =====================\n/* 15 */ class App {\n/* 16 */     public static void main(String[] args) {\n/* 17 */         SingletonLogger sing = new SingletonLogger().getInstance();\n/* 18 */     }\n/* 19 */ }\n</pre>(a) First mistake. Choose the correct answer."
+  },
+  {
+   "id": "what-is-a-thread",
+   "fp": "4|Thread trouble|A thread is a worker that runs your code|",
+   "s": 4,
+   "t": "Thread trouble",
+   "h": "A thread is a worker that runs your code",
+   "q": ""
+  },
+  {
+   "id": "cracked",
+   "fp": "4|Thread trouble|\"Somebody was able to crack your program!!\"|",
+   "s": 4,
+   "t": "Thread trouble",
+   "h": "\"Somebody was able to crack your program!!\"",
+   "q": ""
+  },
+  {
+   "id": "be-the-jvm",
+   "fp": "4|Thread trouble|Be the JVM: two threads, two objects|",
+   "s": 4,
+   "t": "Thread trouble",
+   "h": "Be the JVM: two threads, two objects",
+   "q": ""
+  },
+  {
+   "id": "fix-synchronized",
+   "fp": "4|Thread trouble|Fix 1: synchronize the method|",
+   "s": 4,
+   "t": "Thread trouble",
+   "h": "Fix 1: synchronize the method",
+   "q": ""
+  },
+  {
+   "id": "check-practice-5b",
+   "fp": "4|Check · Threads|Two threads, one connection|The DatabaseConnection access method is now <code>public static</code> and still uses the lazy check <code>if (connection == null)</code>. b. Two threads call the access method at the same moment, before any instance exists. What can go wrong? Show one way to fix it. Choose the correct answer.",
+   "s": 4,
+   "t": "Check · Threads",
+   "h": "Two threads, one connection",
+   "q": "The DatabaseConnection access method is now <code>public static</code> and still uses the lazy check <code>if (connection == null)</code>. b. Two threads call the access method at the same moment, before any instance exists. What can go wrong? Show one way to fix it. Choose the correct answer."
+  },
+  {
+   "id": "three-forms",
+   "fp": "5|Ways to create|Early instantiation: no if, created when the class loads|",
+   "s": 5,
+   "t": "Ways to create",
+   "h": "Early instantiation: no if, created when the class loads",
+   "q": ""
+  },
+  {
+   "id": "check-past-p08a",
+   "fp": "5|Check · Instantiation forms|Name this implementation|In multi-threaded applications, implementing the singleton pattern should be different. One possible implementation:<pre class=\"code\">/* 01 */ class Singleton {\n/* 02 */     private static Singleton instance = new Singleton();\n/* 03 */     private Singleton() { ... }\n/* 04 */     public static Singleton getInstance() {\n/* 05 */         return instance;\n/* 06 */     }\n/* 07 */ }\n</pre>(a) This implementation is called:",
+   "s": 5,
+   "t": "Check · Instantiation forms",
+   "h": "Name this implementation",
+   "q": "In multi-threaded applications, implementing the singleton pattern should be different. One possible implementation:<pre class=\"code\">/* 01 */ class Singleton {\n/* 02 */     private static Singleton instance = new Singleton();\n/* 03 */     private Singleton() { ... }\n/* 04 */     public static Singleton getInstance() {\n/* 05 */         return instance;\n/* 06 */     }\n/* 07 */ }\n</pre>(a) This implementation is called:"
+  },
+  {
+   "id": "double-locking",
+   "fp": "5|Ways to create|Double locking: check, lock, check again|",
+   "s": 5,
+   "t": "Ways to create",
+   "h": "Double locking: check, lock, check again",
+   "q": ""
+  },
+  {
+   "id": "check-past-p09",
+   "fp": "5|Check · Instantiation forms|Complete the double-locking getInstance|Complete the <code>getInstance</code> method using lazy instantiation with the double-locking mechanism.<pre class=\"code\">public class SingletonLogger {\n    private static SingletonLogger instance = null;\n    private SingletonLogger() { ... }\n    public static SingletonLogger getInstance() {\n        // your code here\n        return instance;\n    }\n}\n</pre>Write the code that replaces <code>// your code here</code>. Choose the correct answer.",
+   "s": 5,
+   "t": "Check · Instantiation forms",
+   "h": "Complete the double-locking getInstance",
+   "q": "Complete the <code>getInstance</code> method using lazy instantiation with the double-locking mechanism.<pre class=\"code\">public class SingletonLogger {\n    private static SingletonLogger instance = null;\n    private SingletonLogger() { ... }\n    public static SingletonLogger getInstance() {\n        // your code here\n        return instance;\n    }\n}\n</pre>Write the code that replaces <code>// your code here</code>. Choose the correct answer."
+  },
+  {
+   "id": "forms-compare",
+   "fp": "5|Ways to create|Four versions side by side|",
+   "s": 5,
+   "t": "Ways to create",
+   "h": "Four versions side by side",
+   "q": ""
+  },
+  {
+   "id": "check-past-p13a",
+   "fp": "5|Check · Instantiation forms|Lazy or early for the database?|An application needs access to the database for only 10% of user requests. Which singleton implementation is more suitable for the database connection object?",
+   "s": 5,
+   "t": "Check · Instantiation forms",
+   "h": "Lazy or early for the database?",
+   "q": "An application needs access to the database for only 10% of user requests. Which singleton implementation is more suitable for the database connection object?"
+  },
+  {
+   "id": "uses",
+   "fp": "6|Where it is used|Four places a Singleton fits|",
+   "s": 6,
+   "t": "Where it is used",
+   "h": "Four places a Singleton fits",
+   "q": ""
+  },
+  {
+   "id": "story-recap",
+   "fp": "6|Where it is used|Explain it, then check the chain|",
+   "s": 6,
+   "t": "Where it is used",
+   "h": "Explain it, then check the chain",
+   "q": ""
+  },
+  {
+   "id": "summary",
+   "fp": "6|Where it is used|Summary on one screen|",
+   "s": 6,
+   "t": "Where it is used",
+   "h": "Summary on one screen",
+   "q": ""
+  },
+  {
+   "id": "check-uses",
+   "fp": "6|Check · Uses|Where a Singleton fits|Which of the following is a typical use of the Singleton pattern?",
+   "s": 6,
+   "t": "Check · Uses",
+   "h": "Where a Singleton fits",
+   "q": "Which of the following is a typical use of the Singleton pattern?"
+  },
+  {
+   "id": "check-past-p12",
+   "fp": "7|Check · Mixed review|Make Logger a thread-safe Singleton|Consider this Logger class:<pre class=\"code\">/* 01 */ public class Logger {\n/* 02 */     private static final String LOG_FILE = \"log.txt\";\n/* 03 */\n/* 04 */     public void log(String message) {\n/* 05 */         try (BufferedWriter writer = new BufferedWriter(new FileWriter(LOG_FILE, true))) {\n/* 06 */             writer.write(message);\n/* 07 */             writer.newLine();\n/* 08 */         } catch (IOException e) {\n/* 09 */             System.err.println(\"Failed to log message: \" + e.getMessage());\n/* 10 */         }\n/* 11 */     }\n/* 12 */ }\n</pre>(a) Write the additional lines of code needed for this class to become a Singleton. Make sure your implementation takes multi-threading into consideration. Choose the correct answer.",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "Make Logger a thread-safe Singleton",
+   "q": "Consider this Logger class:<pre class=\"code\">/* 01 */ public class Logger {\n/* 02 */     private static final String LOG_FILE = \"log.txt\";\n/* 03 */\n/* 04 */     public void log(String message) {\n/* 05 */         try (BufferedWriter writer = new BufferedWriter(new FileWriter(LOG_FILE, true))) {\n/* 06 */             writer.write(message);\n/* 07 */             writer.newLine();\n/* 08 */         } catch (IOException e) {\n/* 09 */             System.err.println(\"Failed to log message: \" + e.getMessage());\n/* 10 */         }\n/* 11 */     }\n/* 12 */ }\n</pre>(a) Write the additional lines of code needed for this class to become a Singleton. Make sure your implementation takes multi-threading into consideration. Choose the correct answer."
+  },
+  {
+   "id": "concept-index",
+   "fp": "7|Concept index|Jump to the slide that explains each idea|",
+   "s": 7,
+   "t": "Concept index",
+   "h": "Jump to the slide that explains each idea",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "7|Finish||",
+   "s": 7,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-14"
+  },
+  {
+   "id": "check-code",
+   "fp": "3|Check · The code|What is missing here?|A student writes:<pre class=\"code\">public class Config {\n    private static Config instance;\n    public Config() { }\n    public static Config getInstance() {\n        if (instance == null) instance = new Config();\n        return instance;\n    }\n}</pre>Why is this not a correct Singleton?",
+   "s": 3,
+   "t": "Check · The code",
+   "h": "What is missing here?",
+   "q": "A student writes:<pre class=\"code\">public class Config {\n    private static Config instance;\n    public Config() { }\n    public static Config getInstance() {\n        if (instance == null) instance = new Config();\n        return instance;\n    }\n}</pre>Why is this not a correct Singleton?",
+   "retired": "2026-12-14"
+  },
+  {
+   "id": "check-forms",
+   "fp": "5|Check · Instantiation forms|Which form has no if?|<pre class=\"code\">private static Singleton instance = new Singleton();\nprivate Singleton() { }\npublic static Singleton getInstance() { return instance; }</pre>Which statement about this code is true?",
+   "s": 5,
+   "t": "Check · Instantiation forms",
+   "h": "Which form has no if?",
+   "q": "<pre class=\"code\">private static Singleton instance = new Singleton();\nprivate Singleton() { }\npublic static Singleton getInstance() { return instance; }</pre>Which statement about this code is true?",
+   "retired": "2026-12-14"
+  },
+  {
+   "id": "check-mixed-a",
+   "fp": "7|Check · Mixed review|Calling it from a client|In a client class, which expression correctly gets the logger, given a correct Singleton <code>SingletonLogger</code>? (It goes after <code>SingletonLogger sing = </code>.)",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "Calling it from a client",
+   "q": "In a client class, which expression correctly gets the logger, given a correct Singleton <code>SingletonLogger</code>? (It goes after <code>SingletonLogger sing = </code>.)",
+   "retired": "2026-12-14"
+  },
+  {
+   "id": "check-past-p17b",
+   "fp": "3|Check · The code|Two mistakes in SingletonLogger: the second|Identify two mistakes in this code. Give the line number, the issue, and the code fix.<pre class=\"code\">/* 01 */ public class SingletonLogger {\n/* 02 */     private static SingletonLogger instance;\n/* 03 */     private static SingletonLogger() {\n/* 04 */         //\n/* 05 */     }\n/* 06 */     public static SingletonLogger getInstance() {\n/* 07 */         if (instance == null) {\n/* 08 */             System.out.println(\"New logger object created!\");\n/* 09 */             instance = new SingletonLogger();\n/* 10 */         }\n/* 11 */         return instance;\n/* 12 */     }\n/* 13 */ }\n/* 14 */ // =====================\n/* 15 */ class App {\n/* 16 */     public static void main(String[] args) {\n/* 17 */         SingletonLogger sing = new SingletonLogger().getInstance();\n/* 18 */     }\n/* 19 */ }\n</pre>(b) Second mistake.",
+   "s": 3,
+   "t": "Check · The code",
+   "h": "Two mistakes in SingletonLogger: the second",
+   "q": "Identify two mistakes in this code. Give the line number, the issue, and the code fix.<pre class=\"code\">/* 01 */ public class SingletonLogger {\n/* 02 */     private static SingletonLogger instance;\n/* 03 */     private static SingletonLogger() {\n/* 04 */         //\n/* 05 */     }\n/* 06 */     public static SingletonLogger getInstance() {\n/* 07 */         if (instance == null) {\n/* 08 */             System.out.println(\"New logger object created!\");\n/* 09 */             instance = new SingletonLogger();\n/* 10 */         }\n/* 11 */         return instance;\n/* 12 */     }\n/* 13 */ }\n/* 14 */ // =====================\n/* 15 */ class App {\n/* 16 */     public static void main(String[] args) {\n/* 17 */         SingletonLogger sing = new SingletonLogger().getInstance();\n/* 18 */     }\n/* 19 */ }\n</pre>(b) Second mistake.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-practice-5a",
+   "fp": "3|Check · The code|Three mistakes in DatabaseConnection|The developer wants only one database connection in the whole application:<pre class=\"code\">1  public class DatabaseConnection {\n2      public static DatabaseConnection connection;\n3\n4      public DatabaseConnection() {\n5          System.out.println(\"Connecting to DB...\");\n6      }\n7\n8      public DatabaseConnection getConnection() {\n9          if (connection == null) {\n10             connection = new DatabaseConnection();\n11         }\n12         return connection;\n13     }\n14 }\n</pre>a. Identify three mistakes in the above code. Specify the line number, issue, and fix the code.",
+   "s": 3,
+   "t": "Check · The code",
+   "h": "Three mistakes in DatabaseConnection",
+   "q": "The developer wants only one database connection in the whole application:<pre class=\"code\">1  public class DatabaseConnection {\n2      public static DatabaseConnection connection;\n3\n4      public DatabaseConnection() {\n5          System.out.println(\"Connecting to DB...\");\n6      }\n7\n8      public DatabaseConnection getConnection() {\n9          if (connection == null) {\n10             connection = new DatabaseConnection();\n11         }\n12         return connection;\n13     }\n14 }\n</pre>a. Identify three mistakes in the above code. Specify the line number, issue, and fix the code.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-threads",
+   "fp": "4|Check · Threads|True or false|[Singleton] Making getInstance <code>synchronized</code> fixes the two-thread problem, and it has no performance cost because only the first call ever waits for the lock.",
+   "s": 4,
+   "t": "Check · Threads",
+   "h": "True or false",
+   "q": "[Singleton] Making getInstance <code>synchronized</code> fixes the two-thread problem, and it has no performance cost because only the first call ever waits for the lock.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-practice-1d",
+   "fp": "4|Check · Threads|True or false|[Singleton Pattern] Lazy instantiation of a singleton is thread-safe by default in Java.",
+   "s": 4,
+   "t": "Check · Threads",
+   "h": "True or false",
+   "q": "[Singleton Pattern] Lazy instantiation of a singleton is thread-safe by default in Java.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-past-p16a",
+   "fp": "5|Check · Instantiation forms|True or false|[Singleton] If we use early instantiation, the JVM will ensure correct behaviour (that only one object is instantiated).",
+   "s": 5,
+   "t": "Check · Instantiation forms",
+   "h": "True or false",
+   "q": "[Singleton] If we use early instantiation, the JVM will ensure correct behaviour (that only one object is instantiated).",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-past-p08c",
+   "fp": "5|Check · Instantiation forms|The price of early instantiation|In multi-threaded applications, implementing the singleton pattern should be different. One possible implementation:<pre class=\"code\">/* 01 */ class Singleton {\n/* 02 */     private static Singleton instance = new Singleton();\n/* 03 */     private Singleton() { ... }\n/* 04 */     public static Singleton getInstance() {\n/* 05 */         return instance;\n/* 06 */     }\n/* 07 */ }\n</pre>(c) What is the main disadvantage of this approach?",
+   "s": 5,
+   "t": "Check · Instantiation forms",
+   "h": "The price of early instantiation",
+   "q": "In multi-threaded applications, implementing the singleton pattern should be different. One possible implementation:<pre class=\"code\">/* 01 */ class Singleton {\n/* 02 */     private static Singleton instance = new Singleton();\n/* 03 */     private Singleton() { ... }\n/* 04 */     public static Singleton getInstance() {\n/* 05 */         return instance;\n/* 06 */     }\n/* 07 */ }\n</pre>(c) What is the main disadvantage of this approach?",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-mixed-b",
+   "fp": "7|Check · Mixed review|Spot the small detail|<pre class=\"code\">/* 01 */ public class Printer {\n/* 02 */     private static Printer instance;\n/* 03 */     protected Printer() { }\n/* 04 */     public static Printer getInstance() {\n/* 05 */         if (instance == null) instance = new Printer();\n/* 06 */         return instance;\n/* 07 */     }\n/* 08 */ }</pre>This Printer is meant to be a Singleton, but one small detail still lets other classes make a second object. Give the line number and the fix.",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "Spot the small detail",
+   "q": "<pre class=\"code\">/* 01 */ public class Printer {\n/* 02 */     private static Printer instance;\n/* 03 */     protected Printer() { }\n/* 04 */     public static Printer getInstance() {\n/* 05 */         if (instance == null) instance = new Printer();\n/* 06 */         return instance;\n/* 07 */     }\n/* 08 */ }</pre>This Printer is meant to be a Singleton, but one small detail still lets other classes make a second object. Give the line number and the fix.",
+   "retired": "2026-12-15"
+  }
+ ]
+}

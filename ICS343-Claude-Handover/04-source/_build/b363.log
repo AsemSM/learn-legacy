@@ -1,0 +1,11 @@
+warning: Markdown export not embedded (the Copy / Download links stay hidden): public build: the Markdown export carries the private origin record, so it is left out
+system web-live (Live web code panels and the app booklet (web)): kinds none; files systems/web-live/css.js, systems/web-live/code.js, systems/web-live/shims/http.js, systems/web-live/shims/express.js, systems/web-live/shims/misc.js, systems/web-live/shims/mongoose.js, systems/web-live/shims/axios.js, systems/web-live/shims/jwt.js, systems/web-live/shims/weblibs.js, systems/web-live/shims/trace.js, systems/web-live/frame.js, systems/web-live/host.js, systems/web-live/session.js, systems/web-live/panel.js, systems/web-live/seq.js, systems/web-live/dbview.js, systems/web-live/trace.js, systems/web-live/booklet.js, systems/web-live/link.js, systems/web-live/hover.js, systems/web-live/api.js
+system ui-palette (Colour look switch (Classic grey, Glass, Workbench, Sepia, Dark glass)): kinds none; files systems/ui-palette/palette.js, systems/ui-palette/aglass.css.js
+booklet sets: course-reg (12 questions), job-portal (12 questions), lost-found (12 questions), mock1 (50 questions), mock2 (50 questions)
+ch4 {"slides": 50, "sections": 6, "checks": 9, "book": 27, "ops": 0, "notes": 29, "calc_desc_bytes": 401, "css_classes": 15, "restyles_shared": []}
+ch5 {"slides": 49, "sections": 7, "checks": 9, "book": 27, "ops": 0, "notes": 34, "calc_desc_bytes": 396, "css_classes": 16, "restyles_shared": []}
+ch6 {"slides": 38, "sections": 7, "checks": 7, "book": 25, "ops": 0, "notes": 18, "calc_desc_bytes": 410, "css_classes": 24, "restyles_shared": []}
+ch7 {"slides": 45, "sections": 6, "checks": 9, "book": 25, "ops": 0, "notes": 26, "calc_desc_bytes": 412, "css_classes": 20, "restyles_shared": []}
+ch8 {"slides": 47, "sections": 8, "checks": 8, "book": 25, "ops": 0, "notes": 26, "calc_desc_bytes": 425, "css_classes": 35, "restyles_shared": []}
+review {"slides": 23, "sections": 9, "checks": 3, "book": 13, "ops": 0, "notes": 3, "calc_desc_bytes": 412, "css_classes": 8, "restyles_shared": []}
+built C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\_build\swe363\index.html 1877 KB

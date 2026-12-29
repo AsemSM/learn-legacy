@@ -1,0 +1,81 @@
+/* ===== course.css: styles the course level adds on top of lesson.css (injected after it). Same tokens, same graphite + steel. ===== */
+
+/* top bar: the crumb is the chapter switcher */
+.top .u1-title{border:0;background:none;padding:4px 8px;margin:-4px -8px;text-align:left;color:inherit;cursor:pointer;border-radius:10px;min-height:44px;justify-content:center;font:inherit}
+.top .u1-title:hover{background:var(--soft)}
+.top .u1-title .crumb{display:flex;align-items:center;gap:4px}
+.top .u1-title .crumb>span{overflow:hidden;text-overflow:ellipsis}
+.u1-chev{flex:none;opacity:.75}
+
+/* outline: course row, chapter rows, the current chapter's sections nested under it */
+.u1-course{margin-top:2px}
+.u1-home,.u1-ch-h{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;background:none;text-align:left;cursor:pointer;border-radius:8px;font:600 14.5px/1.3 var(--f-ui);color:var(--ink)}
+.u1-home:hover,.u1-ch-h:hover{background:var(--soft)}
+.u1-home{color:var(--muted);font-weight:500}
+.u1-home svg{flex:none;color:var(--muted)}
+.u1-home .u1-hn{font-weight:600;color:var(--ink)}
+.u1-home .c,.u1-ch-h .c{margin-left:auto;font:500 12px var(--f-ui);font-variant-numeric:tabular-nums;color:var(--muted)}
+.u1-ch{border-top:1px solid var(--line2);padding-top:4px;margin-top:2px}
+.u1-ch-h svg{flex:none}
+.u1-ch-h .u1-chn{flex:none;font:600 11.5px/1 var(--f-ui);letter-spacing:.03em;color:var(--muted);background:var(--soft);border:1px solid var(--line2);border-radius:6px;padding:4px 6px}
+.u1-ch.cur .u1-ch-h .u1-chn{color:var(--ink);border-color:var(--accent-line);background:var(--accent-soft)}
+.u1-ch-h .u1-cht{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u1-ch:not(.cur) .u1-ch-h{color:var(--muted);font-weight:500}
+.u1-ch:not(.cur) .u1-ch-h:hover{color:var(--ink)}
+.u1-secs{margin:2px 0 6px 10px;padding-left:2px;border-left:1px solid var(--line2);display:flex;flex-direction:column;gap:2px}
+.u1-secs .sec-h{gap:8px;padding:0 8px}
+.u1-secs .sec-h svg{flex:none}
+.u1-secs .sec-h>span:not(.c):not(.cdots){flex:1 1 auto;min-width:0}
+.u1-secs .sec-h .c{flex:none}
+/* a long row of check dots (Chapter 3 has dozens) wraps under itself instead of squeezing the section name */
+.u1-secs .sec-h .cdots{flex:0 1 auto;flex-wrap:wrap;max-width:64px;row-gap:3px;justify-content:flex-end}
+.u1-secs .item{padding-left:30px}
+.u1-secs .item .seen{left:17px}
+.u1-secs .item.prac::before{left:14px}
+.u1-mch{font:600 11px var(--f-ui);color:var(--muted);margin-right:4px}
+
+/* collapsed rail: course button, chapter squares, a hairline, then section rings */
+.u1-r-home{color:var(--muted)}
+.u1-r-home:hover{color:var(--ink)}
+.u1-r-ch svg text{font:700 12px var(--f-ui);fill:var(--muted)}
+.u1-r-ch.cur svg text{fill:var(--ink)}
+.u1-r-sep{display:block;width:26px;height:1px;background:var(--line);margin:6px 0 8px}
+
+/* course panel: chapters, Continue and Practice, Copy / Paste progress */
+.u1-cp{position:fixed;inset:0;z-index:25;background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);overflow:auto;
+  display:flex;justify-content:center;align-items:flex-start;padding:calc(72px + env(safe-area-inset-top,0px)) 16px calc(32px + env(safe-area-inset-bottom,0px))}
+.u1-cp[hidden]{display:none}
+.u1-cp-in{width:100%;max-width:640px;background:var(--side);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:20px 20px 22px;display:flex;flex-direction:column;gap:18px;font-family:var(--f-ui)}
+.u1-cp-h{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.u1-cp-tt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.u1-cp-h h2{font:600 24px/1.2 var(--f-head);color:var(--ink);outline:none}
+.u1-cp-list{display:flex;flex-direction:column;gap:10px}
+.u1-cp-ch{border:1px solid var(--line2);border-radius:14px;background:var(--card);padding:14px 14px 12px;display:flex;flex-direction:column;gap:12px}
+.u1-cp-ch.cur{border-color:var(--accent-line)}
+.u1-cp-top{display:flex;gap:12px;align-items:flex-start}
+.u1-cp-top svg{flex:none}
+.u1-cp-top svg text{font:700 13px var(--f-ui);fill:var(--ink)}
+.u1-cp-x{display:flex;flex-direction:column;gap:3px;min-width:0}
+.u1-cp-x b{font:600 16px/1.35 var(--f-ui);color:var(--ink)}
+.u1-cp-x .muted{font-size:13.5px;line-height:1.45}
+.u1-cp-rev{font:500 13px var(--f-ui);color:var(--bad)}
+.u1-cp-ch .ctl{display:flex;flex-wrap:wrap;gap:8px}
+.u1-cp-sync{border-top:1px solid var(--line2);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.u1-cp-sync p{font-size:14px;line-height:1.5}
+.u1-cp-sync .ctl{display:flex;flex-wrap:wrap;gap:8px}
+.u1-cp-ta{width:100%;min-height:96px;font:13px/1.4 var(--f-mono,monospace);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+#cpOut{display:flex;flex-direction:column;gap:8px}
+#cpOut p{font-size:14px}
+body.u1-cp-open{overflow:hidden}
+@media (max-width:899px){.u1-cp{padding:calc(12px + env(safe-area-inset-top,0px)) 10px calc(20px + env(safe-area-inset-bottom,0px))}.u1-cp-in{padding:16px 14px 18px}}
+
+/* Finish slide: the next chapter */
+.u1-next{gap:10px}
+.u1-next-t{display:flex;align-items:center;gap:10px;font:600 18px/1.35 var(--f-ui);color:var(--ink)}
+.u1-next-t svg{flex:none}
+.u1-next .ctl{display:flex;flex-wrap:wrap;gap:8px}
+.fin .u1-next+.card{padding-top:24px;border-top:1px solid var(--line2)}
+
+/* phone: 44 px targets in the course-level controls */
+@media (max-width:899px){.u1-home,.u1-ch-h{min-height:44px}.u1-cp-ch .ctl button,.u1-cp-sync .ctl button,.u1-next .ctl button{min-height:44px}}
+#cpClose{height:44px;min-height:44px}

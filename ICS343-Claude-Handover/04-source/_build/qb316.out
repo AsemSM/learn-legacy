@@ -1,0 +1,2 @@
+ITEMS 228 NOT OK {}
+ERRORS [('ics343', 390, 'small targets', 'home', [['qp-rail-c qp-rail-all', 37, 50], ['qp-lens', 181, 40], ['qp-mx-o', 155, 40], ['qp-mx-o', 155, 40], ['qp-mx-o', 103, 40], ['qp-mx-o', 103, 40]]), ('ics343', 390, 'small targets', 'home-key', [['qp-rail-c qp-rail-all', 37, 50], ['qp-lens', 181, 40]])]

@@ -1,0 +1,232 @@
+{
+ "01-hi-ch3-7": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 11111,
+  "tail": "lular, Wi-Fi, a hub-based LAN. \nEXAMPLE: Two friends calling each other on traditional home phones have a wire that is theirs alone: point-to-point. The same two friends on cellular phones are sharing the air with everyone else nearby: broadcast. Same conversation, different kind of link. \nREMEMBER LINE: Point-to-point: two devices, whole capacity. Broadcast: shared, each pair gets part.\n\nTASK: Hi"
+ },
+ "02-hello-ch4-31": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 7725,
+  "tail": ", watch efficiency drop\nON SLIDE: \nINTERACTIVE ON THE SLIDE: Model: cable length, frame size and rate. It draws the cable against the length of one frame on the wire (a = how many frames fit on the medium) and shows the slide working. Slide example 2500 m, 512 bits, 10 Mbps: propagation 12.5 us, transmission 51.2 us, a = 0.244, efficiency 39.0%. 500 m gives 76.2%, 1000 m gives 61.5%.\n\nTASK: hello!"
+ },
+ "03-hi-check-ch3-10": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 10978,
+  "tail": "rivate): B: MAC is the optional sublayer, not the essential one. Framing and error control are DLC jobs, and every link needs them. | C: MAC is only for broadcast links. Two routers on a dedicated line never compete for the medium. | D: The physical layer only moves bits. Something still has to build frames and handle errors, and that is the data-link layer.\nSTUDENT: has not answered yet\n\nTASK: Hi"
+ },
+ "04-salam-ar-ch6-13": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 9297,
+  "tail": "ut of every port except 4. It learns D → port 4. 3. A is known, so it goes out of port 1 only. The switch learns B → port 2. 4. D is known, so it goes out of port 4. The switch learns C → port 3. After four frames it knows every station.\nINTERACTIVE ON THE SLIDE: Step player: A->D flood 2,3,4 learn A1; D->B flood 1,2,3 learn D4; B->A forward 1 learn B2; C->D forward 4 learn C3.\n\nTASK: السلام عليكم"
+ },
+ "05-thanks-ch3-9": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 11013,
+  "tail": " a hub LAN) need the MAC sublayer.\nINTERACTIVE ON THE SLIDE: A1 model: pick Wi-Fi, PPP line, leased line or Ethernet hub; a slider sets pairs talking at once (1 to 3, broadcast only) and the capacity bar splits 100, 50 or 33 percent per pair; the DLC/MAC stack shows MAC only for the broadcast links (Wi-Fi, hub). PPP and leased line are point-to-point: one pair, 100 percent, DLC only.\n\nTASK: thanks"
+ },
+ "06-thanks-long-ch6-19": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 9539,
+  "tail": "ds one frame, both flood (2 copies on LAN 2, tables A|1), then each floods the other copy back up (2 copies on LAN 1, tables wrongly A|2), forever; copies carried go 1, 3, 5, 7 and D receives 2, 2, 4, 4. One switch: 1 copy, then quiet (single point of failure). Two switches with port 2 of Switch 2 blocking: D gets 1 copy, no loop, cable still plugged in.\n\nTASK: thank you so much, that helped a lot"
+ },
+ "07-qmark-ch3-8": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 10942,
+  "tail": " compete with, so a point-to-point link needs no MAC sublayer . Modules 4 and 5 are all MAC, and CSMA/CD in Chapter 4 is a MAC protocol. \nON SLIDE: \nData-link control \nMedia access control \na. Broadcast link DLC + MAC \nData-link control \n(empty) \nb. Point-to-point link DLC only \nREMEMBER LINE: DLC: jobs common to both kinds of link. MAC: sharing the medium, needed only on broadcast links.\n\nTASK: ?"
+ },
+ "08-dontget-ch3-8": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 10955,
+  "tail": ", so a point-to-point link needs no MAC sublayer . Modules 4 and 5 are all MAC, and CSMA/CD in Chapter 4 is a MAC protocol. \nON SLIDE: \nData-link control \nMedia access control \na. Broadcast link DLC + MAC \nData-link control \n(empty) \nb. Point-to-point link DLC only \nREMEMBER LINE: DLC: jobs common to both kinds of link. MAC: sharing the medium, needed only on broadcast links.\n\nTASK: I don't get it"
+ },
+ "09-short-ch3-7": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 11145,
+  "tail": "AMPLE: Two friends calling each other on traditional home phones have a wire that is theirs alone: point-to-point. The same two friends on cellular phones are sharing the air with everyone else nearby: broadcast. Same conversation, different kind of link. \nREMEMBER LINE: Point-to-point: two devices, whole capacity. Broadcast: shared, each pair gets part.\n\nTASK: is wifi point-to-point or broadcast?"
+ },
+ "10-short-ch4-16": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 8524,
+  "tail": "the type is the last bit of byte 1: 0 for unicast, 1 for multicast. Remember from the last slide that bytes are sent reversed. That makes this deciding bit the very first bit on the wire , so a receiver knows the address type almost instantly. \nREMEMBER LINE: Second hex digit: even = unicast, odd = multicast. All F = broadcast. The source is always unicast.\n\nTASK: what does FF:FF:FF:FF:FF:FF mean?"
+ },
+ "11-yesno-ch6-11": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 8839,
+  "tail": "frame format stays the same . \nON SLIDE: Hub Switch Filtering None, out of every port By MAC, right port only Collisions Possible, shared medium None, send any time Mixed rates and media Not listed for hubs Yes, if the frame format is the same \nREMEMBER LINE: A switch can join different rates and media. The frame format must stay the same.\n\nTASK: can two stations on different switch ports collide?"
+ },
+ "12-calc-ch3-17": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 10941,
+  "tail": " \nON SLIDE: \nREMEMBER LINE: Count the special bytes first: each E or F in the data adds exactly one E.\nINTERACTIVE ON THE SLIDE: A2 build-it: payload buttons (tap cycles D, E, F), default D E D D F D D E E D F D; live stuffed line and count: 12 bytes, 5 special, 17 bytes D E E D D E F D D E E E E D E F D.\n\nTASK: a 10-byte payload has 2 flag bytes and 1 ESC byte. how long is it after byte stuffing?"
+ },
+ "13-calc-check-ch3-151": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 10790,
+  "tail": "s</b>.\nWHY OTHERS ARE WRONG (private): A: That halves T<sub>fr</sub>. Slotted ALOHA's window <b>is</b> T<sub>fr</sub>; it's half of the pure window, not half of T<sub>fr</sub>. | C: 4 ms = 2 × T<sub>fr</sub>, the <b>pure</b> ALOHA answer. | D: 0.5 ms is 250/500, the division upside down.\nSTUDENT: has not answered yet\n\nTASK: what is the vulnerable time for pure ALOHA with 1000-bit frames at 1 Mbps?"
+ },
+ "14-calc-ch4-31": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 7791,
+  "tail": ": cable length, frame size and rate. It draws the cable against the length of one frame on the wire (a = how many frames fit on the medium) and shows the slide working. Slide example 2500 m, 512 bits, 10 Mbps: propagation 12.5 us, transmission 51.2 us, a = 0.244, efficiency 39.0%. 500 m gives 76.2%, 1000 m gives 61.5%.\n\nTASK: what efficiency do I get with a 1000 m cable, 512-bit frames at 10 Mbps?"
+ },
+ "15-quizme-ch3-152": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 11218,
+  "tail": "ny and almost everything collides. The best point is in between: pure ALOHA peaks at S max = 0.184 at G = ½ , slotted ALOHA at 0.368 at G = 1. \nON SLIDE: \nREMEMBER LINE: Pure S = G·e^(−2G), max 0.184 at G = ½. Slotted S = G·e^(−G), max 0.368 at G = 1.\nINTERACTIVE ON THE SLIDE: Plot of S = G e^-2G (pure) and S = G e^-G (slotted) with a G slider; peaks 0.184 at G=1/2 and 0.368 at G=1.\n\nTASK: quiz me"
+ },
+ "16-offtopic-ch3-7": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 11147,
+  "tail": "PLE: Two friends calling each other on traditional home phones have a wire that is theirs alone: point-to-point. The same two friends on cellular phones are sharing the air with everyone else nearby: broadcast. Same conversation, different kind of link. \nREMEMBER LINE: Point-to-point: two devices, whole capacity. Broadcast: shared, each pair gets part.\n\nTASK: what's the best laptop to buy for uni?"
+ },
+ "17-ask-answer-ch3-18": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 10694,
+  "tail": " every flag <b>and</b> every ESC: 3 + 2 = 5 extra bytes, so 20 + 5 = <b>25</b>.\nWHY OTHERS ARE WRONG (private): A: That stuffs only the flags. ESC bytes in the data need an ESC in front of them too. | C: That stuffs only the ESCs. The flags are the reason stuffing exists. | D: Each special byte gets one ESC, not two extra bytes.\nSTUDENT: has not answered yet\n\nTASK: what's the answer to this check?"
+ },
+ "18-explain-check-ch3-6": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 10912,
+  "tail": "A: That counts routers. The number of links is one more than the number of routers in a chain. | C: One frame would only be true if the frame went end to end. Frames live on one link, and each router builds a new one. | D: That counts every encapsulation and decapsulation as a separate frame. Each frame is built once and opened once.\nSTUDENT: has not answered yet\n\nTASK: can you explain this slide?"
+ },
+ "19-mixed-ar-ch3-8": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 10964,
+  "tail": "int-to-point link needs no MAC sublayer . Modules 4 and 5 are all MAC, and CSMA/CD in Chapter 4 is a MAC protocol. \nON SLIDE: \nData-link control \nMedia access control \na. Broadcast link DLC + MAC \nData-link control \n(empty) \nb. Point-to-point link DLC only \nREMEMBER LINE: DLC: jobs common to both kinds of link. MAC: sharing the medium, needed only on broadcast links.\n\nTASK: ما الفرق بين DLC و MAC؟"
+ },
+ "20-long-confused-ch3-24": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 11707,
+  "tail": "the receiver aborts the frame.\n\nTASK: ok so I have been staring at this bit stuffing thing for like an hour and I still don't understand it. the sender adds a 0 after five 1s right? but then how does the receiver know which 0s were added and which ones were real data? what if the real data has 0 after five 1s too? wouldn't it remove the real 0 by mistake?? I'm so confused and the exam is next week"
+ },
+ "21-show-ch3-7": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 11320,
+  "tail": "with everyone else nearby: broadcast. Same conversation, different kind of link. \nREMEMBER LINE: Point-to-point: two devices, whole capacity. Broadcast: shared, each pair gets part.\n\nTASK: Show this as a visual built from real values. If anything happens over time, use an animate block with captions on every event; otherwise the best static visual. Then at most two sentences. Topic: the difference"
+ },
+ "22-chip-explain-ch3-7": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 11447,
+  "tail": "hole capacity. Broadcast: shared, each pair gets part.\n\nTASK: Explain the idea on this slide a different way than the slide does. Shape: >> line; a real-world analogy in two or three sentences; a concrete example with real values (from the calculator) as a short calc block, a table or a visual; how it shows up in exam questions and the trap students fall into; one !! rule; two [[ask:]] follow-ups."
+ },
+ "23-hint-ch6-25": {
+  "tools": [
+   "calc",
+   "lesson",
+   "student"
+  ],
+  "tier": null,
+  "chars": 8637,
+  "tail": "est ID, <b>3</b>, makes <b>S2</b> the root. S1 and S3 each reach S2 in one hop on their own links, so the <b>S1–S3</b> link only closes the loop and gets blocked.\nWHY OTHERS ARE WRONG (private): A: S1 has ID 5. The root is the smallest ID, 3. | C: S3 has the largest ID. | D: S1–S2 is S1's own shortest path to the root, so it stays on the tree.\nSTUDENT: has not answered yet\n\nTASK: can I get a hint?"
+ }
+}

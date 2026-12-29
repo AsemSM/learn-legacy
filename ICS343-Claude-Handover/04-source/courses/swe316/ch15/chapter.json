@@ -1,0 +1,23 @@
+{
+ "id": "ch15",
+ "num": 15,
+ "short": "Command Pattern",
+ "title": "Command Pattern",
+ "files": [
+  "content.js",
+  "origfigs.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 15: Command Pattern (switch and light example, Swing buttons, undo, RemoteControl, MacroCommand). The student is preparing for the final exam (multiple choice, true or false, role mapping and code writing).",
+  "numbers": "No calculations in this chapter.",
+  "calcTopics": ""
+ }
+}

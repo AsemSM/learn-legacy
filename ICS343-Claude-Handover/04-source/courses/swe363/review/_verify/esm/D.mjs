@@ -1,0 +1,1 @@
+import { default as hi, name } from "./hello.mjs"; console.log(hi(), name);

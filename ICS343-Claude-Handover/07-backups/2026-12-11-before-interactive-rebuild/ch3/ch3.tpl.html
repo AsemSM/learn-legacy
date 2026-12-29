@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ICS 343 Ch3 Data-Link Layer</title>
+<meta name="claude:search" content="An interactive lesson on the data-link layer for a computer networks course: framing, bit and byte stuffing, error detection and correction (parity, Hamming, CRC, checksum), HDLC and PPP, random access (ALOHA, CSMA, CSMA/CD, CSMA/CA), controlled access and channelization, with simulators, quick checks, book questions and an AI tutor.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!--FONTS-->
+<!--STYLE-->
+
+<header class="top">
+  <button class="pill only-phone" id="openContents" aria-label="All slides"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4.5h12M3 9h12M3 13.5h8"/></svg></button>
+  <button class="pill only-wide side-tog" id="sideToggle" aria-label="Hide outline" aria-expanded="true" title="Hide or show the outline (\ key)"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2.25" y="3" width="13.5" height="12" rx="2.5"/><path d="M7 3v12"/><path class="tog-chev" d="M11.6 7.2L9.8 9l1.8 1.8"/></svg></button>
+  <div class="title"><span class="crumb" id="crumb"></span><span class="name" id="lname"></span></div>
+  <div class="prog"><div class="bar"><i id="pbar"></i></div><span class="n" id="pnum"></span></div>
+  <div class="mode-sw" id="modeSw" role="group" aria-label="Learn or practice" hidden><button type="button" id="learnBtn" aria-pressed="true">Learn</button><button type="button" id="qbBtn" aria-pressed="false" aria-label="Practice: the book's questions">Practice<span class="n" id="qbN"></span></button></div>
+  <button class="pill tutor" id="tutorBtn" aria-label="Open the AI tutor" title="AI tutor"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2.5 4.2c0-1 .8-1.7 1.7-1.7h7.6c1 0 1.7.8 1.7 1.7v5c0 1-.8 1.7-1.7 1.7H7.2L4.4 13.3v-2.4h-.2c-1 0-1.7-.8-1.7-1.7z"/><path d="M5.5 6.2h5M5.5 8.2h3"/></svg><span class="wide">Tutor</span></button>
+  <button class="pill" id="arToggle" aria-pressed="true" hidden><span class="ar">ع</span><span class="wide">Arabic notes</span></button>
+</header>
+<div class="layout">
+  <div class="side-wrap"><nav class="side" id="side" aria-label="Lesson outline"></nav></div>
+  <main class="main"><article class="slide" id="slide" aria-live="polite"></article></main>
+</div>
+<div class="sheet" id="sheet" hidden role="dialog" aria-label="Lesson contents">
+  <div class="sheet-h"><h2>Lesson contents</h2><button class="pill" id="closeContents">Close</button></div>
+  <div id="sheetBody" style="display:flex;flex-direction:column;gap:12px"></div>
+</div>
+<div class="nav"><div class="in">
+  <button class="btn" id="prev">← Back</button><span class="mid"><span id="nextName"></span><span class="kbd-hint" id="kbdHint">← → to move · \ outline</span></span><button class="btn primary" id="next">Next →</button>
+</div></div>
+<button class="try-cue" id="tryCue" type="button" hidden>Try it <span aria-hidden="true">↓</span></button>
+<div class="rail-tip" id="railTip" role="tooltip" hidden></div>
+
+<!-- Optional static diagrams: <template id="dg-NAME"><div class="dg"><svg viewBox="...">…</svg></div></template>, used in a slide as dg:'NAME' -->
+
+<aside id="tutor" hidden aria-label="AI tutor">
+  <div class="t-head"><div class="tt"><span class="lbl">Tutor · this slide</span><b id="tTitle"></b></div><button class="mini" id="tClear" hidden>Clear</button><button class="pill" id="tClose" aria-label="Close tutor">Close</button></div>
+  <div class="chips" id="tBtns"></div>
+  <p id="tNote"></p>
+  <div id="tThread" aria-live="polite"></div>
+  <div class="t-in"><textarea id="tAsk" rows="1" placeholder="Ask about this slide"></textarea><button class="mini" id="tStop" hidden>Stop</button><button class="btn primary" id="tSend" style="height:44px">Send</button></div>
+</aside>
+<script>
+(function(){
+'use strict';
+/* ===================== LESSON CONTENT ===================== */
+var LESSON={
+  key:'ics343-ch6-devices-vlans-v1',
+  crumb:'ICS 343 · Chapter 6',
+  name:'Connecting Devices and VLANs',
+  sections:['Start','Hubs and repeaters','Switches','Loops and spanning tree','Routers','VLANs','Mixed review'],
+  keyPoints:[
+    'Hub = layer <mark>1</mark>, switch = layers <mark>1 + 2</mark>, router = layers <mark>1 + 2 + 3</mark>.',
+    'A repeater or hub <b>regenerates</b> the signal. It has no filtering and no MAC address, so every frame leaves every port.',
+    'A switch filters by MAC address and <b>never changes</b> the MAC addresses in a frame.',
+    'A switch learns from the <mark>source</mark> address and forwards using the <mark>destination</mark>. Unknown destination = flood, known = one port.',
+    'Transparent switches (IEEE 802.1d) meet three criteria: forwarding, learning, and loop prevention.',
+    'Redundant switches improve reliability but create loops, which make endless copies of frames.',
+    'Spanning tree: the <mark>smallest ID is root</mark>, shortest paths form the tree, and ports off the tree are <b>blocked</b>. No cables move.',
+    'A router has a MAC and an IP address on every interface, only accepts frames whose destination MAC is its own, and <b>rewrites</b> the MAC addresses.',
+    'A VLAN is a logical LAN made by software, and <mark>a VLAN = a broadcast domain</mark>.',
+    'Membership: interface numbers, MAC addresses, or a combination. Configuration: manual, semiautomatic, automatic. Frame tagging is <mark>IEEE 802.1Q (1996)</mark>.'
+  ],
+  reading:'Forouzan, TCP/IP Protocol Suite 6e, Chapter 6'
+};
+
+var S=[
+/* 0 */
+{s:0,t:'ICS 343 · Chapter 6',h:'Connecting Devices and VLANs',hero:true,
+ idea:`<p>Chapter 4 put a frame on a cable. This chapter is about the boxes in between. You'll see which layers each device understands, how a switch teaches itself where everyone is, why connecting extra switches for safety can melt a network and how spanning tree fixes that, and how a VLAN regroups people without moving a single cable.</p><p class="muted">Tap <b>Tutor</b> at the top on any slide to get it explained another way, a hint, or a new question.</p>`},
+
+/* 1 Hubs */
+{s:1,t:'Warm-up',h:'Shout, ask, or mail?',
+ idea:`<p>You need to get one message to one person. You can <b>shout it across an open office</b>, so everyone hears it and only the right person keeps it. You can <b>ask a receptionist</b> who knows which desk everyone sits at. Or, if the person is in another building, you <b>send it through the post office</b>.</p><p>Those three ways of delivering are the three devices in this chapter. Before reading on, try matching them.</p>`,
+ b:`<div id="warm"></div>`,after:'warm'},
+
+{s:1,t:'Three categories',h:'How many layers each device understands',
+ idea:`<p>A good way to remember the devices is to ask <b>how far up the stack each one can read</b>. The more layers a device understands, the more intelligent its decisions can be.</p><p>A <b>hub</b> (or repeater) lives only in the <mark>physical layer</mark>. It sees voltages, not frames. A <b>switch</b> (or bridge, also called an L2 switch) has the <b>physical and data link layers</b>, so it can read MAC addresses. A <b>router</b> (also called an L3 switch) has the <b>bottom three layers</b>, so it can also read IP addresses. The slide also shows a <b>gateway</b>, which can work in all five layers.</p>`,
+ b:`<div class="dg"><svg viewBox="0 0 560 230"><g font-size="14">
+<text x="10" y="36">Application</text><text x="10" y="76">Transport</text><text x="10" y="116">Network</text><text x="10" y="156">Data link</text><text x="10" y="196">Physical</text>
+<line class="ln" x1="0" y1="50" x2="560" y2="50" style="stroke:var(--line)"/><line class="ln" x1="0" y1="90" x2="560" y2="90" style="stroke:var(--line)"/><line class="ln" x1="0" y1="130" x2="560" y2="130" style="stroke:var(--line)"/><line class="ln" x1="0" y1="170" x2="560" y2="170" style="stroke:var(--line)"/>
+<rect class="hl" x="160" y="10" width="80" height="200" rx="8"/><text x="200" y="226" text-anchor="middle">Gateway</text>
+<rect class="hl" x="270" y="92" width="80" height="118" rx="8"/><text x="310" y="226" text-anchor="middle" class="lb">Router</text>
+<rect class="hl" x="380" y="132" width="80" height="78" rx="8"/><text x="420" y="226" text-anchor="middle" class="lb">Switch</text>
+<rect class="hl" x="480" y="172" width="70" height="38" rx="8"/><text x="515" y="226" text-anchor="middle" class="lb">Hub</text></g></svg></div>`,
+ key:'Hub = layer 1. Switch = layers 1 and 2. Router = layers 1, 2 and 3.'},
+
+{s:1,t:'Repeater',h:'A repeater regenerates, it doesn\'t amplify',
+ idea:`<p>A signal gets weaker and noisier as it travels down a cable. After about 100 m on 10Base-T, the bits become hard to read. A <b>repeater</b> sits between two segments of the same LAN and fixes that. It works at the physical layer.</p><p>The important word is <mark>regenerates</mark>. An amplifier would make the noise louder along with the signal. A repeater reads the bits from the damaged signal and sends out a <b>clean, fresh copy</b> of the original pattern, like someone who re-types a smudged note instead of photocopying it. Because it works only on bits, it <b>forwards every frame with no filtering</b>. It doesn't know what a frame or an address is.</p>`,
+ ex:`<p>Picture square pulses arriving rounded and shrunken after a long cable. The repeater sends them out as sharp squares again, in either direction. It extends how far the LAN reaches, but Segment 1 and Segment 2 are still one LAN.</p>`,
+ key:'A repeater regenerates the original bits. It does not filter, and it does not amplify noise.'},
+
+{s:1,t:'Hub',h:'A hub is a multiport repeater',
+ idea:`<p>In its simplest form, a <b>hub</b> is a repeater with many ports, wired as a star. Whatever comes in one port is regenerated and sent out of <mark>every other port</mark>. It is the "shout across the open office" device.</p><p>When A sends a frame to B, the hub sends it to B, C and D. B sees its own address and keeps the frame. C and D see an address that isn't theirs and discard it. The hub itself never looked. A hub has <b>no filtering and no MAC address</b>.</p>`,
+ b:`<div id="hubsw"></div>`,after:'hubsw',
+ key:'A hub sends every frame out of every other port. Only the target keeps it.'},
+
+{s:1,t:'Hierarchy of hubs',h:'Stacking hubs to go further',
+ idea:`<p>10Base-T has a <b>100 m length limit</b> between a station and its hub. To cover more ground, you can connect hubs to other hubs and build <b>levels of hierarchy</b>, a top hub with lower hubs underneath. This extends the reach of the network.</p><p>Keep in mind what you learned in Chapter 4. Hubs don't split anything up, so every station under every hub is still in <b>one big collision domain</b>. Stacking hubs makes the network longer, not quieter.</p>`,
+ b:`<div id="htree"></div>`,after:'htree',
+ key:'Hub hierarchies extend length past 100 m, but everything stays one collision domain.'},
+
+{s:1,t:'Check · hub hierarchy',q:'A top hub connects two lower hubs, each with 4 stations. How many collision domains are there?',
+ o:['1','2','3','8'],a:0,
+ why:'Hubs never split anything. Every station under every hub shares <b>one collision domain</b>.',
+ whyNot:{1:'Two would need something that filters, like a bridge, between the two halves.',2:'Counting hubs isn\'t counting domains. Hubs only repeat bits.',3:'That would be one per station, which needs a switch.'},
+ hint:'Does a hub separate anything?'},
+
+{s:1,t:'Check · who gets a hub frame',q:'A station sends a frame through a hub to station B. Which stations receive the frame?',
+ o:['Only B','B and the hub','All other stations on the hub, and only B keeps it','No one until the hub learns B\'s port'],a:2,
+ why:'A hub has no filtering, so it sends the frame out of <b>every other port</b>. Each station checks the destination, and only B keeps it.',
+ whyNot:{0:'That\'s a switch that already knows B\'s port.',1:'A hub has no MAC address, so it doesn\'t "receive" frames for itself.',3:'Learning is a switch feature. A hub never learns anything.'},
+ hint:'Does a hub look at MAC addresses at all?'},
+
+/* 2 Switches */
+{s:2,t:'Bridges and L2 switches',h:'The receptionist who knows every desk',
+ idea:`<p>A <b>switch</b>, or bridge, works in the physical and data link layers. At the physical layer it does what a hub does and regenerates the signal. What makes it smarter is the data link layer. It reads the <b>destination MAC address</b> and sends the frame only out of the port that leads there. This is called <mark>filtering</mark>, and it is how a switch limits collisions.</p><p>Two details are easy to get wrong in an exam. A switch can connect <b>different physical layers</b>, but all of them must use the <b>same data link layer</b> (the same MAC and frame format). And the switch <b>never changes the MAC addresses</b> in the frame. It only chooses which port to send it out of.</p>`,
+ b:`<table class="plain mono-t"><tr><th>Station</th><th>Address</th><th>Port</th></tr><tr><td>A</td><td>71:2B:13:45:61:41</td><td>1</td></tr><tr><td>B</td><td>71:2B:13:45:61:42</td><td>2</td></tr><tr><td>C</td><td>64:2B:13:45:61:12</td><td>3</td></tr><tr><td>D</td><td>64:2B:13:45:61:13</td><td>4</td></tr></table>`,
+ ex:`<p>A frame for B arrives at port 1. The switch looks up 71:2B:13:45:61:42 in its table, finds port 2, and sends it out of <b>port 2 only</b>. C and D never see it, and the frame leaves with exactly the same addresses it arrived with.</p>`,
+ key:'A switch filters by destination MAC and never rewrites the MAC addresses.'},
+
+{s:2,t:'Switch vs hub',h:'Why the switch replaced the hub',
+ idea:`<p>Compare them side by side. A hub has <b>no filtering</b>, so every frame leaves every port, and all stations share one medium where <b>collisions are possible</b>. A switch <b>filters by MAC</b>, so a frame goes to the right port only, and each station can send at any time with <b>no collisions</b>.</p><p>A switch has one more advantage on the slide. It can connect devices with <mark>different data rates and media</mark>, for example twisted pair at 10 Mbps and fiber at 100 Mbps. That works as long as the <b>frame format stays the same</b>.</p>`,
+ b:`<table class="plain"><tr><th></th><th>Hub</th><th>Switch</th></tr><tr><td><b>Filtering</b></td><td>None, out of every port</td><td>By MAC, right port only</td></tr><tr><td><b>Collisions</b></td><td>Possible, shared medium</td><td>None, send any time</td></tr><tr><td><b>Mixed rates and media</b></td><td>Not listed for hubs</td><td>Yes, if the frame format is the same</td></tr></table>`,
+ key:'A switch can join different rates and media. The frame format must stay the same.'},
+
+{s:2,t:'Transparent switches',h:'Invisible on purpose',
+ idea:`<p>A <b>transparent switch</b> is one the stations <mark>never know is there</mark>. Nobody configures their computer to use it. You can add a switch or remove one, and nothing needs to be reconfigured.</p><p>The standard for this is <b>IEEE 802.1d</b>, and it requires three things. <b>Forwarding</b>: frames must move from one station to another. <b>Learning</b>: the forwarding table must be built automatically from traffic, not typed in. <b>Loop-free</b>: loops in the system must be prevented. The next slides take these one at a time. You've seen forwarding, learning is next, and loops get their own section.</p>`,
+ key:'IEEE 802.1d: forwarding, learning, loop-free.'},
+
+{s:2,t:'Learning',h:'How a switch teaches itself',
+ idea:`<p>A new switch starts with an <b>empty table</b>, so how does it learn? It uses the one clue every frame carries: the <mark>source address</mark>. A frame arriving on port 1 from A proves that A is reachable through port 1, so the switch writes that down.</p><p>Each frame is used twice. The <b>destination</b> decides where to send it, and the <b>source</b> teaches the switch something new.</p><p><b>Case 1</b>: the destination is <b>not</b> in the table. The switch doesn't know where to send it, so it <b>floods</b> the frame out of all ports except the one it came from. <b>Case 2</b>: the destination <b>is</b> in the table. The switch <b>forwards</b> it out of that one port only. In both cases, if the source isn't in the table yet, the switch adds it.</p>`,
+ b:`<div id="learnsteps"></div>`,after:'learn',
+ steps:[
+  {show:'<table class="plain"><tr><th>Frame</th><th>Action</th><th>Table now</th></tr><tr><td><b>A → D</b></td><td>D unknown: <mark>flood</mark> ports 2, 3, 4</td><td>A → 1</td></tr></table>',why:'Table empty. D is unknown, so flood. The source tells the switch that A is on port 1.'},
+  {show:'<table class="plain"><tr><th>Frame</th><th>Action</th><th>Table now</th></tr><tr><td><b>D → B</b></td><td>B unknown: <mark>flood</mark> ports 1, 2, 3</td><td>A → 1, D → 4</td></tr></table>',why:'B isn\'t in the table yet, so the switch floods again, this time out of every port except 4. It learns D → port 4.'},
+  {show:'<table class="plain"><tr><th>Frame</th><th>Action</th><th>Table now</th></tr><tr><td><b>B → A</b></td><td>A known: <mark>forward</mark> port 1 only</td><td>A → 1, D → 4, B → 2</td></tr></table>',why:'A is known, so it goes out of port 1 only. The switch learns B → port 2.'},
+  {show:'<table class="plain"><tr><th>Frame</th><th>Action</th><th>Table now</th></tr><tr><td><b>C → D</b></td><td>D known: <mark>forward</mark> port 4 only</td><td>A → 1, D → 4, B → 2, C → 3</td></tr></table>',why:'D is known, so it goes out of port 4. The switch learns C → port 3. After four frames it knows every station.'}
+ ],
+ key:'Destination decides where to send. Source decides what to learn.'},
+
+{s:2,t:'Your turn',h:'Be the switch',
+ idea:`<p>Now you make the decisions. Hosts A to D sit on ports 1 to 4, and the table starts empty. Pick a sender and a receiver, then pick the <b>ports the frame will leave on</b> before you press send. One port means you think it forwards, several means you think it floods. The switch then does it, and the table fills in from the source address. Try a broadcast too.</p><p>Start with the slide's exercise: A → B, B → A, C → A, D → C. Then make up your own and try to catch it out.</p>`,
+ b:`<div id="bethe"></div>`,after:'bethe'},
+
+{s:2,t:'Check · empty switch table',q:'A switch\'s table is empty. Host A (port 1) sends a frame to host B (port 2). What does the switch do?',
+ o:['Forwards it out of port 2 only and learns B → port 2','Floods it out of ports 2, 3, 4 and learns A → port 1','Drops it because B is unknown','Floods it out of all four ports and learns B → port 2'],a:1,
+ why:'B is unknown, so the switch <b>floods</b> it out of every port except the one it arrived on. It learns from the <b>source</b>, so it adds A → port 1.',
+ whyNot:{0:'The switch can\'t know B\'s port yet, since the table is empty.',2:'A switch never drops a frame just because the destination is unknown. It floods instead.',3:'It never sends a frame back out of the port it came in on, and it learns from the source (A), not the destination.'},
+ hint:'Which address does a switch learn from?'},
+
+{s:2,t:'Check · switch facts',q:'Which statement about a layer-2 switch is TRUE?',
+ o:['It changes the source MAC address to its own','It needs every connected station to be configured with its address','It can connect a 10 Mbps twisted-pair link to a 100 Mbps fiber link if the frame format is the same','It works only in the physical layer'],a:2,
+ why:'A switch can join different <b>rates and media</b> as long as the <b>frame format</b> is the same, as on the Switch vs Hub slide.',
+ whyNot:{0:'Switches never change MAC addresses. Routers do.',1:'Transparent switches are invisible to stations. Nothing needs configuring.',3:'A switch has both the physical and data link layers.'}},
+
+/* 3 Loops */
+{s:3,t:'The loop problem',h:'When a backup switch makes things worse',
+ idea:`<p>A single switch between two LANs is a <b>single point of failure</b>. If it dies, the LANs are cut off. So engineers add a second switch in parallel. That <b>improves reliability</b>, but it also creates a <mark>loop</mark>, and learning switches handle loops very badly.</p><p>Walk through it. A, on LAN 1, sends a frame to D on LAN 2. Neither switch knows D yet, so <b>both flood</b> the frame onto LAN 2. Now there are two copies on LAN 2. Each switch sees the other's copy arrive from LAN 2, still for an unknown D, so each floods it back onto LAN 1. Every round makes fresh copies, and the cycle <b>never ends</b>. The links fill up with useless traffic. This is called a traffic explosion.</p>`,
+ b:`<div id="loop"></div>`,after:'loop',
+ steps:[
+  {show:function(){return loopSvg(0)},why:'A on LAN 1 sends a frame to D. Both switches have empty tables for D.'},
+  {show:function(){return loopSvg(1)},why:'Both switches flood it, so <mark>two copies</mark> now sit on LAN 2.'},
+  {show:function(){return loopSvg(2)},why:'Each switch picks up the other\'s copy from LAN 2 and floods it back to LAN 1. That\'s two copies on LAN 1, and their tables now wrongly point A to port 2.'},
+  {show:function(){return loopSvg(3)},why:'The copies keep bouncing back and forth <mark>forever</mark>. Bandwidth is wasted and the tables keep flipping.'}
+ ],
+ key:'Redundant switches improve reliability but create loops, which mean endless copies and wasted bandwidth.'},
+
+{s:3,t:'Spanning tree',h:'Keep the cables, remove the loop logically',
+ idea:`<p>The fix doesn't unplug anything. The <b>spanning tree algorithm</b> picks a set of links that reach every LAN without any loop, keeps those active, and switches off the rest. You get <mark>exactly one path between any two LANs</mark>, and the spare links wait in reserve. The logical tree sits on top of the physical wiring, and no cables move.</p><p>The steps run in a fixed order:</p><ol><li><b>Elect the root.</b> The switch with the <b>smallest ID</b> wins.</li><li><b>Find the shortest paths</b> from the root to every switch and LAN.</li><li><b>Build the tree</b> by combining those shortest paths.</li><li><b>Mark the ports.</b> Ports on the tree are <b>forwarding</b>. Ports off the tree are <b>blocking</b>.</li></ol>`,
+ key:'Smallest ID = root. Shortest paths = tree. Everything off the tree is blocked.'},
+
+{s:3,t:'Example',h:'A small tree, worked out',
+ idea:`<p>Here's the slide's illustrative network, with cost counted as hops. Four switches with IDs 1, 12, 20 and 31. S1, S2 and S3 form a triangle, and S4 hangs off S3.</p><b>Before you step through it,</b> decide which link ends up blocked. Then press Next step and see if you called it.</p>`,
+ b:`<div id="stpsteps"></div>`,after:'stpsteps',
+ steps:[
+  {show:function(){return stpSteps(0)},why:'<b>Step 1, elect the root.</b> The smallest ID is 1, so <mark>S1 is the root</mark>.'},
+  {show:function(){return stpSteps(1)},why:'<b>Step 2, shortest paths.</b> Count hops to S1: S2 and S3 are 1 hop each on their own direct links, and S4 is 2 hops, through S3.'},
+  {show:function(){return stpSteps(2)},why:'<b>Step 3, build the tree.</b> Keep the shortest paths: S1–S2, S1–S3 and S3–S4. The S2–S3 link isn\'t on any shortest path.'},
+  {show:function(){return stpSteps(3)},why:'<b>Step 4, mark the ports.</b> Tree ports forward. The ports on <mark>S2–S3 are blocking</mark>. The cable stays plugged in, and no frames cross it.'}
+ ],
+ key:'Find the smallest ID first, then block whatever link only closes a loop.'},
+
+{s:3,t:'Your turn',h:'Find the tree',
+ idea:`<p>Same steps, new network. Tap the switch you think becomes the <b>root</b>, then tap the <b>link that gets blocked</b>. Once the slide's own puzzle is done, press <b>New network</b> to get fresh IDs and links.</p>`,
+ b:`<div id="stp"></div>`,after:'stp'},
+
+{s:3,t:'Textbook example',h:'Spanning tree on a bigger system',
+ idea:`<p>The textbook example has five switches (S1 to S5) and four LANs. S1 is the root. Each LAN is reached through the switch that gives it the shortest path to S1, and every other port that would create a second path is turned off.</p><p>The result shown on the slide: <mark>ports 2 and 3 of S3 are blocking</mark>, and <b>port 1 of S5 is blocking</b>. No frame is sent out of a blocking port. Every other port forwards. The cables are all still connected, but logically there is now exactly one path between any two LANs.</p>`,
+ ex:`<p>Why those ports? In the slide's tree, LAN 1 and LAN 2 hang directly off S1. S2 is reached through LAN 1, and S3 and S4 through LAN 2. Then <b>LAN 3 is reached through S2</b>, and <b>LAN 4 and S5 through S4</b>. S3 only needs its port 1, on LAN 2, to stay on the tree. Its ports to LAN 3 and LAN 4 would add second paths to LANs the tree already reaches, so they block. S5 is already reached through LAN 4, so its port to LAN 3 would close a loop, and it blocks too.</p><p class="muted">Some paths here tie on hop count. The slides don't give the tie-break rule, so for the exam, learn the result shown.</p>`,
+ b:`<div id="bigstp"></div>`,after:'bigstp',
+ steps:[
+  {show:function(){return bigStp(0)},why:'The physical system: five switches and four LANs, with plenty of loops.'},
+  {show:function(){return bigStp(1)},why:'S1 is the root. The lines that stay dark are the tree from the slide: LAN 1 and LAN 2 off S1, LAN 3 through S2, LAN 4 and S5 through S4.'},
+  {show:function(){return bigStp(2)},why:'Every port forwards except three, which block: <mark>S3 ports 2 and 3</mark> and <mark>S5 port 1</mark>. Those stay connected but forward nothing.'}
+ ],
+ key:'Textbook answer: S3 ports 2 and 3, and S5 port 1, are blocking.'},
+
+
+{s:3,t:'Your turn',h:'Which ports block?',
+ idea:`<p>Same five switches, now you decide. Tap every port you think is <b>blocking</b>, then check.</p>`,
+ b:`<div id="dports"></div>`,after:'dports'},
+
+{s:3,t:'Drill',h:'Put the steps in order',
+ b:`<div id="dorder"></div>`,after:'dorder'},
+{s:3,t:'Check · find root and block',q:'Three switches form a triangle: S1 (ID 5), S2 (ID 3), S3 (ID 9). Cost is hop count. Which switch is the root, and which link is blocked?',
+ o:['Root S1, block S2–S3','Root S2, block S1–S3','Root S3, block S1–S2','Root S2, block S1–S2'],a:1,
+ why:'The smallest ID, <b>3</b>, makes <b>S2</b> the root. S1 and S3 each reach S2 in one hop on their own links, so the <b>S1–S3</b> link only closes the loop and gets blocked.',
+ whyNot:{0:'S1 has ID 5. The root is the smallest ID, 3.',2:'S3 has the largest ID.',3:'S1–S2 is S1\'s own shortest path to the root, so it stays on the tree.'},
+ hint:'Start with the root, then count each switch\'s hops to it.'},
+
+{s:3,t:'Check · how loops are removed',q:'What does the spanning tree algorithm do to remove loops?',
+ o:['Physically disconnects redundant cables','Puts ports that are not on the tree into blocking state','Deletes the forwarding tables periodically','Converts switches into hubs'],a:1,
+ why:'It is <b>logical</b>. Ports off the tree are set to <b>blocking</b>. No cables move, and the spare links stay ready.',
+ whyNot:{0:'No cables move. The tree is laid over the physical wiring.',2:'That wouldn\'t stop frames circulating.',3:'Hubs have no ports to block and would make it worse.'}},
+
+/* 4 Routers */
+{s:4,t:'Routers',h:'The post office between networks',
+ idea:`<p>A hub joins stations, and a switch joins stations or LANs. A <b>router</b> joins <mark>independent networks into an internet</mark>. It works in layers <b>1, 2 and 3</b>, which means it reads IP addresses. On the slide, it sits between a 10-Gigabit LAN of switches and the rest of the Internet.</p><p>That third layer changes how a router behaves in three ways:</p><ol><li>Each interface has <b>two addresses</b>, a link-layer (MAC) address and a network-layer (IP) address.</li><li>It only acts on a frame whose <b>destination MAC matches the interface it arrived on</b>. A switch, by contrast, forwards frames addressed to anyone.</li><li>It <b>rewrites the MAC addresses</b>, both source and destination, before sending the packet on.</li></ol><p>Why rewrite them? Remember the boarding pass from Chapter 4. <b>MAC addresses only have local jurisdiction</b>, so every new link needs a new frame.</p>`,
+ b:`<div id="router"></div>`,after:'router',
+ steps:[
+  {show:function(){return routerSvg(0)},why:'Alice\'s frame heads for R1. The frame says <b>L2 | L1</b> (to R1\'s interface, from Alice). Inside, the packet says <b>N1 | N8</b>.'},
+  {show:function(){return routerSvg(1)},why:'R1 checks the destination MAC. It\'s <mark>L2, its own interface</mark>, so it accepts the frame. A frame for any other MAC would be ignored.'},
+  {show:function(){return routerSvg(2)},why:'R1 removes the old frame and reads the <b>IP</b> destination, N8, to choose the next hop. The IPs are untouched.'},
+  {show:function(){return routerSvg(3)},why:'R1 builds a <mark>new frame: L5 | L4</mark> (next hop, from its own other interface) around the same <b>N1 | N8</b> packet and sends it.'}
+ ],
+ key:'A router has MAC + IP per interface, accepts only frames for its own MAC, and rewrites the MACs.'},
+
+{s:4,t:'True or false',h:'Spot the device',
+ b:`<div id="tf"></div>`,after:'tf'},
+
+{s:4,t:'Side by side',h:'Hub vs switch vs router',
+ idea:`<p>Here's the whole first half of the chapter in one table. Read it top to bottom: <mark>more layers means more intelligence</mark>. A hub looks at nothing, a switch at MAC addresses, a router at MAC and network addresses. Only the router, the one device that connects different networks, changes the MAC addresses.</p>`,
+ b:`<table class="plain"><tr><th></th><th>Hub</th><th>Switch</th><th>Router</th></tr>
+<tr><td><b>Layers</b></td><td>1</td><td>1 + 2</td><td>1 + 2 + 3</td></tr>
+<tr><td><b>Looks at</b></td><td>Nothing, regenerates bits</td><td>MAC addresses</td><td>MAC + network addresses</td></tr>
+<tr><td><b>Changes MAC?</b></td><td>No</td><td>No</td><td><b>Yes</b></td></tr>
+<tr><td><b>Connects</b></td><td>Stations in a star LAN</td><td>Stations or LANs</td><td>Independent networks</td></tr></table>`,
+ key:'Only the router changes MAC addresses.'},
+
+{s:4,t:'Check · which device',q:'Which device connects independent networks and changes the MAC addresses of the frames it forwards?',
+ o:['Repeater','Hub','Layer-2 switch','Router'],a:3,
+ why:'Only a <b>router</b> works at layer 3, connects independent networks, and builds a new frame with new MAC addresses for the next link.',
+ whyNot:{0:'A repeater only regenerates bits within one LAN.',1:'A hub is a multiport repeater with no addresses.',2:'A switch forwards using MAC addresses but never changes them.'}},
+
+/* 5 VLANs */
+{s:5,t:'VLANs',h:'The problem: moving people means moving cables',
+ idea:`<p>Picture a switch connecting three LANs, one per work group: Group 1, Group 2 and Group 3. Each group's computers are physically wired to that group's hub. Now the company moves <b>two engineers from Group 1 to Group 3</b>. Their desks don't move, but their network membership has to. With physical LANs, the only way to do that is for <mark>technicians to physically re-wire the network</mark>, which is slow, costly and has to be repeated every time people change teams.</p>`,
+ key:'Without VLANs, regrouping people means re-wiring.'},
+
+{s:5,t:'Logical, not physical',h:'A VLAN is a LAN defined in software',
+ idea:`<p>A <b>virtual LAN</b> separates "which group you belong to" from "which cable you're plugged into". All stations connect to a <b>switch running VLAN software</b>, and the software decides which stations form each LAN. Moving someone to a new group is a <mark>software change only, with no rewiring</mark>. Group membership is defined by software, not by hardware.</p><p>VLANs can also <b>span several switches</b>. Stations on Switch A in Building 1 and on Switch B in Building 2, linked through a backbone switch, can sit in the same VLAN. That gives you one work group across different buildings.</p>`,
+ key:'VLAN membership is set in software. A VLAN can span several switches and buildings.'},
+
+{s:5,t:'Broadcast domain',h:'A VLAN = a broadcast domain',
+ idea:`<p>This is the most important idea about VLANs. A normal switch floods a broadcast out of every port. With VLANs, the broadcast <mark>stays inside the sender's VLAN</mark>. Members of the same VLAN hear it, and members of other VLANs get no copy at all, even when they're plugged into the same switch.</p><p>So each VLAN acts like its own separate LAN: <b>a VLAN = a broadcast domain</b>. Try it below. Click a computer to change its VLAN, then send a broadcast from any station and watch who receives it.</p>`,
+ b:`<div id="vlan"></div>`,after:'vlan',
+ key:'A broadcast reaches only the members of the sender\'s VLAN.'},
+
+{s:5,t:'Membership',h:'How the switch decides who is in which VLAN',
+ idea:`<p>Vendors use different characteristics to group stations, and the slide names three:</p><ol><li><b>Interface numbers</b>, meaning switch ports. For example, ports 1, 2, 3 and 7 are VLAN 1, and ports 4, 10 and 12 are VLAN 2.</li><li><b>MAC addresses</b>. For example, the stations E2:13:42:A1:23:34 and F2:A1:23:BC:D3:41 are VLAN 1, wherever they plug in.</li><li>A <b>combination</b> that mixes several characteristics and can be reconfigured in software.</li></ol>`,
+ ex:`<p>The difference matters when someone moves desks. With <b>interface numbers</b>, plugging the laptop into a different port can change its VLAN. With <b>MAC addresses</b>, the laptop keeps its VLAN wherever it's plugged in, because the address travels with the NIC.</p>`,
+ key:'Membership by interface number (port), MAC address, or a combination.'},
+
+{s:5,t:'Configuration',h:'Who puts a station into its VLAN',
+ idea:`<p>Membership says <i>what</i> is used to group stations. Configuration says <i>who does the grouping</i>. The three options run from the most admin work to the least:</p><ol><li><b>Manual:</b> the admin assigns stations at setup and moves them by hand.</li><li><b>Semiautomatic:</b> the initial setup is manual, and later migrations happen automatically.</li><li><b>Automatic:</b> stations join or leave a VLAN using criteria the admin defined. For example, if the criterion is project number, a user who changes project is moved to the new VLAN automatically.</li></ol>`,
+ b:`<div id="match"></div>`,after:'match',
+ key:'Manual = by hand. Semiautomatic = manual setup, automatic moves. Automatic = by admin-defined criteria.'},
+
+
+{s:5,t:'Drill',h:'Does the VLAN change?',
+ idea:`<p>Random scenarios. Membership questions (ports vs MAC addresses) and configuration questions (manual, semiautomatic, automatic) are kept separate.</p>`,
+ b:`<div id="dvmove"></div>`,after:'dvmove'},
+{s:5,t:'Between switches',h:'How switches agree on VLAN membership',
+ idea:`<p>Once a VLAN spans several switches, Switch A needs to know who is on Switch B, and the reverse. The slide gives three ways to do it:</p><ol><li><b>Table maintenance:</b> the switches swap their membership tables periodically.</li><li><b>Frame tagging:</b> an extra header is added to the frame that names its destination VLAN.</li><li><b>Time-division multiplexing:</b> the trunk between the switches is split into channels, one per VLAN.</li></ol><p>The standard is <mark>IEEE 802.1Q (1996)</mark>. It standardised <b>frame tagging</b> and made VLANs work across different vendors' equipment.</p>`,
+ b:`<div id="tag"></div>`,after:'tag',
+ steps:[
+  {show:function(){return tagSvg(0)},why:'A VLAN 2 station on Switch A, in Building 1, sends a broadcast.'},
+  {show:function(){return tagSvg(1)},why:'Switch A delivers it to its local VLAN 2 member only. The VLAN 1 station gets nothing.'},
+  {show:function(){return tagSvg(2)},why:'To reach VLAN 2 members on Switch B, the frame crosses the trunk with an <mark>extra header, the tag, that names VLAN 2</mark>. That\'s frame tagging, standardised as <b>IEEE 802.1Q</b>.'},
+  {show:function(){return tagSvg(3)},why:'Switch B reads the tag and delivers the frame only to <b>its VLAN 2 ports</b>. One VLAN, two buildings, one broadcast domain. <span class="muted">(The slide only says the header names the VLAN. This delivery step is the natural inference.)</span>'}
+ ],
+ key:'Table maintenance, frame tagging, TDM. Frame tagging is IEEE 802.1Q (1996).'},
+
+{s:5,t:'Advantages',h:'What a VLAN buys you',
+ b:`<div id="profs"></div>`,after:'profs',
+ idea:`<p><b>Try the scenario first</b> (below), then read on.</p><p>Here is the reasoning. Prof. X is in the CS building and Prof. Y is in the Physics building, on different switches, but they share a project. A VLAN that spans both switches puts them in <b>one work group</b>. For that to work, the switches have to share membership information, for example with 802.1Q frame tagging.</p><p>That scenario shows all three advantages on the slide. <b>Cost and time</b>: stations move by software, not by cable. <b>Virtual work groups</b>: the same project can span different departments. <b>Security</b>: <mark>broadcasts reach only the group</mark>, so people outside the VLAN never see that traffic.</p>`,
+ key:'Advantages: cost and time, virtual work groups, security.'},
+
+{s:5,t:'Check · VLAN broadcast',q:'A switch has VLAN 1 (3 stations) and VLAN 2 (3 stations). A VLAN 2 station sends a broadcast frame. Who receives it?',
+ o:['All 5 other stations','Only the other 2 VLAN 2 stations','Only the VLAN 1 stations','No one, VLANs block broadcasts'],a:1,
+ why:'A VLAN is a <b>broadcast domain</b>. The broadcast stays inside VLAN 2, so only the other two VLAN 2 members get a copy.',
+ whyNot:{0:'That\'s what happens without VLANs.',2:'Backwards. VLAN 1 gets no copy.',3:'VLANs don\'t block broadcasts. They limit them to the group.'}},
+
+{s:5,t:'Check · grouping by ports',q:'"Ports 4, 10 and 12 are placed in VLAN 2." This describes grouping by:',
+ o:['MAC addresses','Interface numbers','Automatic configuration','Time-division multiplexing'],a:1,
+ why:'Ports are the switch\'s <b>interfaces</b>, so this is membership by <b>interface numbers</b>.',
+ whyNot:{0:'MAC grouping lists station addresses, not ports.',2:'That\'s how stations get assigned, not what they\'re grouped by.',3:'TDM is a way for switches to share VLAN info over a trunk.'}},
+
+{s:5,t:'Check · configuration type',q:'Initial VLAN setup is done by hand, and later moves happen on their own. This configuration is:',
+ o:['Manual','Semiautomatic','Automatic','IEEE 802.1Q'],a:1,
+ why:'Manual setup followed by automatic migration is <b>semiautomatic</b>.',
+ whyNot:{0:'Manual means moves are done by hand too.',2:'Automatic means even the initial assignment follows admin criteria.',3:'802.1Q is the frame tagging standard.'}},
+
+/* 6 Finish */
+{s:6,t:'Exit ticket',h:'Fill in the blanks',
+ b:`<div id="exit"></div>`,after:'exit'},
+
+
+{s:6,t:'Drill',h:'Count the domains',
+ idea:`<p>The classic exam question for both chapters. Random network each time: count the <b>collision</b> domains and the <b>broadcast</b> domains.</p>`,
+ b:`<div id="ddom"></div>`,after:'ddom'},
+{s:6,t:'Review · 802.1d',q:'Which IEEE standard defines the criteria for transparent (learning) switches?',
+ o:['IEEE 802.1d','IEEE 802.1Q','IEEE 802.3','IEEE 802.3z'],a:0,
+ why:'<b>802.1d</b> gives the three criteria: forwarding, learning and loop-free.',
+ whyNot:{1:'802.1Q is VLAN frame tagging.',2:'802.3 is Ethernet.',3:'802.3z is Gigabit Ethernet.'}},
+
+{s:6,t:'Review · VLAN sharing',q:'Which is NOT one of the ways switches share VLAN membership information?',
+ o:['Table maintenance','Frame tagging','Time-division multiplexing','Spanning tree'],a:3,
+ why:'Spanning tree removes loops. The three VLAN methods are table maintenance, frame tagging and TDM.',
+ whyNot:{0:'Listed on the slide.',1:'Listed, and standardised by 802.1Q.',2:'Listed on the slide.'}},
+
+{s:6,t:'Finish',finish:true}
+];
+
+var AFTER={
+  dports:function(){var h=document.getElementById('dports');if(window.drillPorts)drillPorts(h);else h.innerHTML='<p class="muted">Drill loading failed.</p>'},
+  dorder:function(){var h=document.getElementById('dorder');if(window.drillStpOrder)drillStpOrder(h);else h.innerHTML='<p class="muted">Drill loading failed.</p>'},
+  dvmove:function(){var h=document.getElementById('dvmove');if(window.drillVlanMove)drillVlanMove(h);else h.innerHTML='<p class="muted">Drill loading failed.</p>'},
+  ddom:function(){var h=document.getElementById('ddom');if(window.drillDomains)drillDomains(h);else h.innerHTML='<p class="muted">Drill loading failed.</p>'},
+  profs:function(){predict(document.getElementById('profs'),{q:'<p>Prof. X is in the CS building and Prof. Y in Physics, on <b>different switches</b>, but they work on one project. What puts them in one work group?</p>',options:['Rewire both offices onto one switch','One VLAN spanning both switches, with the switches sharing membership (e.g. 802.1Q tagging)','A router between the two buildings','Nothing, the two LANs already act as one'],a:1,why:'A VLAN can span switches, as long as the switches tell each other who is a member. No rewiring.'})},
+  htree:function(){document.getElementById('htree').innerHTML=hubTree()},
+  stpsteps:function(s){var _h=document.getElementById('stpsteps');_h.classList.add('only-last');stepPlayer(_h,s.steps)},
+  bigstp:function(s){var _h=document.getElementById('bigstp');_h.classList.add('only-last');stepPlayer(_h,s.steps)},
+  router:function(s){var _h=document.getElementById('router');_h.classList.add('only-last');stepPlayer(_h,s.steps)},
+  tag:function(s){var _h=document.getElementById('tag');_h.classList.add('only-last');stepPlayer(_h,s.steps)},
+  warm:function(){warmup(document.getElementById('warm'))},
+  hubsw:function(){hubVsSwitch(document.getElementById('hubsw'))},
+  learn:function(s){stepPlayer(document.getElementById('learnsteps'),s.steps)},
+  bethe:function(){beTheSwitch(document.getElementById('bethe'))},
+  loop:function(s){var _h=document.getElementById('loop');_h.classList.add('only-last');stepPlayer(_h,s.steps)},
+  stp:function(){stpGame(document.getElementById('stp'))},
+  tf:function(){trueFalse(document.getElementById('tf'))},
+  vlan:function(){vlanSim(document.getElementById('vlan'))},
+  match:function(){configMatch(document.getElementById('match'))},
+  exit:function(){exitTicket(document.getElementById('exit'))}
+};
+
+/* ===================== LESSON WIDGETS ===================== */
+var SW={
+  learn:function(o){var hosts={A:1,B:2,C:3,D:4};if(o.hosts)hosts=o.hosts;var fr=o.frames;if(typeof fr==='string')fr=fr.split(/[,;\s]+/).filter(Boolean);
+    var t={},out=[];(fr||[]).forEach(function(f){var m=String(f).toUpperCase().match(/^([A-Z])\s*(?:-|>|→|TO)+\s*([A-Z])$/);if(!m)throw new Error('frame like "A>B"');var s=m[1],d=m[2];if(!hosts[s]||!hosts[d])throw new Error('unknown host');
+      var inP=hosts[s],act=t[d]?(t[d]===inP?'filter (same port)':'forward port '+t[d]):'flood ports '+Object.keys(hosts).map(function(h){return hosts[h]}).filter(function(p,i,a){return p!==inP&&a.indexOf(p)===i}).sort().join(', ');
+      var learned=t[s]?null:s+' -> port '+inP;t[s]=inP;out.push({frame:s+'->'+d,action:act,learned:learned,table:JSON.parse(JSON.stringify(t))})});return out},
+  stp:function(o){var ids=o.nodes||{},links=o.links||[],names=Object.keys(ids);if(!names.length)throw new Error('nodes {S1:42,...}');
+    var root=names.reduce(function(a,b){return ids[b]<ids[a]?b:a});var adj={};names.forEach(function(n){adj[n]=[]});links.forEach(function(l){adj[l[0]].push(l[1]);adj[l[1]].push(l[0])});
+    var dist={},q=[root];dist[root]=0;while(q.length){var u=q.shift();adj[u].forEach(function(v){if(!(v in dist)){dist[v]=dist[u]+1;q.push(v)}})}
+    var tree=[],ambiguous=false;names.forEach(function(n){if(n===root)return;var ps=adj[n].filter(function(v){return dist[v]===dist[n]-1});if(ps.length>1)ambiguous=true;var p=ps.sort(function(a,b){return ids[a]-ids[b]})[0];tree.push([p,n].sort().join('-'))});
+    var blocked=links.map(function(l){return l.slice().sort().join('-')}).filter(function(k){return tree.indexOf(k)<0});
+    return {root:root,root_id:ids[root],hops:dist,tree:tree,blocked:blocked,ambiguous_tie:ambiguous}}
+};
+
+/* warm-up */
+function warmup(host){
+  var R=[['Shout across the open office','Hub','Everyone hears it, and only the target keeps it.'],['Ask a receptionist who knows every desk','Switch','It knows which port each station is on.'],['Post office to another building','Router','It connects separate networks.']];
+  host.innerHTML=R.map(function(r,k){return '<div class="box" style="margin-bottom:10px" data-k="'+k+'"><span style="font-size:17px">'+r[0]+'</span><div class="choice" style="margin:8px 0 0">'+['Hub','Switch','Router'].map(function(t){return '<button data-t="'+t+'">'+t+'</button>'}).join('')+'</div><span data-f style="font-size:15px"></span></div>'}).join('');
+  host.querySelectorAll('[data-k]').forEach(function(row){var r=R[+row.dataset.k];row.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){row.querySelectorAll('[data-t]').forEach(function(c){c.disabled=true;if(c.dataset.t===r[1])c.classList.add('right');else if(c===b)c.classList.add('wrong')});row.querySelector('[data-f]').innerHTML=(b.dataset.t===r[1]?'<span class="ok-t">Right.</span> ':'<span class="no-t">It\'s the '+r[1].toLowerCase()+'.</span> ')+r[2]}})});
+}
+/* hub vs switch */
+function hubVsSwitch(host){
+  host.innerHTML='<div class="ctl"><span class="lbl">Device in the middle</span><button data-m="hub">Hub</button><button data-m="sw">Switch</button></div><div class="dg" data-o style="margin-top:10px"></div><p class="note" data-n></p>';
+  function draw(m){host.querySelectorAll('[data-m]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===m);b.style.fontWeight=b.dataset.m===m?'700':''});
+    var X=[70,210,350,490],L=['A','B','C','D'],s='<svg viewBox="0 0 560 210"><rect class="hl" x="230" y="20" width="100" height="36" rx="6"/><text x="280" y="43" text-anchor="middle">'+(m==='hub'?'Hub':'Switch')+'</text>';
+    X.forEach(function(x,k){var on=k===0||k===1||(m==='hub');s+='<line x1="280" y1="56" x2="'+x+'" y2="150" style="stroke:'+(k===0?'var(--ink)':on?'var(--ink)':'var(--line)')+';stroke-width:'+(on?2.5:1.2)+';'+(on&&k>1?'stroke-dasharray:6 5':'')+'"/>';
+      s+='<rect class="bx" x="'+(x-26)+'" y="150" width="52" height="34" rx="6"/><text x="'+x+'" y="172" text-anchor="middle" style="font-weight:700">'+L[k]+'</text>';
+      var lab=k===0?'sent':k===1?'kept':m==='hub'?'discarded':'nothing';s+='<text x="'+x+'" y="202" text-anchor="middle" style="font-size:14px;fill:var(--muted)">'+lab+'</text>'});
+    host.querySelector('[data-o]').innerHTML=s+'</svg>';
+    host.querySelector('[data-n]').innerHTML=m==='hub'?'A sends to B. The hub has <b>no filtering</b>, so the frame reaches B, C and D. C and D look at the address and throw it away.':'A sends to B. The switch reads the destination MAC, looks up B\'s port and sends it <b>only to B</b>. C and D never see it.'}
+  host.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){draw(b.dataset.m)}});draw('hub');
+}
+/* be the switch (centerpiece) */
+function beTheSwitch(host){
+  var H=['A','B','C','D'],P={A:1,B:2,C:3,D:4},table={},src=null,dst=null,pick=[],log=[],score=[0,0],last=null,lastRx=[],lastIn=null;
+  if(!document.getElementById('bts-css')){var st=document.createElement('style');st.id='bts-css';st.textContent='.bts-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start;margin-top:12px}@media (max-width:760px){.bts-grid{grid-template-columns:1fr}}';document.head.appendChild(st)}
+  host.innerHTML='<div class="ctl"><span class="lbl">Slide exercise</span><button data-q="A>B">A → B</button><button data-q="B>A">B → A</button><button data-q="C>A">C → A</button><button data-q="D>C">D → C</button></div>'+
+   '<div class="ctl" style="margin-top:8px"><span class="lbl">Sender</span>'+H.map(function(h){return '<button data-s="'+h+'">'+h+'</button>'}).join('')+'</div>'+
+   '<div class="ctl" style="margin-top:6px"><span class="lbl">Receiver</span>'+H.map(function(h){return '<button data-d="'+h+'">'+h+'</button>'}).join('')+'<button data-d="ALL">Broadcast</button></div>'+
+   '<div class="bts-grid"><div class="dg" data-o></div><div data-t></div></div><div data-p style="margin-top:8px"></div><div class="ctl" style="margin-top:8px"><button data-r>Empty the table</button><span class="muted" data-sc></span></div>';
+  function svg(){var X=[90,230,370,510],s='<svg viewBox="0 0 600 200"><rect class="hl" x="180" y="16" width="240" height="40" rx="8"/><text x="300" y="42" text-anchor="middle" style="font-size:20px;font-weight:700">Switch</text>';
+    H.forEach(function(h,k){var x=X[k],hot=lastRx.indexOf(k+1)>=0||lastIn===k+1,pk=pick.indexOf(k+1)>=0;s+='<line x1="'+(210+k*60)+'" y1="56" x2="'+x+'" y2="130" style="stroke:'+(hot?'var(--ink)':'var(--line)')+';stroke-width:'+(hot?3:1.4)+'"/><circle cx="'+(210+k*60)+'" cy="62" r="14" style="fill:'+(pk?'var(--accent)':'var(--card)')+';stroke:var(--ink)"/><text x="'+(210+k*60)+'" y="68" text-anchor="middle" style="font-size:15px;font-weight:700;'+(pk?'fill:var(--card)':'')+'">'+(k+1)+'</text>';
+      s+='<rect x="'+(x-28)+'" y="130" width="56" height="38" rx="8" style="fill:'+(h===src?'var(--ink)':h===dst||dst==='ALL'&&h!==src?'var(--mark)':'var(--card)')+';stroke:var(--ink)"/><text x="'+x+'" y="157" text-anchor="middle" style="font-size:20px;font-weight:700;fill:'+(h===src?'var(--card)':(h===dst||dst==='ALL'&&h!==src)?'var(--mark-ink)':'var(--ink)')+'">'+h+'</text>';
+      if(lastRx.indexOf(k+1)>=0)s+='<text x="'+x+'" y="190" text-anchor="middle" style="font-size:16px;fill:var(--muted)">gets a copy</text>'});
+    return s+'</svg>'}
+  function expected(){var inP=P[src];if(dst!=='ALL'&&table[dst])return [table[dst]];return [1,2,3,4].filter(function(p){return p!==inP})}
+  function draw(){host.querySelector('[data-o]').innerHTML=svg();
+    host.querySelectorAll('[data-s]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.s===src);b.style.fontWeight=b.dataset.s===src?'700':''});
+    host.querySelectorAll('[data-d]').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.d===dst);b.style.fontWeight=b.dataset.d===dst?'700':''});
+    var p=host.querySelector('[data-p]'),ready=src&&dst&&src!==dst;
+    p.innerHTML=(last?'<p class="note">'+last+'</p>':'')+(ready?'<p class="body" style="font-size:17px;margin-top:10px"><b>'+src+' → '+(dst==='ALL'?'everyone (broadcast)':dst)+'</b>. Tap the port number'+'s the frame leaves on (on the diagram or here), then send.</p><div class="choice">'+[1,2,3,4].map(function(n){return '<button data-port="'+n+'" aria-pressed="'+(pick.indexOf(n)>=0)+'" style="'+(pick.indexOf(n)>=0?'font-weight:700;outline:2px solid var(--accent)':'')+'">Port '+n+'</button>'}).join('')+'<button data-go style="font-weight:700">Send</button></div>':'<p class="muted" style="margin-top:10px">'+(src&&src===dst?'Pick a different receiver.':'Pick a sender and a receiver, or tap one of the slide exercise frames.')+'</p>')+
+      (log.length?'<details style="margin-top:8px"><summary class="muted">Earlier frames ('+log.length+')</summary><p class="muted" style="font-size:14px;margin-top:6px">'+log.slice().reverse().join('<br>')+'</p></details>':'');
+    p.querySelectorAll('[data-port]').forEach(function(b){b.onclick=function(){var n=+b.dataset.port,i=pick.indexOf(n);if(i>=0)pick.splice(i,1);else pick.push(n);draw()}});
+    var go=p.querySelector('[data-go]');if(go)go.onclick=send;
+    var rows=H.filter(function(h){return table[h]}).map(function(h){return '<tr><td><b>'+h+'</b></td><td>port '+table[h]+'</td></tr>'}).join('');
+    host.querySelector('[data-t]').innerHTML='<table class="plain"><tr><th>Switching table</th><th></th></tr>'+(rows||'<tr><td colspan="2" class="muted">empty</td></tr>')+'</table>';
+    host.querySelector('[data-sc]').textContent=score[1]?score[0]+' of '+score[1]+' right':''}
+  function send(){if(!pick.length){last='<span class="no-t">Pick at least one port first.</span>';draw();return}
+    var exp=expected().sort(),got=pick.slice().sort(),ok=exp.join()===got.join(),known=dst!=='ALL'&&!!table[dst],inP=P[src];score[1]++;if(ok)score[0]++;
+    lastIn=inP;lastRx=exp;var learned=!table[src];table[src]=inP;
+    var why=dst==='ALL'?'A broadcast always goes out of every port except the one it came in on: ports '+exp.join(', ')+'.':known?dst+' is in the table, so it goes out of <mark>port '+exp[0]+' only</mark>.':dst+' isn\'t in the table yet, so the switch floods it out of every port except the one it came in on: <mark>ports '+exp.join(', ')+'</mark>.';
+    if(!ok&&got.indexOf(inP)>=0)why+=' A switch never sends a frame back out of the port it arrived on.';
+    var msg=(ok?'<span class="ok-t">Right.</span> ':'<span class="no-t">Not quite, you picked port'+(got.length>1?'s ':' ')+got.join(', ')+'.</span> ')+why+(learned?' It also learns <b>'+src+' → port '+inP+'</b> from the source address.':' '+src+' was already in the table.');
+    if(last)log.push(last.replace(/<mark>|<\/mark>/g,''));last=msg;src=null;dst=null;pick=[];draw()}
+  host.querySelectorAll('[data-s]').forEach(function(b){b.onclick=function(){src=b.dataset.s;pick=[];lastRx=[];lastIn=null;draw()}});
+  host.querySelectorAll('[data-d]').forEach(function(b){b.onclick=function(){dst=b.dataset.d;pick=[];lastRx=[];lastIn=null;draw()}});
+  host.querySelectorAll('[data-q]').forEach(function(b){b.onclick=function(){var q=b.dataset.q.split('>');src=q[0];dst=q[1];pick=[];lastRx=[];lastIn=null;draw()}});
+  host.querySelector('[data-o]').addEventListener('click',function(e){var c=e.target.closest&&e.target.closest('circle');if(!c||!src||!dst)return;var n=Math.round((+c.getAttribute('cx')-210)/60)+1;if(n>=1&&n<=4){var i=pick.indexOf(n);if(i>=0)pick.splice(i,1);else pick.push(n);draw()}});
+  host.querySelector('[data-r]').onclick=function(){table={};log=[];last=null;src=dst=null;pick=[];lastRx=[];lastIn=null;score=[0,0];draw()};draw();
+}
+
+/* loop */
+function loopSvg(k){
+  var c1=[0,0,2,2][k],c2=[0,2,0,2][k];
+  var s='<div class="dg" style="border:0;padding:0"><svg viewBox="0 0 560 250"><rect class="bx" x="20" y="20" width="520" height="40" rx="6"/><text x="36" y="45" style="font-weight:700">LAN 1</text><text x="470" y="45" style="font-weight:700">A</text>';
+  s+='<rect class="bx" x="20" y="190" width="520" height="40" rx="6"/><text x="36" y="215" style="font-weight:700">LAN 2</text><text x="470" y="215" style="font-weight:700">D</text>';
+  [180,380].forEach(function(x,j){s+='<line class="ln" x1="'+x+'" y1="60" x2="'+x+'" y2="105"/><line class="ln" x1="'+x+'" y1="145" x2="'+x+'" y2="190"/><rect class="hl" x="'+(x-55)+'" y="105" width="110" height="40" rx="8"/><text x="'+x+'" y="130" text-anchor="middle">Switch '+(j+1)+'</text>';
+    if(k===1||k===3)s+='<path d="M'+(x+18)+' 150 L'+(x+18)+' 184" style="stroke:var(--ink);stroke-width:3"/><polygon points="'+(x+12)+',182 '+(x+24)+',182 '+(x+18)+',190" style="fill:var(--ink)"/>';
+    if(k===2||k===3)s+='<path d="M'+(x-18)+' 100 L'+(x-18)+' 66" style="stroke:var(--ink);stroke-width:3"/><polygon points="'+(x-24)+',68 '+(x-12)+',68 '+(x-18)+',60" style="fill:var(--ink)"/>'});
+  if(k===0)s+='<text x="280" y="90" text-anchor="middle" style="fill:var(--muted);font-size:13px">A sends a frame for D</text>';
+  if(c2)s+='<text x="280" y="246" text-anchor="middle" style="font-size:13px"><tspan style="font-weight:700">'+(k===3?'copies keep coming':'2 copies')+'</tspan> on LAN 2</text>';
+  if(c1)s+='<text x="280" y="14" text-anchor="middle" style="font-size:13px"><tspan style="font-weight:700">'+(k===3?'copies keep coming':'2 copies')+'</tspan> back on LAN 1</text>';
+  return s+'</svg></div>';
+}
+/* spanning tree game */
+function stpGame(host){
+  var POS=[[260,50],[110,160],[410,160],[410,270],[110,270]];
+  var first={names:['S1','S2','S3','S4'],ids:{S1:42,S2:17,S3:8,S4:25},links:[['S1','S2'],['S1','S3'],['S2','S3'],['S3','S4']],pos:{S1:POS[0],S2:POS[1],S3:POS[2],S4:POS[3]}};
+  var g=first,phase='root',pickRoot=null,pickLink=null,res=null,badRoots=[],badLinks=[],tries=0;
+  function gen(){for(var tries=0;tries<200;tries++){var n=4+Math.floor(Math.random()*2),names=[],ids={},pos={},used={};
+      for(var k=0;k<n;k++){var nm='S'+(k+1),id;do{id=2+Math.floor(Math.random()*60)}while(used[id]);used[id]=1;names.push(nm);ids[nm]=id;pos[nm]=POS[k]}
+      var cand=[[0,1],[0,2],[1,2],[2,3],[1,4],[3,4],[1,3],[0,3],[2,4]].filter(function(e){return e[0]<n&&e[1]<n}).map(function(e){return [names[e[0]],names[e[1]]]});
+      cand.sort(function(){return Math.random()-.5});var links=cand.slice(0,n+(Math.random()<.4?1:0));
+      if(links.some(function(l){var a=pos[l[0]],b=pos[l[1]];return Math.abs(a[0]-b[0])>250&&Math.abs(a[1]-b[1])>150}))continue;
+      try{var r=SW.stp({nodes:ids,links:links});}catch(e){continue}
+      if(Object.keys(r.hops).length!==n||r.ambiguous_tie||r.blocked.length<1||r.blocked.length>2)continue;
+      return {names:names,ids:ids,links:links,pos:pos}}return first}
+  function key(l){return l.slice().sort().join('-')}
+  function draw(){res=SW.stp({nodes:g.ids,links:g.links});var s='<svg viewBox="0 0 520 320">';
+    g.links.forEach(function(l){var a=g.pos[l[0]],b=g.pos[l[1]],k=key(l),isB=phase==='done'&&res.blocked.indexOf(k)>=0,picked=pickLink===k,wrongL=badLinks.indexOf(k)>=0;
+      s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" style="stroke:'+(isB?'var(--bad)':wrongL?'var(--muted)':'var(--ink)')+';stroke-width:'+(picked&&phase==='done'?5:3)+';'+(isB?'stroke-dasharray:9 7':wrongL?'stroke-dasharray:3 6':'')+'"/>';
+      s+='<line data-l="'+k+'" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" style="stroke:transparent;stroke-width:26;cursor:'+(phase==='link'?'pointer':'default')+'"/>';
+      if(isB)s+='<text x="'+((a[0]+b[0])/2)+'" y="'+((a[1]+b[1])/2-8)+'" text-anchor="middle" style="fill:var(--bad);font-size:14px;font-weight:700">blocked</text>'});
+    g.names.forEach(function(n){var p=g.pos[n],isRoot=phase!=='root'&&n===res.root,wrongR=badRoots.indexOf(n)>=0;
+      s+='<g data-n="'+n+'" style="cursor:'+(phase==='root'?'pointer':'default')+'"><circle cx="'+p[0]+'" cy="'+p[1]+'" r="30" style="fill:'+(isRoot?'var(--mark)':'var(--card)')+';stroke:'+(wrongR?'var(--bad)':'var(--ink)')+';stroke-width:'+(wrongR?3:1.6)+';'+(wrongR?'stroke-dasharray:5 4':'')+'"/><text x="'+p[0]+'" y="'+(p[1]-2)+'" text-anchor="middle" style="font-weight:700">'+n+'</text><text x="'+p[0]+'" y="'+(p[1]+14)+'" text-anchor="middle" style="font-size:14px">ID '+g.ids[n]+'</text></g>'});
+    host.querySelector('[data-o]').innerHTML=s+'</svg>';
+    var m=host.querySelector('[data-m]');
+    if(phase==='root')m.innerHTML=badRoots.length?'<span class="no-t">'+badRoots[badRoots.length-1]+' isn\'t the root.</span> Look at the IDs again and tap the root.':'<b>Step 1.</b> Tap the switch that becomes the root.';
+    else if(phase==='link')m.innerHTML=badLinks.length?'<span class="no-t">'+badLinks[badLinks.length-1]+' is on the tree.</span> It\'s some switch\'s shortest path to the root. Try another link.':'<span class="ok-t">Right, '+res.root+' is the root</span>, smallest ID ('+res.root_id+'). <br><b>Step 2.</b> Tap the link that gets blocked'+(res.blocked.length>1?' (there are '+res.blocked.length+', tap any one)':'')+'.';
+    else{var clean=!badRoots.length&&!badLinks.length;m.innerHTML=(clean?'<span class="ok-t">Clean solve.</span> ':'<span class="ok-t">Got it.</span> ')+'Hops to the root: '+g.names.map(function(n){return n+' '+res.hops[n]}).join(', ')+'. The tree is <b>'+res.tree.join(', ')+'</b>, so <mark>'+res.blocked.join(' and ')+'</mark> '+(res.blocked.length>1?'are':'is')+' blocked: '+(res.blocked.length>1?'each':'it')+' would only close a loop.'}
+    host.querySelectorAll('[data-n]').forEach(function(e){e.onclick=function(){if(phase!=='root')return;var n=e.dataset.n;if(n===res.root){pickRoot=n;phase='link'}else if(badRoots.indexOf(n)<0)badRoots.push(n);draw()}});
+    host.querySelectorAll('[data-l]').forEach(function(e){e.onclick=function(){if(phase!=='link')return;var k=e.dataset.l;if(res.blocked.indexOf(k)>=0){pickLink=k;phase='done'}else if(badLinks.indexOf(k)<0)badLinks.push(k);draw()}});}
+  host.innerHTML='<div class="dg" data-o></div><p class="note" data-m></p><div class="ctl"><button data-new>New network</button><button data-again>Restart this one</button></div>';
+  host.querySelector('[data-new]').onclick=function(){g=gen();phase='root';pickRoot=pickLink=null;badRoots=[];badLinks=[];draw()};
+  host.querySelector('[data-again]').onclick=function(){phase='root';pickRoot=pickLink=null;badRoots=[];badLinks=[];draw()};draw();
+}
+/* T/F */
+function trueFalse(host){
+  var Q=[['A switch changes the MAC addresses in a frame.',false,'Switches never change MACs.'],['A router changes the MAC addresses when it forwards a packet.',true,'MACs are local, so routers rewrite them.'],['A hub checks the destination MAC address.',false,'A hub is physical layer only.'],['A router has a network-layer address for each interface.',true,'One MAC and one IP address per interface.']];
+  host.innerHTML=Q.map(function(q,k){return '<div class="box" style="margin-bottom:10px" data-k="'+k+'"><span style="font-size:17px">'+(k+1)+'. '+q[0]+'</span><div class="choice" style="margin:8px 0 0"><button data-v="1">True</button><button data-v="0">False</button></div><span data-f style="font-size:15px"></span></div>'}).join('');
+  host.querySelectorAll('[data-k]').forEach(function(row){var q=Q[+row.dataset.k];row.querySelectorAll('[data-v]').forEach(function(b){b.onclick=function(){var v=b.dataset.v==='1';row.querySelectorAll('[data-v]').forEach(function(c){c.disabled=true;if((c.dataset.v==='1')===q[1])c.classList.add('right');else if(c===b)c.classList.add('wrong')});row.querySelector('[data-f]').innerHTML=(v===q[1]?'<span class="ok-t">Right.</span> ':'<span class="no-t">It\'s '+(q[1]?'true':'false')+'.</span> ')+q[2]}})});
+}
+/* VLAN broadcast */
+function vlanSim(host){
+  var v=[1,1,1,2,2,3,3,3,3],mode='bc',from=null;
+  host.innerHTML='<div class="ctl"><span class="lbl">Tap a computer to</span><button data-m="bc">Send a broadcast</button><button data-m="mv">Change its VLAN</button></div><div class="ctl" style="margin-top:6px"><button data-x>Run the slide scenario: move 2 engineers to VLAN 3</button></div><div class="dg" data-o style="margin-top:10px"></div><p class="note" data-n></p>';
+  function draw(){host.querySelectorAll('[data-m]').forEach(function(b){b.style.fontWeight=b.dataset.m===mode?'700':'';b.setAttribute('aria-pressed',b.dataset.m===mode)});
+    var s='<svg viewBox="0 0 600 200"><rect class="hl" x="200" y="10" width="200" height="38" rx="8"/><text x="300" y="34" text-anchor="middle" style="font-weight:700">Switch + VLAN software</text>';
+    v.forEach(function(g,k){var x=40+k*65,rx=from!==null&&k!==from&&v[k]===v[from],me=k===from;
+      s+='<line x1="300" y1="48" x2="'+x+'" y2="120" style="stroke:'+(rx||me?'var(--ink)':'var(--line)')+';stroke-width:'+(rx||me?2.6:1.2)+'"/>';
+      s+='<g data-k="'+k+'" style="cursor:pointer"><rect x="'+(x-26)+'" y="120" width="52" height="40" rx="8" style="fill:'+(me?'var(--ink)':rx?'var(--mark)':g===2?'var(--accent-soft)':g===3?'var(--soft)':'var(--card)')+';stroke:var(--ink);stroke-width:'+(g===2?2.4:1.3)+';'+(g===3?'stroke-dasharray:5 3':'')+'"/><text x="'+x+'" y="138" text-anchor="middle" style="font-size:14px;fill:'+(me?'var(--card)':'var(--ink)')+'">PC'+(k+1)+'</text><text x="'+x+'" y="153" text-anchor="middle" style="font-size:14px;font-weight:700;fill:'+(me?'var(--card)':'var(--ink)')+'">V'+g+'</text></g>';
+      s+='<text x="'+x+'" y="182" text-anchor="middle" style="font-size:13px;fill:var(--muted)">'+(me?'sender':rx?'receives':from!==null?'no copy':'')+'</text>'});
+    host.querySelector('[data-o]').innerHTML=s+'</svg>';
+    var n=host.querySelector('[data-n]');
+    if(from!==null){var got=v.map(function(g,k){return k}).filter(function(k){return k!==from&&v[k]===v[from]});n.innerHTML='PC'+(from+1)+' (VLAN '+v[from]+') broadcasts. <mark>'+(got.length?got.map(function(k){return 'PC'+(k+1)}).join(', '):'Nobody else')+'</mark> '+(got.length===1||!got.length?'receives':'receive')+' it. The other '+(8-got.length)+' stations get no copy, even on the same switch.'}
+    else n.innerHTML=mode==='bc'?'Tap any computer to broadcast from it.':'Tap a computer to move it to the next VLAN. No cables change, only software.';
+    host.querySelectorAll('[data-k]').forEach(function(e){e.onclick=function(){var k=+e.dataset.k;if(mode==='bc'){from=k}else{v[k]=v[k]%3+1;from=null}draw()}})}
+  host.querySelectorAll('[data-m]').forEach(function(b){b.onclick=function(){mode=b.dataset.m;from=null;draw()}});
+  host.querySelector('[data-x]').onclick=function(){v[0]=3;v[1]=3;from=null;mode='bc';draw();host.querySelector('[data-n]').innerHTML='PC1 and PC2 moved from VLAN 1 to VLAN 3 <b>by software only</b>, the slide\'s "next week" picture. Now broadcast from PC1 to see its new group.'};
+  draw();
+}
+/* config match */
+function configMatch(host){
+  var Q=[['Admin types port numbers into the VLAN software and moves users by hand','Manual'],['A user changes projects and is moved to the new VLAN automatically','Automatic'],['Initial setup is manual; later moves happen on their own','Semiautomatic']];
+  var O=['Manual','Semiautomatic','Automatic'];
+  host.innerHTML='<p class="lbl" style="margin-bottom:8px">Match each scenario to its configuration type</p>'+Q.map(function(q,k){return '<div class="box" style="margin-bottom:10px" data-k="'+k+'"><span style="font-size:17px">'+q[0]+'</span><div class="choice" style="margin:8px 0 0">'+O.map(function(o){return '<button data-t="'+o+'">'+o+'</button>'}).join('')+'</div><span data-f style="font-size:15px"></span></div>'}).join('');
+  host.querySelectorAll('[data-k]').forEach(function(row){var q=Q[+row.dataset.k];row.querySelectorAll('[data-t]').forEach(function(b){b.onclick=function(){row.querySelectorAll('[data-t]').forEach(function(c){c.disabled=true;if(c.dataset.t===q[1])c.classList.add('right');else if(c===b)c.classList.add('wrong')});row.querySelector('[data-f]').innerHTML=b.dataset.t===q[1]?'<span class="ok-t">Right.</span>':'<span class="no-t">It\'s '+q[1].toLowerCase()+'.</span>'}})});
+}
+/* exit ticket */
+function exitTicket(host){
+  var Q=[['A ______ sends every frame out of all other ports.',['hub','repeater','multiportrepeater'],'hub'],['A switch learns addresses from the ______ address.',['source','sourceaddress','src','sourcemac'],'source'],['The ______ algorithm removes loops.',['spanningtree','spanning','stp','spanningtreealgorithm'],'spanning tree'],['IEEE ______ defines VLAN frame tagging.',['802.1q','8021q'],'802.1Q']];
+  host.innerHTML=Q.map(function(q,k){return '<div id="ex'+k+'" style="margin-bottom:16px"></div>'}).join('');
+  Q.forEach(function(q,k){typeCheck(document.getElementById('ex'+k),{prompt:'<p>'+(k+1)+'. '+q[0]+'</p>',answers:[q[2]].concat(q[1]),norm:function(x){return String(x).toLowerCase().replace(/ieee|the|a |\s|-/g,'')},placeholder:'answer',hints:k===1?[{match:'dest',msg:'The destination decides where the frame goes. Learning comes from where the frame came from.'}]:k===0?[{match:'switch|bridge',msg:'A switch filters by MAC. Which device has no filtering at all?'}]:[]})});
+}
+
+
+/* ===================== LESSON WIDGETS 2 (diagrams + animation) ===================== */
+var MOTION=!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+function mover(path,dur,r,fill){if(!MOTION)return '';return '<circle r="'+(r||7)+'" style="fill:'+(fill||'var(--accent)')+'"><animateMotion dur="'+(dur||1.6)+'s" repeatCount="indefinite" path="'+path+'"/></circle>'}
+
+/* hierarchy of hubs: still one collision domain */
+function hubTree(){
+  function hub(x,y,t){return '<rect class="hl" x="'+(x-34)+'" y="'+(y-15)+'" width="68" height="30" rx="6"/><text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" style="font-size:13px">'+t+'</text>'}
+  function pc(x,y){return '<rect class="bx" x="'+(x-13)+'" y="'+(y-10)+'" width="26" height="20" rx="3"/>'}
+  var s='<div class="dg"><svg viewBox="0 0 600 260"><rect x="10" y="8" width="580" height="226" rx="14" style="fill:none;stroke:var(--amber-dot);stroke-width:2;stroke-dasharray:8 6"/><text x="300" y="252" text-anchor="middle" style="font-size:14px;font-weight:700">one collision domain, however many hubs you stack</text>';
+  s+='<line class="ln" x1="300" y1="52" x2="140" y2="120"/><line class="ln" x1="300" y1="52" x2="460" y2="120"/>'+hub(300,52,'Top hub');
+  [[80,200],[140,200],[200,200]].forEach(function(p){s+='<line class="ln" x1="140" y1="120" x2="'+p[0]+'" y2="'+p[1]+'"/>'+pc(p[0],p[1])});
+  [[400,200],[460,200],[520,200]].forEach(function(p){s+='<line class="ln" x1="460" y1="120" x2="'+p[0]+'" y2="'+p[1]+'"/>'+pc(p[0],p[1])});
+  s+=hub(140,120,'Hub')+hub(460,120,'Hub')+'<text x="60" y="170" style="font-size:12px;fill:var(--muted)">each cable ≤ 100 m</text>';
+  return s+'</svg></div>';
+}
+
+/* spanning tree, step by step, on the slide-22 network */
+function stpSteps(k){
+  var P={S1:[200,50],S2:[90,160],S3:[310,160],S4:[310,250]},ID={S1:1,S2:12,S3:20,S4:31},E=[['S1','S2'],['S1','S3'],['S2','S3'],['S3','S4']],tree={'S1-S2':1,'S1-S3':1,'S3-S4':1},hop={S1:0,S2:1,S3:1,S4:2};
+  var s='<div class="dg" style="border:0;padding:0"><svg viewBox="0 0 520 290">';
+  E.forEach(function(e){var a=P[e[0]],b=P[e[1]],key=e.join('-'),onT=tree[key];var st=k>=2&&onT?'stroke:var(--ink);stroke-width:4':k>=3&&!onT?'stroke:var(--bad);stroke-width:2.5;stroke-dasharray:8 6':k===2&&!onT?'stroke:var(--line);stroke-width:2':'stroke:var(--ink);stroke-width:2';
+    s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" style="'+st+'"/>';
+    if(k>=3&&!onT)s+='<text x="'+((a[0]+b[0])/2)+'" y="'+((a[1]+b[1])/2-10)+'" text-anchor="middle" style="fill:var(--bad);font-size:13px;font-weight:700">blocking</text>'});
+  Object.keys(P).forEach(function(n){var p=P[n],root=k>=0&&n==='S1';s+='<circle cx="'+p[0]+'" cy="'+p[1]+'" r="27" style="fill:'+(root?'var(--mark)':'var(--card)')+';stroke:var(--ink);stroke-width:1.6"/><text x="'+p[0]+'" y="'+(p[1]-2)+'" text-anchor="middle" style="font-weight:700;'+(root?'fill:var(--mark-ink)':'')+'">'+n+'</text><text x="'+p[0]+'" y="'+(p[1]+14)+'" text-anchor="middle" style="font-size:12px;'+(root?'fill:var(--mark-ink)':'')+'">ID '+ID[n]+'</text>';
+    if(k>=1)s+='<text x="'+(n==='S2'?p[0]-34:p[0]+34)+'" y="'+(p[1]+4)+'" text-anchor="'+(n==='S2'?'end':'start')+'" style="font-size:13px;fill:var(--accent);font-weight:700">'+hop[n]+' hop'+(hop[n]===1?'':'s')+'</text>'});
+  if(k===0&&MOTION)s+='<circle cx="200" cy="50" r="27" style="fill:none;stroke:var(--accent);stroke-width:2"><animate attributeName="r" values="27;40;27" dur="1.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur="1.6s" repeatCount="indefinite"/></circle>';
+  return s+'</svg></div>';
+}
+
+/* textbook 5-switch example */
+function bigStp(k){
+  var s='<div class="dg" style="border:0;padding:0"><svg viewBox="0 0 600 370"><g font-size="13">';
+  var LAN={LAN1:[40,110,250],LAN2:[330,110,560],LAN3:[40,250,290],LAN4:[330,250,560]};
+  Object.keys(LAN).forEach(function(n){var l=LAN[n];var right=l[0]>300;s+='<line x1="'+l[0]+'" y1="'+l[1]+'" x2="'+l[2]+'" y2="'+l[1]+'" style="stroke:var(--ink);stroke-width:6;stroke-linecap:round"/><text x="'+(right?l[2]:l[0])+'" y="'+(l[1]-10)+'" text-anchor="'+(right?'end':'start')+'" style="font-weight:700">'+n+'</text>'});
+  /* links: switch, port, to x,y on a LAN, on-tree? */
+  var L=[['S1',1,[200,110],1],['S1',2,[380,110],1],['S2',1,[140,110],1],['S2',2,[140,250],1],['S3',1,[400,110],1],['S3',2,[270,250],0],['S3',3,[360,250],0],['S4',1,[500,110],1],['S4',2,[500,250],1],['S5',1,[230,250],0],['S5',2,[420,250],1]];
+  var SW={S1:[290,45],S2:[140,180],S3:[320,180],S4:[500,180],S5:[320,320]};
+  L.forEach(function(x){var a=SW[x[0]],b=x[2],off=!x[3];var st=k===0?'stroke:var(--ink);stroke-width:2':off&&k>=2?'stroke:var(--bad);stroke-width:2.5;stroke-dasharray:7 5':off?'stroke:var(--line);stroke-width:2':'stroke:var(--ink);stroke-width:3.5';
+    s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" style="'+st+'"/>';
+    if(k>=2&&off){var mx=a[0]+(b[0]-a[0])*.72,my=a[1]+(b[1]-a[1])*.72;s+='<rect x="'+(mx-24)+'" y="'+(my-11)+'" width="48" height="20" rx="4" style="fill:var(--bad-soft);stroke:var(--bad)"/><text x="'+mx+'" y="'+(my+4)+'" text-anchor="middle" style="font-size:12px;font-weight:700;fill:var(--bad)">port '+x[1]+'</text>'}});
+  Object.keys(SW).forEach(function(n){var p=SW[n],root=n==='S1'&&k>=1;s+='<rect x="'+(p[0]-26)+'" y="'+(p[1]-16)+'" width="52" height="32" rx="7" style="fill:'+(root?'var(--mark)':'var(--card)')+';stroke:var(--ink);stroke-width:1.5"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" style="font-weight:700;'+(root?'fill:var(--mark-ink)':'')+'">'+n+'</text>'});
+  if(k>=1)s+='<text x="'+(SW.S1[0]+34)+'" y="'+(SW.S1[1]+5)+'" style="font-size:13px;font-weight:700">root</text>';
+  return s+'</g></svg></div>';
+}
+
+/* router rewrites MACs, keeps IPs */
+function routerSvg(k){
+  var s='<div class="dg" style="border:0;padding:0"><svg viewBox="0 0 620 230"><g font-size="13">';
+  s+='<rect class="bx" x="10" y="40" width="80" height="40" rx="6"/><text x="50" y="65" text-anchor="middle">Alice</text><text x="50" y="98" text-anchor="middle" style="fill:var(--muted)">N1 · L1</text>';
+  s+='<circle class="'+(k>=1&&k<=2?'hl':'bx')+'" cx="310" cy="60" r="34"/><text x="310" y="65" text-anchor="middle" style="font-weight:700">R1</text><text x="272" y="22" text-anchor="end" style="fill:var(--muted)">N2 · L2</text><text x="348" y="22" style="fill:var(--muted)">N4 · L4</text>';
+  s+='<rect class="bx" x="530" y="40" width="80" height="40" rx="6"/><text x="570" y="65" text-anchor="middle">next hop</text><text x="570" y="98" text-anchor="middle" style="fill:var(--muted)">L5</text>';
+  s+='<line class="ln" x1="90" y1="60" x2="276" y2="60"/><line class="ln" x1="344" y1="60" x2="530" y2="60"/>';
+  if(k===0)s+=mover('M90 60 L276 60',1.4);if(k===3)s+=mover('M344 60 L530 60',1.4);
+  function frame(x,mac,hl){return '<rect x="'+x+'" y="140" width="96" height="34" rx="4" style="fill:'+(hl?'var(--mark)':'var(--accent-soft)')+';stroke:var(--ink)"/><text x="'+(x+48)+'" y="162" text-anchor="middle" class="mono" style="'+(hl?'fill:var(--mark-ink)':'')+'">'+mac+'</text>'}
+  function ip(x){return '<rect x="'+x+'" y="140" width="96" height="34" rx="4" class="bx"/><text x="'+(x+48)+'" y="162" text-anchor="middle" class="mono">N1 | N8</text>'}
+  if(k<=1){s+=frame(110,'L2 | L1',k===1)+ip(206);s+='<text x="206" y="200" text-anchor="middle" style="fill:var(--muted)">'+(k===1?'destination L2 = my interface? yes, accept':'frame on the first link')+'</text>'}
+  if(k===2){s+=ip(262)+'<text x="310" y="200" text-anchor="middle" style="fill:var(--muted)">old frame removed, IP N8 decides the next hop</text>'}
+  if(k===3){s+=frame(330,'L5 | L4',true)+ip(426)+'<text x="426" y="200" text-anchor="middle" style="fill:var(--muted)">new frame, new MACs, same IPs</text>'}
+  return s+'</g></svg></div>';
+}
+
+/* 802.1Q frame tagging across two switches */
+function tagSvg(k){
+  var s='<div class="dg" style="border:0;padding:0"><svg viewBox="0 0 620 250"><g font-size="13">';
+  s+='<rect class="hl" x="40" y="90" width="130" height="40" rx="7"/><text x="105" y="115" text-anchor="middle" style="font-weight:700">Switch A</text><text x="105" y="80" text-anchor="middle" style="fill:var(--muted)">Building 1</text>';
+  s+='<rect class="hl" x="450" y="90" width="130" height="40" rx="7"/><text x="515" y="115" text-anchor="middle" style="font-weight:700">Switch B</text><text x="515" y="80" text-anchor="middle" style="fill:var(--muted)">Building 2</text>';
+  s+='<line class="ln" x1="170" y1="110" x2="450" y2="110" style="stroke-width:4"/><rect class="bx" x="270" y="30" width="80" height="30" rx="6"/><text x="310" y="50" text-anchor="middle">Backbone</text><line class="ln" x1="310" y1="60" x2="310" y2="110"/><text x="310" y="100" text-anchor="start" dx="8" style="fill:var(--muted);font-size:12px">trunk</text>';
+  var A=[[60,'V1'],[105,'V2'],[150,'V2']],B=[[470,'V2'],[515,'V1'],[560,'V2']];
+  function pcs(list,on){list.forEach(function(p,j){var hit=on&&p[1]==='V2';s+='<line class="ln" x1="'+p[0]+'" y1="130" x2="'+p[0]+'" y2="180"/><rect x="'+(p[0]-20)+'" y="180" width="40" height="34" rx="5" style="fill:'+(hit?'var(--mark)':'var(--card)')+';stroke:var(--ink)"/><text x="'+p[0]+'" y="202" text-anchor="middle" style="font-weight:700;'+(hit?'fill:var(--mark-ink)':'')+'">'+p[1]+'</text>'})}
+  pcs(A,k>=1);pcs(B,k>=3);
+  if(k===0)s+='<text x="105" y="236" text-anchor="middle" style="fill:var(--muted)">a VLAN 2 station broadcasts</text>';
+  if(k>=1&&k<3)s+='<text x="105" y="236" text-anchor="middle" style="fill:var(--muted)">local VLAN 2 member gets it</text>';
+  if(k===2){s+='<g><rect x="250" y="130" width="120" height="30" rx="4" style="fill:var(--accent-soft);stroke:var(--ink)"/><rect x="250" y="130" width="38" height="30" rx="4" style="fill:var(--mark);stroke:var(--ink)"/><text x="269" y="150" text-anchor="middle" style="font-size:11px;font-weight:700;fill:var(--mark-ink)">VLAN 2</text><text x="330" y="150" text-anchor="middle">frame</text></g>'+mover('M170 110 L450 110',1.6,8);
+    s+='<text x="310" y="180" text-anchor="middle" style="fill:var(--muted)">extra header added: the tag names the VLAN</text>'}
+  if(k===3)s+='<text x="515" y="236" text-anchor="middle" style="fill:var(--muted)">B reads the tag: only its VLAN 2 ports</text>';
+  return s+'</g></svg></div>';
+}
+(function(){try{var st=document.createElement('style');st.textContent='.only-last [data-body]>div:not(:last-child),.only-last .box>div:not(:last-child){display:none}';document.head.appendChild(st)}catch(e){}})();
+
+/* ===================== LESSON WIDGETS 3 (exam drills) ===================== */
+/* Pure generators and checkers live on DR.<drill>. The drillX(host) functions only draw. */
+var DR=(typeof DR!=='undefined'&&DR)||{};
+DR.rnd=function(n){return Math.floor(Math.random()*n)};
+DR.pick=function(a){return a[DR.rnd(a.length)]};
+DR.shuffle=function(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=DR.rnd(i+1),t=a[i];a[i]=a[j];a[j]=t}return a};
+DR.V=function(ok){return ok?'<span class="ok-t">Right.</span> ':'<span class="no-t">Not quite.</span> '};
+DR.int=function(s){var m=String(s==null?'':s).trim().match(/^(\d+)(\s*[a-z ]*)?$/i);return m?parseInt(m[1],10):NaN};
+DR.shell=function(host){host.innerHTML='<div data-q></div><div class="ctl" style="margin-top:12px"><button data-new>New problem</button></div>';return {q:host.querySelector('[data-q]'),nb:host.querySelector('[data-new]')}};
+
+/* ---------- 6. Count collision and broadcast domains ---------- */
+/* A net is a tree under one router: nodes {id,t:'R'|'sw'|'hub'|'pc',name,vl(switch has VLANs),vlan(pc),kids:[ids]} */
+DR.dom={
+  build:function(spec){
+    /* spec: array of sides; a side is a device {t:'sw'|'hub',vl?,pcs:n or [vlan,...],kids:[device...]} */
+    var nodes=[{id:0,t:'R',name:'Router',kids:[]}],c={sw:0,hub:0};
+    function add(dev,parent){var id=nodes.length,n={id:id,t:dev.t,name:(dev.t==='sw'?'Sw':'Hub')+(++c[dev.t]),vl:!!dev.vl,kids:[]};nodes.push(n);nodes[parent].kids.push(id);
+      var pcs=typeof dev.pcs==='number'?new Array(dev.pcs+1).join('0').split('').map(function(){return 0}):(dev.pcs||[]);
+      pcs.forEach(function(v){var pid=nodes.length;nodes.push({id:pid,t:'pc',name:'PC',vlan:v||0,kids:[]});n.kids.push(pid)});
+      (dev.kids||[]).forEach(function(k){add(k,id)});return id}
+    spec.forEach(function(sd){add(sd,0)});
+    var edges=[];nodes.forEach(function(n){n.kids.forEach(function(k){edges.push([n.id,k])})});
+    return {nodes:nodes,edges:edges,spec:spec};
+  },
+  gen:function(){
+    var sides=Math.random()<.7?2:1,vside=Math.random()<.35?DR.rnd(sides):-1,spec=[];
+    function child(){return Math.random()<.5?{t:'hub',pcs:2+DR.rnd(2)}:{t:'sw',pcs:2}}
+    for(var s=0;s<sides;s++){
+      if(s===vside){var n=3+DR.rnd(sides===1?3:2),v=[1,2];while(v.length<n)v.push(1+DR.rnd(2));spec.push({t:'sw',vl:true,pcs:DR.shuffle(v)});continue}
+      var top=Math.random()<.62?'sw':'hub',d={t:top,kids:[]};
+      if(top==='sw'){var nk=DR.rnd(3);for(var k=0;k<nk;k++)d.kids.push(child());d.pcs=nk===2?DR.rnd(2):1+DR.rnd(2)}
+      else{d.pcs=2+DR.rnd(2);if(Math.random()<.5)d.kids.push(child())}
+      spec.push(d);
+    }
+    if(sides===2&&Math.random()<.5)spec.reverse();
+    return this.build(spec);
+  },
+  count:function(net){
+    var N=net.nodes,E=net.edges,par=E.map(function(_,i){return i});
+    function f(i){while(par[i]!==i){par[i]=par[par[i]];i=par[i]}return i}
+    N.forEach(function(n){if(n.t!=='hub')return;var inc=[];E.forEach(function(e,i){if(e[0]===n.id||e[1]===n.id)inc.push(i)});for(var k=1;k<inc.length;k++)par[f(inc[k])]=f(inc[0])});
+    var groups={};E.forEach(function(e,i){var r=f(i);(groups[r]=groups[r]||[]).push(e)});
+    var cd=0,cdList=[],perSw={};
+    Object.keys(groups).forEach(function(r){var g=groups[r];cd++;
+      var hubs=[],pcs=0,others=[];g.forEach(function(e){[e[0],e[1]].forEach(function(id){var n=N[id];if(n.t==='hub'){if(hubs.indexOf(n.name)<0)hubs.push(n.name)}})});
+      if(hubs.length){g.forEach(function(e){[e[0],e[1]].forEach(function(id){var n=N[id];if(n.t==='pc')pcs++;else if(n.t!=='hub'&&others.indexOf(n.name)<0)others.push(n.name)})});
+        cdList.push({n:1,t:hubs.join(' + ')+' segment: '+(hubs.length>1?'both hubs':'the hub')+', its '+pcs+' station'+(pcs===1?'':'s')+(others.length?' and the link to '+others.join(' and '):'')+'. One shared medium.'});return}
+      var a=N[g[0][0]],b=N[g[0][1]];
+      if(b.t==='pc'){perSw[a.name]=(perSw[a.name]||0)+1;return}
+      cdList.push({n:1,t:a.name+' to '+b.name+' link'+(a.t==='R'?' (router port)':' (switch port)')});
+    });
+    Object.keys(perSw).forEach(function(k){cdList.push({n:perSw[k],t:perSw[k]===1?k+' port to its station':k+' ports to '+perSw[k]+' stations, one each'})});
+    var bd=0,bdList=[];
+    N[0].kids.forEach(function(top){var st=[top],vl=null,names=[];while(st.length){var n=N[st.pop()];if(n.t!=='pc')names.push(n.name);if(n.vl){vl={}}if(n.t==='pc'&&n.vlan)(vl=vl||{})[n.vlan]=1;n.kids.forEach(function(k){st.push(k)})}
+      var t=N[top];
+      if(vl&&Object.keys(vl).length){var ks=Object.keys(vl).sort();bd+=ks.length;bdList.push({n:ks.length,t:t.name+' has VLANs '+ks.join(' and ')+': each VLAN is its own broadcast domain'})}
+      else{bd++;bdList.push({n:1,t:'Router interface to '+t.name+': '+names.join(', ')+' and their stations'})}});
+    return {cd:cd,bd:bd,cdList:cdList,bdList:bdList};
+  },
+  check:function(net,inp){
+    var r=this.count(net),c=DR.int(inp.c),b=DR.int(inp.b),okc=c===r.cd,okb=b===r.bd,ok=okc&&okb,msg=[];
+    if(!isFinite(c)||!isFinite(b))msg.push('Type a whole number in each box.');
+    else{msg.push(okc?'Collision domains right.':'Collision domains: you said '+c+'.');msg.push(okb?'Broadcast domains right.':'Broadcast domains: you said '+b+'.')}
+    var hasHubUnderSw=net.nodes.some(function(n){return n.t==='hub'}),tip='';
+    if(!okc&&isFinite(c)&&hasHubUnderSw)tip='<br><span class="muted">A hub and everything on it, including its link up to a switch or router, is one collision domain.</span>';
+    if(!okb&&isFinite(b)&&b===1&&r.bd>1)tip+='<br><span class="muted">Switches and hubs pass broadcasts, but a router stops them at each interface, and VLANs split a switch.</span>';
+    var li=function(l){return l.map(function(x){return '<li>'+x.t+(x.n>1?' <b>('+x.n+')</b>':'')+'</li>'}).join('')};
+    return {ok:ok,r:r,html:DR.V(ok)+msg.join(' ')+tip+'<p style="margin-top:8px"><b>'+r.cd+' collision domains</b></p><ol style="margin:4px 0 0 20px">'+li(r.cdList)+'</ol><p style="margin-top:8px"><b>'+r.bd+' broadcast domain'+(r.bd===1?'':'s')+'</b></p><ol style="margin:4px 0 0 20px">'+li(r.bdList)+'</ol>'};
+  },
+  svg:function(net){
+    var N=net.nodes,VW=N[0].kids.length===1?440:600,Y=[40,120,204,278];
+    function w(id){var n=N[id];if(!n.kids.length)return 1;return n.kids.reduce(function(s,k){return s+w(k)},0)}
+    function place(id,x0,x1,d){var n=N[id];n.x=(x0+x1)/2;n.y=Y[d];var tot=w(id),x=x0;n.kids.forEach(function(k){var ww=(x1-x0)*w(k)/tot;place(k,x,x+ww,d+1);x+=ww})}
+    var tops=N[0].kids;N[0].x=VW/2;N[0].y=Y[0];
+    if(tops.length===1)place(tops[0],20,VW-20,1);else{place(tops[0],8,VW/2-8,1);place(tops[1],VW/2+8,VW-8,1)}
+    var depth=function(id){return 1+Math.max.apply(null,[0].concat(N[id].kids.map(depth)))},H=Y[depth(0)-1]+48;
+    var s='<svg viewBox="0 0 '+VW+' '+H+'" role="img" aria-label="network for counting domains">';
+    net.edges.forEach(function(e){var a=N[e[0]],b=N[e[1]];s+='<line class="ln" x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" style="stroke-width:1.8"/>';
+      if(a.t==='R'&&b.vl){var mx=(a.x+b.x)/2,my=(a.y+b.y)/2;s+='<text x="'+(mx+(b.x<a.x?-8:8))+'" y="'+(my-4)+'" text-anchor="'+(b.x<a.x?'end':'start')+'" style="font-size:14px;fill:var(--muted)">trunk: all VLANs</text>'}});
+    N.forEach(function(n){
+      if(n.t==='R')s+='<circle cx="'+n.x+'" cy="'+n.y+'" r="24" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/><text x="'+n.x+'" y="'+(n.y+5)+'" text-anchor="middle" style="font-size:16px;font-weight:700">R</text>';
+      else if(n.t==='sw')s+='<rect class="hl" x="'+(n.x-34)+'" y="'+(n.y-16)+'" width="68" height="32" rx="5"/><text x="'+n.x+'" y="'+(n.y+6)+'" text-anchor="middle" style="font-size:16px;font-weight:700">'+n.name+'</text>'+(n.vl?'<text x="'+(n.x+40)+'" y="'+(n.y+5)+'" style="font-size:14px;fill:var(--accent)">VLAN switch</text>':'');
+      else if(n.t==='hub')s+='<rect x="'+(n.x-34)+'" y="'+(n.y-16)+'" width="68" height="32" rx="16" style="fill:var(--card);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:5 3"/><text x="'+n.x+'" y="'+(n.y+6)+'" text-anchor="middle" style="font-size:16px">'+n.name+'</text>';
+      else{var v=n.vlan;s+='<rect class="bx" x="'+(n.x-18)+'" y="'+(n.y-13)+'" width="36" height="26" rx="4"'+(v===2?' style="fill:var(--mark)"':'')+'/>'+(v?'<text x="'+n.x+'" y="'+(n.y+5)+'" text-anchor="middle" style="font-size:15px;font-weight:700'+(v===2?';fill:var(--mark-ink)':'')+'">V'+v+'</text>':'')}
+    });
+    return s+'<text x="16" y="'+(H-6)+'" style="font-size:14px;fill:var(--muted)">R router · Sw switch · dashed = hub · boxes = stations</text></svg>';
+  }
+};
+function drillDomains(host){
+  var sh=DR.shell(host);
+  function show(){var net=DR.dom.gen(),a=sh.q;
+    a.innerHTML='<div class="body"><p>Count the <b>collision domains</b> and the <b>broadcast domains</b> in this network.</p></div><div class="dg" style="margin-top:6px">'+DR.dom.svg(net)+'</div>'+
+      '<div class="ctl" style="margin-top:10px"><label class="lbl" style="min-width:150px">Collision domains</label><input class="in" data-f="c" inputmode="numeric" autocomplete="off" style="max-width:120px"></div>'+
+      '<div class="ctl" style="margin-top:8px"><label class="lbl" style="min-width:150px">Broadcast domains</label><input class="in" data-f="b" inputmode="numeric" autocomplete="off" style="max-width:120px"></div>'+
+      '<div class="ctl" style="margin-top:10px"><button data-chk>Check</button></div><div class="note" data-fb style="margin-top:12px"></div>';
+    var fb=a.querySelector('[data-fb]');function chk(){fb.innerHTML=DR.dom.check(net,{c:a.querySelector('[data-f=c]').value,b:a.querySelector('[data-f=b]').value}).html}
+    a.querySelector('[data-chk]').onclick=chk;a.querySelectorAll('[data-f]').forEach(function(i){i.onkeydown=function(e){if(e.key==='Enter')chk()}})}
+  sh.nb.onclick=show;show();
+}
+
+/* ---------- 7. Which ports block? (slides 25-26, root S1) ---------- */
+DR.ports={
+  /* port key 'S3-2' → LAN, straight from the slide 25 figure */
+  MAP:{'S1-1':'LAN1','S1-2':'LAN2','S2-1':'LAN1','S2-2':'LAN3','S3-1':'LAN2','S3-2':'LAN3','S3-3':'LAN4','S4-1':'LAN2','S4-2':'LAN4','S5-1':'LAN3','S5-2':'LAN4'},
+  ANSWER:['S3-2','S3-3','S5-1'],
+  WHY:{
+    'S1-1':'S1 is the root. Every root port forwards.',
+    'S1-2':'S1 is the root. Every root port forwards.',
+    'S2-1':'S2\'s path to the root: LAN1 straight to S1.',
+    'S2-2':'S2 carries LAN3 to the root (LAN3, S2, LAN1, S1).',
+    'S3-1':'S3\'s path to the root: LAN2 straight to S1.',
+    'S3-2':'LAN3 already reaches the root through S2. A second way in would close a loop.',
+    'S3-3':'LAN4 already reaches the root through S4. A second way in would close a loop.',
+    'S4-1':'S4\'s path to the root: LAN2 straight to S1.',
+    'S4-2':'S4 carries LAN4 to the root (LAN4, S4, LAN2, S1).',
+    'S5-1':'S5 already reaches the root through port 2, and S2 serves LAN3. This port would close a loop.',
+    'S5-2':'S5\'s path to the root: LAN4, S4, LAN2, S1.'
+  },
+  check:function(sel){
+    var A=this.ANSWER,S=(sel||[]).filter(function(k,i,a){return a.indexOf(k)===i});
+    var r={correct:S.filter(function(k){return A.indexOf(k)>=0}),wrong:S.filter(function(k){return A.indexOf(k)<0}),missed:A.filter(function(k){return S.indexOf(k)<0})};
+    r.ok=!r.wrong.length&&!r.missed.length;return r;
+  },
+  label:function(k){var p=k.split('-');return p[0]+' port '+p[1]+' (to '+this.MAP[k]+')'},
+  html:function(r){var self=this,li=function(ks){return ks.map(function(k){return '<li><b>'+self.label(k)+'</b>: '+self.WHY[k]+'</li>'}).join('')},h=DR.V(r.ok);
+    h+=r.ok?'Those are the three blocking ports. Every LAN now has exactly one path to the root.':'You found '+r.correct.length+' of 3'+(r.wrong.length?', with '+r.wrong.length+' extra':'')+'.';
+    if(r.correct.length)h+='<p style="margin-top:8px"><span class="ok-t">Blocking, and you got it</span></p><ul style="margin:4px 0 0 20px">'+li(r.correct)+'</ul>';
+    if(r.missed.length)h+='<p style="margin-top:8px"><span class="no-t">Missed</span>, these block too</p><ul style="margin:4px 0 0 20px">'+li(r.missed)+'</ul>';
+    if(r.wrong.length)h+='<p style="margin-top:8px"><span class="no-t">Not blocking</span>, these forward</p><ul style="margin:4px 0 0 20px">'+li(r.wrong)+'</ul>';
+    return h+'<p class="muted" style="margin-top:8px;font-size:15px">LAN3, LAN4 and S5 each have two equal-length paths to S1. This follows the slide\'s tree, which uses S2 for LAN3 and S4 for LAN4.</p>';
+  },
+  SW:{S1:[70,48],S2:[490,48],S3:[280,165],S4:[70,282],S5:[490,282]},
+  LAN:{LAN1:[280,48],LAN2:[70,165],LAN3:[490,165],LAN4:[280,282]},
+  svg:function(sel,res){
+    var self=this,s='<svg viewBox="0 0 560 330" role="img" aria-label="Five switches and four LANs from the slide. Tap a port link to mark it blocking.">';
+    Object.keys(this.MAP).forEach(function(k){var sw=self.SW[k.split('-')[0]],ln=self.LAN[self.MAP[k]],hz=sw[1]===ln[1],dir=hz?(ln[0]>sw[0]?1:-1):(ln[1]>sw[1]?1:-1);
+      var x1=hz?sw[0]+dir*30:sw[0],y1=hz?sw[1]:sw[1]+dir*18,x2=hz?ln[0]-dir*44:ln[0],y2=hz?ln[1]:ln[1]-dir*15;
+      var on=sel.indexOf(k)>=0,ans=self.ANSWER.indexOf(k)>=0,st;
+      if(res){st=ans?'stroke:var(--bad);stroke-width:3;stroke-dasharray:8 6':'stroke:var(--ink);stroke-width:2.6'}
+      else st=on?'stroke:var(--bad);stroke-width:3.2;stroke-dasharray:8 6':'stroke:var(--ink);stroke-width:2.4';
+      s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" style="'+st+'"/>';
+      var cx=hz?x1+dir*20:x1,cy=hz?y1:y1+dir*20,chip='fill:var(--card);stroke:var(--ink)';
+      if(res){if(ans&&on)chip='fill:var(--good-soft);stroke:var(--good);stroke-width:2.5';else if(ans)chip='fill:var(--bad-soft);stroke:var(--bad);stroke-width:2.5';else if(on)chip='fill:var(--mark);stroke:var(--bad);stroke-width:2.5'}
+      else if(on)chip='fill:var(--bad-soft);stroke:var(--bad);stroke-width:2.5';
+      s+='<circle cx="'+cx+'" cy="'+cy+'" r="13" style="'+chip+'"/><text x="'+cx+'" y="'+(cy+5)+'" text-anchor="middle" style="font-size:15px;font-weight:700'+(res&&on&&!ans?';fill:var(--mark-ink)':'')+'">'+k.split('-')[1]+'</text>';
+      if((res&&ans)||(!res&&on)){var tx=hz?(x1+x2)/2:x1+12,ty=hz?y1-10:(y1+y2)/2+(dir>0?14:-4);s+='<text x="'+tx+'" y="'+ty+'" text-anchor="'+(hz?'middle':'start')+'" style="font-size:14px;font-weight:700;fill:var(--bad)">'+(res&&!on?'missed':'blocking')+'</text>'}
+      s+='<line data-p="'+k+'" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" style="stroke:transparent;stroke-width:30;cursor:'+(res?'default':'pointer')+'"><title>'+self.label(k)+'</title></line>'});
+    Object.keys(this.LAN).forEach(function(n){var p=self.LAN[n];s+='<rect class="bx" x="'+(p[0]-44)+'" y="'+(p[1]-16)+'" width="88" height="32" rx="4" style="stroke-width:1.6"/><text x="'+p[0]+'" y="'+(p[1]+6)+'" text-anchor="middle" style="font-size:16px;font-weight:700">'+n+'</text>'});
+    Object.keys(this.SW).forEach(function(n){var p=self.SW[n],root=n==='S1';s+='<rect x="'+(p[0]-30)+'" y="'+(p[1]-18)+'" width="60" height="36" rx="7" style="fill:'+(root?'var(--mark)':'var(--card)')+';stroke:var(--ink);stroke-width:1.6"/><text x="'+p[0]+'" y="'+(p[1]+5)+'" text-anchor="middle" style="font-size:17px;font-weight:700'+(root?';fill:var(--mark-ink)':'')+'">'+n+'</text>'});
+    s+='<text x="'+(this.SW.S1[0])+'" y="'+(this.SW.S1[1]-26)+'" text-anchor="middle" style="font-size:14px;font-weight:700">root</text>';
+    return s+'</svg>';
+  }
+};
+function drillPorts(host){
+  var sel=[],res=null;
+  host.innerHTML='<div class="body"><p>Root is <b>S1</b>. Tap every port link you think is <b>blocking</b> after the spanning tree runs, then press Check. Tap again to undo.</p></div><div class="dg" data-o style="margin-top:6px"></div><p class="muted" data-c style="font-size:15px"></p><div class="ctl" style="margin-top:8px"><button data-chk>Check</button><button data-retry>Retry</button></div><div class="note" data-fb style="margin-top:12px"></div>';
+  var o=host.querySelector('[data-o]'),fb=host.querySelector('[data-fb]'),cnt=host.querySelector('[data-c]'),chk=host.querySelector('[data-chk]');
+  function draw(){o.innerHTML=DR.ports.svg(sel,res);cnt.textContent=res?'':(sel.length?'Marked: '+sel.map(function(k){return k.replace('-',' port ')}).join(', '):'Nothing marked yet.');chk.disabled=!!res;
+    o.querySelectorAll('[data-p]').forEach(function(e){e.onclick=function(){if(res)return;var k=e.getAttribute('data-p'),i=sel.indexOf(k);if(i>=0)sel.splice(i,1);else sel.push(k);draw()}})}
+  chk.onclick=function(){res=DR.ports.check(sel);fb.innerHTML=DR.ports.html(res);draw()};
+  host.querySelector('[data-retry]').onclick=function(){sel=[];res=null;fb.innerHTML='';draw()};
+  draw();
+}
+
+/* ---------- 8. Spanning tree steps in order ---------- */
+DR.order={
+  STEPS:['Elect the root: the switch with the smallest ID','Find the shortest path from the root to every switch and LAN','Combine the shortest paths into the tree','Mark ports: forwarding on the tree, blocking off it'],
+  WHY:['You can\'t measure distances until you know where they start.','Shortest paths need a root to measure from.','The tree is just the shortest paths put together.','Ports can only be marked once you know which links are on the tree.'],
+  gen:function(){var o;do{o=DR.shuffle([0,1,2,3])}while(o.join()==='0,1,2,3');return {shown:o}},
+  check:function(seq){var pos=(seq||[]).map(function(s,i){return s===i});return {ok:seq.length===4&&pos.every(Boolean),pos:pos}}
+};
+function drillStpOrder(host){
+  var sh=DR.shell(host);
+  function show(){var p=DR.order.gen(),seq=[],a=sh.q,done=false;
+    a.innerHTML='<div class="body"><p>Tap the four spanning tree steps <b>in the order they happen</b>.</p></div><div class="choice" data-b></div><ol data-s style="margin:4px 0 0 22px;font-size:17px;line-height:1.7"></ol><div class="ctl" style="margin-top:10px"><button data-undo>Undo</button><button data-chk>Check</button></div><div class="note" data-fb style="margin-top:12px"></div>';
+    var B=a.querySelector('[data-b]'),Sq=a.querySelector('[data-s]'),fb=a.querySelector('[data-fb]');
+    function draw(){B.innerHTML=p.shown.map(function(k){var used=seq.indexOf(k)>=0;return '<button data-k="'+k+'"'+(used||done?' disabled':'')+'>'+DR.order.STEPS[k]+'</button>'}).join('');
+      Sq.innerHTML=seq.length?seq.map(function(k,i){var r=done?(k===i?' <span class="ok-t">✓</span>':' <span class="no-t">✗</span>'):'';return '<li>'+DR.order.STEPS[k]+r+'</li>'}).join(''):'<li class="muted" style="list-style:none;margin-left:-22px">Your order shows up here.</li>';
+      a.querySelector('[data-undo]').disabled=done||!seq.length;a.querySelector('[data-chk]').disabled=done||seq.length<4;
+      B.querySelectorAll('[data-k]').forEach(function(b){b.onclick=function(){seq.push(+b.dataset.k);draw()}})}
+    a.querySelector('[data-undo]').onclick=function(){seq.pop();draw()};
+    a.querySelector('[data-chk]').onclick=function(){var r=DR.order.check(seq);done=true;draw();
+      fb.innerHTML=DR.V(r.ok)+(r.ok?'Root first, then distances, then the tree, then the ports.':r.pos.filter(Boolean).length+' of 4 in the right place. The order is:')+'<ol style="margin:6px 0 0 20px">'+DR.order.STEPS.map(function(s,i){return '<li><b>'+s+'</b>. <span class="muted">'+DR.order.WHY[i]+'</span></li>'}).join('')+'</ol>'};
+    draw()}
+  sh.nb.onclick=show;show();
+}
+
+/* ---------- 9. VLAN scenarios: membership vs configuration ---------- */
+DR.vlan={
+  BANK:{
+    mem:[
+      function(){var a=1+DR.rnd(8),b=a+3+DR.rnd(10),va=1+DR.rnd(2),vb=va===1?2:1;return {q:'VLANs are set by <b>interface (port) numbers</b>. Port '+a+' is in VLAN '+va+', port '+b+' is in VLAN '+vb+'. A laptop moves from a desk on port '+a+' to a desk on port '+b+'. Which VLAN is it in now?',o:['VLAN '+va+', it keeps its VLAN','VLAN '+vb+', it takes the new port\'s VLAN','No VLAN until the admin re-adds it'],a:1,why:'With port-based membership the VLAN belongs to the port, not the computer. Plug into port '+b+' and you are in VLAN '+vb+'.'}},
+      function(){var a=1+DR.rnd(8),b=a+3+DR.rnd(10),va=1+DR.rnd(2),vb=va===1?2:1;return {q:'VLANs are set by <b>MAC addresses</b>. A laptop in VLAN '+va+' moves from a desk on port '+a+' to a desk on port '+b+', which other people on VLAN '+vb+' use. Which VLAN is it in now?',o:['VLAN '+va+', it keeps its VLAN','VLAN '+vb+', it takes the new port\'s VLAN','Both VLANs'],a:0,why:'The MAC address is burned into the laptop\'s NIC and travels with it. The switch still maps that MAC to VLAN '+va+'.'}},
+      function(){return {q:'VLANs are set by <b>port numbers</b>. Two engineers swap desks, and so they swap switch ports. What happens to their VLANs?',o:['Each keeps their own VLAN','They swap VLANs','Both drop out until the admin fixes it'],a:1,why:'Port-based: each person picks up the VLAN of the port they plug into, so they swap.'}},
+      function(){return {q:'VLANs are set by <b>MAC addresses</b>. Two engineers swap desks, and so they swap switch ports. What happens to their VLANs?',o:['Each keeps their own VLAN','They swap VLANs','Both drop out until the admin fixes it'],a:0,why:'MAC-based: the VLAN follows each laptop\'s MAC address, so nothing changes.'}},
+      function(){var p=1+DR.rnd(12),v=1+DR.rnd(3);return {q:'VLANs are set by <b>port numbers</b>, and port '+p+' is in VLAN '+v+'. A visitor plugs a brand-new laptop into port '+p+'. Which VLAN is it in?',o:['VLAN '+v,'None, its MAC is unknown','The default VLAN of its NIC'],a:0,why:'Port-based membership only looks at the port. Port '+p+' means VLAN '+v+', whatever the computer.'}},
+      function(){return {q:'A company wants staff to keep their VLAN when they carry laptops between desks, with no admin work for each move. Which membership type fits?',o:['Interface (port) numbers','MAC addresses','Neither, VLANs need rewiring'],a:1,why:'MAC addresses go with the laptop, so the VLAN follows the person. With ports the admin would have to update the table on every move.'}},
+      function(){return {q:'VLANs are set by <b>port numbers</b>. The admin wants to move a user to another VLAN, but the user stays at the same desk. What must happen?',o:['Run a new cable to another switch','Change that port\'s VLAN in the switch software','Change the laptop\'s MAC address'],a:1,why:'VLANs are logical. The admin edits the port\'s VLAN in software. No cables move.'}},
+      function(){return {q:'Which one is <b>not</b> a VLAN membership characteristic from the slides?',o:['Interface (port) numbers','MAC addresses','A combination of characteristics','Cable colour'],a:3,why:'The slides list port numbers, MAC addresses, and combinations. Cable colour is physical; VLANs are about software.'}}
+    ],
+    cfg:[
+      function(){return {q:'The admin assigns every station to a VLAN at setup, and moves each one <b>by hand</b> later.',o:['Manual','Semiautomatic','Automatic'],a:0,why:'All the work, at setup and on every move, is done by hand: manual.'}},
+      function(){return {q:'The <b>initial setup</b> is done by hand, but later <b>migrations happen automatically</b>.',o:['Manual','Semiautomatic','Automatic'],a:1,why:'Half and half: manual setup, automatic moves. That\'s semiautomatic.'}},
+      function(){var n=10+DR.rnd(40);return {q:'The admin sets a rule: project number → VLAN. A user switches to project '+n+' and lands in the new VLAN with nobody touching anything.',o:['Manual','Semiautomatic','Automatic'],a:2,why:'Stations join and leave VLANs by criteria the admin defined. That\'s automatic.'}},
+      function(){return {q:'Which configuration type needs the <b>most</b> admin work?',o:['Manual','Semiautomatic','Automatic'],a:0,why:'Manual: the admin does setup and every move.'}},
+      function(){return {q:'Which configuration type needs the <b>least</b> admin work?',o:['Manual','Semiautomatic','Automatic'],a:2,why:'Automatic: after the admin defines the criteria, stations join and leave by themselves.'}},
+      function(){var n=20+DR.rnd(60);return {q:'For '+n+' new hires, the admin types port numbers into the VLAN software. After that, when people move, the switches update the VLANs on their own.',o:['Manual','Semiautomatic','Automatic'],a:1,why:'Manual setup plus automatic migrations is semiautomatic.'}},
+      function(){return {q:'Every time someone changes desks, the admin opens the VLAN software and edits their entry.',o:['Manual','Semiautomatic','Automatic'],a:0,why:'Moves done by hand, every time: manual.'}},
+      function(){return {q:'No one assigns stations by hand, even at the start. Stations join a VLAN because they meet criteria the admin wrote.',o:['Manual','Semiautomatic','Automatic'],a:2,why:'Criteria-driven joining and leaving, no hand setup: automatic.'}}
+    ]
+  },
+  gen:function(cat,last){var B=this.BANK[cat],i;do{i=DR.rnd(B.length)}while(B.length>1&&i===last);var q=B[i]();q.cat=cat;q.idx=i;return q},
+  check:function(q,j){var ok=+j===q.a;return {ok:ok,html:DR.V(ok)+(ok?'':'It\'s <b>'+q.o[q.a]+'</b>. ')+q.why}}
+};
+function drillVlanMove(host){
+  var cat='mem',last=-1;
+  host.innerHTML='<div class="ctl"><span class="lbl">Question type</span><button data-c="mem">Membership</button><button data-c="cfg">Configuration</button></div><div data-q style="margin-top:12px"></div><div class="ctl" style="margin-top:12px"><button data-new>New problem</button></div>';
+  var a=host.querySelector('[data-q]');
+  function show(){var q=DR.vlan.gen(cat,last);last=q.idx;
+    host.querySelectorAll('[data-c]').forEach(function(b){var on=b.dataset.c===cat;b.setAttribute('aria-pressed',on);b.style.fontWeight=on?'700':'';b.style.borderColor=on?'var(--accent)':''});
+    a.innerHTML='<p class="lbl" style="margin-bottom:6px">'+(cat==='mem'?'Membership: what decides the VLAN?':'Configuration: who does the assigning?')+'</p><div class="body"><p>'+q.q+'</p></div><div class="choice">'+q.o.map(function(o,j){return '<button data-j="'+j+'">'+o+'</button>'}).join('')+'</div><div class="note" data-fb></div>';
+    a.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){a.querySelectorAll('[data-j]').forEach(function(c){c.disabled=true;if(+c.dataset.j===q.a)c.classList.add('right');else if(c===b)c.classList.add('wrong')});a.querySelector('[data-fb]').innerHTML=DR.vlan.check(q,b.dataset.j).html}})}
+  host.querySelectorAll('[data-c]').forEach(function(b){b.onclick=function(){if(cat!==b.dataset.c){cat=b.dataset.c;last=-1}show()}});
+  host.querySelector('[data-new]').onclick=show;show();
+}
+
+/* the lesson script runs inside a strict IIFE, so hand the drills to window explicitly */
+if(typeof window!=='undefined'){window.DR=DR;window.drillDomains=drillDomains;window.drillPorts=drillPorts;window.drillStpOrder=drillStpOrder;window.drillVlanMove=drillVlanMove}
+
+function stepPlayer(host,steps){
+  var k=0,last=steps.length-1;host.innerHTML='<div class="ctl sp-ctl"><button data-a="back">← Step back</button><button data-a="step">Step →</button><button data-a="reset" class="ghost">Reset</button><span class="muted" data-n></span></div><div class="box" data-body></div><p class="note" data-why></p>';
+  var body=host.querySelector('[data-body]'),why=host.querySelector('[data-why]'),n=host.querySelector('[data-n]'),stb=host.querySelector('[data-a=step]');
+  function fit(){if(!why.isConnected||!host.offsetWidth)return;var cur=why.innerHTML,mh=0;why.style.minHeight='';steps.forEach(function(st){why.innerHTML=st.why||'';mh=Math.max(mh,why.offsetHeight)});why.innerHTML=cur;why.style.minHeight=mh?mh+'px':''}
+  host._fit=fit;
+  function draw(){var h='',sx=Math.max.apply(null,[0].concat([].map.call(body.querySelectorAll('.dg,.tbl,table.plain,table.mono-t'),function(e){return e.scrollLeft}))),grew=body.children.length===k;for(var j=0;j<=k;j++){var st=steps[j];h+='<div>'+(typeof st.show==='function'?st.show(j):st.show)+'</div>'}
+    body.innerHTML=h;if(sx){var keep=function(){[].forEach.call(body.querySelectorAll('.dg,.tbl,table.plain,table.mono-t'),function(e){e.scrollLeft=sx})};keep();requestAnimationFrame(keep);setTimeout(keep,60);setTimeout(keep,200)}if(grew&&body.lastElementChild)body.lastElementChild.classList.add('sp-new');why.innerHTML=steps[k].why||'';n.innerHTML='<span class="pips">'+steps.map(function(_,j){return '<i class="'+(j<k?'d':j===k?'c':'')+'"></i>'}).join('')+'</span> Step '+(k+1)+' of '+steps.length;
+    host.querySelector('[data-a=back]').disabled=k===0;stb.disabled=k===last;stb.classList.toggle('done',k===last);stb.textContent=k===last?'Done ✓':'Step →';typeset(host)}
+  host.querySelector('[data-a=back]').onclick=function(){if(k>0){k--;draw()}};
+  stb.onclick=function(){if(k<last){k++;draw()}};
+  host.querySelector('[data-a=reset]').onclick=function(){k=0;draw()};draw();
+  requestAnimationFrame(fit);
+}
+/* feedback lead: "Right." + text, with the text's first letter capitalised */
+function capFirst(h){return String(h||'').replace(/^(\s*(?:<(?!code)[^>]+>\s*)*)([a-z])/,function(m,a,b){return a+b.toUpperCase()})}
+function lead(ok,label,text){return '<span class="'+(ok?'ok-t':'no-t')+'">'+label+'</span>'+(text?' '+capFirst(text):'')}
+/* Type-and-check: o={prompt, answers:['x',...], norm:fn(optional), why:'shown after', placeholder, hints:[{match:regex string|RegExp|fn(raw,normalised), msg}]} */
+function typeCheck(host,o){
+  var norm=o.norm||function(x){return String(x).toLowerCase().replace(/\s+/g,'')};
+  host.innerHTML='<div class="body">'+o.prompt+'</div><div class="ctl tc"><input class="in" enterkeyhint="done" placeholder="'+esc(o.placeholder||'Your answer')+'"><button data-a="chk">Check</button><button data-a="show" class="ghost">Show answer</button></div><p class="note" data-fb></p>';
+  var inp=host.querySelector('input'),fb=host.querySelector('[data-fb]');
+  function hintFor(raw,nv){var hs=o.hints||[];for(var j=0;j<hs.length;j++){var x=hs[j],m=false;try{m=typeof x.match==='function'?!!x.match(raw,nv):(x.match instanceof RegExp?x.match:new RegExp(x.match,'i')).test(raw)}catch(e){}if(m)return x.msg}return null}
+  function check(){var raw=inp.value.trim();
+    if(!raw){fb.innerHTML='<span class="muted">Type an answer first.</span>';inp.focus();return}
+    var nv=norm(raw),ok=o.answers.some(function(a){return norm(a)===nv});
+    if(ok)fb.innerHTML=lead(true,'Correct.',o.why||'');
+    else{var hm=hintFor(raw,nv);fb.innerHTML=hm?lead(false,'Not yet.',hm):lead(false,'Not yet.','try again or show the answer.')}
+    typeset(fb)}
+  host.querySelector('[data-a=chk]').onclick=check;inp.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();check()}};
+  host.querySelector('[data-a=show]').onclick=function(){fb.innerHTML='Answer: <b>'+o.answers[0]+'</b>'+(o.why?' '+o.why:'');typeset(fb)};
+}
+/* Predict, then reveal: o={q, options:[...], a:index, reveal:'html or fn()', why}. One retry before the reveal (unless there are only two options). */
+function predict(host,o){
+  var tried=-1;
+  host.innerHTML='<div class="body">'+o.q+'</div><div class="choice">'+o.options.map(function(x,j){return '<button data-j="'+j+'">'+x+'</button>'}).join('')+'</div><div data-r></div>';
+  var r=host.querySelector('[data-r]');
+  host.querySelectorAll('[data-j]').forEach(function(b){b.onclick=function(){var j=+b.dataset.j;
+    if(j!==o.a&&tried<0&&o.options.length>2){tried=j;b.disabled=true;b.classList.add('wrong');r.innerHTML='<p class="note">'+lead(false,'Not quite, one more try.','')+'</p>';return}
+    host.querySelectorAll('[data-j]').forEach(function(c){var cj=+c.dataset.j;c.disabled=true;if(cj===o.a)c.classList.add('right');else if(c===b||cj===tried)c.classList.add('wrong')});
+    r.innerHTML='<p class="note">'+(j===o.a?lead(true,tried<0?'You called it.':'Right on the second try.',o.why||''):lead(false,'Not what happens.',o.why||''))+'</p>'+(typeof o.reveal==='function'?o.reveal():(o.reveal||''));typeset(r)}});
+}
+function typeset(el){try{if(window.MathJax&&MathJax.typesetPromise)MathJax.typesetPromise([el]).catch(function(){})}catch(e){}}
+function esc(x){return String(x).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function plain(h){return String(h||'').replace(/<[^>]*>/g,' ')}
+var store={get:function(k,d){try{var v=localStorage.getItem(LESSON.key+':'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(LESSON.key+':'+k,JSON.stringify(v))}catch(e){}}};
+
+var $=function(id){return document.getElementById(id)};
+var slideEl=$('slide'),side=$('side'),sheet=$('sheet'),sheetBody=$('sheetBody'),arBtn=$('arToggle');
+var answers=store.get('ans',{}),seen=store.get('seen',{}),marked=store.get('marked',{}),arOn=store.get('ar',true);
+/* first[k] = the first option ever picked (the honest score); late[k] = got it right after a wrong first pick; pend[k] = wrong pick waiting for the one retry (this visit only) */
+var first=store.get('first',{}),late=store.get('late',{}),pend={},hintOpen={};
+Object.keys(answers).forEach(function(k){if(!(k in first))first[k]=answers[k]});
+var i=store.get('pos',0);if(!(i>=0&&i<S.length))i=0;
+var query='',filter='all';
+var checks=S.map(function(s,k){return s.q?k:-1}).filter(function(k){return k>=0});
+var hasAr=S.some(function(s){return s.ar})||!!LESSON.arSummary;
+$('crumb').textContent=LESSON.crumb;$('lname').textContent=LESSON.name;
+arBtn.hidden=!hasAr;
+function title(s){return s.q?(s.t||'Quick check'):s.finish?'Finish':(s.h||s.t)}
+function cst(k){if(!(k in first))return '';if(first[k]===S[k].a)return 'ok';return late[k]?'half':'no'}
+function cdots(idx){var c=idx.filter(function(k){return S[k].q});if(!c.length)return '';return '<span class="cdots" aria-hidden="true">'+c.map(function(k){return '<i class="'+cst(k)+'"></i>'}).join('')+'</span>'}
+
+
+var SYN={mac:'link layer address physical',address:'mac ip',ip:'network address',collision:'csma cd collide',domain:'collision broadcast',frame:'packet',packet:'frame datagram',
+ switch:'bridge layer 2',bridge:'switch',hub:'repeater layer 1',repeater:'hub regenerate',router:'layer 3 network',loop:'spanning tree redundant',tree:'spanning stp root blocking',
+ stp:'spanning tree',vlan:'virtual lan broadcast domain',broadcast:'ff all stations',short:'minimum fmin',long:'maximum length dmax distance',small:'minimum',big:'maximum',
+ speed:'rate mbps gbps',fast:'100 mbps',gigabit:'1000 1 gbps',cable:'medium coax utp fiber twisted',wire:'cable bits transmitted',error:'crc checksum',check:'crc',
+ encode:'manchester encoding signal',clock:'manchester self clocking',order:'bits byte reversed lsb',bits:'byte binary',arp:'ip mac request reply',learn:'source table',
+ table:'switching forwarding',tag:'802.1q tagging trunk',efficiency:'6.4a propagation transmission',delay:'propagation transmission',padding:'46 data minimum'};
+var STOP=' the a an is are how why what does do of to in on and can it i my me when which be for with from that this does there their they its at by as or so if not no get gets doesnt dont ';
+function hay(s){return (title(s)+' '+(s.t||'')+' '+(s.h||'')+' '+plain(s.idea)+' '+plain(s.b)+' '+plain(s.ex)+' '+plain(s.key)+' '+(s.steps||[]).map(function(x){return plain(x.why)}).join(' ')+' '+(s.q||'')+' '+(s.o||[]).join(' ')+' '+(s.why||'')).toLowerCase()}
+function qTokens(q){return q.toLowerCase().replace(/[^a-z0-9.\- ]/g,' ').split(/\s+/).filter(function(t){return t&&STOP.indexOf(' '+t+' ')<0})}
+function tokHit(t,h){if(h.indexOf(t)>=0)return true;if(t.length>5&&h.indexOf(t.slice(0,t.length-2))>=0)return true;if(t.length>3&&/s$/.test(t)&&h.indexOf(t.slice(0,-1))>=0)return true;var syn=SYN[t]||SYN[t.replace(/s$/,'')];if(syn)return syn.split(' ').some(function(w){return h.indexOf(w)>=0});return false}
+function direct(t,h){return h.indexOf(t)>=0||(t.length>5&&h.indexOf(t.slice(0,t.length-2))>=0)||(t.length>3&&/s$/.test(t)&&h.indexOf(t.slice(0,-1))>=0)}
+function fuzzyMatch(s,q){if(!q)return true;var h=hay(s);if(h.indexOf(q)>=0)return true;var tk=qTokens(q);if(!tk.length)return false;var n=tk.filter(function(t){return direct(t,h)}).length;return n>=Math.max(1,Math.ceil(tk.length*0.75))}
+function score(k,q){var s=S[k],h=hay(s),ti=(plain(title(s))+' '+(s.h||'')).toLowerCase(),tk=qTokens(q),sc=0;if(h.indexOf(q)>=0)sc+=6;
+  tk.forEach(function(t){if(direct(t,ti))sc+=3;else if(direct(t,h))sc+=1.5;else if(tokHit(t,h))sc+=.5});
+  var cov=tk.filter(function(t){return tokHit(t,h)}).length/Math.max(1,tk.length);sc*=cov;if(s.q)sc*=.8;return sc}
+function ranked(q){var tk=qTokens(q);if(!tk.length)return [];var r=S.map(function(_,k){return [k,score(k,q)]}).filter(function(x){return x[1]>=Math.max(2,tk.length*1.2)}).sort(function(a,b){return b[1]-a[1]});return r.slice(0,5).map(function(x){return x[0]})}
+var aiFind={q:'',busy:false,res:null,err:''};
+function aiFindRun(host,isSheet){var q=query.trim();if(!q||aiFind.busy)return;aiFind={q:q,busy:true,res:null,err:''};isSheet?drawSheet():drawSide();
+  var sp=typeof getSample==='function'?getSample():Promise.resolve(null);
+  sp.then(function(sample){if(!sample){aiFind.busy=false;aiFind.err='Search by meaning works when this page is open inside the Claude app.';isSheet?drawSheet():drawSide();return}
+    var idx=S.map(function(s,k){return (k+1)+'. ['+LESSON.sections[s.s]+'] '+plain(title(s))+(s.q?' (quick check)':'')+': '+hay(s).replace(/\s+/g,' ').slice(0,170)}).join('\n');
+    return sample.json('You help a student find slides in a lesson ("'+LESSON.name+'"). They describe a concept in their own words, possibly vaguely or with wrong terms. Pick the slides that best teach what they mean, most relevant first, at most 4. Reply with ONLY JSON: {"slides":[slide numbers],"note":"one short sentence naming the concept they mean, in plain English"}. If nothing fits, return {"slides":[],"note":"..."}.\n\nSTUDENT: '+q+'\n\nSLIDES:\n'+idx,{cache:true,modelTier:'quick'}).then(function(d){
+      var ks=(d&&Array.isArray(d.slides)?d.slides:[]).map(function(n){return Math.round(+n)-1}).filter(function(k){return k>=0&&k<S.length});
+      aiFind={q:q,busy:false,res:ks,note:d&&typeof d.note==='string'?d.note:''};isSheet?drawSheet():drawSide()});
+  }).catch(function(e){aiFind.busy=false;aiFind.err=e&&e.code==='not_granted'?'Allow Claude when asked, then try again.':'The search didn\'t work this time. Try again.';isSheet?drawSheet():drawSide()});
+}
+function aiFindHTML(q){if(!q)return '';var words=q.trim().split(/\s+/).length,h='';
+  if(aiFind.q===q.trim()&&(aiFind.res||aiFind.busy||aiFind.err)){
+    if(aiFind.busy)h='<p class="empty">Looking for slides that match what you described…</p>';
+    else if(aiFind.err)h='<p class="empty">'+esc(aiFind.err)+'</p>';
+    else h='<div class="marked ai-res"><span class="lbl">Best matches'+(aiFind.note?' · '+esc(aiFind.note):'')+'</span>'+(aiFind.res.length?aiFind.res.map(function(k){return '<button data-go="'+k+'">'+(k+1)+'. '+esc(plain(title(S[k])))+'</button>'}).join(''):'<span class="muted" style="font-size:13px">No slide covers that. Try other words.</span>')+'</div>';
+    return h}
+  if(words>=2)h='<button class="chip ai-btn" data-aifind style="align-self:flex-start">Find by meaning</button>';
+  return h}
+function outline(withChips){
+  var q=query.toLowerCase(),cur=S[i].s,h='';
+  h+='<label class="lbl" for="find'+(withChips?'2':'')+'">Find in this lesson</label><div class="search"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/></svg><input id="find'+(withChips?'2':'')+'" placeholder="Search a term, or describe the idea" enterkeyhint="go" value="'+esc(query)+'"></div>';
+  if(withChips){var nUnseen=S.filter(function(s,k){return !seen[k]}).length,nM=Object.keys(marked).length;
+    h+='<div class="chips">'+[['all','All'],['unseen','Not seen · '+nUnseen],['checks','Checks · '+checks.length],['marked','Marked · '+nM]].map(function(c){return '<button class="chip" data-f="'+c[0]+'" aria-pressed="'+(filter===c[0])+'">'+c[1]+'</button>'}).join('')+'</div>'}
+  h+=aiFindHTML(query);
+  if(q&&qTokens(q).length>=2&&!(aiFind.q===query.trim()&&aiFind.res)){var rk=ranked(q);if(rk.length)h+='<div class="marked ai-res"><span class="lbl">Top matches</span>'+rk.map(function(k){return '<button data-go="'+k+'">'+(k+1)+'. '+esc(plain(title(S[k])))+'</button>'}).join('')+'</div>'}
+  var any=false;
+  LESSON.sections.forEach(function(name,si){
+    var idx=S.map(function(s,k){return s.s===si?k:-1}).filter(function(k){return k>=0});
+    var vis=idx.filter(function(k){var s=S[k];
+      if(filter==='unseen'&&seen[k])return false;if(filter==='checks'&&!s.q)return false;if(filter==='marked'&&!marked[k])return false;
+      return fuzzyMatch(s,q)});
+    if(!vis.length)return;any=true;
+    var done=idx.filter(function(k){return seen[k]}).length,open=si===cur||q||filter!=='all';
+    var icon=done===idx.length?'<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="var(--accent-soft)"/><path d="M5.5 9.2l2.3 2.3 4.7-4.8" fill="none" stroke="var(--accent)" stroke-width="1.8"/></svg>':
+      '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="7.5" fill="none" stroke="var(--line)" stroke-width="2"/>'+(done?'<circle cx="9" cy="9" r="7.5" fill="none" stroke="var(--accent)" stroke-width="2" stroke-dasharray="'+(47.1*done/idx.length).toFixed(1)+' 47.1" transform="rotate(-90 9 9)"/>':'')+'</svg>';
+    h+='<div class="sec'+(si===cur?' cur':'')+'"><button class="sec-h" data-sec="'+si+'" data-go="'+idx[0]+'" title="'+done+' of '+idx.length+' slides seen">'+icon+'<span>'+esc(name)+'</span>'+cdots(idx)+'<span class="c">'+done+'/'+idx.length+'</span></button>';
+    if(open)vis.forEach(function(k){var s=S[k],c=s.q?cst(k):'';var qp=s.qset&&typeof QBK!=='undefined'&&QBK&&QBK.frac?QBK.frac(s.qset):'';h+='<button class="item'+(s.qset?' prac':'')+'" data-go="'+k+'" aria-current="'+(k===i)+'">'+(seen[k]&&k!==i?'<span class="seen" aria-hidden="true"></span>':'')+'<span>'+esc(plain(title(s)))+'</span>'+(qp?qp:s.q?(c==='ok'?'<span class="t ok">✓ right</span>':c==='half'?'<span class="t half">✓ 2nd try</span>':c==='no'?'<span class="t no">✗ review</span>':'<span class="t">Check</span>'):marked[k]?'<span class="t">Marked</span>':'')+'</button>'});
+    h+='</div>';
+  });
+  if(!any)h+='<p class="empty">No word match.'+(query.trim().split(/\s+/).length>=2?' Try <b>Find by meaning</b> above.':' Try describing the idea in a few words.')+'</p>';
+  var mk=Object.keys(marked).map(Number).sort(function(a,b){return a-b});
+  if(mk.length&&!withChips)h+='<div class="marked"><span class="lbl">Marked for review</span>'+mk.map(function(k){return '<button data-go="'+k+'">'+esc(plain(title(S[k])))+'</button>'}).join('')+'</div>';
+  return h;
+}
+function bindOutline(host,isSheet){
+  host.querySelectorAll('[data-go]').forEach(function(b){b.addEventListener('click',function(){if(isSheet)closeSheet();go(+b.dataset.go)})});
+  host.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){filter=b.dataset.f;drawSheet()})});
+  var inp=host.querySelector('input');if(inp){inp.addEventListener('input',function(){query=inp.value;var pos=inp.selectionStart;isSheet?drawSheet():drawSide();var n=host.querySelector('input');n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}});
+    var ab=host.querySelector('[data-aifind]');if(ab)ab.onclick=function(){aiFindRun(host,isSheet)};
+    inp.addEventListener('keydown',function(e){if(e.key!=='Enter')return;e.preventDefault();var hit=query?(host.querySelector('.ai-res [data-go]')||host.querySelector('.item[data-go]')):null;if(!hit){if(query.trim().split(/\s+/).length>=2)aiFindRun(host,isSheet);return}if(isSheet)closeSheet();go(+hit.dataset.go)})}
+  host.querySelectorAll('.r-sec').forEach(function(b){function show(){var t=$('railTip'),r=b.getBoundingClientRect();t.textContent=b.dataset.name;t.hidden=false;t.style.top=(r.top+r.height/2)+'px';t.style.left=(r.right+8)+'px'}function hide(){$('railTip').hidden=true}
+    b.addEventListener('pointerenter',show);b.addEventListener('focus',show);b.addEventListener('pointerleave',hide);b.addEventListener('blur',hide);b.addEventListener('click',hide)});
+}
+function drawSide(){var t=$('railTip');if(t)t.hidden=true;side.innerHTML=railOn?railHTML():outline(false);bindOutline(side,false)}
+var railOn=store.get('rail',null);if(railOn===null)railOn=window.innerWidth<1180&&window.innerWidth>=900?1:0;
+function railHTML(){var cur=S[i].s,h='';
+  LESSON.sections.forEach(function(name,si){var idx=S.map(function(s,k){return s.s===si?k:-1}).filter(function(k){return k>=0});if(!idx.length)return;
+    var done=idx.filter(function(k){return seen[k]}).length,cs=idx.filter(function(k){return S[k].q}).map(cst),bad=cs.indexOf('no')>=0,half=cs.indexOf('half')>=0;
+    var st=bad?' bad':half?' half':(cs.length&&cs.every(function(x){return x==='ok'})?' good':''),C=2*Math.PI*12;
+    var sum=cs.length?' · checks: '+cs.filter(function(x){return x==='ok'}).length+' of '+cs.length+' right first try':'';
+    h+='<button class="r-sec'+(si===cur?' cur':'')+st+'" data-sec="'+si+'" data-go="'+(si===cur?i:idx[0])+'" data-name="'+esc(name)+'" aria-label="'+esc(name)+', '+done+' of '+idx.length+' seen'+sum+'"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="12" fill="none" stroke="var(--track)" stroke-width="2.5"/>'+(done?'<circle cx="15" cy="15" r="12" fill="none" stroke="'+(si===cur?'var(--accent)':'var(--muted)')+'" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="'+(C*done/idx.length).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 15 15)"/>':'')+'<text x="15" y="19.5" text-anchor="middle">'+(si+1)+'</text></svg>'+(st?'<i class="r-dot" aria-hidden="true"></i>':'')+'</button>';
+    if(si===cur)h+='<div class="r-pos" aria-hidden="true">'+idx.map(function(k){return '<i class="'+(k===i?'c':seen[k]?'d':'')+(S[k].q?' q '+cst(k):'')+'"></i>'}).join('')+'</div>'});
+  var mk=Object.keys(marked).map(Number).sort(function(a,b){return a-b});
+  h+='<div class="r-foot"><span class="r-n" title="Slide '+(i+1)+' of '+S.length+'">'+(i+1)+'<small>/'+S.length+'</small></span>'+(mk.length?'<button class="r-mk" data-go="'+mk[0]+'" title="'+mk.length+' marked for review" aria-label="'+mk.length+' marked for review"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor" aria-hidden="true"><path d="M3 1.5h8v11l-4-3-4 3z"/></svg>'+mk.length+'</button>':'')+'</div>';
+  return h}
+function applyRail(){document.body.classList.toggle('rail-on',!!railOn);var b=$('sideToggle');if(b){b.setAttribute('aria-expanded',String(!railOn));b.setAttribute('aria-label',railOn?'Show outline':'Hide outline')}}
+function toggleRail(){railOn=railOn?0:1;store.set('rail',railOn);applyRail();drawSide();var cur=side.querySelector('[aria-current="true"]');if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest'})}
+$('sideToggle').onclick=toggleRail;applyRail();
+function drawSheet(){sheetBody.innerHTML=outline(true);bindOutline(sheetBody,true)}
+function openSheet(){filter='all';drawSheet();sheet.hidden=false;document.body.style.overflow='hidden'}
+function closeSheet(){sheet.hidden=true;document.body.style.overflow=''}
+$('openContents').onclick=openSheet;$('closeContents').onclick=closeSheet;
+arBtn.onclick=function(){arOn=!arOn;store.set('ar',arOn);render()};
+
+function arHTML(ar){if(!ar||!arOn)return '';var h=typeof ar==='string'?'':'<span class="h">'+ar.h+'</span>';return '<div class="ar-note" lang="ar" dir="rtl">'+h+(typeof ar==='string'?ar:ar.t)+'</div>'}
+function markBtn(){return '<button class="pill mark-ic" id="markBtn" aria-pressed="'+!!marked[i]+'" title="'+(marked[i]?'Marked for review':'Mark for review')+'"><svg width="14" height="14" viewBox="0 0 14 14" fill="'+(marked[i]?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 1.5h8v11l-4-3-4 3z"/></svg>'+'<span class="sr">'+(marked[i]?'Marked':'Mark for review')+'</span></button>'}
+function bindMark(){var m=$('markBtn');if(m)m.onclick=function(){if(marked[i])delete marked[i];else marked[i]=1;store.set('marked',marked);render()}}
+
+function dotsHTML(){return '<div class="dots" aria-label="Quick checks so far">'+checks.map(function(k){return '<span class="'+cst(k)+(k===i?' cur':'')+'"></span>'}).join('')+'</div>'}
+function saveQ(){store.set('ans',answers);store.set('first',first);store.set('late',late)}
+
+function renderCheck(s){
+  var L='ABCDEFGH',n=checks.indexOf(i)+1,ans=i in answers?answers[i]:null,miss=i in pend?pend[i]:null;
+  var h='<div class="slide-top"><span class="eyebrow amber">Quick check '+n+' of '+checks.length+' · '+esc(LESSON.sections[s.s])+'</span>'+dotsHTML()+'</div><div class="qwrap"><div style="display:flex;flex-direction:column;gap:16px;min-width:0"><h1>'+s.q+'</h1><div class="opts" role="group" aria-label="Answer options">';
+  s.o.forEach(function(o,j){var cls,tg='',dis=ans!==null;
+    if(ans===null){cls=j===miss?' wrong':'';if(j===miss){tg='Not this one';dis=true}}
+    else{cls=j===s.a?' right':(j===ans||j===miss)?' wrong':'';tg=j===s.a?'Correct answer':j===ans?'Your answer':j===miss?'First try':''}
+    h+='<button class="opt'+cls+'" data-j="'+j+'"'+(dis?' disabled':'')+'><span class="let">'+L[j]+'</span><span>'+o+'</span><span class="tg">'+tg+'</span></button>'});
+  h+='</div>'+(ans===null?(miss!==null?'<p class="retry-msg" role="status">'+lead(false,'Not quite, one more try.','')+'</p>':'<p class="muted" style="font-size:14px">Pick an answer to see the explanation.</p>'):'')+'</div><aside aria-live="polite" style="display:flex;flex-direction:column;gap:12px;min-width:0">';
+  if(ans===null){if(s.hint)h+=hintOpen[i]?'<div class="hint"><span class="lbl">Hint</span><p>'+s.hint+'</p></div>':'<button class="hint-btn" id="hintBtn" type="button">Show hint</button>'}
+  else{var ok=ans===s.a,wn=s.whyNot||{};
+    h+='<div class="fb '+(ok?'ok':'no')+'"><span class="h"><i class="fi" aria-hidden="true">'+(ok?'✓':'✗')+'</i>'+(ok?(miss!==null?'Correct on the second try.':'Correct.'):'Not quite. The answer is '+L[s.a]+'.')+'</span><p>'+capFirst(s.why)+'</p>';
+    var others=Object.keys(wn).filter(function(k){return +k!==s.a});
+    if(others.length)h+='<div class="others"><span class="lbl">Why not the others</span>'+others.map(function(k){return '<span style="font-size:14px"><b>'+L[+k]+'</b> '+wn[k]+'</span>'}).join('')+'</div>';
+    h+=arHTML(s.ar)+'</div><div class="ctl"><button id="cont" class="go">Continue →</button>'+($('tutorBtn')?'<button id="askWhy" class="ghost" type="button">Ask the tutor why</button>':'')+markBtn()+'</div>'}
+  h+='</aside></div>';
+  slideEl.innerHTML=h;
+  slideEl.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){var j=+b.dataset.j;
+    if(!(i in first))first[i]=j;
+    if(j!==s.a&&!(i in pend)&&s.o.length>2){pend[i]=j;saveQ();render();var nx=slideEl.querySelector('.opt:not(:disabled)');if(nx&&document.activeElement===document.body)nx.focus();return}
+    answers[i]=j;if(j===s.a&&first[i]!==s.a)late[i]=1;saveQ();render()}});
+  if($('hintBtn'))$('hintBtn').onclick=function(){hintOpen[i]=1;render()};
+  if($('cont'))$('cont').onclick=function(){go(i+1)};
+  if($('askWhy'))$('askWhy').onclick=function(){$('tutorBtn').click();var t=$('tAsk');if(t){t.value=ans===s.a?'Why is '+L[s.a]+' right, and what would make the others right?':'Why is it '+L[s.a]+' and not '+L[ans]+'?';t.focus()}};
+  bindMark();
+}
+function renderFinish(s){
+  var tot=checks.length,got=checks.filter(function(k){return cst(k)==='ok'}).length,tried=checks.filter(function(k){return k in first}).length,C=2*Math.PI*56;
+  var missed=checks.filter(function(k){return cst(k)==='no'}),mk=Object.keys(marked).map(Number).filter(function(k){return missed.indexOf(k)<0}),items=missed.concat(mk).sort(function(a,b){return a-b});
+  var head=!tot?'Lesson complete.':!tried?'You haven\'t tried the checks yet.':got===tot?'Every check right first time. Well done.':tried<tot?'Here\'s where you stand.':'Here\'s what to review.';
+  var sub=!tot?'':!tried?'Answer the quick checks to see what to review.':(tried<tot?tried+' of '+tot+' checks answered. ':'')+(items.length?items.length+' item'+(items.length>1?'s':'')+' to review.':'Nothing left to review.');
+  var h='<div style="display:flex;flex-direction:column;gap:6px"><span class="eyebrow">'+(tried||!tot?'Lesson complete':'End of the lesson')+'</span><h1 class="hero">'+head+'</h1></div><div class="fin"><div style="display:flex;flex-direction:column;gap:18px;min-width:0">';
+  var unt=checks.filter(function(k){return !(k in first)});
+  h+='<div class="card score"><svg width="132" height="132" viewBox="0 0 132 132" role="img" aria-label="'+got+' of '+tot+' quick checks right first try"><circle cx="66" cy="66" r="56" fill="none" stroke="var(--track)" stroke-width="12"/><circle cx="66" cy="66" r="56" fill="none" stroke="var(--accent)" stroke-width="12" stroke-linecap="'+(got?'round':'butt')+'" stroke-dasharray="'+(tot?C*got/tot:0).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 66 66)"/><text x="66" y="76" text-anchor="middle">'+got+'/'+tot+'</text></svg><div style="display:flex;flex-direction:column;gap:8px;flex:1;min-width:200px"><span style="font-size:19px;font-weight:700">'+got+' of '+tot+' right first try</span><span class="muted">'+sub+'</span><div class="ctl">'+(items.length?'<button id="revAll" class="go">Review '+items.length+'</button>':(!tried&&unt.length?'<button id="tryAll" class="go">Start the checks</button>':''))+'<button id="restart">Start again</button></div></div></div>';
+  var rows='';LESSON.sections.forEach(function(name,si){var c=checks.filter(function(k){return S[k].s===si});if(!c.length)return;var g=c.filter(function(k){return cst(k)==='ok'}).length;
+    rows+='<span>'+esc(name)+'</span><div class="b"><i class="'+(g<c.length?'mid':'')+'" style="width:'+(100*g/c.length)+'%"></i></div><span class="mono muted" style="font-size:13px">'+g+'/'+c.length+'</span>'});
+  if(rows&&tried)h+='<div class="card"><span class="lbl">By section, right first try</span><div class="mast">'+rows+'</div></div>';
+  h+='</div><div style="display:flex;flex-direction:column;gap:18px;min-width:0">';
+  if(items.length)h+='<div class="card rev"><span class="lbl">Review before the quiz</span>'+items.map(function(k){var s=S[k];return '<button data-rev="'+k+'"><span style="font-weight:600">'+(s.q||plain(title(s)))+'</span>'+(s.q&&cst(k)==='no'?'<span class="muted" style="font-size:14px">You chose '+s.o[first[k]]+'. Try it again.</span>':'<span style="font-size:13px;color:var(--amber-ink)">Marked</span>')+'</button>'}).join('')+'</div>';
+  h+='<div class="card"><span class="lbl">Key points</span><ul>'+LESSON.keyPoints.map(function(p){return '<li>'+p+'</li>'}).join('')+'</ul>'+(LESSON.arSummary&&arOn?'<div class="ar-note" lang="ar" dir="rtl">'+LESSON.arSummary+'</div>':'')+(LESSON.reading?'<span class="muted" style="font-size:14px">Read: '+LESSON.reading+'</span>':'')+'</div></div></div>';
+  slideEl.innerHTML=h;
+  function reopen(k){if(S[k].q){delete answers[k];delete pend[k];delete hintOpen[k];saveQ()}go(k)}
+  slideEl.querySelectorAll('[data-rev]').forEach(function(b){b.onclick=function(){reopen(+b.dataset.rev)}});
+  if($('revAll'))$('revAll').onclick=function(){reopen(items[0])};
+  if($('tryAll'))$('tryAll').onclick=function(){go(unt[0])};
+  $('restart').onclick=function(){answers={};seen={};first={};late={};pend={};hintOpen={};saveQ();store.set('seen',{});go(0)};
+}
+function renderSlide(s){
+  var dg='';if(s.dg){var t=document.getElementById('dg-'+s.dg);if(t)dg=t.innerHTML}
+  var h='<div class="slide-top"><span class="eyebrow">'+(s.t||'')+'</span>'+(s.hero?'':markBtn())+'</div><h1'+(s.hero?' class="hero"':'')+'>'+(s.h||'')+'</h1>';
+  if(s.idea||s.ar)h+='<section class="card" aria-label="Concept">'+(s.hero?'':'<span class="lbl">The idea</span>')+'<div class="body">'+(s.idea||'')+'</div>'+arHTML(s.ar)+'</section>';
+  if(s.b||dg)h+=(s.after?'<div class="panel">'+(s.b||'')+'</div>':(s.b||''))+dg;
+  if(s.ex)h+='<section class="card ex-card" aria-label="Example"><span class="lbl">Example</span><div class="body">'+s.ex+'</div></section>';
+  if(s.key)h+='<p class="remember"><span class="rl">Remember</span><span class="rt">'+s.key+'</span></p>';
+  slideEl.innerHTML=h;bindMark();
+  if(s.after&&AFTER[s.after])AFTER[s.after](s);
+}
+/* phone polish: diagrams keep >= ~11px labels (scroll sideways instead of shrinking), scroll cue on anything wider than its box, capitalised feedback */
+var MIN_LABEL=11;
+function fitDiagrams(){slideEl.querySelectorAll('.dg svg').forEach(function(sv){if(sv.dataset.mw)return;var vb=sv.viewBox&&sv.viewBox.baseVal;if(!vb||!vb.width)return;
+  var fs=[].map.call(sv.querySelectorAll('text'),function(t){return t.textContent.trim()?parseFloat(getComputedStyle(t).fontSize):0}).filter(function(x){return x>0}).sort(function(a,b){return a-b});
+  var w=fs.length?Math.round(vb.width*Math.min(1,MIN_LABEL/fs[Math.floor(fs.length/2)])):0;sv.dataset.mw=w||'0';if(w)sv.style.minWidth=w+'px'})}
+function xcue(el){var over=el.scrollWidth>el.clientWidth+4;el.classList.toggle('xs',over);if(!over){el.classList.remove('xl','xr');return}
+  el.style.setProperty('--cw',el.clientWidth+'px');
+  el.classList.toggle('xl',el.scrollLeft>4);el.classList.toggle('xr',el.scrollLeft+el.clientWidth<el.scrollWidth-4);
+  if(!el._xb){el._xb=1;el.addEventListener('scroll',function(){xcue(el)},{passive:true})}}
+function capFb(){slideEl.querySelectorAll('.ok-t,.no-t').forEach(function(sp){if(!/[.!?]$/.test(sp.textContent.trim()))return;var nx=sp.nextSibling;
+  while(nx&&nx.nodeType===3&&!nx.data.trim())nx=nx.nextSibling;
+  if(nx&&nx.nodeType===1&&!/^(CODE|PRE|BR)$/.test(nx.tagName)){var t=nx.firstChild;while(t&&t.nodeType===3&&!t.data.trim())t=t.nextSibling;nx=t&&t.nodeType===3?t:null}
+  if(nx&&nx.nodeType===3){var m=nx.data.match(/^(\s*)([a-z])/);if(m)nx.data=m[1]+m[2].toUpperCase()+nx.data.slice(m[0].length)}})}
+function polish(){fitDiagrams();slideEl.querySelectorAll('.dg,.tbl,table,pre.code').forEach(xcue);capFb()}
+var _pq=0;function polishSoon(){if(_pq)return;_pq=requestAnimationFrame(function(){_pq=0;polish();updCue()})}
+new MutationObserver(polishSoon).observe(slideEl,{childList:true,subtree:true});
+window.addEventListener('resize',function(){polishSoon();slideEl.querySelectorAll('.box[data-body]').forEach(function(b){var p=b.parentNode;if(p&&p._fit)p._fit()})});
+/* "Try it" cue when the interactive panel starts below the fold */
+var cueDone={};
+function updCue(){var c=$('tryCue');if(!c)return;var s=S[i],p=slideEl.querySelector('.panel');
+  if(!p||s.q||s.finish||cueDone[i]){c.hidden=true;return}
+  var r=p.getBoundingClientRect(),nb=document.querySelector('.nav').getBoundingClientRect().top;
+  if(r.top<nb-140){cueDone[i]=1;c.hidden=true}else c.hidden=false}
+$('tryCue').onclick=function(){var p=slideEl.querySelector('.panel');if(!p)return;var hh=document.querySelector('.top').offsetHeight;cueDone[i]=1;$('tryCue').hidden=true;
+  window.scrollTo({top:window.scrollY+p.getBoundingClientRect().top-hh-14,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})};
+window.addEventListener('scroll',function(){if(!$('tryCue').hidden||!cueDone[i])updCue()},{passive:true});
+function render(){
+  var s=S[i];seen[i]=1;store.set('seen',seen);store.set('pos',i);
+  slideEl.className='slide anim';
+  if(s.q)renderCheck(s);else if(s.finish)renderFinish(s);else renderSlide(s);
+  typeset(slideEl);
+  arBtn.setAttribute('aria-pressed',arOn);
+  var segs='';LESSON.sections.forEach(function(nm,si){var idx=S.map(function(x,k){return x.s===si?k:-1}).filter(function(k){return k>=0});if(!idx.length)return;var done=idx.filter(function(k){return k<=i}).length;segs+='<span class="seg'+(si===s.s?' cur':'')+'" style="flex:'+idx.length+'" title="'+esc(nm)+'"><i style="width:'+(100*done/idx.length)+'%"></i></span>'});document.querySelector('.prog .bar').innerHTML=segs;$('crumb').textContent=LESSON.crumb+' · '+LESSON.sections[s.s];$('pnum').textContent=(i+1)+' / '+S.length;
+  $('prev').disabled=i===0;$('next').disabled=i===S.length-1;$('next').textContent=i===S.length-2?'Finish →':'Next →';
+  $('nextName').textContent=i<S.length-1?'Next: '+plain(title(S[i+1])):'';
+  $('kbdHint').hidden=!!store.get('kbd',0);
+  drawSide();if(!sheet.hidden)drawSheet();
+  var cur=side.querySelector('[aria-current="true"]');if(cur&&cur.scrollIntoView)cur.scrollIntoView({block:'nearest'});
+  polishSoon();
+}
+function go(k){if(k<0||k>=S.length)return;if(typeof QBK!=='undefined'&&QBK&&QBK.isOpen&&QBK.isOpen())QBK.close(true);if(k!==i&&!store.get('kbd',0))store.set('kbd',1);i=k;render();window.scrollTo({top:0})}
+$('prev').onclick=function(){go(i-1)};$('next').onclick=function(){go(i+1)};
+document.addEventListener('keydown',function(e){var t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA'||t==='SELECT')return;
+  if(e.key==='Escape'&&!sheet.hidden)closeSheet();if(e.key==='Escape'&&!document.getElementById('tutor').hidden)document.getElementById('tClose').click();if(S[i].q&&!(i in answers)&&/^[1-8]$/.test(e.key)){var ob=slideEl.querySelectorAll('.opt')[+e.key-1];if(ob&&!ob.disabled)ob.click();return}if(e.key==='\\'&&window.innerWidth>=900){toggleRail();return}if(e.key==='ArrowRight')go(i+1);if(e.key==='ArrowLeft')go(i-1)});
+/* ===================== AI TUTOR (chapter config; the shared tutor is inserted at build) ===================== */
+var TUTOR_SYS='You are the tutor inside an interactive lesson for ICS 343 (Fundamentals of Computer Networks, KFUPM), Chapter 3: The Data-Link Layer. Textbook: Forouzan, Data Communications and Networking with TCP/IP Protocol Suite, 6th edition, chapter 3. The student is studying this chapter from these slides, partly as the groundwork for Chapter 4 (Ethernet LANs) and Chapter 6 (switches and VLANs).\n'+
+'SCOPE: '+CH3_SCOPE+' If something goes beyond the slides, say so in one line.\n'+
+'NUMBERS: every computed value (stuffed bits or bytes, parity, Hamming distance and code bits, CRC remainders, checksums, ALOHA throughput, vulnerable times, timing) must come from the dlcalc tool when it is available. Never do arithmetic in your head.\n';
+var WIDGET_NOTE=WN3;
+var CALC={name:'dlcalc',description:'Exact Chapter 3 calculations. op is one of: '+Object.keys(DL).map(function(k){return k+(DL[k].doc?' '+DL[k].doc:'')}).join('; '),run:function(op,args){if(!DL[op])throw new Error('unknown op '+op);return DL[op](args)}};
+/*@@TUTOR2@@*/
+
+(function(){var x0=null,y0=null,t0=0;var m=document.querySelector('.main');
+m.addEventListener('touchstart',function(e){if(e.target.closest('input,textarea,select,svg,.choice,.ctl,.opts,pre,.tbl,table'))return x0=null;var t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
+m.addEventListener('touchend',function(e){if(x0===null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Date.now()-t0<600&&Math.abs(dx)>70&&Math.abs(dy)<45){go(dx<0?i+1:i-1)}},{passive:true});})();
+var _resume=i;
+render();
+if(_resume>0){var ts=document.createElement('div');ts.className='toast';ts.innerHTML='<span>Picked up where you left off</span><button>Start over</button>';document.body.appendChild(ts);ts.querySelector('button').onclick=function(){ts.remove();go(0)};setTimeout(function(){ts.classList.add('out');setTimeout(function(){ts.remove()},400)},5000)}
+if(window.MathJax&&MathJax.startup&&MathJax.startup.promise)MathJax.startup.promise.then(function(){typeset(slideEl)});
+})();
+</script>

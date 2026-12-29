@@ -1,0 +1,1472 @@
+=== Slide 1 (ch7-start) ===
+SWE 326, Chapter 7
+Graph coverage for design elements: testing the connections between units
+
+Picture every method of a program tested on its own, until each control flow graph is fully covered. The program can still fail.
+
+Some faults live in the connections between units: which unit calls which, and what values travel along each call.
+
+This chapter draws graphs for those connections. First the call graph, which records who calls whom. Then the data that crosses a call, followed from the last definition before it to the first use after it.
+
+Every idea ends in a worked example, done the way a written exam asks for it.
+
+Section	What you will be able to do
+Call graphs	Draw a call graph from code, trace tests, find minimal NC and EC sets and prime paths
+Data between units	Name the three couplings and the parts of a call
+Last-defs and first-uses	Find them on two graphs and pair them up
+Quadratic	List every coupling du-pair of a whole program
+trash and takeOut	Draw the CFGs, give call sites, pairs and test inputs, and spot the infeasible pair
+Objects	Say why inheritance and dynamic binding complicate the picture
+
+Remember
+Two graphs for the connections: who calls whom, and which values cross.
+
+=== Slide 2 (ch7-cfg-not-enough) ===
+Call graphs
+Notes
+Mark for review
+Why one control flow graph per unit is not enough
+Start
+Call graphs
+Data between units
+Last-defs and first-uses
+Quadratic
+trash and takeOut
+Objects
+
+A unit is a piece of code that can be called by name: a method in Java, a function in C. Each unit has its own control flow graph (CFG). One CFG for a whole program, with every called unit pasted in, would be infeasible to draw.
+
+The figure shows two units, A and B, with every edge of both CFGs covered. Is the program fully tested?
+
+No. The call from A to B and the state they share belong to neither graph. Another unit can change a global variable, an object's state or a file that a function relies on.
+
+The dependency between two units is their coupling. Testing it is integration testing, and it needs graphs of its own.
+
+Unit A
+every edge covered
+Unit B
+every edge covered
+the call
+shared state
+
+Remember
+A CFG covers one unit; the calls and shared data between units fall outside it.
+[Figure labels: Unit A every edge covered Unit B every edge covered the call shared state]
+
+=== Slide 3 (ch7-call-graph) ===
+Call graphs
+Notes
+Mark for review
+The call graph: units as nodes, calls as edges
+
+The most common graph for testing a design's structure is the call graph. Its nodes are units. An edge from A to B means that A contains a call to B.
+
+The graph on the right is a small example: A calls B, C and D; C calls E and F; D also calls F.
+
+Two familiar criteria carry over, with new names:
+
+Node Coverage (method coverage): call every unit at least once.
+Edge Coverage (call coverage): execute every call at least once.
+
+Here TR, the list of things the tests must do, holds six units for Node Coverage and six calls for Edge Coverage. F is one node but two edges, so Edge Coverage needs F called twice: once from C, once from D.
+
+Criterion 
+Edge Coverage (call coverage)
+Node Coverage (method coverage)
+A
+B
+C
+D
+E
+F
+
+TR = {(A, B), (A, C), (A, D), (C, E), (C, F), (D, F)}: six calls. F must be called at least twice, once from C and once from D.
+
+Remember
+Node Coverage: call every unit once. Edge Coverage: execute every call once, so F runs from C and from D.
+[Figure labels: A B C D E F]
+
+=== Slide 4 (ch7-draw-call-graph) ===
+Call graphs
+Notes
+Mark for review
+Drawing a call graph from code
+
+One node per method
+
+The code on the right is a program fragment of six methods, f1 to f6. Each tests a value it was given and calls the next method. Its call graph takes four moves, and the first is one node per method.
+
+Edges of f1
+
+The second move: one edge for every call written in a body, on whichever branch it sits. In the body of f1, it calls f2 when x < y and f3 otherwise, so two edges: f1 → f2 and f1 → f3.
+
+Edges of f2 and f3
+
+f2 calls f3 when a is even: f2 → f3. f3 calls f4 when b > 0 and f5 otherwise: f3 → f4 and f3 → f5.
+
+Edges of f4 and f5
+
+f4 and f5 each call f6, and f6 calls nothing: f4 → f6 and f5 → f6. Seven edges in all.
+
+Initial and final nodes
+
+The last two moves mark where tests enter and where they can stop. The initial node is f1, drawn with an arrow in. The final nodes, drawn with a heavy ring, are where a chain of calls can stop. f2 is final because it calls f3 only when a is even; for an odd a the chain stops there. f6 calls nothing.
+
+Seven edges, initial node f1, final nodes f2 and f6.
+
+Step through
+public static void f1 (int x, int y)
+{
+  if (x < y) { f2 (y); } else { f3 (y); };
+}
+public static void f2 (int a)
+{
+  if (a % 2 == 0) { f3 (2*a); };
+}
+public static void f3 (int b)
+{
+  if (b > 0) { f4(); } else { f5(); };
+}
+public static void f4() {... f6()....}
+public static void f5() {... f6()....}
+public static void f6() {...}
+f1
+f2
+f3
+f4
+f5
+f6
+
+Remember
+One node per method, one edge per call in a body, the initial node where tests enter, final nodes where a chain can stop.
+[Figure labels: f1 f2 f3 f4 f5 f6]
+
+=== Slide 5 (ch7-trace-tests) ===
+Call graphs
+Notes
+Mark for review
+Following a test through the call graph
+
+A test and its path
+
+A test of this fragment is one call of f1 with two numbers. Its test path is the list of methods it calls, in order, and the values passed down decide every branch. Take t5, drawn on the right:
+
+t5 = f1 (3, 4)
+
+f1 calls f2
+
+3 < 4, so f1 calls f2 (4): y arrives as a = 4.
+
+f2 calls f3
+
+4 is even, so f2 calls f3 (8): b = 2*a = 8.
+
+f3 calls f4, then f6
+
+8 > 0, so f3 calls f4, and f4 calls f6. The test path is [f1, f2, f3, f4, f6].
+
+Same path, other values
+
+Press the other tests above the graph. t2 = f1 (1, 1) and t4 = f1 (3, 2) take the same path, [f1, f3, f4, f6], though f3 receives 1 from one and 2 from the other.
+
+Step through
+t1
+t2
+t3
+t4
+t5
+f1
+f2
+f3
+f4
+f5
+f6
+1
+2
+3
+4
+
+t5 = f1 (3, 4): 3 < 4, so f2 (4). 4 is even, so f3 (8). 8 > 0, so f4, then f6. Path: [f1, f2, f3, f4, f6].
+
+Remember
+Evaluate each decision with the values passed down; the test path is the list of methods called.
+[Figure labels: f1 f2 f3 f4 f5 f6 1 2 3 4]
+
+=== Slide 6 (ch7-cg-minimal) ===
+Call graphs
+Notes
+Mark for review
+Minimal test sets for Node and Edge Coverage
+
+With every path known, coverage becomes the table on the right: requirements down the side, tests across, a mark where a test tours a requirement.
+
+A test set is minimal if no test can be removed without losing coverage. It is minimum if no smaller set covers everything.
+
+Node Coverage: only t1 reaches f5, so t1 is in every answer, and f2 and f4 remain. Three minimal sets follow:
+
+{t1, t5}  {t1, t2, t3}  {t1, t3, t4}
+
+Only {t1, t5} is also minimum. For Edge Coverage, only t5 calls f2 → f3 and only t1 calls f5, so {t1, t5} is the only minimal Edge Coverage set. Switch the criterion, or click a test to leave it out.
+
+Criterion 
+Node Coverage
+Edge Coverage
+Prime Path Coverage
+f1
+f2
+f3
+f4
+f5
+f6
+TR	t1	t2	t3	t4	t5	#
+f1	+	+	+	+	+	5
+f2			+		+	2
+f3	+	+		+	+	4
+f4		+		+	+	3
+f5	+					1
+f6	+	+		+	+	4
+
+All 6 requirements are toured. t2, t3, t4 and t5 each tour nothing the others miss, so this set is not minimal.
+
+Remember
+Minimal: no test can be removed. Minimum: no smaller set exists. Edge Coverage here needs {t1, t5}.
+[Figure labels: f1 f2 f3 f4 f5 f6]
+
+=== Slide 7 (ch7-cg-prime) ===
+Call graphs
+Notes
+Mark for review
+Prime paths of a call graph, and the one no test takes
+
+A simple path repeats no node, except that its first and last may be the same. A prime path is a simple path that is not part of any longer simple path. The stepper on the right lists them by length, as on any graph.
+
+This graph has no cycle, which gives a shortcut. A path grows at its start while its first node has an edge in, and at its end while its last node has an edge out. Only f1 has no edge in, and only f6 has no edge out.
+
+So every prime path runs from f1 to f6: through f2 or not, then through f4 or f5.
+
+[f1, f2, f3, f4, f6]  [f1, f2, f3, f5, f6]
+[f1, f3, f4, f6]  [f1, f3, f5, f6]
+
+No test takes [f1, f2, f3, f5, f6].
+
+f1
+f2
+f3
+f4
+f5
+f6
+Len 0
+[f1]
+[f2]
+[f3]
+[f4]
+[f5]
+[f6] !
+Len 1
+[f1, f2]
+[f1, f3]
+[f2, f3]
+[f3, f4]
+[f3, f5]
+[f4, f6] !
+[f5, f6] !
+Len 2
+[f1, f2, f3]
+[f1, f3, f4]
+[f1, f3, f5]
+[f2, f3, f4]
+[f2, f3, f5]
+[f3, f4, f6] !
+[f3, f5, f6] !
+Len 3
+[f1, f2, f3, f4]
+[f1, f2, f3, f5]
+[f1, f3, f4, f6] !
+[f1, f3, f5, f6] !
+[f2, f3, f4, f6] !
+[f2, f3, f5, f6] !
+Len 4
+[f1, f2, f3, f4, f6] !
+[f1, f2, f3, f5, f6] !
+Back
+Next
+All lengths, prime paths kept
+
+Every path without a mark extends, so it is not prime. Of the marked ones, strike those that sit inside a longer simple path. 4 of the 28 simple paths are prime.
+
+Remember
+On an acyclic call graph, every prime path runs from a node with no edge in to a node with no edge out.
+[Figure labels: f1 f2 f3 f4 f5 f6]
+
+=== Slide 8 (ch7-cg-loses) ===
+Call graphs
+Notes
+Mark for review
+What the call graph cannot see
+
+Can any test take [f1, f2, f3, f5, f6]? Follow the values the path needs:
+
+f1 calls f2: x < y, and a = y.
+f2 calls f3: y is even, and b = 2*y.
+f3 calls f5: 2*y ≤ 0, so y ≤ 0.
+
+f1 (-1, 0) takes [f1, f2, f3, f5, f6]
+
+The path is feasible; the five tests simply never chose such values.
+
+That answer came from the values passed between units, not from the graph. A call graph records which unit calls which, never what was passed. So t2 and t4 look the same on it, and {t1, t5} runs every call without ever running this path.
+
+Test	f3 receives	Path
+t1 = f1 (0, 0)	b = 0	[f1, f3, f5, f6]
+t2 = f1 (1, 1)	b = 1	[f1, f3, f4, f6]
+t3 = f1 (0, 1)	(f3 not called)	[f1, f2]
+t4 = f1 (3, 2)	b = 2	[f1, f3, f4, f6]
+t5 = f1 (3, 4)	b = 8	[f1, f2, f3, f4, f6]
+f1 (-1, 0)	b = 0	[f1, f2, f3, f5, f6]
+f1
+f2
+f3
+f4
+f5
+f6
+1
+2
+3
+4
+
+Remember
+A call graph shows who calls whom, not what is passed; covering every call does not cover every combination.
+[Figure labels: f1 f2 f3 f4 f5 f6 1 2 3 4]
+
+=== Slide 9 (ch7-check-call-coverage) ===
+Quick check 1 of 5, Call graphs
+Notes
+
+In the call graph below, a test set runs every unit, but F is only ever called from C. Which statement is right?
+
+A
+B
+C
+D
+E
+F
+A
+Edge Coverage is met as well, since F was called at least once in the tests
+B
+Node Coverage holds; Edge Coverage fails, as the call D → F never runs
+C
+Neither is met, since every caller of F must run before F counts as covered
+D
+Edge Coverage is met, since D ran during the tests and D is a caller of F
+
+Pick an answer to see the explanation.
+
+Show hint
+[Figure labels: A B C D E F]
+
+=== Slide 10 (ch7-stack) ===
+Call graphs
+Notes
+Mark for review
+Where call graphs fall short: a Stack
+
+A module is a collection of related units; a Java class is one. The units of a module need not call each other at all.
+
+The figure shows a Stack class with push, pop and isEmpty. None calls another, so the call graph has three nodes and no edges. Edge Coverage has nothing to ask for, yet the faults sit between the calls.
+
+Pick a call sequence. In push, push, pop, pop, each call works on the state the last one left: the top index and the contents. Underflow (pop on an empty stack) and overflow (push on a full one) appear only after earlier calls.
+
+Testing a module like this needs sequences of calls.
+
+Call sequence 
+push (5), push (7), pop (), pop ()
+pop () on a new stack
+four pushes on a stack of size 3
+push (5), pop (), isEmpty ()
+push
+pop
+isEmpty
+
+The call graph: three nodes, no edges.
+
+push (5)
+5
+top = 0
+push (7)
+5
+7
+top = 1
+pop ()
+5
+returns 7, top = 0
+pop ()
+returns 5, top = -1
+
+Each call works on the state the last one left. The two pops return 7, then 5: the order depends on the whole sequence, not on any one method.
+
+The stack after each call, top at the top; size 3.
+
+Remember
+A class may have no calls between its units: no edges to cover, while the faults sit in call sequences and state.
+
+=== Slide 11 (ch7-cg-hard) ===
+Call graphs
+Notes
+Mark for review
+Calls whose target is chosen at run time
+
+Call graphs are also hard to draw from real code. An edge needs a known target, and two common kinds of call have none until the program runs.
+
+An indirect call, such as a call through the function pointer fp in C, can reach several functions. Which one runs is decided during execution.
+
+A call on an object, such as s.draw (), runs the draw that belongs to the actual type of s: Circle's or Square's.
+
+The figure draws each possible target as a dashed edge. A test executes the call but takes only one of its edges, and the code alone cannot say which.
+
+An indirect call
+(*fp) ()
+f ()
+g ()
+A call on an object
+s.draw ()
+Circle.draw
+Square.draw
+decided during execution
+decided by the type of s
+
+Remember
+Indirect calls and calls on objects choose their target at run time, so each call has several possible edges.
+[Figure labels: An indirect call (*fp) () f () g () A call on an object s.draw () Circle.draw Square.draw decided during execution decided by the type of s]
+
+=== Slide 12 (ch7-practice-s1) ===
+Practice, Call graphs
+Notes
+Mark for review
+Practice questions
+
+6 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+D7-N1
+In the call graph below, what does the edge from unit P to unit Q mean?
+D7-N2
+On a call graph such as the one below, Edge Coverage has a second name. Which one, and why?
+D7-N3
+Below are the code fragment f1 to f6 and its call graph. Why is f2 a final node? public static void f1 (int x, int y) { if (x < y) { f2 (y); } else {…
+D7-N4
+Five tests take these paths through the call graph below: t1 [f1, f3, f5, f6] t2, t4 [f1, f3, f4, f6] t3 [f1, f2] t5 [f1, f2, f3, f4, f6] For Node…
+D7-N5
+A Stack class has push, pop and isEmpty, and none of them calls another. Its call graph is drawn below. What does it offer for testing?
+D7-N6
+Why can a call such as shape.draw() not be given one fixed target when the calls of a program are mapped out from its code?
+Start these questions
+Open this section in Practice
+
+=== Slide 13 (ch7-design-data-flow) ===
+Data between units
+Notes
+Mark for review
+Data flow at the design level: three kinds of coupling
+Start
+Call graphs
+Data between units
+Last-defs and first-uses
+Quadratic
+trash and takeOut
+Objects
+
+Calls are simple connections, and tests built on them alone rarely find faults. The data flowing between units is more complex, so it is a richer source of faults. It is hard to follow for three reasons:
+
+a value changes its name when it is passed: x in the caller arrives as a;
+data may be shared by reference or by value;
+finding which uses a definition can reach, across units, is very difficult.
+
+Data crosses between units in three ways, drawn on the right: parameter coupling (values passed in calls), shared data coupling (the same object or global variable) and external device coupling (the same file or other medium).
+
+A variable defined in one unit and used in another is a coupling variable, like x in the left panel.
+
+Parameter
+A
+B
+x
+B (x)
+Shared data
+A
+B
+global
+External device
+A
+B
+file
+
+Remember
+Parameter, shared data, external device. A coupling variable is defined in one unit, used in another.
+[Figure labels: Parameter A B x B (x) Shared data A B global External device A B file]
+
+=== Slide 14 (ch7-call-words) ===
+Data between units
+Notes
+Mark for review
+Caller, callee, call site, and two kinds of parameter
+
+Data flow across one call needs five words. The figure is the standard picture: unit A contains the call B (x), and unit B begins with B (Y).
+
+Caller: the unit that invokes another. Here A.
+Callee: the unit that is called. Here B.
+Call site: the statement or node where the call appears. Here the line B (x) inside A.
+Actual parameter: the variable in the caller. Here x.
+Formal parameter: the variable in the callee that receives the value. Here Y.
+
+The mapping from actual to formal parameters is the interface: the value of x is assigned to Y. Pairing every def with every use across two units would cost far too much, so integration testing looks only at the interface.
+
+A
+⋮
+B (x)
+⋮
+end A
+B (Y)
+⋮
+end B
+Caller
+Actual parameter
+Call site
+Callee
+Formal parameter
+
+Remember
+Caller invokes, callee is invoked, the call site is where. Actual parameter: in the caller. Formal parameter: in the callee.
+[Figure labels: A ⋮ B (x) ⋮ end A B (Y) ⋮ end B Caller Actual parameter Call site Callee Formal parameter]
+
+=== Slide 15 (ch7-check-actual-formal) ===
+Quick check 2 of 5, Data between units
+Notes
+
+Inside main, the statement ok = Root (X, Y, Z); calls the method boolean Root (int A, int B, int C). Which statement is right?
+
+A
+Root is the caller, since it is the method that receives the three values
+B
+A is an actual parameter, since Root does the actual work with it
+C
+main is the caller, X an actual parameter, A a formal parameter
+D
+The call site is the line that declares Root, where A, B and C appear
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 16 (ch7-practice-s2) ===
+Practice, Data between units
+Notes
+Mark for review
+Practice questions
+
+3 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+D7-N7
+One method appends lines to a log file and another method later reads that file. Which kind of coupling is this?
+D7-N8
+In Quadratic, Root sets the class variables Root1 and Root2, and main prints them. Which kind of coupling links the two methods through these…
+D7-N9
+Why do the coupling criteria look only at last-defs before calls and returns and first-uses after them?
+Start these questions
+Open this section in Practice
+
+=== Slide 17 (ch7-last-def-first-use) ===
+Last-defs and first-uses
+Notes
+Mark for review
+Last-defs: the definitions that reach the other unit
+Start
+Call graphs
+Data between units
+Last-defs and first-uses
+Quadratic
+trash and takeOut
+Objects
+
+At the interface, two kinds of node are enough: the last definitions before a call or a return, and the first uses after it.
+
+A last-def is a node that defines a variable x and has a def-clear path (no other definition of x on the way) from that node, through a call site, to a use in the other unit.
+
+Example 1 on the right has a caller F and a callee G. Going in, x = 14 is a last-def: its value reaches the call y = G (x) unchanged and enters G as a. Coming back, b = 42 is a last-def: it reaches return (b) and travels back to F.
+
+So a value can cross either way: into the callee as a parameter or shared variable, or back to the caller as a return value.
+
+Caller
+F
+x = 14
+⋮
+y = G (x)
+⋮
+print (y)
+Callee
+G (a)
+print (a)
+⋮
+b = 42
+⋮
+return (b)
+last-def
+call site
+first-use
+first-use
+last-def
+x → a
+b → y
+
+Remember
+Last-def: a def with a def-clear path through the call site to a use in the other unit, going in or coming back.
+[Figure labels: Caller F x = 14 ⋮ y = G (x) ⋮ print (y) Callee G (a) print (a) ⋮ b = 42 ⋮ return (b) last-def call site first-use first-use last-def x → a b → y]
+
+=== Slide 18 (ch7-first-use) ===
+Last-defs and first-uses
+Notes
+Mark for review
+First-uses: the uses a value reaches first
+
+A first-use is a node that uses a variable y and is reached by a path that is def-clear and use-clear: no node in between defines or uses y. The path starts at the call site in the caller, or at the callee's entry.
+
+Example 1 has two first-uses, marked in the figure:
+
+In G, print (a) is the first statement to read a after the entry.
+In F, print (y) is the first statement to read the returned value.
+
+The assignment y = G (x) is part of the transfer, not a use. If the result is not assigned, as in print (G (x)), an implicit assignment is assumed, and the print is the first-use.
+
+Caller
+F
+x = 14
+⋮
+y = G (x)
+⋮
+print (y)
+Callee
+G (a)
+print (a)
+⋮
+b = 42
+⋮
+return (b)
+last-def
+call site
+first-use
+first-use
+last-def
+x → a
+b → y
+
+Remember
+First-use: reached def-clear and use-clear from the call site or the entry. The assignment of a returned value is the transfer, not a use.
+[Figure labels: Caller F x = 14 ⋮ y = G (x) ⋮ print (y) Callee G (a) print (a) ⋮ b = 42 ⋮ return (b) last-def call site first-use first-use last-def x → a b → y]
+
+=== Slide 19 (ch7-example-2) ===
+Last-defs and first-uses
+Notes
+Mark for review
+Finding last-defs and first-uses on two graphs
+
+Two partial CFGs
+
+Example 2 on the right applies both definitions to two partial CFGs. The caller sets x and calls B (x) at node 4. B receives the value as its formal parameter y at node 10.
+
+Node 1 is not a last-def
+
+Last-defs: follow each def of x forward to the call site. From node 1, every path goes through node 2, which sets x again.
+
+Nodes 2 and 3 are last-defs
+
+Nodes 2 and 3 each reach node 4 def-clear, so both are last-defs.
+
+First-uses: 11 and 12
+
+First-uses: follow each path from node 10 to the first node that uses y. Nodes 11 and 12 are reached with nothing in between.
+
+Node 13 is not a first-use
+
+Node 13 always comes after 11 or 12, which use y first.
+
+Last-defs = {2, 3} First-uses = {11, 12}
+
+Click a node to see its check.
+
+Step through
+x = 5
+1
+x = 4
+2
+x = 3
+3
+B (x)
+4
+B (int y)
+10
+Z = y
+11
+T = y
+12
+print (y)
+13
+Last-defs: 2, 3
+First-uses: 11, 12
+Click a node to check it; click it again for the whole answer.
+
+Last-defs = {2, 3}; first-uses = {11, 12}. Nodes 1 and 13 are out.
+
+Remember
+Follow each def forward to the call site; follow each path from the entry to the first node that uses the formal.
+[Figure labels: x = 5 1 x = 4 2 x = 3 3 B (x) 4 B (int y) 10 Z = y 11 T = y 12 print (y) 13 Last-defs: 2, 3 First-uses: 11, 12]
+
+=== Slide 20 (ch7-coupling-pairs) ===
+Last-defs and first-uses
+Notes
+Mark for review
+Coupling du-pairs: every last-def with every first-use
+
+A coupling du-pair joins a last-def to a first-use of the same value, one on each side of an interface. A path from the last-def to the first-use is a coupling du-path.
+
+A pair is written as two triples of unit, variable and line, the last-def first:
+
+(caller, x, line) → (callee, y, line)
+
+Each last-def pairs with each first-use it reaches. In Example 2 that is 2 × 2 = 4 pairs, listed on the right with their paths, from (caller, x, 2) → (B, y, 11) to (caller, x, 3) → (B, y, 12).
+
+Example 1 gives two pairs at one call site: x = 14 into print (a), and b = 42 back into print (y).
+
+#	Coupling du-pair in Example 2	Coupling du-path
+1	(caller, x, 2) → (B, y, 11)	[2, 4, 10, 11]
+2	(caller, x, 2) → (B, y, 12)	[2, 4, 10, 12]
+3	(caller, x, 3) → (B, y, 11)	[3, 4, 10, 11]
+4	(caller, x, 3) → (B, y, 12)	[3, 4, 10, 12]
+
+Each path runs from a last-def, through the call site 4 and the entry 10, to a first-use.
+
+Remember
+A coupling du-pair is (unit, variable, line) → (unit, variable, line): each last-def with each first-use it reaches.
+
+=== Slide 21 (ch7-coupling-criteria) ===
+Last-defs and first-uses
+Notes
+Mark for review
+The three coupling criteria
+
+The data flow criteria now apply to coupling du-paths. The quantifiers carry the meaning:
+
+All-Coupling-Def: a path from every last-def to at least one first-use.
+All-Coupling-Use: a path from every last-def to every first-use.
+All-Coupling-du-Paths: every simple path from every last-def to every first-use. Sidetrips, which leave the path and come back to the node they left, are allowed.
+
+The table works each one on Example 2. A run carries one last-def into the call and takes one branch of B, so one run tours exactly one pair: All-Coupling-Def needs two runs, All-Coupling-Use four.
+
+Criterion	TR in Example 2	Runs
+All-Coupling-Def	2 → 11 or 12; 3 → 11 or 12	2
+All-Coupling-Use	2 → 11, 2 → 12, 3 → 11, 3 → 12	4
+All-Coupling-du-Paths	[2, 4, 10, 11], [2, 4, 10, 12], [3, 4, 10, 11], [3, 4, 10, 12]	4
+
+Each pair here has one simple path, so the last two rows ask for the same runs.
+
+Remember
+All-Coupling-Def: every last-def to some first-use. All-Coupling-Use: every last-def to every first-use. All-Coupling-du-Paths: every simple path between them.
+
+=== Slide 22 (ch7-check-transfer) ===
+Quick check 3 of 5, Last-defs and first-uses
+Notes
+
+F and G run these lines (⋮ marks lines left out). Where is the first-use of the value G returns?
+
+    F:  x = 14;
+        ⋮
+        y = G (x);
+        ⋮
+        print (y);
+    
+    G (a):  print (a);
+        ⋮
+        b = 42;
+        return (b);
+A
+At y = G (x), since that statement reads the returned value into y
+B
+At print (y), the first statement after the call that reads y
+C
+At x = 14, the last statement that runs before the call to G
+D
+At return (b) in G, where the value is read to be sent back
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 23 (ch7-practice-s3) ===
+Practice, Last-defs and first-uses
+Notes
+Mark for review
+Practice questions
+
+4 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+D7-N10
+The caller's CFG below sets x at node 1, tests c at node 2, may set x again at node 3, and calls P (x) at node 4. What are the last-defs of x for the…
+D7-N11
+The callee Q (int y) has the CFG below: entry node 10, then z = y + 1; at 11, if (y > 0) at 12 and w = y; at 13. Which nodes are first-uses of y?
+D7-N12
+A path from n i to n j is use-clear with respect to v when...
+D7-N13
+A variable crosses one call with 2 last-defs in the caller and 3 first-uses in the callee, and every combination is reachable. How many coupling…
+Start these questions
+Open this section in Practice
+
+=== Slide 24 (ch7-quadratic-params) ===
+Quadratic
+Notes
+Mark for review
+A whole program: Quadratic and its parameters
+Start
+Call graphs
+Data between units
+Last-defs and first-uses
+Quadratic
+trash and takeOut
+Objects
+
+The listing on the right is Quadratic, a whole program. main reads three integer coefficients and calls Root, which computes the roots of the quadratic equation. The call is at line 34:
+
+34 ok = Root (X, Y, Z); X, Y, Z → A, B, C
+
+Before it, each actual parameter is set on one of three branches: from the command line (lines 16 to 18), by the fallback values in the catch block (23 to 25), or by the defaults (30 to 32). Each reaches line 34 def-clear, so X, Y and Z have three last-defs each.
+
+In Root, line 47 computes D from A, B and C: the first-use of all three. Three variables with three last-defs give nine pairs, such as:
+
+(main(), X, 16) → (Root(), A, 47)
+
+Coupling 
+X, Y, Z: parameters (9 pairs)
+Root1, Root2: shared data (2 pairs)
+Result: the return value (2 pairs)
+16
+         X = Integer.parseInt (argv[0]);
+last-def X
+17
+         Y = Integer.parseInt (argv[1]);
+last-def Y
+18
+         Z = Integer.parseInt (argv[2]);
+last-def Z
+⋮
+20
+      catch (NumberFormatException e)
+⋮
+23
+         X = 8;
+last-def X
+24
+         Y = 10;
+last-def Y
+25
+         Z = -33;
+last-def Z
+⋮
+28
+   else
+⋮
+30
+      X = 8;
+last-def X
+31
+      Y = 10;
+last-def Y
+32
+      Z = -33;
+last-def Z
+⋮
+34
+   ok = Root (X, Y, Z);
+call site: X, Y, Z → A, B, C
+⋮
+47
+   D = (double)(B*B) - (double)(4.0*A*C);
+first-use A, B, C
+
+(main(), X, 16 | 23 | 30) → (Root(), A, 47)
+
+(main(), Y, 17 | 24 | 31) → (Root(), B, 47)
+
+(main(), Z, 18 | 25 | 32) → (Root(), C, 47)
+
+9 pairs: each line stands for three, one per last-def.
+
+Last-defs in amber, first-uses in blue; ⋮ marks lines left out.
+
+Remember
+X, Y, Z: last-defs 16 to 18, 23 to 25, 30 to 32; first-use line 47. Nine pairs.
+
+=== Slide 25 (ch7-quadratic-shared-return) ===
+Quadratic
+Notes
+Mark for review
+Quadratic: shared variables and the return value
+
+The same program has the other two kinds of coupling.
+
+Shared data. Root1 and Root2 are class variables, visible to both methods. Root defines them at lines 53 and 54, and main first uses them at line 37, when it prints the roots.
+
+The return value. Root's local Result is set to false at line 50 or to true at line 55, then returned: two last-defs. Line 34 assigns the value to ok, which is the transfer, so the first-use is the test at line 35.
+
+(Root(), Result, 50) → (main(), ok, 35)
+
+Nine parameter pairs, two shared, two returned: 13 coupling du-pairs. Pick each group in the select.
+
+Coupling 
+X, Y, Z: parameters (9 pairs)
+Root1, Root2: shared data (2 pairs)
+Result: the return value (2 pairs)
+6
+private static double Root1, Root2;
+class variables
+⋮
+8
+public static void main (String[] argv)
+⋮
+34
+   ok = Root (X, Y, Z);
+call site
+35
+   if (ok)
+36
+      System.out.println
+37
+         ("Quadratic: Root 1 = " + Root1 + ", Root 2 = " + Root2);
+first-use Root1, Root2
+⋮
+43
+private static boolean Root (int A, int B, int C)
+⋮
+47
+   D = (double)(B*B) - (double)(4.0*A*C);
+⋮
+53
+   Root1 = (double) ((-B + Math.sqrt(D)) / (2.0*A));
+last-def Root1
+54
+   Root2 = (double) ((-B - Math.sqrt(D)) / (2.0*A));
+last-def Root2
+55
+   Result = true;
+56
+   return (Result);
+
+(Root(), Root1, 53) → (main(), Root1, 37)
+
+(Root(), Root2, 54) → (main(), Root2, 37)
+
+2 pairs of shared data coupling.
+
+Last-defs in amber, first-uses in blue; ⋮ marks lines left out.
+
+Remember
+Root1, Root2: 53, 54 → 37. Result: 50, 55 → ok at 35. 13 pairs in all.
+
+=== Slide 26 (ch7-coupling-cautions) ===
+Quadratic
+Notes
+Mark for review
+Four rules that keep the pairs useful
+
+Four rules keep the list of coupling du-pairs finite and worth testing.
+
+Only variables the callee defines or uses count. A last-def with no first-use gives nothing to test.
+Class and instance variables get default values in Java and C. Model those implicit definitions at the start of a unit such as main or a constructor.
+No transitive pairs. If A calls B and B calls C, A's last-defs are not paired with C's first-uses; that analysis costs too much for its value.
+An array is one variable. Tracking single elements is undecidable in general, so a use of one element is a use of the array.
+
+The table shows each rule in Quadratic.
+
+Rule	In Quadratic
+Only what the callee touches	D in Root is local: no pair
+Implicit initialization	Default values of Root1 and Root2: defs at the start of main
+No transitive pairs	If Root called another method, main's X would not be paired with its uses
+Arrays as a whole	argv[0], argv[1], argv[2] are all uses of argv
+
+Remember
+Callee-touched variables only, implicit initial defs, no transitive pairs, arrays as a whole.
+
+=== Slide 27 (ch7-check-transitive) ===
+Quick check 4 of 5, Quadratic
+Notes
+
+Unit A sets k = 5 and calls B (k); B passes its formal parameter on with C (p), and C uses its own formal parameter q first at line 70. Which coupling du-pairs come from these calls?
+
+A
+One pair, (A(), k) → (C(), q, 70), since the value of k reaches line 70
+B
+No pairs at all, because k is never used inside A itself
+C
+Two separate pairs: k in A to p in B, then p in B to q at line 70
+D
+Three pairs, one for each unit that the value passes through
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 28 (ch7-practice-s4) ===
+Practice, Quadratic
+Notes
+Mark for review
+Practice questions
+
+3 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+D7-N14
+Below are the lines of Quadratic that matter (⋮ marks lines left out). How many coupling du-pairs involve the variable X? 12 if (argv.length == 3) ⋮…
+D7-N15
+Line 34 of Quadratic is ok = Root (X, Y, Z); and line 35 is if (ok). Why is the first-use of Root's return value line 35 and not line 34?
+D7-N16
+Below are the lines of Quadratic that matter (⋮ marks lines left out); Root also declares a local double D. Which of these variables is not a…
+Start these questions
+Open this section in Practice
+
+=== Slide 29 (ch7-trash-cfgs) ===
+trash and takeOut
+Notes
+Mark for review
+trash and takeOut: from code to two CFGs
+Start
+Call graphs
+Data between units
+Last-defs and first-uses
+Quadratic
+trash and takeOut
+Objects
+
+Two methods, one call site
+
+Now the whole procedure on one exercise. The code holds two methods: trash (int x) on lines 1 to 14 and takeOut (int a, int b) on lines 15 to 25. trash computes m and n from x, passes them to takeOut, and prints the value it gets back.
+
+12 int o = takeOut (m, n);
+
+Line 12 is the only call site: m goes in as a, n as b, and e comes back as o.
+
+Nodes of trash
+
+Last-defs and first-uses are found on each method's CFG, so draw those first, with the line numbers as node ids. In trash, one node per line that does work: 1 is the entry, where x gets its value; then 5, 6, 7, 8, 9, 11, 12 and 13. Lines that only open or close a block, declare a variable or say else get no node.
+
+Edges of trash
+
+Lines in a row join up: [1, 5, 6]. The if at 6 has no else: [6, 7, 8] when x > 0, and [6, 8] straight when x ≤ 0. The if-else at 8 splits into 9 and 11, and both join at the call site 12; then [12, 13].
+
+The CFG of takeOut
+
+In takeOut, 15 is the entry, where a and b receive their values; then 19, 20, 21, 23 and 24. The edges run [15, 19, 20]; the if-else at 20 splits into 21 and 23, and both reach the return at 24. Both CFGs are done.
+
+Step through
+
+trash
+
+1
+public void trash (int x)
+2
+{
+3
+  int m, n;
+4
+5
+  m = 0;
+6
+  if (x > 0)
+7
+     m = 4;
+8
+  if (x > 5)
+9
+     n = 3*m;
+10
+  else
+11
+     n = 4*m;
+12
+  int o = takeOut (m, n);
+call site
+13
+  System.out.println ("o is: " + o);
+14
+}
+
+takeOut
+
+15
+public int takeOut (int a, int b)
+entry
+16
+{
+17
+  int d, e;
+18
+19
+  d = 42*a;
+20
+  if (a > 0)
+21
+     e = 2*b+d;
+22
+  else
+23
+     e = b+d;
+24
+  return (e);
+return
+25
+}
+1
+5
+6
+7
+8
+9
+11
+12
+13
+x
+m = 0
+x > 0
+m = 4
+x > 5
+n = 3*m
+n = 4*m
+call
+print o
+15
+19
+20
+21
+23
+24
+a, b
+d = 42*a
+a > 0
+e = 2*b+d
+e = b+d
+return e
+
+Remember
+One call site, line 12: m → a and n → b go in; e comes back as o. Nodes are named by their line numbers.
+[Figure labels: 1 5 6 7 8 9 11 12 13 x m = 0 x > 0 m = 4 x > 5 n = 3*m n = 4*m call print o | 15 19 20 21 23 24 a, b d = 42*a a > 0 e = 2*b+d e = b+d return e]
+
+=== Slide 30 (ch7-trash-pairs) ===
+trash and takeOut
+Notes
+Mark for review
+Last-defs and first-uses in trash and takeOut
+
+m goes in as a
+
+With both CFGs drawn, follow each coupling variable across the call; the buttons above the graphs pick one. m is set at 5 and at 7. When x ≤ 0, line 7 is skipped and the 0 from line 5 reaches the call, so both are last-defs. a is first used at 19, d = 42*a.
+
+n goes in as b
+
+n is set at 9 or at 11: two last-defs. b is not read at 19 or 20, so its first-uses are 21 and 23.
+
+e comes back as o
+
+e is set at 21 or at 23 before return (e). It lands in o at 12, the transfer, and is first used at 13.
+
+Count the pairs
+
+Each last-def pairs with each first-use of the same value: 2 for m, 4 for n, 2 for e.
+
+2 + 4 + 2 = 8 coupling du-pairs
+
+Step through
+m → a
+n → b
+e → o
+
+n: last-defs 9 and 11, first-uses of b at 21 and 23. Four pairs: 9 → 21, 9 → 23, 11 → 21, 11 → 23.
+
+1
+5
+6
+7
+8
+9
+11
+12
+13
+x
+m = 0
+x > 0
+m = 4
+x > 5
+n = 3*m
+n = 4*m
+call
+print o
+trash (int x), lines 1 to 14
+15
+19
+20
+21
+23
+24
+a, b
+d = 42*a
+a > 0
+e = 2*b+d
+e = b+d
+return e
+takeOut (int a, int b), lines 15 to 25
+
+Remember
+m: 5, 7 → a at 19. n: 9, 11 → b at 21, 23. e: 21, 23 → o at 13. Eight pairs.
+[Figure labels: 1 5 6 7 8 9 11 12 13 x m = 0 x > 0 m = 4 x > 5 n = 3*m n = 4*m call print o | 15 19 20 21 23 24 a, b d = 42*a a > 0 e = 2*b+d e = b+d return e]
+
+=== Slide 31 (ch7-trash-trace) ===
+trash and takeOut
+Notes
+Mark for review
+Running the pairs: which input tours which pair
+
+A coupling du-pair is toured when one run executes its last-def, passes the call and reaches its first-use. trash has one input, x, so a test is one value of x.
+
+The panel runs the code for three values:
+
+x = 0 → (m, n) = (0, 0), takeOut runs line 23
+x = 4 → (m, n) = (4, 16), line 21
+x = 6 → (m, n) = (4, 12), line 21
+
+Each run tours three pairs, one each for m, n and e. Together the three runs tour seven of the eight pairs; one row of the table stays empty.
+
+trash
+
+1
+public void trash (int x)
+2
+{
+3
+  int m, n;
+4
+5
+  m = 0;
+6
+  if (x > 0)
+7
+     m = 4;
+last-def m
+8
+  if (x > 5)
+9
+     n = 3*m;
+last-def n
+10
+  else
+11
+     n = 4*m;
+12
+  int o = takeOut (m, n);
+call site
+13
+  System.out.println ("o is: " + o);
+first-use o
+14
+}
+
+takeOut
+
+15
+public int takeOut (int a, int b)
+16
+{
+17
+  int d, e;
+18
+19
+  d = 42*a;
+first-use a
+20
+  if (a > 0)
+21
+     e = 2*b+d;
+first-use b, last-def e
+22
+  else
+23
+     e = b+d;
+24
+  return (e);
+25
+}
+x = 0
+x = 4
+x = 6
+
+Into the call (line 12): m = 4 (set at 7) becomes a; n = 12 (set at 9) becomes b.
+
+In takeOut: a is used at 19; a > 0 is true, so b is used at 21 and e = 192.
+
+Back: e returns to o at 12 and is first used at 13, which prints o is: 192.
+
+Last-def → first-use	x = 0	x = 4	x = 6
+(m, 5) → (a, 19)	●		
+(m, 7) → (a, 19)		●	●
+(n, 9) → (b, 21)			●
+(n, 9) → (b, 23)	no input: x > 5 forces a > 0
+(n, 11) → (b, 21)		●	
+(n, 11) → (b, 23)	●		
+(e, 21) → (o, 13)		●	●
+(e, 23) → (o, 13)	●		
+Lit lines ran. Amber: the last-defs this run used; blue: the first-uses it reached. A dot marks each pair a test tours.
+
+Remember
+x = 0, 4, 6 give (m, n) = (0, 0), (4, 16), (4, 12) and tour 7 of the 8 pairs.
+
+=== Slide 32 (ch7-trash-infeasible) ===
+trash and takeOut
+Notes
+Mark for review
+The pair no input can reach
+
+The empty row is (trash(), n, 9) → (takeOut(), b, 23). One run would have to set n at line 9 and then use b at line 23. Follow the values:
+
+Line 9 runs only when x > 5.
+Then x > 0 as well, so line 7 has set m = 4.
+takeOut receives a = 4, so a > 0 holds and line 21 runs, never 23.
+
+The table runs the code for x from -1 to 8 and agrees. The pair is infeasible: it exists in the graphs, but no input executes it.
+
+So x = 0, 4 and 6, one value from each range, satisfy All-Coupling-Use, with the infeasible pair named and its reason given.
+
+x	m at the call	n at the call	a > 0	b used at
+-1	0 (line 5)	0 (line 11)	false	23
+0	0 (line 5)	0 (line 11)	false	23
+1	4 (line 7)	16 (line 11)	true	21
+3	4 (line 7)	16 (line 11)	true	21
+5	4 (line 7)	16 (line 11)	true	21
+6	4 (line 7)	12 (line 9)	true	21
+8	4 (line 7)	12 (line 9)	true	21
+Every row is a run of the code. When n comes from line 9 (x = 6, 8), b is used at line 21.
+
+Remember
+(trash(), n, 9) → (takeOut(), b, 23) is infeasible: x > 5 forces m = 4, so a > 0. x = 0, 4, 6 meet All-Coupling-Use.
+
+=== Slide 33 (ch7-check-infeasible) ===
+Quick check 5 of 5, trash and takeOut
+Notes
+
+Here are the lines of trash and takeOut that decide the pair (trash(), n, 9) → (takeOut(), b, 23). A classmate tries one more value of x to tour it. What happens?
+
+ 5  m = 0;
+ 6  if (x > 0)
+ 7     m = 4;
+ 8  if (x > 5)
+ 9     n = 3*m;
+10  else
+11     n = 4*m;
+12  int o = takeOut (m, n);  // m → a, n → b
+      ⋮
+20  if (a > 0)
+21     e = 2*b+d;
+22  else
+23     e = b+d;
+A
+x = 5 reaches it, because 5 sits on the boundary of both tests
+B
+A large x such as 100 reaches it, since n = 300 then pushes takeOut to line 23
+C
+A negative x reaches it, since x ≤ 0 keeps m at 0 and sends takeOut to line 23
+D
+None: x > 5 sets n at 9 but also m = 4, so a > 0 and line 21 runs
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 34 (ch7-practice-s5) ===
+Practice, trash and takeOut
+Notes
+Mark for review
+Practice questions
+
+3 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+D7-N17
+In trash (lines 1 to 14) and takeOut (lines 15 to 25) below, which line numbers are call sites between the two units? 1 public void trash (int x) 2 {…
+D7-N18
+In takeOut, line 19 is d = 42*a;, line 20 if (a > 0), line 21 e = 2*b+d; and line 23 e = b+d;. What are the first-uses of b?
+D7-N19
+For the methods below, which input x tours the pair (trash(), m, 5) → (takeOut(), a, 19)? 1 public void trash (int x) 2 { 3 int m, n; 4 5 m = 0; 6 if…
+Start these questions
+Open this section in Practice
+
+=== Slide 35 (ch7-inheritance) ===
+Objects
+Notes
+Mark for review
+Inheritance and polymorphism hide more connections
+Start
+Call graphs
+Data between units
+Last-defs and first-uses
+Quadratic
+trash and takeOut
+Objects
+
+Object-oriented code adds connections that make data flow analysis harder.
+
+The figure shows an inheritance hierarchy: C and D inherit from B, and B from A. Its edges say which class extends which; they are not execution. A class cannot run on its own, so coverage first needs objects, at least one per class.
+
+For data flow, the defining and using units may sit in different call hierarchies. With inheritance, a def in one unit can reach uses in any class of the hierarchy. With dynamic binding, the same location can reach different uses, depending on the type of the object at run time. The same location can also have different defs and uses at different points in the run.
+
+A
+B
+C
+D
+a
+b
+c
+d
+Arrows point to the parent class; dashed ovals are objects. The arrows are not calls.
+
+Remember
+Hierarchy edges are not execution. A def can reach uses in any class of the hierarchy; dynamic binding changes which use runs.
+[Figure labels: A B C D a b c d]
+
+=== Slide 36 (ch7-practice-s6) ===
+Practice, Objects
+Notes
+Mark for review
+Practice questions
+
+2 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+D7-N20
+Why can coverage not be applied directly to the edges of an inheritance hierarchy?
+D7-N21
+With dynamic binding, what can happen to a def-use pair across units?
+Start these questions
+Open this section in Practice
+
+=== Slide 37 (ch7-finish) ===
+End of Chapter 7
+You haven't tried the checks yet.
+0/5
+0 of 5 right first try
+Answer the quick checks to see what to review.
+Start the checks
+Practice Chapter 7
+Start this chapter again
+That was the last chapter
+Mix the book questions from every chapter, or pick a chapter to go back to.
+Practice every chapter
+All chapters
+Key points
+A CFG covers one unit. Calls between units and data shared through globals, object state and files sit outside every CFG, so they need graphs of their own.
+Call graph: nodes are units, edges are calls. Node Coverage calls every unit once (method coverage); Edge Coverage executes every call once (call coverage).
+Draw a call graph with one node per method, one edge per call written in a body, the initial node where tests enter and final nodes where a chain of calls can stop.
+A call graph shows who calls whom, never what was passed. A class whose methods never call each other has no edges at all: its faults sit in call sequences and state.
+Three couplings: parameter, shared data, external device. Caller, callee, call site; the actual parameter is in the caller, the formal parameter in the callee.
+Last-def: a def with a def-clear path through the call site to a use in the other unit. First-use: a use reached def-clear and use-clear from the entry (callee) or the call site (caller).
+The variable that receives a return value is part of the transfer, not a use. A coupling du-pair is written (unit, variable, line) → (unit, variable, line).
+All-Coupling-Def: every last-def to at least one first-use. All-Coupling-Use: every last-def to every first-use. All-Coupling-du-Paths: every simple path between them.
+trash and takeOut: 8 coupling du-pairs; x = 0, 4, 6 tour 7; (trash(), n, 9) → (takeOut(), b, 23) is infeasible because x > 5 forces a > 0.
+Read: Introduction to Software Testing, 2nd edition: section 7.4
+[Figure labels: 0/5]

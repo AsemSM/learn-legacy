@@ -1,0 +1,239 @@
+{
+ "chapter": "ch8",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 326 · Chapter 8|Graphs from specifications: testing the rules before the code|",
+   "s": 0,
+   "t": "SWE 326 · Chapter 8",
+   "h": "Graphs from specifications: testing the rules before the code",
+   "q": ""
+  },
+  {
+   "id": "design-specs",
+   "fp": "1|Sequencing constraints|A specification is a model of what the software should do|",
+   "s": 1,
+   "t": "Sequencing constraints",
+   "h": "A specification is a model of what the software should do",
+   "q": ""
+  },
+  {
+   "id": "constraints",
+   "fp": "1|Sequencing constraints|Methods that never call each other still have an order|",
+   "s": 1,
+   "t": "Sequencing constraints",
+   "h": "Methods that never call each other still have an order",
+   "q": ""
+  },
+  {
+   "id": "queue",
+   "fp": "1|Sequencing constraints|An implicit constraint hides in a precondition|",
+   "s": 1,
+   "t": "Sequencing constraints",
+   "h": "An implicit constraint hides in a precondition",
+   "q": ""
+  },
+  {
+   "id": "fileadt",
+   "fp": "1|Sequencing constraints|Six rules for a file, and the words must and should|",
+   "s": 1,
+   "t": "Sequencing constraints",
+   "h": "Six rules for a file, and the words must and should",
+   "q": ""
+  },
+  {
+   "id": "check-rule",
+   "fp": "1|Check · Sequencing constraints|Which rule does the last call break?|<p>A client of FileADT runs <code>open(f)</code>, <code>write(t)</code>, <code>close()</code>, <code>write(t)</code>. Which rule does the last call break?</p>",
+   "s": 1,
+   "t": "Check · Sequencing constraints",
+   "h": "Which rule does the last call break?",
+   "q": "<p>A client of FileADT runs <code>open(f)</code>, <code>write(t)</code>, <code>close()</code>, <code>write(t)</code>. Which rule does the last call break?</p>"
+  },
+  {
+   "id": "static-a",
+   "fp": "2|Static and dynamic checking|Static checking: is there a path that breaks a rule?|",
+   "s": 2,
+   "t": "Static and dynamic checking",
+   "h": "Static checking: is there a path that breaks a rule?",
+   "q": ""
+  },
+  {
+   "id": "static-b",
+   "fp": "2|Static and dynamic checking|Graph (b): a close() that leads back to a write()|",
+   "s": 2,
+   "t": "Static and dynamic checking",
+   "h": "Graph (b): a close() that leads back to a write()",
+   "q": ""
+  },
+  {
+   "id": "why-dynamic",
+   "fp": "2|Static and dynamic checking|A path in the graph may never run|",
+   "s": 2,
+   "t": "Static and dynamic checking",
+   "h": "A path in the graph may never run",
+   "q": ""
+  },
+  {
+   "id": "dynamic-trs",
+   "fp": "2|Static and dynamic checking|Dynamic checking: tests that try to break every rule|",
+   "s": 2,
+   "t": "Static and dynamic checking",
+   "h": "Dynamic checking: tests that try to break every rule",
+   "q": ""
+  },
+  {
+   "id": "check-static",
+   "fp": "2|Check · Static and dynamic checking|What does a static violation prove?|<p>Static checking of client graph (a) finds the path [1, 3, 4, 6], from the <code>open()</code> at node 1 to the <code>close()</code> at node 6 with no <code>write()</code>. What does this finding show?</p>",
+   "s": 2,
+   "t": "Check · Static and dynamic checking",
+   "h": "What does a static violation prove?",
+   "q": "<p>Static checking of client graph (a) finds the path [1, 3, 4, 6], from the <code>open()</code> at node 1 to the <code>close()</code> at node 6 with no <code>write()</code>. What does this finding show?</p>"
+  },
+  {
+   "id": "check-dynamic",
+   "fp": "2|Check · Static and dynamic checking|Every requirement is infeasible|<p>A tester writes the five dynamic test requirements for a client of FileADT and finds that no test can meet any of them. What does that suggest?</p>",
+   "s": 2,
+   "t": "Check · Static and dynamic checking",
+   "h": "Every requirement is infeasible",
+   "q": "<p>A tester writes the five dynamic test requirements for a client of FileADT and finds that no test can meet any of them. What does that suggest?</p>"
+  },
+  {
+   "id": "fsm",
+   "fp": "3|Finite state machines|A finite state machine: a state is a set of values|",
+   "s": 3,
+   "t": "Finite state machines",
+   "h": "A finite state machine: a state is a set of values",
+   "q": ""
+  },
+  {
+   "id": "fsm-uses",
+   "fp": "3|Finite state machines|Where FSMs fit, and where they stop|",
+   "s": 3,
+   "t": "Finite state machines",
+   "h": "Where FSMs fit, and where they stop",
+   "q": ""
+  },
+  {
+   "id": "annotations",
+   "fp": "3|Finite state machines|Guards and triggers on transitions|",
+   "s": 3,
+   "t": "Finite state machines",
+   "h": "Guards and triggers on transitions",
+   "q": ""
+  },
+  {
+   "id": "cover-fsm",
+   "fp": "3|Finite state machines|Covering an FSM with the criteria you know|",
+   "s": 3,
+   "t": "Finite state machines",
+   "h": "Covering an FSM with the criteria you know",
+   "q": ""
+  },
+  {
+   "id": "check-guard",
+   "fp": "3|Check · Finite state machines|The button is pressed while the elevator moves|<p>In the elevator FSM, the transition from Closed to Open has <code>pre: elevSpeed = 0</code> and <code>trigger: openButton = pressed</code>. The elevator is moving when someone presses the open button. What happens?</p>",
+   "s": 3,
+   "t": "Check · Finite state machines",
+   "h": "The button is pressed while the elevator moves",
+   "q": "<p>In the elevator FSM, the transition from Closed to Open has <code>pre: elevSpeed = 0</code> and <code>trigger: openButton = pressed</code>. The elevator is moving when someone presses the open button. What happens?</p>"
+  },
+  {
+   "id": "check-cover",
+   "fp": "3|Check · Finite state machines|How many tests for transition coverage?|<p>The storm FSM is tested with Tropical Depression as the initial state and Something Else (SE) as the final state. Why can no single test path achieve transition coverage?</p>",
+   "s": 3,
+   "t": "Check · Finite state machines",
+   "h": "How many tests for transition coverage?",
+   "q": "<p>The storm FSM is tested with Tropical Depression as the initial state and Something Else (SE) as the final state. Why can no single test path achieve transition coverage?</p>"
+  },
+  {
+   "id": "watch",
+   "fp": "4|Deriving an FSM: Watch|A digital watch, and four ways to draw its FSM|",
+   "s": 4,
+   "t": "Deriving an FSM: Watch",
+   "h": "A digital watch, and four ways to draw its FSM",
+   "q": ""
+  },
+  {
+   "id": "combine-cfgs",
+   "fp": "4|Deriving an FSM: Watch|Strategy 1: link the control flow graphs|",
+   "s": 4,
+   "t": "Deriving an FSM: Watch",
+   "h": "Strategy 1: link the control flow graphs",
+   "q": ""
+  },
+  {
+   "id": "structure",
+   "fp": "4|Deriving an FSM: Watch|Strategy 2: one state per method|",
+   "s": 4,
+   "t": "Deriving an FSM: Watch",
+   "h": "Strategy 2: one state per method",
+   "q": ""
+  },
+  {
+   "id": "state-vars",
+   "fp": "4|Deriving an FSM: Watch|Strategy 3: model the state variables|",
+   "s": 4,
+   "t": "Deriving an FSM: Watch",
+   "h": "Strategy 3: model the state variables",
+   "q": ""
+  },
+  {
+   "id": "watch-row",
+   "fp": "4|Deriving an FSM: Watch|Drawing the transitions: every state meets every button|",
+   "s": 4,
+   "t": "Deriving an FSM: Watch",
+   "h": "Drawing the transitions: every state meets every button",
+   "q": ""
+  },
+  {
+   "id": "nine-states",
+   "fp": "4|Deriving an FSM: Watch|Nine states, and a next button with three answers|",
+   "s": 4,
+   "t": "Deriving an FSM: Watch",
+   "h": "Nine states, and a next button with three answers",
+   "q": ""
+  },
+  {
+   "id": "spec-fsm",
+   "fp": "4|Deriving an FSM: Watch|Strategy 4: start from the specification|",
+   "s": 4,
+   "t": "Deriving an FSM: Watch",
+   "h": "Strategy 4: start from the specification",
+   "q": ""
+  },
+  {
+   "id": "tradeoffs",
+   "fp": "4|Deriving an FSM: Watch|What FSM testing gains and what it costs|",
+   "s": 4,
+   "t": "Deriving an FSM: Watch",
+   "h": "What FSM testing gains and what it costs",
+   "q": ""
+  },
+  {
+   "id": "check-derive",
+   "fp": "4|Check · Deriving an FSM|Which strategy gave that graph?|<p>A tester's graph for Watch has a node with three outgoing edges, one back to each place a method is called from, and nothing in the graph says which edge is taken. Which derivation strategy produced it?</p>",
+   "s": 4,
+   "t": "Check · Deriving an FSM",
+   "h": "Which strategy gave that graph?",
+   "q": "<p>A tester's graph for Watch has a node with three outgoing edges, one back to each place a method is called from, and nothing in the graph says which edge is taken. Which derivation strategy produced it?</p>"
+  },
+  {
+   "id": "check-nondet",
+   "fp": "4|Check · Deriving an FSM|Why three transitions on next?|<p>In the 9-state model of Watch, why does the state mode = TIME, watch = 12:00 have three outgoing transitions on next?</p>",
+   "s": 4,
+   "t": "Check · Deriving an FSM",
+   "h": "Why three transitions on next?",
+   "q": "<p>In the 9-state model of Watch, why does the state mode = TIME, watch = 12:00 have three outgoing transitions on next?</p>"
+  },
+  {
+   "id": "finish",
+   "fp": "4|Finish||",
+   "s": 4,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": []
+}

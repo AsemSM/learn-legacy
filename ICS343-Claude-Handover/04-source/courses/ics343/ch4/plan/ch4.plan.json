@@ -1,0 +1,1417 @@
+{
+ "module": "ch4",
+ "title": "Local Area Networks (Ethernet)",
+ "sections": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8
+ ],
+ "method": "v2",
+ "links": false,
+ "note": "Written 2026-12-13 by the Chapter 4 author with the teaching method. One professor file (24 pages) taught over sections 1 to 8. Page numbers are hidden coverage data. Slide fields live in slideInfo below. The professor's deck has no class activities. Practice drills cut from the deck are listed in design/teaching/pending/ch4-practice.md.",
+ "source": {
+  "file": "261-Ch04-LANs.pdf",
+  "pages": 24
+ },
+ "chain": [
+  "Chapter 3 built the data-link jobs one by one, and a LAN puts them to work in one building or campus; of the LAN technologies of the 1980s and 1990s Ethernet won, so the chapter follows one Ethernet frame.",
+  "IEEE 802 defines a LAN only in the physical and data-link layers and splits the data-link layer into LLC and MAC, so every Ethernet generation could change what lies below LLC while keeping the address, the frame and its 64 to 1518 bytes.",
+  "Standard Ethernet's service is connectionless and unreliable: CRC-32 detects a damaged frame and drops it, so the frame's seven fields carry only what the receiver needs, and short data is padded to 46 bytes.",
+  "The frame's addresses are link-layer addresses that change on every link while the IP addresses stay, so each NIC has a 48-bit address, sent byte by byte with the bits of each byte reversed, so that the first bit on the wire tells unicast from multicast.",
+  "But a sender knows only the IP address of the next machine, so ARP broadcasts a request and gets a unicast reply with the link-layer address.",
+  "The bits then become a signal, and Manchester puts a transition in the middle of every bit so the receiver keeps its clock, on the four 10 Mbps cables 10Base5, 10Base2, 10Base-T and 10Base-F.",
+  "On a shared cable part of the time is lost, so efficiency 1/(1 + 6.4a) falls as a grows with a longer cable or a faster rate, which is why Fast Ethernet kept the MAC but reduced the network size and Gigabit Ethernet changed the MAC.",
+  "Because CSMA/CD hears a collision only while it is sending, the shortest frame must last a round trip, Fmin/R >= 2dmax/S, so a 64-byte frame allows 5120 m at 10 Mbps and ten times less at each faster rate; the maximum frame exists for fairness.",
+  "But one collision domain still shares its bandwidth, so a bridge separates collision domains, a switch gives every station its own, and full duplex removes collisions and CSMA/CD, so today's LANs are stars of switches carrying the same frame."
+ ],
+ "concepts": [
+  {
+   "id": "lan",
+   "name": "A LAN covers a limited area (building, campus) and today usually connects to a WAN or the Internet",
+   "needs": [],
+   "usedLater": [
+    "ieee-802"
+   ],
+   "misconceptions": []
+  },
+  {
+   "id": "lan-technologies",
+   "name": "Token Ring, Token Bus, FDDI, ATM and Ethernet; Ethernet won (10 Mbps, Fast, Gigabit, 10-Gigabit, WLAN beside)",
+   "needs": [
+    "lan"
+   ],
+   "usedLater": [
+    "ethernet-generations"
+   ],
+   "misconceptions": []
+  },
+  {
+   "id": "topology",
+   "name": "Bus, ring, star, hybrid; what one cut cable breaks in each",
+   "needs": [
+    "lan"
+   ],
+   "usedLater": [
+    "topologies-today"
+   ],
+   "misconceptions": [
+    "a star is less robust than a bus (one cut loses only one station in a star)"
+   ]
+  },
+  {
+   "id": "ieee-802",
+   "name": "IEEE 802 defines LANs only in the physical and data-link layers",
+   "needs": [
+    "lan",
+    "ch3:shared-link-mac"
+   ],
+   "usedLater": [
+    "llc-mac"
+   ],
+   "misconceptions": [
+    "IEEE 802 also covers the network layer"
+   ]
+  },
+  {
+   "id": "llc-mac",
+   "name": "Data-link layer split into LLC (one interface for every LAN) and MAC (access method per LAN)",
+   "needs": [
+    "ieee-802"
+   ],
+   "usedLater": [
+    "ethernet-generations",
+    "fast-ethernet"
+   ],
+   "misconceptions": []
+  },
+  {
+   "id": "nic",
+   "name": "Every station has its own NIC, which does the physical and MAC work and holds the link-layer address",
+   "needs": [
+    "ieee-802"
+   ],
+   "usedLater": [
+    "mac-address"
+   ],
+   "misconceptions": []
+  },
+  {
+   "id": "ethernet-generations",
+   "name": "Ethernet history and rates: 10 Mbps, 100 Mbps (1995), 1 Gbps (1999), 10 Gbps (2002), 40 to 400 Gbps",
+   "needs": [
+    "lan-technologies"
+   ],
+   "usedLater": [
+    "fast-ethernet",
+    "gigabit"
+   ],
+   "misconceptions": []
+  },
+  {
+   "id": "compatibility",
+   "name": "Every generation keeps the 48-bit address, frame format, 64 and 1518 byte limits, LLC, and supports auto-negotiation",
+   "needs": [
+    "ethernet-generations",
+    "llc-mac"
+   ],
+   "usedLater": [
+    "frame-fields",
+    "min-frame-rule"
+   ],
+   "misconceptions": [
+    "a faster Ethernet uses a different frame format"
+   ]
+  },
+  {
+   "id": "ethernet-service",
+   "name": "Standard Ethernet: 10 Mbps, connectionless and unreliable like IP and UDP, CSMA/CD 1-persistent",
+   "needs": [
+    "ch3:ethernet-csma-cd",
+    "ch3:persistence"
+   ],
+   "usedLater": [
+    "min-frame-rule"
+   ],
+   "misconceptions": []
+  },
+  {
+   "id": "crc32-drop",
+   "name": "CRC-32 detects a damaged frame, which is dropped and never resent; noise touching any bit destroys the frame",
+   "needs": [
+    "ch3:crc-decode",
+    "ethernet-service"
+   ],
+   "usedLater": [
+    "frame-fields"
+   ],
+   "misconceptions": [
+    "Ethernet resends a frame that fails the CRC",
+    "a frame only partly hit by noise survives"
+   ]
+  },
+  {
+   "id": "frame-fields",
+   "name": "The seven fields: preamble 7, SFD 1 (not counted), destination 6, source 6, type 2, data and padding 46 to 1500, CRC 4",
+   "needs": [
+    "crc32-drop"
+   ],
+   "usedLater": [
+    "padding",
+    "link-addressing"
+   ],
+   "misconceptions": [
+    "the preamble and SFD count in the frame length",
+    "the type field gives the frame length"
+   ]
+  },
+  {
+   "id": "preamble-sfd",
+   "name": "Preamble (56 alternating bits) for clock sync; SFD 10101011 flags the frame start; both a physical-layer header",
+   "needs": [
+    "frame-fields"
+   ],
+   "usedLater": [],
+   "misconceptions": []
+  },
+  {
+   "id": "frame-length",
+   "name": "Frame length 64 to 1518 bytes (512 to 12,144 bits), from 18 fixed bytes plus 46 to 1500 data",
+   "needs": [
+    "frame-fields"
+   ],
+   "usedLater": [
+    "padding",
+    "min-frame-rule",
+    "fairness"
+   ],
+   "misconceptions": []
+  },
+  {
+   "id": "padding",
+   "name": "Data under 46 bytes is padded up to 46",
+   "needs": [
+    "frame-length"
+   ],
+   "usedLater": [
+    "min-frame-rule"
+   ],
+   "misconceptions": [
+    "padding makes the data field 64 bytes (it is the frame that reaches 64)"
+   ]
+  },
+  {
+   "id": "link-addressing",
+   "name": "Link-layer addresses change on every link; IP addresses stay; frames write destination then source",
+   "needs": [
+    "frame-fields"
+   ],
+   "usedLater": [
+    "arp"
+   ],
+   "misconceptions": [
+    "the IP addresses change at each router",
+    "link-layer addresses are written source first"
+   ]
+  },
+  {
+   "id": "mac-address",
+   "name": "48-bit Ethernet address from the NIC, written as six hex bytes with colons; hex digit = 4 bits",
+   "needs": [
+    "nic"
+   ],
+   "usedLater": [
+    "bit-order",
+    "address-types"
+   ],
+   "misconceptions": []
+  },
+  {
+   "id": "bit-order",
+   "name": "On the wire bytes keep their order, bits inside each byte go least significant first",
+   "needs": [
+    "mac-address"
+   ],
+   "usedLater": [
+    "address-types"
+   ],
+   "misconceptions": [
+    "the whole address is reversed (byte order too)"
+   ]
+  },
+  {
+   "id": "address-types",
+   "name": "Unicast (LSB of byte 1 = 0, second hex digit even), multicast (1, odd), broadcast (all 1s); source always unicast",
+   "needs": [
+    "bit-order"
+   ],
+   "usedLater": [
+    "nic-filter",
+    "arp"
+   ],
+   "misconceptions": [
+    "the first hex digit decides the type",
+    "a source address can be multicast"
+   ]
+  },
+  {
+   "id": "nic-filter",
+   "name": "Each NIC keeps frames for its own unicast address, its multicast groups and broadcast, and drops the rest",
+   "needs": [
+    "address-types"
+   ],
+   "usedLater": [
+    "arp"
+   ],
+   "misconceptions": []
+  },
+  {
+   "id": "arp",
+   "name": "ARP finds the link-layer address for an IP address in the same network: request broadcast, reply unicast",
+   "needs": [
+    "link-addressing",
+    "address-types"
+   ],
+   "usedLater": [],
+   "misconceptions": [
+    "the ARP request is unicast",
+    "the ARP reply is broadcast"
+   ]
+  },
+  {
+   "id": "manchester",
+   "name": "Manchester: always a mid-bit transition (self-clocked); IEEE 802.3 1 = low then high, G. E. Thomas the opposite; extra boundary transition between equal bits",
+   "needs": [
+    "frame-fields"
+   ],
+   "usedLater": [
+    "standard-impl",
+    "fast-encoding"
+   ],
+   "misconceptions": [
+    "the boundary transition carries the data"
+   ]
+  },
+  {
+   "id": "diff-manchester",
+   "name": "Differential Manchester (Token Ring): transition at the start of a bit means 0, none means 1; mid-bit transition always",
+   "needs": [
+    "manchester"
+   ],
+   "usedLater": [],
+   "misconceptions": [
+    "no transition at the start means 0"
+   ]
+  },
+  {
+   "id": "standard-impl",
+   "name": "10Base5, 10Base2, 10Base-T, 10Base-F: name code, topology, cable, length, nodes, advantage, wiring",
+   "needs": [
+    "manchester",
+    "topology"
+   ],
+   "usedLater": [
+    "efficiency",
+    "collision-domain"
+   ],
+   "misconceptions": []
+  },
+  {
+   "id": "propagation-delay",
+   "name": "Propagation delay = distance / speed (plus any equipment delay for a bit's end-to-end time)",
+   "needs": [
+    "ch3:propagation-time"
+   ],
+   "usedLater": [
+    "efficiency",
+    "min-frame-rule"
+   ],
+   "misconceptions": []
+  },
+  {
+   "id": "transmission-delay",
+   "name": "Transmission delay = frame size / rate",
+   "needs": [
+    "ch3:frame-time"
+   ],
+   "usedLater": [
+    "efficiency",
+    "min-frame-rule",
+    "fairness"
+   ],
+   "misconceptions": []
+  },
+  {
+   "id": "efficiency",
+   "name": "a = propagation delay / transmission delay (frames that fit on the medium); efficiency = 1 / (1 + 6.4a)",
+   "needs": [
+    "propagation-delay",
+    "transmission-delay"
+   ],
+   "usedLater": [
+    "fast-ethernet"
+   ],
+   "misconceptions": [
+    "a bigger a gives a higher efficiency",
+    "a = transmission / propagation"
+   ]
+  },
+  {
+   "id": "fast-ethernet",
+   "name": "Fast Ethernet kept the MAC, changed the physical layer, reduced the network size; TX, FX, T4 table",
+   "needs": [
+    "efficiency",
+    "llc-mac"
+   ],
+   "usedLater": [
+    "dmax-rate"
+   ],
+   "misconceptions": [
+    "Fast Ethernet changed the MAC"
+   ]
+  },
+  {
+   "id": "fast-encoding",
+   "name": "4B/5B (100 Mbps to 125 Mbps), MLT-3, NRZ-I, 8B/6T; Cat 5 and Cat 3 UTP",
+   "needs": [
+    "fast-ethernet",
+    "manchester"
+   ],
+   "usedLater": [],
+   "misconceptions": []
+  },
+  {
+   "id": "gigabit",
+   "name": "Gigabit Ethernet 802.3z: same address, frame format, frame lengths; changed MAC; half duplex ignored, full duplex used; SX, LX, CX, T; 10G 802.3ae",
+   "needs": [
+    "fast-ethernet"
+   ],
+   "usedLater": [
+    "full-duplex"
+   ],
+   "misconceptions": [
+    "Gigabit Ethernet kept the MAC like Fast Ethernet"
+   ]
+  },
+  {
+   "id": "min-frame-rule",
+   "name": "Fmin / R >= 2 dmax / S: the shortest frame must last a round trip on the longest segment (5120 m at 10 Mbps)",
+   "needs": [
+    "ch3:csma-cd",
+    "ch3:min-frame",
+    "propagation-delay",
+    "transmission-delay",
+    "frame-length"
+   ],
+   "usedLater": [
+    "dmax-rate"
+   ],
+   "misconceptions": [
+    "a frame lasting one one-way propagation time is enough",
+    "the minimum frame is for fairness"
+   ]
+  },
+  {
+   "id": "dmax-rate",
+   "name": "With the 512-bit minimum kept, dmax = Fmin S / 2R: 5120 m, 512 m, 51.2 m at 10, 100, 1000 Mbps",
+   "needs": [
+    "min-frame-rule"
+   ],
+   "usedLater": [
+    "gigabit"
+   ],
+   "misconceptions": [
+    "a faster Ethernet can use a longer cable with the same frame"
+   ]
+  },
+  {
+   "id": "fairness",
+   "name": "The maximum frame (1518 bytes, 1500 data) limits how long one station holds the cable",
+   "needs": [
+    "frame-length",
+    "transmission-delay"
+   ],
+   "usedLater": [],
+   "misconceptions": [
+    "the maximum frame is needed for collision detection"
+   ]
+  },
+  {
+   "id": "collision-domain",
+   "name": "Stations that can collide share one collision domain and its bandwidth",
+   "needs": [
+    "standard-impl"
+   ],
+   "usedLater": [
+    "bridge",
+    "switch"
+   ],
+   "misconceptions": []
+  },
+  {
+   "id": "bridge",
+   "name": "A bridge separates collision domains and raises bandwidth: 12 stations 0.83, 2 domains 1.67, 4 domains 3.33 Mbps each",
+   "needs": [
+    "collision-domain"
+   ],
+   "usedLater": [
+    "switch"
+   ],
+   "misconceptions": [
+    "a bridge passes every frame to both sides"
+   ]
+  },
+  {
+   "id": "switch",
+   "name": "A layer 2 switch is an N-port bridge: one station per port is one collision domain per station",
+   "needs": [
+    "bridge"
+   ],
+   "usedLater": [
+    "full-duplex"
+   ],
+   "misconceptions": [
+    "a half-duplex switch port can never have a collision"
+   ]
+  },
+  {
+   "id": "full-duplex",
+   "name": "Full duplex: separate transmit and receive links, no CSMA/CD, 10 + 10 = 20 Mbps",
+   "needs": [
+    "switch"
+   ],
+   "usedLater": [
+    "topologies-today"
+   ],
+   "misconceptions": [
+    "full duplex still needs CSMA/CD"
+   ]
+  },
+  {
+   "id": "lan-demand",
+   "name": "Bandwidth per station = rate / stations in the domain; LAN demand = total bits / seconds summed over users",
+   "needs": [
+    "bridge",
+    "full-duplex"
+   ],
+   "usedLater": [],
+   "misconceptions": []
+  },
+  {
+   "id": "topologies-today",
+   "name": "Point-to-point, star, two stars, hierarchy of stars around switches",
+   "needs": [
+    "topology",
+    "switch"
+   ],
+   "usedLater": [],
+   "misconceptions": []
+  }
+ ],
+ "pageMap": [
+  {
+   "pages": [
+    1
+   ],
+   "cut": "Title page: course, authors, and book chapters (3 and 4); nothing to teach"
+  },
+  {
+   "pages": [
+    2
+   ],
+   "cut": "Outline page: the topic list is the section list of the deck"
+  },
+  {
+   "pages": [
+    3
+   ],
+   "slides": [
+    "what-a-lan-is"
+   ]
+  },
+  {
+   "pages": [
+    4
+   ],
+   "slides": [
+    "which-layers-ethernet-lives-in"
+   ]
+  },
+  {
+   "pages": [
+    5
+   ],
+   "slides": [
+    "faster-every-time-same-frame"
+   ]
+  },
+  {
+   "pages": [
+    6
+   ],
+   "slides": [
+    "what-standard-ethernet-promises",
+    "the-seven-fields",
+    "change-the-data-size-watch-the-padding"
+   ]
+  },
+  {
+   "pages": [
+    7
+   ],
+   "slides": [
+    "same-packet-new-frame-on-every-link"
+   ]
+  },
+  {
+   "pages": [
+    8
+   ],
+   "slides": [
+    "how-an-address-goes-on-the-wire"
+   ]
+  },
+  {
+   "pages": [
+    9
+   ],
+   "slides": [
+    "unicast-multicast-broadcast"
+   ]
+  },
+  {
+   "pages": [
+    10
+   ],
+   "slides": [
+    "finding-a-mac-address-from-an-ip"
+   ]
+  },
+  {
+   "pages": [
+    11
+   ],
+   "slides": [
+    "the-clock-is-hidden-inside-the-signal"
+   ]
+  },
+  {
+   "pages": [
+    12,
+    13,
+    14
+   ],
+   "slides": [
+    "10basex-the-name-tells-you-the-spec"
+   ]
+  },
+  {
+   "pages": [
+    15
+   ],
+   "slides": [
+    "how-much-of-the-time-is-useful",
+    "stretch-the-cable-watch-efficiency-drop"
+   ]
+  },
+  {
+   "pages": [
+    16,
+    17
+   ],
+   "slides": [
+    "100-mbps-same-mac-new-physical-layer"
+   ]
+  },
+  {
+   "pages": [
+    18
+   ],
+   "slides": [
+    "1-gbps-this-time-the-mac-changed"
+   ]
+  },
+  {
+   "pages": [
+    19
+   ],
+   "slides": [
+    "why-a-frame-cant-be-too-short",
+    "can-a-hear-the-collision",
+    "same-frame-10-faster",
+    "why-a-maximum-taking-turns"
+   ]
+  },
+  {
+   "pages": [
+    20,
+    21
+   ],
+   "slides": [
+    "a-bridge-splits-the-collisions"
+   ]
+  },
+  {
+   "pages": [
+    22,
+    23
+   ],
+   "slides": [
+    "a-switch-is-a-bridge-with-many-ports"
+   ]
+  },
+  {
+   "pages": [
+    24
+   ],
+   "slides": [
+    "how-lans-are-built-today"
+   ]
+  }
+ ],
+ "outline": [
+  {
+   "slide": "local-area-networks",
+   "does": "Improve lightly. Opens from Chapter 3 (framing, CRC, CSMA/CD) and tells the chapter as the life of one frame, in the order the sections take it."
+  },
+  {
+   "slide": "what-a-lan-is",
+   "does": "Improve lightly. Definition, the four topologies with what one cut cable breaks (the reason the star won, closed in the last section), the competing LAN technologies and Ethernet's generations; ends on the layer question."
+  },
+  {
+   "slide": "which-layers-ethernet-lives-in",
+   "does": "Improve lightly. Restates DLC and MAC from Chapter 3, gives the reason IEEE 802 stops at the data-link layer, says what LLC and MAC each do and that MAC is per LAN; NIC; ends on 'change below LLC'."
+  },
+  {
+   "slide": "faster-every-time-same-frame",
+   "does": "Improve lightly. History, the ten-times table, the compatibility list tied back to the LLC/MAC split; opens the frame section."
+  },
+  {
+   "slide": "check-ieee-802-layers-d2b5",
+   "does": "Check kept; hint no longer points at the diagram."
+  },
+  {
+   "slide": "what-standard-ethernet-promises",
+   "does": "Rework. Says what connectionless and unreliable each mean, restates CRC in a clause, restates 1-persistent CSMA/CD; worked example: a 1 ms noise burst covers 10,000 bit times (prepares P4-6)."
+  },
+  {
+   "slide": "the-seven-fields",
+   "does": "Improve lightly. Field by field with reasons (destination first, type for demultiplexing), preamble and SFD as physical-layer header; the two lengths with working in bytes and bits."
+  },
+  {
+   "slide": "change-the-data-size-watch-the-padding",
+   "does": "Rework (was a bare Try-it). Padding rule as formula rows, worked 20, 46 and 1500 bytes, why a floor (forward to CSMA/CD) in a why box; frame-builder model."
+  },
+  {
+   "slide": "check-frame-length-5487",
+   "does": "Check kept."
+  },
+  {
+   "slide": "same-packet-new-frame-on-every-link",
+   "does": "Improve lightly. Picks up the two address fields; names the figure's addresses; written-order trap."
+  },
+  {
+   "slide": "check-addresses-per-link-b4f7",
+   "does": "Check kept."
+  },
+  {
+   "slide": "how-an-address-goes-on-the-wire",
+   "does": "Rework. Teaches hex to 4-bit groups before using it, the transmission order with the convention stated, the professor's 47:20:1B:2E:08:EE table with a digits row and the reading-backwards working; absorbs the static wire figure from the retired Try-it slide."
+  },
+  {
+   "slide": "unicast-multicast-broadcast",
+   "does": "Rework. Picks up 'first bit on the wire'; definitions; the reason the second hex digit works (odd iff last bit 1); worked 4A, 47, FF."
+  },
+  {
+   "slide": "who-keeps-the-frame",
+   "does": "Rework (was a bare Try-it). NIC filtering by type with the model's four stations, a worked table and the 4A to 4B flip."
+  },
+  {
+   "slide": "finding-a-mac-address-from-an-ip",
+   "does": "Improve lightly. Picks up Alice's missing L2; ARP's purpose in the professor's words; why request broadcast and reply unicast; ends on the signal."
+  },
+  {
+   "slide": "check-multicast-address-18ef",
+   "does": "Check kept."
+  },
+  {
+   "slide": "check-arp-effe",
+   "does": "Check kept."
+  },
+  {
+   "slide": "the-clock-is-hidden-inside-the-signal",
+   "does": "Rework. Problem first (flat line), definition, both conventions on the professor's 10100111001, the XOR table read out, boundary transitions with the reason and count; differential Manchester read on 1 0 1 0; absorbs the Manchester model from the retired Try-it slide."
+  },
+  {
+   "slide": "check-differential-manchester-27b6",
+   "does": "Check kept."
+  },
+  {
+   "slide": "10basex-the-name-tells-you-the-spec",
+   "does": "Improve lightly. Name decoding, the professor's table with nodes and advantages, wiring of each (transceiver, T-connector, two UTP pairs, two fibers), hub still shares; ends on 'how much is useful'."
+  },
+  {
+   "slide": "how-much-of-the-time-is-useful",
+   "does": "Rework. Defines both delays before a, formula rows, the professor's example with every step and both roundings; equipment-delay note (P4-4)."
+  },
+  {
+   "slide": "stretch-the-cable-watch-efficiency-drop",
+   "does": "Rework (was a bare Try-it). Why a large a hurts (blind window), a table for 500, 2500 and 5000 m, and 100 Mbps on 2500 m (6%) leading to Fast Ethernet's smaller network."
+  },
+  {
+   "slide": "100-mbps-same-mac-new-physical-layer",
+   "does": "Improve lightly. Kept MAC, reduced size with its reason; tree; table; encodings worked (4 x 25, 100 x 5/4 = 125), MLT-3, NRZ-I in the professor's words, T4; errata flag."
+  },
+  {
+   "slide": "1-gbps-this-time-the-mac-changed",
+   "does": "Improve lightly. Says why the MAC had to change (0.512 µs frame), the two modes, 802.3ae; table; closing reading of all three tables (replaces the cut all-tables slide)."
+  },
+  {
+   "slide": "check-fast-vs-gigabit-086e",
+   "does": "Check kept, no longer points at a slide."
+  },
+  {
+   "slide": "check-longest-reach-6445",
+   "does": "Check kept, no longer points at a slide."
+  },
+  {
+   "slide": "why-a-frame-cant-be-too-short",
+   "does": "Rework. Picks up both promises; the professor's fairness/correct-operation phrase; the worst case step by step; the rule with his symbols; dmax = 5120 m worked; tie to Chapter 3's Tfr >= 2Tp."
+  },
+  {
+   "slide": "can-a-hear-the-collision",
+   "does": "Improve lightly. Names the figure's parts; limit case worked; 3000 m and 6000 m worked."
+  },
+  {
+   "slide": "same-frame-10-faster",
+   "does": "Rework. dmax rearranged, table for 10, 100, 1000 Mbps, closes the Fast Ethernet and Gigabit promises; why box contrasting Chapter 3's D5."
+  },
+  {
+   "slide": "why-a-maximum-taking-turns",
+   "does": "Improve lightly. Fairness with the professor's numbers; 8 frames, 1.21 ms and 9.61 ms worked; Fmax errata flag."
+  },
+  {
+   "slide": "check-why-a-minimum-frame-d156",
+   "does": "Check kept."
+  },
+  {
+   "slide": "check-minimum-frame-100-mbps",
+   "does": "New check: Fmin from a 100 Mbps, 1000 m segment (125 bytes); tests the rule read the other way, which the worked examples do not print."
+  },
+  {
+   "slide": "a-bridge-splits-the-collisions",
+   "does": "Rework. Picks up 'one cable shared'; collision domain defined; 12, 6+6 and 4 x 3 worked; the professor's two benefits and his collision-probability note."
+  },
+  {
+   "slide": "a-switch-is-a-bridge-with-many-ports",
+   "does": "Improve lightly. N-port bridge; why half duplex can still collide; full duplex in the professor's three bullets with the reason."
+  },
+  {
+   "slide": "who-gets-how-much-bandwidth",
+   "does": "Rework. One rule for the four cases as a table, then demand: bits / seconds worked on a new example (P4-5 method)."
+  },
+  {
+   "slide": "how-lans-are-built-today",
+   "does": "Improve lightly. The four drawings named; closes the chapter: stars, no collisions, the same frame."
+  },
+  {
+   "slide": "check-switch-domains-2f5f",
+   "does": "Check kept."
+  }
+ ],
+ "slideInfo": {
+  "what-a-lan-is": {
+   "pages": [
+    3
+   ],
+   "teaches": [
+    "lan",
+    "lan-technologies",
+    "topology"
+   ]
+  },
+  "which-layers-ethernet-lives-in": {
+   "pages": [
+    4
+   ],
+   "teaches": [
+    "ieee-802",
+    "llc-mac",
+    "nic"
+   ],
+   "uses": [
+    "ch3:shared-link-mac"
+   ]
+  },
+  "faster-every-time-same-frame": {
+   "pages": [
+    5
+   ],
+   "teaches": [
+    "ethernet-generations",
+    "compatibility"
+   ],
+   "uses": [
+    "llc-mac"
+   ]
+  },
+  "what-standard-ethernet-promises": {
+   "pages": [
+    6
+   ],
+   "teaches": [
+    "ethernet-service",
+    "crc32-drop"
+   ],
+   "uses": [
+    "ch3:crc-encode",
+    "ch3:crc-decode",
+    "ch3:ethernet-csma-cd",
+    "ch3:persistence"
+   ]
+  },
+  "the-seven-fields": {
+   "pages": [
+    6
+   ],
+   "teaches": [
+    "frame-fields",
+    "preamble-sfd",
+    "frame-length"
+   ],
+   "uses": [
+    "crc32-drop"
+   ]
+  },
+  "change-the-data-size-watch-the-padding": {
+   "pages": [
+    6
+   ],
+   "teaches": [
+    "padding"
+   ],
+   "uses": [
+    "frame-length"
+   ]
+  },
+  "same-packet-new-frame-on-every-link": {
+   "pages": [
+    7
+   ],
+   "teaches": [
+    "link-addressing"
+   ],
+   "uses": [
+    "frame-fields"
+   ]
+  },
+  "how-an-address-goes-on-the-wire": {
+   "pages": [
+    8
+   ],
+   "teaches": [
+    "mac-address",
+    "bit-order"
+   ],
+   "uses": [
+    "nic"
+   ]
+  },
+  "unicast-multicast-broadcast": {
+   "pages": [
+    9
+   ],
+   "teaches": [
+    "address-types"
+   ],
+   "uses": [
+    "bit-order"
+   ]
+  },
+  "who-keeps-the-frame": {
+   "teaches": [
+    "nic-filter"
+   ],
+   "uses": [
+    "address-types"
+   ],
+   "extraWhy": "The professor's page names the three address types; a no-context reader also needs what each type makes the receiving NICs do (keep or drop), which the ARP request and the multicast questions rely on. It carries the address-type model that was a bare Try-it slide."
+  },
+  "finding-a-mac-address-from-an-ip": {
+   "pages": [
+    10
+   ],
+   "teaches": [
+    "arp"
+   ],
+   "uses": [
+    "link-addressing",
+    "address-types",
+    "nic-filter"
+   ]
+  },
+  "the-clock-is-hidden-inside-the-signal": {
+   "pages": [
+    11
+   ],
+   "teaches": [
+    "manchester",
+    "diff-manchester"
+   ]
+  },
+  "10basex-the-name-tells-you-the-spec": {
+   "pages": [
+    12,
+    13,
+    14
+   ],
+   "teaches": [
+    "standard-impl"
+   ],
+   "uses": [
+    "manchester",
+    "topology"
+   ]
+  },
+  "how-much-of-the-time-is-useful": {
+   "pages": [
+    15
+   ],
+   "teaches": [
+    "propagation-delay",
+    "transmission-delay",
+    "efficiency"
+   ],
+   "uses": [
+    "ch3:propagation-time",
+    "ch3:frame-time"
+   ]
+  },
+  "stretch-the-cable-watch-efficiency-drop": {
+   "pages": [
+    15
+   ],
+   "uses": [
+    "efficiency"
+   ]
+  },
+  "100-mbps-same-mac-new-physical-layer": {
+   "pages": [
+    16,
+    17
+   ],
+   "teaches": [
+    "fast-ethernet",
+    "fast-encoding"
+   ],
+   "uses": [
+    "efficiency",
+    "manchester"
+   ]
+  },
+  "1-gbps-this-time-the-mac-changed": {
+   "pages": [
+    18
+   ],
+   "teaches": [
+    "gigabit"
+   ],
+   "uses": [
+    "fast-ethernet"
+   ]
+  },
+  "why-a-frame-cant-be-too-short": {
+   "pages": [
+    19
+   ],
+   "teaches": [
+    "min-frame-rule"
+   ],
+   "uses": [
+    "ch3:csma-cd",
+    "ch3:min-frame",
+    "padding",
+    "propagation-delay",
+    "transmission-delay"
+   ]
+  },
+  "can-a-hear-the-collision": {
+   "pages": [
+    19
+   ],
+   "uses": [
+    "min-frame-rule"
+   ]
+  },
+  "same-frame-10-faster": {
+   "pages": [
+    19
+   ],
+   "teaches": [
+    "dmax-rate"
+   ],
+   "uses": [
+    "min-frame-rule",
+    "fast-ethernet",
+    "gigabit"
+   ]
+  },
+  "why-a-maximum-taking-turns": {
+   "pages": [
+    19
+   ],
+   "teaches": [
+    "fairness"
+   ],
+   "uses": [
+    "frame-length",
+    "transmission-delay"
+   ]
+  },
+  "a-bridge-splits-the-collisions": {
+   "pages": [
+    20,
+    21
+   ],
+   "teaches": [
+    "collision-domain",
+    "bridge"
+   ],
+   "uses": [
+    "standard-impl"
+   ]
+  },
+  "a-switch-is-a-bridge-with-many-ports": {
+   "pages": [
+    22,
+    23
+   ],
+   "teaches": [
+    "switch",
+    "full-duplex"
+   ],
+   "uses": [
+    "bridge",
+    "ch3:csma-cd"
+   ]
+  },
+  "who-gets-how-much-bandwidth": {
+   "teaches": [
+    "lan-demand"
+   ],
+   "uses": [
+    "bridge",
+    "switch",
+    "full-duplex"
+   ],
+   "extraWhy": "Ties the four bandwidth cases of the bridged and switched pages into one rule (rate divided by stations per collision domain), and teaches the demand side, bits per second from users' needs, which book problem P4-5 asks and no professor page teaches."
+  },
+  "how-lans-are-built-today": {
+   "pages": [
+    24
+   ],
+   "teaches": [
+    "topologies-today"
+   ],
+   "uses": [
+    "topology",
+    "switch",
+    "full-duplex"
+   ]
+  },
+  "check-minimum-frame-100-mbps": {
+   "uses": [
+    "min-frame-rule"
+   ]
+  }
+ },
+ "assessment": [
+  {
+   "item": "QB:Q4-1",
+   "needs": [
+    "ethernet-generations"
+   ],
+   "taughtOn": [
+    "what-a-lan-is",
+    "faster-every-time-same-frame"
+   ]
+  },
+  {
+   "item": "QB:Q4-2",
+   "needs": [
+    "standard-impl"
+   ],
+   "taughtOn": [
+    "10basex-the-name-tells-you-the-spec"
+   ]
+  },
+  {
+   "item": "QB:Q4-3",
+   "needs": [
+    "fast-ethernet"
+   ],
+   "taughtOn": [
+    "100-mbps-same-mac-new-physical-layer"
+   ]
+  },
+  {
+   "item": "QB:Q4-4",
+   "needs": [
+    "gigabit"
+   ],
+   "taughtOn": [
+    "1-gbps-this-time-the-mac-changed"
+   ]
+  },
+  {
+   "item": "QB:Q4-6",
+   "needs": [
+    "preamble-sfd"
+   ],
+   "taughtOn": [
+    "the-seven-fields"
+   ]
+  },
+  {
+   "item": "QB:Q4-7",
+   "needs": [
+    "address-types"
+   ],
+   "taughtOn": [
+    "unicast-multicast-broadcast"
+   ]
+  },
+  {
+   "item": "QB:P4-1",
+   "needs": [
+    "mac-address"
+   ],
+   "taughtOn": [
+    "how-an-address-goes-on-the-wire"
+   ]
+  },
+  {
+   "item": "QB:P4-2",
+   "needs": [
+    "mac-address",
+    "bit-order"
+   ],
+   "taughtOn": [
+    "how-an-address-goes-on-the-wire"
+   ]
+  },
+  {
+   "item": "QB:P4-3",
+   "needs": [
+    "address-types"
+   ],
+   "taughtOn": [
+    "unicast-multicast-broadcast"
+   ]
+  },
+  {
+   "item": "QB:P4-4",
+   "needs": [
+    "propagation-delay"
+   ],
+   "taughtOn": [
+    "how-much-of-the-time-is-useful"
+   ]
+  },
+  {
+   "item": "QB:P4-5",
+   "needs": [
+    "lan-demand"
+   ],
+   "taughtOn": [
+    "who-gets-how-much-bandwidth"
+   ]
+  },
+  {
+   "item": "QB:P4-6",
+   "needs": [
+    "crc32-drop",
+    "transmission-delay"
+   ],
+   "taughtOn": [
+    "what-standard-ethernet-promises",
+    "how-much-of-the-time-is-useful"
+   ]
+  },
+  {
+   "item": "EX:ch4-padding",
+   "needs": [
+    "padding",
+    "frame-length"
+   ],
+   "taughtOn": [
+    "change-the-data-size-watch-the-padding",
+    "the-seven-fields"
+   ]
+  },
+  {
+   "item": "EX:ch4-frame-bits",
+   "needs": [
+    "frame-length",
+    "preamble-sfd"
+   ],
+   "taughtOn": [
+    "the-seven-fields"
+   ]
+  },
+  {
+   "item": "EX:ch4-wire-bits",
+   "needs": [
+    "mac-address",
+    "bit-order"
+   ],
+   "taughtOn": [
+    "how-an-address-goes-on-the-wire"
+   ]
+  },
+  {
+   "item": "EX:ch4-wire-to-hex",
+   "needs": [
+    "mac-address",
+    "bit-order",
+    "address-types"
+   ],
+   "taughtOn": [
+    "how-an-address-goes-on-the-wire",
+    "unicast-multicast-broadcast"
+   ]
+  },
+  {
+   "item": "EX:ch4-address-type",
+   "needs": [
+    "address-types",
+    "nic-filter"
+   ],
+   "taughtOn": [
+    "unicast-multicast-broadcast",
+    "who-keeps-the-frame"
+   ]
+  },
+  {
+   "item": "EX:ch4-hop-addresses",
+   "needs": [
+    "link-addressing"
+   ],
+   "taughtOn": [
+    "same-packet-new-frame-on-every-link"
+   ]
+  },
+  {
+   "item": "EX:ch4-arp",
+   "needs": [
+    "arp"
+   ],
+   "taughtOn": [
+    "finding-a-mac-address-from-an-ip"
+   ]
+  },
+  {
+   "item": "EX:ch4-manchester",
+   "needs": [
+    "manchester",
+    "diff-manchester"
+   ],
+   "taughtOn": [
+    "the-clock-is-hidden-inside-the-signal"
+   ]
+  },
+  {
+   "item": "EX:ch4-standard-impl",
+   "needs": [
+    "standard-impl"
+   ],
+   "taughtOn": [
+    "10basex-the-name-tells-you-the-spec"
+   ]
+  },
+  {
+   "item": "EX:ch4-efficiency",
+   "needs": [
+    "efficiency",
+    "propagation-delay",
+    "transmission-delay"
+   ],
+   "taughtOn": [
+    "how-much-of-the-time-is-useful",
+    "stretch-the-cable-watch-efficiency-drop"
+   ]
+  },
+  {
+   "item": "EX:ch4-fast-gigabit",
+   "needs": [
+    "fast-ethernet",
+    "fast-encoding",
+    "gigabit"
+   ],
+   "taughtOn": [
+    "100-mbps-same-mac-new-physical-layer",
+    "1-gbps-this-time-the-mac-changed"
+   ]
+  },
+  {
+   "item": "EX:ch4-fmin",
+   "needs": [
+    "min-frame-rule"
+   ],
+   "taughtOn": [
+    "why-a-frame-cant-be-too-short",
+    "can-a-hear-the-collision"
+   ]
+  },
+  {
+   "item": "EX:ch4-dmax-rate",
+   "needs": [
+    "dmax-rate"
+   ],
+   "taughtOn": [
+    "same-frame-10-faster"
+   ]
+  },
+  {
+   "item": "EX:ch4-fairness",
+   "needs": [
+    "fairness",
+    "transmission-delay"
+   ],
+   "taughtOn": [
+    "why-a-maximum-taking-turns"
+   ]
+  },
+  {
+   "item": "EX:ch4-domains",
+   "needs": [
+    "bridge",
+    "switch",
+    "full-duplex"
+   ],
+   "taughtOn": [
+    "a-bridge-splits-the-collisions",
+    "a-switch-is-a-bridge-with-many-ports",
+    "who-gets-how-much-bandwidth"
+   ]
+  }
+ ],
+ "retired": {
+  "note": "Slide ids of Chapter 4 retired by the v2 rewrite (kept in ids.lock.json as retired, with aliases to the slide that now carries their content).",
+  "cut": {
+   "flip-a-bit-watch-the-wire": "bare Try-it slide; its static wire figure now sits on how-an-address-goes-on-the-wire",
+   "type-bits-see-the-signal": "bare Try-it slide; the Manchester model now sits on the-clock-is-hidden-inside-the-signal",
+   "how-far-each-cable-reaches": "bare Try-it slide; a distance lookup that duplicates the Max. segment column of the 10Base table (lookups go to Practice)",
+   "all-three-tables-in-one-place": "duplicate of the three implementation tables, now on their own slides; the cross-generation reading closes 1-gbps-this-time-the-mac-changed",
+   "bits-on-the-wire-both-ways": "random drill; drills belong in Practice (design/teaching/pending/ch4-practice.md)",
+   "read-the-waveform": "random drill; Practice",
+   "efficiency-with-new-numbers": "random drill; Practice",
+   "fast-and-gigabit-facts": "random drill; Practice",
+   "frame-length-with-real-numbers": "random drill; Practice"
+  }
+ }
+}

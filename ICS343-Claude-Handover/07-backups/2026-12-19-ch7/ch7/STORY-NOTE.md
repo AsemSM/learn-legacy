@@ -1,0 +1,5 @@
+Guiding question: per-unit CFG coverage can be perfect while the connections fail; how do we turn the connections between units into a graph, and which tests does it demand?
+Sections: Start; Call graphs; Data between units; Last-defs and first-uses; Quadratic; trash and takeOut; Objects; Finish.
+Chain: CFGs per unit miss calls and shared data; call graph with NC/EC (F twice); f1 to f6 drawn, traced, NC/EC/PPC; what it loses (values); Stack; three couplings; caller/callee/call site/actual/formal; last-def and first-use (s08 both examples); coupling criteria; Quadratic 13 pairs; trash/takeOut in full with the infeasible pair; inheritance and polymorphism briefly.
+Tools: call graph + criterion select, drawing stepper, coverage matrix, prime stepper, Stack sequence model, clickable Example 2, Quadratic listing, trash CFG pair, coupling trace panel (centrepiece), x strip.
+Practice: concept MCQs with tagged misses; problem sets 7.4 Q1, Q3, Q4 (Q2 Stutter has no code in the sources); generated ex-7-4-3-more and ex-7-4-4-more.

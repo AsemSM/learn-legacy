@@ -1,0 +1,6 @@
+{
+ "id": "net-switch",
+ "title": "Ethernet frames, learning switches, VLANs, domains and spanning tree",
+ "files": ["engine.js", "figures.js", "main.js"],
+ "registers": {"kinds": []}
+}

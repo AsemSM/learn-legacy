@@ -1,0 +1,284 @@
+{
+ "chapter": "ch11",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 316 · Chapter 11|State: let the object change its behaviour with its state|",
+   "s": 0,
+   "t": "SWE 316 · Chapter 11",
+   "h": "State: let the object change its behaviour with its state",
+   "q": ""
+  },
+  {
+   "id": "journey",
+   "fp": "0|The whole pattern as one story|A gumball machine with four moods|",
+   "s": 0,
+   "t": "The whole pattern as one story",
+   "h": "A gumball machine with four moods",
+   "q": ""
+  },
+  {
+   "id": "if-chain",
+   "fp": "1|The problem|First attempt: an int and an if-chain|",
+   "s": 1,
+   "t": "The problem",
+   "h": "First attempt: an int and an if-chain",
+   "q": ""
+  },
+  {
+   "id": "what-went-wrong",
+   "fp": "1|The problem|Why the if/else design breaks|",
+   "s": 1,
+   "t": "The problem",
+   "h": "Why the if/else design breaks",
+   "q": ""
+  },
+  {
+   "id": "check-problem",
+   "fp": "1|Check · The problem|Which principle breaks?|In the if/else Gumball machine, a new WINNER state forces a new branch in insertQuarter(), ejectQuarter(), turnCrank() and dispense(). Which design principle does this violate? Choose the correct answer.",
+   "s": 1,
+   "t": "Check · The problem",
+   "h": "Which principle breaks?",
+   "q": "In the if/else Gumball machine, a new WINNER state forces a new branch in insertQuarter(), ejectQuarter(), turnCrank() and dispense(). Which design principle does this violate? Choose the correct answer."
+  },
+  {
+   "id": "class-diagram",
+   "fp": "2|One class per state|The machine delegates to a State|",
+   "s": 2,
+   "t": "One class per state",
+   "h": "The machine delegates to a State",
+   "q": ""
+  },
+  {
+   "id": "no-quarter",
+   "fp": "2|One class per state|NoQuarterState: one valid action|",
+   "s": 2,
+   "t": "One class per state",
+   "h": "NoQuarterState: one valid action",
+   "q": ""
+  },
+  {
+   "id": "has-quarter",
+   "fp": "2|One class per state|HasQuarterState: the exam class|",
+   "s": 2,
+   "t": "One class per state",
+   "h": "HasQuarterState: the exam class",
+   "q": ""
+  },
+  {
+   "id": "check-hasquarter",
+   "fp": "2|Check · HasQuarterState|Complete ejectQuarter()|<pre class=\"code\">public void ejectQuarter() {\n    System.out.println(\"Quarter returned\");\n    ____\n}</pre>Write the line that fills the blank in HasQuarterState. Choose the correct answer.",
+   "s": 2,
+   "t": "Check · HasQuarterState",
+   "h": "Complete ejectQuarter()",
+   "q": "<pre class=\"code\">public void ejectQuarter() {\n    System.out.println(\"Quarter returned\");\n    ____\n}</pre>Write the line that fills the blank in HasQuarterState. Choose the correct answer."
+  },
+  {
+   "id": "sold-states",
+   "fp": "2|One class per state|SoldState dispenses, SoldOutState refuses|",
+   "s": 2,
+   "t": "One class per state",
+   "h": "SoldState dispenses, SoldOutState refuses",
+   "q": ""
+  },
+  {
+   "id": "context-code",
+   "fp": "2|One class per state|The machine only delegates|",
+   "s": 2,
+   "t": "One class per state",
+   "h": "The machine only delegates",
+   "q": ""
+  },
+  {
+   "id": "run-machine",
+   "fp": "3|A full run|Drive the machine yourself|",
+   "s": 3,
+   "t": "A full run",
+   "h": "Drive the machine yourself",
+   "q": ""
+  },
+  {
+   "id": "trace",
+   "fp": "3|A full run|Trace a purchase, message by message|",
+   "s": 3,
+   "t": "A full run",
+   "h": "Trace a purchase, message by message",
+   "q": ""
+  },
+  {
+   "id": "check-trace",
+   "fp": "3|Check · Trace|Who handles the call?|The machine is in HasQuarterState. The client calls <code>machine.turnCrank()</code>. Which object prints \"You turned...\" and changes the state?",
+   "s": 3,
+   "t": "Check · Trace",
+   "h": "Who handles the call?",
+   "q": "The machine is in HasQuarterState. The client calls <code>machine.turnCrank()</code>. Which object prints \"You turned...\" and changes the state?"
+  },
+  {
+   "id": "winner",
+   "fp": "4|Easy vs hard changes|Adding a new state: WinnerState|",
+   "s": 4,
+   "t": "Easy vs hard changes",
+   "h": "Adding a new state: WinnerState",
+   "q": ""
+  },
+  {
+   "id": "easy-hard",
+   "fp": "4|Easy vs hard changes|New state easy, new action hard|",
+   "s": 4,
+   "t": "Easy vs hard changes",
+   "h": "New state easy, new action hard",
+   "q": ""
+  },
+  {
+   "id": "check-maint",
+   "fp": "4|Check · Maintenance|Which change is hard?|The following maintenance scenario <b>cannot</b> be achieved easily in the State design pattern:",
+   "s": 4,
+   "t": "Check · Maintenance",
+   "h": "Which change is hard?",
+   "q": "The following maintenance scenario <b>cannot</b> be achieved easily in the State design pattern:"
+  },
+  {
+   "id": "intent",
+   "fp": "5|The pattern|The intent, word for word|",
+   "s": 5,
+   "t": "The pattern",
+   "h": "The intent, word for word",
+   "q": ""
+  },
+  {
+   "id": "roles",
+   "fp": "5|The pattern|Who does what|",
+   "s": 5,
+   "t": "The pattern",
+   "h": "Who does what",
+   "q": ""
+  },
+  {
+   "id": "sample-code",
+   "fp": "5|The pattern|The GoF version: pass the context|",
+   "s": 5,
+   "t": "The pattern",
+   "h": "The GoF version: pass the context",
+   "q": ""
+  },
+  {
+   "id": "structure-check",
+   "fp": "5|Check · Roles|Why does a state hold the machine?|[State Pattern] The concrete state has a reference to the context to:",
+   "s": 5,
+   "t": "Check · Roles",
+   "h": "Why does a state hold the machine?",
+   "q": "[State Pattern] The concrete state has a reference to the context to:"
+  },
+  {
+   "id": "apply-consequences",
+   "fp": "5|The pattern|When to use it, and its price|",
+   "s": 5,
+   "t": "The pattern",
+   "h": "When to use it, and its price",
+   "q": ""
+  },
+  {
+   "id": "vs-strategy",
+   "fp": "6|State vs Strategy|Same diagram, different intent|",
+   "s": 6,
+   "t": "State vs Strategy",
+   "h": "Same diagram, different intent",
+   "q": ""
+  },
+  {
+   "id": "check-vs",
+   "fp": "6|Check · State or Strategy|Spot the difference|Which statement is true?",
+   "s": 6,
+   "t": "Check · State or Strategy",
+   "h": "Spot the difference",
+   "q": "Which statement is true?"
+  },
+  {
+   "id": "story-recap",
+   "fp": "6|Where it is used|Explain State, then check the chain|",
+   "s": 6,
+   "t": "Where it is used",
+   "h": "Explain State, then check the chain",
+   "q": ""
+  },
+  {
+   "id": "summary",
+   "fp": "6|State vs Strategy|Summary on one screen|",
+   "s": 6,
+   "t": "State vs Strategy",
+   "h": "Summary on one screen",
+   "q": ""
+  },
+  {
+   "id": "check-mixed-b",
+   "fp": "7|Check · Mixed review|Which classes changed for Winner?|Adding WinnerState required changing which existing classes?",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "Which classes changed for Winner?",
+   "q": "Adding WinnerState required changing which existing classes?"
+  },
+  {
+   "id": "concept-index",
+   "fp": "7|Concept index|Jump to the slide that explains each idea|",
+   "s": 7,
+   "t": "Concept index",
+   "h": "Jump to the slide that explains each idea",
+   "q": ""
+  },
+  {
+   "id": "check-past-p23b",
+   "fp": "7|Check · Mixed review|Why the state holds the context|[State Pattern] The concrete state has a reference to the context to:",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "Why the state holds the context",
+   "q": "[State Pattern] The concrete state has a reference to the context to:"
+  },
+  {
+   "id": "finish",
+   "fp": "7|Finish||",
+   "s": 7,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-14"
+  },
+  {
+   "id": "csharp",
+   "fp": "5|The pattern|The GoF version: pass the context|",
+   "s": 5,
+   "t": "The pattern",
+   "h": "The GoF version: pass the context",
+   "q": "",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-mixed-a",
+   "fp": "7|Check · Mixed review|One swapped word|Which statement about the Gumball State design is true?",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "One swapped word",
+   "q": "Which statement about the Gumball State design is true?",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-past-p21b",
+   "fp": "7|Check · Mixed review|True or false|[State Pattern] In the State pattern, all state transition logic should reside in the GumballMachine class.",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "True or false",
+   "q": "[State Pattern] In the State pattern, all state transition logic should reside in the GumballMachine class.",
+   "retired": "2026-12-15"
+  }
+ ]
+}

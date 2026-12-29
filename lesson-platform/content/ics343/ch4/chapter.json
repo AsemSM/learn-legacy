@@ -1,0 +1,52 @@
+{
+  "id": "ch4",
+  "num": 4,
+  "title": "Local Area Networks",
+  "sections": [
+    {
+      "id": "s0",
+      "title": "Start",
+      "folder": "0-start"
+    },
+    {
+      "id": "s1",
+      "title": "LANs and IEEE 802",
+      "folder": "1-lans-and-ieee-802"
+    },
+    {
+      "id": "s2",
+      "title": "The Ethernet frame",
+      "folder": "2-the-ethernet-frame"
+    },
+    {
+      "id": "s3",
+      "title": "Addresses and ARP",
+      "folder": "3-addresses-and-arp"
+    },
+    {
+      "id": "s4",
+      "title": "Encoding and 10 Mbps cabling",
+      "folder": "4-encoding-and-10-mbps-cabling"
+    },
+    {
+      "id": "s5",
+      "title": "Efficiency, Fast and Gigabit",
+      "folder": "5-efficiency-fast-and-gigabit"
+    },
+    {
+      "id": "s6",
+      "title": "Frame length and CSMA/CD",
+      "folder": "6-frame-length-and-csma-cd"
+    },
+    {
+      "id": "s7",
+      "title": "Bridges and switches",
+      "folder": "7-bridges-and-switches"
+    },
+    {
+      "id": "s8",
+      "title": "Mixed review",
+      "folder": "8-mixed-review"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+ "chapter": "ch8",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 343 · Chapter 8|Routing|",
+   "s": 0,
+   "t": "ICS 343 · Chapter 8",
+   "h": "Routing",
+   "q": ""
+  },
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "1|Finish||",
+   "s": 1,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": []
+}

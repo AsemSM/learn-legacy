@@ -1,0 +1,12 @@
+{
+ "id": "ics343",
+ "code": "ICS 343",
+ "title": "Fundamentals of Computer Networks",
+ "school": "KFUPM",
+ "chapters": ["ch3", "ch4", "ch6"],
+ "dirs": {"ch3": "../../ch3", "ch4": "../../ch4", "ch6": "../../ch6"},
+ "tutor": "tutor.md",
+ "synonyms": "synonyms.json",
+ "systems": [],
+ "search": "An interactive course on computer networks (ICS 343): the data-link layer (framing, error detection, HDLC and PPP, random and controlled access), Ethernet LANs (frame format, MAC addresses, ARP, Manchester encoding, CSMA/CD) and connecting devices and VLANs (hubs, switches, spanning tree, routers), with simulators, quick checks, the textbook's practice questions and a built-in AI tutor."
+}

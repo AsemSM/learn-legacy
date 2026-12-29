@@ -1,0 +1,108 @@
+{
+ "terms": {
+  "gateway": {
+   "name": "gateway",
+   "def": "A device that works in all five layers.",
+   "home": "ch6:three-ways"
+  },
+  "repeater": {
+   "name": "repeater",
+   "def": "A device in the physical layer that receives a weak signal and sends the same bits out fresh.",
+   "home": "ch6:repeater"
+  },
+  "filtering": {
+   "name": "filtering",
+   "def": "Sending a frame only where it is needed, by reading its destination address.",
+   "home": "ch6:hub"
+  },
+  "switching table": {
+   "name": "switching table",
+   "def": "The list in a switch that says which link-layer address is behind which port.",
+   "home": "ch6:switch-table"
+  },
+  "transparent switch": {
+   "name": "transparent switch",
+   "def": "A switch that fills in its own table, so that the stations never know it is there.",
+   "home": "ch6:who-fills"
+  },
+  "flooding frames": {
+   "name": "flooding",
+   "def": "Sending a frame out of every port except the one it came in on.",
+   "home": "ch6:learning"
+  },
+  "forwarding port": {
+   "name": "forwarding port",
+   "def": "A port on the spanning tree: it passes frames on.",
+   "home": "ch6:block-a-port"
+  },
+  "blocking port": {
+   "name": "blocking port",
+   "def": "A port that is not on the spanning tree: it passes no frames on. Its cable stays in place.",
+   "home": "ch6:block-a-port"
+  },
+  "spanning tree": {
+   "name": "spanning tree",
+   "def": "A set of links that joins all switches and LANs and has no loop.",
+   "home": "ch6:tree-steps"
+  },
+  "root switch": {
+   "name": "root switch",
+   "def": "The switch with the smallest ID. The shortest paths of the spanning tree start there.",
+   "home": "ch6:tree-steps"
+  },
+  "broadcast domain": {
+   "name": "broadcast domain",
+   "def": "All stations that receive one another's broadcasts. A router ends it; a switch does not.",
+   "home": "ch6:broadcast-domain"
+  },
+  "VLAN": {
+   "name": "virtual LAN (VLAN)",
+   "def": "A local area network set up by software, not by wiring. Each VLAN is its own broadcast domain.",
+   "home": "ch6:vlan"
+  },
+  "manual configuration": {
+   "name": "manual configuration",
+   "def": "The administrator types in the first setup and every later move.",
+   "home": "ch6:configuration"
+  },
+  "semiautomatic configuration": {
+   "name": "semiautomatic configuration",
+   "def": "The first setup is typed in; later moves happen by themselves.",
+   "home": "ch6:configuration"
+  },
+  "automatic configuration": {
+   "name": "automatic configuration",
+   "def": "A rule written by the administrator does the setup and the moves.",
+   "home": "ch6:configuration"
+  },
+  "trunk": {
+   "name": "trunk",
+   "def": "The cable between two switches that carries frames of several VLANs.",
+   "home": "ch6:two-buildings"
+  },
+  "table maintenance": {
+   "name": "table maintenance",
+   "def": "The switches send each other their lists of VLAN members from time to time.",
+   "home": "ch6:trunk"
+  },
+  "frame tagging": {
+   "name": "frame tagging",
+   "def": "An extra header on the trunk names the VLAN of each frame. IEEE 802.1Q defines it.",
+   "home": "ch6:trunk"
+  },
+  "time-division multiplexing": {
+   "name": "time-division multiplexing",
+   "def": "The trunk is divided into channels that take turns, one per VLAN.",
+   "home": "ch6:trunk"
+  }
+ },
+ "symbols": [],
+ "synonyms": {
+  "bridge": "switch",
+  "stp": "spanning tree",
+  "vlan": "virtual lan",
+  "802.1q": "frame tagging vlan",
+  "802.1d": "transparent switch spanning tree",
+  "port": "interface number"
+ }
+}

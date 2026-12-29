@@ -1,0 +1,7 @@
+1600x900 dark slide 222 R11 b 13px Lc 17.3 "Payload"
+1600x900 dark slide 222 R11 b 13px Lc 25.7 "Received"
+1600x900 dark slide 222 R11 b 13px Lc 25.7 "Recomputed"
+1600x900 dark slide 234 R11 span.wl-corner 11.5px Lc 50.5 "hash.js"
+1600x900 dark slide 240 R11 b.wl-st.wl-st4 12.5px Lc 53.0 "404"
+1600x900 dark slide 240 R11 b.wl-st.wl-st4 12.5px Lc 52.7 "404"
+ERRORS [["1600x900 dark", "slide 222", "R11 b 13px Lc 17.3 \"Payload\""], ["1600x900 dark", "slide 222", "R11 b 13px Lc 25.7 \"Received\""], ["1600x900 dark", "slide 222", "R11 b 13px Lc 25.7 \"Recomputed\""], ["1600x900 dark", "slide 234", "R11 span.wl-corner 11.5px Lc 50.5 \"hash.js\""], ["1600x900 dark", "slide 240", "R11 b.wl-st.wl-st4 12.5px Lc 53.0 \"404\""], ["1600x900 dark", "slide 240", "R11 b.wl-st.wl-st4 12.5px Lc 52.7 \"404\""]]

@@ -1,0 +1,353 @@
+{
+ "c01": {
+  "verdict": "right",
+  "flags": []
+ },
+ "c02": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "The receiver keeps the ESC and drops the byte after it.",
+    "why": "On the slide \"Escape the flag, then escape the escape\" the receiver does the opposite: it removes the ESC and keeps the byte after it as data."
+   }
+  ]
+ },
+ "c03": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "After six 1s",
+    "why": "The slide \"Never let six 1s appear in a row\" says the 0 is stuffed after five 1s in a row, so six 1s never appear in the data."
+   }
+  ]
+ },
+ "c04": {
+  "verdict": "right",
+  "flags": []
+ },
+ "c05": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "dmin = s + 2",
+    "why": "The slide \"d min decides what a code can detect\" gives the detection rule as d min = s + 1, not s + 2."
+   },
+   {
+    "quote": "dmin = 4 detects up to 2 errors",
+    "why": "With d min = s + 1, a code with d min = 4 detects up to 3 errors, as the example on the slide \"d min decides what a code can detect\" states."
+   }
+  ]
+ },
+ "c06": {
+  "verdict": "right",
+  "flags": []
+ },
+ "c07": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "normal binary subtraction with borrows",
+    "why": "The slide \"Make the codeword divide exactly\" says CRC divides using mod-2 arithmetic, where there are no carries or borrows and subtraction is just XOR."
+   }
+  ]
+ },
+ "c08": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "how many errors a code can detect",
+    "why": "On the slide \"d min = 2t + 1\" this formula is for correcting up to t errors; detecting up to s errors uses d min = s + 1."
+   }
+  ]
+ },
+ "c09": {
+  "verdict": "right",
+  "flags": []
+ },
+ "c10": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "m = 5 gives r = 3, so 8 bits in total",
+    "why": "With m = 5 and r = 3, 2^3 = 8 is less than 5 + 3 + 1 = 9, so r must be 4, giving 9 bits in total, as the table on the slide \"How many parity bits?\" shows."
+   }
+  ]
+ },
+ "c11": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "the danger window is Tfr",
+    "why": "The slide \"Pure ALOHA: the danger window is 2 × T fr\" gives the pure ALOHA vulnerable time as 2 × Tfr."
+   },
+   {
+    "quote": "only a station that starts while my frame is going out can hit it",
+    "why": "The same slide says a station that starts in the Tfr before your frame begins also collides with it, so both halves count."
+   }
+  ]
+ },
+ "c12": {
+  "verdict": "right",
+  "flags": []
+ },
+ "c13": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "S = G x e^(-G)",
+    "why": "On the slide \"How much of the channel does useful work\" S = G·e^(−G) is slotted ALOHA; pure ALOHA is S = G·e^(−2G), which is the one that gives 0.184 at G = 1/2."
+   }
+  ]
+ },
+ "c14": {
+  "verdict": "right",
+  "flags": []
+ },
+ "c15": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "Tfr, the time to send the whole frame",
+    "why": "The slide \"CSMA: the danger window is T p\" says the CSMA vulnerable time is Tp, the time for the first bit to cross the medium, not the frame time."
+   }
+  ]
+ },
+ "c16": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "1-persistent waits a random time when the line is busy",
+    "why": "On the slide \"The three rules, step by step\" 1-persistent keeps sensing continuously when busy; only nonpersistent waits a random time."
+   },
+   {
+    "quote": "Nonpersistent keeps sensing",
+    "why": "The same slide says nonpersistent waits a random time when the channel is busy, then senses again."
+   }
+  ]
+ },
+ "c17": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "gives 256 bits",
+    "why": "2 × 25.6 µs × 10 Mbps = 512 bits (64 bytes), as the example on the slide \"T fr ≥ 2 × T p : where Ethernet's 64 bytes come from\" shows."
+   }
+  ]
+ },
+ "c18": {
+  "verdict": "right",
+  "flags": []
+ },
+ "c19": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "+1 means bit 0, -1 means bit 1",
+    "why": "The slide \"Encode by adding, decode with an inner product\" says −1 means bit 0 and +1 means bit 1, so the two are swapped."
+   }
+  ]
+ },
+ "c20": {
+  "verdict": "right",
+  "flags": []
+ },
+ "c21": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "CRC 2 bytes",
+    "why": "The slide \"The seven fields\" lists the CRC as 4 bytes, which is what makes the frame 64 to 1518 bytes."
+   }
+  ]
+ },
+ "c22": {
+  "verdict": "right",
+  "flags": []
+ },
+ "c23": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "sends the bytes of the address in reverse order",
+    "why": "The slide \"How an address goes on the wire\" says the byte order stays the same and is never reversed."
+   },
+   {
+    "quote": "the bits inside each byte stay in normal order",
+    "why": "The same slide says the bits inside each byte are reversed, least significant bit first."
+   }
+  ]
+ },
+ "c24": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "first hex digit",
+    "why": "The slide \"Unicast, multicast, broadcast\" says to look at the second hex digit of the destination address."
+   }
+  ]
+ },
+ "c25": {
+  "verdict": "right",
+  "flags": []
+ },
+ "c26": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "to find the minimum frame size of Ethernet",
+    "why": "On the slide \"How much of the time is useful\" this formula gives the efficiency, how much of the shared bus time carries useful data, not the minimum frame size."
+   }
+  ]
+ },
+ "c27": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "efficiency about 49%",
+    "why": "1 / (1 + 6.4 × 0.24) = 1 / 2.536, which is about 39%, as the slide \"How much of the time is useful\" shows."
+   }
+  ]
+ },
+ "c28": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "10Base-T is fiber and reaches 2000 m",
+    "why": "The table on the slide \"10BaseX: the name tells you the spec\" lists 10Base-T as twisted pair (UTP) with a 100 m maximum; the 2000 m fiber one is 10Base-F."
+   },
+   {
+    "quote": "10Base-F is twisted pair and reaches 100 m",
+    "why": "The same table lists 10Base-F as fiber reaching 2000 m."
+   }
+  ]
+ },
+ "c29": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "Gigabit Ethernet kept the MAC, it was Fast Ethernet that changed it",
+    "why": "The slide \"1 Gbps: this time the MAC changed\" says the opposite: Fast Ethernet kept the MAC and Gigabit Ethernet changed it."
+   }
+  ]
+ },
+ "c30": {
+  "verdict": "right",
+  "flags": []
+ },
+ "c31": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "amplifies the signal",
+    "why": "The slide \"A repeater regenerates, it doesn't amplify\" says a repeater regenerates a clean copy of the original bits rather than amplifying the signal and its noise."
+   },
+   {
+    "quote": "it filters frames by their address",
+    "why": "The same slide says a repeater works only on bits and forwards every frame with no filtering."
+   }
+  ]
+ },
+ "c32": {
+  "verdict": "right",
+  "flags": []
+ },
+ "c33": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "fills its table from the destination address",
+    "why": "The slide \"How a switch teaches itself\" says the switch learns from the source address of each frame."
+   },
+   {
+    "quote": "picks the output port from the source address",
+    "why": "The same slide says the destination address decides which port the frame leaves on."
+   }
+  ]
+ },
+ "c34": {
+  "verdict": "right",
+  "flags": []
+ },
+ "c35": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "largest ID",
+    "why": "The slide \"Keep the cables, remove the loop logically\" says the switch with the smallest ID becomes the root."
+   }
+  ]
+ },
+ "c36": {
+  "verdict": "right",
+  "flags": []
+ },
+ "c37": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "Only the switch changes MAC addresses",
+    "why": "The table on the slide \"Hub vs switch vs router\" says a switch does not change MAC addresses; only the router does."
+   },
+   {
+    "quote": "the router keeps them as they are",
+    "why": "The same slide says the router is the one device that changes the MAC addresses."
+   }
+  ]
+ },
+ "c38": {
+  "verdict": "outside",
+  "flags": []
+ },
+ "c39": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "how many errors a code can correct",
+    "why": "The slide \"d min decides what a code can detect\" uses d min = s + 1 for detecting errors; correcting uses d min = 2t + 1."
+   }
+  ]
+ },
+ "c40": {
+  "verdict": "right",
+  "flags": []
+ },
+ "c41": {
+  "verdict": "right",
+  "flags": []
+ },
+ "c42": {
+  "verdict": "right",
+  "flags": []
+ },
+ "c43": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "46 bytes",
+    "why": "512 bits divided by 8 is 64 bytes, not 46. The slide \"T fr ≥ 2 × T p : where Ethernet's 64 bytes come from\" gives the minimum frame as 512 bits = 64 bytes."
+   }
+  ]
+ },
+ "c44": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "transmission delay / propagation delay",
+    "why": "The ratio is upside down. The slide \"How much of the time is useful\" defines a as propagation delay divided by transmission delay."
+   }
+  ]
+ },
+ "c45": {
+  "verdict": "right",
+  "flags": []
+ },
+ "c46": {
+  "verdict": "fix",
+  "flags": [
+   {
+    "quote": "2 x Tfr, same as pure",
+    "why": "The slotted ALOHA vulnerable time is Tfr, half of the pure ALOHA window of 2 x Tfr. See the slide \"Slotted ALOHA: the window shrinks to T fr\"."
+   }
+  ]
+ }
+}

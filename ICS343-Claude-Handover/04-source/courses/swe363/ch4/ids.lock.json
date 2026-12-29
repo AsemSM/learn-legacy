@@ -1,0 +1,417 @@
+{
+ "chapter": "ch4",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 363 · Chapter 4|JavaScript: predict exactly what it prints|",
+   "s": 0,
+   "t": "SWE 363 · Chapter 4",
+   "h": "JavaScript: predict exactly what it prints",
+   "q": ""
+  },
+  {
+   "id": "opener",
+   "fp": "0|The problem|What does the grade helper print for text?|",
+   "s": 0,
+   "t": "The problem",
+   "h": "What does the grade helper print for text?",
+   "q": ""
+  },
+  {
+   "id": "journey",
+   "fp": "0|The plan|Four parts, four kinds of surprise|",
+   "s": 0,
+   "t": "The plan",
+   "h": "Four parts, four kinds of surprise",
+   "q": ""
+  },
+  {
+   "id": "declaring",
+   "fp": "1|Values and conversions|Declaring values|",
+   "s": 1,
+   "t": "Values and conversions",
+   "h": "Declaring values",
+   "q": ""
+  },
+  {
+   "id": "arithmetic",
+   "fp": "1|Values and conversions|Arithmetic in one look|",
+   "s": 1,
+   "t": "Values and conversions",
+   "h": "Arithmetic in one look",
+   "q": ""
+  },
+  {
+   "id": "plus-joins",
+   "fp": "1|Values and conversions|When does + add, and when does it join?|",
+   "s": 1,
+   "t": "Values and conversions",
+   "h": "When does + add, and when does it join?",
+   "q": ""
+  },
+  {
+   "id": "parse",
+   "fp": "1|Values and conversions|Turning text into numbers|",
+   "s": 1,
+   "t": "Values and conversions",
+   "h": "Turning text into numbers",
+   "q": ""
+  },
+  {
+   "id": "check-parse",
+   "fp": "1|Check · Text to numbers|Adding up two tests|What does this print?<pre class=\"code\">console.log(2 + isNaN(\"oink\") + isNaN(\"5\"));</pre>",
+   "s": 1,
+   "t": "Check · Text to numbers",
+   "h": "Adding up two tests",
+   "q": "What does this print?<pre class=\"code\">console.log(2 + isNaN(\"oink\") + isNaN(\"5\"));</pre>"
+  },
+  {
+   "id": "equality",
+   "fp": "1|Values and conversions|== converts, === does not|",
+   "s": 1,
+   "t": "Values and conversions",
+   "h": "== converts, === does not",
+   "q": ""
+  },
+  {
+   "id": "string-compare",
+   "fp": "1|Values and conversions|Comparing strings|",
+   "s": 1,
+   "t": "Values and conversions",
+   "h": "Comparing strings",
+   "q": ""
+  },
+  {
+   "id": "check-compare",
+   "fp": "1|Check · Comparisons|Which comparison is true?|Exactly one of these is true. Which?",
+   "s": 1,
+   "t": "Check · Comparisons",
+   "h": "Which comparison is true?",
+   "q": "Exactly one of these is true. Which?"
+  },
+  {
+   "id": "truthy",
+   "fp": "1|Values and conversions|True enough: truthy and falsy|",
+   "s": 1,
+   "t": "Values and conversions",
+   "h": "True enough: truthy and falsy",
+   "q": ""
+  },
+  {
+   "id": "recap-a",
+   "fp": "1|Values and conversions|Recap A: the rules that convert|",
+   "s": 1,
+   "t": "Values and conversions",
+   "h": "Recap A: the rules that convert",
+   "q": ""
+  },
+  {
+   "id": "first-branch",
+   "fp": "2|Decisions and functions|The first true branch wins|",
+   "s": 2,
+   "t": "Decisions and functions",
+   "h": "The first true branch wins",
+   "q": ""
+  },
+  {
+   "id": "switch",
+   "fp": "2|Decisions and functions|Ternary and switch: which case runs?|",
+   "s": 2,
+   "t": "Decisions and functions",
+   "h": "Ternary and switch: which case runs?",
+   "q": ""
+  },
+  {
+   "id": "loops",
+   "fp": "2|Decisions and functions|Loops in one slide|",
+   "s": 2,
+   "t": "Decisions and functions",
+   "h": "Loops in one slide",
+   "q": ""
+  },
+  {
+   "id": "calling",
+   "fp": "2|Decisions and functions|Calling a function|",
+   "s": 2,
+   "t": "Decisions and functions",
+   "h": "Calling a function",
+   "q": ""
+  },
+  {
+   "id": "check-calling",
+   "fp": "2|Check · Functions|One argument short|What is printed?<pre class=\"code\">function sayHello(name, greeting) {\n   console.log(greeting + \", \" + name + \"!\");\n}\nsayHello(\"Maria\");</pre>",
+   "s": 2,
+   "t": "Check · Functions",
+   "h": "One argument short",
+   "q": "What is printed?<pre class=\"code\">function sayHello(name, greeting) {\n   console.log(greeting + \", \" + name + \"!\");\n}\nsayHello(\"Maria\");</pre>"
+  },
+  {
+   "id": "function-forms",
+   "fp": "2|Decisions and functions|Three ways to write a function|",
+   "s": 2,
+   "t": "Decisions and functions",
+   "h": "Three ways to write a function",
+   "q": ""
+  },
+  {
+   "id": "recap-b",
+   "fp": "2|Decisions and functions|Recap B: decisions and functions|",
+   "s": 2,
+   "t": "Decisions and functions",
+   "h": "Recap B: decisions and functions",
+   "q": ""
+  },
+  {
+   "id": "array-index",
+   "fp": "3|Shared data|Arrays: index and length|",
+   "s": 3,
+   "t": "Shared data",
+   "h": "Arrays: index and length",
+   "q": ""
+  },
+  {
+   "id": "add-remove",
+   "fp": "3|Shared data|Adding and removing|",
+   "s": 3,
+   "t": "Shared data",
+   "h": "Adding and removing",
+   "q": ""
+  },
+  {
+   "id": "check-splice",
+   "fp": "3|Check · Arrays|Two splices in a row|What does this print?<pre class=\"code\">let nums = [2, 4, 6, 8, 10];\nnums.splice(0, 2);\nnums.splice(1, 0, 7);\nconsole.log(\"\" + nums);</pre>",
+   "s": 3,
+   "t": "Check · Arrays",
+   "h": "Two splices in a row",
+   "q": "What does this print?<pre class=\"code\">let nums = [2, 4, 6, 8, 10];\nnums.splice(0, 2);\nnums.splice(1, 0, 7);\nconsole.log(\"\" + nums);</pre>"
+  },
+  {
+   "id": "looping-arrays",
+   "fp": "3|Shared data|Looping an array|",
+   "s": 3,
+   "t": "Shared data",
+   "h": "Looping an array",
+   "q": ""
+  },
+  {
+   "id": "shared-array",
+   "fp": "3|Shared data|One array, two names|",
+   "s": 3,
+   "t": "Shared data",
+   "h": "One array, two names",
+   "q": ""
+  },
+  {
+   "id": "sorting",
+   "fp": "3|Shared data|Finding and sorting: what does sort() do to numbers?|",
+   "s": 3,
+   "t": "Shared data",
+   "h": "Finding and sorting: what does sort() do to numbers?",
+   "q": ""
+  },
+  {
+   "id": "in-place-or-new",
+   "fp": "3|Shared data|Changes it or returns new|",
+   "s": 3,
+   "t": "Shared data",
+   "h": "Changes it or returns new",
+   "q": ""
+  },
+  {
+   "id": "objects",
+   "fp": "3|Shared data|Objects: a typo adds, undefined crashes|",
+   "s": 3,
+   "t": "Shared data",
+   "h": "Objects: a typo adds, undefined crashes",
+   "q": ""
+  },
+  {
+   "id": "methods-getters",
+   "fp": "3|Shared data|Methods, this, getters and setters|",
+   "s": 3,
+   "t": "Shared data",
+   "h": "Methods, this, getters and setters",
+   "q": ""
+  },
+  {
+   "id": "copy-or-share",
+   "fp": "3|Shared data|Copy or share: which title does the caller keep?|",
+   "s": 3,
+   "t": "Shared data",
+   "h": "Copy or share: which title does the caller keep?",
+   "q": ""
+  },
+  {
+   "id": "object-maps",
+   "fp": "3|Shared data|Objects as maps|",
+   "s": 3,
+   "t": "Shared data",
+   "h": "Objects as maps",
+   "q": ""
+  },
+  {
+   "id": "check-maps",
+   "fp": "3|Check · Object maps|Every email in the contacts|<code>contacts</code> maps names to objects such as <code>{ phone: \"303-555-4321\", email: \"rosa@gmail.com\" }</code>. Which line goes inside the loop to print every email?<pre class=\"code\">for (let name in contacts) {\n   ______\n}</pre>",
+   "s": 3,
+   "t": "Check · Object maps",
+   "h": "Every email in the contacts",
+   "q": "<code>contacts</code> maps names to objects such as <code>{ phone: \"303-555-4321\", email: \"rosa@gmail.com\" }</code>. Which line goes inside the loop to print every email?<pre class=\"code\">for (let name in contacts) {\n   ______\n}</pre>"
+  },
+  {
+   "id": "map-object",
+   "fp": "3|Shared data|The Map object: what do brackets do to it?|",
+   "s": 3,
+   "t": "Shared data",
+   "h": "The Map object: what do brackets do to it?",
+   "q": ""
+  },
+  {
+   "id": "recap-c",
+   "fp": "3|Shared data|Recap C: data that is shared|",
+   "s": 3,
+   "t": "Shared data",
+   "h": "Recap C: data that is shared",
+   "q": ""
+  },
+  {
+   "id": "strings",
+   "fp": "4|Built-ins and errors|Strings never change|",
+   "s": 4,
+   "t": "Built-ins and errors",
+   "h": "Strings never change",
+   "q": ""
+  },
+  {
+   "id": "check-strings",
+   "fp": "4|Check · Strings|Did the name change?|What does this print?<pre class=\"code\">let s = \"I am Spartacus!\";\ns.replace(\"am\", \"was\");\nconsole.log(s.replace(\"a\", \"@\"));</pre>",
+   "s": 4,
+   "t": "Check · Strings",
+   "h": "Did the name change?",
+   "q": "What does this print?<pre class=\"code\">let s = \"I am Spartacus!\";\ns.replace(\"am\", \"was\");\nconsole.log(s.replace(\"a\", \"@\"));</pre>"
+  },
+  {
+   "id": "string-pieces",
+   "fp": "4|Built-ins and errors|Cutting strings and templates|",
+   "s": 4,
+   "t": "Built-ins and errors",
+   "h": "Cutting strings and templates",
+   "q": ""
+  },
+  {
+   "id": "dates",
+   "fp": "4|Built-ins and errors|Dates: when is the homework due?|",
+   "s": 4,
+   "t": "Built-ins and errors",
+   "h": "Dates: when is the homework due?",
+   "q": ""
+  },
+  {
+   "id": "check-dates",
+   "fp": "4|Check · Dates|Day or date?|January 30, 2016 was a Saturday. What does this print?<pre class=\"code\">let d = new Date(2016, 0, 30);\nconsole.log(d.getDay() + \" \" + d.getDate());</pre>",
+   "s": 4,
+   "t": "Check · Dates",
+   "h": "Day or date?",
+   "q": "January 30, 2016 was a Saturday. What does this print?<pre class=\"code\">let d = new Date(2016, 0, 30);\nconsole.log(d.getDay() + \" \" + d.getDate());</pre>"
+  },
+  {
+   "id": "math",
+   "fp": "4|Built-ins and errors|Rounding and random: where the edges go|",
+   "s": 4,
+   "t": "Built-ins and errors",
+   "h": "Rounding and random: where the edges go",
+   "q": ""
+  },
+  {
+   "id": "throwing",
+   "fp": "4|Built-ins and errors|Throwing and catching|",
+   "s": 4,
+   "t": "Built-ins and errors",
+   "h": "Throwing and catching",
+   "q": ""
+  },
+  {
+   "id": "check-errors",
+   "fp": "4|Check · Exceptions|Which error is it?|Using the finished <code>findAverage</code>, what does this print?<pre class=\"code\">try {\n   findAverage();\n}\ncatch (ex) {\n   console.log(ex.name);\n}</pre>",
+   "s": 4,
+   "t": "Check · Exceptions",
+   "h": "Which error is it?",
+   "q": "Using the finished <code>findAverage</code>, what does this print?<pre class=\"code\">try {\n   findAverage();\n}\ncatch (ex) {\n   console.log(ex.name);\n}</pre>"
+  },
+  {
+   "id": "finally",
+   "fp": "4|Built-ins and errors|finally always runs|",
+   "s": 4,
+   "t": "Built-ins and errors",
+   "h": "finally always runs",
+   "q": ""
+  },
+  {
+   "id": "display-values",
+   "fp": "4|Built-ins and errors|What prints when try meets an error?|",
+   "s": 4,
+   "t": "Built-ins and errors",
+   "h": "What prints when try meets an error?",
+   "q": ""
+  },
+  {
+   "id": "recap-d",
+   "fp": "4|Built-ins and errors|Recap D: built-ins and errors|",
+   "s": 4,
+   "t": "Built-ins and errors",
+   "h": "Recap D: built-ins and errors",
+   "q": ""
+  },
+  {
+   "id": "gradebook",
+   "fp": "5|Mixed review|The whole grade helper|",
+   "s": 5,
+   "t": "Mixed review",
+   "h": "The whole grade helper",
+   "q": ""
+  },
+  {
+   "id": "check-gradebook",
+   "fp": "5|Check · Mixed review|Braden's two lines|In the finished helper, Braden's scores are <code>[60, \"cat\", 70]</code>. Which two lines does the loop print for him?",
+   "s": 5,
+   "t": "Check · Mixed review",
+   "h": "Braden's two lines",
+   "q": "In the finished helper, Braden's scores are <code>[60, \"cat\", 70]</code>. Which two lines does the loop print for him?"
+  },
+  {
+   "id": "summary",
+   "fp": "5|Mixed review|Summary on one screen|",
+   "s": 5,
+   "t": "Mixed review",
+   "h": "Summary on one screen",
+   "q": ""
+  },
+  {
+   "id": "concept-index",
+   "fp": "5|Concept index|Jump to the slide that explains each idea|",
+   "s": 5,
+   "t": "Concept index",
+   "h": "Jump to the slide that explains each idea",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "5|Finish||",
+   "s": 5,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-16"
+  }
+ ]
+}

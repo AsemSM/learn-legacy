@@ -1,0 +1,197 @@
+## start | One passenger, two names
+The airline keeps its bookings in one table. Passenger 222 has booked three flights, so her name, Elvira Yin, is written in three rows. One day she marries and asks to change her name. An employee finds a booking, corrects it and moves on to the next caller.
+Press the button and look at the table now. Two rows say one name and one row says another, for the same passenger number. Nothing in the table tells you which is right, and no key was broken, so the database accepted the change without a word.
+The mistake was not really the employee’s. It was possible because one fact was stored in three places. In this chapter we learn to see such a table before anyone uses it, to say exactly which column causes the trouble, and to split the table so that every fact is written once.
+
+[Figure on the right: Booking; a button renames passenger 222 in one of three rows, so the table shows two names for one number.]
+[Remember: A fact stored in several rows can be changed in one and forgotten in the others.]
+
+## repeated-fact | A repeated value is fine, a repeated fact is not
+Look down any column of Booking and you will find repeated values. GC848 appears three times, First appears three times, and that is harmless. Three people are on the same flight, and each row says something new.
+Now look at two columns together. 222 and Elvira Yin appear side by side three times, and each time they say the same thing: passenger 222 is called Elvira Yin. We learned that from the first row, so the other two add nothing. The book calls this redundancy, the repetition of related values.
+The same table repeats a second fact. First and 1, a fare class and its boarding zone, come together three times, because first class always boards from zone 1.
+Redundancy costs you twice. An update must find and change every copy, which makes it slower and harder to write. And if one copy is missed, the table holds two answers and nobody knows which to believe.
+
+[Figure on the right: Booking with the repeated pairs (222, Elvira Yin) and (First, 1), three times each.]
+[Remember: Redundancy is the same pair of related values in several rows, not the same value in several rows.]
+
+## depends | Which column decides which?
+Elvira Yin stands in three rows, and so does GC848. Why did we call the first a repeated fact and the second only a repeated value? Because passenger 222 always comes with the same name but with three different flights. The airline gives each passenger number to one person, so once you know the number, the name is settled. The book says that PassengerName depends on PassengerNumber, and writes it with an arrow that starts at the column that decides:
+PassengerNumber → PassengerName
+The exact meaning is: each value on the left goes with at most one value on the right. To test an arrow, take one value on the left, look at all its rows, and see whether the right side ever differs. This is called functional dependence.
+The direction matters. Fare class decides the boarding zone, because First always goes with 1, Economy with 3 and Business with 3. Turn the arrow round and it fails: zone 3 goes with Economy in one row and Business in another, so knowing the zone does not settle the class.
+“PassengerName depends on PassengerNumber” and “PassengerNumber decides PassengerName” say the same thing. In both, the arrow starts at the column that decides.
+
+[Figure on the right: Tests arrows: PassengerNumber to PassengerName holds, FareClass to BoardingZoneNumber holds, BoardingZoneNumber to FareClass fails because zone 3 has Economy and Business.]
+[Remember: B → A, read “A depends on B”: each B value goes with at most one A value.]
+
+## rows-cannot-prove | Rows can break a rule but never prove it
+In the five rows of Booking, each name also goes with only one number. So does the number depend on the name? The rows allow it today, but tomorrow a second passenger called Mary Hutcher may arrive with number 910. Press the button to add her. The arrow from name to number is broken by one new row.
+A dependence is a statement about every row there will ever be, so it cannot come from looking at a few rows. It comes from a business rule, such as “each passenger number belongs to one person” or “each student receives one letter grade in a course”.
+What rows can do is the opposite: show that an arrow is false. If two rows already have the same value on the left and different values on the right, the arrow is wrong, and no later row can repair it. So rows can prove that a column does not depend on another.
+In an exam this means reading the sentence above the table before the table. The sentence gives the arrows. The rows only help you remove wrong ones.
+
+[Figure on the right: PassengerName to PassengerNumber holds in five rows and is broken by a second Mary Hutcher, number 910.]
+[Remember: One pair of rows can disprove a dependence. Only a rule about the business can establish it.]
+
+## two-on-the-left | When it takes two columns to decide
+The name needed one column to decide it. Is there a fact that needs two? Look at the fare class of a booking. Not the passenger alone, because passenger 222 flies First once, Economy once and Business once. Not the flight alone, because the three people on GC848 sit in different classes. You must know both, so the left side has two columns:
+(PassengerNumber, FlightCode) → FareClass
+These two columns are also the primary key of Booking. (In Chapter 6 a passenger could book the same flight twice, so the key needed a booking number. Here a passenger books a flight only once.) That is no accident. A primary key value appears in one row only, and one row has one fare class, so every column depends on the primary key, always.
+It is worth seeing what that sentence does not say. PassengerName depends on the pair too, but it needs only half of it. The number settles the name and the flight adds nothing. That difference, between needing the whole key and needing a part, returns when we reach second normal form.
+One kind of arrow is true and useless. (FlightCode, FareClass) decides FareClass, obviously, because the answer is already on the left. The book calls this a trivial dependence, and we ignore those from here on.
+
+[Figure on the right: The pair (PassengerNumber, FlightCode) decides FareClass; neither column alone does.]
+[Remember: Every column depends on the primary key. Ask whether it needs the whole key or only a part.]
+
+## why-repeated | The cause of every repeated fact in this chapter
+We can now say exactly why some facts are written many times and others once. Compare two arrows of Booking.
+PassengerNumber decides the name, and passenger 222 has three rows. The name must be filled in each time, and it can only be the same name, so the fact is copied. (PassengerNumber, FlightCode) decides the fare class, but that pair occurs in one row only, so the fare class is written once.
+The arrows are equally true. The difference is on their left side. A value that can appear in many rows drags its fact along into all of them, while a value that appears once cannot. So a fact is repeated when the column that decides it is not unique.
+A table with such an arrow does not have to show a repetition at this moment. If every passenger had one booking so far, all names would appear once. The repetition starts with the first passenger who books again, so look at the arrows, not only at today’s rows.
+
+[Figure on the right: PassengerNumber repeats, so the name is copied; the pair is unique, so the fare class is written once.]
+[Remember: Dependence on a unique column is harmless. Dependence on a column that is not unique causes redundancy.]
+
+## candidate | Unique is not enough, a key must also be minimal
+A fact is copied when the column that decides it is not unique, so before we can judge a table we must know everything in it that is unique. Booking has one such key. Course, with the columns CourseCode, DepartmentCode, CourseName and DepartmentChair, has more. Each course has its own CourseCode. Two departments may both teach Discrete Mathematics, but inside one department a course name is never used twice.
+So CourseCode is unique, and the pair (DepartmentCode, CourseName) is unique too. What about (CourseCode, DepartmentCode)? No two rows share it either, but the department adds nothing, because the code was already enough.
+A candidate key is unique and minimal, which means you cannot remove any of its columns and still have a unique set. CourseCode and (DepartmentCode, CourseName) both pass. (CourseCode, DepartmentCode) is unique but not minimal, so it is not a candidate key.
+Minimal does not mean shortest. The pair has two columns, which makes it a composite key, and CourseCode has one, which makes it a simple key. Still both are minimal, because in the pair neither column can go. The designer picks one candidate key as the primary key. The others stay candidate keys, whatever is picked.
+
+[Figure on the right: Course, six rows; choose columns and see whether they are unique and minimal.]
+[Remember: Candidate key: unique, and it stops being unique if you remove any column. A table can have several.]
+
+## find-keys | The key that hides behind an arrow
+Employee is the table where most people miss a key. It stores a licence number, the state that issued the licence, a name and a postal code. Licence numbers are unique only inside a state, and each postal code lies in one state.
+Two keys are easy to see: EmployeeID and (LicenseNumber, State). To find the rest, collect everything a few columns settle. The arrows are EmployeeID to everything, (LicenseNumber, State) to EmployeeID, and PostalCode to State. Take LicenseNumber and PostalCode. The postal code settles the state. Now we hold the licence number and the state, which settle the employee, and the employee settles everything else. So (LicenseNumber, PostalCode) is unique as well.
+Is it minimal? A licence number alone repeats, since Texas and New York both issued 8242103. A postal code alone repeats, since two employees live in 10028-4316. Neither column can go, so this is a third candidate key.
+The method works for any table. Start with a few columns, follow the arrows and keep adding what they settle. If you end up with every column, the set you started from is unique. Then try to remove each column from it. Choose columns in the figure and watch the collection grow.
+There is a quick way to begin. If no arrow points to a column, no other column can give it to you, so it is part of every key. In Employee every column has an arrow pointing to it, so this does not help, but in many tables it finds half the key at once. Sometimes nothing smaller than all the columns together is unique, and then all of them form the key.
+
+[Figure on the right: Employee; follow the arrows from chosen columns. Three candidate keys: EmployeeID, (LicenseNumber, State), (LicenseNumber, PostalCode).]
+[Remember: Follow the arrows from a set of columns. If they reach every column the set is unique, and if no column can be removed it is a candidate key.]
+
+## non-key | A non-key column is in no key at all
+The rules in the next section protect some columns and leave others alone, and the border between the two decides many exam answers. A non-key column is a column that belongs to no candidate key. It does not mean “every column except the primary key”.
+In Course the candidate keys are CourseCode and (DepartmentCode, CourseName). Three columns belong to some key, so only DepartmentChair is a non-key column. Many people would also list CourseName, because it is not part of the primary key, and then get the next question wrong as well.
+In Employee, with its three keys, only the Name is left over. Notice how the third key changed this: before we found it, PostalCode looked like a non-key column.
+That is why the order of work matters. First all the candidate keys, then the non-key columns, and only then the normal form.
+
+[Figure on the right: Candidate keys marked over Course (DepartmentChair is non-key) and Employee (Name is non-key).]
+[Remember: List every candidate key first. Whatever is in none of them is a non-key column.]
+
+## first | First normal form: the table has a primary key
+A normal form is a rule that a table must pass, and each higher form allows less redundancy than the one before. The lowest asks for very little. A table is in first normal form when it has a primary key.
+Imagine it had none, and two rows were exactly the same by mistake. You could not remove just one of them, because nothing tells them apart. With a primary key this cannot happen, since the key values of two rows always differ. And every non-key column depends on the primary key, because one key value has one row and a cell holds one value. A primary key may not contain NULL, so a table can always be given one if it has no duplicate rows and no NULLs: at worst, all its columns together.
+You will see first normal form described in four ways: it has a primary key, its non-key columns depend on the primary key, it has no duplicate rows, and each cell holds exactly one value. The first three mean the same. The last one is weaker, because it is true of any table in a relational database, even a table with duplicate rows and no key.
+In relational theory a table is a set of rows, and a set never holds the same row twice, so in theory every table is in first normal form. Tables with duplicate rows do exist in practice, for example when outside data is loaded into a temporary table before it is cleaned. And do not let “one value” confuse you: Elvira Yin is one value, although it is made of many letters.
+
+[Figure on the right: Passenger with key PassengerNumber.]
+[Remember: First normal form: a primary key, therefore no duplicate rows. Redundancy is still allowed.]
+
+## second | Second normal form: no column may need only a part of the key
+Back to the passenger with two names. The primary key of Booking is (PassengerNumber, FlightCode), and PassengerName needs only the first half of it. That half is not unique by itself, so the name is repeated.
+A table is in second normal form when no non-key column is decided by only a part of the primary key. Every column depends on the key, but it must need the whole of it. Booking fails because of one column, so we move that column out. A new table, Passenger, holds PassengerNumber and PassengerName, and each passenger now has one row there.
+What stays behind matters as much as what leaves. PassengerNumber is still in Booking, because otherwise we could not find the name again. In the new table it is the primary key, and in Booking it is a foreign key.
+A primary key with a single column has no parts, so a table with such a key is in second normal form automatically. This also means that a poor table can pass just because of the key somebody picked. Automatic is not the same as free of redundancy.
+
+[Figure on the right: Booking loses PassengerName to a new table Passenger; second normal form.]
+[Remember: Second: every non-key column needs the whole primary key. A one-column primary key passes by itself.]
+
+## third | Third normal form: nothing but the key
+The name is gone from Booking, but First and 1 still stand together in three rows. This time no part of the key is to blame. BoardingZoneNumber depends on FareClass, and FareClass is an ordinary column in the middle of the table.
+When the primary key is the only key, third normal form means that no non-key column depends on another non-key column. People remember the first three forms with one sentence: every non-key column depends on the key, the whole key, and nothing but the key. Depending on the key is first normal form, on the whole key is second, and on nothing but the key is third.
+The repair is the same move as before. BoardingZoneNumber leaves with a copy of FareClass, and the new table Fare says once that First is zone 1, Economy 3 and Business 3. FareClass stays in Booking and points there. In this example the two tables also pass the stricter form we meet later, but third is all that this step asked for.
+Zone 3 now appears twice in Fare, and that is not redundancy. The rows say two different things, one about Economy and one about Business.
+
+[Figure on the right: Booking loses BoardingZoneNumber to a new table Fare; third normal form.]
+[Remember: With one key, third means: no non-key column depends on another non-key column. The deciding column stays behind as a foreign key.]
+
+## third-formal | The exact definition, for tables with several keys
+The rule on the last slide works when the primary key is the only key. Course has two, CourseCode and (DepartmentCode, CourseName), and here the rule misses a repeated fact. DepartmentCode decides DepartmentChair, so the same chair is written once for every course of the department. But DepartmentCode belongs to a candidate key. It is not a non-key column, so a rule about non-key columns deciding each other sees nothing wrong.
+The exact definition stops asking what kind of column decides, and asks whether it is unique. A table is in third normal form if, whenever a non-key column A depends on a column B, then B is unique.
+To use it, take one arrow at a time. If the arrow ends at a key column, leave it alone, because third normal form protects only non-key columns. (Moving a key column out would tear a key apart, and we will see the price of that soon.) If it ends at a non-key column, the columns it starts from must be unique. DepartmentCode → DepartmentChair ends at a non-key column and starts from a code that repeats, so Course fails, and the chair has to move out.
+Unique does not mean minimal here. (CourseCode, DepartmentCode) also decides the chair. The department is not needed for that, but the pair never repeats, so nothing is copied and no rule is broken.
+Second and third normal form differ in one more way. Third speaks of unique columns and never of the primary key, so choosing another primary key cannot change the verdict. Second asks about parts of the primary key, so there it can. With (DepartmentCode, CourseName) as primary key, the chair depends on a part of it, and Course fails second already.
+
+[Figure on the right: Course judged arrow by arrow; the primary key can be switched. Third fails either way; second fails only with (DepartmentCode, CourseName).]
+[Remember: Third, exactly: if a non-key column depends on B, then B is unique.]
+
+## bcnf | What third normal form lets through
+In this company an employee has at most one task on each project, and a task name is never used in two projects. The table says who does what. Its primary key is (EmployeeID, ProjectName).
+One of the projects is called Performance reviews, and one of its tasks is called Review Jiho Chen. These two values stand together in three rows, so the fact that this task belongs to that project is repeated. The cause is the usual one: the task settles its project, and one task is given to several employees, so TaskName is not unique.
+Yet the table is in third normal form. That definition looks only at arrows that end in a non-key column, and ProjectName is part of the primary key, so its arrow is never examined.
+Boyce-Codd normal form takes the same definition and removes the word “non-key”: whenever any column A depends on B, B is unique. Now the arrow from TaskName counts, and the table fails. We split it as always. ProjectName leaves with a copy of TaskName, and in the new table TaskName is unique, because each task has one project.
+The remaining table, EmployeeTask, has two columns and both form its key. No arrow is left in it.
+
+[Figure on the right: EmployeeProjectTask splits into EmployeeTask and TaskProject (key TaskName).]
+[Remember: Boyce-Codd: if any column depends on B, then B is unique. Third normal form asks this only for non-key columns.]
+
+## bcnf-employee | One arrow, two verdicts
+Employee has the arrow that separates the two forms most clearly. Each postal code lies in one state, so PostalCode → State, and two pairs of employees share a postal code, so PostalCode is not unique.
+Ask third normal form first. It wants to know whether State is a non-key column. State belongs to the candidate key (LicenseNumber, State), so it is not, and this arrow is excused. The only non-key column is Name, which depends on the three candidate keys and nothing else. Third normal form: yes.
+Now ask Boyce-Codd. It does not care what State is. It sees an arrow whose left side repeats. Boyce-Codd: no. And the redundancy is real: that 94015-1648 lies in California is written twice.
+If State moves out to a table with PostalCode as its key, no such arrow is left in Employee, and it reaches Boyce-Codd. The state can still be found through the postal code. The price is that LicenseNumber and State now live in different tables, so one UNIQUE constraint can no longer watch over the pair.
+A shortcut comes with this. The two verdicts can differ only when some non-unique column decides a column that is inside a candidate key. If you see no such arrow, a table in third normal form is in Boyce-Codd too. In particular, when the only candidate key is a single column, there is nothing inside it to point at, so third and Boyce-Codd always agree.
+
+[Figure on the right: Employee: PostalCode to State passes third and fails Boyce-Codd; without State it passes both.]
+[Remember: Third excuses an arrow that ends inside a candidate key. Boyce-Codd excuses nothing.]
+
+## ladder | Turn the arrows on and off
+The normal forms are a sequence. A table that passes one has passed all the earlier ones, so “it is in third normal form” also says that it is in second and first. Exam questions therefore ask for the highest form. The table in the figure has the primary key (A, B), and C and D are ordinary columns. Before you touch anything only the key decides something, so it is in Boyce-Codd.
+Switch on C → D. An ordinary column now decides another ordinary column, which third normal form forbids, so the table is only in second. Try B → D instead. Now a part of the key decides an ordinary column, which second normal form forbids, so the table is only in first. With both arrows on, the worse one counts, and the table stays in first.
+Leave both on and add D → B. You would expect a third arrow to make things worse, but the table climbs to third normal form. The reason is that an arrow can create a new key. A and D together now give B, and A and B give everything, so (A, D) is a candidate key too, and D is a key column. (So is C, because A and C give D.) Second and third normal form protect only non-key columns, so they no longer look at the two arrows that end at D.
+Boyce-Codd protects every column, and D is not unique, so the table fails there. If you had judged the arrows before looking for all the candidate keys, you would have answered “first” when the answer is “third”.
+Above Boyce-Codd stand fourth normal form, which removes multivalued dependencies, and fifth, which removes join dependencies. Both kinds involve three or more columns and are rare, so the book treats Boyce-Codd as the goal, the gold standard for tables that change often.
+
+[Figure on the right: Table A, B, C, D with key (A, B): B to D fails second, C to D fails third, D to B fails Boyce-Codd.]
+[Remember: With key (A, B): B → D stops at first, C → D stops at second, D → B stops at third.]
+
+## normalize | From a wide table to clean ones
+Until now the slide pointed at the bad column for you. In the exam you must find it yourself, so here is a new table, Registration. Splitting tables until they reach a higher normal form is called normalization, and it is the last step of logical design. A student registers for a course in a term, and each registration has its own code.
+First find what is unique, reduced to the columns that are needed. RegistrationCode is, and so is (StudentID, CourseNumber, Term), since nobody registers twice for the same course in the same term.
+Then look for columns that depend on something that is not one of these unique sets. CourseName and Credit depend on CourseNumber, which is only a part of the unique set, and many students take Math 240. That is the repeated fact.
+Which form does this break? The primary key here is RegistrationCode, a single column, so second is passed and it is third that fails. If the three columns were the primary key, second would fail already. Either way the repair is the same. CourseName and Credit leave together, because the same column decides both, and one new table is enough. CourseNumber goes with them as the primary key of Course, and also stays in Registration as a foreign key.
+Nothing is lost. For any registration we can still read the course name, by following CourseNumber into Course. It just takes a join.
+
+[Figure on the right: Registration loses CourseName and Credit to Course.]
+[Remember: Find the unique columns, find what depends on anything else, move it out with a copy of what decides it.]
+
+## two-causes | Two causes, so two new tables
+A garage writes one row for each repair. A car is repaired at most once a day, so RepairID is unique and so is (PlateNumber, RepairDate). Each plate belongs to one car model, and each mechanic has one name.
+Two columns repeat and still decide something. PlateNumber is a part of the unique pair, and it decides CarModel. MechanicID is in no key at all, and it decides MechanicName.
+With RepairID as the primary key, both break third normal form. Each cause gets its own table. CarModel moves to Car with PlateNumber, and MechanicName moves to Mechanic with MechanicID. Three tables result, the original and two new ones, and the original keeps RepairID, PlateNumber, RepairDate and MechanicID.
+It is tempting to put car and mechanic facts in one new table. That would build the next problem: a car can be served by many mechanics, so its model would be repeated again. One new table for each repeating column that decides something, not one for all.
+
+[Figure on the right: Repair splits into Repair, Car and Mechanic.]
+[Remember: Count the different non-unique columns that decide something. Each one becomes the key of a new table.]
+
+## lossy | A split that invents rows
+In every split so far, a column moved out together with the column that decides it. Is that necessary, or could we split over any column we like? A hospital keeps the floor and the phone number of each doctor. Doctors D1 and D2 both work on floor 2, and each has a phone of their own.
+Suppose somebody splits this into (DoctorID, FloorNumber) and (FloorNumber, PhoneNumber). Every value is still stored somewhere, so it looks safe. Now ask for the phone of D1. The first table says floor 2, and the second table has two phones for floor 2. The join cannot know which one is right, so it returns both.
+Two rows went in and four come out, and two of them were never true. The information that was lost is which phone belongs to which doctor, although no value was deleted.
+The splits on the earlier slides were safe because the shared column was unique in one of the two new tables. CourseNumber is the primary key of Course, so each registration finds exactly one course. FloorNumber is unique in neither table. That is why we always move a column out together with the column that decides it.
+
+[Figure on the right: Doctor (DoctorID, FloorNumber, PhoneNumber) with D1 and D2 on floor 2, split over FloorNumber; the join gives 4 rows, 2 false.]
+[Remember: The column that both new tables share must be the key of one of them. Otherwise the join returns rows that were never true.]
+
+## lab | Three repairs on one table
+The lab gives you one table with eight columns: StudentID, CourseDepartment, CourseNumber, Term, Grade, Credit, ProfessorID and ProfessorName. A grade belongs to one student in one course in one term, so the first four columns form the primary key. Each repair below is one tab in the figure.
+Start with Credit. A course has fixed credits, so the department and the number decide Credit, whoever the student is. They are only a part of the key, and that breaks second normal form. Credit moves to a table Course.
+Next is ProfessorName. It is decided by ProfessorID, which stands outside the primary key and repeats, and that breaks third. The name moves to a table Professor.
+The last problem is hidden inside the key. A professor teaches at most one course in a term, so (ProfessorID, Term) decides the department and the number. Both are key columns, so third normal form does not look at this arrow, but the pair repeats once for every student in the class, and that breaks Boyce-Codd. The department and the number move to ProfessorCourse, whose key is (ProfessorID, Term).
+Now StudentCourse has lost two columns of its own primary key, so it needs a new one. It keeps StudentID, Term, ProfessorID and Grade. The professor and the term still tell you the course, so (StudentID, Term, ProfessorID) picks out one grade and becomes the primary key. One table has become four.
+
+[Figure on the right: StudentCourse splits into Course, Professor, ProfessorCourse and StudentCourse with key (StudentID, Term, ProfessorID).]
+[Remember: When key columns move out, the old table needs a new primary key from what is left.]
+
+## denormalize | When repeated facts are worth it
+After all this work, some designers join the tables back together on purpose. This is denormalization, and in the right place there is a good reason for it.
+Redundancy hurts when data changes, because every copy must change. A database used mostly for reports loads its data and then reads it thousands of times. There the danger of a forgotten copy is small, while matching the rows of three tables for every report costs time again and again. So Booking, Passenger and Fare can be stored as the one wide table we started with, and the report reads it without a join.
+The price is a lower normal form, and how low depends on which table you join back. Passenger is joined on PassengerNumber, a part of the key of Booking, so the wide table is only in first. If you joined back only Fare, on FareClass, an ordinary column that repeats, the table would be in second. A database that changes often sometimes has one such table too, but there it needs more care.
+Not every query becomes faster. The rows are wider, so a query that never needed the join, such as counting bookings, now reads more data than before. Only queries that used to join gain.
+
+[Figure on the right: Booking, Passenger and Fare merge into the wide Booking table and back.]
+[Remember: Denormalize tables that are read much and changed rarely. It saves joins and brings the redundancy back.]
+

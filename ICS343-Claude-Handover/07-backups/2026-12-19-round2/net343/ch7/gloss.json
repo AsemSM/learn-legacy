@@ -1,0 +1,265 @@
+{
+ "kinds": {},
+ "terms": {
+  "header": {
+   "name": "header",
+   "def": "A few lines that a layer puts in front of the data, with what it needs to do its job. The network layer's header carries the source and destination addresses.",
+   "home": "ch7:across-networks"
+  },
+  "packet": {
+   "name": "packet",
+   "def": "The network layer's unit of data: a header with the two addresses, followed by the data.",
+   "home": "ch7:across-networks"
+  },
+  "router": {
+   "name": "router",
+   "def": "A machine that joins two or more networks and passes packets from one to the next by their destination address.",
+   "home": "ch7:across-networks"
+  },
+  "packetizing": {
+   "name": "packetizing",
+   "def": "Putting the data in a packet at the source and taking it out, unchanged, at the destination.",
+   "home": "ch7:the-carrier"
+  },
+  "routing": {
+   "name": "routing",
+   "def": "Finding the best route from the source to the destination when there is more than one.",
+   "home": "ch7:the-carrier"
+  },
+  "flow control": {
+   "name": "flow control",
+   "def": "The receiver tells the sender to slow down, so that it is not given data faster than it can read.",
+   "home": "ch7:the-carrier"
+  },
+  "congestion": {
+   "name": "congestion",
+   "def": "Too many packets in one part of a network, more than its routers can handle.",
+   "home": "ch7:the-carrier"
+  },
+  "datagram": {
+   "name": "datagram",
+   "def": "A packet that the network treats on its own, with no link to any other packet.",
+   "home": "ch7:datagrams"
+  },
+  "connectionless": {
+   "name": "connectionless service",
+   "def": "Nothing is arranged before the first packet is sent. Every packet is routed on its own.",
+   "home": "ch7:datagrams"
+  },
+  "virtual circuit": {
+   "name": "virtual circuit",
+   "def": "A path through the network that is agreed before any data is sent and used by every packet of the message.",
+   "home": "ch7:virtual-circuit"
+  },
+  "connection-oriented": {
+   "name": "connection-oriented service",
+   "def": "A path is set up first, then used for the data, then taken down.",
+   "home": "ch7:virtual-circuit"
+  },
+  "label": {
+   "name": "label",
+   "def": "A small number in each packet that names the virtual circuit it belongs to.",
+   "home": "ch7:virtual-circuit"
+  },
+  "transmission delay": {
+   "name": "transmission delay",
+   "def": "The time to put all bits of a packet on the line: packet length ÷ rate.",
+   "home": "ch7:two-delays"
+  },
+  "propagation delay": {
+   "name": "propagation delay",
+   "def": "The time one bit takes to travel the length of the link: distance ÷ signal speed.",
+   "home": "ch7:two-delays"
+  },
+  "processing delay": {
+   "name": "processing delay",
+   "def": "The time a router or the destination spends working on a packet: checking it and deciding where it goes.",
+   "home": "ch7:inside-router"
+  },
+  "queuing delay": {
+   "name": "queuing delay",
+   "def": "The time a packet waits in the input and output queues of a router.",
+   "home": "ch7:inside-router"
+  },
+  "routers": {
+   "name": "n, the number of routers",
+   "def": "In the total delay, the number of routers between source and destination. The path then has n + 1 links.",
+   "home": "ch7:total-delay"
+  },
+  "throughput": {
+   "name": "throughput",
+   "def": "The number of bits that pass a point of the network in one second.",
+   "home": "ch7:throughput"
+  },
+  "bottleneck": {
+   "name": "bottleneck",
+   "def": "The slowest link of a path. It sets the throughput of the whole path.",
+   "home": "ch7:throughput"
+  },
+  "packet loss": {
+   "name": "packet loss",
+   "def": "Packets that never arrive, mostly because a router's buffer was full and they were dropped.",
+   "home": "ch7:packet-loss"
+  },
+  "congestion collapse": {
+   "name": "congestion collapse",
+   "def": "Lost packets are sent again, the copies add traffic, and the added traffic causes more loss.",
+   "home": "ch7:packet-loss"
+  },
+  "IPv4 address": {
+   "name": "IPv4 address",
+   "def": "A 32-bit number that names one connection of a host or a router to the Internet.",
+   "home": "ch7:an-address"
+  },
+  "address space": {
+   "name": "address space",
+   "def": "The set of all addresses a system can form. With b bits it holds 2 to the power b addresses.",
+   "home": "ch7:an-address"
+  },
+  "dotted decimal": {
+   "name": "dotted decimal",
+   "def": "The four bytes of an address, each written as a number from 0 to 255, with dots between.",
+   "home": "ch7:notations"
+  },
+  "prefix": {
+   "name": "prefix",
+   "def": "The first n bits of an address. They name the network, and every address in it shares them.",
+   "home": "ch7:prefix-suffix"
+  },
+  "suffix": {
+   "name": "suffix",
+   "def": "The last 32 − n bits of an address. They name one connection inside the network.",
+   "home": "ch7:prefix-suffix"
+  },
+  "n": {
+   "name": "n, the prefix length",
+   "def": "How many bits of the address are the prefix. It is written after the slash, as in /26.",
+   "home": "ch7:prefix-suffix"
+  },
+  "classful addressing": {
+   "name": "classful addressing",
+   "def": "The first scheme: the first bits of an address fix its class, and the class fixes the prefix length at 8, 16 or 24 bits.",
+   "home": "ch7:classes"
+  },
+  "class": {
+   "name": "class",
+   "def": "One of the five parts, A to E, into which the address space was first divided.",
+   "home": "ch7:classes"
+  },
+  "multicast": {
+   "name": "multicast",
+   "def": "Sending one packet to a group of machines instead of to one machine.",
+   "home": "ch7:classes"
+  },
+  "address depletion": {
+   "name": "address depletion",
+   "def": "The address space being used up because large blocks were given to organizations that needed few addresses.",
+   "home": "ch7:class-waste"
+  },
+  "NAT": {
+   "name": "NAT, network address translation",
+   "def": "Many machines inside an organization share one public address. A help against the shortage of addresses.",
+   "home": "ch7:class-waste"
+  },
+  "slash notation": {
+   "name": "slash notation (CIDR)",
+   "def": "An address followed by a slash and the prefix length, as in 230.8.24.56/26. CIDR stands for classless interdomain routing.",
+   "home": "ch7:slash"
+  },
+  "block": {
+   "name": "block",
+   "def": "All the addresses that share one prefix.",
+   "home": "ch7:slash"
+  },
+  "N": {
+   "name": "N, the size of a block",
+   "def": "The number of addresses in the block: 2 to the power 32 − n.",
+   "home": "ch7:slash"
+  },
+  "mask": {
+   "name": "mask",
+   "def": "A 32-bit number with n ones followed by 32 − n zeros. It marks which bits of an address are the prefix.",
+   "home": "ch7:mask"
+  },
+  "network address": {
+   "name": "network address",
+   "def": "The first address of a block, with a suffix of all zeros. Routers use it to stand for the whole network.",
+   "home": "ch7:network-address"
+  },
+  "interface": {
+   "name": "interface",
+   "def": "The point where a machine is connected to a network. A router has one for each network it joins.",
+   "home": "ch7:network-address"
+  },
+  "forwarding table": {
+   "name": "forwarding table",
+   "def": "A router's list of network addresses, each with the interface that leads to that network.",
+   "home": "ch7:network-address"
+  },
+  "broadcast address": {
+   "name": "broadcast address",
+   "def": "The last address of a block. A packet sent to it is for every machine in that network.",
+   "home": "ch7:usable"
+  },
+  "usable hosts": {
+   "name": "usable hosts",
+   "def": "The addresses of a block that may be given to machines: all except the first and the last, N − 2.",
+   "home": "ch7:usable"
+  },
+  "host": {
+   "name": "host",
+   "def": "A computer that sends or receives data, as opposed to a router that only passes it on.",
+   "home": "ch7:usable"
+  },
+  "ISP": {
+   "name": "ISP, Internet service provider",
+   "def": "A company that connects others to the Internet and gives them addresses from its own block.",
+   "home": "ch7:block-rules"
+  },
+  "aligned": {
+   "name": "aligned block",
+   "def": "A block whose first address is a multiple of its size. Only then do all its addresses share one prefix.",
+   "home": "ch7:block-rules"
+  },
+  "subnet": {
+   "name": "subnet",
+   "def": "A part of an organization's block that is used as a network of its own, with a longer prefix.",
+   "home": "ch7:equal-subnets"
+  },
+  "VLSM": {
+   "name": "VLSM, variable-length subnet masks",
+   "def": "Dividing one block into subnets of different sizes, each with its own prefix length.",
+   "home": "ch7:vlsm"
+  },
+  "address aggregation": {
+   "name": "address aggregation",
+   "def": "Announcing several neighbouring blocks as one larger block with a shorter prefix.",
+   "home": "ch7:aggregation"
+  },
+  "address": {
+   "name": "address",
+   "def": "A number that says where a computer or router is connected, so that packets can be sent to it.",
+   "home": "ch7:across-networks"
+  }
+ },
+ "symbols": [
+  {
+   "sym": "n",
+   "re": "(?<![\\w<>/])n(?![\\w'])",
+   "plain": "prefix length, or the number of routers in the total delay"
+  },
+  {
+   "sym": "N",
+   "re": "(?<![\\w<>/])N(?![\\w'])",
+   "plain": "number of addresses in a block"
+  }
+ ],
+ "synonyms": {
+  "cidr": "slash notation prefix length classless",
+  "subnet mask": "mask prefix length",
+  "network id": "network address first address",
+  "route summarization": "address aggregation supernetting",
+  "supernetting": "address aggregation",
+  "vlsm": "unequal subnets variable length"
+ }
+}

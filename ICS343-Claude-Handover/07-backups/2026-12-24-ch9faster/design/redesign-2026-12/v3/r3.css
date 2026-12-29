@@ -1,0 +1,102 @@
+/* Round 3 mockup layer (design/redesign-2026-12/v3/ELEMENTS.md). Applied on top of the live deck with SWE 363's final look
+   (class course-swe363 + courses/swe363/course.css + ui-palette). Only what ELEMENTS.md marks TAKE V3 or BLEND lives here. */
+
+/* ---------- 1. Dark liquid glass = SWE 363's final Dark glass, rebuilt. Every material, card, rim, shadow, lens and motion value is
+   inherited untouched from systems/ui-palette/aglass.css.js; only the single blue is replaced. Neutral base and controls; the backdrop keeps 363's lit shading and widens it: blue and teal
+   as in 363, plus a warm amber pool, a faint violet and a faint rose, so the glass picks up varied shades, not one flat tint. ---------- */
+html.course-swe363[data-pal="aglass"][data-theme="dark"],html.course-swe363[data-pal="aglass"]:not([data-theme="light"]){
+  --g-amb:radial-gradient(64% 70% at 8% 22%,rgba(30,92,210,0.19) 0%,rgba(30,92,210,0.137) 22%,rgba(30,92,210,0.076) 46%,rgba(30,92,210,0.027) 70%,rgba(30,92,210,0) 100%),radial-gradient(58% 68% at 104% 36%,rgba(14,138,150,0.16) 0%,rgba(14,138,150,0.115) 22%,rgba(14,138,150,0.064) 46%,rgba(14,138,150,0.022) 70%,rgba(14,138,150,0) 100%),radial-gradient(72% 52% at 40% 114%,rgba(196,112,44,0.11) 0%,rgba(196,112,44,0.079) 22%,rgba(196,112,44,0.044) 46%,rgba(196,112,44,0.015) 70%,rgba(196,112,44,0) 100%),radial-gradient(46% 40% at 74% 4%,rgba(118,84,210,0.075) 0%,rgba(118,84,210,0.054) 22%,rgba(118,84,210,0.030) 46%,rgba(118,84,210,0.011) 70%,rgba(118,84,210,0) 100%),radial-gradient(40% 40% at -6% 96%,rgba(190,60,110,0.05) 0%,rgba(190,60,110,0.036) 22%,rgba(190,60,110,0.020) 46%,rgba(190,60,110,0.007) 70%,rgba(190,60,110,0) 100%);
+  --accent:#E2E5EA; --accent-soft:rgba(255,255,255,.10); --accent-line:rgba(255,255,255,.34);
+  --fill:#E9E9EC; --fill-hover:#F4F4F6; --fill-ink:#0A0A0B; --accent-ink:#0A0A0B; --focus:#E2E5EA;
+  --hl-cur:rgba(255,255,255,.10); --tint:rgba(255,255,255,.08); --tint-edge:rgba(255,255,255,.30);
+  --rt-bg:rgba(255,255,255,.06); --rt-top:rgba(255,255,255,.10); --rt-edge:rgba(255,255,255,.20);
+  --tb-glass:rgba(28,28,31,.5); --tb-fade:rgba(28,28,31,0);
+  --pr-rim:conic-gradient(rgba(255,255,255,.55) 0deg,rgba(255,255,255,.2) 80deg,rgba(255,255,255,.15) 110deg,rgba(255,255,255,.45) 145deg,rgba(255,255,255,.15) 200deg,rgba(255,255,255,.2) 250deg,rgba(255,255,255,.85) 312deg,rgba(255,255,255,.55) 360deg);
+  --pr-body:radial-gradient(120% 100% at 30% -25%,rgba(255,255,255,.5),rgba(255,255,255,0) 58%),linear-gradient(rgba(228,228,234,.82),rgba(228,228,234,.82));
+  --pr-body-h:radial-gradient(120% 100% at 30% -25%,rgba(255,255,255,.6),rgba(255,255,255,0) 60%),linear-gradient(rgba(240,240,244,.9),rgba(240,240,244,.9));
+  --pr-cues:inset 0 1px 0 rgba(255,255,255,.7),inset 0 0 0 1px rgba(255,255,255,.4),inset 0 -1px 0 rgba(0,0,0,.10);
+  --pr-drop:0 1px 2px rgba(0,0,0,.45),0 8px 18px -10px rgba(0,0,0,.7); --pr-drop-float:0 1px 2px rgba(0,0,0,.55),0 10px 24px -10px rgba(0,0,0,.8);
+  --nt:#DCE2EA; --nt-bg:rgba(255,255,255,.06); --use:#E8A55E; --use-tint:rgba(232,165,94,.12);
+}
+/* ---------- 2. Workbench: SWE 363 Workbench colours kept; notation in its own green, tabs underlined ---------- */
+html.course-swe363[data-pal="work"]{--nt:#9CD1A8;--nt-bg:#1D2420;--use:#E8B266;--use-tint:#2A2318}
+
+/* ---------- 3. v3 reading parts (TAKE V3): measure, steps, notation, linked terms, peek, figure ---------- */
+html{--nt:#23405E;--nt-bg:#EEF1F4;--use:#9A4F00;--use-tint:#FBF0E3;
+  --f-nt:"IBM Plex Mono","Cambria Math","Segoe UI Symbol",ui-monospace,Consolas,monospace;--f-ui3:"Source Sans 3",system-ui,"Segoe UI",sans-serif}
+html[data-theme="dark"]{--nt:#BFD0E3;--nt-bg:rgba(255,255,255,.055);--use:#E9A25B;--use-tint:rgba(233,162,91,.12)}
+.r3p{max-width:34em}
+.r3p p{margin:0 0 1em;font-size:18px;line-height:1.7}
+.r3p .r3lede{font-size:19px;line-height:1.6;color:var(--text);margin-bottom:18px}
+.r3p b{font-weight:600;color:var(--ink)}
+.r3p .r3key{background:linear-gradient(transparent 60%,rgba(255,214,77,.40) 60%,rgba(255,214,77,.40) 92%,transparent 92%);color:var(--ink);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+html[data-theme="dark"] .r3p .r3key{background:linear-gradient(transparent 60%,rgba(232,190,80,.30) 60%,rgba(232,190,80,.30) 92%,transparent 92%)}
+.r3nt{font:500 .87em/1 var(--f-nt);color:var(--nt);white-space:nowrap;word-spacing:-.18em}
+.r3mv{font-style:italic;white-space:nowrap;color:var(--ink)}
+.r3nt sub,.r3mv sub{font-size:.72em;line-height:0;font-style:normal}
+.r3disp{margin:4px 0 0;padding:12px 16px;background:var(--nt-bg);border-radius:12px;font:500 16px/1.9 var(--f-nt);color:var(--nt);word-spacing:-.18em;max-width:30em}
+.r3beats{list-style:none;margin:0 0 6px;padding:0;counter-reset:b}
+.r3beat{display:grid;grid-template-columns:28px 1fr;gap:12px;padding:12px 0;counter-increment:b;border-top:1px solid var(--line)}
+.r3beat:first-child{border-top:0}
+.r3beat::before{content:counter(b);font:600 14px/28px var(--f-ui3);text-align:center;width:28px;height:28px;border-radius:50%;color:var(--muted);box-shadow:inset 0 0 0 1.5px var(--line)}
+.r3beat .r3bt{font:600 16px/28px var(--f-ui3);color:var(--muted)}
+.r3beat .r3bs{font:400 15px/1.5 var(--f-ui3);color:var(--muted)}
+.r3beat.r3now::before{background:var(--fill);color:var(--fill-ink,#fff);box-shadow:none}
+.r3beat.r3now .r3bt{color:var(--ink)}
+.r3beat.r3now .r3bb{margin-top:6px}.r3beat.r3now .r3bb p{margin:0 0 .7em}
+.r3beat.r3later .r3bt{font-weight:500}
+.r3beat.r3done::before{content:"\2713";color:var(--muted);background:var(--soft);box-shadow:none}
+.r3stepper{display:flex;align-items:center;gap:12px;font:500 14px/1 var(--f-ui3);color:var(--muted);margin:0 0 4px 40px}
+.r3stepper .r3dots{display:flex;gap:6px}.r3stepper .r3dots i{width:18px;height:3px;border-radius:2px;background:var(--line)}.r3stepper .r3dots i.r3on{background:var(--accent)}
+.r3stepper b{color:var(--accent);font-weight:600}
+.r3lk{text-decoration:underline dotted var(--accent);text-decoration-thickness:1.5px;text-underline-offset:.22em;cursor:help}
+.r3lk.r3on{background:var(--accent-soft);text-decoration-style:solid;border-radius:3px}
+.r3peekwrap{position:relative;display:inline}
+.r3peek{position:absolute;left:-16px;bottom:calc(100% + 10px);width:300px;z-index:5;padding:12px 16px;border-radius:14px;background:var(--card);
+  box-shadow:0 0 0 1px var(--line),0 12px 32px rgba(0,0,0,.18);font:400 15px/1.5 var(--f-ui3);color:var(--text);white-space:normal}
+.r3peek b{display:block;font-weight:600;color:var(--ink);margin-bottom:2px}
+
+@media (max-width:760px){.r3peek{position:fixed;left:12px;right:12px;bottom:84px;width:auto}.r3peekwrap{position:static}.r3p p{font-size:17px}}
+/* figure (TAKE V3): labels on the marks, def ink solid, use ink dashed */
+.r3fig{width:100%}
+.r3fig text{font-family:var(--f-ui3);font-size:15px;fill:var(--text)}
+.r3fig .r3nid{font-weight:600;font-size:16px;fill:var(--ink)}
+.r3fig .r3stmt{font-family:var(--f-nt);font-size:14.5px;fill:var(--nt)}
+.r3fig .r3du{font-size:14px;fill:var(--muted)}.r3fig .r3du.d{fill:var(--accent)}.r3fig .r3du.r3u{fill:var(--use)}
+.r3fig .r3edge{stroke:var(--muted);stroke-width:1.5;fill:none;opacity:.8}
+.r3fig .r3arrow{fill:var(--muted)}
+.r3fig .r3node{fill:var(--bg);stroke:var(--ink);stroke-width:1.5}
+.r3fig .r3node.d{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+.r3fig .r3node.r3u{fill:var(--use-tint);stroke:var(--use);stroke-width:2;stroke-dasharray:5 3}
+.r3fig .r3halo{fill:none;stroke:var(--accent);stroke-width:6;opacity:.25}
+.r3cap{font:400 15px/1.5 var(--f-ui3);color:var(--muted);margin-top:14px;text-align:left}
+/* the live figure panel stays (KEEP 363); only its contents are the v3 diagram */
+/* ---------- 4. BLEND fixes on kept elements ---------- */
+/* section chain (KEEP 363, BLEND): one line that scrolls sideways with an edge fade, instead of two wrapped rows */
+.jr-list{flex-wrap:nowrap!important;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+.jr-list>li{flex:none}
+/* white prominent glass needs a dark label */
+html.course-swe363[data-pal="aglass"] :is(.btn.primary,#next,.u1-cc-go,.qp-mx-go){color:#0A0A0B!important}
+/* Practice chapter strip (KEEP 363, BLEND): chapter numbers in the UI face with lining figures, on the label's line */
+.qp-rail-c,.qp-rail-c *{font-family:var(--f-ui3)!important;font-variant-numeric:lining-nums tabular-nums}
+/* Remember (KEEP 363 highlighter): on a stepped slide it sits under the figure, where the column has room */
+.r3rem{margin-top:22px;max-width:36em}
+/* phone bottom bar (KEEP 363, BLEND): Back and Next share the width, Next under the right thumb */
+@media (max-width:600px){.nav{display:flex!important;gap:10px}.nav #prev,.nav #next{flex:1 1 0;max-width:none}}
+/* ---------- 5. One glass material for every floating surface (Dark liquid glass) ----------
+   Owner: floating cards read as "a transition from gray to black". Cause: the peek used --lg-thick (90% opaque) under a gradient,
+   so the blur behind it could not show. Every floating surface now uses the same material: low fill, real backdrop blur, rim light,
+   inner cues and a floating shadow. Text-heavy surfaces (tutor, dialogs) get a denser fill of the same material (HIG: larger, text-heavy
+   glass is more opaque), never an opaque gradient. tools/r3_shoot.py fails if a floating surface in this look has no backdrop blur. */
+html.course-swe363[data-pal="aglass"]{
+  --float-fill:rgba(30,30,34,.36); --float-fill-dense:rgba(22,22,26,.66);
+  --float-sheen:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02) 55%,rgba(255,255,255,0));
+  --float-blur:blur(12px) saturate(170%) brightness(.92);
+  --float-shadow:inset 0 1px 0 rgba(255,255,255,.26),inset 0 0 0 1px rgba(255,255,255,.09),inset 0 -1px 0 rgba(255,255,255,.05),0 2px 4px rgba(0,0,0,.45),0 24px 56px -16px rgba(0,0,0,.85);
+}
+html.course-swe363[data-pal="aglass"] :is(.r3peek,.toast,.rail-tip,.try-cue){background:var(--float-sheen),var(--float-fill)!important;backdrop-filter:var(--float-blur)!important;-webkit-backdrop-filter:var(--float-blur)!important;box-shadow:var(--float-shadow)!important;border:0!important}
+html.course-swe363[data-pal="aglass"] :is(#tutor,.qp-mk-dlg,.qp-mk-sheet){background:var(--float-sheen),var(--float-fill-dense)!important;backdrop-filter:var(--float-blur)!important;-webkit-backdrop-filter:var(--float-blur)!important;box-shadow:var(--float-shadow)!important}
+html.course-swe363[data-pal="aglass"] .r3peek{border-radius:20px;color:var(--ink)}
+html.course-swe363[data-pal="aglass"] .r3peek::after{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:var(--lg-rim);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@media (prefers-reduced-transparency:reduce){html.course-swe363[data-pal="aglass"] :is(.r3peek,.toast,.rail-tip,.try-cue,#tutor,.qp-mk-dlg,.qp-mk-sheet){background:#202024!important;backdrop-filter:none!important}}

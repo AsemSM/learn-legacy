@@ -1,0 +1,16 @@
+{
+ "id": "ch6",
+ "num": 6,
+ "short": "Devices and VLANs",
+ "title": "Connecting Devices and VLANs",
+ "legacy": true,
+ "legacy_ids": true,
+ "legacyKey": "ics343-ch6-devices-vlans-v1",
+ "files": ["content.js", "widgets.js", "widgets2.js", "widgets3.js", "questions.js", "@tutor.js"],
+ "exports": {"notes": "WIDGET_NOTE", "ops": "SW", "opdoc": "OPDOC", "scope": "SCOPE"},
+ "tutor": {
+  "focus": "Chapter 6: Connecting Devices and VLANs (book chapter 6). The student is learning this chapter from these slides, often for the first time, and wants to understand it.",
+  "numbers": "every switch table, flood/forward decision and spanning tree answer must come from the calc tool (ops ch6.*) when it is available. Never do arithmetic in your head.",
+  "calcTopics": "switch learning tables, spanning tree"
+ }
+}

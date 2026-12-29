@@ -1,0 +1,334 @@
+{
+ "chapter": "ch16",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 316 · Chapter 16|Template Method: write the steps once, let subclasses fill in the gaps|",
+   "s": 0,
+   "t": "SWE 316 · Chapter 16",
+   "h": "Template Method: write the steps once, let subclasses fill in the gaps",
+   "q": ""
+  },
+  {
+   "id": "journey",
+   "fp": "0|The whole pattern as one story|Sara registers for SWE 316|",
+   "s": 0,
+   "t": "The whole pattern as one story",
+   "h": "Sara registers for SWE 316",
+   "q": ""
+  },
+  {
+   "id": "first-attempt",
+   "fp": "1|The problem|First attempt: one class per student type|",
+   "s": 1,
+   "t": "The problem",
+   "h": "First attempt: one class per student type",
+   "q": ""
+  },
+  {
+   "id": "change-request",
+   "fp": "1|The problem|A change request breaks the copies|",
+   "s": 1,
+   "t": "The problem",
+   "h": "A change request breaks the copies",
+   "q": ""
+  },
+  {
+   "id": "what-went-wrong",
+   "fp": "1|The problem|One cause: the steps are copied into every class|",
+   "s": 1,
+   "t": "The problem",
+   "h": "One cause: the steps are copied into every class",
+   "q": ""
+  },
+  {
+   "id": "check-copies",
+   "fp": "1|Check · The problem|Where did the fix go?|The capacity fix (<code>&gt;</code> to <code>&gt;=</code>) was made in UndergradRegistration. Then SummerRegistration was copied from Undergrad and VisitingRegistration from Grad. Which classes still let a 31st student into a 30-seat section?",
+   "s": 1,
+   "t": "Check · The problem",
+   "h": "Where did the fix go?",
+   "q": "The capacity fix (<code>&gt;</code> to <code>&gt;=</code>) was made in UndergradRegistration. Then SummerRegistration was copied from Undergrad and VisitingRegistration from Grad. Which classes still let a 31st student into a 30-seat section?"
+  },
+  {
+   "id": "new-design",
+   "fp": "2|One skeleton|The new design: the steps live in one class|",
+   "s": 2,
+   "t": "One skeleton",
+   "h": "The new design: the steps live in one class",
+   "q": ""
+  },
+  {
+   "id": "abstract-class",
+   "fp": "2|One skeleton|Inside Registration: four kinds of method|",
+   "s": 2,
+   "t": "One skeleton",
+   "h": "Inside Registration: four kinds of method",
+   "q": ""
+  },
+  {
+   "id": "check-final",
+   "fp": "2|Check · final|True or false|[Template Method] The template method is usually declared final so that subclasses cannot change the steps of the algorithm.",
+   "s": 2,
+   "t": "Check · final",
+   "h": "True or false",
+   "q": "[Template Method] The template method is usually declared final so that subclasses cannot change the steps of the algorithm."
+  },
+  {
+   "id": "sara-call",
+   "fp": "2|One skeleton|Follow one call: Sara registers|",
+   "s": 2,
+   "t": "One skeleton",
+   "h": "Follow one call: Sara registers",
+   "q": ""
+  },
+  {
+   "id": "subclasses",
+   "fp": "2|One skeleton|The subclasses: only the two steps that vary|",
+   "s": 2,
+   "t": "One skeleton",
+   "h": "The subclasses: only the two steps that vary",
+   "q": ""
+  },
+  {
+   "id": "payoff",
+   "fp": "2|One skeleton|Payoff: the same change request, now easy|",
+   "s": 2,
+   "t": "One skeleton",
+   "h": "Payoff: the same change request, now easy",
+   "q": ""
+  },
+  {
+   "id": "check-exchange",
+   "fp": "2|Check · Extending|A new student type|Exchange students arrive with a 15-credit limit and the undergraduate prerequisite rule. Which classes change?",
+   "s": 2,
+   "t": "Check · Extending",
+   "h": "A new student type",
+   "q": "Exchange students arrive with a 15-credit limit and the undergraduate prerequisite rule. Which classes change?"
+  },
+  {
+   "id": "intent",
+   "fp": "3|The pattern|The intent, word for word|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "The intent, word for word",
+   "q": ""
+  },
+  {
+   "id": "structure",
+   "fp": "3|The pattern|Structure: two classes, one inheritance arrow|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "Structure: two classes, one inheritance arrow",
+   "q": ""
+  },
+  {
+   "id": "check-export",
+   "fp": "3|Check · Roles|Find the template method|<pre class=\"code\">abstract class DataExporter {\n    public final void export(String file) {\n        openFile(file);\n        if (includeHeader()) {\n            writeHeader();\n        }\n        writeData();\n        closeFile();\n    }\n    private void openFile(String f) { System.out.println(\"Opening \" + f); }\n    private void closeFile()        { System.out.println(\"Closing file\"); }\n    protected abstract void writeHeader();\n    protected abstract void writeData();\n    protected boolean includeHeader() { return true; }\n}</pre>The template method is:",
+   "s": 3,
+   "t": "Check · Roles",
+   "h": "Find the template method",
+   "q": "<pre class=\"code\">abstract class DataExporter {\n    public final void export(String file) {\n        openFile(file);\n        if (includeHeader()) {\n            writeHeader();\n        }\n        writeData();\n        closeFile();\n    }\n    private void openFile(String f) { System.out.println(\"Opening \" + f); }\n    private void closeFile()        { System.out.println(\"Closing file\"); }\n    protected abstract void writeHeader();\n    protected abstract void writeData();\n    protected boolean includeHeader() { return true; }\n}</pre>The template method is:"
+  },
+  {
+   "id": "collaborations",
+   "fp": "3|The pattern|Collaborations: one object, code from two classes|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "Collaborations: one object, code from two classes",
+   "q": ""
+  },
+  {
+   "id": "hollywood",
+   "fp": "3|The pattern|The Hollywood Principle: don't call us, we'll call you|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "The Hollywood Principle: don't call us, we'll call you",
+   "q": ""
+  },
+  {
+   "id": "check-hollywood",
+   "fp": "3|Check · Hollywood|True or false|[Template Method] Subclasses call the template method of the parent class in order to control the order of the algorithm's steps.",
+   "s": 3,
+   "t": "Check · Hollywood",
+   "h": "True or false",
+   "q": "[Template Method] Subclasses call the template method of the parent class in order to control the order of the algorithm's steps."
+  },
+  {
+   "id": "consequences",
+   "fp": "3|The pattern|Benefits and liabilities|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "Benefits and liabilities",
+   "q": ""
+  },
+  {
+   "id": "design-decisions",
+   "fp": "3|The pattern|Four design decisions|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "Four design decisions",
+   "q": ""
+  },
+  {
+   "id": "hooks",
+   "fp": "4|Hooks|Hooks: steps a subclass may override|",
+   "s": 4,
+   "t": "Hooks",
+   "h": "Hooks: steps a subclass may override",
+   "q": ""
+  },
+  {
+   "id": "hook-registration",
+   "fp": "4|Hooks|A hook in registration: advisor approval|",
+   "s": 4,
+   "t": "Hooks",
+   "h": "A hook in registration: advisor approval",
+   "q": ""
+  },
+  {
+   "id": "check-header",
+   "fp": "4|Check · Hooks|No header, please|In DataExporter, <code>includeHeader()</code> returns true and <code>export()</code> calls <code>writeHeader()</code> only if it is true. A subclass that does NOT want a header should:",
+   "s": 4,
+   "t": "Check · Hooks",
+   "h": "No header, please",
+   "q": "In DataExporter, <code>includeHeader()</code> returns true and <code>export()</code> calls <code>writeHeader()</code> only if it is true. A subclass that does NOT want a header should:"
+  },
+  {
+   "id": "sort-template",
+   "fp": "4|Hooks|Classify every method: the SortTemplate example|",
+   "s": 4,
+   "t": "Hooks",
+   "h": "Classify every method: the SortTemplate example",
+   "q": ""
+  },
+  {
+   "id": "check-primitive",
+   "fp": "4|Check · SortTemplate|The primitive method|In SortTemplate (<code>sort</code> final; <code>prepare</code> and <code>complete</code> with empty default bodies; <code>doSort</code> protected final), the primitive method is:",
+   "s": 4,
+   "t": "Check · SortTemplate",
+   "h": "The primitive method",
+   "q": "In SortTemplate (<code>sort</code> final; <code>prepare</code> and <code>complete</code> with empty default bodies; <code>doSort</code> protected final), the primitive method is:"
+  },
+  {
+   "id": "weakness",
+   "fp": "5|Template vs Strategy|Where the pattern runs out|",
+   "s": 5,
+   "t": "Template vs Strategy",
+   "h": "Where the pattern runs out",
+   "q": ""
+  },
+  {
+   "id": "vs-strategy",
+   "fp": "5|Template vs Strategy|Template Method vs Strategy: inheritance vs composition|",
+   "s": 5,
+   "t": "Template vs Strategy",
+   "h": "Template Method vs Strategy: inheritance vs composition",
+   "q": ""
+  },
+  {
+   "id": "check-vs",
+   "fp": "5|Check · Look-alikes|Which pattern fits?|The registrar wants to change a student's credit-limit rule while the program runs, without creating a new registration object. Which design fits?",
+   "s": 5,
+   "t": "Check · Look-alikes",
+   "h": "Which pattern fits?",
+   "q": "The registrar wants to change a student's credit-limit rule while the program runs, without creating a new registration object. Which design fits?"
+  },
+  {
+   "id": "check-chess",
+   "fp": "6|Check · Tracing|What does Chess print?|<pre class=\"code\">class Chess extends Game {\n    void initialize() { System.out.println(\"Setting up board\"); }\n    void startPlay()  { System.out.println(\"Playing chess\"); }\n    void endPlay()    { System.out.println(\"Checkmate!\"); }\n}</pre>Using the Game class above, what is printed by <code>new Chess().play();</code>? Choose the correct answer.",
+   "s": 6,
+   "t": "Check · Tracing",
+   "h": "What does Chess print?",
+   "q": "<pre class=\"code\">class Chess extends Game {\n    void initialize() { System.out.println(\"Setting up board\"); }\n    void startPlay()  { System.out.println(\"Playing chess\"); }\n    void endPlay()    { System.out.println(\"Checkmate!\"); }\n}</pre>Using the Game class above, what is printed by <code>new Chess().play();</code>? Choose the correct answer."
+  },
+  {
+   "id": "story-recap",
+   "fp": "6|Recap|Explain Template Method in your own words|",
+   "s": 6,
+   "t": "Recap",
+   "h": "Explain Template Method in your own words",
+   "q": ""
+  },
+  {
+   "id": "summary",
+   "fp": "6|Summary|Chapter 16 on one page|",
+   "s": 6,
+   "t": "Summary",
+   "h": "Chapter 16 on one page",
+   "q": ""
+  },
+  {
+   "id": "concept-index",
+   "fp": "6|Concept index|Jump to the slide that explains each idea|",
+   "s": 6,
+   "t": "Concept index",
+   "h": "Jump to the slide that explains each idea",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "6|Finish||",
+   "s": 6,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-14"
+  },
+  {
+   "id": "check-comparator",
+   "fp": "5|Check · Look-alikes|True or false|True or False: in <code>Arrays.sort(staff, comparator)</code>, the comparator is a template method.",
+   "s": 5,
+   "t": "Check · Look-alikes",
+   "h": "True or false",
+   "q": "True or False: in <code>Arrays.sort(staff, comparator)</code>, the comparator is a template method.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-hook-def",
+   "fp": "6|Check · Hooks|Find the hook|<pre class=\"code\">abstract class Game {\n    public final void play() {\n        initialize();\n        startPlay();\n        if (showScore()) {\n            printScore();\n        }\n        endPlay();\n    }\n    abstract void initialize();\n    abstract void startPlay();\n    abstract void endPlay();\n    void printScore()   { System.out.println(\"Score: 0\"); }\n    boolean showScore() { return false; }\n}</pre>The hook method is:",
+   "s": 6,
+   "t": "Check · Hooks",
+   "h": "Find the hook",
+   "q": "<pre class=\"code\">abstract class Game {\n    public final void play() {\n        initialize();\n        startPlay();\n        if (showScore()) {\n            printScore();\n        }\n        endPlay();\n    }\n    abstract void initialize();\n    abstract void startPlay();\n    abstract void endPlay();\n    void printScore()   { System.out.println(\"Score: 0\"); }\n    boolean showScore() { return false; }\n}</pre>The hook method is:",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-hollywood-mcq",
+   "fp": "6|Check · Principles|Which pattern applies Hollywood?|The Hollywood Principle (\"Don't call us, we'll call you\") is most directly applied in:",
+   "s": 6,
+   "t": "Check · Principles",
+   "h": "Which pattern applies Hollywood?",
+   "q": "The Hollywood Principle (\"Don't call us, we'll call you\") is most directly applied in:",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-uses",
+   "fp": "6|Check · SortTemplate|Abstract methods or hooks?|SortTemplate has a final <code>sort()</code>, empty-bodied <code>prepare()</code> and <code>complete()</code>, and a final <code>doSort()</code>. The implementation uses:",
+   "s": 6,
+   "t": "Check · SortTemplate",
+   "h": "Abstract methods or hooks?",
+   "q": "SortTemplate has a final <code>sort()</code>, empty-bodied <code>prepare()</code> and <code>complete()</code>, and a final <code>doSort()</code>. The implementation uses:",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "jdk",
+   "fp": "4|Hooks|Template Method in the JDK: AbstractList|",
+   "s": 4,
+   "t": "Hooks",
+   "h": "Template Method in the JDK: AbstractList",
+   "q": "",
+   "retired": "2026-12-15"
+  }
+ ]
+}

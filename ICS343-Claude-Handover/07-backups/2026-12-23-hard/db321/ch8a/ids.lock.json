@@ -1,0 +1,241 @@
+{
+ "chapter": "ch8a",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 321 · Chapter 8A|Why is one row so expensive?|",
+   "s": 0,
+   "t": "ICS 321 · Chapter 8A",
+   "h": "Why is one row so expensive?",
+   "q": ""
+  },
+  {
+   "id": "media",
+   "fp": "1|Media and blocks|Why not keep everything in fast memory?|",
+   "s": 1,
+   "t": "Media and blocks",
+   "h": "Why not keep everything in fast memory?",
+   "q": ""
+  },
+  {
+   "id": "blocks",
+   "fp": "1|Media and blocks|You ask for one row and receive a whole block|",
+   "s": 1,
+   "t": "Media and blocks",
+   "h": "You ask for one row and receive a whole block",
+   "q": ""
+  },
+  {
+   "id": "q-media",
+   "fp": "1|Check · Media and blocks|One small question to the disk|A query needs 300 bytes that lie inside one block. The administrator changes the block size from 4 to 16 kilobytes. What happens to this query?",
+   "s": 1,
+   "t": "Check · Media and blocks",
+   "h": "One small question to the disk",
+   "q": "A query needs 300 bytes that lie inside one block. The administrator changes the block size from 4 to 16 kilobytes. What happens to this query?"
+  },
+  {
+   "id": "row-storage",
+   "fp": "2|Rows or columns|How many rows fit in a block?|",
+   "s": 2,
+   "t": "Rows or columns",
+   "h": "How many rows fit in a block?",
+   "q": ""
+  },
+  {
+   "id": "large-column",
+   "fp": "2|Rows or columns|Move the one large column out|",
+   "s": 2,
+   "t": "Rows or columns",
+   "h": "Move the one large column out",
+   "q": ""
+  },
+  {
+   "id": "column-storage",
+   "fp": "2|Rows or columns|What if a query needs two columns of a million rows?|",
+   "s": 2,
+   "t": "Rows or columns",
+   "h": "What if a query needs two columns of a million rows?",
+   "q": ""
+  },
+  {
+   "id": "q-layout",
+   "fp": "2|Check · Rows or columns|Which storage, for which reason?|A clinic system adds one complete patient row at a time and later opens it by its number. A designer proposes column-oriented storage because it compresses better. What is the best reply?",
+   "s": 2,
+   "t": "Check · Rows or columns",
+   "h": "Which storage, for which reason?",
+   "q": "A clinic system adds one complete patient row at a time and later opens it by its number. A designer proposes column-oriented storage because it compresses better. What is the best reply?"
+  },
+  {
+   "id": "heap",
+   "fp": "3|Heap and sorted tables|A heap puts a new row in the first free space|",
+   "s": 3,
+   "t": "Heap and sorted tables",
+   "h": "A heap puts a new row in the first free space",
+   "q": ""
+  },
+  {
+   "id": "sorted",
+   "fp": "3|Heap and sorted tables|A sorted table keeps neighbours together|",
+   "s": 3,
+   "t": "Heap and sorted tables",
+   "h": "A sorted table keeps neighbours together",
+   "q": ""
+  },
+  {
+   "id": "split",
+   "fp": "3|Heap and sorted tables|When the right block is already full|",
+   "s": 3,
+   "t": "Heap and sorted tables",
+   "h": "When the right block is already full",
+   "q": ""
+  },
+  {
+   "id": "q-heap",
+   "fp": "3|Check · Heap and sorted tables|Two empty spaces|A heap table is full except for free space at its end. Row P is deleted, then row Q. Three rows R1, R2 and R3 are inserted in this order. Where does R2 go?",
+   "s": 3,
+   "t": "Check · Heap and sorted tables",
+   "h": "Two empty spaces",
+   "q": "A heap table is full except for free space at its end. Row P is deleted, then row Q. Three rows R1, R2 and R3 are inserted in this order. Where does R2 go?"
+  },
+  {
+   "id": "hash",
+   "fp": "4|Hash tables and clusters|Compute the place instead of searching for it|",
+   "s": 4,
+   "t": "Hash tables and clusters",
+   "h": "Compute the place instead of searching for it",
+   "q": ""
+  },
+  {
+   "id": "deep",
+   "fp": "4|Hash tables and clusters|A bucket can grow into a long chain|",
+   "s": 4,
+   "t": "Hash tables and clusters",
+   "h": "A bucket can grow into a long chain",
+   "q": ""
+  },
+  {
+   "id": "cluster",
+   "fp": "4|Hash tables and clusters|Two tables in the same blocks|",
+   "s": 4,
+   "t": "Hash tables and clusters",
+   "h": "Two tables in the same blocks",
+   "q": ""
+  },
+  {
+   "id": "choose",
+   "fp": "4|Hash tables and clusters|Which structure would you give this table?|",
+   "s": 4,
+   "t": "Hash tables and clusters",
+   "h": "Which structure would you give this table?",
+   "q": ""
+  },
+  {
+   "id": "q-structure",
+   "fp": "4|Check · Hash tables and clusters|The full bucket|Two tables hold the same rows, one sorted and one a hash table with a fixed function. In each, a row is inserted into a place that is full. What is the difference?",
+   "s": 4,
+   "t": "Check · Hash tables and clusters",
+   "h": "The full bucket",
+   "q": "Two tables hold the same rows, one sorted and one a hash table with a fixed function. In each, a row is inserted into a place that is full. What is the difference?"
+  },
+  {
+   "id": "index",
+   "fp": "5|Single-level indexes|A small sorted list beside the table|",
+   "s": 5,
+   "t": "Single-level indexes",
+   "h": "A small sorted list beside the table",
+   "q": ""
+  },
+  {
+   "id": "dense-sparse",
+   "fp": "5|Single-level indexes|Must every row have an entry?|",
+   "s": 5,
+   "t": "Single-level indexes",
+   "h": "Must every row have an entry?",
+   "q": ""
+  },
+  {
+   "id": "names",
+   "fp": "5|Single-level indexes|Four names that sound almost the same|",
+   "s": 5,
+   "t": "Single-level indexes",
+   "h": "Four names that sound almost the same",
+   "q": ""
+  },
+  {
+   "id": "index-change",
+   "fp": "5|Single-level indexes|Every index must be kept up to date|",
+   "s": 5,
+   "t": "Single-level indexes",
+   "h": "Every index must be kept up to date",
+   "q": ""
+  },
+  {
+   "id": "q-index",
+   "fp": "5|Check · Single-level indexes|An employee table sorted by department|Employee has the primary key EmployeeID, and its rows are sorted by DepartmentCode. Two indexes exist, one on each of these columns. Which description is right?",
+   "s": 5,
+   "t": "Check · Single-level indexes",
+   "h": "An employee table sorted by department",
+   "q": "Employee has the primary key EmployeeID, and its rows are sorted by DepartmentCode. Two indexes exist, one on each of these columns. Which description is right?"
+  },
+  {
+   "id": "scan-or-index",
+   "fp": "6|Scans and binary search|The database does not always use the index|",
+   "s": 6,
+   "t": "Scans and binary search",
+   "h": "The database does not always use the index",
+   "q": ""
+  },
+  {
+   "id": "count-scan",
+   "fp": "6|Scans and binary search|Why is reading the index faster than reading the table?|",
+   "s": 6,
+   "t": "Scans and binary search",
+   "h": "Why is reading the index faster than reading the table?",
+   "q": ""
+  },
+  {
+   "id": "binary",
+   "fp": "6|Scans and binary search|Open the index in the middle|",
+   "s": 6,
+   "t": "Scans and binary search",
+   "h": "Open the index in the middle",
+   "q": ""
+  },
+  {
+   "id": "halve",
+   "fp": "6|Scans and binary search|What fifteen reads still cost|",
+   "s": 6,
+   "t": "Scans and binary search",
+   "h": "What fifteen reads still cost",
+   "q": ""
+  },
+  {
+   "id": "q-scan",
+   "fp": "6|Check · Scans and binary search|The report that ignores the index|Orders has a dense index on CityName. A query with WHERE CityName = 'Riyadh' keeps 85 percent of the rows. How will the database most likely process it, and why?",
+   "s": 6,
+   "t": "Check · Scans and binary search",
+   "h": "The report that ignores the index",
+   "q": "Orders has a dense index on CityName. A query with WHERE CityName = 'Riyadh' keeps 85 percent of the rows. How will the database most likely process it, and why?"
+  },
+  {
+   "id": "finish",
+   "fp": "6|Finish||",
+   "s": 6,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-23"
+  }
+ ]
+}

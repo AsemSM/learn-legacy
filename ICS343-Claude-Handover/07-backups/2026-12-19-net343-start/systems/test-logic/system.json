@@ -1,0 +1,6 @@
+{
+ "id": "test-logic",
+ "title": "Logic coverage engine, figures and code trace kit (software testing)",
+ "files": ["engine.js", "trace.js", "twins.js", "css.js", "figures.js", "panel.js", "main.js"],
+ "registers": {"kinds": []}
+}

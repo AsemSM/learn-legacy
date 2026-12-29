@@ -1,0 +1,13 @@
+1180 slides 294 [('ch1', 13), ('ch4', 54), ('ch5', 54), ('ch6', 43), ('ch7', 49), ('ch8', 53), ('review', 28)]
+1180 click-through 44 s
+390 slides 294 [('ch1', 13), ('ch4', 54), ('ch5', 54), ('ch6', 43), ('ch7', 49), ('ch8', 53), ('review', 28)]
+390 click-through 58 s
+note: ('tutor', 'ch1', 3, [412, 392, 488])
+note: ('tutor', 'ch4', 3, [401, 392, 488])
+note: ('tutor', 'ch5', 3, [396, 392, 488])
+note: ('tutor', 'ch6', 3, [410, 392, 488])
+note: ('tutor', 'ch7', 3, [412, 392, 488])
+note: ('tutor', 'ch8', 3, [425, 392, 488])
+note: ('tutor', 'review', 3, [412, 392, 488])
+note: ('calc dispatcher checks', 0)
+ERRORS []

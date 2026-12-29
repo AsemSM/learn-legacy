@@ -1,0 +1,2 @@
+1600x900 dark slide 96 R11 span.l 13px Lc 49.9 "x ⊕ x = false"
+ERRORS [["1600x900 dark", "slide 96", "R11 span.l 13px Lc 49.9 \"x \u2295 x = false\""]]

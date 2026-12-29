@@ -1,0 +1,26 @@
+{
+ "id": "ch4:P4-3",
+ "num": "P4-3",
+ "section": "s3",
+ "key": true,
+ "keyNote": "Slide 9 figure",
+ "book": "If an Ethernet destination address is 07:01:02:03:04:05, what is the type of the address (unicast, multicast, or broadcast)?",
+ "explanation": "Look at the first byte, `07` = `00000111`. Its **least significant bit is 1**, so it's **multicast**. It isn't all 1s, so it isn't broadcast.",
+ "note": "",
+ "src": "Book (Forouzan 6e), Ch. 4, P4-3; see Ch4 slides (261-Ch04-LANs.pdf), slide 9, its figure",
+ "prompt": "An Ethernet destination address is `07:01:02:03:04:05`. What type is it?",
+ "options": [
+  "Unicast, because the most significant bit of 07 is 0",
+  "Multicast, because the least significant bit of 07 is 1",
+  "Broadcast, because it is a destination address",
+  "You can't tell without the source address"
+ ],
+ "kind": "mcq",
+ "answer": 1,
+ "whyNot": [
+  "The trap: the type is read from the **least** significant bit of the first byte, not the most significant one.",
+  "",
+  "Broadcast is only the all-1s address, FF:FF:FF:FF:FF:FF.",
+  "The type is in the destination address itself. The source is always unicast and doesn't help."
+ ]
+}

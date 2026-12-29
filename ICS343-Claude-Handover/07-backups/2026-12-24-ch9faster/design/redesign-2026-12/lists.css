@@ -1,0 +1,33 @@
+/* Lists for Practice and home: one outlined box with rows (Primer Box pattern), not a grid of floating cards. */
+.small{font-size:var(--t-small)}
+a.as-btn{display:inline-flex;align-items:center;text-decoration:none}
+.resume{display:flex;gap:var(--s6);align-items:center;justify-content:space-between;margin-top:var(--s7);padding:var(--s5) var(--s6);
+  border:1px solid var(--accent-border);background:var(--accent-subtle);border-radius:var(--r-box)}
+.resume-t{font:600 var(--t-h3)/var(--lh-h3) var(--f-ui);color:var(--text)}
+.box-list{border:var(--line);border-radius:var(--r-box);overflow:hidden}
+.row{display:flex;gap:var(--s6);align-items:center;padding:var(--s4) var(--s5);min-height:64px;text-decoration:none;color:inherit}
+.row+.row{border-top:var(--line)}
+.row:hover{background:var(--subtle)}
+.row:focus-visible{outline-offset:-2px;border-radius:0}
+.r-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.r-t{font:600 var(--t-ui)/var(--lh-ui) var(--f-ui);color:var(--text)}
+.r-d{font-size:var(--t-small);line-height:var(--lh-small);color:var(--muted)}
+.r-meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex:none;min-width:84px}
+.r-meta .count{font-size:var(--t-small);color:var(--muted);font-variant-numeric:tabular-nums}
+.meter{width:84px;height:4px;border-radius:2px;background:var(--sunken);overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent)}
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:var(--s7);margin-top:var(--s7);align-items:start}
+.facts{border:var(--line);border-radius:var(--r-box);padding:var(--s5)}
+.facts dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:var(--s3) var(--s5);font-size:var(--t-small)}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0;color:var(--text)}
+.ch-n{font:600 var(--t-small)/1 var(--f-ui);color:var(--muted);width:2.4em;flex:none;font-variant-numeric:tabular-nums}
+.row.now{box-shadow:inset 3px 0 0 var(--accent)}
+.display{font:600 var(--t-display)/var(--lh-display) var(--f-read);color:var(--text);font-variant-numeric:lining-nums;text-wrap:balance}
+@media (max-width:760px){
+  .resume{flex-direction:column;align-items:stretch;padding:var(--s5)}
+  .resume .btn{justify-content:center;height:44px}
+  .row{padding:var(--s4)}
+  .r-meta{min-width:64px}.meter{width:64px}
+  .home-grid{grid-template-columns:minmax(0,1fr)}
+}

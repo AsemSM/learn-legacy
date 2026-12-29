@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICS 343 Ch3 M2 summary: Module 2: Error detection and correction</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;--card:#FFFFFF;--soft:#F2F4F6;--ink:#15181C;--text:#2B2F35;--muted:#5F656D;--line:#DDE1E6;--line2:#EBEDF0;
+  --accent:#2E4A66;--accent-soft:#EBF0F5;--accent-line:#B7C6D5;
+  --amber:#9A7300;--amber-soft:#FAF1CF;--amber-line:#E6D184;--amber-ink:#6B5000;
+  --good:#2A7049;--good-soft:#EEF5F0;--good-line:#B6D5C2;--bad:#B03A2E;--bad-soft:#FBF0EE;--bad-line:#EAC3BC;
+  --mark:#FFE36E;--mark-ink:#15181C;
+  --f-head:"Literata",Georgia,"Times New Roman",serif;--f-read:"Literata",Georgia,"Times New Roman",serif;
+  --f-ui:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--r:12px}
+[data-theme="dark"]{
+  --bg:#141518;--card:#1B1D21;--soft:#212429;--ink:#E6E7E9;--text:#C8CACD;--muted:#8F949B;--line:#2B2F35;--line2:#22252A;
+  --accent:#A0B4C8;--accent-soft:#1F2731;--accent-line:#3A4B5D;
+  --amber:#D9B65A;--amber-soft:#29241A;--amber-line:#4F4426;--amber-ink:#DCC27A;
+  --good:#86C29C;--good-soft:#18211C;--good-line:#2E4838;--bad:#E39184;--bad-soft:#251B1A;--bad-line:#55322C;
+  --mark:#DCC04F;--mark-ink:#141518}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 var(--f-read);-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;font:600 14px/1.3 var(--f-ui);color:var(--muted)}
+.tgl{font:600 14px var(--f-ui);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer}
+.tgl:hover{border-color:var(--accent-line)}
+h1{font:700 34px/1.2 var(--f-head);color:var(--ink);margin:18px 0 8px;letter-spacing:-.01em}
+.lede{font-size:18px;color:var(--text);margin:0 0 18px}
+h2{font:700 24px/1.25 var(--f-head);color:var(--ink);margin:48px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font:600 18.5px/1.3 var(--f-ui);color:var(--ink);margin:26px 0 6px}
+p{margin:0 0 12px}
+b,strong{color:var(--ink)}
+ul,ol{margin:0 0 12px;padding-left:1.3em} li+li{margin-top:.35em} li::marker{color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:.04em .2em;margin:0 -.06em;border-radius:.2em .35em .25em .3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark b,mark strong,mark code{color:var(--mark-ink);background:none}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+code{background:var(--soft);padding:.08em .32em;border-radius:5px;color:var(--ink)}
+.toc{font:15px/1.5 var(--f-ui);background:var(--soft);border-radius:var(--r);padding:14px 18px;margin:8px 0 6px}
+.toc b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.toc ol{margin:0;columns:2;column-gap:28px}
+.toc a{color:var(--accent);text-decoration:none} .toc a:hover{text-decoration:underline}
+.link{font-style:italic;color:var(--muted);border-left:3px solid var(--accent-line);padding:2px 0 2px 12px;margin:14px 0 4px}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font:15.5px/1.45 var(--f-ui)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--ink);font-weight:700;background:var(--soft)}
+td.n,th.n{font-family:var(--f-mono);font-size:14px;white-space:nowrap}
+.tw{overflow-x:auto}
+.f{display:grid;grid-template-columns:minmax(180px,38%) 1fr;gap:4px 18px;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--r);padding:12px 16px;margin:10px 0 14px}
+.f .eq{font:600 16px/1.5 var(--f-mono);color:var(--ink)}
+.f .what{font:15.5px/1.5 var(--f-ui)}
+.f .what span{display:block;color:var(--muted)}
+.ex{background:var(--soft);border-radius:var(--r);padding:12px 16px;margin:10px 0 16px;font-size:16px}
+.ex>.lbl,.act>.lbl,.warn>.lbl,.err>.lbl{display:block;font:700 12.5px/1.2 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ex pre{font:14px/1.5 var(--f-mono);color:var(--ink);margin:6px 0;white-space:pre-wrap}
+.act{border:1px solid var(--good-line);background:var(--good-soft);border-radius:var(--r);padding:12px 16px;margin:12px 0 16px;font-size:16px}
+.act>.lbl{color:var(--good)}
+.warn{border:1px solid var(--bad-line);background:var(--bad-soft);border-radius:var(--r);padding:12px 16px;margin:12px 0 16px;font-size:16px}
+.warn>.lbl{color:var(--bad)}
+.err{border:1px solid var(--amber-line);background:var(--amber-soft);border-radius:var(--r);padding:12px 16px;margin:12px 0 16px;font-size:16px}
+.err>.lbl{color:var(--amber-ink)}
+.ans{font-weight:700;color:var(--ink)}
+footer{margin-top:50px;font:14px var(--f-ui);color:var(--muted)}
+@media (max-width:620px){.f{grid-template-columns:1fr}.toc ol{columns:1}h1{font-size:28px}body{font-size:16.5px}}
+@media print{
+  :root,[data-theme="dark"]{--bg:#fff;--card:#fff;--soft:#F2F4F6;--ink:#000;--text:#1b1b1b;--muted:#555;--line:#ccc;--accent:#2E4A66;--accent-soft:#F3F6F9;--accent-line:#B7C6D5;--amber-soft:#FBF4DA;--amber-line:#E6D184;--amber-ink:#6B5000;--good:#2A7049;--good-soft:#F2F8F4;--good-line:#B6D5C2;--bad:#B03A2E;--bad-soft:#FCF3F1;--bad-line:#EAC3BC;--mark:#FFE36E;--mark-ink:#000}
+  body{font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:none;padding:0}
+  .tgl,.toc{display:none}
+  h2{break-after:avoid;margin-top:26px}
+  h3{break-after:avoid}
+  .f,.ex,.act,.warn,.err,table{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>ICS 343 · Chapter 3 · Module summary</span><button class="tgl" id="tgl" type="button">Light mode</button></div>
+<h1>Module 2: Error detection and correction</h1>
+<p class="lede">Noise flips bits inside a frame, and nothing on the wire notices. Every method in this module solves that with one idea: the sender adds a few <b>redundant bits</b> computed from the data, and the receiver checks that data and redundant bits still agree. Then it either <b>detects</b> the error and discards the frame (so it is resent), or <b>corrects</b> it on the spot.</p>
+
+<nav class="toc"><b>Contents</b><ol>
+<li><a href="#errors">Types of errors and bursts</a></li>
+<li><a href="#redundancy">Redundancy: detect or correct</a></li>
+<li><a href="#block">Block codes</a></li>
+<li><a href="#hamming-distance">Hamming distance and d<sub>min</sub></a></li>
+<li><a href="#parity">Parity check</a></li>
+<li><a href="#parity2d">Two-dimensional parity</a></li>
+<li><a href="#crc">CRC</a></li>
+<li><a href="#crcperf">CRC performance</a></li>
+<li><a href="#checksum">Checksum</a></li>
+<li><a href="#fec">Forward error correction</a></li>
+<li><a href="#hamming">Hamming code</a></li>
+<li><a href="#compare">All five methods compared</a></li>
+<li><a href="#mistakes">Common mistakes</a></li>
+<li><a href="#activities">Class activities: final answers</a></li>
+</ol></nav>
+
+<h2 id="errors">1. Types of errors and bursts</h2>
+<p>The block of bits that is checked as one piece is the <b>data unit</b>. A <b>single-bit error</b> changes exactly one bit of it. A <b>burst error</b> changes two or more bits.</p>
+<p><mark>Burst length is counted from the first corrupted bit to the last corrupted bit, including the good bits in between.</mark> A burst is a stretch of time in which the line was noisy, so every bit sent in that stretch counts, whether or not it flipped.</p>
+<div class="f"><div class="eq">L = last − first + 1</div><div class="what">L is the burst length; first and last are the positions of the first and last corrupted bits.<span>Use it whenever a question asks for the length of a burst.</span></div></div>
+<div class="ex"><span class="lbl">Example (professor's figure)</span>Sent 0100010001000011, received 0101110101000011. Bits 4, 5 and 8 changed; bits 6 and 7 did not. L = 8 − 4 + 1 = <b>5</b>, although only 3 bits flipped.</div>
+<p>Bursts are the common case because <b>noise lasts longer than one bit</b>. The faster the link, the more bits fit into the same moment of noise.</p>
+<div class="f"><div class="eq">bits hit = data rate × noise duration</div><div class="what">Rate in bits per second, duration in seconds (1 ms = 0.001 s). The result is a <b>maximum</b>: some bits inside may survive.<span>Use it for "how many bits can a burst of noise corrupt".</span></div></div>
+<div class="ex"><span class="lbl">Example</span>Noise of 1/100 s = 0.01 s. At 1 kbps: 1,000 × 0.01 = <b>10 bits</b>. At 1 Mbps: 1,000,000 × 0.01 = <b>10,000 bits</b>.</div>
+<div class="act"><span class="lbl">Class activity B1</span>Maximum bits a 2-ms burst corrupts. First convert: 2 ms = 0.002 s.
+<div class="tw"><table><tr><th>Rate</th><th>Working</th><th>Bits</th></tr>
+<tr><td>1500 bps</td><td class="n">1,500 × 0.002</td><td class="ans">3</td></tr>
+<tr><td>12 kbps</td><td class="n">12,000 × 0.002</td><td class="ans">24</td></tr>
+<tr><td>100 kbps</td><td class="n">100,000 × 0.002</td><td class="ans">200</td></tr>
+<tr><td>100 Mbps</td><td class="n">100,000,000 × 0.002</td><td class="ans">200,000</td></tr></table></div></div>
+
+<p class="link">Since noise can flip one bit or thousands, the receiver needs some extra information to tell that something went wrong.</p>
+
+<h2 id="redundancy">2. Redundancy: detect or correct</h2>
+<p>The sender adds <b>redundant bits</b>, computed from the data, so that data and redundant bits are related in a way the receiver knows. The receiver recomputes that relation from what arrived. If it still holds, the receiver keeps the data and strips the redundant bits; if not, the data was corrupted. <mark>Redundancy is added by the sender and removed by the receiver.</mark></p>
+<p>The two strategies ask different questions:</p>
+<div class="tw"><table><tr><th></th><th>Error detection</th><th>Error correction</th></tr>
+<tr><td>Question</td><td>Did <b>any</b> error happen? (yes or no)</td><td><b>How many</b> bits are wrong, and <b>where</b>?</td></tr>
+<tr><td>After a bad frame</td><td>Discard; the frame is sent again</td><td>Flip the bad bits back</td></tr>
+<tr><td>Redundancy needed</td><td>Little</td><td>Much more, since every possible error placement is a separate case</td></tr></table></div>
+<div class="ex"><span class="lbl">Example</span>In an 8-bit unit, one error can sit in 8 places, and two errors in 8 × 7 / 2 = 28 pairs. Correcting up to two errors must tell 1 + 8 + 28 = 37 cases apart. r bits give 2<sup>r</sup> answers: 2<sup>5</sup> = 32 is too few, 2<sup>6</sup> = 64 is enough, so at least <b>6</b> redundant bits are needed. Detection needs only 1.</div>
+
+<p class="link">To reason about how much a scheme can catch, we organise the extra bits as a block code.</p>
+
+<h2 id="block">3. Block codes</h2>
+<p>The message is split into <b>datawords</b> of k bits. The sender adds r redundant bits to each, giving an n-bit <b>codeword</b>. The code is named C(n, k).</p>
+<div class="f"><div class="eq">n = k + r</div><div class="what">k = dataword bits, r = redundant bits, n = codeword bits.</div></div>
+<div class="f"><div class="eq">valid = 2<sup>k</sup><br>invalid = 2<sup>n</sup> − 2<sup>k</sup></div><div class="what">Only one codeword per dataword is ever sent. Receiving any other n-bit pattern proves an error.<span>Use for "how many valid and invalid codewords".</span></div></div>
+<div class="ex"><span class="lbl">Example: C(3, 2)</span>Datawords 00, 01, 10, 11 become 000, 011, 101, 110. Valid: 2<sup>2</sup> = 4. Invalid: 2<sup>3</sup> − 2<sup>2</sup> = 4 (001, 010, 100, 111).</div>
+<p>The receiver's <b>checker</b> looks each codeword up: a valid codeword has its dataword <b>extracted</b>; an invalid one is <b>discarded</b>. <mark>An error is caught only if it turns a valid codeword into an invalid one.</mark></p>
+<div class="ex"><span class="lbl">Example: the danger case</span>01 is sent as 011. If 111 arrives (1 error), it is invalid and discarded. If 000 arrives (2 errors), it is the valid codeword of 00, so the receiver delivers the wrong dataword 00. C(3, 2) was built to catch one error, not two.</div>
+
+<p class="link">The danger case turned on a count: 011 and 000 are two flips apart. That count is the Hamming distance.</p>
+
+<h2 id="hamming-distance">4. Hamming distance and d<sub>min</sub></h2>
+<p>The <b>Hamming distance</b> d(x, y) between two words of equal size is the number of positions where they differ. XOR gives 1 exactly where two bits differ (0⊕0 = 0, 1⊕1 = 0, 0⊕1 = 1⊕0 = 1).</p>
+<div class="f"><div class="eq">d(x, y) = number of 1s in x ⊕ y</div><div class="what">XOR the two words, then count the 1s.</div></div>
+<div class="ex"><span class="lbl">Example</span>d(000, 011): 000 ⊕ 011 = 011, two 1s, d = <b>2</b>. d(10101, 11110): 10101 ⊕ 11110 = 01011, d = <b>3</b>.</div>
+<p>The <b>minimum Hamming distance</b> d<sub>min</sub> is the smallest distance between any two valid codewords: the weakest spot of the code.</p>
+<div class="f"><div class="eq">detect s errors: d<sub>min</sub> = s + 1</div><div class="what">s = number of errors guaranteed to be detected. Read backwards: a code detects up to s = d<sub>min</sub> − 1 errors.<span>Reason: s flips from codeword x can never reach a codeword y that is at least s + 1 flips away.</span></div></div>
+<div class="ex"><span class="lbl">Example</span>All six pairs of C(3, 2) have distance 2, so d<sub>min</sub> = 2 and it detects s = 1 error. A code with d<sub>min</sub> = 4 detects 3.</div>
+<p>A <b>linear block code</b> is one where the XOR of any two valid codewords is again a valid codeword. The <b>weight</b> of a word is its number of 1s. <mark>For a linear code, d<sub>min</sub> = the weight of the non-zero codeword with the fewest 1s.</mark> This avoids checking every pair.</p>
+<div class="ex"><span class="lbl">Example</span>C(3, 2) is linear (011 ⊕ 101 = 110, and so on). Its non-zero codewords all have weight 2, so d<sub>min</sub> = 2. For the code 0000, 0111, 1011, 1100, the lightest non-zero codeword is 1100, so d<sub>min</sub> = 2.</div>
+<div class="act"><span class="lbl">Class activity B2</span>
+<ol type="a"><li>20-bit dataword, 25-bit codeword: k = 20, n = 25, r = 25 − 20 = <span class="ans">5</span>.</li>
+<li>8-bit dataword plus 2 redundant bits: n = 10. Valid 2<sup>8</sup> = <span class="ans">256</span>; invalid 2<sup>10</sup> − 2<sup>8</sup> = 1024 − 256 = <span class="ans">768</span>.</li>
+<li>d(10000, 00000) = <span class="ans">1</span>; d(10101, 10000) = <span class="ans">2</span>; d(00000, 11111) = <span class="ans">5</span>; d(00000, 00000) = <span class="ans">0</span>.</li>
+<li>To detect 2-bit errors: d<sub>min</sub> = 2 + 1 = <span class="ans">3</span>.</li></ol></div>
+
+<p class="link">The cheapest code with d<sub>min</sub> = 2 is a single parity bit, and C(3, 2) is already one: all its codewords have an even number of 1s.</p>
+
+<h2 id="parity">5. Parity check</h2>
+<p>In the parity-check code C(5, 4), one <b>parity bit</b> is added so that every codeword holds an <b>even number of 1s</b> (even parity). An odd count of 1s in the data gets parity 1; an even count gets 0.</p>
+<div class="f"><div class="eq">r<sub>0</sub> = a<sub>3</sub> + a<sub>2</sub> + a<sub>1</sub> + a<sub>0</sub> (mod 2)</div><div class="what">Sender. Adding mod 2 is XOR: the result is 1 exactly when the count of 1s is odd.</div></div>
+<div class="f"><div class="eq">s<sub>0</sub> = b<sub>3</sub> + b<sub>2</sub> + b<sub>1</sub> + b<sub>0</sub> + q<sub>0</sub> (mod 2)</div><div class="what">Receiver. s<sub>0</sub> is the <b>syndrome</b>: 0 means accept, 1 means discard. It never says which bit is wrong.</div></div>
+<div class="ex"><span class="lbl">Example</span>Dataword 1011: r<sub>0</sub> = 1 + 0 + 1 + 1 = 3 mod 2 = 1, codeword 10111. Received intact: s<sub>0</sub> = 4 mod 2 = 0, accept 1011.</div>
+<p>Each flipped bit changes the count of 1s by exactly one. <mark>Parity detects any odd number of errors and never an even number.</mark> The five cases for codeword 10111:</p>
+<div class="tw"><table><tr><th>Case</th><th>Received</th><th>1s</th><th>s<sub>0</sub></th><th>Result</th></tr>
+<tr><td>No error</td><td class="n">10111</td><td>4</td><td>0</td><td>1011 accepted</td></tr>
+<tr><td>One data bit flipped</td><td class="n">10011</td><td>3</td><td>1</td><td>Discarded</td></tr>
+<tr><td>Parity bit r<sub>0</sub> flipped</td><td class="n">10110</td><td>3</td><td>1</td><td>Discarded (the data was fine)</td></tr>
+<tr><td><b>r<sub>0</sub> and a<sub>3</sub> flipped</b></td><td class="n">00110</td><td>2</td><td>0</td><td><b>Wrong dataword 0011 accepted</b></td></tr>
+<tr><td>Three bits flipped</td><td class="n">01011</td><td>3</td><td>1</td><td>Discarded</td></tr></table></div>
+<div class="act"><span class="lbl">Class activity B3: even parity bit</span>
+<div class="tw"><table><tr><th>Data</th><th>1s</th><th>Parity</th><th>Sent</th></tr>
+<tr><td class="n">1001011</td><td>4</td><td class="ans">0</td><td class="n">10010110</td></tr>
+<tr><td class="n">0001100</td><td>2</td><td class="ans">0</td><td class="n">00011000</td></tr>
+<tr><td class="n">1000000</td><td>1</td><td class="ans">1</td><td class="n">10000001</td></tr>
+<tr><td class="n">1110111</td><td>6</td><td class="ans">0</td><td class="n">11101110</td></tr></table></div></div>
+
+<p class="link">Two errors in one unit cancel along that unit. A second set of parity bits that looks across the units can still see them.</p>
+
+<h2 id="parity2d">6. Two-dimensional parity</h2>
+<p>Lay the data units out as rows. Give each row a parity bit, then add a final row with a parity bit for every <b>column</b> (the parity column included). The receiver re-checks every row and every column; any line with an odd count of 1s fails.</p>
+<div class="ex"><span class="lbl">Example (professor's block)</span>Rows 1100111, 1011101, 0111001, 0101001 have 5, 5, 4, 3 ones, so row parity bits 1, 1, 0, 1. Column counts 2, 3, 2, 3, 2, 1, 4, 3 give the column-parity row <b>01010101</b>. Sent: 11001111 10111011 01110010 01010011 01010101 (40 bits for 28 data bits).</div>
+<div class="tw"><table><tr><th>Errors</th><th>Lines that fail</th><th>Detected</th><th>Located</th></tr>
+<tr><td>1</td><td>one row and one column</td><td>yes</td><td>yes, at the crossing</td></tr>
+<tr><td>2 in one row</td><td>two columns</td><td>yes</td><td>no</td></tr>
+<tr><td>2 in different rows and columns</td><td>two rows, two columns</td><td>yes</td><td>no</td></tr>
+<tr><td>3</td><td>at least one line</td><td>yes</td><td>no</td></tr>
+<tr><td><b>4 at the corners of a rectangle</b></td><td><b>none</b></td><td><b>no</b></td><td>no</td></tr></table></div>
+<p><mark>2D parity always detects 1, 2 or 3 errors and locates a single error. Four errors at the corners of a rectangle are missed.</mark></p>
+
+<p class="link">Parity of either kind is built for scattered errors, but real noise comes in bursts. LANs and WANs therefore use CRC.</p>
+
+<h2 id="crc">7. CRC (cyclic redundancy check)</h2>
+<p>A <b>cyclic code</b> is a linear code in which rotating any codeword gives another codeword (for example 1011000 rotated left is 0110001, both in the C(7, 4) table). CRC is the cyclic code used in LANs and WANs, and it is computed by <b>mod-2 division</b>.</p>
+<p>Sender and receiver agree on a <b>divisor</b>, also called the <b>generator</b>. Mod-2 arithmetic has no carries and no borrows: adding and subtracting are both XOR.</p>
+<div class="f"><div class="eq">r = (divisor bits) − 1</div><div class="what">The remainder, and so the number of zeros to append, is one bit shorter than the divisor. r = degree of the generator.</div></div>
+<h3>Procedure</h3>
+<ol><li><b>Sender:</b> append r zeros to the dataword.</li>
+<li>Divide by the divisor. At each step look at a window as wide as the divisor. <mark>If its leftmost bit is 1, XOR with the divisor; if it is 0, XOR with all zeros.</mark> Drop the leading 0 and bring down the next bit.</li>
+<li>When no bits are left to bring down, what remains is the remainder. Throw the quotient away. Replace the zeros with the remainder.</li>
+<li><b>Receiver:</b> divide the whole codeword as it arrived, with <b>nothing appended</b>. The remainder is the <b>syndrome</b>: all 0s means accept; anything else means discard.</li></ol>
+<div class="ex"><span class="lbl">Example (professor's encoder): dataword 1001, divisor 1011</span>
+<pre>Dividend 1001000 (three zeros, since 1011 has 4 bits)
+1001 ⊕ 1011 = 0010 -> bring down 0: 0100
+0100 ⊕ 0000 = 0100 -> bring down 0: 1000
+1000 ⊕ 1011 = 0011 -> bring down 0: 0110
+0110 ⊕ 0000 = 0110 -> remainder 110
+Codeword 1001 110 = 1001110  (quotient 1010 discarded)</pre>
+Receiver: 1001110 ÷ 1011 gives syndrome <b>000</b>, accept. If bit a<sub>0</sub> flips and 1000110 arrives, the syndrome is <b>011</b>, discard.</div>
+<div class="act"><span class="lbl">Class activity B4</span>Dataword 101001111, divisor 10111 (5 bits), so append <span class="ans">four 0s</span>: dividend 1010011110000. Nine division steps give quotient 100110111 and remainder <span class="ans">0101</span> (keep the leading 0). Codeword sent: <span class="ans">1010011110101</span>. Check: 1010011110101 ÷ 10111 leaves 0000.</div>
+<h3>Polynomial notation</h3>
+<p>Each bit is the coefficient of a power of x, with the rightmost bit as x<sup>0</sup>. The <b>degree</b> is the highest power, one less than the number of bits. Appending r zeros is multiplying by x<sup>r</sup>.</p>
+<div class="ex"><span class="lbl">Example</span>1000011 = x<sup>6</sup> + x + 1 (degree 6). Dataword 1001 = x<sup>3</sup> + 1, divisor 1011 = x<sup>3</sup> + x + 1, remainder 110 = x<sup>2</sup> + x, codeword 1001110 = x<sup>6</sup> + x<sup>3</sup> + x<sup>2</sup> + x.</div>
+<h3>Standard generators</h3>
+<p><mark>The number in the name is the degree r; the generator has r + 1 bits; the CRC adds r bits.</mark> A <b>qualified</b> generator has at least 2 bits and both its leftmost and rightmost bits are 1.</p>
+<div class="tw"><table><tr><th>Name</th><th>Bits</th><th>Degree r</th><th>Used in</th></tr>
+<tr><td>CRC-8</td><td>9</td><td>8</td><td>ATM header</td></tr>
+<tr><td>CRC-10</td><td>11</td><td>10</td><td>ATM AAL</td></tr>
+<tr><td>CRC-16</td><td>17</td><td>16</td><td>HDLC</td></tr>
+<tr><td>CRC-32</td><td>33</td><td>32</td><td>LANs</td></tr></table></div>
+
+<p class="link">Now the question is which errors a given generator always catches. An error is missed only when the generator divides the error pattern exactly.</p>
+
+<h2 id="crcperf">8. CRC performance</h2>
+<div class="tw"><table><tr><th>Error type</th><th>Caught when</th></tr>
+<tr><td>Single-bit</td><td>Always, if the generator is qualified (at least 2 terms, rightmost bit 1)</td></tr>
+<tr><td>Any odd number of errors</td><td>If the generator is divisible by x + 1, that is, it has an <b>even number of 1s</b></td></tr>
+<tr><td>Burst, L ≤ r</td><td>Always</td></tr>
+<tr><td>Burst, L = r + 1</td><td>With probability 1 − (½)<sup>r−1</sup></td></tr>
+<tr><td>Burst, L &gt; r + 1</td><td>With probability 1 − (½)<sup>r</sup></td></tr></table></div>
+<div class="f"><div class="eq">P(detect) = 1 − (½)<sup>r−1</sup>  if L = r + 1<br>P(detect) = 1 − (½)<sup>r</sup>  if L &gt; r + 1</div><div class="what">r = degree of the generator (bits − 1), L = burst length. The missed probability is the part after "1 −".<span>Find r first, then compare L with r and r + 1.</span></div></div>
+<div class="ex"><span class="lbl">Example: CRC-32 (r = 32)</span>Every single-bit error: detected. Burst of 16: 16 ≤ 32, always detected. Burst of 33 = r + 1: missed with (½)<sup>31</sup> ≈ 465.7 × 10<sup>−12</sup> (the slide writes about 465 × 10<sup>−12</sup>). Burst of 55 &gt; 33: missed with (½)<sup>32</sup> ≈ 232.8 × 10<sup>−12</sup> (about 233 × 10<sup>−12</sup>).</div>
+<div class="act"><span class="lbl">Class activity B5</span>
+<ol type="a"><li>Guarantees detecting a single-bit error: <span class="ans">101</span> (100 ends in 0; 1 has only one bit).</li>
+<li>Guarantees detecting an odd number of errors: <span class="ans">10111 and 101101</span> (four 1s each, even); 111 has three 1s.</li>
+<li>CRC-8 = 100000111, 9 bits, so r = 8. Burst of 9 = r + 1: 1 − (½)<sup>7</sup> = <span class="ans">0.9921875 ≈ 0.992</span>. Burst of 15 &gt; 9: 1 − (½)<sup>8</sup> = <span class="ans">0.99609375 ≈ 0.996</span>.</li></ol></div>
+<p>CRC is also fast and simple in hardware: the division runs in a <b>shift register</b> with XOR gates.</p>
+
+<p class="link">CRC needs a division for every frame. The Internet's software uses a lighter check built only on addition.</p>
+
+<h2 id="checksum">9. Checksum</h2>
+<p>The sender adds all the words and sends the <b>complement</b> of the sum (every bit flipped). Carries that spill past the word size are <b>wrapped around</b> and added back at the right. The receiver adds everything, checksum included, wraps, and complements. <mark>A result of 0 means accept.</mark></p>
+<div class="f"><div class="eq">Sum = Left(Sum) + Right(Sum)<br>Checksum = complement(Sum)</div><div class="what">Repeat the fold while Left(Sum) is not zero. For 16-bit words, Left = upper 16 bits, Right = lower 16 bits. In hex, complement each digit d as F − d.</div></div>
+<div class="ex"><span class="lbl">Example (4-bit)</span>Data 7, 11, 12, 0, 6. Sum 36 = 100100. Wrap: 10 + 0100 = 0110 (6). Checksum = 1001 (<b>9</b>). Receiver: 7 + 11 + 12 + 0 + 6 + 9 = 45 = 101101, wrap 10 + 1101 = 1111, complement 0000, <b>accept</b>.</div>
+<div class="ex"><span class="lbl">Example (16-bit, professor's numbers)</span>
+<pre>0x3456 + 0xABCC = 0xE022
+0xE022 + 0x02BC = 0xE2DE
+0xE2DE + 0xEEEE = 0x1D1CC
+Fold: 0x0001 + 0xD1CC = 0xD1CD
+Checksum = complement = 0x2E32</pre></div>
+<div class="tw"><table><tr><th>Receiver case</th><th>Fold</th><th>Complement</th><th>Result</th></tr>
+<tr><td>(a) nothing changed</td><td class="n">0x0001 + 0xFFFE = 0xFFFF</td><td class="n">0x0000</td><td>accept</td></tr>
+<tr><td>(b) item 2 = 0xABCE</td><td class="n">0x0002 + 0x0000 = 0x0002</td><td class="n">0xFFFD</td><td>error detected</td></tr>
+<tr><td>(c) item 2 = 0xABCE and item 3 = 0x02BA</td><td class="n">0x0001 + 0xFFFE = 0xFFFF</td><td class="n">0x0000</td><td><b>error missed</b></td></tr></table></div>
+<p><mark>Changes that cancel in the sum are invisible to the checksum.</mark> In (c) one item went up by 2 and another down by 2.</p>
+<div class="act"><span class="lbl">Class activity B6</span>Two 16-bit items are swapped in transmission. Can the checksum detect it? <span class="ans">C. No, never.</span> Addition ignores order, so the sum is unchanged. CRC does detect a swap: items 1001 and 0110 with divisor 1011 give remainder 011 (codeword 10010110011); the swapped 01101001011 leaves syndrome 011, not 000.</div>
+
+<p class="link">Every method so far only detects. When a resend is too slow, the receiver must correct the error itself.</p>
+
+<h2 id="fec">10. Forward error correction</h2>
+<p><b>Forward error correction (FEC)</b> lets the receiver correct errors without asking for a retransmission. It pays off on links with <b>long delays but enough bandwidth</b>, and in <b>real-time multimedia</b>, where a late copy is useless. The receiver maps a damaged word to the <b>nearest</b> valid codeword, which works only if the codewords are far enough apart.</p>
+<div class="f"><div class="eq">correct t errors: d<sub>min</sub> = 2t + 1</div><div class="what">t = number of errors guaranteed to be corrected. With only 2t, a word could be halfway between two codewords.<span>Compare: detection needs only d<sub>min</sub> = s + 1.</span></div></div>
+<div class="ex"><span class="lbl">Example</span>d<sub>min</sub> = 3 corrects t = 1 or detects s = 2. d<sub>min</sub> = 5 corrects t = 2. Correcting 10 bits needs d<sub>min</sub> = 21.</div>
+
+<p class="link">The Hamming code is the classic FEC code: d<sub>min</sub> = 3, so it corrects one error.</p>
+
+<h2 id="hamming">11. Hamming code</h2>
+<p>With m data bits and r parity bits, the r checks give a syndrome with 2<sup>r</sup> values. One value means "no error", and each of the m + r positions needs its own value.</p>
+<div class="f"><div class="eq">2<sup>r</sup> ≥ m + r + 1</div><div class="what">m = data bits, r = parity bits. Use the <b>smallest</b> r that passes. Codeword length = m + r.</div></div>
+<div class="f"><div class="eq">n = 2<sup>r</sup> − 1,  k = n − r</div><div class="what">Only when the two sides are equal (every syndrome value used). r = 3 gives Hamming(7, 4).</div></div>
+<div class="tw"><table><tr><th>m</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th></tr>
+<tr><th>r</th><td>2</td><td>3</td><td>3</td><td>3</td><td>4</td><td>4</td><td>4</td></tr>
+<tr><th>m + r</th><td>3</td><td>5</td><td>6</td><td>7</td><td>9</td><td>10</td><td>11</td></tr></table></div>
+<h3>Positions and coverage</h3>
+<p><mark>Number positions from the right, starting at 1. Parity bits sit at the powers of two: 1, 2, 4, 8.</mark> Data fills the other positions. Parity bit r<sub>i</sub> checks every position whose binary number has a 1 in the place worth i.</p>
+<div class="tw"><table><tr><th>Parity bit</th><th>Checks positions</th></tr>
+<tr><td>r<sub>1</sub></td><td>1, 3, 5, 7, 9, 11</td></tr>
+<tr><td>r<sub>2</sub></td><td>2, 3, 6, 7, 10, 11</td></tr>
+<tr><td>r<sub>4</sub></td><td>4, 5, 6, 7</td></tr>
+<tr><td>r<sub>8</sub></td><td>8, 9, 10, 11</td></tr></table></div>
+<div class="ex"><span class="lbl">Example: sender (professor's data 1001101)</span>m = 7, so r = 4, 11 bits. Data goes to positions 11, 10, 9, 7, 6, 5, 3 = 1, 0, 0, 1, 1, 0, 1. Even parity: r<sub>1</sub> over 3, 5, 7, 9, 11 (1, 0, 1, 0, 1) = <b>1</b>; r<sub>2</sub> over 3, 6, 7, 10, 11 (1, 1, 1, 0, 1) = <b>0</b>; r<sub>4</sub> over 5, 6, 7 (0, 1, 1) = <b>0</b>; r<sub>8</sub> over 9, 10, 11 (0, 0, 1) = <b>1</b>. Codeword <b>10011100101</b>.</div>
+<div class="ex"><span class="lbl">Example: receiver</span>10010100101 arrives. P1 holds three 1s (fails, 1), P2 three (fails, 1), P4 one (fails, 1), P8 two (passes, 0). <mark>Syndrome P8 P4 P2 P1 = 0111 = 7, the position of the bad bit.</mark> Flip bit 7 to get 10011100101 back.</div>
+<p>With two errors the Hamming code goes wrong: flip positions 7 and 2 and the syndrome is 0101 = 5, so the receiver flips a good bit and ends with three wrong bits.</p>
+<div class="act"><span class="lbl">Class activity B7</span>r = 3: n = 2<sup>3</sup> − 1 = <span class="ans">7</span>, k = 7 − 3 = <span class="ans">4</span>, Hamming(7, 4). For m = 10: r = 3 gives 8 &lt; 14, too few; r = 4 gives 16 ≥ 15. So <span class="ans">r = 4</span> and the codeword is 10 + 4 = <span class="ans">14 bits</span> (not 15).</div>
+
+<p class="link">Putting the five tools side by side shows what each one costs and where each one fails.</p>
+
+<h2 id="compare">12. All five methods compared</h2>
+<div class="tw"><table><tr><th>Method</th><th>Adds</th><th>Catches</th><th>Misses</th><th>Used in</th></tr>
+<tr><td><b>Parity</b></td><td>1 bit</td><td>any odd number of errors</td><td>any even number</td><td>simple links</td></tr>
+<tr><td><b>2D parity</b></td><td>a bit per row plus a parity row</td><td>1, 2 or 3 errors; locates 1</td><td>4 at rectangle corners</td><td></td></tr>
+<tr><td><b>CRC</b></td><td>r-bit remainder (r = degree)</td><td>single-bit; all bursts L ≤ r; odd numbers if divisible by x + 1</td><td>error patterns that are multiples of the generator (rare)</td><td>LANs, WANs, HDLC, Ethernet</td></tr>
+<tr><td><b>Checksum</b></td><td>one word</td><td>changes that alter the sum</td><td>changes that cancel; swapped items</td><td>Internet (software)</td></tr>
+<tr><td><b>Hamming</b></td><td>r bits, 2<sup>r</sup> ≥ m + r + 1</td><td><b>corrects</b> 1 error (d<sub>min</sub> = 3)</td><td>2 errors: flips a good bit</td><td>FEC</td></tr></table></div>
+<p><mark>Parity, 2D parity, CRC and checksum only detect. Only the Hamming code corrects.</mark></p>
+
+<h2 id="mistakes">13. Common mistakes</h2>
+<div class="warn"><span class="lbl">Watch out</span><ul>
+<li>Counting only the flipped bits as the burst length. Count from first to last corrupted bit, inclusive.</li>
+<li>Forgetting to convert ms to seconds before multiplying rate × duration (answers come out 1000 times too large).</li>
+<li>Taking d<sub>min</sub> as the most common weight. It is the <b>smallest</b> non-zero weight (linear codes only).</li>
+<li>Mixing the rules: detect needs s + 1, correct needs 2t + 1.</li>
+<li>Appending as many zeros as the divisor has bits. Append bits − 1.</li>
+<li>Deciding the XOR from the whole window. Only the leftmost bit decides.</li>
+<li>Dropping the leading 0 of the remainder (B4's remainder is 0101, four bits).</li>
+<li>Appending zeros at the receiver. The receiver divides the codeword as it arrived.</li>
+<li>Using the number of bits as r. r is the degree: CRC-8 (9 bits) has r = 8.</li>
+<li>Checksum: dropping the carry instead of wrapping it, or sending the wrapped sum instead of its complement (data 5, 9, 14: sum 28, wrap 1101, checksum 0010 = 2).</li>
+<li>Hamming: counting positions from the left, or reading the syndrome backwards. Read P8 P4 P2 P1 with P8 on the left (P4 and P2 fail, P1 passes: 110 = 6).</li>
+<li>Hamming length from 2<sup>r</sup> − 1 when m does not fill it. For m = 10 the codeword is 14 bits.</li></ul></div>
+
+<h2 id="activities">14. Class activities: final answers</h2>
+<div class="tw"><table><tr><th>Activity</th><th>Final answer</th></tr>
+<tr><td>B1 (2-ms burst)</td><td>3, 24, 200, 200,000 bits</td></tr>
+<tr><td>B2 (codes)</td><td>r = 5; 256 valid, 768 invalid; distances 1, 2, 5, 0; d<sub>min</sub> = 3</td></tr>
+<tr><td>B3 (parity bits)</td><td>0, 0, 1, 0</td></tr>
+<tr><td>B4 (CRC)</td><td>append four 0s; remainder 0101; codeword 1010011110101</td></tr>
+<tr><td>B5 (generators)</td><td>101; 10111 and 101101; 0.992 and 0.996</td></tr>
+<tr><td>B6 (swap)</td><td>C, never detected by the checksum</td></tr>
+<tr><td>B7 (Hamming)</td><td>n = 7, k = 4; r = 4, 14-bit codeword</td></tr></table></div>
+<div class="err"><span class="lbl">Errata</span>No errata recorded for this module. One rounding note: the slides give the CRC-32 miss probabilities as about 465 and 233 × 10<sup>−12</sup>; exact values are 465.7 and 232.8 × 10<sup>−12</sup>.</div>
+
+<footer>Summary built from the Chapter 3 lesson deck and the professor's slides. Numbers recomputed.</footer>
+</div>
+<script>
+(function(){var h=document.documentElement,b=document.getElementById('tgl');
+try{var s=localStorage.getItem('ics343-sum-theme');if(s)h.setAttribute('data-theme',s);}catch(e){}
+function lab(){b.textContent=h.getAttribute('data-theme')==='dark'?'Light mode':'Dark mode';}
+lab();b.addEventListener('click',function(){var t=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',t);try{localStorage.setItem('ics343-sum-theme',t);}catch(e){}lab();});})();
+</script>
+</body>
+</html>

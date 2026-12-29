@@ -1,0 +1,1127 @@
+{
+ "_doc": "Course glossary for systems/reading (README.md there). kinds: what a notation token is (shown in its peek). terms: symbols and defined words; 'home' is chapter:slide-id where it is defined; 'match' is a regex for symbol families (p_a, p_b, ...). Every symbol in symbols.json needs a term here (tools/notation_lint.py checks).",
+ "kinds": {
+  "pred": {
+   "name": "predicate",
+   "def": "An expression that evaluates to true or false, built from clauses joined by logical operators.",
+   "home": "ch11:predicate-clause"
+  },
+  "cl": {
+   "name": "clause",
+   "def": "A predicate with no logical operators: a boolean variable, a comparison or a boolean function call.",
+   "home": "ch11:predicate-clause"
+  },
+  "sym": {
+   "name": "symbol",
+   "def": "A name the chapter defines."
+  },
+  "path": {
+   "name": "path",
+   "def": "Nodes in order, each joined to the next by an edge.",
+   "home": "rev:paths-reach"
+  },
+  "set": {
+   "name": "set",
+   "def": "A collection written in braces; order does not matter and nothing repeats."
+  },
+  "node": {
+   "name": "node",
+   "def": "One point of a graph: a statement, a block or a state."
+  },
+  "rows": {
+   "name": "row pair",
+   "def": "Two rows of the truth table, used as two tests: the first with the major clause true, the second with it false.",
+   "home": "ch11:tabular"
+  },
+  "val": {
+   "name": "value",
+   "def": "A concrete value a test gives, or a value a clause or predicate takes."
+  },
+  "pair": {
+   "name": "coupling du-pair",
+   "def": "A last-def and a first-use of the same value across one interface: (unit, variable, line) → (unit, variable, line), the last-def first.",
+   "home": "ch7:coupling-pairs"
+  }
+ },
+ "terms": {
+  "TR": {
+   "name": "TR, the test requirements",
+   "def": "What a coverage criterion says the tests must make happen. Each requirement is met by some test, or not.",
+   "home": "rev:criteria-structures"
+  },
+  "P": {
+   "name": "P, the predicates under test",
+   "def": "The set of predicates the tests must cover. A slide often tests just one predicate, p.",
+   "home": "ch11:pc"
+  },
+  "p": {
+   "name": "p, one predicate",
+   "def": "A single predicate taken from P.",
+   "home": "ch11:pc"
+  },
+  "C": {
+   "name": "C, all the clauses",
+   "def": "The set of every clause in every predicate of P.",
+   "home": "ch11:cc"
+  },
+  "C_p": {
+   "name": "C_p, the clauses of p",
+   "def": "The clauses of one predicate p.",
+   "home": "ch11:coc"
+  },
+  "c_i": {
+   "name": "the major clause",
+   "def": "c with a subscript names one clause. c_i is the clause in focus, the major clause; every other clause c_j is a minor clause.",
+   "home": "ch11:determination",
+   "match": "^c_[ij]$"
+  },
+  "p_c": {
+   "name": "p_c, where c determines p",
+   "def": "p_c = p_c=true ⊕ p_c=false. It is true exactly in the rows where clause c determines p. p_a is the same for clause a.",
+   "home": "ch11:pc-formula",
+   "match": "^p_[a-z]$"
+  },
+  "p_c=true": {
+   "name": "a copy of p",
+   "def": "p with clause c replaced by true (or by false, for p_c=false). Only the minor clauses are left.",
+   "home": "ch11:pc-formula",
+   "match": "^p_[a-z]=(true|false)$"
+  },
+  "p(c_i = true)": {
+   "name": "p with the major clause true",
+   "def": "The value of p when the major clause is true; p(c_i = false) is its value when it is false.",
+   "home": "ch11:cacc",
+   "match": "^p\\(c_i ?= ?(true|false)\\)$"
+  },
+  "G": {
+   "name": "G, a graph",
+   "def": "A graph: nodes, edges, initial nodes and final nodes.",
+   "home": "rev:graph-def"
+  },
+  "N0": {
+   "name": "N0, the initial nodes",
+   "def": "The nodes where a test path may start.",
+   "home": "rev:graph-def",
+   "match": "^N_?0$"
+  },
+  "Nf": {
+   "name": "Nf, the final nodes",
+   "def": "The nodes where a test path may end.",
+   "home": "rev:graph-def",
+   "match": "^N_?f$"
+  },
+  "E": {
+   "name": "E, the edges",
+   "def": "The set of edges of the graph, each written (from, to).",
+   "home": "rev:graph-def"
+  },
+  "def(n)": {
+   "name": "def(n)",
+   "def": "The variables defined (given a value) at node n.",
+   "home": "rev:defs-uses",
+   "match": "^def\\("
+  },
+  "use(n)": {
+   "name": "use(n)",
+   "def": "The variables used (read) at node n.",
+   "home": "rev:defs-uses",
+   "match": "^use\\("
+  },
+  "du(...)": {
+   "name": "du-path sets",
+   "def": "du(ni, nj, v): the du-paths of v from ni to nj. du(ni, v): every du-path of v that starts at ni.",
+   "home": "rev:du-pairs-x",
+   "match": "^du\\("
+  },
+  "S": {
+   "name": "S, a set of du-paths",
+   "def": "A set of du-paths, grouped by def or by def and use.",
+   "home": "rev:du-pairs-x"
+  },
+  "N": {
+   "name": "N, the number of clauses",
+   "def": "How many clauses the predicate has; its truth table has 2^N rows.",
+   "home": "ch11:coc"
+  },
+  "x ⊕ y": {
+   "name": "exclusive or",
+   "def": "True when exactly one side is true: x ⊕ y = (x ∧ ¬y) ∨ (¬x ∧ y).",
+   "home": "ch11:pc-formula",
+   "match": "⊕"
+  },
+  "predicate": {
+   "name": "predicate",
+   "def": "An expression that evaluates to a boolean value, true or false.",
+   "home": "ch11:predicate-clause"
+  },
+  "clause": {
+   "name": "clause",
+   "def": "A predicate with no logical operators: a boolean variable, a comparison or a boolean function call.",
+   "home": "ch11:predicate-clause"
+  },
+  "guard": {
+   "name": "guard",
+   "def": "The condition written on a state machine transition. The transition fires only when its guard is true.",
+   "home": "ch11:where-logic"
+  },
+  "precondition": {
+   "name": "precondition",
+   "def": "What must be true before an operation runs, as the specification states it.",
+   "home": "ch11:where-logic"
+  },
+  "truth assignment": {
+   "name": "truth assignment",
+   "def": "One choice of true or false for every clause of a predicate: one row of its truth table.",
+   "home": "ch11:where-logic"
+  },
+  "truth table": {
+   "name": "truth table",
+   "def": "Every combination of clause values, one per row: row 1 all true, counting down as in binary. N clauses give 2^N rows.",
+   "home": "ch11:coc"
+  },
+  "PC": {
+   "name": "Predicate Coverage (PC)",
+   "def": "For each p in P, TR has two requirements: p evaluates to true, and p evaluates to false.",
+   "home": "ch11:pc"
+  },
+  "CC": {
+   "name": "Clause Coverage (CC)",
+   "def": "For each c in C, TR has two requirements: c evaluates to true, and c evaluates to false.",
+   "home": "ch11:cc"
+  },
+  "CoC": {
+   "name": "Combinatorial Coverage (CoC)",
+   "def": "For each p in P, TR has a requirement for every combination of its clause values: every row of the truth table.",
+   "home": "ch11:coc"
+  },
+  "major clause": {
+   "name": "major clause",
+   "def": "The clause in focus, c_i. Each clause takes its turn as the major clause.",
+   "home": "ch11:determination"
+  },
+  "minor clause": {
+   "name": "minor clause",
+   "def": "Every clause other than the major clause, c_j.",
+   "home": "ch11:determination"
+  },
+  "determines": {
+   "name": "determination",
+   "def": "The major clause determines p when the minor clauses are set so that flipping it flips p.",
+   "home": "ch11:determination"
+  },
+  "active": {
+   "name": "active clause",
+   "def": "A clause that determines p in the current test: the other clauses are set so that it alone decides p.",
+   "home": "ch11:values-matter"
+  },
+  "ACC": {
+   "name": "Active Clause Coverage (ACC)",
+   "def": "For each clause, one test with it true and one with it false, both with it determining p.",
+   "home": "ch11:acc"
+  },
+  "MCDC": {
+   "name": "MCDC",
+   "def": "Modified Condition/Decision Coverage: the aviation standard's version of active clause coverage; each condition must be shown to change the decision on its own.",
+   "home": "ch11:acc"
+  },
+  "GACC": {
+   "name": "General Active Clause Coverage (GACC)",
+   "def": "ACC where the minor clauses may take different values in the two tests.",
+   "home": "ch11:gacc"
+  },
+  "CACC": {
+   "name": "Correlated Active Clause Coverage (CACC)",
+   "def": "ACC where p must be true in one test and false in the other.",
+   "home": "ch11:cacc"
+  },
+  "RACC": {
+   "name": "Restricted Active Clause Coverage (RACC)",
+   "def": "ACC where the minor clauses must be the same in the two tests: only the major clause changes.",
+   "home": "ch11:racc"
+  },
+  "subsumes": {
+   "name": "subsumes",
+   "def": "Criterion A subsumes B when every test set that satisfies A also satisfies B.",
+   "home": "rev:coverage-subsumption"
+  },
+  "infeasible": {
+   "name": "infeasible",
+   "def": "A test requirement no input can satisfy.",
+   "home": "rev:coverage-subsumption"
+  },
+  "best effort": {
+   "name": "best effort touring",
+   "def": "Meet every requirement that can be met; set the infeasible ones aside.",
+   "home": "ch11:subsumption"
+  },
+  "De Morgan": {
+   "name": "De Morgan's laws",
+   "def": "¬(x ∧ y) = ¬x ∨ ¬y, and ¬(x ∨ y) = ¬x ∧ ¬y: a not moves inside and swaps and with or.",
+   "home": "ch11:xor-extra"
+  },
+  "simple path": {
+   "name": "simple path",
+   "def": "A path in which no node appears twice, except that the first and the last node may be the same.",
+   "home": "rev:loops-prime"
+  },
+  "prime path": {
+   "name": "prime path",
+   "def": "A simple path that is not a proper subpath of any other simple path.",
+   "home": "rev:loops-prime"
+  },
+  "∧": {
+   "name": "and",
+   "def": "True when both sides are true.",
+   "home": "ch11:predicate-clause"
+  },
+  "∨": {
+   "name": "or",
+   "def": "True when at least one side is true.",
+   "home": "ch11:predicate-clause"
+  },
+  "¬": {
+   "name": "not",
+   "def": "Negation: true becomes false and false becomes true. It binds tightest.",
+   "home": "ch11:predicate-clause"
+  },
+  "→": {
+   "name": "implication",
+   "def": "x → y is false only when x is true and y is false.",
+   "home": "ch11:predicate-clause"
+  },
+  "↔": {
+   "name": "equivalence",
+   "def": "True when both sides have the same value.",
+   "home": "ch11:predicate-clause"
+  },
+  "!=": {
+   "name": "not equal",
+   "def": "One comparison, a relational clause: x != y is true when x and y differ. It is not a negation.",
+   "home": "ch11:predicate-clause"
+  },
+  "c": {
+   "name": "c, one clause",
+   "def": "A single clause taken from C.",
+   "home": "ch11:cc"
+  },
+  "B_i": {
+   "name": "B_i, the blocks of characteristic i",
+   "def": "The number of blocks characteristic i is split into. Every input space test count is built from these numbers.",
+   "home": "rev:isp-criteria"
+  },
+  "B_q": {
+   "name": "B_q, the partition of characteristic q",
+   "def": "The set of blocks b_1, b_2, ... that characteristic q splits the domain into.",
+   "home": "rev:isp-partitions"
+  },
+  "b_1": {
+   "name": "b_i, one block",
+   "def": "One block of a partition: a part of the input domain whose values should behave the same way.",
+   "home": "rev:isp-partitions",
+   "match": "^b_[0-9ij]$"
+  },
+  "C (criterion)": {
+   "name": "C, a coverage criterion",
+   "def": "A coverage criterion: the rules that produce the test requirements TR.",
+   "home": "rev:coverage-subsumption"
+  },
+  "C1": {
+   "name": "C1, C2, two criteria",
+   "def": "Two coverage criteria being compared, as in \"C1 subsumes C2\".",
+   "home": "rev:coverage-subsumption",
+   "match": "^C[12]$"
+  },
+  "D (domain)": {
+   "name": "D, the input domain",
+   "def": "Every value the input can take. A complete partition covers all of it.",
+   "home": "rev:isp-partitions"
+  },
+  "M": {
+   "name": "M, the number of base tests",
+   "def": "In Multiple Base Choice: how many base tests are built from the base blocks.",
+   "home": "rev:isp-base-choice"
+  },
+  "m_i": {
+   "name": "m_i, base blocks of characteristic i",
+   "def": "In Multiple Base Choice: how many of characteristic i's blocks are base blocks.",
+   "home": "rev:isp-base-choice"
+  },
+  "N (nodes)": {
+   "name": "N, the nodes",
+   "def": "The set of nodes of a graph.",
+   "home": "rev:graph-def"
+  },
+  "Reach(n)": {
+   "name": "Reach(n), what n can reach",
+   "def": "The nodes and edges some path from n can get to. Reach of a set of nodes, or of a path, is everything reachable from any node in it.",
+   "home": "rev:paths-reach",
+   "match": "^Reach\\("
+  },
+  "S (paths)": {
+   "name": "S, the specified paths",
+   "def": "The set of test paths given to Specified Path Coverage as a parameter, such as a customer's usage scenarios.",
+   "home": "rev:structural-example"
+  },
+  "T": {
+   "name": "T, a test set",
+   "def": "A set of tests. T satisfies a criterion when every requirement in TR is met by at least one test in T.",
+   "home": "rev:coverage-subsumption"
+  },
+  "tr": {
+   "name": "tr, one test requirement",
+   "def": "One member of TR: one thing a test must make happen.",
+   "home": "rev:coverage-subsumption"
+  },
+  "t": {
+   "name": "t, one test",
+   "def": "One test in a test set T.",
+   "home": "rev:coverage-subsumption"
+  },
+  "t (t-wise)": {
+   "name": "t, the group size in t-Wise",
+   "def": "How many characteristics are combined at once: t-Wise combines every block with every block of each group of t characteristics.",
+   "home": "rev:isp-base-choice"
+  },
+  "d (du-path)": {
+   "name": "d, one du-path",
+   "def": "One du-path from a set of du-paths S.",
+   "home": "rev:df-criteria"
+  },
+  "e (edge)": {
+   "name": "e, an edge",
+   "def": "An edge of the graph, written (from, to).",
+   "home": "rev:defs-uses"
+  },
+  "edge": {
+   "name": "an edge (n_i, n_j)",
+   "def": "A pair of nodes: the edge runs from the predecessor n_i to the successor n_j.",
+   "home": "rev:graph-def"
+  },
+  "extends to": {
+   "name": "→, extends to",
+   "def": "The prime path on the left is extended into the test path on the right: back to an initial node and on to a final node.",
+   "home": "rev:prime-test-paths"
+  },
+  "n (node)": {
+   "name": "n, a node",
+   "def": "One node of the graph.",
+   "home": "rev:paths-reach"
+  },
+  "n_i": {
+   "name": "n_i, n_j, two nodes",
+   "def": "Two nodes of the graph, such as the two ends of an edge or of a du-path.",
+   "home": "rev:graph-def",
+   "match": "^n_[ij]$"
+  },
+  "p (test path)": {
+   "name": "p, a test path",
+   "def": "A test path: from an initial node to a final node.",
+   "home": "rev:test-paths"
+  },
+  "path(t)": {
+   "name": "path(t), the path a test runs",
+   "def": "The test path that test t runs. In deterministic software each test runs exactly one.",
+   "home": "rev:test-paths"
+  },
+  "q (characteristic)": {
+   "name": "q, a characteristic",
+   "def": "A characteristic of the input, whose partition is B_q.",
+   "home": "rev:isp-partitions"
+  },
+  "q (path)": {
+   "name": "q, the path to be toured",
+   "def": "The path a test path must tour, such as a prime path.",
+   "home": "rev:touring"
+  },
+  "v (variable)": {
+   "name": "v, a variable",
+   "def": "The variable whose defs and uses are followed.",
+   "home": "rev:du-pairs-x"
+  },
+  "CFG": {
+   "name": "control flow graph (CFG)",
+   "def": "A graph of one method: nodes are basic blocks, edges are transfers of control.",
+   "home": "rev:cfg-basics"
+  },
+  "IDM": {
+   "name": "input domain model (IDM)",
+   "def": "Characteristics of the inputs, each split into blocks, so that inputs in one block should behave the same way.",
+   "home": "rev:idm-steps"
+  },
+  "RIPR": {
+   "name": "the RIPR model",
+   "def": "Reachability, infection, propagation, revealability: a failure is seen only if a test reaches the fault, infects the state, propagates the error to the output, and the tester reveals it.",
+   "home": "rev:ripr-walk"
+  },
+  "SESE": {
+   "name": "SESE graph",
+   "def": "Single entry, single exit: a graph with exactly one initial node and one final node.",
+   "home": "rev:test-paths"
+  },
+  "fuzz testing": {
+   "name": "fuzz testing (fuzzing)",
+   "def": "An automated testing technique that feeds random inputs to a program to find bugs; an input that makes the program crash is saved.",
+   "home": "ch10:what-is-fuzz"
+  },
+  "black-box fuzzing": {
+   "name": "black-box fuzzing",
+   "def": "Fuzzing with no knowledge of the program's internals: feed random or structured inputs, save the ones that crash it, discard the rest.",
+   "home": "ch10:bb-loop"
+  },
+  "grey-box fuzzing": {
+   "name": "grey-box fuzzing",
+   "def": "Fuzzing guided by lightweight feedback, usually code coverage: inputs that increase coverage are kept and mutated further.",
+   "home": "ch10:gb-loop"
+  },
+  "white-box fuzzing": {
+   "name": "white-box fuzzing",
+   "def": "Fuzzing that explores the program's paths systematically, with symbolic execution or program analysis of the code.",
+   "home": "ch10:whitebox"
+  },
+  "corpus": {
+   "name": "corpus (fuzzing)",
+   "def": "The set of inputs a grey-box fuzzer mutates: the seeds, plus every mutant that increased coverage.",
+   "home": "ch10:gb-loop"
+  },
+  "seed": {
+   "name": "seed input",
+   "def": "An initial input a fuzzer starts from, ideally a valid file or a known case.",
+   "home": "ch10:gb-loop"
+  },
+  "instrumentation": {
+   "name": "coverage instrumentation",
+   "def": "Code added to a program at compile time so each run records what it covered: each basic block gets an ID and an instruction cov[id]++.",
+   "home": "ch10:instrumentation"
+  },
+  "coverage map": {
+   "name": "coverage map",
+   "def": "A global array with one cell per basic block; each run adds 1 to a block's cell every time the block runs. The fuzzer collects it after the run.",
+   "home": "ch10:instrumentation"
+  },
+  "mutation": {
+   "name": "input mutation",
+   "def": "Making new test inputs from existing ones by small changes: bit or byte flips, insertion or deletion, arithmetic, duplication.",
+   "home": "ch10:mut-ops"
+  },
+  "symbolic execution": {
+   "name": "symbolic execution",
+   "def": "Running a program on unknowns instead of values: it collects the condition each branch needs and solves it for an input that takes the branch.",
+   "home": "ch10:whitebox"
+  },
+  "basic block": {
+   "name": "basic block",
+   "def": "Statements that always run together: if the first runs, all run, with no branch into or out of the middle.",
+   "home": "rev:cfg-basics"
+  },
+  "block": {
+   "name": "block",
+   "def": "One part of a partition. Blocks must be complete (together they cover the domain) and disjoint (no input in two blocks).",
+   "home": "rev:isp-partitions"
+  },
+  "characteristic": {
+   "name": "characteristic",
+   "def": "A property of the input that matters for testing, such as the length of a username.",
+   "home": "rev:isp-partitions"
+  },
+  "partition": {
+   "name": "partition",
+   "def": "A split of the input domain, on one characteristic, into blocks.",
+   "home": "rev:isp-partitions"
+  },
+  "coverage": {
+   "name": "coverage",
+   "def": "A test set T satisfies criterion C when every requirement in TR is met by at least one test in T.",
+   "home": "rev:coverage-subsumption"
+  },
+  "minimal": {
+   "name": "minimal test set",
+   "def": "A test set that satisfies TR and from which no single test can be removed.",
+   "home": "rev:coverage-subsumption"
+  },
+  "minimum": {
+   "name": "minimum test set",
+   "def": "A test set that satisfies TR with the fewest tests possible: no smaller set satisfies it.",
+   "home": "rev:coverage-subsumption"
+  },
+  "def": {
+   "name": "definition (def)",
+   "def": "A location where a value for a variable is stored into memory.",
+   "home": "rev:defs-uses"
+  },
+  "use": {
+   "name": "use",
+   "def": "A location where a variable's value is read.",
+   "home": "rev:defs-uses"
+  },
+  "du-pair": {
+   "name": "du-pair",
+   "def": "A def of a variable and a use of the same variable, written (def node, use node).",
+   "home": "rev:du-pairs-x"
+  },
+  "def-clear": {
+   "name": "def-clear",
+   "def": "A path is def-clear for v when no node or edge on it gives v another value.",
+   "home": "rev:du-pairs-x"
+  },
+  "du-path": {
+   "name": "du-path",
+   "def": "A simple path, def-clear for v, from a def of v to a use of v.",
+   "home": "rev:du-pairs-x"
+  },
+  "du-tours": {
+   "name": "du-tours",
+   "def": "A test path du-tours d for v when it tours d and the part taken is def-clear for v.",
+   "home": "rev:df-criteria"
+  },
+  "local use": {
+   "name": "local use",
+   "def": "A use that a def earlier in the same node always reaches. It is not counted, since there is nothing to test.",
+   "home": "rev:pi-defs"
+  },
+  "fault": {
+   "name": "fault",
+   "def": "A static flaw in the code, design or requirements that may cause incorrect behavior.",
+   "home": "rev:fault-error-failure"
+  },
+  "error": {
+   "name": "error",
+   "def": "An incorrect internal state that is the manifestation of some fault.",
+   "home": "rev:fault-error-failure"
+  },
+  "failure": {
+   "name": "failure",
+   "def": "Observable incorrect behavior of the software.",
+   "home": "rev:fault-error-failure"
+  },
+  "path": {
+   "name": "path",
+   "def": "A sequence of nodes in which each pair of neighbours is an edge. Its length is the number of edges.",
+   "home": "rev:paths-reach"
+  },
+  "test path": {
+   "name": "test path",
+   "def": "A path from an initial node to a final node: one run of the program.",
+   "home": "rev:test-paths"
+  },
+  "visits": {
+   "name": "visits",
+   "def": "A test path visits every node and edge in it.",
+   "home": "rev:test-paths"
+  },
+  "tours": {
+   "name": "tours",
+   "def": "A test path p tours a path q when q is a subpath of p.",
+   "home": "rev:test-paths"
+  },
+  "sidetrip": {
+   "name": "tour with sidetrips",
+   "def": "p tours q with sidetrips when every edge of q is in p, in order: p may leave q and come back to the same node.",
+   "home": "rev:touring"
+  },
+  "detour": {
+   "name": "tour with detours",
+   "def": "p tours q with detours when every node of q is in p, in order: p may come back at a later node and skip an edge of q.",
+   "home": "rev:touring"
+  },
+  "test case": {
+   "name": "test case",
+   "def": "Test case values, prefix values, postfix values and expected results for one complete run and evaluation.",
+   "home": "rev:test-case-parts"
+  },
+  "test oracle": {
+   "name": "test oracle",
+   "def": "What compares the actual output with the expected results and says pass or fail.",
+   "home": "rev:test-case-parts"
+  },
+  "test requirement": {
+   "name": "test requirement",
+   "def": "A specific thing that must be satisfied or covered during testing, such as \"execute statement 42\".",
+   "home": "rev:criteria-structures"
+  },
+  "test criterion": {
+   "name": "test criterion",
+   "def": "A collection of rules and a process that define test requirements.",
+   "home": "rev:criteria-structures"
+  },
+  "test double": {
+   "name": "test double",
+   "def": "A stand-in for a real part in a test. A stub returns fixed answers; a mock also records how it was called.",
+   "home": "rev:testable-design"
+  },
+  "testability": {
+   "name": "testability",
+   "def": "The degree to which a system makes it easy to set test criteria and run tests that check them.",
+   "home": "rev:testability"
+  },
+  "design specification": {
+   "name": "design specification",
+   "def": "A description of the behaviour the software should show, written for the design rather than read off the code. Often called a model of the software.",
+   "home": "ch8:design-specs"
+  },
+  "sequencing constraint": {
+   "name": "sequencing constraint",
+   "def": "A rule on the order in which methods may be called, such as a push(o) before each pop().",
+   "home": "ch8:constraints"
+  },
+  "push(o)": {
+   "name": "push(o)",
+   "def": "Stack method: adds object o on top of the stack.",
+   "home": "ch8:constraints",
+   "match": "^push\\("
+  },
+  "pop()": {
+   "name": "pop()",
+   "def": "Stack method: removes the top object. A push(o) must come before each pop().",
+   "home": "ch8:constraints",
+   "match": "^pop\\("
+  },
+  "isEmpty()": {
+   "name": "isEmpty()",
+   "def": "Stack method: asks whether anything is left on the stack.",
+   "home": "ch8:constraints",
+   "match": "^isEmpty\\("
+  },
+  "enQueue()": {
+   "name": "enQueue(e)",
+   "def": "Queue method: adds element e at the end. Its postcondition: e is on the end of the queue.",
+   "home": "ch8:queue",
+   "match": "^enQueue\\("
+  },
+  "deQueue()": {
+   "name": "deQueue()",
+   "def": "Queue method: removes the front element. Its precondition (at least one element on the queue) implies enQueue() must be called before deQueue().",
+   "home": "ch8:queue",
+   "match": "^deQueue\\("
+  },
+  "postcondition": {
+   "name": "postcondition",
+   "def": "What a method guarantees when it returns.",
+   "home": "ch8:queue"
+  },
+  "open(f)": {
+   "name": "open(f)",
+   "def": "FileADT method: opens the file named f. Written open() in the path questions.",
+   "home": "ch8:fileadt",
+   "match": "^open\\("
+  },
+  "write(t)": {
+   "name": "write(t)",
+   "def": "FileADT method: writes a line of text t to the open file. Written write() in the path questions.",
+   "home": "ch8:fileadt",
+   "match": "^write\\("
+  },
+  "close()": {
+   "name": "close()",
+   "def": "FileADT method: closes the file and makes it unavailable.",
+   "home": "ch8:fileadt",
+   "match": "^close\\("
+  },
+  "rule": {
+   "name": "FileADT rules 1 to 6",
+   "def": "1: open before every write. 2: open before every close. 3: no write after a close unless an open is between. 4: a write should come before every close (the only should rule). 5: no close after a close unless an open is between. 6: no open after an open unless a close is between.",
+   "home": "ch8:fileadt"
+  },
+  "must and should": {
+   "name": "must and should",
+   "def": "Breaking a must rule is a fault. Breaking a should rule is a potential fault: the software will not necessarily fail.",
+   "home": "ch8:fileadt"
+  },
+  "client": {
+   "name": "client",
+   "def": "A class that uses another class, here one that calls FileADT's methods. Its control flow graph is labelled with the calls each node makes.",
+   "home": "ch8:static-a"
+  },
+  "static checking": {
+   "name": "static checking",
+   "def": "Looking in a client's graph for a path that breaks a sequencing rule, without running the program. Each rule becomes a path question.",
+   "home": "ch8:static-a"
+  },
+  "write-clear": {
+   "name": "write-clear",
+   "def": "A path with no write() on any node between its first and last node.",
+   "home": "ch8:static-a"
+  },
+  "undecidable": {
+   "name": "undecidable",
+   "def": "No algorithm can answer the question correctly for every program. Whether a path can execute is undecidable.",
+   "home": "ch8:why-dynamic"
+  },
+  "dynamic checking": {
+   "name": "dynamic checking",
+   "def": "Running the program with tests whose requirements each try to violate a sequencing constraint. In a correct program every such requirement is infeasible.",
+   "home": "ch8:why-dynamic"
+  },
+  "TR 1": {
+   "name": "TR 1 to TR 5, the dynamic test requirements for FileADT",
+   "def": "Cover every path that would break a rule: TR 1 start to a write() through no open(), TR 2 start to a close() through no open(), TR 3 close() to write(), TR 4 open() to close() through no write(), TR 5 open() to open() (rule 6).",
+   "home": "ch8:dynamic-trs",
+   "match": "^TR [1-5]$"
+  },
+  "finite state machine": {
+   "name": "finite state machine (FSM)",
+   "def": "A graph that describes how software variables change during execution: nodes are states, edges are transitions.",
+   "home": "ch8:fsm"
+  },
+  "state": {
+   "name": "state",
+   "def": "A node of an FSM: a set of values for the key variables.",
+   "home": "ch8:fsm"
+  },
+  "transition": {
+   "name": "transition",
+   "def": "An edge of an FSM: a possible change from one state to another.",
+   "home": "ch8:fsm"
+  },
+  "triggering event": {
+   "name": "triggering event (trigger)",
+   "def": "A change to a variable that causes a transition to be taken, if its guard is true at that moment.",
+   "home": "ch8:annotations"
+  },
+  "pre-state": {
+   "name": "pre-state",
+   "def": "The state a transition leaves.",
+   "home": "ch8:annotations"
+  },
+  "post-state": {
+   "name": "post-state",
+   "def": "The state a transition enters.",
+   "home": "ch8:annotations"
+  },
+  "state coverage": {
+   "name": "state coverage",
+   "def": "Node coverage on an FSM: execute every state.",
+   "home": "ch8:cover-fsm"
+  },
+  "transition coverage": {
+   "name": "transition coverage",
+   "def": "Edge coverage on an FSM: execute every transition.",
+   "home": "ch8:cover-fsm"
+  },
+  "transition-pair coverage": {
+   "name": "transition-pair coverage",
+   "def": "Edge-pair coverage on an FSM: execute every pair of consecutive transitions.",
+   "home": "ch8:cover-fsm"
+  },
+  "doTransition()": {
+   "name": "doTransition(button)",
+   "def": "Watch method that handles a press: on NEXT it moves to the next mode, otherwise it calls changeTime(button) on the current mode's time.",
+   "home": "ch8:watch",
+   "match": "^doTransition\\("
+  },
+  "changeTime()": {
+   "name": "changeTime(button)",
+   "def": "Time method: UP adds a minute and DOWN takes one away, rolling the minute and hour over at the edges.",
+   "home": "ch8:watch",
+   "match": "^changeTime\\("
+  },
+  "nondeterminism": {
+   "name": "nondeterminism",
+   "def": "Several possible next steps and nothing in the graph to choose between them.",
+   "home": "ch8:combine-cfgs"
+  },
+  "state variable": {
+   "name": "state variable",
+   "def": "A variable whose values define the state; usually fixed early in design.",
+   "home": "ch8:state-vars"
+  },
+  "maps to": {
+   "name": "maps to",
+   "def": "A name in the FSM on the left, the real call a test makes for it on the right.",
+   "home": "ch8:tradeoffs"
+  },
+  "unit name": {
+   "name": "a unit's name",
+   "def": "A method or function this slide names, written as it appears in the code or the figure.",
+   "home": "ch7:cfg-not-enough"
+  },
+  "class name": {
+   "name": "a class",
+   "def": "A class of the inheritance hierarchy in the figure.",
+   "home": "ch7:inheritance"
+  },
+  "code variable": {
+   "name": "a variable of the code",
+   "def": "A variable of the code on this slide; the text says its role: actual or formal parameter, local, shared or returned value.",
+   "home": "ch7:call-words"
+  },
+  "call-graph node": {
+   "name": "a node of the call graph",
+   "def": "One unit (a method or function). An edge into it means some unit calls it.",
+   "home": "ch7:call-graph"
+  },
+  "call edge": {
+   "name": "a call edge",
+   "def": "An edge of the call graph: the first unit contains a call to the second.",
+   "home": "ch7:call-graph"
+  },
+  "passes to": {
+   "name": "a value passing across a call",
+   "def": "The value on the left is passed into, or returned as, the variable on the right.",
+   "home": "ch7:call-words"
+  },
+  "C language": {
+   "name": "C, the programming language",
+   "def": "The C programming language, here as an example of a language whose units are functions."
+  },
+  "unit": {
+   "name": "unit",
+   "def": "A piece of code that can be called by name: a method in Java, a function in C.",
+   "home": "ch7:cfg-not-enough"
+  },
+  "coupling": {
+   "name": "coupling",
+   "def": "The dependency between two units: a call, or data they share.",
+   "home": "ch7:cfg-not-enough"
+  },
+  "integration testing": {
+   "name": "integration testing",
+   "def": "Testing the connections between units: their calls and the data that crosses them.",
+   "home": "ch7:cfg-not-enough"
+  },
+  "call graph": {
+   "name": "call graph",
+   "def": "A graph whose nodes are units; an edge from A to B means A contains a call to B.",
+   "home": "ch7:call-graph"
+  },
+  "Node Coverage": {
+   "name": "Node Coverage on a call graph (method coverage)",
+   "def": "Call every unit at least once.",
+   "home": "ch7:call-graph"
+  },
+  "Edge Coverage": {
+   "name": "Edge Coverage on a call graph (call coverage)",
+   "def": "Execute every call at least once; a unit called from two places is two requirements.",
+   "home": "ch7:call-graph"
+  },
+  "initial node": {
+   "name": "initial node",
+   "def": "Where tests enter the graph, drawn with an arrow in.",
+   "home": "ch7:draw-call-graph"
+  },
+  "final node": {
+   "name": "final node",
+   "def": "Where a path can stop, drawn with a heavy ring. In a call graph, a unit where a chain of calls can end.",
+   "home": "ch7:draw-call-graph"
+  },
+  "module": {
+   "name": "module",
+   "def": "A collection of related units; a Java class is one.",
+   "home": "ch7:stack"
+  },
+  "indirect call": {
+   "name": "indirect call",
+   "def": "A call through a function pointer: which function runs is decided during execution.",
+   "home": "ch7:cg-hard"
+  },
+  "dynamic binding": {
+   "name": "dynamic binding",
+   "def": "A call on an object runs the method of the object's actual type, chosen at run time.",
+   "home": "ch7:inheritance"
+  },
+  "inheritance hierarchy": {
+   "name": "inheritance hierarchy",
+   "def": "The classes and which class extends which. Its edges are not calls or execution.",
+   "home": "ch7:inheritance"
+  },
+  "parameter coupling": {
+   "name": "parameter coupling",
+   "def": "Data crosses between units as values passed in calls.",
+   "home": "ch7:design-data-flow"
+  },
+  "shared data coupling": {
+   "name": "shared data coupling",
+   "def": "Two units use the same object or global variable.",
+   "home": "ch7:design-data-flow"
+  },
+  "external device coupling": {
+   "name": "external device coupling",
+   "def": "Two units use the same file or other external medium.",
+   "home": "ch7:design-data-flow"
+  },
+  "coupling variable": {
+   "name": "coupling variable",
+   "def": "A variable defined in one unit and used in another.",
+   "home": "ch7:design-data-flow"
+  },
+  "caller": {
+   "name": "caller",
+   "def": "The unit that invokes another.",
+   "home": "ch7:call-words"
+  },
+  "callee": {
+   "name": "callee",
+   "def": "The unit that is called.",
+   "home": "ch7:call-words"
+  },
+  "call site": {
+   "name": "call site",
+   "def": "The statement or node where the call appears, in the caller.",
+   "home": "ch7:call-words"
+  },
+  "actual parameter": {
+   "name": "actual parameter",
+   "def": "The variable in the caller whose value is passed.",
+   "home": "ch7:call-words"
+  },
+  "formal parameter": {
+   "name": "formal parameter",
+   "def": "The variable in the callee that receives the value.",
+   "home": "ch7:call-words"
+  },
+  "interface": {
+   "name": "interface",
+   "def": "The mapping from actual to formal parameters, plus shared data and return values: all integration testing looks at.",
+   "home": "ch7:call-words"
+  },
+  "last-def": {
+   "name": "last-def",
+   "def": "A node that defines a variable and has a def-clear path through a call site (or a return) to a use in the other unit.",
+   "home": "ch7:last-def-first-use"
+  },
+  "first-use": {
+   "name": "first-use",
+   "def": "A node that uses a variable and is reached def-clear and use-clear from the call site (caller) or the entry (callee).",
+   "home": "ch7:first-use"
+  },
+  "use-clear": {
+   "name": "use-clear path",
+   "def": "A path on which no node between its ends uses the variable.",
+   "home": "ch7:first-use"
+  },
+  "transfer": {
+   "name": "the transfer",
+   "def": "Assigning a returned value to a variable in the caller, as in y = G (x). It is part of passing the value, not a use.",
+   "home": "ch7:first-use"
+  },
+  "coupling du-pair": {
+   "name": "coupling du-pair",
+   "def": "A last-def and a first-use of the same value, on the two sides of one interface. Written (unit, variable, line) → (unit, variable, line).",
+   "home": "ch7:coupling-pairs"
+  },
+  "coupling du-path": {
+   "name": "coupling du-path",
+   "def": "A path from a last-def to a first-use, through the call site.",
+   "home": "ch7:coupling-pairs"
+  },
+  "All-Coupling-Def": {
+   "name": "All-Coupling-Def",
+   "def": "For every last-def, a path to at least one first-use.",
+   "home": "ch7:coupling-criteria"
+  },
+  "All-Coupling-Use": {
+   "name": "All-Coupling-Use",
+   "def": "For every last-def, a path to every first-use it reaches.",
+   "home": "ch7:coupling-criteria"
+  },
+  "All-Coupling-du-Paths": {
+   "name": "All-Coupling-du-Paths",
+   "def": "Every simple path from every last-def to every first-use; sidetrips allowed.",
+   "home": "ch7:coupling-criteria"
+  },
+  "transitive pair": {
+   "name": "transitive pair",
+   "def": "A last-def in A paired with a first-use in C, when A calls B and B calls C. Coupling data flow does not consider them.",
+   "home": "ch7:coupling-cautions"
+  },
+  "program variable": {
+   "name": "a variable of the program",
+   "def": "A variable of the program under test, such as curTemp or override in Thermostat. A test sets it directly or through a setter method; a clause reads it.",
+   "home": "ch12:thermostat-code"
+  },
+  "refine": {
+   "name": "refine a row",
+   "def": "Turn a row of truth values into values for the program variables that give every clause the row's value. Many different values can give the same row.",
+   "home": "ch12:pc-values"
+  },
+  "row": {
+   "name": "a row (truth assignment)",
+   "def": "One truth value per clause, in order (a, b, c, d): T or t is true, F or f is false; the major clause's letter is in capitals. Row N counts truth-table lines from all true = 1.",
+   "home": "ch12:acc-values"
+  },
+  "line number": {
+   "name": "a line of the listing",
+   "def": "A line of the method's listing, numbered as in the book. A predicate is named by its line, such as lines 28 to 30.",
+   "home": "ch12:thermostat-code"
+  },
+  "internal variable": {
+   "name": "internal variable",
+   "def": "A variable local to the method, such as dTemp, that a test cannot set directly. Its value must be produced through the inputs and the program state.",
+   "home": "ch12:dtemp"
+  },
+  "control": {
+   "name": "control an internal variable",
+   "def": "Set inputs and program state so the program itself gives an internal variable the wanted value, instead of editing the code.",
+   "home": "ch12:dtemp"
+  },
+  "reachability condition": {
+   "name": "reachability condition",
+   "def": "The condition, over the clauses, that a run must meet to arrive at a line. The first decision of a method has True.",
+   "home": "ch12:reachability"
+  },
+  "prefix values": {
+   "name": "prefix values",
+   "def": "The inputs a test needs to get the run to the decision under test, before the values that set its clauses.",
+   "home": "ch12:reachability"
+  },
+  "solving for inputs": {
+   "name": "solving for inputs",
+   "def": "Working back from a row to program inputs: write the row, write each clause as an inequality with the fixed values put in, pick a value, recheck every clause, then write the test.",
+   "home": "ch12:pc-backward"
+  },
+  "short circuit": {
+   "name": "short-circuit evaluation",
+   "def": "Java stops evaluating && and || as soon as the result is known, so some clauses are never read in a test.",
+   "home": "ch12:cc-short"
+  },
+  "transform": {
+   "name": "transform a predicate",
+   "def": "Rewrite a multi-clause predicate as nested ifs with one clause each. Branch coverage of the rewrite does not give active clause coverage of the original.",
+   "home": "ch12:transform-and"
+  },
+  "side effect": {
+   "name": "side effect",
+   "def": "A change a clause makes while it is evaluated, such as a method call that changes a variable another clause reads.",
+   "home": "ch12:side-effects"
+  },
+  "use case": {
+   "name": "use case",
+   "def": "One thing an actor does with the software, as UML requirements describe it: drawn as an oval, then written out as steps and alternatives.",
+   "home": "ch9:use-cases"
+  },
+  "actor": {
+   "name": "actor (use cases)",
+   "def": "A human or a software component that uses the software being modelled; drawn as a stick figure.",
+   "home": "ch9:use-cases"
+  },
+  "alternative": {
+   "name": "alternative (use cases)",
+   "def": "A choice or condition during a use case that takes the run off its main steps, such as a wrong PIN. It becomes a branch in the activity graph.",
+   "home": "ch9:elaboration"
+  },
+  "activity diagram": {
+   "name": "activity diagram (activity graph)",
+   "def": "A UML diagram of the flow among activities. For a use case, its action states are the user-level steps and its sequential branches the alternatives.",
+   "home": "ch9:find-graph"
+  },
+  "action state": {
+   "name": "action state",
+   "def": "A node of an activity graph for one step the actor or the system performs; drawn as a rounded box.",
+   "home": "ch9:find-graph"
+  },
+  "sequential branch": {
+   "name": "sequential branch",
+   "def": "A node of an activity graph that picks one way out by a guard; drawn as a diamond. Alternatives become branches.",
+   "home": "ch9:find-graph"
+  },
+  "guard (activity)": {
+   "name": "guard, on an activity graph",
+   "def": "The condition in brackets on an edge out of a branch, such as [card expired]. The run takes the edge whose guard is true.",
+   "home": "ch9:find-graph"
+  },
+  "scenario": {
+   "name": "use case scenario",
+   "def": "An instance of a use case: a complete path through its graph that makes sense to the users. Specified path coverage takes the scenarios as its set S.",
+   "home": "ch9:scenarios"
+  }
+ }
+}

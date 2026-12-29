@@ -1,0 +1,36 @@
+0 start h1608 
+1 burst h1397 
+2 noise-rate h1468 
+3 redundancy h1403 
+4 detect-or-correct h1544 
+5 codewords h1414 
+6 cube h1590 
+9 distance h1538 
+10 dmin h1577 
+11 linear h1570 
+14 parity-bit h1412 
+15 parity-misses h1497 
+16 parity-2d h1398 
+17 parity-2d-misses h1607 
+20 why-division h1716 
+21 crc-sender h1104 scroll: nt-disp auto 100>28
+22 crc-receiver h1514 
+23 cyclic-table h1429 
+24 poly h1469 
+25 poly-division h1001 
+28 error-pattern h1644 
+29 choose-divisor h1550 
+30 burst-rule h1654 
+31 crc32 h1421 
+34 checksum-idea h1722 
+35 checksum-hex h1087 scroll: nt-disp auto 103>28
+36 checksum-receiver h1717 
+39 fec h1438 ov: sender x frame, damaged; receiver x frame, damaged; sender x frame, damaged; receiver x frame, damaged
+40 correct-distance h1642 
+41 overlap h1496 
+42 ham-size h1519 
+43 ham-sender h996 scroll: nt-disp auto 143>28
+44 ham-receiver h1505 
+46 compare h1633 
+48 finish h1959 
+ERR []

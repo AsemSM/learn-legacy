@@ -1,0 +1,278 @@
+{
+ "terms": {
+  "rev telecommunication": {
+   "name": "telecommunication",
+   "def": "Communication at a distance.",
+   "home": "rev:road"
+  },
+  "rev mesh": {
+   "name": "full mesh",
+   "def": "A network in which every device has its own link to every other device: n(n − 1)/2 links.",
+   "home": "rev:road"
+  },
+  "rev n": {
+   "name": "n",
+   "def": "The number of devices in the network, 6 in the figure.",
+   "home": "rev:road"
+  },
+  "rev LAN": {
+   "name": "local area network (LAN)",
+   "def": "A network inside one building or campus.",
+   "home": "rev:road"
+  },
+  "rev WAN": {
+   "name": "wide area network (WAN)",
+   "def": "A network that spans cities, countries or the world.",
+   "home": "rev:road"
+  },
+  "rev router": {
+   "name": "router",
+   "def": "A device that joins different networks and directs packets from one to the next.",
+   "home": "rev:road"
+  },
+  "rev circuit switching": {
+   "name": "circuit switching",
+   "def": "Reserving one path from end to end for one pair of users until they finish.",
+   "home": "rev:packets"
+  },
+  "rev packet switching": {
+   "name": "packet switching",
+   "def": "Cutting data into packets that travel one by one over links shared by many users.",
+   "home": "rev:packets"
+  },
+  "rev encapsulation": {
+   "name": "encapsulation",
+   "def": "Wrapping the unit from the layer above in a layer's own header. The receiver undoes it.",
+   "home": "rev:wrapping"
+  },
+  "rev DNS": {
+   "name": "Domain Name System (DNS)",
+   "def": "The system of servers that turns a name such as www.besttoys.com into an IP address.",
+   "home": "rev:dns-tree"
+  },
+  "rev domain": {
+   "name": "domain",
+   "def": "A branch of the name tree: one name and everything below it.",
+   "home": "rev:dns-tree"
+  },
+  "rev zone": {
+   "name": "zone",
+   "def": "The part of the name tree that one server stores and is responsible for.",
+   "home": "rev:dns-tree"
+  },
+  "rev recursive": {
+   "name": "recursive resolution",
+   "def": "Each server finds the complete answer for the one who asked it, by asking the next server itself.",
+   "home": "rev:ask-around"
+  },
+  "rev iterative": {
+   "name": "iterative resolution",
+   "def": "Each server answers at once, with the address or with the next server to ask. The asking server does all the steps itself.",
+   "home": "rev:ask-around"
+  },
+  "rev TTL": {
+   "name": "time to live (TTL)",
+   "def": "The number of seconds a stored DNS answer may be reused.",
+   "home": "rev:ask-around"
+  },
+  "rev UDP": {
+   "name": "User Datagram Protocol (UDP)",
+   "def": "The simple transport protocol: ports and a checksum, no connection, no acknowledgment, no resending.",
+   "home": "rev:udp"
+  },
+  "rev user datagram": {
+   "name": "user datagram",
+   "def": "A UDP packet: 8 bytes of header and the data.",
+   "home": "rev:udp"
+  },
+  "rev port number": {
+   "name": "port number",
+   "def": "A 16-bit number that picks one program on a machine.",
+   "home": "rev:sockets"
+  },
+  "rev well-known port": {
+   "name": "well-known port",
+   "def": "A port from 0 to 1023, fixed for one service: 80 for HTTP, 53 for DNS, 21 for FTP control, 25 for SMTP.",
+   "home": "rev:sockets"
+  },
+  "rev ephemeral port": {
+   "name": "ephemeral port",
+   "def": "A temporary port that the operating system gives to a client for one session.",
+   "home": "rev:sockets"
+  },
+  "rev socket address": {
+   "name": "socket address",
+   "def": "An IP address together with a port number.",
+   "home": "rev:sockets"
+  },
+  "rev TCP": {
+   "name": "Transmission Control Protocol (TCP)",
+   "def": "The reliable transport protocol: a connection, numbered bytes, acknowledgments, resending, flow and congestion control.",
+   "home": "rev:handshake"
+  },
+  "rev HTTP": {
+   "name": "HyperText Transfer Protocol (HTTP)",
+   "def": "The request and response protocol of the Web, on port 80.",
+   "home": "rev:http-message"
+  },
+  "rev method": {
+   "name": "method",
+   "def": "The word that says what a request wants: GET reads, POST sends data, PUT replaces, DELETE removes.",
+   "home": "rev:http-message"
+  },
+  "rev status code": {
+   "name": "status code",
+   "def": "Three digits that tell how a request went: 200 OK, 304 not modified, 404 not found, 500 server error.",
+   "home": "rev:http-message"
+  },
+  "rev nonpersistent": {
+   "name": "nonpersistent connection",
+   "def": "A TCP connection that carries one request and one response, then closes. The default of HTTP/1.0.",
+   "home": "rev:connections"
+  },
+  "rev persistent": {
+   "name": "persistent connection",
+   "def": "A TCP connection that stays open for more requests. The default since HTTP/1.1.",
+   "home": "rev:connections"
+  },
+  "rev send window": {
+   "name": "window",
+   "def": "The range of packet numbers the sender may have on the way without an ACK.",
+   "home": "rev:window"
+  },
+  "rev S_f": {
+   "name": "S with an f (first)",
+   "def": "The oldest packet that is sent and not yet acknowledged.",
+   "home": "rev:window"
+  },
+  "rev S_n": {
+   "name": "S with an n (next)",
+   "def": "The next packet to send.",
+   "home": "rev:window"
+  },
+  "rev cumulative ACK": {
+   "name": "cumulative acknowledgment",
+   "def": "ACK n confirms everything before n and says that n is expected next.",
+   "home": "rev:go-back-n"
+  },
+  "rev GBN": {
+   "name": "Go-Back-N",
+   "def": "A way to repair losses: the receiver accepts only the expected packet, and after a time-out the sender repeats the lost packet and all after it.",
+   "home": "rev:go-back-n"
+  },
+  "rev SR": {
+   "name": "Selective Repeat",
+   "def": "A way to repair losses: the receiver keeps packets that arrive out of order, and only the lost packet is repeated.",
+   "home": "rev:selective-repeat"
+  },
+  "rev fast retransmission": {
+   "name": "fast retransmission",
+   "def": "Resending a segment after three repeated ACKs, without waiting for the timer.",
+   "home": "rev:tcp-bytes"
+  },
+  "rev rwnd": {
+   "name": "receive window (rwnd)",
+   "def": "The number of bytes the receiver still has room for. It is written in every segment the receiver sends.",
+   "home": "rev:flow-control"
+  },
+  "rev flow control": {
+   "name": "flow control",
+   "def": "Keeping the sender from sending more than the receiver can take.",
+   "home": "rev:flow-control"
+  },
+  "rev cwnd": {
+   "name": "congestion window (cwnd)",
+   "def": "The sender's own limit, changed by what it notices about the network.",
+   "home": "rev:congestion"
+  },
+  "rev MSS": {
+   "name": "maximum segment size (MSS)",
+   "def": "The largest amount of data one segment carries. cwnd is counted in it.",
+   "home": "rev:congestion"
+  },
+  "rev slow start": {
+   "name": "slow start",
+   "def": "The phase in which cwnd starts at 1 and doubles every round trip.",
+   "home": "rev:congestion"
+  },
+  "rev ssthresh": {
+   "name": "slow start threshold (ssthresh)",
+   "def": "The value of cwnd at which doubling stops and adding 1 begins.",
+   "home": "rev:congestion"
+  },
+  "rev congestion avoidance": {
+   "name": "congestion avoidance",
+   "def": "The phase in which cwnd grows by 1 every round trip.",
+   "home": "rev:congestion"
+  },
+  "rev stateless": {
+   "name": "stateless",
+   "def": "Keeping no memory of earlier requests.",
+   "home": "rev:second-visit"
+  },
+  "rev cookie": {
+   "name": "cookie",
+   "def": "A small value the server gives to the browser, which sends it back with every later request.",
+   "home": "rev:second-visit"
+  },
+  "rev proxy server": {
+   "name": "proxy server",
+   "def": "A computer that keeps copies of recent responses and answers for the real server.",
+   "home": "rev:second-visit"
+  },
+  "rev SMTP": {
+   "name": "Simple Mail Transfer Protocol (SMTP)",
+   "def": "The protocol that pushes mail to a mail server and from server to server, on port 25.",
+   "home": "rev:email"
+  },
+  "rev POP3": {
+   "name": "POP3",
+   "def": "A simple protocol for pulling mail from the mailbox to one device.",
+   "home": "rev:email"
+  },
+  "rev IMAP4": {
+   "name": "IMAP4",
+   "def": "A protocol for pulling mail that stays on the server, with folders, search and partial download.",
+   "home": "rev:email"
+  },
+  "rev MIME": {
+   "name": "MIME",
+   "def": "Additions to e-mail that turn pictures, sound and other languages into 7-bit text and back.",
+   "home": "rev:base64"
+  },
+  "rev Base64": {
+   "name": "Base64",
+   "def": "A code that writes every 6 bits as one safe character, so 3 bytes become 4 characters.",
+   "home": "rev:base64"
+  },
+  "rev FTP": {
+   "name": "File Transfer Protocol (FTP)",
+   "def": "A protocol for copying files, with a control connection on port 21 and a data connection for each file.",
+   "home": "rev:ftp"
+  },
+  "rev active mode": {
+   "name": "active mode",
+   "def": "The FTP mode in which the server opens the data connection, from port 20 to a port the client named.",
+   "home": "rev:ftp"
+  },
+  "rev passive mode": {
+   "name": "passive mode",
+   "def": "The FTP mode in which the client opens the data connection, to a port the server named.",
+   "home": "rev:ftp"
+  },
+  "rev SSH": {
+   "name": "Secure Shell (SSH)",
+   "def": "An encrypted way to log in to a distant machine and to carry files, on port 22.",
+   "home": "rev:ftp"
+  }
+ },
+ "symbols": [],
+ "synonyms": {
+  "proxy": "web cache",
+  "handshake": "syn ack connection establishment",
+  "tahoe": "taho congestion control",
+  "gbn": "go-back-n",
+  "sr": "selective repeat",
+  "dns": "name resolution nslookup"
+ }
+}

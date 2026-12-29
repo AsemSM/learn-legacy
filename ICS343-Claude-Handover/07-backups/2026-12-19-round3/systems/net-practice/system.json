@@ -1,0 +1,6 @@
+{
+ "id": "net-practice",
+ "title": "Fill-the-table answers, one mark per blank (networks)",
+ "files": ["engine.js", "drill-kit.js", "drill-addr.js", "drill-route.js", "drill-code.js", "drill-line.js", "drill-switch.js", "main.js", "drill.js"],
+ "registers": {"kinds": ["np-grid", "np-drill"]}
+}

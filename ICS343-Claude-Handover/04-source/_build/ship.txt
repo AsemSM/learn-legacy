@@ -1,0 +1,7 @@
+warning: Markdown export not embedded (the Copy / Download links stay hidden): public build: the Markdown export carries the private origin record, so it is left out
+built C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\_build\net343\index.html 3553 KB
+ERRORS []
+ERRORS []
+LEAK SCAN:
+slide word: c, English or a mix), keeping technical terms in English as on the slides.\n'+ 'WHO YOU ARE TEACHING: the student is learni
+SHIP OK (read the leak lines)

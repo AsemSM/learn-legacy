@@ -1,0 +1,1 @@
+const max = 10; console.log("hotels ran");

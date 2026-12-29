@@ -1,0 +1,1372 @@
+=== Slide 1 (rev-start) ===
+ICS 343, Midterm revision
+One click, from a browser to a server and back
+
+A student opens a laptop, types www.besttoys.com and presses Enter. A second later the page of a toy shop is on the screen.
+
+This revision follows that one click.
+
+The name must become an address. Two programs on two machines must find each other. The page must arrive complete, although the network loses packets, and not faster than the laptop or the network can take.
+
+Every topic of the first part of the course has its place somewhere on this trip: layers, DNS, UDP, TCP, HTTP, and at the end e-mail, FTP and SSH.
+
+Remember
+Ask at every step: what is still missing before the page can appear?
+
+=== Slide 2 (rev-road) ===
+Across the network
+Notes
+Mark for review
+No cable runs from you to the shop
+Start
+Across the network
+Finding the server
+Connect and ask
+When a packet is lost
+Not too fast
+After the first page
+
+The shop's server is in another country. Communication at a distance is called telecommunication.
+
+The simplest network has a cable between every two devices, a full mesh. Six devices have five cables each, and every cable is counted at both ends: 6 × 5 / 2 = 15. For n devices:
+
+links = n × (n − 1) / 2
+
+For the whole world that is hopeless, so devices share. Inside one building, in a local area network (LAN), they form a star, a ring or a bus. A wide area network (WAN) spans cities and countries.
+
+A router joins networks and directs data from one to the next. Thousands of networks joined this way are the Internet.
+
+full mesh: 15 links
+star: 6 links
+ring: 6 links
+bus: one shared cable
+
+Remember
+A full mesh of six needs 6 × 5 / 2 = 15 links. Routers join different networks.
+[Figure labels: full mesh: 15 links | star: 6 links | ring: 6 links | bus: one shared cable]
+
+=== Slide 3 (rev-packets) ===
+Across the network
+Notes
+Mark for review
+Reserve the road, or share it
+
+Many users now share the links. There are two ways.
+
+The old telephone network used circuit switching. Before anyone speaks, one path from end to end is reserved. It belongs to this call until the end, even while both sides are silent.
+
+A student who reads a page for a minute sends nothing in that minute. A reserved path would be wasted. So the Internet uses packet switching: data is cut into blocks called packets, and every packet travels on its own. One link carries packets of many users in turn.
+
+The price is waiting. A router receives a whole packet, stores it in a queue, then forwards it. If the queue is full, the packet is lost. Remember that for later.
+
+A
+B
+switch
+switch
+D
+E
+circuit: reserved for A and D
+A
+B
+R1
+R2
+D
+E
+packets: every link is shared
+A B A A B
+in turn
+
+Remember
+Circuit switching reserves one path for one pair. Packet switching shares every link, packet by packet.
+[Figure labels: A B switch switch D E circuit: reserved for A and D | A B R1 R2 D E packets: every link is shared A B A A B in turn]
+
+=== Slide 4 (rev-wrapping) ===
+Across the network
+Notes
+Mark for review
+Five layers, each with its own envelope
+
+The browser should not care about cables. So the work is split into five layers, and each layer uses the one below it.
+
+From the top: the browser hands down a message. The transport layer puts a header in front with port numbers: which program. The network layer adds IP addresses: which machine. The data-link layer adds link-layer addresses, which device is next on this link, and a trailer for finding errors.
+
+This wrapping is encapsulation. The receiver unwraps in the opposite order.
+
+A router opens the packet only up to the network layer. It reads the IP address and makes a new frame for the next link. So the link-layer addresses change on every link, and the IP addresses do not.
+
+Application
+message
+message
+Transport
+H4
+message
+segment
+port numbers
+Network
+H3
+H4
+message
+datagram
+IP addresses
+Data link
+H2
+H3
+H4
+message
+T2
+frame
+link-layer addresses
+Physical
+0100111010110010110
+bits
+
+H4, H3, H2: the header each layer adds. T2: the trailer.
+
+The older OSI model has seven layers. It splits two off the application layer: presentation (translation, encryption, compression) and session (synchronization).
+
+Remember
+Port: which program. IP address: which machine. Link-layer address: which device is next, new on every link.
+
+=== Slide 5 (rev-check-hop) ===
+Quick check 1 of 6, Across the network
+Notes
+
+The packet of our click reaches a router and leaves it on the next link. What does the router change?
+
+A
+The port numbers in the transport header
+B
+The source and destination IP addresses
+C
+The link-layer addresses of the frame
+D
+Nothing, it only repeats the bits
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 6 (rev-practice-s1) ===
+Practice, Across the network
+Notes
+Mark for review
+Practice questions
+
+2 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 6
+KEY
+In a fully connected mesh with six computers, how many links are needed?
+Question 10
+KEY
+Which layer in the TCP/IP model adds a header with the source and destination IP addresses?
+Start these questions
+All 13 questions on this section
+
+=== Slide 7 (rev-dns-tree) ===
+Finding the server
+Notes
+Mark for review
+A phone book too big for one machine
+Start
+Across the network
+Finding the server
+Connect and ask
+When a packet is lost
+Not too fast
+After the first page
+
+The packet needs an IP address, but the student typed a name. The Domain Name System (DNS) turns one into the other.
+
+One computer could never answer for all the names. So the names form a tree, and many servers hold a piece each.
+
+Read www.besttoys.com from the right. At the top is the root, below it com, then besttoys, then the machine www. A domain is a whole branch: com and everything under it.
+
+A zone is the part that one server is responsible for, a dashed box in the figure. The root server does not know the shop. It only knows which server looks after com. The server of the last zone holds the address itself; it is called authoritative.
+
+zone: root server
+zone: com server
+zone: shop's server
+root
+com
+org
+besttoys
+www
+mail
+
+Remember
+Domain: a branch of the name tree. Zone: the part of the tree one server manages.
+[Figure labels: zone: root server zone: com server zone: shop's server root com org besttoys www mail]
+
+=== Slide 8 (rev-ask-around) ===
+Finding the server
+Notes
+Mark for review
+Who does the asking?
+
+The laptop asks one machine only: the local server, usually run by the Internet provider. If that one does not know the name, the question climbs the tree. The figure numbers the messages.
+
+In recursive resolution, each server must bring back the full answer. It asks the next server itself, and the answer returns along the same chain.
+
+In iterative resolution, a server replies at once with what it knows: "ask that one". This reply is a referral. The local server contacts one server after another itself.
+
+In practice one lookup uses both: the laptop asks its local server recursively, and the local server goes on iteratively.
+
+The local server also keeps a copy of the answer, a cache. Its time to live (TTL) says for how many seconds the copy may be used.
+
+Recursive
+Iterative
+laptop
+local
+root
+com
+shop
+1, 8
+2, 7
+3, 6
+4, 5
+The laptop asks the local server
+The local server asks the root server
+The root server asks the com server
+The com server asks the shop's server
+The shop's server answers com with the address
+com passes the answer to the root server
+The root server passes it to the local server
+The local server tells the laptop
+
+Remember
+Recursive: find it for me. Iterative: tell me whom to ask next.
+[Figure labels: laptop local root com shop 1, 8 2, 7 3, 6 4, 5]
+
+=== Slide 9 (rev-udp) ===
+Finding the server
+Notes
+Mark for review
+One short question, one datagram
+
+The DNS question is tiny, and so is the answer. Arranging a connection first would take longer than asking. So it travels with UDP, the simplest transport protocol.
+
+UDP puts 8 bytes in front of the data and sends the result, a user datagram. The 8 bytes are four numbers of 2 bytes each, shown here in hexadecimal. 0035 is 53, the port of DNS. 002A is 42 bytes for header and data, so the question itself has 42 − 8 = 34 bytes.
+
+The checksum lets the receiver notice damage. It is optional: all zeros means it was not computed.
+
+There is nothing else: no connection, no acknowledgment, no resending, no "slow down". If no answer comes, the program asks again. Live video uses UDP too, because a picture that arrives late is useless.
+
+field	hex	meaning
+source port	CB84	52100
+destination port	0035	53
+total length	002A	42 bytes
+checksum	9C3F	used
+
+data: 42 − 8 = 34 bytes, client to server
+
+Remember
+UDP header: source port, destination port, total length, checksum; always 8 bytes. Data = length − 8.
+
+=== Slide 10 (rev-check-dns) ===
+Quick check 2 of 6, Finding the server
+Notes
+
+The local server asks the root server for www.besttoys.com, iteratively. What does the root server send back?
+
+A
+The IP address of www.besttoys.com
+B
+The address of a server for com
+C
+The address of the server for besttoys.com
+D
+An error, since the root does not know the name
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 11 (rev-practice-s2) ===
+Practice, Finding the server
+Notes
+Mark for review
+Practice questions
+
+3 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Book
+Question 1
+KEY
+A laptop looks up a name under com. The local server works iteratively, and nothing is in any cache. Put the messages in order.
+Book
+Question 3
+KEY
+A UDP header in hexadecimal:
+Question 8
+KEY
+In iterative resolution, the side that is looking for the address:
+Start these questions
+All 13 questions on this section
+
+=== Slide 12 (rev-sockets) ===
+Connect and ask
+Notes
+Mark for review
+Which program on that machine?
+Start
+Across the network
+Finding the server
+Connect and ask
+When a packet is lost
+Not too fast
+After the first page
+
+DNS answered: the shop is at 203.0.113.80. That finds the machine, but several programs run on it. A port number, 16 bits long, picks one.
+
+The shop's web server waits at port 80. Servers sit at well-known ports, so every client knows where to knock. The browser starts the conversation, so nobody needs to know its port in advance. The operating system lends it a free one, here 52100, for this one session: an ephemeral port.
+
+An IP address together with a port is a socket address. A program gets its end of the line by creating a socket. In the code, AF_INET means IPv4 addresses. SOCK_STREAM means the protocol TCP, our next step; SOCK_DGRAM would mean UDP.
+
+Laptop (client)
+192.0.2.15
+
+browser
+52100
+
+mail program
+52733
+
+Shop (server)
+203.0.113.80
+
+web server
+80
+
+mail server
+25
+
+In Python, the browser would create its socket like this
+
+s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+
+The three ranges of port numbers
+
+well-known
+0 to 1023
+registered
+1024 to 49,151
+dynamic or private
+49,152 to 65,535
+
+Remember
+Ports 0 to 1023 well-known, 1024 to 49,151 registered, 49,152 to 65,535 dynamic. The client gets a dynamic one.
+
+=== Slide 13 (rev-handshake) ===
+Connect and ask
+Notes
+Mark for review
+Three segments open, four close
+
+A page is long, and no byte of it may be missing. That needs TCP, which numbers every byte, confirms what arrived and sends again what did not. Its packets are called segments.
+
+First both sides agree where their numbers start: this is the connection. The laptop sends a start signal, SYN, with number 8000. A SYN uses up one number, as if it were one byte. So the server's acknowledgment, ACK, says 8001: "I expect 8001 next". The same segment carries the server's own SYN, 15,000, and the last ACK answers 15,001.
+
+An ACK number is always the next number expected.
+
+Press Close. The end signal, FIN, also uses up one number. Each direction is closed alone, because the other may still be sending: FIN, ACK, FIN, ACK. A server with nothing left to send puts its ACK and FIN into one segment, and three are enough.
+
+Open
+Close
+Laptop
+Server
+starts
+SYN
+seq 8000
+was waiting
+SYN + ACK
+seq 15,000, ack 8001
+open
+ACK
+seq 8001, ack 15,001
+open
+
+seq: the number of this segment. ack: the number expected next.
+
+Remember
+Open: SYN, SYN + ACK, ACK. Close: FIN in each direction. SYN and FIN each use up one number.
+
+=== Slide 14 (rev-http-message) ===
+Connect and ask
+Notes
+Mark for review
+Asking for the page
+
+The connection is open. Now the browser speaks HTTP, the language of the Web: the client sends a request, the server returns a response. Both begin with lines of plain text.
+
+The first line of the request holds a method, a path and a version. The method GET reads a page. POST sends data, such as a filled form. PUT replaces something on the server, DELETE removes it. Header lines follow, each a name and a value. An empty line ends them.
+
+The first line of the response has a status code. Its first digit says how it went: 2 all is well, 3 look elsewhere, 4 the client made a mistake, such as 404 for a missing page, 5 the server failed. After the headers and an empty line comes the body, the page itself.
+
+Request, from the browser
+
+GET /index.html HTTP/1.1
+Host: www.besttoys.com
+Accept: text/html
+(empty line)
+
+Response, from the server
+
+HTTP/1.1 200 OK
+Content-Type: text/html
+Content-Length: 2048
+(empty line)
+the page: 2048 bytes of HTML
+
+Remember
+Request: method, path, version. Response: version, status code, phrase. 2xx good, 3xx elsewhere, 4xx client, 5xx server.
+
+=== Slide 15 (rev-connections) ===
+Connect and ask
+Notes
+Mark for review
+One connection, or one for each picture?
+
+The page arrives, and the browser finds that it needs a picture as well. That is a second request. Does the connection still exist?
+
+With HTTP/1.0 it does not: the server closes after every response. This is a nonpersistent connection. The picture needs a new connection with a new handshake. A page with three pictures makes 4 objects, so 4 connections.
+
+HTTP/1.1 made the persistent connection the default. The server leaves the connection open until the client asks to close it or nothing happens for a while. All objects from one server can use one connection, and only one handshake is paid.
+
+Switch the figure between the two and count the handshakes.
+
+Nonpersistent
+Persistent
+Browser
+Server
+connection 1: handshake
+GET the page
+response
+the server closes
+connection 2: handshake
+GET the picture
+response
+the server closes
+
+Remember
+Nonpersistent (HTTP/1.0): one connection per object. Persistent (HTTP/1.1): one connection for many.
+
+=== Slide 16 (rev-check-http) ===
+Quick check 3 of 6, Connect and ask
+Notes
+
+A page contains five pictures, all on the same server. The browser uses nonpersistent connections. How many TCP connections are opened in total?
+
+A
+1
+B
+2
+C
+5
+D
+6
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 17 (rev-practice-s3) ===
+Practice, Connect and ask
+Notes
+Mark for review
+Practice questions
+
+One key question from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Book
+Question 1
+KEY
+A client opens a TCP connection. Its first number is 3000, the server's first number is 9500. Then the client sends 200 bytes. Fill in the numbers.
+Start these questions
+All 16 questions on this section
+
+=== Slide 18 (rev-window) ===
+When a packet is lost
+Notes
+Mark for review
+Sending ahead without losing track
+Start
+Across the network
+Finding the server
+Connect and ask
+When a packet is lost
+Not too fast
+After the first page
+
+The response is cut into packets, and any of them may get lost. So the receiver acknowledges with an ACK, and the sender keeps a copy until the ACK comes.
+
+Waiting after each packet would leave the line idle most of the time. Instead the sender may send a few packets ahead. How many is set by its window, 4 in the figure.
+
+Packets 2, 3 and 4 are sent and not yet acknowledged. The oldest of them is marked Sf, the next one to send Sn. The window covers 2 to 5, so only packet 5 may still go out.
+
+When the ACK for packet 2 arrives, the window slides one place to the right, and packet 6 may go too.
+
+The numbers here have 3 bits: after 7 they start again at 0. There must be more numbers than the window is wide, or an old packet could pass for a new one.
+
+0
+1
+^Sf
+2
+3
+4
+^Sn
+5
+6
+7
+0
+1
+the window, 4 packets wide
+0 and 1: acknowledged, copies thrown away
+2, 3, 4: sent, waiting for an ACK
+5: may be sent now
+6, 7, then 0, 1: wait until the window slides
+
+Sf: the first packet without an ACK, here 2.
+Sn: the next packet to send, here 5.
+
+Remember
+The window starts at the oldest unacknowledged packet. It slides when that packet is acknowledged.
+
+=== Slide 19 (rev-go-back-n) ===
+When a packet is lost
+Notes
+Mark for review
+Packet 1 is lost: go back and repeat
+
+The sender has a window of 4 and sends packets 0 to 3. Packet 1 gets lost. What should the receiver do with 2 and 3?
+
+The first answer keeps the receiver simple. It accepts only the packet it expects, so its own window is 1. Packets 2 and 3 are dropped, although they arrived well. Each time it sends ACK 1: "I still expect 1".
+
+Such an ACK is cumulative: ACK 1 says that everything before 1 has arrived. So one ACK can confirm many packets and slide the window by several places.
+
+ACK 2 never comes, and the sender's timer runs out. It goes back to packet 1 and sends 1, 2 and 3 again. That is why the method is called Go-Back-N.
+
+Sender
+Receiver
+packet 0
+timer runs
+packet 1
+✕ lost
+ACK 1
+0 accepted
+packet 2
+2 dropped
+ACK 1
+packet 3
+3 dropped
+ACK 1
+time-out
+packets 1, 2, 3
+all accepted
+ACK 4
+
+Remember
+Go-Back-N: receiver window 1, cumulative ACKs, everything from the lost packet on is sent again.
+
+=== Slide 20 (rev-selective-repeat) ===
+When a packet is lost
+Notes
+Mark for review
+The same loss, but nothing is thrown away
+
+Sending 2 and 3 twice is a waste. Selective Repeat avoids it with more memory at the receiver.
+
+Packet 1 is lost again. This time the receiver's window is as wide as the sender's, so it keeps 2 and 3 in a buffer and acknowledges each one. Here ACK 2 means something else than before: packet 2 itself has arrived, and nothing about the others.
+
+Only packet 1 stays without an ACK. Its timer runs out, and only packet 1 is sent again. When it arrives, the receiver delivers 1, 2 and 3 in order.
+
+If packet 1 is lost once more, the receiver waits with 2 and 3 in the buffer. If an ACK is lost, the timer of that packet runs out too, and the packet is sent again.
+
+Sender
+Receiver
+packet 0
+timer of 1 runs
+packet 1
+✕ lost
+ACK 0
+0 accepted
+packet 2
+2 kept
+ACK 2
+packet 3
+3 kept
+ACK 3
+time-out of 1
+packet 1
+delivers 1, 2, 3
+ACK 1
+
+Remember
+Selective Repeat: the receiver buffers, an ACK confirms one packet alone, only the lost packet is repeated.
+
+=== Slide 21 (rev-check-arq) ===
+Quick check 4 of 6, When a packet is lost
+Notes
+
+A sender with window 4 sends packets 4, 5, 6 and 7. Packet 5 is lost, the others arrive. What is sent again after the time-out?
+
+A
+Go-Back-N: 5, 6, 7. Selective Repeat: 5
+B
+Go-Back-N: 4, 5, 6, 7. Selective Repeat: 5
+C
+Go-Back-N: 5. Selective Repeat: 5, 6, 7
+D
+Both: only 5
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 22 (rev-tcp-bytes) ===
+When a packet is lost
+Notes
+Mark for review
+TCP takes something from both
+
+Our page travels with TCP, and TCP numbers bytes, not packets. The number of a segment is the number of its first byte.
+
+In the figure each segment carries 100 bytes. Bytes 701 to 800 are lost. The next segment, 801 to 900, arrives and is kept, as in Selective Repeat. But the ACK says 701 again: cumulative, as in Go-Back-N.
+
+After the time-out only 701 to 800 is sent again. It fills the gap, and the ACK jumps to 901.
+
+There is a faster sign of loss. If three more ACKs repeat the same number, the sender resends at once, without waiting for the timer. This is fast retransmission.
+
+Both ends need buffers: for the copies, and because one program writes faster than the other reads.
+
+Sender
+Receiver
+501 to 600
+601 to 700
+ACK 701
+all in order
+timer runs
+701 to 800
+✕ lost
+801 to 900
+kept, after a gap
+ACK 701
+the same number again
+time-out
+701 to 800
+gap filled
+ACK 901
+
+Remember
+TCP = cumulative ACKs (Go-Back-N) + buffering (Selective Repeat), counted in bytes.
+
+=== Slide 23 (rev-practice-s4) ===
+Practice, When a packet is lost
+Notes
+Mark for review
+Practice questions
+
+4 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Book
+Question 1
+KEY
+A sender with window 4 sends packets 0, 1, 2 and 3. Packet 1 is lost, the others arrive in order. What happens in each method?
+Question 7
+KEY
+A Go-Back-N sender sends packets 0, 1, 2, 3 and 4. Packet 1 is lost. Which packets are sent again after the time-out?
+Question 10
+KEY
+In Selective Repeat the oldest unacknowledged packet is Sf = 5, the next to send is Sn = 8, and the window size is 4. Which packets can the sender…
+Question 13
+KEY
+In Selective Repeat, what does an ACK for packet 5 mean?
+Start these questions
+All 16 questions on this section
+
+=== Slide 24 (rev-flow-control) ===
+Not too fast
+Notes
+Mark for review
+When the laptop reads too slowly
+Start
+Across the network
+Finding the server
+Connect and ask
+When a packet is lost
+Not too fast
+After the first page
+
+The server is fast. The laptop is busy, and its browser reads slowly. Bytes pile up in the receiving buffer, 800 bytes in the figure. When it is full, new ones would be lost.
+
+So the laptop writes into every segment it sends how many bytes it can still take: the receive window, rwnd.
+
+Follow the rows. 200 bytes arrive, and rwnd falls from 800 to 600. Then 300 arrive, while the browser reads 100: 400. It reads 200 more, and rwnd grows to 600.
+
+The sender never has more unacknowledged bytes on the way than rwnd. With rwnd = 0 it stops, and only sends one byte now and then to ask whether there is room again.
+
+This is flow control. It protects the receiver.
+
+1. empty at the start
+rwnd = 800
+800 free
+2. 200 bytes arrive
+rwnd = 600
+200 waiting
+600 free
+3. 300 arrive, 100 are read
+rwnd = 400
+400 waiting
+400 free
+4. 200 are read
+rwnd = 600
+200 waiting
+600 free
+
+The receiving buffer of the laptop, 800 bytes, after each event
+
+Remember
+rwnd = free space in the receiver's buffer. Flow control keeps the sender from flooding the receiver.
+
+=== Slide 25 (rev-congestion) ===
+Not too fast
+Notes
+Mark for review
+When the network itself is full
+
+The laptop has room, but a router on the way does not, and no router tells TCP. So the sender keeps a limit of its own, the congestion window, cwnd. It obeys the smaller of rwnd and cwnd.
+
+cwnd starts at one full segment, 1 MSS. Each round trip, out with the data and back with the ACKs, doubles it: 1, 2, 4, 8. This is slow start. Once cwnd reaches a limit called ssthresh, it grows by only 1 per round trip: congestion avoidance.
+
+When a loss is noticed, ssthresh is set to half of the cwnd of that moment. After a time-out at cwnd 8 it is 4, and cwnd itself goes back to 1.
+
+After three repeated ACKs the case is milder, since segments still arrive. The older TCP, Tahoe, falls to 1 anyway. The newer one, Reno, goes on from about half.
+
+Tahoe
+Reno
+0
+4
+8
+12
+16
+0
+2
+4
+6
+8
+10
+12
+14
+16
+18
+20
+round trips
+cwnd (MSS)
+ssthresh 16
+ssthresh 4
+ssthresh 6
+time-out
+3 repeated ACKs
+
+Tahoe, round 13: ssthresh = 12 / 2 = 6 and cwnd = 1, the same as after a time-out.
+
+Remember
+The sender obeys the smaller of rwnd and cwnd. Time-out: cwnd = 1. Three repeated ACKs: Tahoe 1, Reno about half.
+[Figure labels: 0 4 8 12 16 0 2 4 6 8 10 12 14 16 18 20 round trips cwnd (MSS) ssthresh 16 ssthresh 4 ssthresh 6 time-out 3 repeated ACKs]
+
+=== Slide 26 (rev-check-rate) ===
+Quick check 5 of 6, Not too fast
+Notes
+
+The receiver advertises rwnd = 20 MSS, and cwnd is 16 MSS. Now a time-out occurs. How much may the sender send next?
+
+A
+8 MSS
+B
+1 MSS
+C
+16 MSS
+D
+20 MSS
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 27 (rev-practice-s5) ===
+Practice, Not too fast
+Notes
+Mark for review
+Practice questions
+
+6 questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Book
+Question 1
+A receiver has a buffer of 2000 bytes, empty at the start. Fill in the window it advertises after each event.
+Book
+Question 2
+A TCP sender starts with cwnd = 1 MSS and ssthresh = 8 MSS. Fill in cwnd after each round trip. In round 6 three repeated ACKs arrive, so the sender…
+Book
+Question 3
+A sender may send 12 MSS according to rwnd, but it sends only 5 MSS and waits. What is the reason?
+Question 4
+What is the primary function of TCP flow control?
+Question 5
+Which TCP field tells how much data the receiver can still accept?
+Question 6
+Which TCP feature keeps the sender from overflowing the receiver's buffer?
+Start these questions
+Open this section in Practice
+
+=== Slide 28 (rev-second-visit) ===
+After the first page
+Notes
+Mark for review
+The shop remembers, the browser too
+Start
+Across the network
+Finding the server
+Connect and ask
+When a packet is lost
+Not too fast
+After the first page
+
+The student puts a toy in the cart. But HTTP is stateless: the server treats each request as if it were the first. How can it know whose cart this is?
+
+In its first response the shop adds a line: Set-Cookie: 12343. The browser stores this small cookie and returns it with every later request. With Max-Age=3600 it would live for 3600 seconds.
+
+The browser also keeps a copy of the picture, a cache. The next day it asks for the picture only if it has changed since then. It has not, so the answer is 304, with no body, and the copy is used.
+
+A proxy server keeps such copies for a whole company. If it has the page, it answers itself (a hit). If not (a miss), it fetches the page, stores it and passes it on.
+
+Browser
+Shop
+GET the first page
+stores 12343
+200 OK
+Set-Cookie: 12343
+opens a file for 12343
+GET the picture
+Cookie: 12343
+the same customer
+keeps a copy
+200 OK, the picture
+the next day
+GET the picture
+If-Modified-Since: (date of the copy)
+uses its copy
+304 Not Modified
+no body
+
+Remember
+Cookies give the stateless Web a memory. Caches save fetching the same thing twice.
+
+=== Slide 29 (rev-email) ===
+After the first page
+Notes
+Mark for review
+A letter for someone who is offline
+
+The shop sends a confirmation by e-mail. The pattern of the Web does not fit here: the student's laptop may be switched off, so it cannot wait for mail like a server.
+
+Therefore two mail servers stand in between, and they are always on. The shop's mail program gives the message to its own server, which passes it to the student's server. Both steps use SMTP, and in both the sender pushes.
+
+There the message waits in a mailbox. The last step is turned around: the student's laptop pulls it when it is ready, with POP3 or IMAP4.
+
+POP3 simply downloads. IMAP4 keeps the mail on the server, with folders and search, so a phone and a laptop show the same.
+
+SMTP
+SMTP
+POP3, IMAP4
+shop
+mail server
+of the shop
+mail server
+of the student
+student
+push
+push
+pull
+
+Remember
+SMTP pushes, twice. POP3 or IMAP4 pulls, at the end.
+[Figure labels: SMTP SMTP POP3, IMAP4 shop mail server of the shop mail server of the student student push push pull]
+
+=== Slide 30 (rev-base64) ===
+After the first page
+Notes
+Mark for review
+A picture in a system built for letters
+
+The confirmation has a small picture. But SMTP was made for plain English text and carries only 7-bit characters. An addition called MIME turns other data into such text before sending, and back after arrival.
+
+One way is Base64. Take three bytes, 24 bits, and cut them into four groups of 6. Six bits are a value from 0 to 63, and a table gives one safe character for each: A to Z are 0 to 25, a to z are 26 to 51, the digits 0 to 9 are 52 to 61, then + and /.
+
+So 3 bytes become 4 characters.
+
+If only two bytes or one are left, the last group is filled up with zeros, and a sign = stands for each missing group. Press the other two cases.
+
+Three bytes
+Two bytes
+One byte
+
+the bytes
+
+11001100
+10000001
+00111001
+
+cut into groups of 6
+
+110011
+001000
+000100
+111001
+
+value of each group
+
+51
+8
+4
+57
+
+character from the table
+
+z
+I
+E
+5
+
+Remember
+3 bytes = 24 bits = 4 groups of 6 = 4 characters. Two bytes left: one =. One byte left: two.
+
+=== Slide 31 (rev-ftp) ===
+After the first page
+Notes
+Mark for review
+Two connections for one file
+
+The shop's owner uploads new pictures with FTP, the File Transfer Protocol. Commands go over the control connection to port 21, open for the whole session. Each file gets its own data connection, so commands and files can move at the same time.
+
+Who opens the data connection? In active mode the client names a port of its own, and the server connects to it from port 20. Firewalls, which guard a network, often block such a visitor from outside. In passive mode the server names a port, and the client opens both connections.
+
+FTP sends even the password as plain text. So does TELNET, the old way to log in to a distant machine. SSH, on port 22, replaced it: it encrypts the login, and file transfers too.
+
+Active mode
+Passive mode
+Client
+FTP server
+control, from 6120
+PORT 6121
+to port 21
+OK
+port 21
+port 6121
+data connection
+to port 6121
+port 20 opens it
+OK, then the file
+
+Remember
+FTP control: port 21. Active: the server opens the data connection, from port 20. Passive: the client opens it.
+
+=== Slide 32 (rev-check-ftp) ===
+Quick check 6 of 6, After the first page
+Notes
+
+A laptop behind a firewall switches FTP to passive mode. How is the data connection opened now?
+
+A
+By the server, from its port 20
+B
+By the client, to port 21 of the server
+C
+By the client, to a port the server has named
+D
+By the server, to a port the client has named
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 33 (rev-practice-s6) ===
+Practice, After the first page
+Notes
+Mark for review
+Practice questions
+
+One key question from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Book
+Question 1
+KEY
+Base64 turns 24 bits into four characters. Fill in the missing stages for the three bytes 4E 65 74. (A to Z are 0 to 25, a to z are 26 to 51, 0 to 9…
+Start these questions
+All 15 questions on this section
+
+=== Slide 34 (rev-finish) ===
+End of Chapter 1, 9, 10
+You haven't tried the checks yet.
+0/6
+0 of 6 right first try
+Answer the quick checks to see what to review.
+Start the checks
+Practice Chapter 1, 9, 10
+Start this chapter again
+That was the last chapter
+Mix the book questions from every chapter, or pick a chapter to go back to.
+Practice every chapter
+All chapters
+Key points
+A full mesh of n devices needs n(n − 1)/2 links. The Internet shares links instead: it cuts data into packets, and routers pass them on.
+Port numbers pick the program (transport), IP addresses pick the machine (network), link-layer addresses pick the next device (data link). Only the last kind changes on the way.
+Recursive: each server finds the whole answer for the one who asked. Iterative: each server only says whom to ask next.
+UDP: 8 bytes of header, no connection, no acknowledgment, no resending. TCP: connection, numbered bytes, acknowledgments, flow and congestion control.
+SYN, SYN + ACK, ACK opens a connection. An acknowledgment number is the next byte expected.
+HTTP/1.0 closes after each response, HTTP/1.1 keeps the connection open.
+After a loss, Go-Back-N sends the lost packet and all after it; Selective Repeat sends only the lost one, because the receiver kept the rest.
+rwnd protects the receiver, cwnd protects the network; the sender obeys the smaller one.
+Mail is pushed with SMTP and pulled with POP3 or IMAP4. Base64 turns 3 bytes into 4 characters.
+FTP: control on port 21, data apart. Active: the server opens the data connection. Passive: the client does.
+Read: Data Communications and Networking with TCP/IP Protocol Suite, 6th edition: chapters 1, 9 and 10
+[Figure labels: 0/6]
+
+
+########## QUESTIONS ##########
+
+GR-10. A UDP datagram arrives with a checksum that does not fit. What happens?
+   0) The receiver asks the sender to send it again
+   1) The receiver drops it and tells nobody
+   2) The receiver repairs the wrong bits with the checksum
+   3) The receiver delivers it with a warning to the program
+
+GR-15. Opening a TCP connection takes three segments, closing it can take four. Why the difference?
+   0) Closing needs one extra segment to delete the buffers
+   1) FIN does not use up a sequence number, so it must be confirmed twice
+   2) The client must prove its address once more before it leaves
+   3) The server may still have data to send, so its FIN cannot always travel with its ACK
+
+GR-22. A sender may send 12 MSS according to rwnd, but it sends only 5 MSS and waits. What is the reason?
+   0) Its congestion window is 5 MSS
+   1) The receiver's buffer has room for only 5 MSS
+   2) Seven of its segments have been lost
+   3) The server has only five ports free
+
+GR-26. Two clients in one company ask the same proxy server for the same page, one after the other. The page has not changed. What happens at the second request?
+   0) The proxy passes the request on and returns the answer of the web server
+   1) The proxy refuses, because it has served the page already
+   2) The proxy answers from its own copy
+   3) The web server sends the page straight to the second client
+
+QM-1. What does the term "telecommunication" refer to?
+   0) Communication at a distance
+   1) Local communication
+   2) Communication within a network
+   3) Communication between devices
+
+QM-2. In a fully connected mesh with six computers, how many links are needed?
+   0) 6
+   1) 36
+   2) 15
+   3) None of the choices are correct
+
+QM-3. The main function of a router in a network is to:
+   0) Direct data packets between different networks
+   1) Connect computers within a LAN
+   2) Provide wireless connectivity
+   3) Encrypt data for transmission
+
+QM-4. Which of these is not a job of the presentation layer in the OSI model?
+   0) Synchronization
+   1) Compression
+   2) Translation
+   3) Encryption
+
+QM-5. Which strategy does IMAP4 follow?
+   0) Both push and pull at once
+   1) Push first, then pull
+   2) Push
+   3) Pull
+
+QM-6. What is the main characteristic of a circuit-switched network?
+   0) It uses packet switching.
+   1) It provides a dedicated communication path.
+   2) It allows multiple devices to share the same link.
+   3) It operates asynchronously.
+
+QM-7. Which layer in the TCP/IP model adds a header with the source and destination IP addresses?
+   0) Application layer
+   1) Transport layer
+   2) Network layer
+   3) Data-link layer
+
+QM-8. The term "port number" is associated with which layer in the TCP/IP model?
+   0) Physical layer
+   1) Data-link layer
+   2) Network layer
+   3) Transport layer
+
+QM-9. Which layer of the TCP/IP model is primarily responsible for detecting and correcting errors on a link?
+   0) Physical layer
+   1) Data-link layer
+   2) Network layer
+   3) Application layer
+
+QM-10. In the context of socket programming, what does the AF_INET constant represent?
+   0) Address Family for IPv6
+   1) Asynchronous File Input
+   2) Address Family for IPv4
+   3) Advanced File Integrity
+
+QM-11. Which protocol is connection-oriented and provides reliable, ordered delivery?
+   0) UDP (SOCK_DGRAM)
+   1) TCP (SOCK_STREAM)
+   2) ICMP
+   3) HTTP
+
+QM-12. Which line creates a UDP socket in Python?
+   0) s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+   1) s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+   2) s = socket.socket(socket.UDP, socket.DATAGRAM)
+   3) s = socket.socket(socket.IP, socket.UDP)
+
+QM-13. In which case does the operating system have to assign an ephemeral port?
+   0) A server binds to a well-known port (e.g., 80) to listen for HTTP requests
+   1) A client initiates a TCP connection to a remote server
+   2) A DNS server listens on port 53 for incoming UDP requests
+   3) A raw socket is created for direct IP access
+
+QM-14. What defines a DNS zone?
+   0) A single IP address
+   1) Root server configuration
+   2) The top-level domain only
+   3) The portion of the DNS namespace managed by one server
+
+QM-15. In recursive resolution, what does a resolver do if it does not know the IP address?
+   0) Queries other DNS servers until an answer is found
+   1) Returns an error immediately
+   2) Waits for client to provide IP
+   3) Stops resolution
+
+QM-16. In iterative resolution, the side that is looking for the address:
+   0) Asks the first server to find the whole answer
+   1) Contacts each server in turn, following referrals
+   2) Waits until the first server has resolved everything
+   3) Does not contact any server
+
+QM-17. Which side opens the data connection in FTP active mode?
+   0) Client
+   1) Both simultaneously
+   2) Server
+   3) Proxy
+
+QM-18. What is the main job of SMTP?
+   0) Deliver mail from the mailbox to the reader
+   1) Encrypt mail on its way
+   2) Store mail on the mail server
+   3) Transfer mail between mail servers
+
+QM-19 [has a figure you cannot see; skip if it is needed]. The figure shows the path of an e-mail from Alice to Bob. Which protocols are A, B and C?
+   0) A: SMTP, B: SMTP, C: POP3 or IMAP4
+   1) A: SMTP, B: POP3, C: IMAP4
+   2) A: POP3, B: SMTP, C: IMAP4
+   3) A: HTTP, B: POP3, C: SMTP
+
+QM-20. Which statement is true for the passive mode of FTP?
+   0) Server initiates data connection
+   1) Client initiates data connection to server’s chosen port
+   2) Server listens only on port 20
+   3) Control and data use same socket
+
+QM-21. Which TCP port does the FTP control connection use by default?
+   0) 20
+   1) 22
+   2) 23
+   3) 21
+
+QM-22. How does the sender's window move in Go-Back-N?
+   0) By one place for every ACK
+   1) Backward on a time-out
+   2) By the number of packets the ACK confirms
+   3) Without regard to the ACKs
+
+QM-23. Go-Back-N with a sender window of 4 and a receiver window of 1. Packet 2 arrives while packet 1 is missing. What happens?
+   0) Packet 2 is stored in a buffer
+   1) The receiver sends ACK 3
+   2) The receiver drops packet 2 and sends ACK 1
+   3) The receiver sends a negative acknowledgment for 2
+
+QM-24. Why does FTP keep control and data on separate connections?
+   0) To simplify authentication
+   1) To allow simultaneous file and command exchange
+   2) To reduce TCP port usage
+   3) To avoid using SSL
+
+QM-25. A Go-Back-N sender sends packets 0, 1, 2, 3 and 4. Packet 1 is lost. Which packets are sent again after the time-out?
+   0) Packet 1 only
+   1) Packets 2, 3, 4
+   2) Packets 0, 1, 2, 3, 4
+   3) Packets 1, 2, 3, 4
+
+QM-26. A server receives this request, with no other headers: GET /index.html HTTP/1.0 Host: www.example.comWhat will it assume about the connection?
+   0) It will keep the connection open by default
+   1) It will close the connection by default
+   2) It must ask the client first
+   3) It will always pipeline requests
+
+QM-27. Selective Repeat with a window of 4 and sequence numbers from 0 to 7. How many packets can be unacknowledged at one time, at most?
+   0) 4
+   1) 8
+   2) 7
+   3) 3
+
+QM-28. With nonpersistent HTTP, what does downloading 4 objects from the same server require?
+   0) 1 TCP connection
+   1) 2 TCP connections
+   2) 4 TCP connections
+   3) Unlimited reuse
+
+QM-29. Which version of HTTP made the persistent connection the default?
+   0) HTTP/0.9
+   1) HTTP/1.0
+   2) HTTP/1.1
+   3) HTTP/2
+
+QM-30. Selective Repeat: packets 0 to 3 are sent, packet 1 is lost, and packets 2 and 3 wait in the buffer. Packet 1 is sent again and lost again. What happens?
+   0) Receiver discards packets 2 and 3
+   1) Receiver delivers packets 2 and 3 out of order
+   2) Receiver keeps waiting with packets 2 and 3 buffered
+   3) Receiver sends cumulative ACK
+
+QM-31. In Selective Repeat the oldest unacknowledged packet is Sf = 5, the next to send is Sn = 8, and the window size is 4. Which packets can the sender still send?
+   0) Packet 8
+   1) Packets 8 and 9
+   2) Packets 8, 9, 10, 11
+   3) None
+
+QM-32. What are cookies mainly used for?
+   0) Multiplexing connections
+   1) Maintaining state/session
+   2) Reducing packet size
+   3) Upgrading protocols
+
+QM-33. A browser receives this response: HTTP/1.1 200 OK Set-Cookie: theme=dark; Max-Age=3600How long does the cookie live?
+   0) Until browser closes
+   1) 3600 seconds
+   2) Forever
+   3) Until logout
+
+QM-34. What is the primary function of TCP flow control?
+   0) To adjust the transmission rate based on congestion
+   1) To detect and correct packet loss
+   2) To ensure that the sender does not overwhelm the receiver with too much data
+   3) To terminate idle connections
+
+QM-35. Which statement about Selective Repeat is true?
+   0) It always uses cumulative ACKs
+   1) Receiver discards out-of-order packets
+   2) Requires smaller buffer than Go-Back-N
+   3) Out-of-order packets are buffered
+
+QM-36. Which method needs the largest buffer at the receiver?
+   0) Stop-and-Wait
+   1) Go-Back-N
+   2) Selective Repeat
+   3) All equally
+
+QM-37. In Selective Repeat, what does an ACK for packet 5 mean?
+   0) Packets 0 to 5 are received
+   1) Packet 5 is received
+   2) Packets 0 to 4 are received
+   3) Packet 5 is expected next
+
+QM-38. UDP packets have a fixed-size header. How many bytes is it?
+   0) 8
+   1) 16
+   2) 40
+   3) 32
+
+QM-39. Which of the following does UDP provide?
+   0) Flow control
+   1) Connection-oriented delivery
+   2) Error control with resending
+   3) None of the choices are correct
+
+QM-40. Ports from 0 to 1023 are called ____ ports, ports from 1024 to 49,151 are called ____ ports, and ports from 49,152 to 65,535 are called ____ ports.
+   0) registered; dynamic or private; well-known
+   1) private or dynamic; well-known; registered
+   2) well-known; registered; dynamic or private
+   3) private or dynamic; registered; well-known
+
+QM-41. What is a UDP packet called?
+   0) Segment
+   1) Frame
+   2) Datagram
+   3) Cell
+
+QM-42. Which application is best suited for UDP?
+   0) Real-time video call
+   1) Email transfer
+   2) File transfer
+   3) Banking transaction
+
+QM-43. Which flag does the first step of opening a TCP connection set?
+   0) ACK
+   1) FIN
+   2) RST
+   3) SYN
+
+QM-44. Which type of delivery does TCP provide?
+   0) Message-oriented
+   1) Stream-oriented
+   2) Frame-based
+   3) Datagram-based
+
+QM-45. Which TCP field tells how much data the receiver can still accept?
+   0) Sequence number
+   1) Acknowledgment number
+   2) Window size (rwnd)
+   3) Urgent pointer
+
+QM-46. Which mechanisms does TCP use for reliability?
+   0) Go-Back-N only
+   1) Selective Repeat only
+   2) A combination of Go-Back-N and Selective Repeat
+   3) None of them
+
+QM-47. Which protocol combines features of TCP and UDP for multimedia?
+   0) FTP
+   1) SCTP
+   2) ARP
+   3) HTTP
+
+QM-48. Which TCP flag is used for connection termination?
+   0) SYN
+   1) FIN
+   2) ACK
+   3) URG
+
+QM-49. TCP has a sending and a receiving buffer. Which difference between the two programs makes them necessary?
+   0) They use different port numbers
+   1) They write and read at different rates
+   2) They run on different operating systems
+   3) They send segments of a fixed size
+
+QM-50. Which TCP feature keeps the sender from overflowing the receiver's buffer?
+   0) Window scaling
+   1) Congestion control
+   2) The time-wait timer
+   3) Flow control
+
+QM-51. In Selective Repeat an ACK arrives damaged. How is this repaired?
+   0) Sender assumes success
+   1) Receiver retransmits ACK
+   2) Sender retransmits the packet after timeout
+   3) Deadlock occurs
+
+QM-52. Which TCP/IP layer is responsible for packet delivery between networks?
+   0) Application layer
+   1) Network layer
+   2) Transport layer
+   3) Data-link layer

@@ -1,0 +1,6 @@
+{
+ "id": "net-small",
+ "title": "Small paper worksheets: ciphers, RSA, Diffie-Hellman, Base64, UDP bytes",
+ "files": ["cipher.js", "cipher-fig.js", "stuff.js", "stuff-fig.js", "cdma.js", "cdma-fig.js", "main.js"],
+ "registers": {"kinds": []}
+}

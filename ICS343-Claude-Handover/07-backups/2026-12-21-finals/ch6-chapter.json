@@ -1,0 +1,24 @@
+{
+ "id": "ch6",
+ "num": 6,
+ "short": "Devices and VLANs",
+ "title": "Connecting devices and VLANs",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js",
+  "bank.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 6: connecting devices and VLANs (book chapter 6): hub, switch and router by layers, how a switch learns, floods and forwards, loops and the spanning tree, collision and broadcast domains, VLANs. Practice uses multiple choice and short written parts with one mark per blank.",
+  "numbers": "Learn from the source, forward by the destination. Spanning tree: smallest ID is the root, cost is the hop count. Show each step.",
+  "calcTopics": ""
+ },
+ "exam": "Final material"
+}

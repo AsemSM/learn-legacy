@@ -1,0 +1,189 @@
+made 155 hidden 10 B6-4-1-1 B6-4-1-2 B6-4-1-3 B6-5-1-1 B7-4-1-2 B8-6-1-2 B9-2-2-1 B9-2-2-2 B9-2-2-3 B9-6-1-1 | answer places 38 37 38 37 5 0 | short set 124
+B6-1-2-1m A ______ attribute becomes a column that is never NULL. >> *required | simple | stable | unique
+B6-1-2-2m A ______ primary key is easy to specify in a WHERE clause. >> *simple | meaningless | composite | stable
+B6-1-2-3m _______ columns contain no descriptive information and make good primary keys. >> *meaningless | required | composite | plural
+B6-1-2-4m A _______ primary key reduces cascading updates in the database. >> required | composite | *stable | simple
+B6-1-4-5m Vehicle is a strong entity. Which of the following is a good primary key for the Vehicle table? >> DealerInvoiceNumber | *A new artificial key | VehicleIdentificationNumber | (ManufacturerName, MakeCode, YearNumber)
+B6-1-7-2m  of the Airport table. At each airport, runway number is unique.Which of the following is a good primary key for the Runway table? >> (AirportName, RunwayNumber) | (AirportCode, RunwayName) | (AirportCode, DirectionCode) | *(AirportCode, RunwayNumber)
+B6-1-7-4m  of the Airport table. At each airport, runway number is unique.Which of the following is a good primary key for the Runway table? >> (AirportName, RunwayNumber) | (AirportCode, RunwayName) | *FederalRunwayCode | (AirportCode, DirectionCode)
+B6-1-9-1m The subtype table primary key is identical to the _______ table primary key. >> identifying | artificial | *supertype | strong
+B6-1-9-2m The primary key of a subtype table is also a ________. >> artificial key | composite key | *foreign key | partial key
+B6-1-9-3m The foreign key in the subtype table usually has the referential integrity action ________ on primary key delete. >> restrict | *cascade | set default | set null
+B6-1-9-4m The foreign key in a subtype table implements the ________ relationship between subtype and supertype entities. >> plural | *IsA | reflexive | many-many
+B6-1-10-3m Which statement is true? >> After the 'implement entities' step is completed, table and column spe | The activities of the 'implement entities' step are always executed in | All design decisions in the 'implement entities' step are affected by  | *Occasionally, database design skips a formal conceptual design phase a
+B6-1-C1m  contain descriptive information.Which of the following properties does the HardwareAddress attribute have?Which one is not right? >> Meaningless | Stable | Unique | *Simple | Required
+B6-2-7-3m Which statement is true? >> *The primary key of a table that implements a many-many relationship is | Many-one and one-one relationships are always implemented before many- | Foreign keys always have the same name as the referenced primary key.
+B6-2-C1m1 d attributes become tables and primary keys. Implement the relationship as a foreign key.In which table is the foreign key placed? >> Department | *Employee
+B6-2-C1m2 nd attributes become tables and primary keys. Implement the relationship as a foreign key.What is the name of the new foreign key? >> *AssignedDepartmentName | AssignedEmployeeID | DepartmentName | EmployeeID
+B6-2-C1m3 ies and attributes become tables and primary keys. Implement the relationship as a foreign key.Is the foreign key column required? >> *No | Yes
+B6-3-4-1m Which statement is true? >> Data types are independent of the database system. | *Attribute names always include an attribute type. | Data type depends on attribute cardinality.
+B6-3-6-1m Refer to the following table diagram. The table is implemented with the statement below it.What is A? >> NOT NULL UNIQUE | *UNIQUE | PRIMARY KEY | NOT NULL
+B6-3-6-2m Refer to the following table diagram. The table is implemented with the statement below it.What is B? >> PRIMARY KEY | UNIQUE | NOT NULL UNIQUE | *NOT NULL
+B6-3-6-3m Refer to the following table diagram. The table is implemented with the statement below it.What is C? >> UNIQUE | PRIMARY KEY | *NOT NULL UNIQUE | NOT NULL
+B6-3-6-4m Refer to the following table diagram. The table is implemented with the statement below it.What is D? >> FOREIGN KEY | *PRIMARY KEY | NOT NULL UNIQUE | UNIQUE
+B6-3-7-2m Which statement is false? >> Plural attributes are implemented as new weak tables. | *The logical design phase ends when attributes have been implemented as | An attribute name indicates the data type of the corresponding column.
+B6-3-C1m Which properties apply to each attribute? Only one of these is right. Which? >> CourseCode: Plural | CourseID: Plural | CourseName: Plural | *CourseName: Required
+B6-5-1-2m to a new supertype table person. Which step comes directly after this one: Drop the foreign key constraint on address_id in staff? >> *Drop address_id and the other common columns from staff | Add person_id to staff as the new primary key | Create the table person with the common columns and its foreign key on | Drop the old primary key column of staff
+B7-1-2-1m Refer to the Booking table.Which statement is false? >> "Column A does not depend on column B" can, in some cases, be inferred | *B → A means each value of A relates to at most one value of B. | FareClass depends on the primary key (PassengerNumber, FlightCode).
+B7-1-2-2m Refer to the Booking table.Which statement is false? >> FareClass depends on the primary key (PassengerNumber, FlightCode). | *'PassengerName depends on PassengerNumber' means each name is related  | "Column A does not depend on column B" can, in some cases, be inferred
+B7-1-2-3m Refer to the Booking table.Which statement is true? >> 'PassengerName depends on PassengerNumber' means each name is related  | B → A means each value of A relates to at most one value of B. | FareClass depends on PassengerNumber. | *"Column A does not depend on column B" can, in some cases, be inferred
+B7-1-2-4m Refer to the Booking table.Which statement is false? >> FareClass depends on the primary key (PassengerNumber, FlightCode). | "Column A does not depend on column B" can, in some cases, be inferred | *FareClass depends on BoardingZoneNumber.
+B7-1-2-5m Refer to the Booking table.Which statement is false? >> FareClass depends on the primary key (PassengerNumber, FlightCode). | "Column A does not depend on column B" can, in some cases, be inferred | *FareClass depends on PassengerNumber.
+B7-1-2-6m Refer to the Booking table.Which statement is true? >> *FareClass depends on the primary key (PassengerNumber, FlightCode). | FareClass depends on BoardingZoneNumber. | B → A means each value of A relates to at most one value of B. | FareClass depends on PassengerNumber.
+B7-1-3-2m Which statement is true? >> Dependence on a primary key can cause redundancy. | Redundancy is the repetition of an individual value. | *Tables that allow redundancy might contain inconsistent data.
+B7-1-4-1m1 Which one fits?Eliminates multivalued dependencies and associated redundancy. >> Boyce-Codd normal form | First normal form | Fifth normal form | *Fourth normal form
+B7-1-4-1m2 Which one fits?Eliminates all redundancy arising from dependencies on non-unique columns. >> *Boyce-Codd normal form | First normal form | Fourth normal form | Fifth normal form
+B7-1-4-1m3 Which one fits?Allows the most redundancy of any normal form. >> Fourth normal form | Fifth normal form | Boyce-Codd normal form | *First normal form
+B7-1-4-1m4 Which one fits?Eliminates join dependencies and associated redundancy. >> Boyce-Codd normal form | First normal form | *Fifth normal form | Fourth normal form
+B7-1-6-1m Which statement is false? >> In relational theory, all tables are in first normal form. | In a table that cannot have duplicate rows or null values, a primary k | *Since a string contains multiple characters, a string represents multi
+B7-1-6-2m Which statement is true? >> *In a table that cannot have duplicate rows or null values, a primary k | Since a string contains multiple characters, a string represents multi | In a first normal form table, non-key columns depend only on the prima
+B7-1-6-3m Which statement is false? >> *In a first normal form table, non-key columns depend only on the prima | In a table that cannot have duplicate rows or null values, a primary k | In relational theory, all tables are in first normal form.
+B7-1-6-4m Which statement is true? >> *In relational theory, all tables are in first normal form. | Since a string contains multiple characters, a string represents multi | In a first normal form table, non-key columns depend only on the prima
+B7-2-5-1m fer to the following table.Each postal code, in United States zip+4 format, is located in one state only.Which statement is false? >> *EmployeeID is the only candidate key. | Employee is in third normal form. | Removing DriversLicenseState eliminates all redundancy from Employee. | All non-key columns depend only on unique columns.
+B7-2-5-2m efer to the following table.Each postal code, in United States zip+4 format, is located in one state only.Which statement is true? >> All columns depend only on unique columns. | EmployeeID is the only candidate key. | Employee is in Boyce-Codd normal form. | *Name is the only non-key column.
+B7-2-5-3m efer to the following table.Each postal code, in United States zip+4 format, is located in one state only.Which statement is true? >> EmployeeID is the only candidate key. | *All non-key columns depend only on unique columns. | Employee is in Boyce-Codd normal form. | All columns depend only on unique columns.
+B7-2-5-4m efer to the following table.Each postal code, in United States zip+4 format, is located in one state only.Which statement is true? >> Employee is in Boyce-Codd normal form. | All columns depend only on unique columns. | EmployeeID is the only candidate key. | *Employee is in third normal form.
+B7-2-5-5m fer to the following table.Each postal code, in United States zip+4 format, is located in one state only.Which statement is false? >> All non-key columns depend only on unique columns. | Employee is in third normal form. | Removing DriversLicenseState eliminates all redundancy from Employee. | *All columns depend only on unique columns.
+B7-2-5-6m fer to the following table.Each postal code, in United States zip+4 format, is located in one state only.Which statement is false? >> *Employee is in Boyce-Codd normal form. | Employee is in third normal form. | Removing DriversLicenseState eliminates all redundancy from Employee. | Name is the only non-key column.
+B7-2-5-7m efer to the following table.Each postal code, in United States zip+4 format, is located in one state only.Which statement is true? >> EmployeeID is the only candidate key. | Employee is in Boyce-Codd normal form. | All columns depend only on unique columns. | *Removing DriversLicenseState eliminates all redundancy from Employee.
+B7-2-C1m What columns depend on TLD?What columns depend on ContinentName?Only one of these is right. Which? >> *On ContinentName: ContinentCode | On ContinentName: TLD | On ContinentName: CountryName
+B7-3-3-3m Which statement is true? >> Denormalization improves performance of all SELECT queries. | Denormalization never results in second-normal-form tables. | *Occasionally, tables are denormalized in a frequently updated database
+B7-3-4-1m1 Which one fits?Consider denormalizing tables in reporting databases. >> Second normal form | *First or second normal form | Boyce-Codd normal form
+B7-3-4-1m2 Which one fits?Eliminate dependencies on columns contained within a composite unique column. >> First or second normal form | Boyce-Codd normal form | *Second normal form
+B7-3-4-1m3 Which one fits?Eliminate dependencies on non-unique columns. >> *Boyce-Codd normal form | Second normal form | First or second normal form
+B7-4-1-1m1 same term.Which columns leave StudentCourse in each step, and what is its new primary key at the end?Step 1, to second normal form >> Grade | ProfessorName | *Credit | CourseDepartment and CourseNumber
+B7-4-1-1m2  same term.Which columns leave StudentCourse in each step, and what is its new primary key at the end?Step 2, to third normal form >> Grade | *ProfessorName | ProfessorID | Term
+B7-4-1-1m3  term.Which columns leave StudentCourse in each step, and what is its new primary key at the end?Step 3, to Boyce-Codd normal form >> Term only | StudentID | ProfessorID and Term | *CourseDepartment and CourseNumber
+B7-4-1-1m4 e term.Which columns leave StudentCourse in each step, and what is its new primary key at the end?New primary key of StudentCourse >> (StudentID, ProfessorID) | (StudentID, Term) | *(StudentID, Term, ProfessorID) | (ProfessorID, Term)
+B8-1-1-1m1 Which one fits?Reading one gigabyte takes about one second. >> Magnetic disk | Main memory | *Flash memory
+B8-1-1-1m2 Which one fits?Used to store petabytes (millions of gigabytes) of user data in the cloud. >> Flash memory | *Magnetic disk | Main memory
+B8-1-1-1m3 Which one fits?Upgrading from 16 to 32 gigabytes costs an extra $400 for an Apple laptop computer. >> *Main memory | Flash memory | Magnetic disk
+B8-2-2-1m1 e book's figure the block looks like this. The free space pointer points to A, A is linked to B, and B is linked to C.First insert >> New block | *Free space A | Free space B | Free space C
+B8-2-2-1m2  book's figure the block looks like this. The free space pointer points to A, A is linked to B, and B is linked to C.Second insert >> Free space A | Free space C | *Free space B | New block
+B8-2-2-1m3 e book's figure the block looks like this. The free space pointer points to A, A is linked to B, and B is linked to C.Third insert >> New block | Free space A | Free space B | *Free space C
+B8-2-2-1m4  book's figure the block looks like this. The free space pointer points to A, A is linked to B, and B is linked to C.Fourth insert >> Free space A | Free space B | *New block | Free space C
+B8-2-4-3m What can a sorted table be sorted on? >> *One column or several columns | Only a column with an index | Only one column | Only the primary key
+B8-2-C1m1 ee space A can accommodate two rows. It stands at the end of the table, below row 1514.Where does the free space pointer point to? >> *Free space A | Row 1266 | Row 1514
+B8-2-C1m2  the end of the table, below row 1514.Row 472 is deleted and becomes free space B. What does the free space linked list look like? >> pointer → A → B | *pointer → B → A | pointer → A | pointer → B
+B8-2-8-3m Which statement is true? >> Table clusters are the most commonly used physical structure for table | The cluster key is normally the primary key of both tables in a cluste | *Cluster keys in a table cluster are similar to sort columns in a sorte | Table clusters always contain exactly two tables.
+B8-3-8-1m1 Which one fits?Index with one entry for each table row. >> Sparse index | *Dense index | Secondary index | Primary index
+B8-3-8-1m2 Which one fits?Index with one entry for each table block. >> Secondary index | Primary index | Dense index | *Sparse index
+B8-3-8-1m3 Which one fits?An index on the table sort column. >> Sparse index | Secondary index | Dense index | *Primary index
+B8-3-8-1m4 Which one fits?An index that is not on the table sort column. >> Primary index | *Secondary index | Sparse index | Dense index
+B8-3-10-1m Which statement is false? >> A table update may cause an index block split. | Inserts to a heap table are always faster when the table has no second | *Adding indexes to a table always slows down inserts. | Most large tables have a primary index.
+B8-4-2-1m Which statement is false? >> *The bottom level of a multi-level index is always sparse. | Levels above the bottom of a multi-level index are always sparse. | In a sparse multi-level index, each table block pointer appears exactl
+B8-4-2-2m Which statement is true? >> Each column value appears at most once in a multi-level index. | *Levels above the bottom of a multi-level index are always sparse. | The bottom level of a multi-level index is always sparse.
+B8-4-2-3m Which statement is false? >> Levels above the bottom of a multi-level index are always sparse. | *Each column value appears at most once in a multi-level index. | In a sparse multi-level index, each table block pointer appears exactl
+B8-4-2-4m Which statement is true? >> Each column value appears at most once in a multi-level index. | The bottom level of a multi-level index is always sparse. | *In a sparse multi-level index, each table block pointer appears exactl
+B8-4-5-1m1 Which one fits?Number of rows / rows per table block >> Multi-level sparse index search | Multi-level dense index search | Single-level index binary search | Single-level index scan | *Table scan
+B8-4-5-1m2 Which one fits?Number of index blocks plus referenced table blocks. >> Table scan | Single-level index binary search | Multi-level dense index search | Multi-level sparse index search | *Single-level index scan
+B8-4-5-1m3 Which one fits?log base 2 (number of index blocks) plus referenced table blocks. >> Multi-level sparse index search | Table scan | Multi-level dense index search | Single-level index scan | *Single-level index binary search
+B8-4-5-1m4 Which one fits?log base fan-out (number of rows), rounded up, plus referenced table blocks. >> Single-level index binary search | Table scan | Multi-level sparse index search | Single-level index scan | *Multi-level dense index search
+B8-4-5-1m5 Which one fits?log base fan-out (number of rows / rows per table block), rounded up, plus referenced table blocks. >> Single-level index binary search | Table scan | Multi-level dense index search | Single-level index scan | *Multi-level sparse index search
+B8-4-7-2m A table has a multi-level index with no free space in any index blocks.Which statement is true? >> If the index is dense, an update to the indexed column always generate | *If the index is dense, an insert to the table always generates a new i | If the index is sparse, an insert to the table always generates a new 
+B8-4-C1m ollowing query:SELECT Flight, Airport
+FROM FlightTable
+WHERE Airport = 'THR' OR Airport = 'VAA';Only one of these is right. Which? >> Bottom level: MAA, ONT | Bottom level: ABQ, DTW | Table block ABQ | *Table block VAA
+B8-5-4-1m esult table of the following statement:SHOW INDEX FROM Flight;How many result table rows have 'FirstIndex' in the Key_name column? >> *2 | 1 | 3 | 90
+B8-5-4-2m  is the primary key of Flight. Flight has 90 rows. In the row with Column_name = "FlightNumber", what is the value of Cardinality? >> 0 | 1 | *90 | 2
+B8-5-4-3m  of the following statement:SHOW INDEX FROM Flight;In the row with Column_name = "AirlineName", what is the value of Seq_in_index? >> 0 | 1 | 90 | *2
+B8-5-6-1m CT AirportCode
+     FROM Airport
+     WHERE Country = "Cuba");In the row with table = "Airport", what is the value of select_type? >> *SUBQUERY | SIMPLE | ALL | PRIMARY
+B8-5-6-2m In the row with table = "Flight", the _____ column contains NULL because no indexes exist that might be used to process the query. >> key | ref | *possible_keys | filtered
+B8-5-6-3m  = "Cuba");Assume the Airport table contains an AirportCode for Cuba. In the row with table = "Flight", what is the value of rows? >> 0 | 1 | NULL | *90
+B8-5-8-3m  of SELECT queries.II. In step 1 of physical design for MySQL with InnoDB, the database administrator determines table structures. >> *Only I | Neither | Both I and II | Only II
+B8-6-1-1m1 ng, count(*) FROM film GROUP BY rating;
+5  create the index idx_rating on the rating column
+6  the same EXPLAIN as in step 4Step 1 >> key NULL, rows 1 | *key idx_title, rows 1 | key idx_rating, rows 1000 | key NULL, rows 1000
+B8-6-1-1m2 ng, count(*) FROM film GROUP BY rating;
+5  create the index idx_rating on the rating column
+6  the same EXPLAIN as in step 4Step 3 >> key idx_title, rows 1 | key idx_rating, rows 1000 | key NULL, rows 1 | *key NULL, rows 1000
+B8-6-1-1m3 ng, count(*) FROM film GROUP BY rating;
+5  create the index idx_rating on the rating column
+6  the same EXPLAIN as in step 4Step 4 >> *key NULL, rows 1000 | key idx_rating, rows 1000 | key idx_title, rows 1 | key NULL, rows 1
+B8-6-1-1m4 ng, count(*) FROM film GROUP BY rating;
+5  create the index idx_rating on the rating column
+6  the same EXPLAIN as in step 4Step 6 >> key NULL, rows 1 | key idx_title, rows 1 | key NULL, rows 1000 | *key idx_rating, rows 1000
+B9-1-3-1m1 eases all employee salaries by 10%. Due to a system failure, increases for only half of the employees are written to the database. >> Durable | Isolated | Consistent | *Atomic
+B9-1-3-1m2 action saves a row with a foreign key. The foreign key is not NULL and does not match any values of the corresponding primary key. >> Atomic | Durable | *Consistent | Isolated
+B9-1-3-1m3 operty. Match the property with the violation.Two transactions running in parallel reserve the same seat for different passengers. >> *Isolated | Consistent | Atomic | Durable
+B9-1-3-1m4 t B. The withdrawal and deposit are written in the database, but due to a disk drive failure, the information is permanently lost. >> Isolated | Atomic | *Durable | Consistent
+B9-1-C1m1 anceAmount of NULL to 0. The updates are written in the database, but due to a drive failure, the information is permanently lost. >> Consistent | Atomic | *Durable | Isolated
+B9-1-C1m2 updates an account with a foreign key. The foreign key does not match any values of the corresponding primary key and is not NULL. >> Durable | *Consistent | Atomic | Isolated
+B9-1-C1m3 ion removes expired subscriptions. Removes for only half of the subscriptions are written to the database due to a system failure. >> Consistent | *Atomic | Durable | Isolated
+B9-1-C1m4 orithm that reads the balance. Transaction 2 quickly withdraws 5 from account A's balance. Transaction 2 starts before 1 finishes. >> Durable | *Isolated | Consistent | Atomic
+B9-1-5-1m1 its. T1 reads salaries of remaining Accounting employees. T1 computes and writes total salary of Accounting employees. T1 commits. >> Nonrepeatable read | *Phantom read | Dirty read
+B9-1-5-1m2 lary by 20%. T2 reads Sam Snead's salary. T1 rolls back. T2 computes and writes Sam Snead's bonus based on his salary. T2 commits. >> *Dirty read | Phantom read | Nonrepeatable read
+B9-1-5-1m3  T2 commits. T1 computes total salary by department. T1 writes (department total / company total) for each department. T1 commits. >> *Nonrepeatable read | Dirty read | Phantom read
+B9-1-7-1m  owner in the file and assigns the owner to a checking account in the database.Which ACID properties does this action always have? >> Only consistent and isolated | All four | Only atomic and durable | *None of the four
+B9-2-2-4m Refer to the schedules in the animation.The __________ Schedule has the same result as Schedule. >> nonrecoverable | conflicting | cascading | *equivalent
+B9-2-2-5m Refer to the schedules in the animation.The ___________ Schedule has a different result than Schedule. >> serializable | strict | *conflicting | equivalent
+B9-2-4-1m1 Which one fits?First schedule >> *Serial schedule | Non-serializable schedule | Serializable schedule
+B9-2-4-1m2 Which one fits?Second schedule >> *Serializable schedule | Non-serializable schedule | Serial schedule
+B9-2-4-1m3 Which one fits?Third schedule >> Serial schedule | Serializable schedule | *Non-serializable schedule
+B9-2-C1m4 Enter the value of Z after each schedule executes. Initial values: X = 2, Y = 8, Z = 0.A and B are ... schedules. >> equivalent | *conflicting
+B9-2-C1m5 Enter the value of Z after each schedule executes. Initial values: X = 2, Y = 8, Z = 0.A and C are ... schedules. >> equivalent | *conflicting
+B9-2-C1m6 Enter the value of Z after each schedule executes. Initial values: X = 2, Y = 8, Z = 0.B and C are ... schedules. >> conflicting | *equivalent
+B9-2-5-1m currently, the result may vary.III. Transactions A and B are both SERIALIZABLE, and A always starts before B. The result may vary. >> Only I and III | Only I and II | Only II and III | *I, II and III
+B9-2-7-1m1 Which one fits?Transaction A writes data and rolls back before transaction B reads the data. >> Nonrecoverable | *Strict | Cascading
+B9-2-7-1m2 Which one fits?Transaction A writes data. Transaction B reads the data and commits before transaction A commits. >> *Nonrecoverable | Strict | Cascading
+B9-2-7-1m3 Which one fits?Transaction A writes data. Transaction B reads the data. Transaction A rolls back before B commits. >> Strict | Nonrecoverable | *Cascading
+B9-3-2-1m Which statement is true? >> Several transactions can hold concurrent exclusive locks on the same b | One transaction can hold an exclusive lock while other transactions ho | Several transactions can hold concurrent exclusive locks on the same r | *Several transactions can hold concurrent shared locks on the same row.
+B9-3-2-2m Which statement is false? >> Several transactions can hold concurrent shared locks on the same row. | When a transaction takes a shared lock on a block, other transactions  | *Several transactions can hold concurrent exclusive locks on the same r
+B9-3-2-3m Which statement is false? >> *One transaction can hold an exclusive lock while other transactions ho | Several transactions can hold concurrent shared locks on the same row. | When a transaction takes a shared lock on a block, other transactions 
+B9-3-2-4m Which statement is false? >> *Several transactions can hold concurrent exclusive locks on the same b | Several transactions can hold concurrent shared locks on the same row. | When a transaction takes a shared lock on a block, other transactions 
+B9-3-2-5m Which statement is true? >> Several transactions can hold concurrent exclusive locks on the same b | One transaction can hold an exclusive lock while other transactions ho | *When a transaction takes a shared lock on a block, other transactions  | Several transactions can hold concurrent exclusive locks on the same r
+B9-3-C1-2m  is a block, and T1 takes an exclusive lock on CountryID 414, select the row(s) that are locked.Only one of these is right. Which? >> 222 El Salvador | 300 Greece | 4 Afghanistan | *44 Bahamas
+B9-3-6-3m Which statement is false? >> A transaction with isolation level SERIALIZABLE can participate in a d | Whenever deadlock occurs, a cycle of dependent transactions always exi | *Deadlock can occur in a serializable schedule.
+B9-3-9-1m These are the snapshot isolation steps.Which step comes directly after this one: Write updates to a private copy of data? >> *Determine if any updates conflict with other transactions | Make a private copy of data accessed by the transaction | Write updates to the database or roll back the transaction
+B9-4-4-1m After all updates have been reversed in a rollback, a(n) __________ record is written in the log. >> commit | compensation | checkpoint | *rollback
+B9-4-4-2m When a transaction deletes a table row, a(n) __________ record is written in the log. >> checkpoint | rollback | compensation | *update
+B9-4-4-3m A(n) __________ record indicates all data is saved from main memory to storage media. >> commit | update | start | *checkpoint
+B9-4-4-4m A(n) __________ record always appears in the log at the beginning of a transaction. >> commit | update | checkpoint | *start
+B9-4-4-5m A(n) __________ record is written in the log whenever an update is reversed during a rollback. >> rollback | checkpoint | update | *compensation
+B9-4-4-6m A list of active transactions appears in a(n) __________ record. >> commit | compensation | start | *checkpoint
+B9-4-6-1m ase rolls back T2 and completes T1.Order the log records to match the schedule.Which step comes directly after this one: start T2? >> rollback T2 | *update T2, Z . . . | undo T2, Z . . . | start T1
+B9-4-C1m1  the schedule.Recovery log:start T2
+start T1
+(A)
+(B)
+undo T2, Y ID, Y original
+(C)
+update T1, X ID, X original, X new
+commit T1(A) >> update T1, X ID, X original, X new | undo T1, X ID, X original | checkpoint T1, T2 | *update T2, Y ID, Y original, Y new
+B9-4-C1m2  the schedule.Recovery log:start T2
+start T1
+(A)
+(B)
+undo T2, Y ID, Y original
+(C)
+update T1, X ID, X original, X new
+commit T1(B) >> *checkpoint T1, T2 | commit T2 | rollback T2 | checkpoint T2
+B9-4-C1m3  the schedule.Recovery log:start T2
+start T1
+(A)
+(B)
+undo T2, Y ID, Y original
+(C)
+update T1, X ID, X original, X new
+commit T1(C) >> commit T2 | *rollback T2 | undo T1, X ID, X original | checkpoint T1
+B9-5-2-1m1 Refer to the following sequence. Match the isolation level to the transaction.Transaction 1 >> READ COMMITTED | *SERIALIZABLE | REPEATABLE READ | READ UNCOMMITTED
+B9-5-2-1m2 Refer to the following sequence. Match the isolation level to the transaction.Transaction 2 >> SERIALIZABLE | REPEATABLE READ | *READ UNCOMMITTED | READ COMMITTED
+B9-5-2-1m3 Refer to the following sequence. Match the isolation level to the transaction.Transaction 4 >> *REPEATABLE READ | READ COMMITTED | SERIALIZABLE | READ UNCOMMITTED
+B9-5-2-1m4 Refer to the following sequence. Match the isolation level to the transaction.Transaction 5 >> SERIALIZABLE | REPEATABLE READ | READ UNCOMMITTED | *READ COMMITTED
+B9-5-C1m1 Select each transaction's isolation level.transaction 1 >> READ COMMITTED | READ UNCOMMITTED | *SERIALIZABLE | REPEATABLE READ
+B9-5-C1m2 Select each transaction's isolation level.transaction 2 >> READ UNCOMMITTED | SERIALIZABLE | *READ COMMITTED | REPEATABLE READ
+B9-5-C1m3 Select each transaction's isolation level.transaction 3 >> SERIALIZABLE | READ UNCOMMITTED | REPEATABLE READ | *READ COMMITTED
+B9-5-C1m4 Select each transaction's isolation level.transaction 4 >> SERIALIZABLE | READ COMMITTED | *REPEATABLE READ | READ UNCOMMITTED
+B9-5-C1m5 Select each transaction's isolation level.transaction 5 >> *READ COMMITTED | READ UNCOMMITTED | SERIALIZABLE | REPEATABLE READ
+B9-5-4-1m1 tatement.An earlier session has executed SET autocommit = OFF;, and the session in the figure runs with autocommit OFF.Statement 1 >> both start and end | *start | neither start nor end | end
+B9-5-4-1m2 tatement.An earlier session has executed SET autocommit = OFF;, and the session in the figure runs with autocommit OFF.Statement 3 >> start | both start and end | neither start nor end | *end
+B9-5-4-1m3 tatement.An earlier session has executed SET autocommit = OFF;, and the session in the figure runs with autocommit OFF.Statement 6 >> both start and end | start | *neither start nor end | end
+B9-5-4-1m4 tatement.An earlier session has executed SET autocommit = OFF;, and the session in the figure runs with autocommit OFF.Statement 8 >> start | *both start and end | end | neither start nor end
+B9-5-6-1m A __________ statement temporarily saves data read and written by a transaction. >> ROLLBACK TO | COMMIT | *SAVEPOINT | RELEASE SAVEPOINT
+B9-5-6-2m A ___________ statement erases saved data for zero, one, or many savepoints. >> START TRANSACTION | RELEASE SAVEPOINT | *ROLLBACK TO | SAVEPOINT
+B9-5-6-3m A ___________ statement erases saved data for exactly one savepoint. >> ROLLBACK TO | *RELEASE SAVEPOINT | SAVEPOINT | COMMIT
+B9-5-6-4m A _________ statement reverses all changes made by a transaction. >> ROLLBACK TO | *ROLLBACK | RELEASE SAVEPOINT | COMMIT
+B9-5-8-2m Which statement is true? >> *Checkpoints can be initiated either manually by the database administr | MySQL suspends processing during a checkpoint and restarts after a che | CHECKPOINT statement syntax is specified in the SQL standard. | A dirty block is a block that has been corrupted and cannot be read.
+B9-6-1-2m  (7), queries (8) and commits (9). Tick every moment at which a query of this session shows him.Only one of these is right. Which? >> *After step 9 | After step 5 | Before step 2

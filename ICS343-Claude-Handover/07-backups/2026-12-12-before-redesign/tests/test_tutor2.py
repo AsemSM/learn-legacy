@@ -1,0 +1,106 @@
+import os as _os
+_B='/'+_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))).replace('\\','/')+'/_build'
+_os.makedirs(_B[1:]+'/shots',exist_ok=True)
+import re,json
+from playwright.sync_api import sync_playwright
+REPLY=r'''>> A switch floods a frame when it does not know the destination yet.
+:: This is the learning step.
+The table starts ==empty==, so you got {{bad:forward}} but it is {{ok:flood}}.
+### How it plays out
+| Frame | Action |
+|---|---|
+| A to D | flood |
+:::steps
+1. A sends to D.
+2. The switch learns A on port 1.
+3. It floods to ports 2, 3, 4.
+:::
+```calc
+dmax = 5120 m
+```
+```viz
+{"type":"animate","nodes":[{"id":"A","kind":"host","x":0.1,"y":0.2},{"id":"S1","kind":"switch","x":0.5,"y":0.5},{"id":"B","kind":"host","x":0.9,"y":0.2},{"id":"D","kind":"host","x":0.9,"y":0.8}],"links":[{"from":"A","to":"S1","label":"1"},{"from":"S1","to":"B","label":"2"},{"from":"S1","to":"D","label":"3"}],"events":[{"from":"A","to":"S1","label":"A>D","caption":"A sends."},{"table":{"node":"S1","rows":[["A","1"]]},"caption":"Learns A."},{"from":"S1","to":["B","D"],"tone":"act","caption":"Floods."},{"highlight":"D","caption":"D keeps it."}]}
+```
+```viz
+{"type":"frame","highlight":["CRC"],"caption":"The CRC is the trailer."}
+```
+```viz
+{"type":"bits","rows":[{"label":"1A","bits":"00011010","hl":[7]},{"label":"wire","bits":"01011000","hl":[0]}]}
+```
+```viz
+{"type":"sequence","parties":["A","Hub","B"],"messages":[{"from":0,"to":2,"label":"ARP request"},{"from":2,"to":0,"label":"reply","tone":"ok"},{"from":0,"to":2,"label":"frame","lost":true},{"note":"collision","at":1}]}
+```
+```viz
+{"type":"net","nodes":[{"id":"S1","kind":"switch","sub":"root"},{"id":"LAN 1","kind":"lan"},{"id":"S2","kind":"switch"}],"links":[{"from":"S1","to":"LAN 1"},{"from":"LAN 1","to":"S2","state":"blocked"}],"tables":[{"node":"S1","rows":[["A","1"]]}]}
+```
+```viz
+{"type":"values","rows":[{"label":"Frame time","yours":"0.08 ms","right":"0.8 ms"}]}
+```
+```quiz
+{"q":"What does a switch do with an unknown destination?","opts":["Drop","Flood","Ask ARP","Forward to port 1"],"ans":"B","why":"It floods."}
+```
+!! Unknown destination means flood.
+[[save:Unknown destination: flood to all other ports.]]
+[[go:3]]
+[[book:P4-3]]
+[[verdict:partly]]
+[[ask:What about broadcast?]]
+[[ask:Show a loop]]'''
+MOCK="""window.__calls=[];window.__tools=[];window.claude={use:function(n){var REPLY=%s;
+ var s=function(turns,opts){window.__calls.push(turns[turns.length-1].content);var t=opts.tools||[];window.__tools=t.map(function(x){return x.name});
+   var out=[];try{out.push(t[0].execute({op:Object.keys(%s)[0],args:{}}))}catch(e){out.push('calcerr:'+e.message)}
+   try{out.push(t[1].execute({op:'search',query:'collision'}));out.push(t[1].execute({op:'slide',n:3}));out.push(t[1].execute({op:'outline'}))}catch(e){out.push('lessonerr:'+e.message)}
+   try{out.push(t[2].execute({op:'progress'}));out.push(t[2].execute({op:'book',id:%s}));out.push(t[2].execute({op:'notes'}))}catch(e){out.push('studerr:'+e.message)}
+   window.__toolout=out;opts.onText&&opts.onText({text:REPLY.slice(0,300)});return new Promise(function(r){setTimeout(function(){r({text:REPLY})},60)})};
+ s.json=function(){return Promise.resolve({verdict:'partial',hit:[1],wrong:'',note:'Close.'})};s.limits=function(){return Promise.resolve({tools:{maxCount:4}})};return Promise.resolve(s)}};"""
+errs=[]
+with sync_playwright() as p:
+  b=p.chromium.launch()
+  for name,path,obj,bid in [('ch4',_B+'/ics343-ch4-lans.html','{mac:1}','"P4-3"'),('ch6',_B+'/ics343-ch6-devices-vlans.html','{learn:1}','"P6-6"')]:
+   for W in (1180,390):
+    pg=b.new_page(viewport={'width':W,'height':844},color_scheme='dark')
+    pg.route(re.compile(r'^https'),lambda r:r.abort())
+    pg.add_init_script(MOCK%(json.dumps(REPLY),obj,bid))
+    pg.on('pageerror',lambda e,n=name:errs.append((n,str(e))))
+    pg.goto('file://'+path);pg.evaluate('localStorage.clear()');pg.reload();pg.wait_for_timeout(300)
+    pg.click('#next');pg.click('#next');pg.wait_for_timeout(100)
+    pg.click('#tutorBtn');pg.wait_for_timeout(200)
+    pg.locator('#tBtns button').first.click();pg.wait_for_timeout(600)
+    m=pg.locator('#tThread .msg.ai').last
+    got={k:m.locator(sel).count() for k,sel in [('lead','.t-lead'),('side','.t-side'),('table','.t-tbl'),('steps','.t-steps'),('calc','.t-calc'),('viz','.t-viz'),('quiz','.t-quiz'),('rule','.t-rule'),('save','.t-save'),('go','.t-go'),('asks','.t-asks button'),('verdict','.t-verdict'),('anim','[data-an="play"]'),('bad','.t-bad')]}
+    print(name,W,got)
+    print(' tools',pg.evaluate('window.__tools'),' outs',[o[:60] for o in pg.evaluate('window.__toolout')])
+    m.locator('[data-st="next"]').click();m.locator('[data-an="step"]').click();pg.wait_for_timeout(1500);m.locator('[data-an="play"]').click();pg.wait_for_timeout(5000)
+    print(' anim step label',m.locator('.t-anstep').text_content(),'cap',m.locator('.t-cap').text_content())
+    m.locator('.t-quiz [data-j="1"]').click();m.locator('.t-save').click()
+    if W==1180: pg.locator('#tutor').screenshot(path=_B[1:]+f'/shots/{name}-reply.png')
+    m.locator('.t-go').first.click();pg.wait_for_timeout(200);print(' after go slide',pg.locator('#pnum').text_content())
+    # the tutor's own "Open book question" chip leads to that question's page in Practice
+    bk=m.locator('.t-go',has_text='Open book question')   # the mock reply names P4-3, so only the Ch4 deck gets this chip
+    if name=='ch4' and not bk.count(): errs.append((name,W,'no Open book question chip'))
+    if bk.count():
+      bk.click();pg.wait_for_timeout(250)
+      r=pg.evaluate('(()=>{var r=QBK.route();return [document.body.classList.contains("practice"),r.p,r.id]})()')
+      if r!=[True,'q','P4-3']: errs.append((name,W,'tutor book chip did not open the question page',r))
+      if W<900 and not pg.is_hidden('#tutor'): errs.append((name,W,'tutor still covers the question on the phone'))
+    pg.evaluate('QBK.close()');pg.wait_for_timeout(100)
+    if pg.is_hidden('#tutor'): pg.click('#tutorBtn');pg.wait_for_timeout(200)
+    pg.click('#tMode [data-m="chapter"]');pg.wait_for_timeout(100);print(' chapter chips',pg.locator('#tBtns button').count())
+    # book question mode via bank
+    # book question mode through the practice pages: home -> section card -> question card -> Ask the tutor
+    if pg.is_visible('#tClose'): pg.click('#tClose')
+    pg.click('#qbBtn');pg.wait_for_timeout(150);pg.click('#qbBtn');pg.wait_for_timeout(150)
+    sec=pg.evaluate(f'window.__qbItems.filter(q=>q.id==={bid})[0].sec')
+    pg.click(f'.qp-sc[data-osec="{sec}"]');pg.wait_for_timeout(150)
+    pg.locator(f'.qp-qc[data-open={bid}]').click();pg.wait_for_timeout(150)
+    pg.click('#tutorBtn');pg.wait_for_timeout(200)   # the top-bar button, on a question page, means this question
+    if json.loads(bid) not in (pg.locator('#tMode [data-m="q"]').text_content() or ''): errs.append((name,W,'top-bar tutor on a question page is not in question mode'))
+    pg.click('#tClose')
+    pg.locator('.qp-qcard .qb-ask').click();pg.wait_for_timeout(200)
+    print(' q mode title',pg.locator('#tTitle').text_content(),'chips',[t for t in pg.locator('#tBtns button').all_text_contents()])
+    pg.locator('#tBtns button').nth(1).click();pg.wait_for_timeout(500)
+    print(' q ctx has CORRECT',('CORRECT (private)' in pg.evaluate('window.__calls[window.__calls.length-1]')))
+    if W==390: pg.screenshot(path=_B[1:]+f'/shots/{name}-q-390.png')
+    pg.close()
+  b.close()
+print('ERRORS',errs)

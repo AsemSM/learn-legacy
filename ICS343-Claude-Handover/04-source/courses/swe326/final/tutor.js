@@ -1,0 +1,4 @@
+/* SWE 326 Chapter 13: tutor data. No models, so no WIDGET_NOTE entries. */
+var WIDGET_NOTE={};
+var OPDOC={};
+var SCOPE="A drill before the paper final, teaching nothing new: one recipe slide per written problem kind (call graphs from code with NC, EC and prime paths; last-defs, first-uses and coupling du-pairs; sequencing constraints checked statically and dynamically; an FSM from state variables and its coverage; a use case to an activity graph, its tests, scenarios and a test case; clauses, truth tables, PC, CC and CoC; p_c by XOR; GACC, CACC and RACC pairs; logic coverage on source code with reachability, internal variables and inputs), each with its traps and a link to the teaching slide; then eight timed problem sets (booklets fin-*) and a mixed multiple-choice set on the whole course, chapter 1 and fuzz testing included.";

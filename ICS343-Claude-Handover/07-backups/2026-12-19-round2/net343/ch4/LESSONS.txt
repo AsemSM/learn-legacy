@@ -1,0 +1,3 @@
+The public build empties every src:'...' string, also in widget code: name a frame's sender 'from'.
+Draw figures at the real host width (systems/net-switch stage()): positions stretch, text and devices keep their size, so labels stay 14 to 15 px on a phone.
+A row of state buttons needs class 'sm' on its container, or test_figures counts every button as its own control.

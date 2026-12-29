@@ -1,0 +1,6 @@
+{
+ "id": "db-kit",
+ "title": "Database figures: ER diagrams, table diagrams, data tables and SQL",
+ "files": ["engine.js", "css.js", "figures.js", "main.js"],
+ "registers": {"kinds": []}
+}

@@ -1,0 +1,25 @@
+{
+ "id": "ch8",
+ "num": 8,
+ "short": "Routing",
+ "title": "Routing",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js",
+  "bank.js",
+  "finals.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE",
+  "ops": "OPS"
+ },
+ "tutor": {
+  "focus": "Chapter 8: Routing (book sections 8.1 to 8.3): least-cost trees and forwarding tables, distance vector with Bellman-Ford, link failure, count to infinity, split horizon and poisoned reverse, link state with the LSDB and Dijkstra, path vector and policies, autonomous systems, RIP, OSPF and BGP. Practice asks these as multiple choice and as tables filled by hand.",
+  "numbers": "every cost, vector, round and forwarding table must come from the calc tool (ops ch8.dijkstra and ch8.rounds). Never do arithmetic in your head.",
+  "calcTopics": "Dijkstra tables, distance vector rounds"
+ }
+}

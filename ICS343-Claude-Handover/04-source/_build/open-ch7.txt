@@ -1,0 +1,2439 @@
+=== Slide 1 (ch7-start) ===
+ICS 343, Chapter 7
+Data transfer and IPv4 addresses
+
+Alice sends Bob a message. Between them stand networks she has never heard of, joined by machines she did not choose. How does the message find Bob, and how long does it take?
+
+The first half of this chapter follows her message across. The second half opens the one thing every machine on the way reads: the address, a 32-bit number. It ends with a job you will do on paper: cutting one block of addresses into subnets of the right size.
+
+=== Slide 2 (ch7-across-networks) ===
+Moving a packet
+Notes
+Mark for review
+One packet, many networks
+Start
+Moving a packet
+Delay, rate and loss
+Addresses and blocks
+Subnetting
+
+Alice's computer has data for Bob's, several networks away. (A network is a group of computers joined together, like those of one office.)
+
+Her network layer puts a header in front of the data, with two addresses: the source, Alice, and the destination, Bob. An address is a number that says where a computer is connected. Header and data together are a packet.
+
+R2, R4, R5 and R7 are routers, machines that join networks. Each reads the destination address, chooses the next machine and sends the packet on. The figure draws each machine as a stack of layers. A router needs only the lowest three.
+
+Bob's network layer takes the data out again. Only the two ends open the packet. Every router in between reads its address and passes it on.
+
+Alice
+R2
+R4
+R5
+R7
+Bob
+Application
+Transport
+Network
+Data link
+Physical
+Alice
+R2
+R4
+R5
+R7
+Bob
+data
+data
+
+R4 receives the packet, reads Bob's address, chooses R5 as the next stop, and sends the packet on. It needs no transport or application layer for that.
+
+Remember
+The source puts data in a packet, routers pass it on by its destination address, the destination takes the data out.
+[Figure labels: Application Transport Network Data link Physical Alice R2 R4 R5 R7 Bob data data]
+
+=== Slide 3 (ch7-the-carrier) ===
+Moving a packet
+Notes
+Mark for review
+A carrier that never opens the parcel
+
+The network layer works like the post. Putting the data in a packet, and taking it out unchanged at the other end, is packetizing. Finding the best of several possible routes is routing.
+
+It makes no promises about the parcel. Three things can go wrong, and the figure shows where.
+
+A bit of the data changes on a cable. To notice it, a sender can add a check value, a number worked out from all the data. But a router may cut a large packet into pieces, and the value of the whole cannot test one piece. So the layers above do it.
+
+Bob's computer is too slow to read what Alice sends. Telling her to slow down is flow control, also left to the layers above.
+
+Too many packets crowd one area of the network. That is congestion, and the next section returns to it.
+
+The network layer carries and routes. The two ends deal with damage and speed.
+
+Alice
+R2
+R4
+R5
+R7
+Bob
+1
+a bit changes
+3  too many packets
+2
+too slow
+Goes wrong	Name of the cure	On the Internet
+1  A bit of the data changes	Error control	The layers above check the data
+2  The receiver is too slow	Flow control	The layers above; the receiver tells the sender
+3  An area is too crowded	Congestion control	Mostly the layers above: senders send less
+
+Remember
+Flow control protects one slow receiver. Congestion is too many packets in one part of the network.
+[Figure labels: Alice R2 R4 R5 R7 Bob 1 a bit changes 3  too many packets 2 too slow]
+
+=== Slide 4 (ch7-datagrams) ===
+Moving a packet
+Notes
+Mark for review
+Four packets, each finding its own way
+
+A long message becomes several packets. Here are four, numbered 1 to 4, on their way from a sender to a receiver through five routers.
+
+The Internet's designers kept this simple: every packet is treated on its own, as if the others did not exist. A packet handled this way is a datagram. The service is connectionless, because nothing is arranged before the first packet leaves.
+
+Each router keeps a list that says which way leads to which destination, and looks up the packet's destination address in it. The list changes when the network does, so packet 2 goes through R2 while packet 3 goes through R3 and R4.
+
+Packets of one message may take different routes, so they may arrive out of order. In the figure, packet 2 reaches the receiver first. The receiver has to put the pieces back in order.
+
+Packet
+All
+1
+2
+3
+4
+Sender
+Receiver
+R1
+R2
+R3
+R4
+R5
+1
+2
+2
+3
+4
+3
+4
+1
+3
+1
+3
+4
+2
+out of order
+
+Sent 1, 2, 3, 4. Received 2, 4, 3, 1.
+
+Remember
+Datagram approach: no setup, each packet routed by its destination address, order not guaranteed.
+[Figure labels: Sender Receiver R1 R2 R3 R4 R5 1 2 2 3 4 3 4 1 3 1 3 4 2 out of order]
+
+=== Slide 5 (ch7-virtual-circuit) ===
+Moving a packet
+Notes
+Mark for review
+One path, agreed in advance
+
+Suppose the message is a live call. Pieces that arrive out of order are little use, so it helps to fix the route first.
+
+Before any data moves, a short exchange picks one path, R1 to R3 to R4, and every router on it writes the choice down. The agreed path is a virtual circuit, and the service is connection-oriented.
+
+From then on, each packet carries one more thing beside the two addresses: a label, a small number that names the circuit. A router looks up the label and uses the path it already knows.
+
+A virtual circuit therefore has three phases: setup, data transfer, and teardown, when the routers forget the path.
+
+A label of 8 bits can tell 2^8 = 256 circuits apart. Datagram routers decide for every packet. Circuit routers decide once, then follow the label.
+
+Phase
+1 Setup
+2 Data transfer
+3 Teardown
+Sender
+Receiver
+R1
+R2
+R3
+R4
+R5
+label 7
+to R4
+4
+3
+2
+1
+4
+3
+2
+1
+4
+3
+2
+1
+
+Every packet carries label 7. All four take the same path and arrive as 1, 2, 3, 4.
+
+Remember
+Virtual circuit: setup, transfer, teardown. Packets follow one path by their label and normally stay in order.
+[Figure labels: Sender Receiver R1 R2 R3 R4 R5 label 7 to R4 4 3 2 1 4 3 2 1 4 3 2 1]
+
+=== Slide 6 (ch7-two-approaches) ===
+Moving a packet
+Notes
+Mark for review
+What happens when a router fails
+
+Router R3 fails in the middle of a message. The two approaches react very differently, because of what each one set up in advance.
+
+In the datagram network nothing was set up. The next packet is simply sent another way.
+
+In the virtual-circuit network, R3 was part of the agreed path. The circuit is broken, and a new one may have to be set up before data moves again.
+
+The same difference decides where each one fits. A live video call wants packets in order and at a steady pace, so a fixed route suits it. Separate web packets have nothing to do with each other, so flexible datagrams suit them.
+
+Every row of the table follows from one question: was a path agreed first? Cover the last two columns and try to fill them.
+
+Router R3
+works
+has failed
+Datagram
+R1
+R2
+R4
+R5
+R3
+R3
+
+The next packet goes through R5.
+
+Virtual circuit
+R1
+R2
+R4
+R5
+R3
+R3
+
+The path is broken. Set up again.
+
+	Datagram	Virtual circuit
+Service	Connectionless	Connection-oriented
+Setup first	Not required	Required
+Route	May differ for each packet	Same for all packets
+Order	May change	Usually kept
+A failure	Packets use another route	Circuit may be set up again
+Suits	Separate web packets	A live video call
+
+Remember
+Path agreed first: same route, order kept, a failure breaks the circuit. No path agreed: routes and order vary, a failure is routed around.
+[Figure labels: R1 R2 R4 R5 R3 R3 | R1 R2 R4 R5 R3 R3]
+
+=== Slide 7 (ch7-check-label) ===
+Quick check 1 of 6, Moving a packet
+Notes
+
+A packet reaches a router in the middle of its journey, during data transfer. What does the router use to choose the way out?
+
+A
+The destination address in a datagram network, the label in a virtual-circuit network
+B
+The destination address in both networks, since every packet carries one
+C
+The source address in a datagram network, the label in a virtual-circuit network
+D
+The packet's number in the message, so that the packets stay in order
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 8 (ch7-practice-s1) ===
+Practice, Moving a packet
+Notes
+Mark for review
+Practice questions
+
+3 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 14
+KEY
+In the datagram approach, which piece of information in a packet is used by each router to make its forwarding decision?
+Question 15
+KEY
+In the virtual-circuit approach, which piece of information in a packet is used by each switch to make its forwarding decision during data transfer?
+Question 20
+KEY
+Five packets of one message are sent through a datagram (connectionless) network. Which outcome is possible?
+Start these questions
+All 22 questions on this section
+
+=== Slide 9 (ch7-two-delays) ===
+Delay, rate and loss
+Notes
+Mark for review
+Sent, and still not arrived
+Start
+Moving a packet
+Delay, rate and loss
+Addresses and blocks
+Subnetting
+
+Alice's computer has finished putting a packet on the cable. The other end has not seen its first bit. Both can be true.
+
+In the figure, the left line is the sender, the right line the receiver, and time runs downward. The shaded band is the packet on its way.
+
+A sender puts bits on the line one after another. The time from the first bit to the last is the transmission delay, here 100 µs. (µs is a microsecond, a millionth of a second.)
+
+Each bit then crosses the cable, 40 km long. That time is the propagation delay, here 200 µs.
+
+Transmission is about how fast bits are put on the line. Propagation is about how far each one travels. The receiver has the whole packet after both, 300 µs.
+
+Cable
+40 km
+20 km
+2 km
+the packet
+Sender
+Receiver
+transmission
+100 µs
+propagation
+200 µs
+last bit leaves
+first bit arrives
+
+Remember
+Transmission delay: first bit out to last bit out. Propagation delay: one bit, from one end to the other.
+[Figure labels: the packet Sender Receiver transmission 100 µs propagation 200 µs last bit leaves first bit arrives]
+
+=== Slide 10 (ch7-which-knob) ===
+Delay, rate and loss
+Notes
+Mark for review
+Which delay did you change?
+
+The packet has 10,000 bits, and the sender puts 100 million bits on the line each second, a rate written 100 Mbps:
+
+transmission = length ÷ rate
+= 10,000 ÷ 100,000,000 s = 100 µs
+
+The cable is 2,000 m long, and a signal in it covers 2 × 10^8 m each second:
+
+propagation = distance ÷ speed
+= 2,000 ÷ (2 × 10^8) s = 10 µs
+
+Ten times the rate cuts only the transmission. A cable of 5,000 m stretches only the propagation, to 25 µs.
+
+Buying a faster link never makes the distance shorter. Watch the units too: a byte is 8 bits.
+
+As given
+10 × the rate
+5,000 m cable
+Double the packet
+the packet
+Sender
+Receiver
+transmission
+100 µs
+propagation
+10 µs
+Transmission	10,000 bits ÷ 100 Mbps	100 µs
+Propagation	2,000 m ÷ 2 × 10^8 m/s	10 µs
+
+Remember
+Length and rate set transmission. Distance and signal speed set propagation. Turn bytes into bits first.
+[Figure labels: the packet Sender Receiver transmission 100 µs propagation 10 µs]
+
+=== Slide 11 (ch7-inside-router) ===
+Delay, rate and loss
+Notes
+Mark for review
+Waiting inside a router
+
+The packet has reached a router. It does not leave at once, and the figure shows the two reasons.
+
+Arrivals wait their turn in the input queue. The processor takes one packet at a time, checks it for errors, reads the destination and picks the way out. That work is the processing delay. It differs a little per packet, so an average is used.
+
+The way out may be busy sending another packet. Then ours waits again, in the output queue. The time spent in both queues is the queuing delay.
+
+An airport works the same way: planes wait to land, and planes wait to take off.
+
+Processing is work done on this packet. Queuing is waiting for other packets.
+
+Traffic
+Light
+Busy
+Router
+processor
+input queue
+output queue
+in
+out
+
+Our packet (blue) waits for two others before it is processed. Two more are waiting for the way out.
+
+Remember
+Processing delay: the router's work on the packet. Queuing delay: its wait in the input and output queues.
+[Figure labels: Router processor input queue output queue in out]
+
+=== Slide 12 (ch7-total-delay) ===
+Delay, rate and loss
+Notes
+Mark for review
+Adding it up from end to end
+
+Put the four delays on a whole path. The figure has two routers, so three links. On each link, transmission takes 100 µs and propagation 200 µs. Processing a packet takes 20 µs, and it waits 50 µs in each router.
+
+Every link ends at a machine that processes the packet, and the last of these is the destination. So transmission, propagation and processing occur three times.
+
+Queuing is counted only in the routers, so it occurs twice.
+
+3 × (100 + 200 + 20) + 2 × 50 = 1,060 µs
+
+In general, n routers make n + 1 links:
+
+total = (n + 1) × (transmission + propagation + processing) + n × queuing
+
+Three of the delays count links. Queuing counts routers.
+
+Routers
+1
+2
+3
+link 1
+link 2
+link 3
+Source
+R1
+R2
+Dest.
+processing
+queue
+processing
+queue
+processing
+Delay	Each	 Times	 Sum
+Transmission	100 µs	× 3	 300 µs
+Propagation	200 µs	× 3	 600 µs
+Processing	20 µs	× 3	 60 µs
+Queuing	50 µs	× 2	 100 µs
+Total			1,060 µs
+
+Remember
+n routers make n + 1 links: n + 1 of transmission, propagation and processing, but n of queuing.
+[Figure labels: link 1 link 2 link 3 Source R1 R2 Dest. processing queue processing queue processing]
+
+=== Slide 13 (ch7-check-delay) ===
+Quick check 2 of 6, Delay, rate and loss
+Notes
+
+A 50 km link is upgraded from 100 Mbps to 1,000 Mbps, ten times the rate. The packet size stays the same. What happens to the delays on this link?
+
+A
+Both the transmission and the propagation delay fall to a tenth
+B
+Transmission falls to a tenth, propagation stays the same
+C
+Propagation falls to a tenth, transmission stays the same
+D
+Both stay the same, since the packet and the distance did not change
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 14 (ch7-throughput) ===
+Delay, rate and loss
+Notes
+Mark for review
+The narrowest pipe decides
+
+A long download raises another question: how many bits get through each second? That number is the throughput.
+
+The path in the figure has three links, drawn as pipes. Link 1 brings 200 kbps, 200,000 bits each second, into router R1, but link 2 takes only 100 kbps, so the rest has to wait. Link 3 could carry 150 kbps, but only 100 ever reach it.
+
+throughput = smallest of 200, 100, 150 = 100 kbps
+
+That slowest link is the bottleneck. Widen it, and another link takes its place.
+
+On the Internet, the long middle part, the backbone, runs at gigabits per second. The bottleneck is usually one of the two links at the ends: a server on 100 Mbps and a user on a 40 kbps telephone line give 40 kbps.
+
+Never average the rates. The slowest link sets the pace.
+
+Link 2
+100 kbps
+120 kbps
+170 kbps
+→
+200 kbps
+R1
+100 kbps
+R2
+150 kbps
+→
+link 1
+link 2
+bottleneck
+link 3
+
+Throughput = minimum of 200, 100, 150 = 100 kbps
+
+Remember
+Throughput of a path = the rate of its slowest link, the bottleneck.
+
+=== Slide 15 (ch7-packet-loss) ===
+Delay, rate and loss
+Notes
+Mark for review
+When the queue has no room left
+
+At the bottleneck, packets arrive faster than they leave. The extra ones wait in the router's buffer, the memory that holds its queue. This one has room for five packets.
+
+While little traffic arrives, the buffer is nearly empty. As the traffic nears what the router can send, the queue grows, and every packet waits longer.
+
+Beyond that the buffer fills, and the next packet to arrive is dropped. This is the main cause of packet loss in a network.
+
+Now the trouble feeds itself. The receiver still needs the lost packet, so the sender sends a copy. The copy is extra traffic for a router that is already full. More packets are dropped, and more copies follow. This spiral is congestion collapse.
+
+A full buffer loses packets, and resending them adds to the traffic that filled it.
+
+Packets arriving each second
+50
+95
+120
+buffer
+sending
+120 in
+100 out
+20 dropped
+copies come back
+
+This router can send 100 packets each second. 20 of every 120 are lost. When the senders repeat them, even more arrive in the next second.
+
+Remember
+Near capacity: long queues. Above it: full buffer, dropped packets, copies, more traffic.
+[Figure labels: buffer sending 120 in 100 out 20 dropped copies come back]
+
+=== Slide 16 (ch7-check-congestion) ===
+Quick check 3 of 6, Delay, rate and loss
+Notes
+
+A fast server streams to a phone that cannot read the data as quickly as it comes. The routers between them are almost idle. What is needed?
+
+A
+Congestion control, because data is arriving faster than it can be handled
+B
+Flow control, with the phone telling the server to slow down
+C
+A larger buffer in the routers, so that nothing is dropped on the way
+D
+A virtual circuit, so that the packets reach the phone in order
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 17 (ch7-practice-s2) ===
+Practice, Delay, rate and loss
+Notes
+Mark for review
+Practice questions
+
+5 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 5
+KEY
+A router sends a 1500-byte packet on a 10 Mbps link. What is the transmission delay?
+Question 6
+KEY
+A link is 2000 km long, and the propagation speed is 2 × 108 m/s. What is the propagation delay?
+Question 7
+KEY
+A path has 3 routers. Each transmission delay is 1 ms, each propagation delay is 2 ms, each processing delay is 0.5 ms, and each queuing delay is 4…
+Question 9
+KEY
+A path has three links. The link from the source to R1 runs at 140 kbps, the link from R1 to R2 at 170 kbps, and the link from R2 to the destination…
+Question 11
+KEY
+A path crosses an access network at 50 Mbps, an Internet backbone at 10 Gbps, and another access network at 20 Mbps. What is the throughput of the…
+Start these questions
+All 16 questions on this section
+
+=== Slide 18 (ch7-an-address) ===
+Addresses and blocks
+Notes
+Mark for review
+An address names a connection
+Start
+Moving a packet
+Delay, rate and loss
+Addresses and blocks
+Subnetting
+
+Every router so far read "the destination address". The rules for it belong to the Internet Protocol, IP. Versions 4 and 6 are in use, and this chapter is about version 4.
+
+An IPv4 address is a 32-bit number, usually written like 128.11.3.31. It does not name a machine. It names one connection of a machine to a network.
+
+The router in the figure joins three networks, so it has three addresses. A laptop carried to another network may get a new one.
+
+The whole Internet uses this one system, and no two connections in it share an address. The set of all addresses, the address space, holds 2^32 = 4,294,967,296 of them.
+
+One connection, one address. Four billion sounds like plenty. It was not.
+
+The laptop is in
+Network 1
+Network 3
+Network 1
+128.11.x.x
+Network 2
+14.24.74.x
+Network 3
+53.x.x.x
+R
+128.11.0.1
+14.24.74.1
+53.2.0.1
+128.11.3.31
+
+Every connection has its own address, and it starts like its network's other addresses.
+
+Remember
+An IPv4 address is 32 bits and names one connection, so a router on three networks has three.
+[Figure labels: Network 1 128.11.x.x Network 2 14.24.74.x Network 3 53.x.x.x R 128.11.0.1 14.24.74.1 53.2.0.1 128.11.3.31]
+
+=== Slide 19 (ch7-notations) ===
+Addresses and blocks
+Notes
+Mark for review
+Three ways to write 32 bits
+
+The figure shows one address written three ways. Routers work on the 32 bits. People find those hard to read, so the bits are cut into four bytes of 8.
+
+In dotted decimal each byte is written as an ordinary number from 0 to 255, with dots between. In hexadecimal each byte becomes two digits, one for every 4 bits.
+
+To turn a byte into decimal, add the weights above its ones. Take the second byte, 00001011:
+
+8 + 2 + 1 = 11
+
+To go back, subtract the largest weight that still fits, again and again: 31 = 16 + 8 + 4 + 2 + 1, so 00011111.
+
+The dots are only for the eye. The address is one 32-bit number. Click any bit to flip it.
+
+128
+64
+32
+16
+8
+4
+2
+1
+1
+0
+0
+0
+0
+0
+0
+0
+128
+80
+128
+64
+32
+16
+8
+4
+2
+1
+0
+0
+0
+0
+1
+0
+1
+1
+11
+0B
+128
+64
+32
+16
+8
+4
+2
+1
+0
+0
+0
+0
+0
+0
+1
+1
+3
+03
+128
+64
+32
+16
+8
+4
+2
+1
+0
+0
+0
+1
+1
+1
+1
+1
+31
+1F
+Dotted decimal
+128.11.3.31
+Hexadecimal
+80 0B 03 1F
+
+Remember
+Byte weights: 128, 64, 32, 16, 8, 4, 2, 1. One byte is two hexadecimal digits.
+
+=== Slide 20 (ch7-prefix-suffix) ===
+Addresses and blocks
+Notes
+Mark for review
+First the network, then the machine
+
+A router cannot keep a line for each of four billion addresses. A post office has the same problem and solves it with order: first the country, then the city, then the street.
+
+An IPv4 address has two levels. The bits on the left, the prefix, name the network. The bits that remain, the suffix, name one connection inside it.
+
+All addresses in a network share the same prefix. The figure shows 128.11.3.31 with a prefix of 16 bits: 128.11 is the network, and 3.31 is the machine's place in it.
+
+The length of the prefix is called n. The suffix has the other 32 − n bits.
+
+A router far away needs only the prefix. The suffix matters once the packet has reached its network.
+
+Where should the line between them be drawn? The first answer was a fixed one.
+
+prefix, 16 bits
+suffix, 16 bits
+1
+0
+0
+0
+0
+0
+0
+0
+128
+0
+0
+0
+0
+1
+0
+1
+1
+11
+0
+0
+0
+0
+0
+0
+1
+1
+3
+0
+0
+0
+1
+1
+1
+1
+1
+31
+
+Remember
+Prefix, n bits: the network. Suffix, 32 − n bits: the connection inside it.
+
+=== Slide 21 (ch7-classes) ===
+Addresses and blocks
+Notes
+Mark for review
+The first answer: five fixed classes
+
+Some organizations are huge and some are small, so the designers offered three prefix lengths: 8, 16 and 24 bits. This was classful addressing.
+
+The bar is the whole address space. The first bits of an address say which class it is in. Addresses that start with 0 are class A, half of everything. Those that start with 10 are class B, and with 110 class C.
+
+Class D sends one packet to a group of machines, called multicast, and class E was kept in reserve. Neither is split into prefix and suffix.
+
+In dotted decimal the first byte is enough. 130.34.54.12 starts with 130, between 128 and 191, so it is class B with a 16-bit prefix: network 130.34, machine 54.12.
+
+The first byte gives the class, and the class gives the prefix length.
+
+14.9.8.7
+130.34.54.12
+200.34.2.1
+230.1.1.1
+245.34.2.8
+All 4,294,967,296 addresses
+A
+50%
+B
+25%
+C
+D
+E
+Class	Starts with	First byte	Prefix	Share
+A	0	0 to 127	8 bits	50%
+B	10	128 to 191	16 bits	25%
+C	110	192 to 223	24 bits	12.5%
+D	1110	224 to 239	none	6.25%
+E	1111	240 to 255	none	6.25%
+
+130.34.54.12: first byte 130 = 10000010, so class B.
+
+Remember
+A: 0 to 127, 8 bits. B: 128 to 191, 16 bits. C: 192 to 223, 24 bits. D: 224 to 239, multicast. E: 240 to 255, reserved.
+
+=== Slide 22 (ch7-class-waste) ===
+Addresses and blocks
+Notes
+Mark for review
+300 computers fit no class
+
+A company has 300 computers and asks for addresses. A class C network has an 8-bit suffix, so 2^8 = 256 addresses. Too few.
+
+The next size is class B, with 2^16 = 65,536. The company uses 300, and more than 65,000 addresses sit idle.
+
+Class A was worse: 128 organizations with 16 million addresses each. Class E was hardly used at all. Free addresses ran out while most of the space sat unused: address depletion.
+
+The long-term cure is version 6, with longer addresses, but that changes the packet itself. The cure that could start at once kept the 32 bits and dropped the classes: give each organization a block that fits, here 512. (A third help, NAT, lets many machines share one address.)
+
+The fault was not the 32 bits. It was having only three sizes.
+
+Computers
+100
+300
+5,000
+Class C network: 256
+too few
+Class B network: 65,536
+uses 0.5%
+A block that fits: 512
+uses 59%
+
+The filled part is what 300 computers use. Each bar is drawn to its own scale.
+
+Remember
+Fixed classes wasted the space. Classless addressing keeps 32 bits and lets the prefix have any length.
+
+=== Slide 23 (ch7-slash) ===
+Addresses and blocks
+Notes
+Mark for review
+The prefix length is written after a slash
+
+Without classes, the first byte no longer tells you where the prefix ends. Somebody has to say it.
+
+So the prefix length is written after the address, behind a slash. 230.8.24.56/26 means that the first 26 bits are the prefix. This is slash notation, or CIDR.
+
+All the addresses that share those 26 bits form a block. The suffix has 6 bits left, so the size of the block, called N, is
+
+N = 2^32 − n = 2^6 = 64 addresses
+
+Move the slider. The address stays the same while its block grows or shrinks. One bit less in the prefix doubles the block. One bit more halves it.
+
+An address alone never tells you its block. You need the prefix length as well.
+
+Prefix length
+/26
+prefix, 26 bits
+suffix, 6 bits
+1
+1
+1
+0
+0
+1
+1
+0
+230
+0
+0
+0
+0
+1
+0
+0
+0
+8
+0
+0
+0
+1
+1
+0
+0
+0
+24
+0
+0
+1
+1
+1
+0
+0
+0
+56
+Written
+230.8.24.56/26
+Block
+230.8.24.0 to 230.8.24.63
+Size
+2^6 = 64 addresses
+
+Remember
+/n: the first n bits are the prefix. The block has 2^32 − n addresses, so a larger n means a smaller block.
+
+=== Slide 24 (ch7-first-last) ===
+Addresses and blocks
+Notes
+Mark for review
+From one address to its whole block
+
+The question
+
+You are given one address, 167.199.170.82/27. How many addresses are in its block, and what are the first and the last? The figure lays the answer out as you would on paper.
+
+How many
+
+The suffix has 32 − 27 = 5 bits, so
+
+N = 2^5 = 32 addresses
+
+Find the byte to open
+
+Three bytes make 24 bits, so a 27-bit prefix covers them and goes 3 bits into the fourth. Only that byte needs binary: 82 is 01010010, and the prefix ends after 010.
+
+First address: suffix all 0
+
+Keep the prefix and set every suffix bit to 0. 01000000 is 64, so the first address is 167.199.170.64/27.
+
+Last address: suffix all 1
+
+Set every suffix bit to 1. 01011111 is 95, so the last address is 167.199.170.95/27.
+
+Check: from 64 to 95 is 32 addresses, the count you started with.
+
+Step through
+Address	167	199	170	
+0
+1
+0
+1
+0
+0
+1
+0
+	= 82
+First: suffix all 0	167	199	170	
+0
+1
+0
+0
+0
+0
+0
+0
+	= 64
+Last: suffix all 1	167	199	170	
+0
+1
+0
+1
+1
+1
+1
+1
+	= 95
+
+Remember
+Keep the prefix bits. Suffix all 0: first address. Suffix all 1: last address. Count: 2^32 − n.
+
+=== Slide 25 (ch7-mask) ===
+Addresses and blocks
+Notes
+Mark for review
+How a computer does the same thing
+
+A program is given a second 32-bit number, the mask: a 1 wherever the prefix is, a 0 wherever the suffix is. For /27 that is 27 ones and 5 zeros, written 255.255.255.224.
+
+Three operations on bits give the whole block. AND keeps a bit where the mask has 1 and clears it where the mask has 0. NOT flips every bit of the mask. OR with that flipped mask sets every suffix bit to 1.
+
+first = address AND mask
+last = address OR (NOT mask)
+N = (NOT mask) + 1 = 31 + 1 = 32
+
+The ones always come first, so a mask byte is 0, 128, 192, 224, 240, 248, 252, 254 or 255. 255.225.0.0 is not a mask.
+
+The mask and the /27 say the same thing. AND with the mask gives the first address.
+
+Address	167	199	170	
+0
+1
+0
+1
+0
+0
+1
+0
+	= 82
+Mask	255	255	255	
+1
+1
+1
+0
+0
+0
+0
+0
+	= 224
+AND: first	167	199	170	
+0
+1
+0
+0
+0
+0
+0
+0
+	= 64
+NOT mask	0	0	0	
+0
+0
+0
+1
+1
+1
+1
+1
+	= 31
+Address OR NOT mask: last	167	199	170	
+0
+1
+0
+1
+1
+1
+1
+1
+	= 95
+
+Remember
+Mask: n ones, then zeros. Address AND mask: first. Address OR NOT mask: last. NOT mask + 1: count.
+
+=== Slide 26 (ch7-fast-byte) ===
+Addresses and blocks
+Notes
+Mark for review
+The fast way on paper: one byte, one step
+
+The question
+
+Find the first and last address of the block that contains 200.107.16.17/18. Writing 32 bits works, but one byte is enough.
+
+Which byte
+
+The prefix covers two whole bytes, 16 bits, and 2 bits of the third. Copy the bytes before it. The bytes after it are 0 in the first address and 255 in the last.
+
+The mask in that byte
+
+Two ones, then six zeros: 11000000, which is 128 + 64 = 192.
+
+The step between blocks
+
+The six suffix bits of this byte can count 64 values, and 256 − 192 = 64 gives that at once. So blocks start every 64 in this byte: at 0, 64, 128 and 192.
+
+Where the address falls
+
+The third byte is 16. The start at or below it is 0. The next block starts at 64, so this one ends at 63:
+
+200.107.0.0 to 200.107.63.255
+
+The step is 256 minus the mask byte, and every block starts at a multiple of the step.
+
+Step through
+Given	200.107.16.17/18
+Byte	18 = 8 + 8 + 2: the third
+Mask there	11000000 = 192
+Step	256 − 192 = 64
+First	200.107.0.0
+Last	200.107.63.255
+The third byte, 0 to 255, in steps of 64
+0 to 63
+64 to 127
+128 to 191
+192 to 255
+16 is here
+
+Remember
+Step = 256 − mask byte. First: the multiple of the step at or below your byte. Last: one before the next multiple.
+
+=== Slide 27 (ch7-check-block) ===
+Quick check 4 of 6, Addresses and blocks
+Notes
+
+Which block does 52.17.200.77/20 belong to?
+
+A
+52.17.200.0 to 52.17.200.255
+B
+52.17.192.0 to 52.17.207.255
+C
+52.17.200.0 to 52.17.215.255
+D
+52.17.192.0 to 52.17.255.255
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 28 (ch7-network-address) ===
+Addresses and blocks
+Notes
+Mark for review
+What the router keeps
+
+Why hunt for the first address of a block? Because it is the one routers store. It is called the network address, and it stands for the whole network.
+
+The router in the figure joins three networks, each through one interface, its point of connection to a network. The list it looks destinations up in is its forwarding table: a network address and the interface that leads there.
+
+A packet arrives for 167.199.170.82. The router tries a line: keep as many bits as its prefix has, clear the rest, and compare. For the /27 line that gives 167.199.170.64, which is exactly its network address. The packet leaves through interface 2.
+
+A network of 32 machines, or of 65,536, costs the router one line.
+
+The first address is the name of the network.
+
+Packet for
+128.11.3.31
+167.199.170.82
+14.24.74.200
+packet
+1
+128.11.0.0/16
+2
+167.199.170.64/27
+3
+14.24.74.0/24
+R
+Destination	167.199.170.82
+Suffix cleared	167.199.170.64
+Network address	Interface
+128.11.0.0/16	1
+167.199.170.64/27	2
+14.24.74.0/24	3
+
+Remember
+Clear the suffix of the destination. If the result is the network address in a line, that line gives the interface.
+[Figure labels: packet 1 128.11.0.0/16 2 167.199.170.64/27 3 14.24.74.0/24 R]
+
+=== Slide 29 (ch7-usable) ===
+Addresses and blocks
+Notes
+Mark for review
+Addresses or hosts? Read the question
+
+A block of 64 addresses cannot serve 64 computers. The first address is the network's own name. The last one is the broadcast address, which means "every machine in this network". Neither may be given to a computer.
+
+What remains is for usable hosts. A host is a computer at the edge of the network, like Alice's or Bob's.
+
+usable = N − 2 = 64 − 2 = 62
+
+The words of a question tell you which count it wants. "A subnet of 64 addresses" is a /26. "A network for 63 hosts" needs 63 + 2 = 65 addresses. 64 is too few, so it takes 128, a /25.
+
+In this course, sizes are counted in addresses unless the question says hosts.
+
+If it says hosts, add 2 before you round up.
+
+Hosts needed
+30
+62
+63
+network
+.0
+62 usable hosts
+.1 to .62
+broadcast
+.63
+
+62 + 2 = 64, already a power of 2. The block is 14.24.74.0/26.
+
+Remember
+Usable hosts = N − 2: the first address names the network, the last one is the broadcast address.
+
+=== Slide 30 (ch7-practice-s3) ===
+Practice, Addresses and blocks
+Notes
+Mark for review
+Practice questions
+
+5 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 16
+KEY
+In classful addressing, what are the classes of 130.34.54.12, 200.34.2.1, and 245.34.2.8, in that order?
+Question 31
+KEY
+What are the first and last addresses of the block that contains 200.107.16.17/18?
+Question 37
+KEY
+Using the address mask, which expression gives the last address of a block?
+Question 38
+KEY
+What are the number of addresses, first address, and last address of the block that contains 192.45.30.163/27?
+Question 40
+KEY
+Which of the following is a valid block of 1024 addresses in classless addressing?
+Start these questions
+All 68 questions on this section
+
+=== Slide 31 (ch7-block-rules) ===
+Subnetting
+Notes
+Mark for review
+Two rules for handing out a block
+Start
+Moving a packet
+Delay, rate and loss
+Addresses and blocks
+Subnetting
+
+A company that connects others to the Internet, an ISP, asks for 1,000 addresses. A block is everything that shares a prefix, so its size is always a power of 2. The next one up is 1,024:
+
+1,024 = 2^10, so n = 32 − 10 = 22
+
+As a formula: n = 32 − log2 N, where log2 1,024 = 10.
+
+The second rule is about where the block may start. The first address has a suffix of all zeros, so it must be a multiple of the size. In the third byte, 1,024 addresses are 1,024 ÷ 256 = 4 steps, so that byte must be a multiple of 4.
+
+18.14.12.0/22 is fine, since 12 is. Try 13 in the figure: no single prefix covers that run.
+
+Size: a power of 2. Start: a multiple of the size.
+
+First address
+18.14.12.0
+18.14.13.0
+18.14.16.0
+Runs of 1,024 addresses that share their first 22 bits
+/22
+/22
+/22
+/22
+/22
+/22
+/22
+/22
+.0
+.4.0
+.8.0
+.12.0
+.16.0
+.20.0
+.24.0
+.28.0
+A block of 1,024 placed at 18.14.12.0
+/22
+.12.0
+
+Allowed. Every address from 18.14.12.0 to 18.14.15.255 has the same first 22 bits.
+
+Remember
+Round the request up to a power of 2, N. Then n = 32 − log2 N, and the first address is a multiple of N.
+
+=== Slide 32 (ch7-equal-subnets) ===
+Subnetting
+Notes
+Mark for review
+Splitting a block into equal parts
+
+An organization rarely wants one large network. It wants one for each department, carved out of the block it already has. Each part is a subnet.
+
+The trick is to lengthen the prefix. Take 14.24.74.0/24 and move 2 bits from the suffix to the prefix. Two bits have 2^2 = 4 values, so there are four subnets, each a /26 with 64 addresses.
+
+An address now has three parts: network, subnet and host. The rest of the Internet looks only at the first.
+
+A large case works the same way. To split 130.56.0.0/16 into 1,024 = 2^10 subnets, add 10: 16 + 10 = 26. Each is a /26. The last one is 130.56.255.192 to 130.56.255.255.
+
+Each borrowed bit doubles the number of subnets and halves their size.
+
+Number of subnets
+2
+4
+8
+16
+14.24.74.0/24: 256 addresses
+n = 24
+4 subnets, /26: 64 addresses each
+1
+/26
+2
+/26
+3
+/26
+4
+/26
+.0
+.64
+.128
+.192
+The 32 bits of an address
+network
+24 bits
+subnet
+2 bits
+host
+6 bits
+
+Remember
+4 = 2^2 subnets: add 2 to the prefix length. 1,024 = 2^10: add 10. Want 5? Make 8, the next power of 2.
+
+=== Slide 33 (ch7-vlsm) ===
+Subnetting
+Notes
+Mark for review
+Unequal subnets: the full procedure
+
+The request
+
+An organization owns 14.24.74.0/24, 256 addresses. Three departments need 10, 60 and 120 addresses. Four equal parts of 64 would be too small for the 120, so each department gets its own prefix length. This is called VLSM.
+
+Round each need up
+
+Every block is a power of 2, so round first, then read off the prefix:
+
+120 → 128 = 2^7 → /25
+60 → 64 = 2^6 → /26
+10 → 16 = 2^4 → /28
+
+Place the largest first
+
+Sort them from large to small and start at the lowest address. The 128 takes .0 to .127.
+
+Then the next
+
+The 64 starts where the last one ended, at .128, and runs to .191. Rule two holds: 128 is a multiple of 64.
+
+Then the smallest
+
+The 16 takes .192 to .207.
+
+Going from large to small, every start comes out as a multiple of the next size. Had the 10 gone first, at .0 to .15, the 64 could not start at .16. It would have to skip ahead to .64.
+
+Round up, sort large to small, place one after another.
+
+Step through
+14.24.74.0/24: 256 addresses
+n = 24
+A
+/25
+B
+/26
+C
+unused
+48
+.0
+.128
+.192
+.208
+.255
+Subnet	Needs	Gets	Prefix	First	Last
+A	120	128	/25	14.24.74.0	14.24.74.127
+B	60	64	/26	14.24.74.128	14.24.74.191
+C	10	16	/28	14.24.74.192	14.24.74.207
+unused		48		14.24.74.208	14.24.74.255
+
+Fits. 128 + 64 + 16 = 208 of 256 addresses.
+
+Remember
+Need, round up to a power of 2, prefix, first, last. Largest first keeps every start a multiple of its size.
+
+=== Slide 34 (ch7-leftovers) ===
+Subnetting
+Notes
+Mark for review
+What is left over, written as blocks
+
+The three departments use 128 + 64 + 16 = 208 of the 256 addresses. The other 48, from .208 to .255, stay in reserve. A full answer lists them too.
+
+Can they be handed out later as one subnet? 48 is not a power of 2, so no single prefix covers them. Cut them into blocks, starting at the low end, and each time take the largest block that may start there.
+
+At .208: 208 is a multiple of 16 but not of 32, so a block of 16, 14.24.74.208/28. At .224: 224 is a multiple of 32, and 32 addresses remain, so a block of 32, 14.24.74.224/27.
+
+So the organization can still add a department of 32 addresses, but not one of 40, even though 48 are free.
+
+Free addresses are useful only as blocks that obey both rules.
+
+The whole /24
+A
+128
+B
+64
+C
+16
+32
+.0
+.128
+.192
+.208
+.224
+The last 64 addresses, enlarged
+C
+16
+/28
+16 free
+/27
+32 free
+.192
+.208
+.224
+.255
+
+Remember
+From the low end, take the largest block whose size divides the start and still fits. Repeat.
+
+=== Slide 35 (ch7-check-vlsm) ===
+Quick check 5 of 6, Subnetting
+Notes
+
+200.18.6.0/24 is divided among three departments that need 100, 50 and 25 addresses, largest first from the lowest address. Which block does the 25 get?
+
+A
+200.18.6.160/27
+B
+200.18.6.192/28
+C
+200.18.6.192/27
+D
+200.18.6.224/27
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 36 (ch7-cannot-fit) ===
+Subnetting
+Notes
+Mark for review
+When the plan is impossible
+
+Some requests cannot be met, and a good answer shows why. There are two traps.
+
+The rounded sizes overflow. Three departments want 100, 70 and 20 addresses out of a /24. That is 190, well under 256. But rounded up they are 128 + 128 + 32 = 288, and the last one has nowhere to go. If the second department can live with 64, everything fits.
+
+The equal share is not a power of 2. Suppose 768 addresses must become exactly 16 equal subnets. The division is easy: 768 ÷ 16 = 48. But no prefix gives 48 addresses, so the plan fails. Offer what does work: 12 subnets of 64 (/26), or 24 of 32 (/27).
+
+Never compare the needs with the space. Compare the rounded sizes.
+
+B needs
+64
+70
+14.24.75.0/24: 256 addresses
+n = 24
+A
+/25
+B
+/25
+.0
+.128
+.255
+Subnet	Needs	Gets	Prefix	First	Last
+A	100	128	/25	14.24.75.0	14.24.75.127
+B	70	128	/25	14.24.75.128	14.24.75.255
+C	20	32	/27	does not fit
+
+Does not fit. 128 + 128 + 32 = 288, more than 256.
+
+Remember
+Impossible if the rounded sizes add up to more than the block, or if an equal share is not a power of 2.
+
+=== Slide 37 (ch7-aggregation) ===
+Subnetting
+Notes
+Mark for review
+Many blocks, one line for the world
+
+So far blocks were cut up. Joining them keeps the tables of distant routers short.
+
+An ISP has given four customers a /26 each, side by side from 160.70.14.0. It could announce four blocks to the rest of the world, and every distant router would store four lines that all lead to the same ISP.
+
+Instead it joins them. Two neighbouring /26 blocks are the two halves of a /25, and the two /25 blocks are the halves of one /24. The ISP announces only 160.70.14.0/24. This is address aggregation.
+
+A packet for any of the four reaches the ISP by that one line. The ISP's own router knows the four smaller blocks and sends the packet to the right customer.
+
+Two halves of one larger block merge, and the prefix gets one bit shorter. Take the third customer away, and the fourth block has no partner.
+
+Customers
+All four
+Without the third
+The blocks
+/26
+/26
+/26
+/26
+.0
+.64
+.128
+.192
+Merge the halves
+/25
+/25
+.0
+.128
+One block
+/24
+.0
+
+One advertisement: 160.70.14.0/24
+
+Remember
+Merging 2 equal halves: n − 1. Merging 4: n − 2. The world stores one line; the ISP sorts out the rest.
+
+=== Slide 38 (ch7-merge-or-not) ===
+Subnetting
+Notes
+Mark for review
+Neighbours that cannot merge
+
+A pair that looks right
+
+10.1.1.0/24 and 10.1.2.0/24 have the same size and lie side by side. Merged, they would be 512 addresses, a /23.
+
+Test the start
+
+A /23 takes 2 steps in the third byte, so its start must be even there. This pair starts at 1. The two blocks are halves of two different /23 blocks, and nothing merges.
+
+One step lower
+
+10.1.0.0/24 and 10.1.1.0/24 start at 0, which is even. They are the two halves of 10.1.0.0/23.
+
+Different sizes
+
+With unequal blocks, begin with the smallest pair. 16.27.24.0/26 and 16.27.24.64/26 make 16.27.24.0/25. Now it has a partner of its own size, 16.27.24.128/25, and the result is 16.27.24.0/24.
+
+Same size, side by side, and starting at a multiple of the double size: all three, or no merge.
+
+Step through
+10.1.1.0 + 10.1.2.0
+10.1.0.0 + 10.1.1.0
+Two /26 and a /25
+The blocks
+/24
+/24
+.1.0
+.2.0
+
+2 advertisements: 10.1.1.0/24, 10.1.2.0/24
+
+Remember
+Merge two blocks only if they are equal, adjacent, and the first starts at a multiple of twice their size.
+
+=== Slide 39 (ch7-check-merge) ===
+Quick check 6 of 6, Subnetting
+Notes
+
+Which pair of blocks can be announced as one block?
+
+A
+172.20.6.0/24 and 172.20.7.0/24
+B
+172.20.5.0/24 and 172.20.6.0/24
+C
+172.20.4.0/24 and 172.20.6.0/24
+D
+172.20.4.0/23 and 172.20.6.0/24
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 40 (ch7-practice-s4) ===
+Practice, Subnetting
+Notes
+Mark for review
+Practice questions
+
+6 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 12
+KEY
+An ISP is granted 80.70.56.0/21. It allocates, largest first and from the first address, blocks for two organizations of 500 addresses, two of 250,…
+Question 14
+KEY
+An organization is granted 130.56.0.0/16 and creates 1024 equal subnets. What is the subnet prefix, and what are the first and last addresses of the…
+Question 16
+KEY
+An ISP requests a block for 3000 addresses. What block size and prefix length are granted?
+Question 17
+KEY
+An organization has the block 200.18.6.0/24 and needs subblocks of 100, 50, and 25 addresses, assigned largest first from the first address. Which…
+Question 18
+KEY
+When designing subnets of different sizes, why should addresses be assigned to the larger subnetworks first?
+Question 19
+KEY
+An ISP gives four organizations the blocks 160.70.14.0/26, 160.70.14.64/26, 160.70.14.128/26, and 160.70.14.192/26. Which single block can the ISP…
+Start these questions
+All 40 questions on this section
+
+=== Slide 41 (ch7-finish) ===
+End of Chapter 7
+You haven't tried the checks yet.
+0/6
+0 of 6 right first try
+Answer the quick checks to see what to review.
+Start the checks
+Practice Chapter 7
+Start this chapter again
+That was the last chapter
+Mix the book questions from every chapter, or pick a chapter to go back to.
+Practice every chapter
+All chapters
+Key points
+The network layer puts data in a packet at the source, takes it out at the destination, and routes it in between. Routers read only the destination address.
+Datagram: no setup, each packet routed on its own. Virtual circuit: set up one path first, then every packet carries its label.
+Transmission = length ÷ rate. Propagation = distance ÷ speed. With n routers: n + 1 of transmission, propagation and processing, but only n of queuing.
+The slowest link sets the throughput. A full buffer drops packets, and resending them adds load.
+A block /n has 2^32 − n addresses. Suffix bits all 0: first address. All 1: last address.
+Mask: n ones, then zeros. First = address AND mask. Last = address OR NOT mask. Count = NOT mask + 1.
+In the byte where the prefix ends, blocks start every 256 − (mask byte).
+A block size is a power of 2, and its first address is a multiple of that size.
+Unequal subnets: round each need up to a power of 2, then place the largest first from the lowest address.
+Two blocks merge only if they are the same size, side by side, and the first one starts at a multiple of the double size.
+Read: Data Communications and Networking with TCP/IP Protocol Suite, 6th edition: sections 7.1 to 7.4.1
+[Figure labels: 0/6]
+
+
+########## QUESTIONS ##########
+
+G7-2. Which of these does the network layer of the Internet do for the data it carries?
+   0) It delivers the data without reading or changing it
+   1) It checks the data at every router and repairs damaged bits
+   2) It slows the sender down when the receiver falls behind
+   3) It puts packets back in order before they reach the transport layer
+
+G7-5. A satellite link is 36,000 km long and carries 10 Mbps. A 1,000-byte packet is sent at time 0. The signal speed is 3 × 10^8 m/s. When has the receiver got the whole packet?
+   0) After 0.8 ms
+   1) After 120 ms
+   2) After 120.8 ms
+   3) After 120.1 ms
+
+G7-6. Someone writes "the block of 230.8.24.56" and nothing more. What is wrong?
+   0) Nothing: the first byte, 230, gives the class and so the block
+   1) The prefix length is missing, and different lengths give different blocks
+   2) The address is not the first address of any block
+   3) Blocks can only be written in binary
+
+P7-17. In a small system with 9-bit addresses, network N1 uses addresses 64 to 255. Why can N1 not be written as one block?
+   0) 192 is not a power of 2, so it takes two blocks, 64 to 127 and 128 to 255
+   1) 64 is not a multiple of 2, so the block cannot start there
+   2) 192 is larger than half of the address space
+   3) The block must start at 0, and N1 starts at 64
+
+G7-9. A /24 must hold three subnets of 70 addresses each. A student says: "3 × 70 = 210, which is less than 256, so it fits." What is the mistake?
+   0) He forgot the 2 reserved addresses in each subnet, but 216 still fits
+   1) Nothing is wrong, since the subnets use 210 of the 256 addresses
+   2) Each subnet must be a block of 128, so only two fit in a /24
+   3) A /24 can be divided only into equal subnets of 64
+
+Q7-1. A transport-layer segment must travel from a host in one LAN, across a WAN, to a host in another LAN. Why must the network layer encapsulate the segment in a datagram before it leaves the source host?
+   0) The datagram header adds error correction for the whole segment at every hop.
+   1) The datagram header encrypts the segment so that routers cannot read it.
+   2) The datagram header carries the source and destination host addresses that routers use to move the packet across several networks.
+   3) Encapsulation is needed only when the segment is larger than the LAN frame.
+
+Q7-2. Which statement best explains why routing cannot be done at the transport layer?
+   0) Routers along the path do not implement the transport layer, yet they must choose the path of every packet.
+   1) Transport-layer protocols cannot carry more than one packet per message.
+   2) The transport layer works only inside a single LAN.
+   3) Transport-layer segments have no header fields at all.
+
+Q7-3. Why is routing NOT a job for the data-link layer?
+   0) The data-link layer cannot carry the payload of the network layer.
+   1) The data-link layer is implemented only in the destination host.
+   2) The data-link layer has no addresses of any kind.
+   3) The data-link layer delivers frames only from one node to the next node on the same link, while a route crosses many links.
+
+Q7-4. Which statement correctly distinguishes routing from forwarding?
+   0) Routing is done only by the source host; forwarding is done only by the destination host.
+   1) Routing finds the best path from source to destination; forwarding is the action a router takes to send an arriving packet out of one of its interfaces.
+   2) Routing and forwarding are two names for the same process in the network layer.
+   3) Forwarding finds the best path; routing moves the packet from an input port to an output port.
+
+Q7-5. Packetizing at the network layer is often compared to a postal carrier. Which feature of the carrier makes the comparison fit?
+   0) The carrier opens each package to check that nothing is damaged.
+   1) The carrier delivers the package from sender to receiver without changing or using its contents.
+   2) The carrier repackages the contents to make delivery faster.
+   3) The carrier guarantees that every package arrives on time and in order.
+
+Q7-8. Why did the designers of the Internet network layer not provide error control for the data being carried?
+   0) Errors never occur in the data because links are reliable.
+   1) The data-link layer already corrects all errors end to end.
+   2) Error control at the network layer would require virtual circuits.
+   3) A packet may be fragmented at each router, which makes error checking of the data at this layer inefficient.
+
+Q7-10. A fast server sends data to a slow handheld device that cannot consume the data as fast as it arrives. Which service deals with this problem, and what does it require?
+   0) Flow control; the receiver must send feedback to the sender.
+   1) Congestion control; routers must drop the extra packets.
+   2) Quality of service; the sender must use a virtual circuit.
+   3) Error control; the sender must add a checksum to each packet.
+
+Q7-11. Each receiver in a region of the Internet is fast enough, but too many datagrams are present in that region and routers start to drop them. What is this situation called?
+   0) Fragmentation
+   1) Congestion
+   2) Flow-control failure
+   3) Address depletion
+
+Q7-12. Why can dropping datagrams during congestion make the congestion worse?
+   0) Dropped datagrams stay in the router buffers and block new datagrams.
+   1) Routers must slow down all the datagrams that are left.
+   2) Error control at upper layers may make senders resend duplicates of the lost packets, which adds more traffic.
+   3) Every dropped datagram is automatically forwarded to a neighbor router.
+
+Q7-17. The network layer of the TCP/IP suite provides services to which layer and receives services from which layer?
+   0) It provides services to the data-link layer and receives services from the transport layer.
+   1) It provides services to the application layer and receives services from the physical layer.
+   2) It provides services to the transport layer and receives services from the physical layer.
+   3) It provides services to the transport layer and receives services from the data-link layer.
+
+Q7-19. Why is only packet switching (and not circuit switching) used at the network layer?
+   0) Because circuit switching cannot work over fiber links.
+   1) Because routers cannot store any data in queues.
+   2) Because the unit of data at the network layer is a packet.
+   3) Because packet switching guarantees that no packet is lost.
+
+Q7-20. In the datagram approach, which piece of information in a packet is used by each router to make its forwarding decision?
+   0) The number of the packet in its message
+   1) The destination address
+   2) The source address
+   3) The virtual-circuit label
+
+Q7-21. In the virtual-circuit approach, which piece of information in a packet is used by each switch to make its forwarding decision during data transfer?
+   0) The destination address only
+   1) The length of the packet
+   2) The label (virtual-circuit identifier)
+   3) The source address only
+
+Q7-22. A virtual-circuit network uses a 10-bit label on each link. What is the maximum number of virtual circuits that can be active on one link at the same time?
+   0) 1024
+   1) 512
+   2) 2048
+   3) 10
+
+Q7-23. A link in a virtual-circuit network must support 3000 virtual circuits at the same time. What is the minimum label size?
+   0) 10 bits
+   1) 11 bits
+   2) 16 bits
+   3) 12 bits
+
+Q7-24. What are the three phases of the virtual-circuit approach, in order?
+   0) Request, reply, acknowledgment
+   1) Setup, data transfer, teardown
+   2) Data transfer, setup, teardown
+   3) Routing, forwarding, delivery
+
+Q7-25. In a virtual-circuit network, in which phase are the entries that map labels to output ports created in the switches?
+   0) The setup phase
+   1) In every phase, for every packet
+   2) The teardown phase
+   3) The data-transfer phase
+
+Q7-26. Five packets of one message are sent through a datagram (connectionless) network. Which outcome is possible?
+   0) The packets are delivered to the upper layer one by one as they arrive.
+   1) The packets must carry the same label on every link.
+   2) The packets are guaranteed to follow the path chosen in a setup phase.
+   3) The packets take different routes and arrive out of order.
+
+Q7-27. In the datagram approach, what is the source address in a packet used for?
+   0) Routers use it to choose the next hop.
+   1) It can be used to send an error message to the source if the packet is discarded.
+   2) Switches use it as a virtual-circuit label.
+   3) The destination uses it to reorder the packets.
+
+Q7-28. In a virtual-circuit service every packet carries a label, yet parts of the Internet still keep the source and destination addresses in it. Which reason explains this?
+   0) The label is removed after the setup phase.
+   1) Addresses are needed to compute the label at each switch.
+   2) Part of the path may still use the connectionless service.
+   3) Labels are too short to identify a circuit.
+
+Q7-29. Which of the following is NOT one of the four types of delay in a packet-switched network?
+   0) Encoding delay
+   1) Queuing delay
+   2) Propagation delay
+   3) Transmission delay
+
+Q7-30. A router sends a 1500-byte packet on a 10 Mbps link. What is the transmission delay?
+   0) 12 ms
+   1) 1.2 ms
+   2) 0.12 ms
+   3) 0.15 ms
+
+Q7-31. A link is 2000 km long, and the propagation speed is 2 × 10^8 m/s. What is the propagation delay?
+   0) 100 ms
+   1) 6.7 ms
+   2) 10 ms
+   3) 1 ms
+
+Q7-32. A path has 3 routers. Each transmission delay is 1 ms, each propagation delay is 2 ms, each processing delay is 0.5 ms, and each queuing delay is 4 ms. What is the total delay?
+   0) 30 ms
+   1) 14 ms
+   2) 22.5 ms
+   3) 26 ms
+
+Q7-33. In the formula for the total delay with n routers, why are there only n queuing delays but (n + 1) transmission delays?
+   0) Queuing happens only in routers, while transmission happens at the source and at every router.
+   1) The last link has no transmission delay.
+   2) Queuing delay is counted only on the first link.
+   3) The destination has two queues, and the source has none.
+
+Q7-34. A path has three links. The link from the source to R1 runs at 140 kbps, the link from R1 to R2 at 170 kbps, and the link from R2 to the destination at 150 kbps. What is the throughput, and which link is the bottleneck?
+   0) 150 kbps; the R2-destination link
+   1) 140 kbps; the source-R1 link
+   2) about 153 kbps (the average); no single link
+   3) 170 kbps; the R1-R2 link
+
+Q7-35. A file of 4 × 10^6 bytes is sent over four links in series with rates 2 Mbps, 512 kbps, 10 Mbps, and 1 Mbps. Ignoring all delays except the bottleneck rate, about how long does the transfer take?
+   0) 3.2 s
+   1) 32 s
+   2) 62.5 s
+   3) 16 s
+
+Q7-36. A path crosses an access network at 50 Mbps, an Internet backbone at 10 Gbps, and another access network at 20 Mbps. What is the throughput of the path?
+   0) 35 Mbps
+   1) 10 Gbps
+   2) 50 Mbps
+   3) 20 Mbps
+
+Q7-37. A link on a 3000-km fiber path is upgraded from 100 Mbps to 1 Gbps. Which delay changes?
+   0) The propagation delay decreases; the transmission delay stays the same.
+   1) The transmission delay decreases; the propagation delay stays the same.
+   2) Both the transmission and propagation delays decrease ten times.
+   3) Only the processing delay in the routers decreases.
+
+Q7-38. Which delay includes removing the header, performing error detection, and delivering the packet to the output port of a router?
+   0) Processing delay
+   1) Queuing delay
+   2) Transmission delay
+   3) Propagation delay
+
+Q7-39. What is the main cause of packet loss at the network layer?
+   0) The packet has no label.
+   1) The destination address is too long.
+   2) The propagation speed of the medium is too low.
+   3) A packet arrives when the router's input buffer is full, so it must be dropped.
+
+Q7-40. As the load offered to a network gets close to the network's capacity, what happens to the delay?
+   0) It decreases because links are fully used.
+   1) It stays constant because propagation delay does not change.
+   2) It increases sharply because queuing delay grows.
+   3) It becomes zero because routers stop queuing.
+
+Q7-41. What is throughput at a point in a network?
+   0) The time a bit needs to travel from one point to another
+   1) The total delay divided by the number of routers
+   2) The number of bits passing through that point in one second
+   3) The number of packets lost per second at that point
+
+Q7-42. A system uses addresses made of five hexadecimal digits. What is the size of its address space?
+   0) 65,536
+   1) 1,048,576
+   2) 524,288
+   3) 1,000,000
+
+Q7-43. A system uses addresses made of five octal digits. What is the size of its address space?
+   0) 32,768
+   1) 100,000
+   2) 40
+   3) 4,096
+
+Q7-44. System A uses 16-bit addresses. System B uses addresses of six hexadecimal digits. How many times larger is the address space of B than that of A?
+   0) 8 times
+   1) 16 times
+   2) 65,536 times
+   3) 256 times
+
+Q7-45. What is the binary notation of the IPv4 address 201.24.44.32?
+   0) 10010011 00011000 00101100 00100000
+   1) 11001001 00011000 00101100 00100000
+   2) 11001001 00011000 00101100 00010000
+   3) 11001001 00011100 00101100 00100000
+
+Q7-46. What is the binary notation of the IPv4 address 110.11.5.88?
+   0) 01101110 00001101 00000101 01011000
+   1) 01110110 00001011 00000101 01011000
+   2) 01101110 00001011 00000101 01011000
+   3) 01101110 00001011 00000101 01011100
+
+Q7-47. What is the dotted-decimal notation of 01011110 10110000 01110101 00010101?
+   0) 94.176.117.21
+   1) 94.208.117.21
+   2) 92.176.117.21
+   3) 94.176.117.37
+
+Q7-48. What is the dotted-decimal notation of 10001001 10001110 11010000 00110001?
+   0) 145.142.208.49
+   1) 137.142.208.35
+   2) 137.142.176.49
+   3) 137.142.208.49
+
+Q7-49. What is the hexadecimal notation of the IPv4 address 172.16.254.10?
+   0) AC10EF0A
+   1) AC10FEA0
+   2) AC10FE0A
+   3) AC16FE0A
+
+Q7-50. In classful addressing, what are the classes of 130.34.54.12, 200.34.2.1, and 245.34.2.8, in that order?
+   0) B, C, E
+   1) B, B, E
+   2) B, C, D
+   3) A, C, E
+
+Q7-51. Which class does the classful address 11101111 11000000 11110000 00011101 belong to, and is it divided into a prefix and a suffix?
+   0) Class C; yes, with a 24-bit prefix.
+   1) Class E; no, it is reserved.
+   2) Class B; yes, with a 16-bit prefix.
+   3) Class D; no, it is a multicast address with no prefix-suffix division.
+
+Q7-52. Which class does the classful address 11011111 10110000 00011111 01011101 belong to?
+   0) Class A
+   1) Class C
+   2) Class B
+   3) Class D
+
+Q7-53. In classful addressing, why could only 128 networks in the world have a class A address?
+   0) Each class A network needed 128 routers.
+   1) Class A used a 7-bit suffix.
+   2) The first bit of the 8-bit prefix is fixed to 0, so only 7 bits identify the network.
+   3) Only 128 organizations applied for class A blocks.
+
+Q7-54. Which design flaw made class C blocks unpopular with most companies?
+   0) Class C addresses could be used only for multicasting.
+   1) Each class C block had only 256 addresses, which was too small for most companies.
+   2) Each class C block had more than 16 million addresses.
+   3) Class C addresses were reserved for future use.
+
+Q7-55. How many class B networks could exist in classful addressing?
+   0) 128
+   1) 65,536
+   2) 2,097,152
+   3) 16,384
+
+Q7-56. In classless addressing, how is the whole IPv4 address space written as a single block in CIDR notation?
+   0) 0.0.0.0/0
+   1) 255.255.255.255/0
+   2) 0.0.0.0/32
+   3) 0.0.0.0/8
+
+Q7-57. In classless addressing, what is the block size N when the prefix length is n = 14?
+   0) 131,072
+   1) 262,144
+   2) 524,288
+   3) 16,384
+
+Q7-58. In classless addressing, what are the block sizes for n = 0 and n = 32?
+   0) 2^32 addresses and 0 addresses
+   1) 1 address and 2^32 addresses
+   2) 0 addresses and 2^32 addresses
+   3) 2^32 addresses and 1 address
+
+Q7-59. In classless addressing, what is the prefix length for a block of N = 4096 addresses?
+   0) 20
+   1) 12
+   2) 19
+   3) 22
+
+Q7-60. In classless addressing, what are the prefix lengths for blocks of N = 1 and N = 2^32 addresses?
+   0) 31 and 1
+   1) 0 and 32
+   2) 32 and 0
+   3) 1 and 32
+
+Q7-61. What is the mask, in dotted-decimal notation, for the prefix length n = 14?
+   0) 255.254.0.0
+   1) 255.255.192.0
+   2) 255.252.0.0
+   3) 255.248.0.0
+
+Q7-62. What is the mask, in dotted-decimal notation, for the prefix length n = 30?
+   0) 255.255.255.248
+   1) 255.255.255.254
+   2) 255.255.255.240
+   3) 255.255.255.252
+
+Q7-63. What are the prefix lengths of the masks 255.224.0.0 and 255.255.252.0?
+   0) /12 and /22
+   1) /11 and /22
+   2) /3 and /6
+   3) /11 and /21
+
+Q7-64. Which of the following is a valid mask in CIDR?
+   0) 255.192.0.0
+   1) 255.225.0.0
+   2) 255.0.255.0
+   3) 255.255.255.6
+
+Q7-65. What are the first and last addresses of the block that contains 200.107.16.17/18?
+   0) 200.107.0.0 and 200.107.127.255
+   1) 200.107.0.0 and 200.107.63.255
+   2) 200.107.16.0 and 200.107.79.255
+   3) 200.107.16.0 and 200.107.16.255
+
+Q7-66. What are the first and last addresses of the block that contains 70.110.19.17/13?
+   0) 70.110.0.0 and 70.110.255.255
+   1) 70.104.0.0 and 70.119.255.255
+   2) 70.104.0.0 and 70.111.255.255
+   3) 70.96.0.0 and 70.111.255.255
+
+Q7-67. A forwarding table stores the network 110.40.240.0/22 as its 22 leftmost bits. Which bit string is stored?
+   0) 01101110 00101000 11110000
+   1) 01101110 00101000 1111
+   2) 01101110 00101100 111100
+   3) 01101110 00101000 111100
+
+Q7-69. An internet has an 8-bit address space divided equally among four networks connected by one router. What is the prefix length of each network, and how many addresses does each network have?
+   0) n = 2; 64 addresses
+   1) n = 6; 4 addresses
+   2) n = 2; 4 addresses
+   3) n = 4; 16 addresses
+
+Q7-70. An internet has a 12-bit address space divided equally among eight networks N0 to N7, where the 3-bit prefix of network Nk is the binary value of k. What is the address range of N5 in decimal?
+   0) 1280 to 1535
+   1) 2560 to 3583
+   2) 2048 to 2559
+   3) 2560 to 3071
+
+Q7-71. An internet has a 9-bit address space divided among three networks with 64, 192, and 256 addresses, connected by one router. Which statement about the 192-address network is correct?
+   0) It can be one block with the prefix length 9 - log2(192).
+   1) It must be given a 256-address block, so the internet runs out of addresses.
+   2) It cannot be one CIDR block, because 192 is not a power of 2; it must be given two blocks of 128 and 64 addresses.
+   3) It must be given three blocks of 64 addresses that cannot be combined.
+
+Q7-72. What single block combines 100.20.32.0/24, 100.20.33.0/24, and 100.20.34.0/23?
+   0) 100.20.32.0/21
+   1) 100.20.32.0/22
+   2) 100.20.34.0/22
+   3) 100.20.32.0/23
+
+Q7-73. What single block combines 16.27.24.0/26, 16.27.24.64/26, and 16.27.24.128/25?
+   0) 16.27.24.0/24
+   1) 16.27.24.128/24
+   2) 16.27.24.0/23
+   3) 16.27.24.0/25
+
+Q7-74. An organization with the block 10.20.96.0/20 gives 10.20.96.0/21 to a medium company and 10.20.104.0/22 to a small company. Which block remains for a second small company?
+   0) 10.20.106.0/22
+   1) 10.20.112.0/22
+   2) 10.20.104.0/22
+   3) 10.20.108.0/22
+
+Q7-76. An ISP is granted 16.12.64.0/20 and gives eight organizations 256 addresses each, in consecutive blocks starting with the first address. Which block does the eighth organization receive, and how many addresses remain unallocated?
+   0) 16.12.79.0/24; 2048 addresses
+   1) 16.12.71.0/24; 2048 addresses
+   2) 16.12.71.0/24; 1792 addresses
+   3) 16.12.72.0/24; 2048 addresses
+
+Q7-77. An ISP is granted 80.70.56.0/21. It allocates, largest first and from the first address, blocks for two organizations of 500 addresses, two of 250, and three of 50. Where does the unallocated range start, and how many addresses does it hold?
+   0) 80.70.63.0; 256 addresses
+   1) 80.70.62.128; 384 addresses
+   2) 80.70.62.150; 398 addresses
+   3) 80.70.62.192; 320 addresses
+
+Q7-78. In the same allocation of 80.70.56.0/21 (two 500-address, two 250-address, three 50-address organizations, largest first), which block does the first 50-address organization receive?
+   0) 80.70.60.0/26
+   1) 80.70.62.64/26
+   2) 80.70.62.0/26
+   3) 80.70.62.0/27
+
+Q7-79. An organization is granted 130.56.0.0/16 and creates 1024 equal subnets. What is the subnet prefix, and what are the first and last addresses of the last subnet?
+   0) /26; 130.56.255.192 to 130.56.255.255
+   1) /25; 130.56.255.128 to 130.56.255.255
+   2) /26; 130.56.255.0 to 130.56.255.63
+   3) /24; 130.56.255.0 to 130.56.255.255
+
+Q7-80. An organization is granted 150.40.0.0/16 and needs 200 equal subnets, each as large as possible. What prefix length should each subnet use?
+   0) /22
+   1) /24
+   2) /23
+   3) /25
+
+Q7-81. In classless addressing, the first address of a block is 72.16.8.0 and the last address is 72.16.15.255. What is the prefix length?
+   0) /20
+   1) /24
+   2) /22
+   3) /21
+
+Q7-82. In classless addressing, a block starts at 190.33.64.0 and contains 16,384 addresses. What is the prefix length?
+   0) /14
+   1) /18
+   2) /19
+   3) /16
+
+Q7-83. In classless addressing, can two different blocks have the same prefix length?
+   0) Yes; for example, 10.0.0.0/8 and 11.0.0.0/8 have the same size but different prefixes.
+   1) Only in classful addressing.
+   2) No; each prefix length can be used by only one block.
+   3) Only if the blocks overlap.
+
+Q7-84. Using the address mask, which expression gives the last address of a block?
+   0) (Any address in the block) AND (NOT mask)
+   1) (Any address in the block) AND (mask)
+   2) (Any address in the block) OR (NOT mask)
+   3) NOT (mask) + 1
+
+Q7-85. What are the number of addresses, first address, and last address of the block that contains 192.45.30.163/27?
+   0) 32; 192.45.30.160; 192.45.30.191
+   1) 64; 192.45.30.128; 192.45.30.191
+   2) 27; 192.45.30.160; 192.45.30.186
+   3) 32; 192.45.30.128; 192.45.30.159
+
+Q7-86. The address 52.17.200.77 is used with the prefix length /20. Which block does it belong to?
+   0) 52.17.192.0 to 52.17.199.255
+   1) 52.17.200.0 to 52.17.200.255
+   2) 52.17.192.0 to 52.17.207.255
+   3) 52.17.200.0 to 52.17.215.255
+
+Q7-87. Which of the following is a valid block of 1024 addresses in classless addressing?
+   0) 18.14.13.0/22
+   1) 18.14.12.0/22
+   2) 18.14.10.0/22
+   3) 18.14.14.0/22
+
+Q7-88. An ISP requests a block for 3000 addresses. What block size and prefix length are granted?
+   0) 4096 addresses; /12
+   1) 2048 addresses; /21
+   2) 3000 addresses; /21
+   3) 4096 addresses; /20
+
+Q7-89. An organization has the block 200.18.6.0/24 and needs subblocks of 100, 50, and 25 addresses, assigned largest first from the first address. Which block does the 25-address subnet get, and how many addresses are left in reserve?
+   0) 200.18.6.192/27; 32 addresses
+   1) 200.18.6.224/27; 32 addresses
+   2) 200.18.6.192/28; 48 addresses
+   3) 200.18.6.160/27; 64 addresses
+
+Q7-90. When designing subnets of different sizes, why should addresses be assigned to the larger subnetworks first?
+   0) So that the router needs fewer interfaces.
+   1) So that no addresses are left in reserve.
+   2) So that the smaller subnetworks get shorter prefixes.
+   3) So that the first address of each subnetwork is divisible by the number of addresses in it.
+
+Q7-91. An ISP gives four organizations the blocks 160.70.14.0/26, 160.70.14.64/26, 160.70.14.128/26, and 160.70.14.192/26. Which single block can the ISP advertise to the rest of the Internet?
+   0) 160.70.14.0/26
+   1) 160.70.14.0/25
+   2) 160.70.14.0/24
+   3) 160.70.0.0/16
+
+Q7-92. Why is the network (first) address of a block particularly important?
+   0) It identifies the host that owns the block.
+   1) A router uses it to find the forwarding-table entry and the interface for a packet.
+   2) It is assigned to the default router of the network.
+   3) It is used as the source address of all broadcasts.
+
+Q7-93. A router is connected to three different networks. How many IPv4 addresses does it have?
+   0) None, because routers use only link-layer addresses
+   1) Two, one for input and one for output
+   2) One for the whole router
+   3) Three, one for each connection
+
+Q7-94. You are given 192.168.10.0/24 and must create equal subnets with at least 30 usable host addresses each. How many subnets can you create, and what is the new prefix?
+   0) 32 subnets, /29
+   1) 8 subnets, /27
+   2) 4 subnets, /26
+   3) 16 subnets, /28
+
+Q7-95. A company has 172.16.0.0/16 and needs subnets that support at least 500 usable host addresses each. Which mask should each subnet use?
+   0) /23 (255.255.254.0)
+   1) /22 (255.255.252.0)
+   2) /24 (255.255.255.0)
+   3) /25 (255.255.255.128)
+
+Q7-96. A subnet of 10.0.0.0/8 must support up to 1000 usable host addresses. What is the longest prefix (smallest block) that meets this need?
+   0) /24
+   1) /23
+   2) /22
+   3) /21
+
+Q7-97. A branch office uses 192.168.15.0/25. What is the last (broadcast) address of this subnet?
+   0) 192.168.15.64
+   1) 192.168.15.255
+   2) 192.168.15.126
+   3) 192.168.15.127
+
+Q7-98. What single route summarizes 192.168.0.0/24, 192.168.1.0/24, 192.168.2.0/24, and 192.168.3.0/24?
+   0) 192.168.0.0/22
+   1) 192.168.1.0/22
+   2) 192.168.0.0/21
+   3) 192.168.0.0/23
+
+Q7-99. The block 172.30.64.0/18 is divided into four equal subnets. What are the prefix and the network addresses?
+   0) /19: 172.30.64.0, 172.30.96.0, 172.30.128.0, 172.30.160.0
+   1) /21: 172.30.64.0, 172.30.72.0, 172.30.80.0, 172.30.88.0
+   2) /20: 172.30.64.0, 172.30.80.0, 172.30.96.0, 172.30.112.0
+   3) /22: 172.30.64.0, 172.30.68.0, 172.30.72.0, 172.30.76.0
+
+Q7-100. A host has the address 192.168.50.200 and the mask 255.255.255.192. What are the network address and the last (broadcast) address of its subnet?
+   0) 192.168.50.192 and 192.168.50.223
+   1) 192.168.50.192 and 192.168.50.255
+   2) 192.168.50.128 and 192.168.50.191
+   3) 192.168.50.0 and 192.168.50.127
+
+Q7-101. A company is assigned the block 198.51.100.0/22. How many usable host addresses does it have (excluding the first and last addresses)?
+   0) 1022
+   1) 1024
+   2) 2046
+   3) 510
+
+Q7-102. From 10.0.0.0/16, Marketing needs 400 usable host addresses and Sales needs 200. Which prefixes give each department the smallest suitable block?
+   0) Marketing /23, Sales /23
+   1) Marketing /22, Sales /24
+   2) Marketing /24, Sales /25
+   3) Marketing /23, Sales /24
+
+Q7-103. Subnets of 192.168.100.0/24 must each support up to 50 usable host addresses. Which prefix gives the largest number of such subnets?
+   0) /28
+   1) /27
+   2) /26
+   3) /25
+
+Q7-104. From 172.16.0.0/20, how many equal subnets can be created if each must support at least 60 usable host addresses?
+   0) 32
+   1) 64
+   2) 16
+   3) 128
+
+Q7-105. Which of the following is NOT a valid host address in the block 10.5.0.0/18?
+   0) 10.5.15.255
+   1) 10.5.32.255
+   2) 10.5.1.1
+   3) 10.5.64.1
+
+Q7-106. What is the last (broadcast) address of the subnet 172.31.16.0/21?
+   0) 172.31.24.255
+   1) 172.31.23.255
+   2) 172.31.16.255
+   3) 172.31.31.255
+
+Q7-107. Which address is a valid host address in the subnet 192.168.1.64/26?
+   0) 192.168.1.127
+   1) 192.168.1.128
+   2) 192.168.1.65
+   3) 192.168.1.63
+
+Q7-108. A host has the address 203.0.113.55/29. How many usable host addresses does its subnet have?
+   0) 6
+   1) 2
+   2) 4
+   3) 8
+
+Q7-109. Which block contains the address 172.16.45.12 when the mask is 255.255.248.0?
+   0) 172.16.44.0/21
+   1) 172.16.40.0/21
+   2) 172.16.32.0/21
+   3) 172.16.48.0/21
+
+Q7-110. What single route summarizes 172.16.0.0/22, 172.16.4.0/22, 172.16.8.0/22, and 172.16.12.0/22?
+   0) 172.16.0.0/21
+   1) 172.16.0.0/19
+   2) 172.16.0.0/22
+   3) 172.16.0.0/20
+
+Q7-111. Using VLSM in 192.168.20.0/24, you need one subnet for 120 hosts and one for 30 hosts. Which prefixes should you assign?
+   0) /24 for 120 hosts and /26 for 30 hosts
+   1) /26 for 120 hosts and /28 for 30 hosts
+   2) /25 for 120 hosts and /27 for 30 hosts
+   3) /25 for 120 hosts and /28 for 30 hosts
+
+Q7-112. Which prefix gives the smallest block that can serve 300 devices?
+   0) /23
+   1) /25
+   2) /24
+   3) /22
+
+Q7-113. What is the network address of 10.15.35.10 with the mask 255.255.224.0?
+   0) 10.15.30.0
+   1) 10.15.35.0
+   2) 10.15.0.0
+   3) 10.15.32.0
+
+Q7-114. Each subnet must support exactly 14 usable host addresses with no waste. Which prefix should you use?
+   0) /30
+   1) /27
+   2) /28
+   3) /29
+
+Q7-115. What is the last (broadcast) address of the subnet that contains 198.51.100.78 with the mask 255.255.255.240?
+   0) 198.51.100.95
+   1) 198.51.100.79
+   2) 198.51.100.80
+   3) 198.51.100.83
+
+Q7-116. A router has entries for 192.168.5.0/26 and 192.168.5.64/26. A packet arrives for 192.168.5.65. Which entry matches the destination?
+   0) 192.168.5.64/26
+   1) Neither entry matches
+   2) Both entries match equally
+   3) 192.168.5.0/26
+
+Q7-117. What is the mask for the prefix /19?
+   0) 255.255.192.0
+   1) 255.255.224.0
+   2) 255.255.248.0
+   3) 255.255.240.0
+
+Q7-118. A host has the address 172.20.35.66/19. What is the first usable host address in its subnet?
+   0) 172.20.32.1
+   1) 172.20.33.1
+   2) 172.20.35.1
+   3) 172.20.32.66
+
+Q7-119. How many equal subnets can be created from 10.0.0.0/16 if each subnet must support 200 usable host addresses?
+   0) 512
+   1) 128
+   2) 1024
+   3) 256
+
+Q7-120. Which address is NOT a valid host address in the subnet 192.168.12.128/26?
+   0) 192.168.12.150
+   1) 192.168.12.190
+   2) 192.168.12.192
+   3) 192.168.12.129
+
+Q7-121. Which address belongs to the block 10.0.64.0/18?
+   0) 10.0.150.255
+   1) 10.0.127.1
+   2) 10.0.63.255
+   3) 10.0.128.1
+
+Q7-122. Four equal subnets are created from 192.168.20.0/23. What is the new prefix?
+   0) /27
+   1) /26
+   2) /24
+   3) /25
+
+Q7-123. What is the range of usable host addresses in 203.0.113.0/27?
+   0) 203.0.113.1 to 203.0.113.30
+   1) 203.0.113.1 to 203.0.113.31
+   2) 203.0.113.2 to 203.0.113.30
+   3) 203.0.113.0 to 203.0.113.31
+
+Q7-124. How many equal subnets can be created from 172.31.0.0/16 if each must have at least 1200 usable host addresses?
+   0) 8
+   1) 16
+   2) 32
+   3) 64
+
+Q7-125. What is the prefix length of the mask 255.255.255.240?
+   0) /26
+   1) /27
+   2) /29
+   3) /28
+
+Q7-126. The block 192.168.0.0/20 is divided into /22 subnets. What is the second subnet?
+   0) 192.168.4.0/22
+   1) 192.168.8.0/22
+   2) 192.168.2.0/22
+   3) 192.168.0.0/22
+
+Q7-127. How many /23 subnets fit in one /19 block?
+   0) 4
+   1) 8
+   2) 16
+   3) 32
+
+Q7-128. What is the network address of 192.0.2.129/25?
+   0) 192.0.2.192
+   1) 192.0.2.128
+   2) 192.0.2.0
+   3) 192.0.2.64
+
+Q7-129. What is the last (broadcast) address of the subnet 10.1.1.0/28?
+   0) 10.1.1.31
+   1) 10.1.1.15
+   2) 10.1.1.16
+   3) 10.1.1.14
+
+Q7-130. Which block does NOT fit inside 172.16.32.0/19?
+   0) 172.16.40.0/21
+   1) 172.16.32.0/21
+   2) 172.16.24.0/21
+   3) 172.16.48.0/21
+
+Q7-131. What is the last (broadcast) address of the subnet 172.16.64.0/18?
+   0) 172.16.127.255
+   1) 172.16.95.255
+   2) 172.16.63.255
+   3) 172.16.64.255
+
+Q7-132. What is the range of usable host addresses in the subnet 172.31.8.128/26?
+   0) 172.31.8.129 to 172.31.8.192
+   1) 172.31.8.130 to 172.31.8.193
+   2) 172.31.8.128 to 172.31.8.191
+   3) 172.31.8.129 to 172.31.8.190
+
+Q7-133. How many usable host addresses are in a subnet with the prefix /17?
+   0) 16,382
+   1) 32,768
+   2) 65,534
+   3) 32,766
+
+Q7-134. What is the network address of 10.20.15.63/29?
+   0) 10.20.15.56
+   1) 10.20.15.60
+   2) 10.20.15.62
+   3) 10.20.15.64
+
+Q7-135. How many equal subnets can be created from a /24 block if each subnet needs at least 4 usable host addresses?
+   0) 64
+   1) 128
+   2) 32
+   3) 16
+
+Q7-136. Which address can be used as a host address in the block 192.168.10.0/23?
+   0) 192.168.12.1
+   1) 192.168.11.1
+   2) 192.168.11.255
+   3) 192.168.9.255
+
+Q7-137. A host has the address 203.0.113.25 and the mask 255.255.255.224. What is the last (broadcast) address of its subnet?
+   0) 203.0.113.32
+   1) 203.0.113.30
+   2) 203.0.113.63
+   3) 203.0.113.31
+
+Q7-138. Which prefix gives the largest number of host addresses?
+   0) /20
+   1) /22
+   2) /23
+   3) /21
+
+Q7-139. Six subnets, each with at least 25 usable host addresses, must be created from 172.16.0.0/24. Which prefix should be used?
+   0) /25
+   1) /27
+   2) /26
+   3) /28
+
+Q7-140. How many /28 subnets can be created from 198.51.100.0/24?
+   0) 32
+   1) 8
+   2) 16
+   3) 4

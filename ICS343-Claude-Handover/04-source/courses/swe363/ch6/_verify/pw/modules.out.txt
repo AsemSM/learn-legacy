@@ -1,0 +1,9 @@
+ok: alert Hello! | alert Hi! | alert Goodbye! | console.error Failed to load resource: the server responded with a status of 404 (Not Found)
+nocall: alert Hello! | alert Goodbye!
+noimport: alert Hello! | Uncaught ReferenceError: sayHi is not defined
+noexport: Uncaught SyntaxError: The requested module './hello.js' does not provide an export named 'sayHi'
+notype: Uncaught SyntaxError: Cannot use import statement outside a module
+bare: Uncaught TypeError: Failed to resolve module specifier "hello.js". Relative references must start with either "/", "./", or "../".
+braces: Uncaught SyntaxError: The requested module './goodbye.js' does not provide an export named 'sayGoodbye'
+rename: alert Hello! | alert Hi! | alert Goodbye!
+file://: console.error Access to script at 'file:///C:/Users/Asems/OneDrive/Desktop/University/ICS343-Claude-Handover/ICS343-Claude-Handover/04-source/courses/swe363/ch6/_verify/pw/demo/ok/hello.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-experimental-site-token-provider, chrome-extension, chrome-untrusted, data, http, https, isolated-app. | console.error Failed to load resource: net::ERR_FAILED | console.error Access to script at 'file:///C:/Users/Asems/OneDrive/Desktop/University/ICS343-Claude-Handover/ICS343-Claude-Handover/04-source/courses/swe363/ch6/_verify/pw/demo/ok/goodbye.js' from origin 'null' has been blocked by CORS policy: Cross origin requests are only supported for protocol schemes: chrome, chrome-experimental-site-token-provider, chrome-extension, chrome-untrusted, data, http, https, isolated-app. | console.error Failed to load resource: net::ERR_FAILED

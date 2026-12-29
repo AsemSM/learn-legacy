@@ -1,0 +1,198 @@
+## ch8a start s0 90 | Why is one row so expensive? 
+A passenger asks for flight 803, and the database has to find that one row among millions on a slow disk.
+Main memory answers in about 0.1 microseconds, a magnetic disk in up to 10,000. If memory needed one second, the disk would need more than a day. So nearly all the waiting happens before the row gets into memory.
+So the aim is to go to the disk less often. The order of the rows, the shape of the table and the indexes beside it all help with that.
+KEY 
+## ch8a media s1 150 | Why not keep everything in fast memory? 
+Main memory is the fastest place for data, but it costs more than 1 dollar for a gigabyte, while a disk costs about 2 cents. It is also volatile, which means it loses everything when the power goes. So data lives on disk or flash, which are non-volatile, and visits main memory only while a program works on it.
+Flash memory, also called a solid-state drive, is in the middle in speed, cost and capacity. Magnetic disk is the slowest and cheapest, so it holds the largest amounts.
+Speed has two parts. Access time is the wait for the first byte, 5,000 to 10,000 microseconds on a disk and 20 to 100 on flash. It is nearly all the time for a single row. The transfer rate is how fast the rest follows, and it matters for a gigabyte: about 1 second from flash, 5 to 20 from a disk.
+KEY One weakness belongs only to flash: its writes are much slower than its reads.
+## ch8a blocks s1 162 | You ask for one row and receive a whole block 
+Waiting for the first byte is the slow part of reading a disk, so the database never takes only one row of 100 bytes. It always moves a piece of a fixed size, called a block. All blocks of a database have the same size, which the administrator can choose, usually 2 to 64 kilobytes.
+The devices have their own pieces. A magnetic disk has sectors of 512 bytes, or 4 kilobytes on newer disks, and flash has pages of 2 to 16 kilobytes. A controller inside the device translates between them and blocks, so the database never sees them. In the figure a query needs two flash pages of 2 kilobytes, and still one whole block of 8 kilobytes travels.
+Small blocks suit a booking system, which reads a few rows for each query, because a large block would mostly carry rows nobody asked for. Large blocks suit a yearly report, which reads very many rows and then needs fewer trips.
+KEY Sectors belong to disks, pages to flash, blocks to the database. Only whole blocks reach main memory.
+-- ch8a q-media (no text)
+## ch8a row-storage s2 220 | How many rows fit in a block? 
+A trip to the disk brings one block, so a query gets faster when each block carries more of the rows it needs. Row-oriented storage, which most relational databases use, stores each row in one piece and never cuts it between two blocks.
+In a block of 4 kilobytes, which is 4,096 bytes, 136 rows of 30 bytes fit. The last 16 bytes stay empty, because the next row needs 30. So the empty part is always smaller than one row. With book rows of 1.5 kilobytes, a title, an author and a piece of the text, only two fit, and a quarter of the block stays empty.
+So this storage works best when rows are small compared with the block. If they must be large, the administrator can choose a larger block.
+If only one column makes them large, it is stored somewhere else, and the row keeps a link to it. A book row then takes 36 bytes, and 113 fit instead of two. A search for titles no longer carries the text along, but a query that needs the text must follow the link and read a second place. That place can be files managed by the operating system, or a special storage area managed by the database. A photograph of 4 megabytes may be in either.
+KEY Shorter rows mean more rows for each trip.
+## ch8a column-storage s2 164 | What if a query needs two columns of a million rows? 
+A table stores the name, income and postal code of 1,000,000 people, in 20, 8 and 5 bytes, and a report wants the average income for each postal code. If each row lies in one piece, every block also carries names, which the report throws away. It reads 8,065 blocks.
+In column-oriented storage, also called columnar storage, each block holds values of one column only. The report now reads 1,954 income blocks and 1,222 postal code blocks, together 3,176, because a column that the query does not mention costs nothing. The values in a block also have the same type, so they compress well and even more fit.
+But everything about one person now lies in three blocks instead of one. So column-oriented storage is good for analytic applications, which read a few columns of many rows, and poor for most transactional ones, which read and write whole rows.
+Be careful: “column-oriented” sometimes means a kind of NoSQL database instead, the wide column database.
+KEY Few columns of many rows: column-oriented. Whole rows: row-oriented.
+-- ch8a q-layout (no text)
+## ch8a heap s3 152 | A heap puts a new row in the first free space 
+The table structure decides which block a new row goes to. There are four: heap, sorted, hash and cluster, and each makes some queries cheap and others expensive.
+A heap table keeps no order. The database remembers one address, the next free space, and writes the new row there. If no space is free, it adds a block at the end.
+The free spaces form a list, each pointing to the next, and at first it holds only the empty end of the table. When a row is deleted, its space goes to the front of the list. Delete flight 552 in the figure, and then 1107: the next insert goes into the space of 1107, the row deleted last.
+So no other structure takes in rows as easily, above all in large loads. But a range such as flights 500 to 600 is expensive, because they can lie in any block.
+KEY Heap: fast inserts and bulk loads, slow ranges.
+## ch8a sorted s3 156 | A sorted table keeps neighbours together 
+In a sorted table the order of the rows on the disk follows a sort column, usually the primary key, although another column or a group of columns is possible. (With a group, the second column is in order only among rows that share the first.) Each block holds one range of values, so flights 500 to 600 lie side by side.
+But a new row has one correct place, and moving all later rows down would be very slow. So the database writes the row into free space and repairs the order with links, where each row points to the next. Insert the new flight in the figure: two links change and no row moves.
+Even so, a sorted table pays for each insert, and for an update of the sort value, because the row needs a new place. It is still very common, since many databases are read far more than they are changed.
+KEY Sorted: best for ranges, ORDER BY and joins on the sort column. Inserts are slower.
+## ch8a split s3 128 | When the right block is already full 
+In a sorted table a new row belongs in one block, and that block may be full. Adding a block at the end, as a heap does, would break the order.
+So the block splits: half of its rows move to a new block, and the new row goes into the half where it belongs. If 100 rows fit in a block, 101 rows now share 200 places, so each block is about half empty. Later inserts in this range will use that space.
+Loading a million employees in no particular order into a sorted table would cause splits again and again. So if you need it sorted, for example for many joins on EmployeeNumber, load into a heap first and restructure it into a sorted table afterwards.
+KEY A full block of a sorted table splits, and half its rows move.
+-- ch8a q-heap (no text)
+## ch8a hash s4 138 | Compute the place instead of searching for it 
+A sorted table has to be searched for the right block, but a hash table calculates the place. It has a fixed number of buckets, each starting with one block. A hash function turns the hash key, usually the primary key, into a bucket number. The simplest is modulo: divide the key by the number of buckets and keep the remainder. With 10 buckets, flight 1107 goes to bucket 7.
+Because the same key always leads to the same bucket, the database can repeat the calculation later and read only that bucket. So one row is quickly found, inserted or deleted.
+The function scatters neighbours on purpose, so that the rows spread evenly. A range such as 1100 to 1200 is then spread over all buckets, and a hash table is slow for ranges, as a heap is.
+KEY Hash: one row by its key, not ranges.
+## ch8a deep s4 167 | A bucket can grow into a long chain 
+When a bucket of a hash table is full, no row can move to another bucket, because the calculation would still lead to the old one. So the database links a new block to the bucket and puts the new row there. Nothing is moved. The bucket becomes a chain of blocks.
+Take 13 buckets, blocks of 8 kilobytes and rows of 200 bytes, so 40 rows fit in a block. If the keys spread perfectly, 520 rows fit before any chain begins. In the worst case every key gives the same remainder, and a million rows form one chain of 25,000 blocks that may be read for a single row. So a hash table is only as fast as its function is fair.
+Even a fair function gives long chains, called deep buckets, when the table grows and the number of buckets is fixed. A dynamic hash function avoids this: it adds buckets as the table grows, and spreads the rows again over all of them.
+KEY A full block splits in a sorted table, but a full bucket gets a linked block.
+## ch8a cluster s4 136 | Two tables in the same blocks 
+If a query always reads an airline together with its flights, the join goes back and forth between two tables. A table cluster mixes the rows of two or more tables in the same blocks: after the row of Lufthansa come its flights, then the next airline.
+The column that brings them together is the cluster key, here AirlineName. It must exist in every table of the cluster, and is usually the primary key of one and the matching foreign key of the other.
+A join on the cluster key is very fast, but almost everything else gets worse. Reading only the airlines means passing over all the flights, a join on another column gains nothing, and a flight that changes its airline may have to move to another block. So clusters are not commonly used.
+KEY Cluster: best for one join, poor for most other queries.
+## ch8a choose s4 140 | Which structure would you give this table? 
+The queries decide which structure fits, not the data.
+Rows arrive in large loads. A heap, since each row goes to the next free space. A hash table is good at inserts one by one, when each row must be found again by its key.
+Someone asks for one row by its key. A hash table computes the bucket, while a sorted table has to search.
+Someone asks for a range, or for rows in order. Only a sorted table keeps neighbours together. So WHERE FlightNumber = 803 suits both hash and sorted, but WHERE FlightNumber BETWEEN 800 AND 900 suits only sorted.
+Two tables are always joined on the same column. Two tables sorted on it do this well, because matching rows come in the same order. A cluster does it best, if the tables are rarely read alone.
+KEY Bulk load: heap. One key value: hash. Range or order: sorted. One fixed join: cluster.
+-- ch8a q-structure (no text)
+## ch8a index s5 127 | A small sorted list beside the table 
+A table can be sorted in one way only. Flight is sorted by flight number, but passengers search by departure airport, so we sort a small copy of that column.
+A single-level index is a file with the values of a column in sorted order. Each value has a pointer to the block where its row lies, and the two together are called an entry. To find the flights from HKG, look up HKG in the index and follow the pointer to flight 1107.
+A value that repeats, like ORD, can appear twice with one pointer each, or once with two pointers, which is more compact. An index can also cover two columns that queries always name together, and then each entry holds a value from both.
+KEY <b>A sorted index is not the same as an index on a sorted table.</b> The index is always sorted, but the table may be a heap.
+## ch8a dense-sparse s5 210 | Must every row have an entry? 
+Suppose the table is sorted on the airport, and the index has one entry for each block, holding the first airport in it. One block starts at FRA and the next at ORD. LAX is not in the index, but it comes between them, so it must be in the FRA block, if it exists at all. Only reading the block tells you.
+Such an index is called sparse. One with an entry for each row is dense. If the table were in another order, LAX could be anywhere, and the index would have to be dense.
+A primary index, or clustering index, is on the sort column of the table. A secondary index, or nonclustering index, is on any other column. So a primary index is usually sparse, and a secondary index is always dense. A table has one order, so it has at most one primary index. A heap or a hash table has none, so all its indexes are secondary.
+Sparse is much smaller, because each block holds many rows. For 10 million rows in 250,000 blocks, with entries of 10 bytes and blocks of 4,000, the dense index takes 25,000 blocks and the sparse one 625. That is why most large tables get a primary index.
+KEY Primary: on the sort column, so it can be sparse. Secondary: on another column, so it must be dense.
+## ch8a names s5 154 | Four names that sound almost the same 
+The primary key of Flight is FlightNumber, the column that says which row is meant. A primary index is a file, an index on the column the table is sorted by. Usually that is the primary key. But if Flight is sorted by airport, the primary index is on DepartureAirport, and an index on FlightNumber is secondary, although FlightNumber is still the primary key.
+“Clustering index” is another name for a primary index. A cluster key is not an index at all, but the shared column that mixes the rows of two tables in a table cluster. It resembles a sort column, which decides the order in a sorted table, because both decide where rows lie. A hash key chooses the bucket in a hash table.
+Some database systems use “primary index” only for a unique sort column and “clustering index” for one that is not unique. In this course they mean the same.
+KEY A primary index follows the sort column, not the primary key.
+## ch8a index-change s5 182 | Every index must be kept up to date 
+An index is a copy of a column, so it must change when the table changes. Insert a flight from PIT, and the dense index needs a new entry in its sorted place. If that index block is full, it splits, and half of the entries move to a new block. So even an insert into a heap becomes slower with each index on it.
+But “indexes always slow inserts” is too strong. An insert into a sorted table must first find its block, and the primary index, the one on the sort column, finds it quickly.
+When a flight is deleted, removing its entry would mean moving all later entries. So the database only marks the entry as deleted, and cleans the index from time to time.
+An update touches the index only if the column is indexed. Then the old entry is deleted and a new one inserted elsewhere, which can also split a block.
+A sparse index has less work. Its entries stand for blocks, so it changes only when a table block splits or two of them merge.
+KEY Secondary indexes slow every insert.
+-- ch8a q-index (no text)
+## ch8a scan-or-index s6 168 | The database does not always use the index 
+Even when an index exists, the database decides for each query whether to use it. A table scan reads the table blocks directly. An index scan reads the index blocks one after another, and then the table blocks that the matching entries point to.
+The choice depends on the hit ratio, also called filter factor or selectivity: the percentage of rows that the query selects. Without WHERE it is 100 percent. The index would lead to every block anyway, so the table is scanned. WHERE DepartureAirport = 'HKG' selects one row of twelve, a low hit ratio, so the index is used. No fixed limit separates low from high. The database estimates which way reads fewer blocks.
+The WHERE clause must also name an indexed column. WHERE FlightNumber = 803 matches one row, but there is no index on FlightNumber, so it is a table scan. It can still end early, in the second block, because the table is sorted by this number and the number is unique.
+KEY Index scan: low hit ratio and an indexed column in WHERE. Otherwise a table scan. A “high” selectivity means many rows are kept.
+## ch8a count-scan s6 148 | Why is reading the index faster than reading the table? 
+An index scan is faster than a table scan because an index entry is much shorter than a row. It holds one value and one pointer, while a row holds every column. So more entries fit in a block, and the index lies in fewer blocks.
+With 10 million rows of 100 bytes and entries of 10, the table takes 250,000 blocks and the dense index 25,000. A disk needs 10 seconds for the table and 1 second for the index.
+A faster disk shortens both scans equally, so the index stays ten times faster. Longer rows make only the table larger, so the index helps even more.
+To find one row, the scan reads the index until it meets the value, and then one table block. With 200 index blocks that is 2 blocks at best, and at worst the whole index and one table block, 201.
+KEY The index is faster only because entries are shorter than rows.
+## ch8a binary s6 219 | Open the index in the middle 
+An index is sorted, so it need not be read from the beginning. A binary search opens the middle block. In the figure we look for DUB in blocks 0 to 8. Block 4 begins with ORD, and DUB comes before it, so blocks 4 to 8 are out. The middle of the rest is block 1, which begins with BWI. DUB comes later, so the search moves to block 2 and finds it. One table block follows.
+Each read removes half of what is left, and log₂ N is the number of times you can halve N blocks until one remains, rounded up. For 25,000 index blocks it is 15, about 0.0006 seconds instead of one second for reading the whole index. This is the worst case, because with luck the first block already holds the value. N counts index blocks, not rows or entries, because the disk brings whole blocks.
+If the table doubles, only one more read is needed. But each read brings a block with 400 entries, and the search uses it for one yes or no question: before or after? The entries could divide the rest into 400 parts instead of two. That needs an index on top of the index, and Chapter 8B starts with that idea. The 15 reads will become 3.
+KEY Binary search needs a sorted index. Even a table a thousand times larger needs only ten more reads.
+-- ch8a q-scan (no text)
+-- ch8a finish (no text)
+## ch8b start s0 88 | An index for the index 
+A binary search of a large index reads 15 index blocks to find one row, and it uses the 400 entries of each block only to ask: before or after?
+The letters on the edge of a dictionary are a much smaller index that takes you to the right part at once. We put such an index on top of our index, and another on top of that, until the highest one fits in a single block. Then a search walks down, and the 15 reads become 3.
+KEY 
+## ch8b multi-level s1 148 | Walk down from the top block 
+Flight is sorted by airport, so the bottom level of its index is sparse, with one entry for each table block. The level above has one entry for each block of the bottom level. Together they form a multi-level index.
+To find FRA, the database reads the top block first. FRA comes after ATL and before MIN, so it follows the pointer next to ATL. It reads one block on each level like this, and then the table block.
+Above the bottom every level is sparse, because an index level is itself a sorted list and one entry for each of its blocks is enough. The bottom level can be sparse only if the table is sorted on this column, and otherwise the bottom level must be dense.
+Levels are counted from the top, so level 1 is the single top block. The table is not a level.
+KEY The bottom is sparse for a primary index and dense for a secondary one.
+## ch8b fan-out s1 233 | Each level is hundreds of times smaller 
+How many levels an index needs depends on its fan-out, the number of index entries in one block. With blocks of 4,000 bytes and entries of 10 bytes, it is 400. One index block can then point to 400 blocks below it, so each level is 400 times smaller than the level under it. For 10 million rows, a dense bottom level fills 25,000 blocks, the level above 63 blocks, and the next only one, so there are 3 levels.
+The book writes this as a logarithm, which tells how many times you can divide by a number until one is left. Each division is one level:
+dense: levels = logfan-out (rows)
+sparse: levels = logfan-out (rows ÷ rows per block)
+The brackets hold what the bottom level must list: every row if dense, every table block if sparse. Both results are rounded up, and rounding up can hide the difference. So a sparse index has fewer levels than a dense one or the same number, never more.
+New levels come very slowly. With a fan-out of 400, a dense index has 3 levels for 1 million rows and only 4 for 1 billion. If the entries are long and only 100 fit in a block, it has 3 and 5. So a short indexed column gives a flatter index. Dense indexes usually have four levels or less, sparse ones three or less.
+KEY A larger fan-out means fewer levels. Longer entries lower the fan-out.
+-- ch8b q-levels (no text)
+## ch8b reads s2 180 | Four ways to find one row 
+A query looks for one value among 10 million rows of 100 bytes, in 250,000 blocks of 4,000 bytes. Index entries have 10 bytes. In the worst case, the ways of searching differ in how much one read lets you skip.
+A table scan skips nothing and may read all 250,000 table blocks. An index scan skips nothing either, but it reads only 25,000 index blocks. A binary search of the index skips half of what is left with each read, so it needs 15 index blocks. A multi-level search keeps only one part in 400 with each read, so it needs 3.
+You can recognise the book’s formulas by what they count. Rows divided by rows per block is the number of table blocks, so that alone is the table scan. A logarithm with the base 2 halves the index blocks, so it is the binary search. A logarithm with the base fan-out walks down the levels, and it holds the number of rows if the index is dense or the number of table blocks if it is sparse.
+KEY An index only tells you where the row is, so every formula that uses one ends with the table blocks still to be read.
+## ch8b top-in-memory s2 109 | Often only one index block comes from the disk 
+Our index has levels of 1, 63 and 25,000 blocks. Every search passes through the two upper levels, and together they have only 64 blocks, a quarter of a megabyte, so the database keeps them in main memory.
+Only the bottom block and then the table block come from storage. The search reads 3 index blocks, but only one of them from the disk, and a question may ask for either number. This is why databases commonly use multi-level indexes and rarely single-level ones.
+If a query asks for THR or VAA, the database walks down once for each value, and blocks that both walks share are read once.
+KEY Upper levels stay in memory.
+-- ch8b q-reads (no text)
+## ch8b grow s3 262 | A split travels upwards 
+Insert a flight from FSK into the figure. Its table block is full, so it splits, and a sparse index needs an entry for the new block. The bottom-level block for that entry is also full, so this block splits too and needs an entry one level higher. There the top block splits as well. But a search needs one place to start, so the database adds a new level with two entries above the two halves.
+Most inserts stop much earlier. If the table block has room, a sparse index does not change at all. A dense index gets a new entry with every insert, but its block may have room. A new level appears only when every index block on the path is full, and with a sparse index the table block as well.
+A branch of an index is a path from the top block to a bottom block. A level added at the top makes all branches longer by one at the same time, so the index stays balanced. If a full block got its new block below it, only that branch would be longer. Such an index is imbalanced, and nobody could say in advance how long a query takes.
+After deletes, blocks that are too empty are merged, which removes an entry one level higher. If this reaches the top, the highest level can disappear, again for all branches. An update of an indexed value is a delete followed by an insert, which may use the space just left, so an update rarely adds a level.
+KEY Levels are added and removed only at the top.
+-- ch8b q-split (no text)
+## ch8b b-trees s4 161 | Is a value stored once or twice? 
+In the figure, MIN stands in the top level of the index and again in the bottom level. A B-tree does not keep this second copy. A value in a higher level has its table pointer right there, so the index is more compact, and a search for MIN can stop at the top. For other values, a pointer between two values leads down.
+In a B+tree every value appears in the bottom level, and only the bottom level points to the table. The higher levels just show the way. So the bottom level is a complete sorted index that can be scanned from left to right by itself. And a table pointer never has to move to another level when rows are inserted or deleted, which can happen in a B-tree and is hard to program.
+That is why most databases use B+trees. But people often say “B-tree” and mean a B+tree, and MySQL also writes BTREE for its B+trees.
+KEY B-tree: table pointers at any level. B+tree: only at the bottom.
+-- ch8b q-btree (no text)
+## ch8b physical s5 163 | Same answers, different speed 
+Choosing table structures and indexes is physical design. It comes after logical design, which decided the tables, columns and keys in Chapters 6 and 7.
+To separate the two, ask whether the choice can change the result of a query. UNIQUE can, because it refuses certain rows, so it is logical design, like primary and foreign keys. An index or a table structure only changes the speed, so it is physical design.
+What you may choose depends on the storage engine, the part of a database system that reads and writes the storage. MySQL lets you choose one. InnoDB is the default, with full support for transactions, foreign keys and locking. MyISAM supports these only in a limited way and is common for analytic databases with few updates. MEMORY keeps all data in main memory and also has hash indexes.
+InnoDB has heap and sorted tables but no hash tables or clusters, and only B+tree indexes. Oracle Database has all four table structures.
+KEY Physical design changes only the speed, never the result.
+## ch8b create-index s5 127 | Which indexes already exist? 
+In MySQL with InnoDB, some indexes exist before you create any. A table with a primary key is stored as a sorted table and gets a primary index on that key. Each foreign key gets a secondary index, because joins search on it. A table without a primary key is a heap.
+You create other secondary indexes yourself:
+CREATE INDEX PostalCodeIndex
+ON Address (PostalCode);
+DROP INDEX PostalCodeIndex ON Address removes it, and SHOW INDEX FROM Address lists what exists. An index over several columns is a composite index, and its columns stand in one pair of brackets, separated by commas.
+CREATE TABLE is part of the SQL standard, but CREATE INDEX is not, since it is physical design. Still, most databases write it in a similar way.
+KEY InnoDB indexes primary and foreign keys by itself.
+## ch8b show-index s5 122 | Reading the result of SHOW INDEX 
+SHOW INDEX returns one row for each column of each index. An index on (FlightNumber, AirlineName) therefore takes two rows with the same Key_name. Column_name tells which column a row is about, and Seq_in_index gives its position in the index, 1 or 2.
+Cardinality is the number of different values in the column, not the cardinality of Chapter 6. Address has 603 rows, so the unique AddressID has cardinality 603, but CityID has only 99.
+Non_unique is worded as a negative, so read it slowly. 0 means unique, as for the primary key, and 1 means that values may repeat.
+The Null column says YES if the column may hold NULL and is empty if not. Index_type is always BTREE with InnoDB.
+KEY An index over two columns takes two rows. Non_unique 0 means unique.
+-- ch8b q-show (no text)
+## ch8b explain s6 144 | Ask the database how it will run a query 
+Put EXPLAIN in front of a query, and the database shows its plan, one row for each table. It tells you whether an index is used.
+key names the index the database has chosen, and NULL means a table scan. possible_keys lists all the indexes that could be used. Address has two, but key is NULL, so the database refused both.
+The reason is that rows estimates 603 rows to read, and filtered says that 33.3 percent of them pass the WHERE clause, a postal code above 40000. This is a high hit ratio, because those rows are spread over nearly all blocks, so a scan is cheaper than an index.
+For City, the column ref shows that it is searched with the value of Address.CityID. The primary index finds the one city of each address, so rows is 1 and filtered is 100.
+KEY possible_keys could be used, key is used. filtered is the percent of the read rows that pass.
+## ch8b explain-type s6 112 | The columns type and select_type 
+In EXPLAIN, type says how the rows of a table are found. From the best to the worst, const is one row at most, once for the whole query, as in a search by primary key. eq_ref is one row for every row from the other table, typical when a join uses a primary key. range compares the column with constants by BETWEEN, LIKE or IN. ALL scans the whole table.
+select_type says which part of the statement the row belongs to. A query without another query inside it is SIMPLE, also when it joins several tables. In a nested query the outer SELECT is PRIMARY and the inner one is SUBQUERY.
+KEY select_type PRIMARY is an outer query and has nothing to do with a primary key. In the column key, PRIMARY is the index on the primary key.
+## ch8b tuning s6 203 | From a slow query to a new index 
+Physical design with InnoDB goes in five steps. First come the indexes on primary and foreign keys, which InnoDB creates by itself. Second, look in the slow query log, a file where MySQL records the queries that take long. Third, run EXPLAIN on them.
+For a slow query on the city Aurora, EXPLAIN shows key NULL, rows 600, filtered 10. Most of the rows read are thrown away. A high rows value with a low filtered value is the sign of a missing index. So the fourth step is an index on the column in the WHERE clause. After CREATE INDEX CityNameIndex ON City (CityName), key shows the new index and rows is 1.
+Drop an index that no query uses, because it slows every insert. It never slows a SELECT, since the database can ignore it. But check the fast queries too, because the index may be why they are fast.
+The fifth step is for very large tables. If a query is still slow, split the table into partitions, parts that are stored separately, often by ranges of a column. This helps when the slow queries need only a small part of the rows and their WHERE clause names that column.
+KEY Slow query log, EXPLAIN, then an index, and partitions last.
+## ch8b lab s6 126 | An index can help without reading fewer rows 
+In a table of 1,000 films, one query looks for the title ALONE TRIP. With an index on title, EXPLAIN gives key idx_title and rows 1. Without it, key is NULL and rows is 1,000, but the result is the same film.
+Another query counts the films of each rating, SELECT rating, count(*) FROM film GROUP BY rating. Again rows is 1,000 without an index. With idx_rating, key shows the index, but rows is still 1,000, because every film must be counted.
+The index still helps, because through it the rows arrive in the order of their rating, and each group can be counted as it passes. A table scan is usually better when most rows are needed, but this index is used for its order.
+KEY For WHERE an index can lower rows, for GROUP BY it gives the order.
+-- ch8b q-explain (no text)
+-- ch8b finish (no text)

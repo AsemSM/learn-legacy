@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mockup: Practice list (Direction A)</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="shell.css">
+<link rel="stylesheet" href="practice.css">
+<link rel="stylesheet" href="lists.css">
+</head>
+<body>
+<header class="top" data-view="Practice" data-rail="1" data-crumb="Practice"></header>
+<div class="layout">
+  <aside class="rail" aria-label="Practice contents">
+    <h2>Practice</h2>
+    <p class="sub">3 of 41 problems done</p>
+    <ol><li><a href="#" aria-current="page">Practice home</a></li></ol>
+    <div class="group">Written problems</div>
+    <ol>
+      <li><a href="#">7.4 Design elements<span class="count">0 of 3</span></a></li>
+      <li><a href="#">7.5 Specifications<span class="count">0 of 4</span></a></li>
+      <li><a href="#">7.6 Use cases<span class="count">0 of 2</span></a></li>
+      <li><a href="#">8.1 Logic coverage<span class="count">2 of 10</span></a></li>
+      <li><a href="#">8.3 Source code<span class="count">0 of 5</span></a></li>
+    </ol>
+    <div class="group">Questions by chapter</div>
+    <ol>
+      <li><a href="#">Midterm revision<span class="count">1 of 24</span></a></li>
+      <li><a href="#">Fuzz testing<span class="count">0 of 8</span></a></li>
+    </ol>
+  </aside>
+  <main class="page">
+    <h1 class="page-title">Practice</h1>
+    <p class="lede">The written problems are the book's exercises for the sections the final draws from. Work each part on paper, then compare step by step.</p>
+
+    <section class="resume" aria-label="Where you left off">
+      <div><p class="lbl">Where you left off</p>
+      <p class="resume-t">Exercise 4 (ii), part (b): when each clause determines p</p>
+      <p class="muted small">Problem set 8.1, step 2 of 4 shown</p></div>
+      <a class="btn primary as-btn" href="02-problem-set.html">Continue</a>
+    </section>
+
+    <h2 class="sec">Written problems</h2>
+    <div class="box-list">
+      <a class="row" href="#"><span class="r-main"><span class="r-t">7.4 Graphs from design elements</span><span class="r-d">Call graphs, last-defs and first-uses, coupling du-pairs</span></span><span class="r-meta"><span class="count">0 of 3</span><span class="meter"><i style="width:0"></i></span></span></a>
+      <a class="row" href="#"><span class="r-main"><span class="r-t">7.5 Graphs from specifications</span><span class="r-d">Sequencing constraints, FSMs from the Watch and FileADT</span></span><span class="r-meta"><span class="count">0 of 4</span><span class="meter"><i style="width:0"></i></span></span></a>
+      <a class="row" href="#"><span class="r-main"><span class="r-t">7.6 Graphs from use cases</span><span class="r-d">The ATM activity graph, node and edge coverage, scenarios</span></span><span class="r-meta"><span class="count">0 of 2</span><span class="meter"><i style="width:0"></i></span></span></a>
+      <a class="row" href="02-problem-set.html"><span class="r-main"><span class="r-t">8.1 Logic coverage</span><span class="r-d">Determination, truth tables, GACC, CACC and RACC pairs</span></span><span class="r-meta"><span class="count">2 of 10</span><span class="meter"><i style="width:20%"></i></span></span></a>
+      <a class="row" href="#"><span class="r-main"><span class="r-t">8.3 Logic coverage for source code</span><span class="r-d">Thermostat, reachability, working back from a row to inputs</span></span><span class="r-meta"><span class="count">0 of 5</span><span class="meter"><i style="width:0"></i></span></span></a>
+    </div>
+
+    <h2 class="sec">Drawing practice</h2>
+    <div class="box-list">
+      <a class="row" href="03-sketch-pad.html"><span class="r-main"><span class="r-t">Control flow graphs from code</span><span class="r-d">Sketch the graph, the check compares structure, never layout</span></span><span class="r-meta"><span class="count">1 of 6</span><span class="meter"><i style="width:16%"></i></span></span></a>
+      <a class="row" href="#"><span class="r-main"><span class="r-t">Graphs from FSMs and use cases</span><span class="r-d">States and transitions, activity graphs</span></span><span class="r-meta"><span class="count">0 of 4</span><span class="meter"><i style="width:0"></i></span></span></a>
+    </div>
+
+    <h2 class="sec">Questions by chapter</h2>
+    <div class="box-list">
+      <a class="row" href="#"><span class="r-main"><span class="r-t">Midterm revision</span><span class="r-d">RIPR, testability, input space partitioning, graph coverage</span></span><span class="r-meta"><span class="count">1 of 24</span><span class="meter"><i style="width:4%"></i></span></span></a>
+      <a class="row" href="#"><span class="r-main"><span class="r-t">Fuzz testing</span><span class="r-d">Black, grey and white box fuzzing, coverage feedback</span></span><span class="r-meta"><span class="count">0 of 8</span><span class="meter"><i style="width:0"></i></span></span></a>
+      <a class="row" href="#"><span class="r-main"><span class="r-t">Mixed set</span><span class="r-d">Ten questions across every chapter, the ones you have not tried first</span></span><span class="r-meta"><span class="count">10 questions</span></span></a>
+    </div>
+  </main>
+</div>
+<script src="shell.js"></script>
+</body>
+</html>

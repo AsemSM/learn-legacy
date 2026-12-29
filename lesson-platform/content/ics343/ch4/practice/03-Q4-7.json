@@ -1,0 +1,20 @@
+{
+ "id": "ch4:Q4-7",
+ "num": "Q4-7",
+ "section": "s3",
+ "key": false,
+ "keyNote": "",
+ "book": "",
+ "explanation": "The three definitions are what the book expects. The rule about the first byte's LSB is how your slides test it, so it's worth having ready.",
+ "note": "",
+ "src": "Book (Forouzan 6e), Ch. 4, Q4-7",
+ "prompt": "What is the difference between **unicast**, **multicast** and **broadcast** addresses?",
+ "kind": "written",
+ "points": [
+  "A unicast address identifies one station",
+  "A multicast address identifies a group of stations",
+  "A broadcast address identifies all stations on the network",
+  "The LSB of the first byte tells them apart: 0 means unicast and 1 means multicast; broadcast is all 1s (FF:FF:FF:FF:FF:FF)"
+ ],
+ "model": "A **unicast** address identifies **one** station. A **multicast** address identifies a **group** of stations. A **broadcast** address identifies **all** stations on the network. On the wire you can tell them apart from the first byte: its **least significant bit** is 0 for unicast and 1 for multicast. Broadcast is the special case of all 1s, `FF:FF:FF:FF:FF:FF`."
+}

@@ -1,0 +1,13 @@
+Exercises, Section 8.4
+1. Consider the remove() method from the Java Iterator interface. The remove() method
+has a complex precondition on the state of the Iterator, and the programmer can choose
+to detect violations of the precondition and report them as IllegalStateException.
+(a) Formalize the precondition.
+Instructor Solution Only
+(b) Find (or write) an implementation of an Iterator. The Java Collection classes are a
+good place to search.
+Instructor Solution Only
+(c) Develop and run CACC tests on the implementation.
+Instructor Solution Only
+<!-- page 94 -->
+94

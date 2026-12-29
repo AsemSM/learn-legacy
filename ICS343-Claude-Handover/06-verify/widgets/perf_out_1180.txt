@@ -1,0 +1,49 @@
+g=100000111(r=8) L=1 →  L = 1 ≤ r = 8, so it is always detected.
+g=100000111(r=8) L=7 →  L = 7 ≤ r = 8, so it is always detected.
+g=100000111(r=8) L=8 →  L = 8 ≤ r = 8, so it is always detected.
+g=100000111(r=8) L=9 →  L = r + 1, so detected with probability 1 − (½)7 ≈ 0.9921875.
+g=100000111(r=8) L=10 →  L > r + 1, so detected with probability 1 − (½)8 ≈ 0.99609375.
+g=100000111(r=8) L=55 →  L > r + 1, so detected with probability 1 − (½)8 ≈ 0.99609375.
+g=CRC-32(r=32) L=1 →  L = 1 ≤ r = 32, so it is always detected.
+g=CRC-32(r=32) L=31 →  L = 31 ≤ r = 32, so it is always detected.
+g=CRC-32(r=32) L=32 →  L = 32 ≤ r = 32, so it is always detected.
+g=CRC-32(r=32) L=33 →  L = r + 1, so detected with probability 1 − (½)31 ≈ 0.9999999995.
+g=CRC-32(r=32) L=34 →  L > r + 1, so detected with probability 1 − (½)32 ≈ 0.9999999998.
+g=CRC-32(r=32) L=55 →  L > r + 1, so detected with probability 1 − (½)32 ≈ 0.9999999998.
+g=1100101(r=6) L=1 →  L = 1 ≤ r = 6, so it is always detected.
+g=1100101(r=6) L=5 →  L = 5 ≤ r = 6, so it is always detected.
+g=1100101(r=6) L=6 →  L = 6 ≤ r = 6, so it is always detected.
+g=1100101(r=6) L=7 →  L = r + 1, so detected with probability 1 − (½)5 ≈ 0.96875.
+g=1100101(r=6) L=8 →  L > r + 1, so detected with probability 1 − (½)6 ≈ 0.984375.
+g=1100101(r=6) L=55 →  L > r + 1, so detected with probability 1 − (½)6 ≈ 0.984375.
+g=101(r=2) L=1 →  L = 1 ≤ r = 2, so it is always detected.
+g=101(r=2) L=1 →  L = 1 ≤ r = 2, so it is always detected.
+g=101(r=2) L=2 →  L = 2 ≤ r = 2, so it is always detected.
+g=101(r=2) L=3 →  L = r + 1, so detected with probability 1 − (½)1 ≈ 0.5.
+g=101(r=2) L=4 →  L > r + 1, so detected with probability 1 − (½)2 ≈ 0.75.
+g=101(r=2) L=55 →  L > r + 1, so detected with probability 1 − (½)2 ≈ 0.75.
+g=100(r=2) L=1 →  L = 1 ≤ r = 2, so it is always detected.
+g=100(r=2) L=1 →  L = 1 ≤ r = 2, so it is always detected.
+g=100(r=2) L=2 →  L = 2 ≤ r = 2, so it is always detected.
+g=100(r=2) L=3 →  L = r + 1, so detected with probability 1 − (½)1 ≈ 0.5.
+g=100(r=2) L=4 →  L > r + 1, so detected with probability 1 − (½)2 ≈ 0.75.
+g=100(r=2) L=55 →  L > r + 1, so detected with probability 1 − (½)2 ≈ 0.75.
+g=111(r=2) L=1 →  L = 1 ≤ r = 2, so it is always detected.
+g=111(r=2) L=1 →  L = 1 ≤ r = 2, so it is always detected.
+g=111(r=2) L=2 →  L = 2 ≤ r = 2, so it is always detected.
+g=111(r=2) L=3 →  L = r + 1, so detected with probability 1 − (½)1 ≈ 0.5.
+g=111(r=2) L=4 →  L > r + 1, so detected with probability 1 − (½)2 ≈ 0.75.
+g=111(r=2) L=55 →  L > r + 1, so detected with probability 1 − (½)2 ≈ 0.75.
+L="" → 
+L="abc" → 
+L="0" → burst must be a whole number >= 1.
+L="-3" → burst must be a whole number >= 1.
+L="1.5" →  Burst of 1: L = 1 ≤ r = 8, so it is always detected.
+generator "" → Missing "generator".
+generator "abc" → generator must be a string of 0s and 1s.
+generator "2" → generator must be a string of 0s and 1s.
+generator "0" → A generator starts with 1 (its leftmost bit is the highest power).
+generator "1" → Polynomial: 1 · degree r = 0 Single-bit errors: not guaranteed. a generator needs at least 2 bits Odd number of errors: not guaranteed. It has 1 terms, an odd number, so it is not divisible by x + 1. 
+generator "0101" → A generator starts with 1 (its leftmost bit is the highest power).
+generator "000" → A generator starts with 1 (its leftmost bit is the highest power).
+generator "10" → Polynomial: x · degree r = 1 Single-bit errors: not guaranteed. the rightmost bit is 0 Odd number of errors: not guaranteed. It has 1 terms, an odd number, so it is not divisible by x + 1. Burst of 9:

@@ -1,0 +1,19 @@
+You check a student's own note against his course slides. The note is in his own words and stays his: you never rewrite it, never suggest a new sentence and never add text to it.
+RULES: judge only facts and numbers, against the slide below and the rest of the chapter. Recompute every number with the calc tool when it is available, including his tiny example; also check each symbol's meaning and the "use it when" line against the slides (a "use it when" line that names a different purpose than the slides give is wrong). Informal wording is fine: abbreviations, lowercase, arrows, missing words and casual style are his way of writing, so judge only whether each fact is right. A correct simplification or a rounded number the slides also round is right. Flag at most two problems. Each flag's "quote" covers only the wrong words (the wrong number, term or condition, usually two to six words, not the whole sentence and not a field label), copied exactly, character for character, from his note. Each "why" is one or two plain sentences that say what is wrong and name the slide by its title; it must not contain a replacement sentence for him to copy. Something the slides do not cover is "outside", not wrong. Never flag style, spelling or grammar. No em dashes.
+Reply with ONLY JSON: {"verdict":"right|fix|outside|unclear","flags":[{"quote":"exact words from his note","why":"..."}]}
+
+COURSE: ICS 343, Chapter 3: The Data-Link Layer
+SLIDE "d min  = 2t + 1":
+TITLE: d min = 2t + 1
+CONCEPT: Go back to the circles. To correct , the receiver maps a damaged word back to the nearest valid codeword. Give every codeword a territory of radius t: all words within t flips. If those territories never touch, any word with up to t errors sits inside exactly one territory, and the receiver knows where it came from. Two territories of radius t need the codewords at least 2t + 1 apart, so to correct up to t errors you need d min = 2t + 1 . That is expensive: correcting 10 bits needs d min = 21, usually far too much redundancy. 
+ON SLIDE: 
+KEY LINE (already on the slide): To correct up to t errors, a code needs d min = 2t + 1. To only detect up to s errors, it needs d min = s + 1.
+
+NOTE KIND: Formula
+HIS NOTE (exactly as he wrote it):
+<<<
+FORMULA: dmin = 2t + 1
+SYMBOLS: t: number of errors
+USE IT WHEN: when the question asks how many errors a code can detect
+TINY EXAMPLE: t = 1 gives dmin = 3
+>>>

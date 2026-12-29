@@ -1,0 +1,156 @@
+/* Direction A, "Paper and ink": the recommended direction, as tokens plus the few component rules the mockups need.
+   Sources for every value are in DIRECTIONS.md. Offline-safe: no web fonts, system stacks only.
+   Spacing: IBM Carbon spacing scale. Neutrals: Radix Colors slate (light and dark). Accent: the existing Classic grey ink.
+   Focus ring: GitHub Primer (2 px solid accent, 2 px offset, :focus-visible only). Figures: Tufte (direct labels, no frames). */
+
+:root{
+  /* neutrals (Radix slate steps in brackets) */
+  --canvas:#FFFFFF; --subtle:#F9F9FB; --sunken:#F0F0F3; --hover:#E8E8EC; --pressed:#E0E1E6;
+  --border:#D9D9E0; --border-strong:#8B8D98;
+  --text:#1C2024; --body:#2B2F35; --muted:#60646C;
+  /* the one ink (kept from Classic grey) and its tints */
+  --accent:#2E4A66; --accent-hover:#253D55; --on-accent:#FFFFFF; --accent-subtle:#EBF0F5; --accent-border:#B7C6D5;
+  /* meaning colours, text-safe on canvas (WCAG >= 4.5, APCA Lc >= 74) */
+  --good:#2A7E3B; --good-subtle:#E9F6E9; --good-border:#B2DDB5;
+  --bad:#CE2C31; --bad-subtle:#FEEBEC; --bad-border:#F4B3B5;
+  --use:#A35200; --use-subtle:#FFF1E0;           /* the second figure ink: uses, first-uses, "false" side */
+  --mark:#FFE36E; --mark-ink:#1C2024;            /* the highlighter, the only loud colour */
+
+  /* type: system stacks, same look online and offline */
+  --f-read: Charter,"Bitstream Charter",Cambria,"Sitka Text","Noto Serif",ui-serif,serif;
+  --f-ui: system-ui,"Segoe UI Variable Text","Segoe UI",-apple-system,"SF Pro Text",Roboto,"Noto Sans",sans-serif;
+  --f-mono: ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;
+
+  /* type scale (px / line height), Apple HIG text styles at 1x, one size per role */
+  --t-display:40px; --lh-display:48px;   /* course title on home */
+  --t-title:32px;   --lh-title:40px;     /* slide title, page title */
+  --t-h2:22px;      --lh-h2:28px;        /* section heading */
+  --t-h3:17px;      --lh-h3:24px;        /* card title, part label (UI, semibold) */
+  --t-read:18px;    --lh-read:30px;      /* prose */
+  --t-ui:15px;      --lh-ui:22px;        /* controls, lists */
+  --t-small:13px;   --lh-small:18px;     /* captions, counts */
+  --t-code:14.5px;  --lh-code:23px;
+
+  /* spacing: Carbon spacing-01..10 */
+  --s1:2px; --s2:4px; --s3:8px; --s4:12px; --s5:16px; --s6:24px; --s7:32px; --s8:40px; --s9:48px; --s10:64px;
+
+  /* shape: two radii only, concentric (outer = inner + padding) */
+  --r-ctl:6px; --r-box:10px;
+  --line:1px solid var(--border);
+  --pop-shadow:0 4px 16px rgba(28,32,36,.12);    /* popovers and the tutor sheet only, never content */
+  --dur:160ms; --ease:cubic-bezier(.2,0,0,1);
+  color-scheme:light;
+}
+:root[data-theme="dark"]{
+  --canvas:#111113; --subtle:#18191B; --sunken:#212225; --hover:#272A2D; --pressed:#2E3135;
+  --border:#363A3F; --border-strong:#696E77;
+  --text:#EDEEF0; --body:#D3D5D9; --muted:#B0B4BA;
+  --accent:#AFC2D6; --accent-hover:#C5D4E3; --on-accent:#F1F4F7; --accent-fill:#3E576F; --accent-subtle:#1F2731; --accent-border:#3A4B5D;
+  --good:#71D083; --good-subtle:#18241B; --good-border:#2E4838;
+  --bad:#FF9592; --bad-subtle:#2A1A1A; --bad-border:#5C2B2B;
+  --use:#F1A45B; --use-subtle:#2A2015;
+  --mark:#DCC04F; --mark-ink:#111113;
+  --pop-shadow:0 4px 16px rgba(0,0,0,.5);
+  color-scheme:dark;
+}
+@media (prefers-reduced-motion:reduce){:root{--dur:0ms}}
+
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--canvas);color:var(--body)}
+body{font:var(--t-ui)/var(--lh-ui) var(--f-ui);font-variant-numeric:lining-nums;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+button,input,select,textarea{font:inherit;color:inherit}
+.num,td,th,.count{font-variant-numeric:lining-nums tabular-nums}
+
+/* focus: visible for keyboard only, never on programmatic focus of a heading */
+:focus{outline:none}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:var(--r-ctl)}
+
+/* ---------- shell ---------- */
+.top{position:sticky;top:0;z-index:5;height:56px;display:flex;align-items:center;gap:var(--s5);padding:0 var(--s6);
+  background:var(--canvas);border-bottom:var(--line)}
+.crumb{display:flex;gap:var(--s3);align-items:baseline;min-width:0}
+.crumb a{color:var(--muted);text-decoration:none}
+.crumb b{color:var(--text);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crumb .sep{color:var(--border-strong)}
+.grow{flex:1}
+.seg{display:inline-flex;border:var(--line);border-radius:var(--r-ctl);padding:2px;gap:2px}
+.seg button{border:0;background:none;padding:0 var(--s4);height:32px;border-radius:4px;color:var(--muted);cursor:pointer}
+.seg button[aria-pressed="true"],.seg button[aria-current]{background:var(--sunken);color:var(--text);font-weight:600}
+.icon-btn{width:40px;height:40px;display:inline-grid;place-items:center;border:0;background:none;border-radius:var(--r-ctl);color:var(--muted);cursor:pointer}
+.icon-btn:hover{background:var(--hover);color:var(--text)}
+.icon-btn svg{width:20px;height:20px}
+.layout{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:calc(100vh - 56px)}
+.rail{background:var(--subtle);border-right:var(--line);padding:var(--s6) var(--s4);font-size:var(--t-ui)}
+.rail h2{font:600 var(--t-h3)/var(--lh-h3) var(--f-ui);color:var(--text);padding:0 var(--s3)}
+.rail .sub{color:var(--muted);font-size:var(--t-small);padding:0 var(--s3) var(--s5)}
+.rail ol{list-style:none;margin:0;padding:0}
+.rail li a{display:flex;gap:var(--s3);align-items:baseline;padding:var(--s3);border-radius:var(--r-ctl);color:var(--body);text-decoration:none;min-height:36px}
+.rail li a:hover{background:var(--hover)}
+.rail li a[aria-current]{background:var(--accent-subtle);color:var(--text);font-weight:600;box-shadow:inset 2px 0 0 var(--accent)}
+.rail .count{margin-left:auto;color:var(--muted);font-size:var(--t-small)}
+.rail .group{font:600 var(--t-small)/var(--lh-small) var(--f-ui);color:var(--muted);padding:var(--s5) var(--s3) var(--s2)}
+
+/* ---------- buttons ---------- */
+.btn{height:40px;padding:0 var(--s5);border-radius:var(--r-ctl);border:1px solid var(--border-strong);background:var(--canvas);color:var(--text);font-weight:600;cursor:pointer}
+.btn:hover{background:var(--hover)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+:root[data-theme="dark"] .btn.primary{background:var(--accent-fill);border-color:var(--accent-fill)}
+.btn.primary:hover{background:var(--accent-hover)}
+.btn.quiet{border-color:transparent;background:none;color:var(--accent)}
+.btn.quiet:hover{background:var(--accent-subtle)}
+.btn[disabled]{opacity:.45;cursor:default}
+
+/* ---------- slide (16:9 wide) ---------- */
+.stage{padding:var(--s8) var(--s9) 120px;max-width:1360px}
+.kicker{font:600 var(--t-small)/var(--lh-small) var(--f-ui);color:var(--muted)}
+.slide-title{font:600 var(--t-title)/var(--lh-title) var(--f-read);color:var(--text);margin:var(--s3) 0 var(--s7);letter-spacing:-.005em;text-wrap:balance}
+.wide{display:grid;grid-template-columns:minmax(0,62ch) minmax(0,1fr);gap:var(--s9);align-items:start}
+.prose{font:var(--t-read)/var(--lh-read) var(--f-read);color:var(--body)}
+.prose p+p{margin-top:var(--s5)}
+.prose b{color:var(--text);font-weight:650}
+.prose .term{font-weight:650;color:var(--text)}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+.prose code{background:var(--sunken);padding:.08em .32em;border-radius:4px}
+.remember{margin-top:var(--s7)}
+.remember .lbl{font:600 var(--t-small)/var(--lh-small) var(--f-ui);color:var(--muted);margin-bottom:var(--s3)}
+.remember p{font:var(--t-read)/1.75 var(--f-read);color:var(--mark-ink)}
+.remember mark{background:var(--mark);color:var(--mark-ink);padding:.12em .25em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* figure: Tufte rules. No frame, no shadow; direct labels; caption under it in the UI face */
+figure.fig{margin:0}
+figure.fig svg{display:block;width:100%;height:auto}
+figure.fig figcaption{font:var(--t-small)/var(--lh-small) var(--f-ui);color:var(--muted);margin-top:var(--s4);max-width:60ch}
+.fig-ctl{display:flex;gap:var(--s3);align-items:center;margin-bottom:var(--s5);font-size:var(--t-small);color:var(--muted)}
+svg .node rect,svg .node circle{fill:var(--canvas);stroke:var(--text);stroke-width:1.25}
+svg .node text{font:14px var(--f-mono);fill:var(--text)}
+svg .nid{font:600 13px var(--f-ui);fill:var(--muted)}
+svg .edge{stroke:var(--muted);stroke-width:1.25;fill:none}
+svg .call{stroke:var(--muted);stroke-width:1.25;fill:none;stroke-dasharray:2 4;stroke-linecap:round}
+svg .def rect{stroke:var(--accent);stroke-width:2.5}
+svg .use rect{stroke:var(--use);stroke-width:2.5;stroke-dasharray:6 3}
+svg .lab{font:600 13px var(--f-ui)}
+svg .lab.def{fill:var(--accent)} svg .lab.use{fill:var(--use)}
+svg .dim{opacity:.4}
+svg .unit{font:600 13px var(--f-ui);fill:var(--muted)}
+svg .arrow{fill:var(--muted)}
+
+/* code listing with the book's line numbers */
+.listing{background:var(--sunken);border-radius:var(--r-box);padding:var(--s4) 0;font:var(--t-code)/var(--lh-code) var(--f-mono);overflow-x:auto;counter-reset:none}
+.listing .ln{display:grid;grid-template-columns:3.2em 1fr;white-space:pre;padding-right:var(--s5)}
+.listing .ln>i{font-style:normal;color:var(--muted);text-align:right;padding-right:1.2em;user-select:none}
+.listing .ln.hit{background:var(--accent-subtle);box-shadow:inset 3px 0 0 var(--accent)}
+
+/* truth table: rows numbered as the slides do, T/F as letters, F muted, the deciding column ruled off */
+table.tt{border-collapse:collapse;font:var(--t-ui)/1 var(--f-ui);font-variant-numeric:tabular-nums}
+table.tt th{font:600 var(--t-small)/var(--lh-small) var(--f-mono);color:var(--muted);padding:var(--s3) var(--s4);text-align:center;border-bottom:1px solid var(--text)}
+table.tt td{padding:7px var(--s4);text-align:center;font-family:var(--f-mono);color:var(--text)}
+table.tt td.r{color:var(--muted);font-family:var(--f-ui);text-align:right;padding-right:var(--s5)}
+table.tt td.f{color:var(--muted)}
+table.tt .sp{border-left:1px solid var(--border)}
+table.tt tr:nth-child(4n) td{border-bottom:1px solid var(--border)}
+table.tt tr.pick td{background:var(--accent-subtle)}
+table.tt td.t-yes{font-weight:700;color:var(--accent)}
+
+/* the font shorthand resets numerals, so lining figures are set again after it (Sitka and Georgia default to old-style) */
+.prose,.slide-title,.remember p,.page-title,h2.sec,.lede,.part-q,.step{font-variant-numeric:lining-nums}

@@ -1,0 +1,79 @@
+{
+ "chapter": "ch1",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|TLDEMO 1 · Chapter 1|Logic lab|",
+   "s": 0,
+   "t": "TLDEMO 1 · Chapter 1",
+   "h": "Logic lab",
+   "q": ""
+  },
+  {
+   "id": "flip",
+   "fp": "1|Determination|Flip the major clause and watch p|",
+   "s": 1,
+   "t": "Determination",
+   "h": "Flip the major clause and watch p",
+   "q": ""
+  },
+  {
+   "id": "truth-table",
+   "fp": "1|Truth table|Where does a determine p?|",
+   "s": 1,
+   "t": "Truth table",
+   "h": "Where does a determine p?",
+   "q": ""
+  },
+  {
+   "id": "xor-steps",
+   "fp": "1|p_c by XOR|The extra subtle example|",
+   "s": 1,
+   "t": "p_c by XOR",
+   "h": "The extra subtle example",
+   "q": ""
+  },
+  {
+   "id": "comparator",
+   "fp": "1|One pair|Is this pair allowed?|",
+   "s": 1,
+   "t": "One pair",
+   "h": "Is this pair allowed?",
+   "q": ""
+  },
+  {
+   "id": "pair-matrix",
+   "fp": "1|All pairs|GACC, CACC and RACC side by side|",
+   "s": 1,
+   "t": "All pairs",
+   "h": "GACC, CACC and RACC side by side",
+   "q": ""
+  },
+  {
+   "id": "thermostat",
+   "fp": "2|Thermostat|From inputs to clause values|",
+   "s": 2,
+   "t": "Thermostat",
+   "h": "From inputs to clause values",
+   "q": ""
+  },
+  {
+   "id": "trash",
+   "fp": "2|trash and takeOut|Values passed to the callee|",
+   "s": 2,
+   "t": "trash and takeOut",
+   "h": "Values passed to the callee",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "2|Finish||",
+   "s": 2,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": []
+}

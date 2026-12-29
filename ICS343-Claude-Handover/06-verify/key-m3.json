@@ -1,0 +1,115 @@
+{
+ "module": "3",
+ "checks": [
+  {
+   "id": "m3-c4",
+   "a": 1,
+   "why": "The <b>S-frame</b> (supervisory) is flag, address, control, FCS, flag. Its whole job is in the control field: RR, RNR, REJ or SREJ.",
+   "whyNot": {
+    "0": "I-frames carry user data. They can also carry an ACK, but data is their job.",
+    "2": "U-frames manage the link itself (open, close), and carry management information.",
+    "3": "A control field starting with 0 is exactly the I-frame, which carries data."
+   },
+   "hint": "Which type has nothing between the control field and the FCS?"
+  },
+  {
+   "id": "m3-c8",
+   "a": 1,
+   "why": "N(R) is the <b>next frame expected</b>. RR with N(R) = 5 acknowledges everything up to <b>N(R) − 1 = 4</b> and asks for 5.",
+   "whyNot": {
+    "0": "Off by one. N(R) names the frame B is waiting for, not the last one it got.",
+    "2": "That would be REJ (code 01), a negative acknowledgment.",
+    "3": "That would be SREJ (code 11)."
+   },
+   "hint": "Is N(R) the last frame received or the next one expected?"
+  },
+  {
+   "id": "m3-c15",
+   "a": 1,
+   "why": "REJ's N(R) points at the <b>bad frame</b>, 4, and means \"resend <b>from</b> 4\". So A goes back and resends 4, 5 and 6.",
+   "whyNot": {
+    "0": "N(R) names the bad frame itself, not the one after it.",
+    "2": "Resending only one frame is SREJ (code 11), not REJ.",
+    "3": "RR is a positive ACK. Nothing would tell A that frame 4 was bad."
+   },
+   "hint": "REJ means \"resend from N(R)\". What does \"from\" include?"
+  },
+  {
+   "id": "m3-c16",
+   "a": 1,
+   "why": "B expects the frame after 0. With 3-bit numbers, the sequence goes 6, 7, 0, <b>1</b>.",
+   "whyNot": {
+    "0": "That is the last frame received. N(R) is the next one expected.",
+    "2": "8 needs 4 bits. N(R) has only 3, so after 7 it wraps to 0.",
+    "3": "That counts the frames instead of naming the next number."
+   },
+   "hint": "3 bits means numbers 0 to 7. What comes after 0?"
+  },
+  {
+   "id": "m3-c18",
+   "a": 2,
+   "why": "PPP has <b>no flow control</b>, no sequence numbers and no real error control. Those were left out to keep it simple.",
+   "whyNot": {
+    "0": "Authentication (PAP or CHAP) is one of PPP's optional services.",
+    "1": "PPP can configure the network address, for example IPCP gives the home router an IP address.",
+    "3": "The protocol field lets PPP carry several network-layer payloads."
+   }
+  },
+  {
+   "id": "m3-c23",
+   "a": 1,
+   "why": "With no authentication, the dashed arrow takes Establish straight to <b>Network</b>, where IPCP configures the network layer.",
+   "whyNot": {
+    "0": "Authenticate is skipped when no authentication was agreed.",
+    "2": "Open needs the network layer configured first, so Network comes before it.",
+    "3": "Terminate is for closing the link, nothing has failed here."
+   },
+   "hint": "Look for the dashed arrow on the phase diagram."
+  },
+  {
+   "id": "m3-c25",
+   "a": 1,
+   "why": "CHAP is a three-way handshake: challenge, response f(challenge, password), and the system compares. The password itself never crosses the link.",
+   "whyNot": {
+    "0": "That is PAP, the two-step method where the password is sent.",
+    "2": "0xC023 is PAP. CHAP is <b>0xC223</b>.",
+    "3": "Authentication happens in the Authenticate phase, before Network."
+   },
+   "hint": "Which method never sends the password?"
+  },
+  {
+   "id": "m3-c30",
+   "a": 1,
+   "why": "<b>0x8021</b> is IPCP, the NCP for IP. It shows up in the Network phase, for example \"I need an IP address\".",
+   "whyNot": {
+    "0": "IP data is <b>0x0021</b>, without the 8.",
+    "2": "LCP is <b>0xC021</b>.",
+    "3": "CHAP is <b>0xC223</b>."
+   },
+   "hint": "IPCP is IP's value with an 8 in front."
+  },
+  {
+   "id": "m3-c33",
+   "a": 1,
+   "why": "The fragments of one logical frame are spread over several channels. To rebuild the payload, the receiver needs each fragment's <b>position</b>.",
+   "whyNot": {
+    "0": "PPP has no acknowledgments at all. The number is only for putting fragments in order.",
+    "2": "That is the protocol field's job (0x003D for a fragment).",
+    "3": "The FCS covers the frame. It has nothing to do with the sequence number."
+   }
+  }
+ ],
+ "book": [
+  {
+   "id": "Q3-18",
+   "model": "<p>In HDLC, every frame goes between the <b>primary</b> station and a <b>secondary</b> station. Secondaries never talk to each other, and there is only one primary, so its address carries no information. The only address worth carrying is the <b>secondary's</b>.</p><p>So the single address field always holds the secondary's address. When the primary sends the frame, it is a <b>\"to\" address</b> (which secondary should take it). When a secondary sends the frame, it is a <b>\"from\" address</b> (which secondary is answering).</p>",
+   "points": [
+    "All communication is between the primary and a secondary (never secondary to secondary)",
+    "There is only one primary, so its address is not needed",
+    "The field holds the secondary's address",
+    "It is a \"to\" address when the primary sends and a \"from\" address when the secondary sends"
+   ],
+   "why": "Same field, same value, two meanings depending on the direction. This is also the first part of class question C1."
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+warning: ch7:depends: unmarked notation (1): →
+warning: ch7:two-on-the-left: unmarked notation (1): →
+warning: ch7:third-formal: unmarked notation (1): →
+warning: ch7:bcnf-employee: unmarked notation (1): →
+warning: ch7:ladder: unmarked notation (1): →
+warning: rev:three-questions: unmarked notation (1): →
+warning: Markdown export not embedded (the Copy / Download links stay hidden): public build: the Markdown export carries the private origin record, so it is left out
+built C:\Users\Asems\OneDrive\Desktop\University\ICS343-Claude-Handover\ICS343-Claude-Handover\04-source\_build\db321\index.html 2241 KB
+ERRORS []
+ERRORS []
+LEAK SCAN:
+mail: radeLetter','StudentNumber CourseNumber',['8034|Math 100|95|john@gmail.com|A','2111|Math 100|73|sammy@icloud.com|C','993
+mail: '9930|Spanish 22A|89|abc@hotmail.com|B','8034|History 11|89|john@gmail.com|B','5091|Biology 200B|41|maria@sbc.net|F']), 
+mail: elated values is repeated?</p>`,fig:TB7.record,  o:['(8034, john@gmail.com)','(2111, Math 100)','(Math 100)'],a:0,  miss
+slide word: as it agrees with the course. If something is extra and not on the slides, say so in a few words.\n'+ '- If they say they d
+slide word: abic, English or a mix), with technical terms in English as on the slides. No em dashes.\n'+ 'WHEN THEY ASK TO EXPLAIN THE 
+SHIP OK (read the leak lines)

@@ -1,0 +1,22 @@
+You check a student's own note against his course slides. The note is in his own words and stays his: you never rewrite it, never suggest a new sentence and never add text to it.
+RULES: judge only facts and numbers, against the slide below and the rest of the chapter. Recompute every number with the calc tool when it is available. Informal wording is fine: abbreviations, lowercase, arrows, missing words and casual style are his way of writing, so judge only whether each fact is right. A correct simplification or a rounded number the slides also round is right. Flag at most two problems. Each flag's "quote" covers only the wrong words (the wrong number, term or condition, usually two to six words, not the whole sentence and not a field label), copied exactly, character for character, from his note. Each "why" is one or two plain sentences that say what is wrong and name the slide by its title; it must not contain a replacement sentence for him to copy. Something the slides do not cover is "outside", not wrong. Never flag style, spelling or grammar. No em dashes.
+Reply with ONLY JSON: {"verdict":"right|fix|outside|unclear","flags":[{"quote":"exact words from his note","why":"..."}]}
+
+COURSE: ICS 343, Chapter 4: Local Area Networks
+SLIDE "10BaseX: the name tells you the spec":
+TITLE: 10BaseX: the name tells you the spec
+CONCEPT: Each Standard Ethernet name reads like a code, so you can decode it instead of memorising it. 10 is the rate, 10 Mbps. Base means baseband, a digital signal. The last part is either the maximum segment length in hundreds of meters (5 for 500 m, 2 for roughly 200, really 185 m) or the cable type ( T for twisted pair, F for fiber). The table also tells a story. The first two use a bus of coaxial cable. The later two switched to a star with a hub in the middle, cheap twisted pair for short runs and fiber for long ones. 
+ON SLIDE: Name Topology Cable Max length Nodes Good for 
+10Base5 Bus Thick coax 500 m 100 The original, now obsolete 
+10Base2 Bus Thin coax 185 m 30 No hub needed 
+10Base-T Star Twisted pair (UTP) 100 m 1024 The cheapest 
+10Base-F Star Fiber 2000 m 1024 Between buildings 
+EXAMPLE: On 10Base5 , each station clips onto the thick coax through a transceiver, with a transceiver cable of up to 50 m. 10Base2 is thinner coax that runs straight to each station through a T-connector, with a terminator at both cable ends. 10Base-T connects each station to a hub with two pairs of UTP. 10Base-F uses two fiber-optic cables per station. 
+KEY LINE (already on the slide): 10Base5 and 10Base2 are coax buses. 10Base-T and 10Base-F are stars with a hub. 10Base-F (fiber) reaches the farthest, 2000 m.
+
+NOTE KIND: Idea
+HIS QUESTION FOR LATER: What does the 2 in 10Base2 mean?
+HIS NOTE (exactly as he wrote it):
+<<<
+10Base2 = thin coax, about 200 m (the 2 is rounded). 10Base5 thick coax 500 m. both are buses
+>>>

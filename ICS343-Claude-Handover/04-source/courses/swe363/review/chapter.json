@@ -1,0 +1,13 @@
+{
+ "id": "review",
+ "num": 9,
+ "short": "Exam-eve review",
+ "title": "Exam-eve review",
+ "files": ["content.js", "widgets.js", "tutor.js", "questions.js"],
+ "exports": {"notes": "WIDGET_NOTE", "opdoc": "OPDOC", "scope": "SCOPE"},
+ "tutor": {
+  "focus": "Exam-eve review of the SWE 363 final: one screen per topic of chapters 4 to 8 (JavaScript, JSON and fetch, React, Node and Express, MongoDB and Mongoose, REST status codes, JWT and bcrypt, the MERN app), plus how to read the exam booklet, read in the last hour before the exam. Answer briefly and point back to the chapter slide that explains the topic.",
+  "numbers": "This chapter has no calculations. Quote status codes, return values and error messages exactly as the screens give them.",
+  "calcTopics": ""
+ }
+}

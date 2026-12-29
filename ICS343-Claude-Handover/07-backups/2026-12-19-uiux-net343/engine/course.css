@@ -1,0 +1,408 @@
+/* ===== course.css: what the course level adds on top of lesson.css (injected after it). Same tokens, graphite + steel. =====
+   Top bar: a path (ICS 343 / chapter), not a menu. Rail: one chapter, with "All chapters" above it. The course page (#home) is a
+   real page: Continue and Practice on top, one card per chapter under them, moving progress at the foot. */
+
+/* ---------- top bar: the path ---------- */
+.u1-crumbs{display:flex;align-items:center;gap:10px;flex:0 1 auto;min-width:0;font:600 16.5px/1.25 var(--f-ui);color:var(--ink);margin-right:auto}
+.u1-crumbs .u1-up{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 10px;margin:0 -10px;border-radius:10px;color:var(--muted);font-weight:500;text-decoration:none;white-space:nowrap}
+.u1-crumbs .u1-up:hover{color:var(--ink);background:var(--soft)}
+.u1-crumbs .u1-up[hidden]{display:none}
+.u1-sl{color:var(--qline);font-weight:400}
+.u1-here{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.top .prog{margin-left:auto}
+@media (max-width:899px){.u1-crumbs{display:none}body.u1-cp-open .u1-crumbs{display:flex}}
+
+/* ---------- outline: "All chapters", the chapter's name, its sections ---------- */
+.u1-back{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;padding:0 8px;border:0;border-radius:8px;background:none;color:var(--muted);font:500 14.5px var(--f-ui);cursor:pointer;text-align:left}
+.u1-back:hover{background:var(--soft);color:var(--ink)}
+.u1-back svg{flex:none}
+.u1-chhead{display:flex;flex-direction:column;gap:2px;padding:2px 8px 14px;margin-bottom:4px;border-bottom:1px solid var(--line2)}
+.u1-chhead b{font:650 19px/1.3 var(--f-head);color:var(--ink)}
+.u1-chhead span{font:500 13.5px/1.35 var(--f-ui);color:var(--muted);font-variant-numeric:tabular-nums}
+.u1-secs{display:flex;flex-direction:column;gap:2px}
+.u1-secs+.u1-secs{margin-top:8px;padding-top:8px;border-top:1px solid var(--line2)}
+.u1-hitch{font:600 13px var(--f-ui);color:var(--muted);padding:4px 8px}
+.u1-secs .sec-h{gap:8px;padding:0 8px}
+.u1-secs .sec-h svg{flex:none}
+.u1-secs .sec-h>span:not(.c):not(.cdots){flex:1 1 auto;min-width:0}
+.u1-secs .sec-h .c{flex:none}
+.u1-secs .sec-h .cdots{flex:0 1 auto;flex-wrap:wrap;max-width:64px;row-gap:3px;justify-content:flex-end}
+.u1-mch{font:600 11px var(--f-ui);color:var(--muted);margin-right:4px}
+.lbl.sr,.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* practice outline keeps chapter > section > questions; chapters are named by number and title */
+.u1-ch{border-top:1px solid var(--line2);padding-top:4px;margin-top:2px}
+.u1-ch-h{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:0 10px;border:0;background:none;text-align:left;cursor:pointer;border-radius:8px;font:600 14.5px/1.3 var(--f-ui);color:var(--ink)}
+.u1-ch-h:hover{background:var(--soft)}
+.u1-ch-h svg{flex:none}
+.u1-ch-h .c{margin-left:auto;font:500 12px var(--f-ui);font-variant-numeric:tabular-nums;color:var(--muted)}
+.u1-ch-h .u1-chn{flex:none;font:600 17px/1 var(--f-head);color:var(--muted);min-width:14px}
+.u1-ch.cur .u1-ch-h .u1-chn{color:var(--accent)}
+.u1-ch-h .u1-cht{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.u1-ch:not(.cur) .u1-ch-h{color:var(--muted);font-weight:500}
+.u1-ch:not(.cur) .u1-ch-h:hover{color:var(--ink)}
+.u1-ch .u1-secs{margin:2px 0 6px 10px;padding-left:2px;border-left:1px solid var(--line2)}
+.u1-ch .u1-secs .item{padding-left:30px}
+.u1-ch .u1-secs .item .seen{left:17px}
+
+/* collapsed rail: the course page button, a hairline, the chapter's section rings */
+.u1-r-home{color:var(--muted)}
+.u1-r-home:hover{color:var(--ink)}
+.u1-r-sep{display:block;width:26px;height:1px;background:var(--line);margin:6px 0 8px}
+
+/* ---------- the course page ---------- */
+body.u1-cp-open .layout,body.u1-cp-open .nav,body.u1-cp-open .try-cue,body.u1-cp-open .top .prog,body.u1-cp-open #sideToggle,body.u1-cp-open #openContents,body.u1-cp-open #modeSw{display:none!important}
+.u1-cp{display:block;min-height:calc(100vh - 66px);padding:48px clamp(18px,4.5vw,56px) calc(80px + env(safe-area-inset-bottom,0px));font-family:var(--f-ui)}
+.u1-cp[hidden]{display:none}
+.u1-cp-in{max-width:960px;margin:0 auto;display:flex;flex-direction:column;animation:in-fade .22s var(--ease-out,ease)}
+.u1-cp h1{font:650 clamp(30px,4.2vw,42px)/1.12 var(--f-head);letter-spacing:-.018em;color:var(--ink);outline:none;text-wrap:balance}
+.u1-card{display:flex;flex-direction:column;min-width:0;text-align:left;border:1px solid var(--qline);border-radius:16px;background:var(--card);color:var(--text);font-family:var(--f-ui);transition:border-color .15s}
+button.u1-card,.u1-card>button{cursor:pointer}
+button.u1-card:hover{border-color:var(--accent)}
+.u1-s{font:500 14.5px/1.4 var(--f-ui);color:var(--muted);font-variant-numeric:tabular-nums}
+.u1-s .rv,.u1-cp .rv{color:var(--bad)}
+.u1-s .rv{margin-left:12px}
+.u1-cp-top{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px;margin-top:28px}
+.u1-hero{padding:24px 26px;gap:10px;background:var(--accent-soft);border-color:var(--accent-line)}
+.u1-hero .u1-w{font:500 15px var(--f-ui);color:var(--muted)}
+.u1-hero .u1-t{font:600 24px/1.3 var(--f-head);color:var(--ink);text-wrap:balance}
+.u1-hero .u1-bar{display:flex;gap:3px;height:5px;width:100%;max-width:460px;margin-top:4px}
+.u1-hero .u1-bar .seg{display:block;height:100%;border-radius:3px;background:var(--track);overflow:hidden;min-width:5px}
+.u1-hero .u1-bar .seg i{display:block;height:100%;background:var(--accent)}
+.u1-hf{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:auto;padding-top:10px;flex-wrap:wrap}
+.u1-hf .btn{pointer-events:none;display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 24px}
+.u1-prac{padding:20px 22px;gap:6px}
+.u1-pt{font:650 18px/1.3 var(--f-ui);color:var(--ink)}
+.u1-big{margin-top:auto;padding-top:10px;font:600 26px/1.15 var(--f-head);color:var(--ink);font-variant-numeric:lining-nums}
+.u1-big.rv{color:var(--bad)}
+.u1-h2{font:650 22px/1.25 var(--f-head);color:var(--ink);margin:44px 0 14px}
+.u1-chs{display:flex;flex-direction:column;gap:12px}
+.u1-chc{overflow:hidden}
+.u1-chc.cur{border-color:var(--accent-line)}
+.u1-chc:hover{border-color:var(--accent)}
+.u1-chm{display:grid;grid-template-columns:64px minmax(0,1fr) 20px;grid-template-rows:auto auto;align-items:center;column-gap:18px;row-gap:8px;width:100%;padding:18px 20px;border:0;background:none;color:inherit;text-align:left;font:inherit}
+.u1-chm:hover{background:var(--soft)}
+.u1-num{grid-row:1/3;width:64px;height:64px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font:600 32px/1 var(--f-head);color:var(--muted);font-variant-numeric:lining-nums}
+.cur .u1-num{background:var(--fill);color:var(--fill-ink)}
+.u1-cx{display:flex;flex-direction:column;gap:3px;min-width:0}
+.u1-cx b{font:650 18px/1.3 var(--f-ui);color:var(--ink)}
+.u1-chm .u1-chev{grid-row:1/3;grid-column:3;color:var(--muted)}
+.u1-pbar{grid-column:2;height:4px;border-radius:2px;background:var(--track);overflow:hidden}
+.u1-pbar i{display:block;height:100%;border-radius:2px;background:var(--muted)}
+.cur .u1-pbar i{background:var(--accent)}
+.u1-chp{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:0 20px;border:0;border-top:1px solid var(--line);background:none;color:var(--ink);font:600 15px var(--f-ui);text-align:left}
+.u1-chp:hover{background:var(--soft)}
+.u1-cp-sync{margin-top:28px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.u1-link{min-height:44px;padding:0 10px;margin-left:-10px;border:0;border-radius:10px;background:none;color:var(--muted);font:500 15px var(--f-ui);cursor:pointer}
+.u1-link:hover{color:var(--ink);background:var(--soft)}
+#cpSync{display:flex;flex-direction:column;gap:10px;max-width:640px}
+#cpSync[hidden]{display:none}
+#cpSync p{font-size:14.5px;line-height:1.5}
+.u1-cp-sync .ctl{display:flex;flex-wrap:wrap;gap:8px}
+.u1-cp-sync .ctl button{min-height:44px}
+.u1-cp-ta{width:100%;min-height:96px;font:13px/1.4 var(--f-mono,monospace);background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px;resize:vertical}
+#cpOut{display:flex;flex-direction:column;gap:8px}
+#cpOut p{font-size:14px}
+@media (max-width:899px){
+  .u1-cp{padding:24px 16px calc(60px + env(safe-area-inset-bottom,0px))}
+  .u1-cp-top{grid-template-columns:1fr}
+  .u1-hero{padding:20px}
+  .u1-hero .u1-t{font-size:21px}
+  .u1-hf .btn{width:100%;justify-content:center}
+  .u1-prac{padding:16px 18px}
+  .u1-big{font-size:22px}
+  .u1-chm{grid-template-columns:52px minmax(0,1fr) 18px;column-gap:14px;padding:16px}
+  .u1-num{width:52px;height:52px;font-size:26px;border-radius:12px}
+  .u1-chp{padding:0 16px}
+  .u1-s .rv{display:block;margin-left:0}
+}
+
+/* the way back after switching chapter: the resume toast's look, above the bottom bar */
+.toast.u1-toast{bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+@media (max-width:899px){.toast.u1-toast{left:12px;right:12px;transform:none;justify-content:space-between;white-space:normal}.toast.u1-toast.out{transform:translateY(8px)}.toast.u1-toast button{min-height:44px}}
+
+/* Finish slide: the next chapter */
+.u1-next{gap:10px}
+.u1-next-t{display:flex;align-items:center;gap:10px;font:600 18px/1.35 var(--f-ui);color:var(--ink)}
+.u1-next-t svg{flex:none}
+.u1-next .ctl{display:flex;flex-wrap:wrap;gap:8px}
+.fin .u1-next+.card{padding-top:24px;border-top:1px solid var(--line2)}
+@media (max-width:899px){.u1-back{min-height:44px}.u1-next .ctl button{min-height:44px}}
+
+
+/* ---------- theme button: a sun that becomes a moon. The rays fold in and a shadow bites the disc; spring timing from lesson.css ---------- */
+.u1-theme{width:44px;padding:0;color:var(--ink)}
+.u1-thi{overflow:visible}
+.u1-thi .u1-thcore{transform-origin:12px 12px;transition:r .45s var(--spring,cubic-bezier(.2,.8,.2,1)),transform .45s var(--spring,cubic-bezier(.2,.8,.2,1))}
+.u1-thi .u1-thbite{transition:cx .45s var(--spring,cubic-bezier(.2,.8,.2,1)),cy .45s var(--spring,cubic-bezier(.2,.8,.2,1))}
+.u1-thi .u1-thrays{transform-origin:12px 12px;transition:transform .45s var(--spring,cubic-bezier(.2,.8,.2,1)),opacity .25s ease}
+.u1-theme[aria-pressed="true"] .u1-thcore{r:8.5px;transform:rotate(-30deg)}
+.u1-theme[aria-pressed="true"] .u1-thbite{cx:16.5px;cy:7px}
+.u1-theme[aria-pressed="true"] .u1-thrays{transform:rotate(90deg) scale(.4);opacity:0}
+@media (max-width:899px){.u1-theme{order:0}}
+.u1-theme-s{display:none}
+@media (max-width:420px){.top .u1-theme{display:none}.u1-theme-s{display:inline-flex;height:44px;min-height:44px;margin-left:auto;margin-right:8px}}
+
+/* the switch itself: a circle grows from the button (View Transitions), or colours cross-fade where that API is missing */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+html.u1-vt::view-transition-new(root){animation:u1-reveal .6s cubic-bezier(.22,.9,.24,1) both}
+html.u1-vt::view-transition-old(root){z-index:0}html.u1-vt::view-transition-new(root){z-index:1}
+@keyframes u1-reveal{from{clip-path:circle(0px at var(--vt-x,50%) var(--vt-y,0px))}to{clip-path:circle(var(--vt-r,150vmax) at var(--vt-x,50%) var(--vt-y,0px))}}
+html.u1-fade,html.u1-fade *,html.u1-fade *::before,html.u1-fade *::after{transition:background-color .35s ease,color .35s ease,border-color .35s ease,fill .35s ease,stroke .35s ease,box-shadow .35s ease!important}
+@media (prefers-reduced-motion:reduce){html.u1-vt::view-transition-new(root){animation:none}.u1-thi *{transition:none!important}}
+
+/* ===================== UX batch 1 (2026-12-13), see design/ux/BACKLOG.md ===================== */
+/* B1-1 phone touch targets: the top bar pills, the hint button, Finish slide buttons, the tutor's chips and Close, the sheet's chips and Close */
+@media (max-width:899px){
+  .top .pill,#closeContents,#tClose{min-height:44px;height:44px}
+  .hint-btn{min-height:44px}
+  .fin .ctl button,.u1-next .ctl button,.card.score .ctl button{min-height:44px}
+  #tutor .chips .chip,#tBtns .chip,#sheetBody .chips .chip{min-height:44px}
+}
+/* B1-3 tutor open on a laptop (900 to 1299 px): the panel used to cover half the slide. The outline steps aside and the
+   reading column makes room, so the slide and the tutor sit side by side. Wider screens already pad the column. */
+@media (min-width:900px) and (max-width:1299px){
+  body.t-open .layout{grid-template-columns:0 minmax(0,1fr)!important}
+  body.t-open .side-wrap{visibility:hidden}
+  body.t-open .main,body.t-open .qbv{padding-right:calc(min(420px,100vw) + 24px)}
+  body.t-open .nav,body.t-open .qp-nav{left:0}
+}
+/* B1-4 quick-check dots: a chapter with dozens of checks drew two or three rows of dots above the question. The count is in
+   the line above, so long rows shrink on wide screens and step aside on phones */
+.dots:has(span:nth-child(25)){gap:4px}
+.dots:has(span:nth-child(25)) span{width:10px}
+.dots:has(span:nth-child(25)) span.cur{width:20px}
+@media (max-width:640px){.dots:has(span:nth-child(17)){display:none}}
+/* B1-5 phone sheet header: the theme switch is an icon, so the title keeps one line */
+.sheet-h{flex-wrap:nowrap}
+.sheet-h h2{min-width:0}
+@media (max-width:420px){.sheet-h h2{font-size:22px}}
+.u1-theme-s{width:44px;min-width:44px;padding:0}
+/* B1-6 the theme disc (shell.html): above everything, never catches a tap; while it covers the page the engine's own
+   transition is switched off (u1-novt) so the swap underneath is instant */
+.u1-wipe{position:fixed;inset:0;z-index:2147483000;pointer-events:none;will-change:clip-path,opacity}
+html.u1-novt *,html.u1-novt *::before,html.u1-novt *::after{transition:none!important}
+/* B1-1 the phone sheet's rows and its filter chips reach 44 px too */
+@media (max-width:899px){#sheetBody .item{min-height:44px}#sheetBody .chips .chip{min-width:44px;justify-content:center}}
+
+/* ===================== UX batch 2 (2026-12-13), see design/ux/BACKLOG.md ===================== */
+/* B2-7 a softer theme disc: frosted instead of flat. It tints and blurs the page it passes over, so the reading column stays
+   visible as a shape while the colours change. The disc colour comes from shell.html (white going light, graphite going dark). */
+.u1-wipe{-webkit-backdrop-filter:blur(14px) saturate(1.1);backdrop-filter:blur(14px) saturate(1.1)}
+.u1-wipe[style*="rgb(255, 255, 255)"]{background:rgba(255,255,255,.84)!important}
+.u1-wipe[style*="rgb(20, 21, 24)"]{background:rgba(20,21,24,.86)!important}
+/* B2-2 quick checks: before an answer the side column only holds Show hint, far from the options; it now sits under them.
+   After an answer the feedback column comes back beside the options on wide screens. */
+.qwrap:has(> aside > .hint-btn:only-child),.qwrap:has(> aside:empty){grid-template-columns:minmax(0,1fr);gap:16px;max-width:720px}
+/* B2-4 practice rail: a chapter is its number and title (the square ring beside the number is gone) */
+.qr-ch .u1-ch-h .u1-chn{width:28px;height:28px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-size:15px}
+.qr-ch.cur .u1-ch-h .u1-chn{background:var(--fill);color:var(--fill-ink)}
+/* B2-4b question rows in the practice rail: room for the state dot before the number (lesson.css places the dot at 33 px) */
+.u1-ch .u1-secs .item.qr-q{padding-left:48px}
+
+/* ===================== UX batch 3 (2026-12-13), rules in design/ux/RULES.md ===================== */
+/* R8 meters scale to any count: segments up to 40 questions, one proportional bar above that (qbank.js meter) */
+.qp-meter{min-width:0}
+.qp-meter i{min-width:0}
+.qp-meter.qp-mbar{gap:0;height:5px;border-radius:3px;overflow:hidden;background:var(--track)}
+.qp-meter.qp-mbar i{border-radius:0}
+/* class activities: the activity's name on its card, and the item's own hint as a quiet disclosure */
+.qp-act{font:600 13px/1.3 var(--f-ui);color:var(--accent)}
+.qb-hint{margin:6px 0 2px}
+.qb-hint summary{list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 10px 0 6px;margin-left:-6px;border-radius:10px;cursor:pointer;color:var(--muted);font:500 14px var(--f-ui)}
+.qb-hint summary::-webkit-details-marker{display:none}
+.qb-hint summary:hover{color:var(--ink);background:var(--soft)}
+.qb-hint .qb-ic{transform:rotate(-90deg);transition:transform .3s var(--spring)}
+.qb-hint[open] .qb-ic{transform:none}
+.qb-hint p{margin:4px 0 0;padding:10px 14px;border-radius:10px;background:var(--amber-soft);color:var(--text);font:400 16px/1.55 var(--f-read)}
+/* R5 reduced motion, one rule for every animation and transition in the page (the theme switch is already instant there) */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* R16 fixed bars never hide what was scrolled to: keyboard focus, find-in-page and scrollIntoView stop clear of the top and bottom bars */
+html{scroll-padding-top:calc(76px + env(safe-area-inset-top,0px));scroll-padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+
+/* ===== wide layout (course.json "layout":"wide"): text left, figure right on screens >= 1000px ===== */
+@media (min-width:1000px){
+  html.lay-wide .main{padding-top:22px;padding-bottom:110px}
+  html.lay-wide .slide{max-width:min(1400px,100%);gap:16px}
+  html.lay-wide .slide>:not(.slide-top,h1,.q-src,.card,.remember,.tk-links,.journey){grid-column:2}
+  html.lay-wide .slide:has(>:not(.slide-top,h1,.q-src,.card,.remember,.tk-links,.journey)):not(:has(.qwrap,.fin)){
+    display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr);column-gap:36px;row-gap:16px;align-items:start;grid-auto-flow:row dense}
+  html.lay-wide .slide:has(>:not(.slide-top,h1,.q-src,.card,.remember,.tk-links,.journey)):not(:has(.qwrap,.fin))>.slide-top,
+  html.lay-wide .slide:has(>:not(.slide-top,h1,.q-src,.card,.remember,.tk-links,.journey)):not(:has(.qwrap,.fin))>h1,
+  html.lay-wide .slide:has(>:not(.slide-top,h1,.q-src,.card,.remember,.tk-links,.journey)):not(:has(.qwrap,.fin))>.q-src{grid-column:1/-1;margin:0}
+  html.lay-wide .slide:has(>:not(.slide-top,h1,.q-src,.card,.remember,.tk-links,.journey)):not(:has(.qwrap,.fin))>:is(.card,.remember,.tk-links,.journey){grid-column:1}
+  html.lay-wide .slide:has(>:not(.slide-top,h1,.q-src,.card,.remember,.tk-links,.journey)):not(:has(.qwrap,.fin))>:not(.slide-top,h1,.q-src,.card,.remember,.tk-links,.journey){grid-column:2;grid-row:3/span 8;min-width:0;position:sticky;top:70px;max-height:calc(100vh - 150px);overflow:auto}
+  html.lay-wide .slide:not(:has(>:not(.slide-top,h1,.q-src,.card,.remember,.tk-links,.journey))) .card .body,
+  html.lay-wide .slide:not(:has(>:not(.slide-top,h1,.q-src,.card,.remember,.tk-links,.journey))) .remember{max-width:75ch}
+  html.lay-wide .slide:has(>:not(.slide-top,h1,.q-src,.card,.remember,.tk-links,.journey)):not(:has(.qwrap,.fin)) .card .body{font-size:16.5px!important;line-height:1.5!important}
+  html.lay-wide .slide:has(>:not(.slide-top,h1,.q-src,.card,.remember,.tk-links,.journey)):not(:has(.qwrap,.fin)) .remember .rt{font-size:17px!important;line-height:1.45!important}
+  html.lay-wide .slide:has(>:not(.slide-top,h1,.q-src,.card,.remember,.tk-links,.journey)):not(:has(.qwrap,.fin))>.card{padding-block:14px}
+  html.lay-wide .slide h1{font-size:clamp(26px,2.6vw,32px)}
+}
+html.lay-wide .qwrap code{overflow-wrap:anywhere;white-space:normal}
+/* slides that carry the professor's original figure: no clipped sticky column, the page scrolls to the original */
+@media (min-width:1000px){html.lay-wide .slide:has(.orig-fig)>*{position:static!important;max-height:none!important;overflow:visible!important}}
+/* long method chains (car.getEngine().getFuelInjector()...) must wrap on phones */
+@media (max-width:600px){html.lay-wide .slide :is(code,.opt span){overflow-wrap:anywhere;word-break:break-word}html.lay-wide .slide select{max-width:100%}}
+/* SWE 316: no source lines anywhere in the reader's view (sources live in 08-publish/swe316-sources.md) */
+html.lay-wide :is(.q-src,.qb-src,.qb-kwhy,figure .src,.fk .src,p.src){display:none!important}
+
+/* SWE 316 (lay-wide) chapter cards on the course home: a grid of compact cards, one product with the Practice cards (design/ux/CARDS-AUDIT.md).
+   Shared card language (--cc-*): 16px radius, hairline border, 4px bars (steel = read, green = right, red = to review), small-caps kicker, 2px hover lift. */
+html.lay-wide{--cc-r:16px;--cc-pad:18px;--cc-lift:0 14px 28px -18px rgba(20,26,34,.45)}
+html.lay-wide .u1-ccg{display:grid;grid-template-columns:repeat(auto-fill,minmax(296px,1fr));gap:16px}
+html.lay-wide .u1-cc{position:relative;display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:var(--cc-r);background:var(--card);overflow:hidden;
+  box-shadow:inset 0 1px 0 var(--hi,transparent),var(--drop,none);transition:transform .35s var(--spring,ease),box-shadow .25s,border-color .2s}
+html.lay-wide .u1-cc:hover{transform:translateY(-2px);border-color:var(--accent-line);box-shadow:inset 0 1px 0 var(--hi,transparent),var(--cc-lift)}
+html.lay-wide .u1-cc:focus-within{border-color:var(--accent-line)}
+html.lay-wide .u1-cc-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:var(--cc-pad) var(--cc-pad) 0}
+html.lay-wide .u1-cc-tx{display:flex;flex-direction:column;gap:5px;min-width:0}
+html.lay-wide .u1-cc-n{display:flex;align-items:center;gap:10px;font:650 13px/1.2 var(--f-ui);text-transform:none;color:var(--muted);font-variant-numeric:lining-nums}
+html.lay-wide .u1-cc-here{font:700 10.5px/1 var(--f-ui);letter-spacing:.08em;color:var(--mark-ink);background:var(--marker,var(--mark)) center/100% 100% no-repeat;background-color:transparent;padding:4px 7px 3px}
+html.lay-wide .u1-cc-t{margin:0;font:650 19.5px/1.22 var(--f-head);color:var(--ink);text-wrap:pretty}
+html.lay-wide .u1-cc-g{flex:none;margin-top:-2px;color:var(--muted);opacity:.85;transition:color .2s,opacity .2s}
+html.lay-wide .u1-cc-g *{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+html.lay-wide .u1-cc-g .f{fill:var(--accent-soft);stroke:var(--accent)}
+html.lay-wide .u1-cc-g .h{fill:var(--card)}
+html.lay-wide .u1-cc-g .d{stroke-dasharray:2.5 2}
+html.lay-wide .u1-cc-g .s{stroke-width:1.6}
+html.lay-wide .u1-cc-g .b{fill:var(--card);opacity:.6}
+html.lay-wide .u1-cc-g .dot{fill:var(--accent);stroke:none}
+html.lay-wide .u1-cc-g .ok{stroke:var(--good);stroke-width:1.7}
+html.lay-wide .u1-cc:hover .u1-cc-g,html.lay-wide .u1-cc.cur .u1-cc-g{color:var(--accent);opacity:1}
+html.lay-wide .u1-cc-q{margin:8px var(--cc-pad) 0;font:400 14.5px/1.42 var(--f-ui);color:var(--text);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.84em}
+html.lay-wide .u1-cc-m{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:16px var(--cc-pad) 0}
+html.lay-wide .u1-cc-s{display:flex;flex-direction:column;gap:5px;min-width:0}
+html.lay-wide .u1-cc-l{font:650 13px/1.2 var(--f-ui);text-transform:none;color:var(--muted)}
+html.lay-wide .u1-cc-v{font:600 22px/1.1 var(--f-head);color:var(--ink);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+html.lay-wide .u1-cc-of{font:500 13.5px var(--f-ui);color:var(--muted);margin-left:4px}
+html.lay-wide .u1-cc-bar{display:flex;height:4px;margin-top:3px;border-radius:2px;background:var(--track);overflow:hidden}
+html.lay-wide .u1-cc-bar i{display:block;height:100%}
+html.lay-wide .u1-cc-bar i.d{background:var(--accent)}
+html.lay-wide .u1-cc-bar i.ok{background:var(--good)}
+html.lay-wide .u1-cc-bar i.no{background:var(--bad)}
+html.lay-wide .u1-cc-fin:not(.cur) .u1-cc-bar i.d{background:var(--good)}
+html.lay-wide .u1-cc-f{font:500 13px/1.3 var(--f-ui);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.lay-wide .u1-cc-f .rv{color:var(--bad);font-weight:600}
+html.lay-wide .u1-cc-nx{display:flex;gap:8px;align-items:baseline;margin:14px var(--cc-pad) 0;font:500 14px/1.35 var(--f-ui);color:var(--ink);min-width:0}
+html.lay-wide .u1-cc-nx span{flex:none;font:650 13px/1 var(--f-ui);text-transform:none;color:var(--muted)}
+html.lay-wide .u1-cc-nx{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+html.lay-wide .u1-cc-nx span{margin-right:8px}
+/* footer: two halves of one strip, like a ticket stub; the current chapter's Continue is the one filled button on the page */
+html.lay-wide .u1-cc-a{display:flex;margin-top:auto;padding-top:18px}
+html.lay-wide .u1-cc-a button{flex:1;display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-height:48px;padding:0 var(--cc-pad);border:0;border-top:1px solid var(--line2);border-radius:0;background:none;color:var(--ink);font:600 15px var(--f-ui);cursor:pointer;transition:background-color .15s,color .15s}
+html.lay-wide .u1-cc-a button+button{border-left:1px solid var(--line2)}
+html.lay-wide .u1-cc-a button .u1-chev{color:var(--muted);transition:transform .25s var(--spring,ease)}
+html.lay-wide .u1-cc-a button:hover{background:var(--soft)}
+html.lay-wide .u1-cc-a button:hover .u1-chev{transform:translateX(2px);color:var(--accent)}
+html.lay-wide .u1-cc-a button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px;border-radius:10px}
+html.lay-wide .u1-cc.cur{border-color:var(--accent-line)}
+html.lay-wide .u1-cc.cur .u1-cc-go{background:var(--fill);color:var(--fill-ink);border-top-color:var(--fill)}
+html.lay-wide .u1-cc.cur .u1-cc-go .u1-chev{color:var(--fill-ink)}
+html.lay-wide .u1-cc.cur .u1-cc-go:hover{background:var(--fill-hover)}
+html.lay-wide .u1-cc.cur .u1-cc-go:hover .u1-chev{color:var(--fill-ink)}
+/* the exam-eve review: a full row, quieter paper, no Practice. Left: what it is, time, one action. Right: the route, its stops ticked as read */
+html.lay-wide .u1-cc-exam{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:var(--soft);border-color:var(--line)}
+html.lay-wide .u1-cc-exam .u1-cc-g .h,html.lay-wide .u1-cc-exam .u1-cc-g .b{fill:var(--soft)}
+html.lay-wide .u1-ex-l{display:flex;flex-direction:column;min-width:0;padding-bottom:var(--cc-pad)}
+html.lay-wide .u1-cc-exam .u1-cc-hd{justify-content:flex-start;gap:14px}
+html.lay-wide .u1-cc-exam .u1-cc-hd .u1-cc-g{margin-top:2px}
+html.lay-wide .u1-cc-exam .u1-cc-q{min-height:0}
+html.lay-wide .u1-ex-m{display:flex;flex-direction:column;gap:8px;margin:18px var(--cc-pad) 0}
+html.lay-wide .u1-ex-v{font:500 14px/1.3 var(--f-ui);color:var(--muted);font-variant-numeric:tabular-nums}
+html.lay-wide .u1-ex-v b{font:600 20px/1 var(--f-head);color:var(--ink);margin-right:3px;font-variant-numeric:lining-nums tabular-nums}
+html.lay-wide .u1-ex-m .u1-cc-bar{margin:0}
+html.lay-wide .u1-ex-go{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;min-height:46px;margin:auto var(--cc-pad) 0;padding:0 16px 0 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:600 15px var(--f-ui);cursor:pointer;box-shadow:inset 0 1px 0 var(--hi,transparent),0 1px 2px rgba(20,26,34,.06);transition:border-color .15s,background-color .15s}
+html.lay-wide .u1-ex-m+.u1-ex-go{margin-top:auto}
+html.lay-wide .u1-ex-m{margin-bottom:22px}
+html.lay-wide .u1-ex-go .u1-chev{color:var(--muted);transition:transform .25s var(--spring,ease)}
+html.lay-wide .u1-ex-go:hover{border-color:var(--accent-line)}
+html.lay-wide .u1-ex-go:hover .u1-chev{transform:translateX(2px);color:var(--accent)}
+html.lay-wide .u1-cc-exam.cur .u1-ex-go{background:var(--fill);color:var(--fill-ink);border-color:var(--fill)}
+html.lay-wide .u1-cc-exam.cur .u1-ex-go .u1-chev{color:var(--fill-ink)}
+html.lay-wide .u1-ex-r{display:flex;flex-direction:column;gap:10px;min-width:0;padding:var(--cc-pad) var(--cc-pad) 12px calc(var(--cc-pad) + 4px);border-left:1px solid var(--line2);background:var(--card)}
+html.lay-wide .u1-ex-r ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;position:relative}
+html.lay-wide .u1-ex-r ol::before{content:"";position:absolute;left:11px;top:20px;bottom:20px;width:2px;border-radius:1px;background:var(--track)}
+html.lay-wide .u1-ex-i button{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:38px;padding:0 10px 0 2px;border:0;border-radius:10px;background:none;color:var(--ink);font:500 14.5px/1.25 var(--f-ui);text-align:left;cursor:pointer;transition:background-color .15s}
+html.lay-wide .u1-ex-i button:hover{background:var(--soft)}
+html.lay-wide .u1-ex-i button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+html.lay-wide .u1-ex-d{flex:none;position:relative;z-index:1;display:grid;place-items:center;width:20px;height:20px;margin-left:0;border-radius:50%;border:2px solid var(--track);background:var(--card)}
+html.lay-wide .u1-ex-d svg{fill:none;stroke:var(--fill-ink,#fff);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+html.lay-wide .u1-ex-i.done .u1-ex-d{border-color:var(--good);background:var(--good)}
+html.lay-wide .u1-ex-i.done .u1-ex-t{color:var(--muted)}
+html.lay-wide .u1-ex-i.next .u1-ex-d{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+html.lay-wide .u1-ex-i.next .u1-ex-t{font-weight:650}
+html.lay-wide .u1-ex-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html.lay-wide .u1-ex-n{flex:none;font:500 12.5px var(--f-ui);color:var(--muted);font-variant-numeric:tabular-nums}
+html.lay-wide .u1-ex-nx{flex:none;font:650 13px/1 var(--f-ui);text-transform:none;color:var(--accent)}
+@media (max-width:640px){
+  html.lay-wide{--cc-pad:16px}
+  html.lay-wide .u1-ccg{grid-template-columns:1fr;gap:12px}
+  html.lay-wide .u1-cc-q{min-height:0}
+  html.lay-wide .u1-cc-exam{display:flex}
+  html.lay-wide .u1-ex-go{width:calc(100% - 2 * var(--cc-pad));justify-content:space-between}
+  html.lay-wide .u1-ex-i button{min-height:44px}
+  html.lay-wide .u1-ex-r{border-left:0;border-top:1px solid var(--line2);padding-left:var(--cc-pad)}
+}
+@media (prefers-reduced-motion:reduce){html.lay-wide .u1-cc,html.lay-wide .u1-cc-a .u1-chev{transition:none}html.lay-wide .u1-cc:hover{transform:none}}
+/* wide layout: never clip a tall figure in an inner scroll box; show it whole and let the page scroll */
+@media (min-width:1000px){html.lay-wide .slide>*{max-height:none!important;overflow:visible!important}html.lay-wide .slide>:not(.slide-top,h1,.q-src,.card,.remember,.tk-links,.journey){position:static!important}}
+/* slim themed scrollbars */
+html.lay-wide{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+html.lay-wide *{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+html.lay-wide ::-webkit-scrollbar{width:10px;height:10px}
+html.lay-wide ::-webkit-scrollbar-track{background:transparent}
+html.lay-wide ::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px;border:3px solid var(--bg)}
+html.lay-wide ::-webkit-scrollbar-thumb:hover{background:var(--muted)}
+html.lay-wide ::-webkit-scrollbar-button{display:none;height:0;width:0}
+
+/* journey strip: compact segmented stepper, shown in the bottom bar on section-start slides (SWE 316) */
+html.lay-wide .journey{margin:0;padding:0;max-width:100%;font:13px/1.4 "Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif}
+html.lay-wide .jr-bar{display:flex;gap:4px;align-items:center}
+html.lay-wide .jr-seg{flex:1 1 0;min-width:10px;max-width:44px;height:8px;min-height:0;padding:0;border:0;border-radius:99px;background:var(--track);cursor:pointer;position:relative}
+html.lay-wide .jr-seg::after{content:"";position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+html.lay-wide .jr-seg.done{background:var(--good)}
+html.lay-wide .jr-seg.cur{flex:2.2 1 0;max-width:96px;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+html.lay-wide .jr-seg:hover{filter:brightness(.92)}
+html.lay-wide .jr-seg:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html.lay-wide .jr-now{color:var(--text);font-weight:600}
+html.lay-wide .nav .mid.has-jr{display:flex!important;flex-direction:column;align-items:stretch;overflow:visible;white-space:normal;min-width:0;max-width:520px;margin:0 auto}
+html.lay-wide .nav .mid.has-jr>#nextName,html.lay-wide .nav .mid.has-jr>.kbd-hint{display:none!important}
+html.lay-wide .nav .mid.has-jr>.jr-mid{display:block;min-width:0}
+html.lay-wide .nav .jr-cap{margin:5px 0 0;display:block;text-align:center;color:var(--muted);font-size:12.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html.lay-wide .nav .jr-seg{height:7px}
+@media (max-width:899px){html.lay-wide .nav .mid.has-jr{flex:1 1 0}html.lay-wide .nav .btn{flex:0 0 auto}}
+@media (max-width:599px){html.lay-wide .nav .jr-cap{font-size:11.5px}html.lay-wide .nav .jr-seg{min-width:6px}html.lay-wide .nav .in{gap:8px}}
+
+/* section route: labelled pills under the title on section-start slides (SWE 316) */
+html.lay-wide .slide>.journey.jr-route{grid-column:1/-1!important;grid-row:3!important;position:static!important;margin:2px 0 6px}
+html.lay-wide .jr-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px 0;align-items:center}
+html.lay-wide .jr-list li{display:flex;align-items:center}
+html.lay-wide .jr-list li+li::before{content:"";width:14px;height:1.5px;background:var(--line2,var(--track));flex:none}
+html.lay-wide .jr-pill{min-height:0;padding:5px 11px;border-radius:99px;border:1.5px solid var(--line2,var(--track));background:transparent;color:var(--muted);font:13px/1.25 "Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;cursor:pointer;display:inline-flex;gap:5px;align-items:center;position:relative;white-space:nowrap}
+html.lay-wide .jr-pill::after{content:"";position:absolute;left:0;right:0;top:-6px;bottom:-6px}
+html.lay-wide .jr-pill.done{background:color-mix(in srgb,var(--good) 14%,transparent);border-color:color-mix(in srgb,var(--good) 45%,transparent);color:var(--text)}
+html.lay-wide .jr-pill.cur{background:var(--fill);border-color:var(--fill);color:var(--fill-ink,#fff);font-weight:700}
+html.lay-wide .jr-tick{color:var(--good);font-weight:700}
+html.lay-wide .jr-pill:hover{filter:brightness(.95)}
+html.lay-wide .jr-pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (max-width:599px){html.lay-wide .jr-pill{padding:4px 9px;font-size:12.5px}html.lay-wide .jr-list li+li::before{width:8px}}
+@media (min-width:1000px){html.lay-wide .slide:has(>.jr-route):not(:has(.qwrap,.fin))>:not(.slide-top,h1,.q-src,.card,.remember,.tk-links,.journey){grid-row:4/span 8!important}}
+html.lay-wide .fk-bare [class$="-trace"]{padding-inline:16px;box-sizing:border-box}html.lay-wide .fk-bare [class$="-trace"] code{white-space:nowrap}
+
+/* quick checks: the question reads as a question, not a title (code and diagrams inside keep normal weight and size) */
+html.lay-wide .qwrap>div>h1,html.lay-wide .qwrap h1{font-family:var(--f-ui,inherit);font-size:clamp(19px,1.5vw,23px);font-weight:550;line-height:1.45;letter-spacing:0;max-width:70ch;text-wrap:pretty}
+html.lay-wide .qwrap h1 p{margin:0 0 .7em}
+html.lay-wide .qwrap h1 code{font-size:.9em;font-weight:500}
+html.lay-wide .qwrap h1 pre{font-size:13.5px;font-weight:400;line-height:1.5;margin:.7em 0}
+html.lay-wide .qwrap h1 svg.uml text:not(.cn){font-weight:400}
+html.lay-wide .qwrap h1 svg.uml{margin:12px 0}
+/* code blocks keep their own sideways scroll (the no-clip rule above is for figures, not code) */
+@media (min-width:1000px){html.lay-wide .slide>pre,html.lay-wide .slide>.code,html.lay-wide .slide pre.code{overflow-x:auto!important;overflow-y:hidden!important;max-width:100%}}
+
+/* guess slides: Remember, Example and .after-guess wait for the guess (engine holdGuess) */
+.guess-held{display:none!important}
+.remember.guess-wait .rt{background:none!important;color:var(--muted,#5F656D)!important;padding:0!important;margin:0!important;font-style:italic}
+/* UX batch 1: chapter cards in one row keep their description, numbers and buttons on the same lines when a title wraps
+   (the title block keeps room for two lines in the multi-column grid) */
+@media (min-width:700px){html.lay-wide .u1-cc-tx{min-height:calc(13.8px + 5px + 2.5 * 19.5px)}}

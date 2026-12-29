@@ -1,0 +1,6 @@
+{
+ "id": "net-time",
+ "title": "Space-time diagrams and delays (networks)",
+ "files": ["engine.js", "figures.js", "play.js", "channel.js", "channel-fig.js", "main.js"],
+ "registers": {"kinds": []}
+}

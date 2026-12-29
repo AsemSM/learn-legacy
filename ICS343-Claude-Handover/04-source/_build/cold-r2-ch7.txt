@@ -1,0 +1,460 @@
+=== Slide 31 (ch7-block-size) ===
+Subnetting
+Notes
+Mark for review
+How large must the block be?
+Start
+Moving a packet
+Delay, rate and loss
+Addresses and blocks
+Subnetting
+
+You can now read any block. The job that is left is to make them, so that everyone who asks gets enough addresses. Start with one request.
+
+A company that connects others to the Internet, an ISP, asks for 1,000 addresses. A block is everything that shares a prefix, and each bit the suffix gains doubles it. So the sizes are 256, 512, 1,024, 2,048, with nothing between them.
+
+512 is too few. 1,024 is the first size that is enough, so the ISP gets that, and 24 addresses are spare. Since 1,024 = 2^10, the suffix has 10 bits, and the prefix has the rest:
+
+n = 32 − log2 N = 32 − 10 = 22
+
+The logarithm only asks which power of 2 the size is.
+
+Round the request up to a power of 2. The power gives the prefix.
+
+Addresses asked for
+300
+1,000
+1,024
+1,025
+1,000 asked
+/23 512
+/22 1,024
+/21 2,048
+
+512 is too few. 1,024 = 2^10 is the first size that is enough, with 24 to spare. n = 32 − 10 = 22.
+
+Remember
+Round up to a power of 2, N. Then n = 32 − log2 N.
+
+=== Slide 32 (ch7-block-rules) ===
+Subnetting
+Notes
+Mark for review
+A block cannot start just anywhere
+
+A department needs 64 addresses, and the next free one is .16. May its block run from .16 to .79? That is 64 addresses, the right number.
+
+Look at the bits. A block of 64 has 6 suffix bits, so all its addresses must share the other 26. In the last byte, the first address begins with 00 and the last with 01. They do not share a prefix, so no /26 covers this run.
+
+Now choose .64 in the figure. The suffix counts from all 0 to all 1 while the prefix stays 01. It works because 64 itself ends in six zeros: it is a multiple of the size.
+
+Larger blocks obey the same rule, one byte further left. 1,024 addresses are 1,024 ÷ 256 = 4 steps of the third byte, so that byte must be a multiple of 4. 18.14.12.0/22 is a block. A /22 cannot start at 18.14.13.0.
+
+The first address must be a multiple of the size.
+
+First address
+14.24.74.16
+14.24.74.64
+14.24.74.96
+14.24.74.128
+Runs of 64 addresses that share their first 26 bits
+/26
+/26
+/26
+/26
+.0
+.64
+.128
+.192
+A block of 64 placed at 14.24.74.16
+no
+.16
+.79
+
+Not a block. The first addresses belong to 14.24.74.0/26 and the rest to 14.24.74.64/26.
+
+First address	14	24	74	
+0
+0
+0
+1
+0
+0
+0
+0
+	= 16
+Last address	14	24	74	
+0
+1
+0
+0
+1
+1
+1
+1
+	= 79
+
+Remember
+A block of N addresses starts at a multiple of N. Anywhere else, its addresses do not share one prefix.
+
+=== Slide 33 (ch7-equal-subnets) ===
+Subnetting
+Notes
+Mark for review
+Splitting a block into equal parts
+
+An organization rarely wants one large network. It wants one for each department, carved out of the block it already has. Each part is a subnet.
+
+The trick is to lengthen the prefix. Take 14.24.74.0/24 and move 2 bits from the suffix to the prefix. Two bits have 2^2 = 4 values, so there are four subnets, each a /26 with 64 addresses.
+
+An address now has three parts: network, subnet and host. The rest of the Internet looks only at the first.
+
+A large case works the same way. To split 130.56.0.0/16 into 1,024 = 2^10 subnets, add 10: 16 + 10 = 26. Each is a /26. The last one is 130.56.255.192 to 130.56.255.255.
+
+Each borrowed bit doubles the number of subnets and halves their size.
+
+Number of subnets
+2
+4
+8
+16
+14.24.74.0/24: 256 addresses
+n = 24
+4 subnets, /26: 64 addresses each
+1
+/26
+2
+/26
+3
+/26
+4
+/26
+.0
+.64
+.128
+.192
+The 32 bits of an address
+network
+24 bits
+subnet
+2 bits
+host
+6 bits
+
+Remember
+4 = 2^2 subnets: add 2 to the prefix length. 1,024 = 2^10: add 10. Want 5? Make 8, the next power of 2.
+
+=== Slide 34 (ch7-vlsm) ===
+Subnetting
+Notes
+Mark for review
+Unequal subnets: the full procedure
+
+The request
+
+An organization owns 14.24.74.0/24, 256 addresses. Its departments need 120, 60 and 10. Equal parts of 64 would be too small for the 120, so each gets its own prefix length. This is called VLSM. Write the needs down from large to small.
+
+Round every need up
+
+A block is a power of 2, so 120 takes 128, 60 takes 64, and 10 takes 16. The striped ends are addresses that go unused. Each size gives a prefix: 128 = 2^7, so 32 − 7 = 25. Now check the sum of the rounded sizes, before any placing.
+
+Place the 128
+
+Start at the lowest address, .0. A block of 128 covers .0 to .127. The last address is the first plus 128, minus 1, because .0 itself counts.
+
+Place the 64
+
+The next free address is .128. Ask the question from before: is 128 a multiple of 64? It is, twice. So B starts right there.
+
+Place the 16
+
+The next free address is .192, and 192 = 12 × 16. C takes .192 to .207.
+
+Write what is left
+
+The 48 addresses from .208 to .255 stay in reserve. A full answer lists them too.
+
+Step through
+Needs
+Round up
+Place A
+Place B
+Place C
+What is left
+All placed
+14.24.74.0/24, 256 addresses
+A
+/25
+B
+/26
+C
+free
+48
+next free: .208
+Subnet	Needs	Gets	Prefix	First	Last
+A	120	128	/25	14.24.74.0	14.24.74.127
+B	60	64	/26	14.24.74.128	14.24.74.191
+C	10	16	/28	14.24.74.192	14.24.74.207
+free		48		14.24.74.208	14.24.74.255
+
+Every department fits. 48 addresses stay free, .208 to .255.
+
+Remember
+Round up, add up, place large to small. First = next free address. Last = first + size − 1.
+
+=== Slide 35 (ch7-largest-first) ===
+Subnetting
+Notes
+Mark for review
+Why the largest goes first
+
+Every block in that plan could start exactly where the last one ended. That was not luck. Place the same three in another order and see.
+
+With 10, 120, 60, the 16 takes .0 to .15. The 128 may not start at .16, so it skips to .128 and leaves a hole. It also fills the block to the end, and the 64 has no next free address at all.
+
+Now choose 120, 60, 10. The 128 ends at .127, and the next free address is 128. A multiple of 128 is also a multiple of 64, of 32 and of 16. Any smaller block may start there.
+
+It is always so. After a large block you stand on a multiple of its size, and the next block is the same size or smaller, so its rule is already met.
+
+From large to small, no hole can appear. So if the rounded sizes add up to no more than the block, they fit.
+
+Place in this order
+120, 60, 10
+10, 60, 120
+10, 120, 60
+One after another from .0
+16
+skipped
+112
+128
+for 120
+.0
+.16
+.128
+.255
+
+The 128 cannot start at .16, because 16 is not a multiple of 128. It moves up to .128 and leaves a hole of 112. Then the 64 finds no room at the end. You would have to go back and look for a hole.
+
+Remember
+A multiple of a large power of 2 is a multiple of every smaller one. So after a larger block, the next may start at once.
+
+=== Slide 36 (ch7-leftovers) ===
+Subnetting
+Notes
+Mark for review
+What is left over, written as blocks
+
+The plan left 48 addresses free, .208 to .255. Can they be given out later as one subnet? No: 48 is not a power of 2. They have to be cut into blocks, and the same two rules decide where.
+
+Start at the low end, .208, and try sizes from large to small. 64 is more than what is left. 32 would fit, but 208 ÷ 32 = 6.5, so a block of 32 may not start here. 208 ÷ 16 = 13, so take a block of 16, 14.24.74.208/28.
+
+The next free address is .224, and 32 are left. 224 ÷ 32 = 7, a whole number, so a block of 32 takes the rest: 14.24.74.224/27.
+
+So the organization can still add a department that needs 32 addresses, but not one that needs 40, even though 48 are free.
+
+Free addresses are useful only as blocks that obey both rules.
+
+First block, at .208
+Second block, at .224
+The end of the block: subnet C, then 48 free addresses
+C
+16
+/28
+16
+/27
+32
+.192
+.208
+.224
+.255
+Size	Enough left?	Start ÷ size	Result
+64	no, only 32 left		too large
+32	yes	224 ÷ 32 = 7	take .224/27
+
+Remember
+From the low end, take the largest block that still fits and whose size divides the start. Repeat.
+
+=== Slide 37 (ch7-check-vlsm) ===
+Quick check 5 of 6, Subnetting
+Notes
+
+200.18.6.0/24 is divided among three departments that need 100, 50 and 25 addresses, largest first from the lowest address. Which block does the 25 get?
+
+A
+200.18.6.160/27
+B
+200.18.6.192/28
+C
+200.18.6.192/27
+D
+200.18.6.224/27
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 38 (ch7-cannot-fit) ===
+Subnetting
+Notes
+Mark for review
+When the plan is impossible
+
+Some requests cannot be met, and a good answer shows why. Two traps look fine at first.
+
+The rounded sizes overflow. Three departments want 100, 70 and 20 addresses out of a /24. That is 190, well under 256. But rounded up they are 128 + 128 + 32 = 288, and the last one has nowhere to go. If the second department can live with 64, everything fits.
+
+The equal share is not a power of 2. Suppose 768 addresses must become exactly 16 equal subnets. The division is easy: 768 ÷ 16 = 48. But no prefix gives 48 addresses, so the plan fails. Offer what does work: 12 subnets of 64 (/26), or 24 of 32 (/27).
+
+Never compare the needs with the space. Compare the rounded sizes.
+
+B needs
+64
+70
+14.24.75.0/24: 256 addresses
+n = 24
+A
+/25
+B
+/25
+.0
+.128
+.255
+Subnet	Needs	Gets	Prefix	First	Last
+A	100	128	/25	14.24.75.0	14.24.75.127
+B	70	128	/25	14.24.75.128	14.24.75.255
+C	20	32	/27	does not fit
+
+Does not fit. 128 + 128 + 32 = 288, more than 256.
+
+Remember
+Impossible if the rounded sizes add up to more than the block, or if an equal share is not a power of 2.
+
+=== Slide 39 (ch7-aggregation) ===
+Subnetting
+Notes
+Mark for review
+Many blocks, one line for the world
+
+Cutting a block up has a price: every piece is one more line in somebody's table. Joining blocks again keeps the tables of distant routers short.
+
+An ISP has given four customers a /26 each, side by side from 160.70.14.0. It could announce four blocks to the rest of the world, and every distant router would store four lines that all lead to the same ISP.
+
+Instead it joins them. Two neighbouring /26 blocks are the two halves of a /25, and the two /25 blocks are the halves of one /24. The ISP announces only 160.70.14.0/24. This is address aggregation.
+
+A packet for any of the four reaches the ISP by that one line. The ISP's own router knows the four smaller blocks and sends the packet to the right customer.
+
+Two halves of one larger block merge, and the prefix gets one bit shorter. Take the third customer away, and the fourth block has no partner.
+
+Customers
+All four
+Without the third
+The blocks
+/26
+/26
+/26
+/26
+.0
+.64
+.128
+.192
+Merge the halves
+/25
+/25
+.0
+.128
+One block
+/24
+.0
+
+One advertisement: 160.70.14.0/24
+
+Remember
+Merging 2 equal halves: n − 1. Merging 4: n − 2. The world stores one line; the ISP sorts out the rest.
+
+=== Slide 40 (ch7-merge-or-not) ===
+Subnetting
+Notes
+Mark for review
+Neighbours that cannot merge
+
+A pair that looks right
+
+10.1.1.0/24 and 10.1.2.0/24 have the same size and lie side by side. Merged, they would be 512 addresses, a /23.
+
+Test the start
+
+A /23 takes 2 steps in the third byte, so its start must be even there. This pair starts at 1. The two blocks are halves of two different /23 blocks, and nothing merges.
+
+One step lower
+
+10.1.0.0/24 and 10.1.1.0/24 start at 0, which is even. They are the two halves of 10.1.0.0/23.
+
+Different sizes
+
+With unequal blocks, begin with the smallest pair. 16.27.24.0/26 and 16.27.24.64/26 make 16.27.24.0/25. Now it has a partner of its own size, 16.27.24.128/25, and the result is 16.27.24.0/24.
+
+Same size, side by side, and starting at a multiple of the double size: all three, or no merge.
+
+Step through
+10.1.1.0 + 10.1.2.0
+10.1.0.0 + 10.1.1.0
+Two /26 and a /25
+The blocks
+/24
+/24
+.1.0
+.2.0
+
+2 advertisements: 10.1.1.0/24, 10.1.2.0/24
+
+Remember
+Merge two blocks only if they are equal, adjacent, and the first starts at a multiple of twice their size.
+
+=== Slide 41 (ch7-check-merge) ===
+Quick check 6 of 6, Subnetting
+Notes
+
+Which pair of blocks can be announced as one block?
+
+A
+172.20.6.0/24 and 172.20.7.0/24
+B
+172.20.5.0/24 and 172.20.6.0/24
+C
+172.20.4.0/24 and 172.20.6.0/24
+D
+172.20.4.0/23 and 172.20.6.0/24
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 42 (ch7-practice-s4) ===
+Practice, Subnetting
+Notes
+Mark for review
+Practice questions
+
+6 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 12
+KEY
+An ISP is granted 80.70.56.0/21. It allocates, largest first and from the first address, blocks for two organizations of 500 addresses, two of 250,…
+Question 14
+KEY
+An organization is granted 130.56.0.0/16 and creates 1024 equal subnets. What is the subnet prefix, and what are the first and last addresses of the…
+Question 16
+KEY
+An ISP requests a block for 3000 addresses. What block size and prefix length are granted?
+Question 17
+KEY
+An organization has the block 200.18.6.0/24 and needs subblocks of 100, 50, and 25 addresses, assigned largest first from the first address. Which…
+Question 18
+KEY
+When designing subnets of different sizes, why should addresses be assigned to the larger subnetworks first?
+Question 19
+KEY
+An ISP gives four organizations the blocks 160.70.14.0/26, 160.70.14.64/26, 160.70.14.128/26, and 160.70.14.192/26. Which single block can the ISP…
+Start these questions
+All 40 questions on this section
+

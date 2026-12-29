@@ -1,0 +1,325 @@
+{
+ "chapter": "ch12",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 316 · Chapter 12|Strategy: make the algorithm a plug-in object|",
+   "s": 0,
+   "t": "SWE 316 · Chapter 12",
+   "h": "Strategy: make the algorithm a plug-in object",
+   "q": ""
+  },
+  {
+   "id": "journey",
+   "fp": "0|The whole pattern as one story|A button that can wear any border|",
+   "s": 0,
+   "t": "The whole pattern as one story",
+   "h": "A button that can wear any border",
+   "q": ""
+  },
+  {
+   "id": "switch-first",
+   "fp": "1|The problem|First attempt: a switch in paintBorder()|",
+   "s": 1,
+   "t": "The problem",
+   "h": "First attempt: a switch in paintBorder()",
+   "q": ""
+  },
+  {
+   "id": "subclass-second",
+   "fp": "1|The problem|Second attempt: a subclass per border|",
+   "s": 1,
+   "t": "The problem",
+   "h": "Second attempt: a subclass per border",
+   "q": ""
+  },
+  {
+   "id": "what-went-wrong",
+   "fp": "1|The problem|What went wrong, and three principles|",
+   "s": 1,
+   "t": "The problem",
+   "h": "What went wrong, and three principles",
+   "q": ""
+  },
+  {
+   "id": "check-problem",
+   "fp": "1|Check · The problem|Why is LineBorderButton poor design?|Why is a subclass per component and border (LineBorderButton, EtchedBorderPanel, ...) a poor design? Give the reasons in a sentence or two. Choose the correct answer.",
+   "s": 1,
+   "t": "Check · The problem",
+   "h": "Why is LineBorderButton poor design?",
+   "q": "Why is a subclass per component and border (LineBorderButton, EtchedBorderPanel, ...) a poor design? Give the reasons in a sentence or two. Choose the correct answer."
+  },
+  {
+   "id": "class-diagram",
+   "fp": "2|Border as object|The new design: a border is an object|",
+   "s": 2,
+   "t": "Border as object",
+   "h": "The new design: a border is an object",
+   "q": ""
+  },
+  {
+   "id": "border-code",
+   "fp": "2|Border as object|The strategy: Border and LineBorder|",
+   "s": 2,
+   "t": "Border as object",
+   "h": "The strategy: Border and LineBorder",
+   "q": ""
+  },
+  {
+   "id": "context-code",
+   "fp": "2|Border as object|The context only delegates|",
+   "s": 2,
+   "t": "Border as object",
+   "h": "The context only delegates",
+   "q": ""
+  },
+  {
+   "id": "client-chooses",
+   "fp": "2|Border as object|The client chooses the border|",
+   "s": 2,
+   "t": "Border as object",
+   "h": "The client chooses the border",
+   "q": ""
+  },
+  {
+   "id": "calls-flow",
+   "fp": "2|Border as object|Watch the calls flow|",
+   "s": 2,
+   "t": "Border as object",
+   "h": "Watch the calls flow",
+   "q": ""
+  },
+  {
+   "id": "check-delegate",
+   "fp": "2|Check · The context|Complete paintBorder()|<pre class=\"code\">protected void paintBorder(Graphics g) {\n    if (border != null) {\n        ____\n    }\n}</pre>Write the line that fills the blank in JComponent. Choose the correct answer.",
+   "s": 2,
+   "t": "Check · The context",
+   "h": "Complete paintBorder()",
+   "q": "<pre class=\"code\">protected void paintBorder(Graphics g) {\n    if (border != null) {\n        ____\n    }\n}</pre>Write the line that fills the blank in JComponent. Choose the correct answer."
+  },
+  {
+   "id": "payoff",
+   "fp": "3|Adding a border|Payoff: one new class|",
+   "s": 3,
+   "t": "Adding a border",
+   "h": "Payoff: one new class",
+   "q": ""
+  },
+  {
+   "id": "before-after",
+   "fp": "3|Adding a border|Before vs after: who changes?|",
+   "s": 3,
+   "t": "Adding a border",
+   "h": "Before vs after: who changes?",
+   "q": ""
+  },
+  {
+   "id": "check-change",
+   "fp": "3|Check · Adding a border|Which classes changed?|Adding DashedBorder in the Strategy design required changing which existing classes?",
+   "s": 3,
+   "t": "Check · Adding a border",
+   "h": "Which classes changed?",
+   "q": "Adding DashedBorder in the Strategy design required changing which existing classes?"
+  },
+  {
+   "id": "intent",
+   "fp": "4|The pattern|The intent, word for word|",
+   "s": 4,
+   "t": "The pattern",
+   "h": "The intent, word for word",
+   "q": ""
+  },
+  {
+   "id": "check-intent",
+   "fp": "4|Check · Intent|Which pattern?|When a class has a method that can be invoked in several ways, we can use the following pattern:",
+   "s": 4,
+   "t": "Check · Intent",
+   "h": "Which pattern?",
+   "q": "When a class has a method that can be invoked in several ways, we can use the following pattern:"
+  },
+  {
+   "id": "structure",
+   "fp": "4|The pattern|Structure and roles|",
+   "s": 4,
+   "t": "The pattern",
+   "h": "Structure and roles",
+   "q": ""
+  },
+  {
+   "id": "applicability",
+   "fp": "4|The pattern|When to use it|",
+   "s": 4,
+   "t": "The pattern",
+   "h": "When to use it",
+   "q": ""
+  },
+  {
+   "id": "consequences",
+   "fp": "4|The pattern|Benefits and liabilities|",
+   "s": 4,
+   "t": "The pattern",
+   "h": "Benefits and liabilities",
+   "q": ""
+  },
+  {
+   "id": "check-liability",
+   "fp": "4|Check · Consequences|Which one is a liability?|Which of these is a <b>liability</b> of the Strategy pattern?",
+   "s": 4,
+   "t": "Check · Consequences",
+   "h": "Which one is a liability?",
+   "q": "Which of these is a <b>liability</b> of the Strategy pattern?"
+  },
+  {
+   "id": "jdk",
+   "fp": "4|The pattern|Strategy in the JDK|",
+   "s": 4,
+   "t": "The pattern",
+   "h": "Strategy in the JDK",
+   "q": ""
+  },
+  {
+   "id": "sample-code",
+   "fp": "4|The pattern|The GoF sample code|",
+   "s": 4,
+   "t": "The pattern",
+   "h": "The GoF sample code",
+   "q": ""
+  },
+  {
+   "id": "weapon-activity",
+   "fp": "5|Strategy in use|A game character chooses a weapon|",
+   "s": 5,
+   "t": "Strategy in use",
+   "h": "A game character chooses a weapon",
+   "q": ""
+  },
+  {
+   "id": "payment-exam",
+   "fp": "5|Strategy in use|Exam: the payment processor|",
+   "s": 5,
+   "t": "Strategy in use",
+   "h": "Exam: the payment processor",
+   "q": ""
+  },
+  {
+   "id": "with-others",
+   "fp": "5|Strategy in use|Strategy with other patterns|",
+   "s": 5,
+   "t": "Strategy in use",
+   "h": "Strategy with other patterns",
+   "q": ""
+  },
+  {
+   "id": "check-factory",
+   "fp": "5|Check · Strategy with Factory|How do they work together?|How do the Strategy and Factory patterns work together?",
+   "s": 5,
+   "t": "Check · Strategy with Factory",
+   "h": "How do they work together?",
+   "q": "How do the Strategy and Factory patterns work together?"
+  },
+  {
+   "id": "vs-state",
+   "fp": "6|State vs Strategy|Same diagram, different intent|",
+   "s": 6,
+   "t": "State vs Strategy",
+   "h": "Same diagram, different intent",
+   "q": ""
+  },
+  {
+   "id": "check-vs",
+   "fp": "6|Check · State or Strategy|Who picks the next one?|True or False: in the Strategy pattern, a ConcreteStrategy usually decides which strategy the context uses next.",
+   "s": 6,
+   "t": "Check · State or Strategy",
+   "h": "Who picks the next one?",
+   "q": "True or False: in the Strategy pattern, a ConcreteStrategy usually decides which strategy the context uses next."
+  },
+  {
+   "id": "story-recap",
+   "fp": "7|Review|Explain Strategy, then check the chain|",
+   "s": 7,
+   "t": "Review",
+   "h": "Explain Strategy, then check the chain",
+   "q": ""
+  },
+  {
+   "id": "summary",
+   "fp": "7|Review|Summary on one screen|",
+   "s": 7,
+   "t": "Review",
+   "h": "Summary on one screen",
+   "q": ""
+  },
+  {
+   "id": "check-mixed-a",
+   "fp": "7|Check · Mixed review|Which pattern fits the payment processor?|You are required to implement a payment processor: <code>OrderProcessor</code> with <code>processOrder(paymentType : String)</code> uses a <code>PaymentProcessor</code> with <code>processMadaPayment(...)</code> and <code>processVisaPayment(...)</code>. Which design pattern can you use to make your implementation more maintainable?",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "Which pattern fits the payment processor?",
+   "q": "You are required to implement a payment processor: <code>OrderProcessor</code> with <code>processOrder(paymentType : String)</code> uses a <code>PaymentProcessor</code> with <code>processMadaPayment(...)</code> and <code>processVisaPayment(...)</code>. Which design pattern can you use to make your implementation more maintainable?"
+  },
+  {
+   "id": "concept-index",
+   "fp": "7|Concept index|Jump to the slide that explains each idea|",
+   "s": 7,
+   "t": "Concept index",
+   "h": "Jump to the slide that explains each idea",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "7|Finish||",
+   "s": 7,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-14"
+  },
+  {
+   "id": "csharp",
+   "fp": "4|The pattern|The GoF sample code (C#)|",
+   "s": 4,
+   "t": "The pattern",
+   "h": "The GoF sample code (C#)",
+   "q": "",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-backref",
+   "fp": "6|Check · State or Strategy|A back reference?|True or false: [Strategy Pattern] The Concrete Strategy class should have a back reference to the context class.",
+   "s": 6,
+   "t": "Check · State or Strategy",
+   "h": "A back reference?",
+   "q": "True or false: [Strategy Pattern] The Concrete Strategy class should have a back reference to the context class.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-mixed-b",
+   "fp": "7|Check · Mixed review|One swapped word|Which statement about the border design is true?",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "One swapped word",
+   "q": "Which statement about the border design is true?",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-practice-1f",
+   "fp": "7|Check · Mixed review|True or false|[Strategy Pattern] The Strategy pattern replaces conditional statements that select an algorithm with composition.",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "True or false",
+   "q": "[Strategy Pattern] The Strategy pattern replaces conditional statements that select an algorithm with composition.",
+   "retired": "2026-12-15"
+  }
+ ]
+}

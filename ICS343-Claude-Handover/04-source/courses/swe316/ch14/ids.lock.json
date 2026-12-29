@@ -1,0 +1,391 @@
+{
+ "chapter": "ch14",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 316 · Chapter 14|Facade: one simple entry point to a complex subsystem|",
+   "s": 0,
+   "t": "SWE 316 · Chapter 14",
+   "h": "Facade: one simple entry point to a complex subsystem",
+   "q": ""
+  },
+  {
+   "id": "journey",
+   "fp": "0|The whole pattern as one story|One call in, many calls out|",
+   "s": 0,
+   "t": "The whole pattern as one story",
+   "h": "One call in, many calls out",
+   "q": ""
+  },
+  {
+   "id": "final-use",
+   "fp": "0|The whole pattern as one story|The final product, in use|",
+   "s": 0,
+   "t": "The whole pattern as one story",
+   "h": "The final product, in use",
+   "q": ""
+  },
+  {
+   "id": "problem",
+   "fp": "1|The problem|First attempt: the client does everything|",
+   "s": 1,
+   "t": "The problem",
+   "h": "First attempt: the client does everything",
+   "q": ""
+  },
+  {
+   "id": "change-request",
+   "fp": "1|The problem|A change request: new client, new hardware|",
+   "s": 1,
+   "t": "The problem",
+   "h": "A change request: new client, new hardware",
+   "q": ""
+  },
+  {
+   "id": "problem-figure",
+   "fp": "1|The problem|What went wrong: 10 dependencies for 2 clients|",
+   "s": 1,
+   "t": "The problem",
+   "h": "What went wrong: 10 dependencies for 2 clients",
+   "q": ""
+  },
+  {
+   "id": "facade-diagram",
+   "fp": "2|The redesign|One entry point: clients talk only to the facade|",
+   "s": 2,
+   "t": "The redesign",
+   "h": "One entry point: clients talk only to the facade",
+   "q": ""
+  },
+  {
+   "id": "facade-code",
+   "fp": "2|The redesign|The facade class|",
+   "s": 2,
+   "t": "The redesign",
+   "h": "The facade class",
+   "q": ""
+  },
+  {
+   "id": "client-simple",
+   "fp": "2|The redesign|The client is now simple|",
+   "s": 2,
+   "t": "The redesign",
+   "h": "The client is now simple",
+   "q": ""
+  },
+  {
+   "id": "payoff",
+   "fp": "2|The redesign|Payoff: replacing the amplifier|",
+   "s": 2,
+   "t": "The redesign",
+   "h": "Payoff: replacing the amplifier",
+   "q": ""
+  },
+  {
+   "id": "check-coupling",
+   "fp": "2|Check · Coupling|True or false|[Facade] The client becomes more dependent on subsystem classes.",
+   "s": 2,
+   "t": "Check · Coupling",
+   "h": "True or false",
+   "q": "[Facade] The client becomes more dependent on subsystem classes."
+  },
+  {
+   "id": "check-soundbar",
+   "fp": "2|Check · The redesign|Which classes change?|With the facade in place, the Amplifier is replaced by a SoundBar. Which classes change?",
+   "s": 2,
+   "t": "Check · The redesign",
+   "h": "Which classes change?",
+   "q": "With the facade in place, the Amplifier is replaced by a SoundBar. Which classes change?"
+  },
+  {
+   "id": "intent-roles",
+   "fp": "3|The pattern|The intent, word for word|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "The intent, word for word",
+   "q": ""
+  },
+  {
+   "id": "check-purpose",
+   "fp": "3|Check · Purpose|What is Facade for?|What is the main purpose of the Facade pattern?",
+   "s": 3,
+   "t": "Check · Purpose",
+   "h": "What is Facade for?",
+   "q": "What is the main purpose of the Facade pattern?"
+  },
+  {
+   "id": "applicability",
+   "fp": "3|The pattern|When to use a facade|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "When to use a facade",
+   "q": ""
+  },
+  {
+   "id": "class-diagram",
+   "fp": "3|The pattern|The structure|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "The structure",
+   "q": ""
+  },
+  {
+   "id": "participants",
+   "fp": "3|The pattern|Participants: who does what|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "Participants: who does what",
+   "q": ""
+  },
+  {
+   "id": "check-no-reference",
+   "fp": "3|Check · Participants|True or false|[Facade] Subsystem classes keep a reference to the facade so they can report back to it.",
+   "s": 3,
+   "t": "Check · Participants",
+   "h": "True or false",
+   "q": "[Facade] Subsystem classes keep a reference to the facade so they can report back to it."
+  },
+  {
+   "id": "collaborations",
+   "fp": "3|The pattern|Collaborations: one call in, several out|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "Collaborations: one call in, several out",
+   "q": ""
+  },
+  {
+   "id": "compiler",
+   "fp": "3|The pattern|You have already used a facade|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "You have already used a facade",
+   "q": ""
+  },
+  {
+   "id": "consequences",
+   "fp": "3|The pattern|Consequences: benefits and liabilities|",
+   "s": 3,
+   "t": "The pattern",
+   "h": "Consequences: benefits and liabilities",
+   "q": ""
+  },
+  {
+   "id": "hide-subsystem",
+   "fp": "4|Design choices|Should clients still reach the subsystem?|",
+   "s": 4,
+   "t": "Design choices",
+   "h": "Should clients still reach the subsystem?",
+   "q": ""
+  },
+  {
+   "id": "check-filters",
+   "fp": "4|Check · Applicability|Which pattern helps reuse?|Assume you have implemented a new system using pipe and filter architecture, where each filter is comprised of multiple classes. You realize that you might be needing some of the filters in a different system. Which design pattern would you use to help you reuse it?",
+   "s": 4,
+   "t": "Check · Applicability",
+   "h": "Which pattern helps reuse?",
+   "q": "Assume you have implemented a new system using pipe and filter architecture, where each filter is comprised of multiple classes. You realize that you might be needing some of the filters in a different system. Which design pattern would you use to help you reuse it?"
+  },
+  {
+   "id": "compare",
+   "fp": "5|Related patterns|Facade vs Adapter vs Command|",
+   "s": 5,
+   "t": "Related patterns",
+   "h": "Facade vs Adapter vs Command",
+   "q": ""
+  },
+  {
+   "id": "check-facade-adapter",
+   "fp": "5|Check · Related patterns|Facade or Adapter?|A class wraps ten legacy classes and offers two methods so new code can use them easily. Which pattern is it?",
+   "s": 5,
+   "t": "Check · Related patterns",
+   "h": "Facade or Adapter?",
+   "q": "A class wraps ten legacy classes and offers two methods so new code can use them easily. Which pattern is it?"
+  },
+  {
+   "id": "least-knowledge",
+   "fp": "6|Least Knowledge|The principle: talk only to your immediate friends|",
+   "s": 6,
+   "t": "Least Knowledge",
+   "h": "The principle: talk only to your immediate friends",
+   "q": ""
+  },
+  {
+   "id": "friends",
+   "fp": "6|Least Knowledge|Pick a call: friend or stranger?|",
+   "s": 6,
+   "t": "Least Knowledge",
+   "h": "Pick a call: friend or stranger?",
+   "q": ""
+  },
+  {
+   "id": "weather-violation",
+   "fp": "6|Least Knowledge|Breaking the principle: how many classes?|",
+   "s": 6,
+   "t": "Least Knowledge",
+   "h": "Breaking the principle: how many classes?",
+   "q": ""
+  },
+  {
+   "id": "violation",
+   "fp": "6|Least Knowledge|Draw it: the CarApp detailed class diagram|",
+   "s": 6,
+   "t": "Least Knowledge",
+   "h": "Draw it: the CarApp detailed class diagram",
+   "q": ""
+  },
+  {
+   "id": "fix",
+   "fp": "6|Least Knowledge|The fix: car.readFuelLevel()|",
+   "s": 6,
+   "t": "Least Knowledge",
+   "h": "The fix: car.readFuelLevel()",
+   "q": ""
+  },
+  {
+   "id": "check-demeter",
+   "fp": "6|Check · Law of Demeter|Which call breaks the principle?|Which call inside <code>CarApp</code> violates the Principle of Least Knowledge?",
+   "s": 6,
+   "t": "Check · Law of Demeter",
+   "h": "Which call breaks the principle?",
+   "q": "Which call inside <code>CarApp</code> violates the Principle of Least Knowledge?"
+  },
+  {
+   "id": "weather-station",
+   "fp": "6|Least Knowledge|Draw it again: the weather station|",
+   "s": 6,
+   "t": "Least Knowledge",
+   "h": "Draw it again: the weather station",
+   "q": ""
+  },
+  {
+   "id": "few-classes",
+   "fp": "6|Least Knowledge|Depend on as few classes as possible|",
+   "s": 6,
+   "t": "Least Knowledge",
+   "h": "Depend on as few classes as possible",
+   "q": ""
+  },
+  {
+   "id": "trade-off",
+   "fp": "6|Least Knowledge|The trade-off: more wrapper methods|",
+   "s": 6,
+   "t": "Least Knowledge",
+   "h": "The trade-off: more wrapper methods",
+   "q": ""
+  },
+  {
+   "id": "check-benefit",
+   "fp": "6|Check · Least Knowledge|The key benefit|What is a key benefit of adhering to the Principle of Least Knowledge in software design?",
+   "s": 6,
+   "t": "Check · Least Knowledge",
+   "h": "The key benefit",
+   "q": "What is a key benefit of adhering to the Principle of Least Knowledge in software design?"
+  },
+  {
+   "id": "check-shopapp",
+   "fp": "7|Check · Mixed review|Which principle does ShopApp break?|<pre class=\"code\">public class ShopApp {\n    public static void main(String[] args) {\n        Inventory inventory = new Inventory();\n        Payment payment = new Payment();\n        Shipping shipping = new Shipping();\n        inventory.reserve(\"Laptop\");\n        payment.charge(\"4111-1111\", 3500);\n        shipping.schedule(\"Laptop\", \"Dhahran\");\n    }\n}</pre>This client violates the following principle:",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "Which principle does ShopApp break?",
+   "q": "<pre class=\"code\">public class ShopApp {\n    public static void main(String[] args) {\n        Inventory inventory = new Inventory();\n        Payment payment = new Payment();\n        Shipping shipping = new Shipping();\n        inventory.reserve(\"Laptop\");\n        payment.charge(\"4111-1111\", 3500);\n        shipping.schedule(\"Laptop\", \"Dhahran\");\n    }\n}</pre>This client violates the following principle:"
+  },
+  {
+   "id": "story-recap",
+   "fp": "7|Recap|Explain Facade in your own words|",
+   "s": 7,
+   "t": "Recap",
+   "h": "Explain Facade in your own words",
+   "q": ""
+  },
+  {
+   "id": "summary",
+   "fp": "7|Summary|Chapter 14 on one page|",
+   "s": 7,
+   "t": "Summary",
+   "h": "Chapter 14 on one page",
+   "q": ""
+  },
+  {
+   "id": "concept-index",
+   "fp": "7|Concept index|Jump to the slide that explains each idea|",
+   "s": 7,
+   "t": "Concept index",
+   "h": "Jump to the slide that explains each idea",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "7|Finish||",
+   "s": 7,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-14"
+  },
+  {
+   "id": "check-cohesion",
+   "fp": "3|Check · Purpose|True or false|The purpose of the facade pattern is to increase cohesion of a certain package or sub-system.",
+   "s": 3,
+   "t": "Check · Purpose",
+   "h": "True or false",
+   "q": "The purpose of the facade pattern is to increase cohesion of a certain package or sub-system.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-hides",
+   "fp": "3|Check · Consequences|True or false|[Facade Pattern] A facade prevents clients from accessing the subsystem classes directly, even when they need to.",
+   "s": 3,
+   "t": "Check · Consequences",
+   "h": "True or false",
+   "q": "[Facade Pattern] A facade prevents clients from accessing the subsystem classes directly, even when they need to.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-convert",
+   "fp": "5|Check · Related patterns|True or false|[Facade Pattern] The Facade pattern converts the interface of one class into another interface that the client expects.",
+   "s": 5,
+   "t": "Check · Related patterns",
+   "h": "True or false",
+   "q": "[Facade Pattern] The Facade pattern converts the interface of one class into another interface that the client expects.",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-fc4b",
+   "fp": "6|Check · Law of Demeter|When may A call B?|If A and B are two classes, the Law of Demeter states that A can invoke methods of B if:",
+   "s": 6,
+   "t": "Check · Law of Demeter",
+   "h": "When may A call B?",
+   "q": "If A and B are two classes, the Law of Demeter states that A can invoke methods of B if:",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-getplayer",
+   "fp": "6|Check · Least Knowledge|One dot too many?|Does <code>car.getEngine().start()</code> break the Principle of Least Knowledge?",
+   "s": 6,
+   "t": "Check · Least Knowledge",
+   "h": "One dot too many?",
+   "q": "Does <code>car.getEngine().start()</code> break the Principle of Least Knowledge?",
+   "retired": "2026-12-15"
+  },
+  {
+   "id": "check-pf2c",
+   "fp": "7|Check · Mixed review|Which pattern supports Least Knowledge?|Which pattern best supports the Principle of Least Knowledge by giving clients one simplified interface to a subsystem?",
+   "s": 7,
+   "t": "Check · Mixed review",
+   "h": "Which pattern supports Least Knowledge?",
+   "q": "Which pattern best supports the Principle of Least Knowledge by giving clients one simplified interface to a subsystem?",
+   "retired": "2026-12-15"
+  }
+ ]
+}

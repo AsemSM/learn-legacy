@@ -1,0 +1,93 @@
+{
+ "module": "5",
+ "checks": [
+  {
+   "id": "m5-c6",
+   "topic": "Check · reservation and polling",
+   "q": "Five stations use reservation. The reservation frame, written under the labels 5 4 3 2 1 like the textbook figure, is 0 0 1 1 0. Which stations send data in this interval?",
+   "options": [
+    "Stations 2 and 3",
+    "Stations 3 and 4",
+    "Stations 1, 4 and 5",
+    "All five, since every station owns a minislot"
+   ]
+  },
+  {
+   "id": "m5-c7",
+   "topic": "Check · polling",
+   "q": "In a polling system, the primary has a frame to deliver to secondary B. What does the primary send first?",
+   "options": [
+    "A Poll frame to B",
+    "A SEL frame, then it waits for B's ACK",
+    "The Data frame, then it waits for B's ACK",
+    "Nothing, it waits for B to send a NAK"
+   ]
+  },
+  {
+   "id": "m5-c12",
+   "topic": "Check · which family",
+   "q": "Which of these is a random-access protocol?",
+   "options": [
+    "CSMA/CD",
+    "Polling",
+    "TDMA",
+    "Token passing"
+   ]
+  },
+  {
+   "id": "m5-c17",
+   "topic": "Check · FDMA and TDMA",
+   "q": "Four stations share a channel with TDMA. In one frame, station 3 has nothing to send. What happens to slot 3?",
+   "options": [
+    "It goes out empty: the slot belongs to station 3",
+    "Station 4 moves into it so no time is wasted",
+    "The other stations compete for it with CSMA",
+    "The frame shrinks to three slots"
+   ]
+  },
+  {
+   "id": "m5-c25",
+   "topic": "Check · CDMA decoding",
+   "q": "A receiver computes channel · c<sub>3</sub> and gets 0. What did station 3 send?",
+   "options": [
+    "Bit 0",
+    "Bit 1",
+    "Nothing: station 3 was silent",
+    "A collision happened, so the bit is lost"
+   ]
+  },
+  {
+   "id": "m5-c26",
+   "topic": "Check · Walsh table size",
+   "q": "You need CDMA codes for 5 stations from a Walsh table. What is the smallest table you can use?",
+   "options": [
+    "W<sub>4</sub>",
+    "W<sub>5</sub>",
+    "W<sub>8</sub>",
+    "W<sub>10</sub>"
+   ]
+  },
+  {
+   "id": "m5-c30",
+   "topic": "Check · simultaneous senders",
+   "q": "In CDMA, all four stations transmit at the same time in the same band, and their signals add up on the channel. Why is that not a collision?",
+   "options": [
+    "Because each signal is spread with an orthogonal code, so the receiver can separate them with an inner product",
+    "Because CDMA stations take turns very quickly, so they never really overlap",
+    "Because a primary station polls them in order",
+    "Because each station uses a slightly different frequency band"
+   ]
+  }
+ ],
+ "book": [
+  {
+   "id": "Q3-25",
+   "sec": 5,
+   "imp": 1,
+   "kind": "written",
+   "form": "Original: written",
+   "src": "ours",
+   "prompt": "<p>Explain why collision is an issue in random-access protocols but not in controlled-access or channelization protocols.</p>"
+  }
+ ]
+}

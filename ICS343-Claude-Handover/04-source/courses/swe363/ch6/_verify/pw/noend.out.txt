@@ -1,0 +1,3 @@
+fetch headers arrived: 200 text/html
+body never finished: AbortError
+Chromium body after 2.5 s: "Hello, Node.js!" readyState: loading

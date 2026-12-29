@@ -1,0 +1,115 @@
+{
+ "module": "3",
+ "checks": [
+  {
+   "id": "m3-c4",
+   "topic": "Check · HDLC frame types",
+   "q": "Which HDLC frame type is used only for flow and error control and carries no user data?",
+   "options": [
+    "I-frame",
+    "S-frame",
+    "U-frame",
+    "Any frame whose control field starts with 0"
+   ]
+  },
+  {
+   "id": "m3-c8",
+   "topic": "Check · N(R) in an RR",
+   "q": "B sends an S-frame RR with N(R) = 5. What does it tell A?",
+   "options": [
+    "Frame 5 arrived correctly",
+    "Frames up to 4 arrived, and B expects frame 5 next",
+    "Frame 5 was damaged, resend from 5",
+    "Only frame 5 must be sent again"
+   ]
+  },
+  {
+   "id": "m3-c15",
+   "topic": "Check · REJ",
+   "q": "A sends I-frames with N(S) = 3, 4, 5, 6. Frame 4 fails B's CRC check, and B uses REJ. What does B send, and what does A do?",
+   "options": [
+    "REJ, N(R) = 5. A resends 5 and 6",
+    "REJ, N(R) = 4. A resends 4, 5 and 6",
+    "REJ, N(R) = 4. A resends only frame 4",
+    "RR, N(R) = 4. A resends 4, 5 and 6"
+   ]
+  },
+  {
+   "id": "m3-c16",
+   "topic": "Check · numbering wraps",
+   "q": "A sends I-frames with N(S) = 6, 7, 0 and all three arrive correctly. B answers with RR. What is N(R)?",
+   "options": [
+    "0",
+    "1",
+    "8",
+    "3"
+   ]
+  },
+  {
+   "id": "m3-c18",
+   "topic": "Check · PPP services",
+   "q": "Which of these is NOT a service PPP provides?",
+   "options": [
+    "Optional authentication",
+    "Network-address configuration",
+    "Flow control",
+    "Carrying payloads from several network-layer protocols"
+   ]
+  },
+  {
+   "id": "m3-c23",
+   "topic": "Check · no authentication",
+   "q": "A PPP link is set up with no authentication. Right after the options are agreed in the Establish phase, which phase comes next?",
+   "options": [
+    "Authenticate",
+    "Network",
+    "Open",
+    "Terminate"
+   ]
+  },
+  {
+   "id": "m3-c25",
+   "topic": "Check · CHAP",
+   "q": "Which statement about CHAP is TRUE?",
+   "options": [
+    "The user sends its ID and password, and the system accepts or denies",
+    "The system sends a challenge, and the user returns a value computed from the challenge and the password",
+    "CHAP frames use protocol field 0xC023",
+    "CHAP runs in the Network phase, after IPCP"
+   ]
+  },
+  {
+   "id": "m3-c30",
+   "topic": "Check · protocol field",
+   "q": "A PPP frame arrives with protocol field 0x8021. What is in its payload?",
+   "options": [
+    "An IP packet with user data",
+    "An IPCP message configuring the link for IP",
+    "An LCP message negotiating the link",
+    "A CHAP challenge or response"
+   ]
+  },
+  {
+   "id": "m3-c33",
+   "topic": "Check · multilink",
+   "q": "Why does multilink PPP need a sequence number, when ordinary PPP has none?",
+   "options": [
+    "To acknowledge fragments, like HDLC's N(R)",
+    "Fragments travel on different channels and can arrive out of order, so the receiver needs each one's position",
+    "To tell the receiver which protocol the payload carries",
+    "Because the FCS is only computed over the sequence number"
+   ]
+  }
+ ],
+ "book": [
+  {
+   "id": "Q3-18",
+   "sec": 3,
+   "imp": 1,
+   "kind": "written",
+   "form": "Original: written",
+   "src": "ours",
+   "prompt": "<p>Explain why there is only one address field (instead of two) in an HDLC frame.</p>"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "id": "ch4:Q4-1",
+ "num": "Q4-1",
+ "section": "s1",
+ "key": false,
+ "keyNote": "",
+ "book": "Compare the data rates for Standard Ethernet, Fast Ethernet, Gigabit Ethernet, and 10 Gigabit Ethernet.",
+ "explanation": "Each generation is **ten times** the one before it: 10 Mbps, 100 Mbps, 1 Gbps, 10 Gbps. The 48-bit address, the frame format, and the 64-byte minimum and 1518-byte maximum frame length stay the same across all of them.",
+ "note": "",
+ "src": "Book (Forouzan 6e), Ch. 4, Q4-1",
+ "prompt": "Match each Ethernet generation to its data rate.",
+ "kind": "match",
+ "parts": [
+  {
+   "label": "Standard Ethernet",
+   "answer": "10 Mbps"
+  },
+  {
+   "label": "Fast Ethernet",
+   "answer": "100 Mbps"
+  },
+  {
+   "label": "Gigabit Ethernet",
+   "answer": "1 Gbps"
+  },
+  {
+   "label": "10 Gigabit Ethernet",
+   "answer": "10 Gbps"
+  }
+ ],
+ "choices": [
+  "10 Mbps",
+  "100 Mbps",
+  "1 Gbps",
+  "10 Gbps"
+ ]
+}

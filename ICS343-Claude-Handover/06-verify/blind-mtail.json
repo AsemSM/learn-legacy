@@ -1,0 +1,72 @@
+{
+ "module": "tail",
+ "checks": [
+  {
+   "id": "mtail-c1",
+   "topic": "Review · framing",
+   "q": "A bit-oriented frame's payload happens to contain 01111110, the same pattern as the flag. What stops the receiver from ending the frame there?",
+   "options": [
+    "The sender stuffs a 0 after every five 1s in a row, so the pattern can't appear inside the data",
+    "The CRC at the end tells the receiver to ignore it",
+    "CSMA/CD detects it as a collision and resends the frame",
+    "The receiver counts bytes using the length in the header"
+   ]
+  },
+  {
+   "id": "mtail-c2",
+   "topic": "Review · Hamming distance",
+   "q": "A code has d<sub>min</sub> = 3. What can it guarantee?",
+   "options": [
+    "Detect up to 2 errors, or correct up to 1",
+    "Detect up to 3 errors, or correct up to 2",
+    "Detect up to 1 error only",
+    "Correct up to 3 errors"
+   ]
+  },
+  {
+   "id": "mtail-c3",
+   "topic": "Review · CRC",
+   "q": "A receiver divides a received codeword by the generator and gets a non-zero remainder (syndrome). What does it know?",
+   "options": [
+    "The codeword was corrupted, but not which bits changed",
+    "Exactly which bit flipped, so it can fix it",
+    "Nothing, because only a zero syndrome means anything",
+    "That the sender used the wrong generator"
+   ]
+  },
+  {
+   "id": "mtail-c4",
+   "topic": "Review · CSMA/CD and Chapter 4",
+   "q": "Why must a CSMA/CD frame take at least 2 × T<sub>p</sub> to send?",
+   "options": [
+    "So the sender is still transmitting when news of a collision gets back to it",
+    "So the CRC has enough bits to work with",
+    "So the receiver has time to send an ACK",
+    "So stuffing can never make the frame too long"
+   ]
+  },
+  {
+   "id": "mtail-c5",
+   "topic": "Review · access methods",
+   "q": "Which of these access methods can have collisions?",
+   "options": [
+    "Pure ALOHA",
+    "Polling",
+    "Token passing",
+    "CDMA"
+   ]
+  },
+  {
+   "id": "mtail-c6",
+   "topic": "Review · CDMA",
+   "q": "In CDMA, how does a receiver recover station 2's bit from the channel signal?",
+   "options": [
+    "Inner product of the channel signal with station 2's chip code, divided by the number of chips",
+    "By listening only during station 2's time slot",
+    "By filtering out every frequency except station 2's band",
+    "By subtracting the other stations' codes one at a time until only station 2 is left"
+   ]
+  }
+ ],
+ "book": []
+}

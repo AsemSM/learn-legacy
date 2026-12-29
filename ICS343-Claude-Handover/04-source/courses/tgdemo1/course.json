@@ -1,0 +1,12 @@
+{
+ "id": "tgdemo1",
+ "code": "TGDEMO 1",
+ "title": "graph lab demo",
+ "school": "KFUPM",
+ "chapters": ["lab"],
+ "dirs": {"lab": "lab"},
+ "tutor": "tutor.md",
+ "synonyms": "synonyms.json",
+ "systems": ["test-graph"],
+ "search": "An interactive course on graph lab demo (TGDEMO 1): <one paragraph listing the topics of every chapter, for search and the artifact>."
+}

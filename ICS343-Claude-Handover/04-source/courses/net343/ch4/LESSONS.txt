@@ -1,0 +1,4 @@
+The public build empties every src:'...' string, also in widget code: name a frame's sender 'from'.
+Draw figures at the real host width (systems/net-switch stage()): positions stretch, text and devices keep their size, so labels stay 14 to 15 px on a phone.
+A row of state buttons needs class 'sm' on its container, or test_figures counts every button as its own control.
+A limit that comes from a race (the 64 bytes) needs the race: one cable, two frame sizes, the same moment in both. The same painter then shows why 100 Mbps needs a shorter cable.

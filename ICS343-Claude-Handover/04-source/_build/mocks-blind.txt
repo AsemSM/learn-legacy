@@ -1,0 +1,713 @@
+
+##### mock-final-1
+
+B-mock-final-1-1. A packet reaches a router inside a virtual-circuit network. What does the router use to choose the output port? |
+   0) The load on each output port at that moment
+   1) The label in the packet and its input port
+   2) The full destination address in the packet
+   3) The source address and the packet’s number
+
+B-mock-final-1-2. A 2,500-byte packet crosses one link of 600 km at 5 Mbps. Signals travel at 2 × 10^8 m/s. How long until the whole packet has arrived? |
+   0) 7 ms
+   1) 4 ms
+   2) 10 ms
+   3) 3.5 ms
+
+B-mock-final-1-3. A host has the address 185.44.93.200/21. What is the first address of its block? |
+   0) 185.44.93.0
+   1) 185.44.88.0
+   2) 185.44.92.0
+   3) 185.44.95.255
+
+B-mock-final-1-4. How many addresses does a block with the mask 255.255.252.0 hold? |
+   0) 1,024
+   1) 512
+   2) 2,048
+   3) 1,022
+
+B-mock-final-1-5. A department needs 130 addresses. Which is the smallest block that is big enough? |
+   0) /25
+   1) /24
+   2) /23
+   3) /26
+
+B-mock-final-1-6. Which address can be the first address of a /26 block? |
+   0) 10.1.2.32
+   1) 10.1.2.192
+   2) 10.1.2.96
+   3) 10.1.2.208
+
+B-mock-final-1-7. A router has four routes to the same neighbor: 200.8.36.0/24, 200.8.37.0/24, 200.8.38.0/24 and 200.8.39.0/24. Which single route replaces them? |
+   0) 200.8.36.0/26
+   1) 200.8.32.0/21
+   2) 200.8.36.0/22
+   3) 200.8.32.0/22
+
+B-mock-final-1-8. A path has four links: 45, 12, 30 and 20 Mbps. The 12 Mbps link is replaced by one of 50 Mbps. What is the throughput of the path now? |
+   0) 50 Mbps
+   1) 30 Mbps
+   2) 20 Mbps
+   3) 12 Mbps
+
+B-mock-final-1-9. Traffic toward a router slowly rises until it nears the rate of the output link. Which delay grows most? |
+   0) Queuing delay
+   1) Processing delay
+   2) Transmission delay
+   3) Propagation delay
+
+B-mock-final-1-10. Under the old classes, how many addresses are in the network of the host 151.20.7.9? |
+   0) 1,048,576
+   1) 256
+   2) 16,777,216
+   3) 65,536
+
+B-mock-final-1-11. In link-state routing, what does a router send, and to whom? |
+   0) Its own links, to every router in the area
+   1) Its whole table, to every router in the area
+   2) Its whole table, to its direct neighbors only
+   3) Its own links, to its direct neighbors only
+
+B-mock-final-1-12. Neighbor of X | Link cost | Its cost to Y | | A | 3 | 9 | | B | 6 | 5 | | C | 2 | 11 | | Router X has these three neighbors. What does X write for Y? |
+   0) Cost 13, next router C
+   1) Cost 11, next router B
+   2) Cost 5, next router B
+   3) Cost 12, next router A
+
+B-mock-final-1-13 [figure: {"sys":"net-route","G":{"edges":"A-B 4, A-C 1, B-C 2, B-D 5, C-E 10, D-E 2, D-F 6, E-F 2","pos":{"A":[0,60],"B":[90,0],"C":[90,120],"D":[190,0],"E":[190,120],"F":[280,60]}},"max":420}]. Look at the network. What is the least cost from A to F, and to which neighbor does A send the packet? |
+   0) Cost 13, to C
+   1) Cost 12, to B
+   2) Cost 13, to B
+   3) Cost 12, to C
+
+B-mock-final-1-14. Router B reaches network X through router C. The routers use split horizon with poisoned reverse. What does B tell C about X? |
+   0) Its real cost to network X
+   1) Nothing at all about network X
+   2) That its cost to X is infinity
+   3) The cost that C last sent it
+
+B-mock-final-1-15. R1’s table says: Net 7, cost 4, next router R2. A RIP message from R2 says: Net 7, cost 6. What does R1 write? |
+   0) Cost 16, next router R2
+   1) Cost 6, next router R2
+   2) Cost 4, next router R2
+   3) Cost 7, next router R2
+
+B-mock-final-1-16. R1 has heard nothing about its route to Net 4 for 180 seconds. What does RIP do? |
+   0) It asks the next router for a new copy of the map
+   1) It sets the cost to 16 and goes on advertising it
+   2) It keeps the route until a better one arrives
+   3) It deletes the route from the table at once
+
+B-mock-final-1-17. What does an OSPF area border router send into the other areas? |
+   0) Summaries of the networks in its area
+   1) Every link-state packet of its area
+   2) The shortest-path trees of its area
+   3) A distance vector to its neighbors only
+
+B-mock-final-1-18. Announced by | LOCAL-PREF | AS path | | AS2 | 200 | AS2, AS9 | | AS3 | 300 | AS3, AS5, AS9 | | AS4 | 400 | AS4, AS7, AS9 | | AS7 hears three routes to the same network. Which one does its router choose? |
+   0) The route through AS4
+   1) The route through AS3
+   2) The route through AS2
+   3) None, because the paths differ
+
+B-mock-final-1-19. Which protocol’s messages travel inside TCP segments? |
+   0) ARP
+   1) RIP
+   2) BGP
+   3) OSPF
+
+B-mock-final-1-20. An AS has 7 routers, and all of them run iBGP. How many iBGP sessions are needed? |
+   0) 6
+   1) 42
+   2) 21
+   3) 7
+
+B-mock-final-1-21. E is the escape byte, F is the flag byte and D is any other byte. The payload is D E F D E E F. How many bytes does it have after byte stuffing? |
+   0) 10
+   1) 9
+   2) 14
+   3) 12
+
+B-mock-final-1-22. The payload is 0111111011111010. What does the sender put between the flags after bit stuffing? |
+   0) 011111010111110010
+   1) 01111101011111010
+   2) 011110110111101010
+   3) 01111110011111010
+
+B-mock-final-1-23. Which of these links needs a media access control (MAC) sublayer? |
+   0) Two switches joined by one fiber pair
+   1) A home router joined to its provider
+   2) Two routers joined by a leased line
+   3) Six PCs joined by one Ethernet hub
+
+B-mock-final-1-24. The data is 110011 and the CRC divisor is 1101. Which check bits does the sender append? |
+   0) 110
+   1) 001
+   2) 111
+   3) 101
+
+B-mock-final-1-25. A code has a minimum Hamming distance of 5. How many errors can it always detect, and how many can it always correct? |
+   0) Detect 5, correct 2
+   1) Detect 4, correct 4
+   2) Detect 2, correct 1
+   3) Detect 4, correct 2
+
+B-mock-final-1-26. Three 16-bit words are sent: A3F2, 7C19 and F0A5 in hexadecimal. What is the checksum? |
+   0) 10B2
+   1) EF4D
+   2) 10B0
+   3) EF4F
+
+B-mock-final-1-27. Which error does two-dimensional parity fail to notice? |
+   0) Two wrong bits in the same row
+   1) Four wrong bits at the corners of a rectangle
+   2) Two wrong bits in different rows and columns
+   3) Three wrong bits next to each other in one row
+
+B-mock-final-1-28. A CRC uses a good divisor of degree 8. A burst of length 12 hits the frame. What part of such bursts is missed? |
+   0) 1 in 128
+   1) 1 in 4,096
+   2) None of them
+   3) 1 in 256
+
+B-mock-final-1-29. Stations use pure ALOHA with frames of 1,500 bits at 500 kbps. How long is the vulnerable time? |
+   0) 1.5 ms
+   1) 12 ms
+   2) 3 ms
+   3) 6 ms
+
+B-mock-final-1-30. A CSMA/CD network runs at 20 Mbps over 1,500 m. Signals travel at 2 × 10^8 m/s. What is the smallest frame that lets every sender notice a collision? |
+   0) 600 bits
+   1) 75 bits
+   2) 300 bits
+   3) 150 bits
+
+B-mock-final-1-31. Four stations share a channel with CDMA. Station 3 has the code [+1 +1 −1 −1]. The channel carries [+1 −1 +3 +1]. What did station 3 send? |
+   0) Nothing, it was silent
+   1) It cannot be read
+   2) A 0 bit
+   3) A 1 bit
+
+B-mock-final-1-32. In which method does one broken station stop the whole network, because only it may give permission to send? |
+   0) Reservation
+   1) CSMA/CD
+   2) TDMA
+   3) Polling
+
+B-mock-final-1-33. A sine wave completes 5 cycles in 2 ms. What is its frequency? |
+   0) 400 Hz
+   1) 10 kHz
+   2) 2.5 kHz
+   3) 5 kHz
+
+B-mock-final-1-34. A signal is the sum of sine waves at 200, 500, 900 and 1,400 Hz. What is its bandwidth? |
+   0) 3,000 Hz
+   1) 1,200 Hz
+   2) 1,400 Hz
+   3) 750 Hz
+
+B-mock-final-1-35. A channel has a bandwidth of 4 MHz and a signal-to-noise ratio of 63. What is the highest bit rate in theory? |
+   0) 12 Mbps
+   1) 48 Mbps
+   2) 24 Mbps
+   3) 252 Mbps
+
+B-mock-final-1-36 [figure: {"sys":"net-line","kind":"waves","bits":"10110010","traces":[{"levels":[0,1,0,0,-1,1,0,-1],"perBit":true,"name":""}],"title":"A signal with three levels","max":520}]. The signal below carries the bits 1 0 1 1 0 0 1 0. Which line code is it? |
+   0) Differential Manchester
+   1) AMI
+   2) NRZ-I
+   3) Pseudoternary
+
+B-mock-final-1-37. Synchronous TDM joins 5 inputs of 200 kbps each. A frame takes one byte from each input. How long does a frame last? |
+   0) 200 μs
+   1) 5 μs
+   2) 40 μs
+   3) 8 μs
+
+B-mock-final-1-38. FDM puts six channels of 8 kHz on one link, with a guard band of 500 Hz between neighbors. How much bandwidth does the link need? |
+   0) 50.5 kHz
+   1) 51 kHz
+   2) 54 kHz
+   3) 48 kHz
+
+B-mock-final-1-39. Why must a slot in statistical TDM carry an address, when a slot in synchronous TDM does not? |
+   0) The inputs run at different bit rates
+   1) The link has no framing bits to sync on
+   2) A slot no longer belongs to a fixed input
+   3) The frames have no fixed length in bits
+
+B-mock-final-1-40. A signal loses 4 dB on a cable, and an amplifier then adds 7 dB. How does its power at the end compare with the start? |
+   0) About twice as strong
+   1) About 3 times as strong
+   2) About half as strong
+   3) About 11 times as strong
+
+B-mock-final-1-41. An IP packet of 30 bytes is sent in an Ethernet frame. How long is the frame, from the destination address to the CRC? |
+   0) 64 bytes
+   1) 48 bytes
+   2) 72 bytes
+   3) 46 bytes
+
+B-mock-final-1-42. Which of these is a multicast address, for a group of stations but not for all? |
+   0) FF:FF:FF:FF:FF:FF
+   1) 0E:11:13:57:9B:DF
+   2) 4A:30:10:21:10:1A
+   3) A3:10:5C:0E:22:91
+
+B-mock-final-1-43. Host 10.4.1.9/24 sends a packet to 10.4.3.20. Its default router is 10.4.1.1. For which IP address does the host send an ARP request? |
+   0) 10.4.1.255
+   1) 10.4.3.1
+   2) 10.4.3.20
+   3) 10.4.1.1
+
+B-mock-final-1-44. Why does full-duplex switched Ethernet need no CSMA/CD? |
+   0) Each direction has its own link, so no two frames meet
+   1) Its frames are too short to collide before they arrive
+   2) The switch detects collisions and repeats the lost frames
+   3) The stations take turns, and the switch names the sender
+
+B-mock-final-1-45 [figure: {"sys":"net-switch","fig":"lan","hosts":["A","B","C","D"],"quiet":true}]. The switch has an empty table. Three frames arrive in this order: A to C, then C to A, then D to A. Where does the third frame leave? |
+   0) Ports 1 and 3 only
+   1) Port 1 only
+   2) Ports 1, 2 and 3
+   3) Port 4 only
+
+B-mock-final-1-46 [figure: {"sys":"net-switch","fig":"topo","w":520,"h":230,"nodes":[{"id":"R","t":"router","x":260,"y":40,"label":"R"},{"id":"Switch","t":"switch","x":130,"y":110,"label":"Switch"},{"id":"Hub","t":"hub","x":390,"y":110,"label":"Hub"},{"id":"A","t":"host","x":50,"y":190,"label":"A"},{"id":"B","t":"host","x":130,"y":190,"label":"B"},{"id":"C","t":"host","x":210,"y":190,"label":"C"},{"id":"D","t":"host","x":310,"y":190,"label":"D"},{"id":"E","t":"host","x":390,"y":190,"label":"E"},{"id":"F","t":"host","x":470,"y":190,"label":"F"}],"links":[{"a":"R","b":"Switch"},{"a":"R","b":"Hub"},{"a":"A","b":"Switch"},{]. R is a router. How many collision domains and how many broadcast domains does this network have? |
+   0) 5 collision, 2 broadcast
+   1) 2 collision, 2 broadcast
+   2) 8 collision, 2 broadcast
+   3) 5 collision, 1 broadcast
+
+B-mock-final-1-47. Two switches are joined by a trunk, and both have ports in VLAN 10 and in VLAN 20. A host in VLAN 10 sends a broadcast. Who receives it? |
+   0) VLAN 10 hosts on its own switch
+   1) VLAN 10 hosts on both switches
+   2) All hosts on both switches
+   3) All hosts on its own switch
+
+B-mock-final-1-48. Alice sends her bank the message “pay Omar 100”. Eve copies it and sends the same copy again the next day. What is this attack called? |
+   0) Replaying
+   1) Modification
+   2) Masquerading
+   3) Snooping
+
+B-mock-final-1-49. Twelve people want to talk in private, every pair with its own secret key. How many symmetric keys are needed? |
+   0) 132
+   1) 144
+   2) 12
+   3) 66
+
+B-mock-final-1-50. RSA uses p = 5, q = 11 and e = 3. What is the private exponent d? |
+   0) 37
+   1) 13
+   2) 27
+   3) 17
+
+B-mock-final-1-51. Bob must be able to prove to a judge that Alice, and not he himself, wrote a message. What should come with it? |
+   0) A signature made with Alice’s private key
+   1) A MAC made with the key they both share
+   2) A copy encrypted with Bob’s own public key
+   3) A digest of the message made by a hash function
+
+B-mock-final-1-52. Two offices use IPSec. They need the packets checked for changes and for their source, and also hidden. Which choice fits? |
+   0) AH, because it also encrypts
+   1) Neither, IPSec never hides data
+   2) ESP, because it also encrypts
+   3) AH, because ESP has no integrity
+
+B-mock-final-1-53. A company owns 172.20.48.0/22. Give each group the smallest block that holds its addresses. Place the largest block first, from the lowest address. |
+   Group | Addresses needed | Prefix | First address
+   Office | 100 | [ ] | [ ]
+   Marketing | 400 | [ ] | [ ]
+   Link | 20 | [ ] | [ ]
+   Lab | 200 | [ ] | [ ]
+
+B-mock-final-1-54 [figure: {"sys":"net-route","G":{"edges":"A-B 7, A-C 2, A-D 6, B-C 4, B-E 3, C-D 3, C-E 8, D-F 7, E-F 2","pos":{"A":[0,60],"B":[90,0],"C":[110,66],"D":[90,132],"E":[200,0],"F":[240,110]}},"max":420}]. Run Dijkstra’s algorithm from router A. Write the routers in the order they join the tree. In the last column give the final cost and the router just before, like “2 A”. |
+   Step | Router that joins | Cost and previous router
+   1 | C | 2 A
+   2 | [ ] | [ ]
+   3 | [ ] | [ ]
+   4 | [ ] | [ ]
+   5 | [ ] | [ ]
+
+B-mock-final-1-55. A sender protects the data 10110011 with CRC and the divisor 10011. On the way the third bit from the left is flipped, so the receiver gets 100100110100. |
+   
+   Zeros appended before dividing | [ ]
+   Degree of the divisor polynomial | [ ]
+   Remainder at the sender | [ ]
+   Codeword sent | [ ]
+   Syndrome at the receiver | [ ]
+   What the receiver does | [ ]
+   Longest burst that is always caught (bits) | [ ]
+
+B-mock-final-1-56. Synchronous TDM joins four inputs of 40 kbps each. A frame takes 8 bits from every input and adds one framing bit. |
+   
+   Frames per second | [ ]
+   Duration of a frame (μs) | [ ]
+   Bits in a frame | [ ]
+   Rate of the link (kbps) | [ ]
+   Framing bits per second | [ ]
+   Frames per second if the framing bit is left out | [ ]
+
+B-mock-final-1-57 [figure: {"sys":"net-switch","fig":"dump","hex":"FF FF FF FF FF FF 08 1F 3C 55 A0 0B 08 06 00 01 08 00 06 04 00 01 08 1F 3C 55 A0 0B C0 A8 07 14 00 00 00 00 00 00 C0 A8 07 01","per":8}]. These are the first 42 bytes of an Ethernet frame, from the destination address on. Read them. |
+   
+   Kind of destination address | [ ]
+   Source address (hex) | [ ]
+   Type field (hex) | [ ]
+   What the frame carries | [ ]
+   IP address of the sender | [ ]
+   IP address that is asked for | [ ]
+
+##### mock-final-2
+
+B-mock-final-2-1. Three packets of one message cross a datagram network. What may happen on the way? |
+   0) They follow the first packet and arrive in order
+   1) They receive a new label at every router they pass
+   2) They wait until a path has been reserved for all three
+   3) They take different routes and arrive out of order
+
+B-mock-final-2-2. A packet of 10,000 bits passes two routers, so it crosses three links. Each link is 400 km long and runs at 10 Mbps. Signals travel at 2 × 10^8 m/s. Ignore queuing and processing. What is the total delay? |
+   0) 9 ms
+   1) 3 ms
+   2) 7 ms
+   3) 6 ms
+
+B-mock-final-2-3. What is the last address of the block that contains 140.82.77.130/20? |
+   0) 140.82.77.255
+   1) 140.82.79.255
+   2) 140.82.64.0
+   3) 140.82.95.255
+
+B-mock-final-2-4. Which mask belongs to the prefix /19? |
+   0) 255.255.31.0
+   1) 255.255.192.0
+   2) 255.255.224.0
+   3) 255.255.240.0
+
+B-mock-final-2-5. A /22 block is cut into 16 equal subnets. What does each subnet get? |
+   0) /27, with 32 addresses
+   1) /26, with 64 addresses
+   2) /25, with 128 addresses
+   3) /28, with 16 addresses
+
+B-mock-final-2-6. Four subnets need 50, 25, 25 and 10 addresses. Do they fit in one /25 block? |
+   0) No, a /25 has only 126 addresses
+   1) Yes, their blocks add up to 128
+   2) Yes, the needs add up to 110
+   3) No, their blocks add up to 144
+
+B-mock-final-2-7. All of these networks are /24. Which pair can be joined into one /23 block? |
+   0) 10.6.7.0 and 10.6.8.0
+   1) 10.6.8.0 and 10.6.10.0
+   2) 10.6.8.0 and 10.6.9.0
+   3) 10.6.9.0 and 10.6.10.0
+
+B-mock-final-2-8. What is the usual reason that a packet is lost inside a network? |
+   0) Its route has more than three routers on it
+   1) It gets too old while it crosses a long link
+   2) It is larger than the packet just before it
+   3) It reaches a router whose buffer is full
+
+B-mock-final-2-9. Which change makes the transmission delay of a packet shorter and leaves its propagation delay as it was? |
+   0) A router with a bigger buffer
+   1) A link with a higher bit rate
+   2) A cable that is half as long
+   3) A router with a faster processor
+
+B-mock-final-2-10. Which of these addresses belongs to class C? |
+   0) 126.200.4.9
+   1) 224.17.4.9
+   2) 191.200.4.9
+   3) 200.17.4.9
+
+B-mock-final-2-11 [figure: {"sys":"net-route","G":{"edges":"A-B 3, A-C 1, A-D 8, B-D 2, B-E 6, C-B 1, C-E 9, D-E 2","pos":{"A":[0,60],"B":[120,70],"C":[60,140],"D":[240,0],"E":[240,140]}},"max":400}]. Dijkstra runs from A. After A, the routers C and B have joined the tree. Which router joins next, and with which cost? |
+   0) E, with cost 8
+   1) D, with cost 8
+   2) D, with cost 4
+   3) E, with cost 10
+
+B-mock-final-2-12. Destination | A | C | D | E | G | | B’s cost now | 2 | 5 | 9 | ∞ | 6 | | A’s message | 0 | 4 | 6 | 3 | 4 | | Router B gets this distance vector from its neighbor A. The link costs 2. B reaches C over its own link, not through A. How many of B’s costs change? |
+   0) 3
+   1) 1
+   2) 4
+   3) 2
+
+B-mock-final-2-13. A and B are neighbors, and A’s link to X has just failed. B tells A that it can reach X with cost 2. A believes it and writes 3. Why is this wrong? |
+   0) B’s route to X goes through A itself
+   1) B’s route to X is slower than A’s old link
+   2) B’s cost should have been sent as 3, not as 2
+   3) B’s message should have been sent to X first
+
+B-mock-final-2-14. A link fails. Why does link-state routing settle faster than distance vector? |
+   0) The routers wait for the next periodic update message
+   1) Each router asks all its neighbors for a better route
+   2) The network keeps a spare tree ready for every link
+   3) Every router gets the change itself and recomputes
+
+B-mock-final-2-15. AS2 receives an announcement for a network in AS8. The path in it is AS5, AS2, AS8. What does AS2 do? |
+   0) It keeps the path and removes AS2 from the middle
+   1) It drops the path, because it has three systems
+   2) It drops the path, because AS2 is already in it
+   3) It keeps the path and puts AS2 at the front
+
+B-mock-final-2-16. R1 has no route to Net 5. Its neighbor R3 sends a RIP message: Net 5, cost 15. What does this mean for R1? |
+   0) Net 5 is out of reach, for RIP stops at 15
+   1) Net 5 is reached through R3 with cost 16
+   2) Net 5 is reached through R3 with cost 1
+   3) Net 5 is reached through R3 with cost 15
+
+B-mock-final-2-17. A packet goes from R1 to a host on N4. It crosses N2 (cost 3), then N3 (cost 5), then N4 (cost 2). What is R1’s OSPF cost to N4? |
+   0) 8
+   1) 10
+   2) 3
+   3) 7
+
+B-mock-final-2-18. A new OSPF router has an outline of its neighbor’s database and sees that some entries are missing. Which message does it send now? |
+   0) Link-state update
+   1) Hello
+   2) Database description
+   3) Link-state request
+
+B-mock-final-2-19. Between which routers does an eBGP session run? |
+   0) All pairs of routers inside one AS
+   1) Border routers of two different ASs
+   2) Border routers of two OSPF areas
+   3) Two hosts that exchange data
+
+B-mock-final-2-20. A company’s network has one connection, to its provider. Traffic starts or ends there and never passes through. What kind of AS is it? |
+   0) A stub AS
+   1) A transient AS
+   2) A backbone AS
+   3) A multihomed AS
+
+B-mock-final-2-21. A receiver finds these bits between two flags: 01111100110111110100. How many bits of data are in them? |
+   0) 20
+   1) 18
+   2) 19
+   3) 17
+
+B-mock-final-2-22. E is the escape byte, F the flag byte and D any other byte. The receiver gets the stuffed payload D E F E E D E E. What was the original? |
+   0) D F E E D E
+   1) D F E D E
+   2) D E F E D E
+   3) D F D
+
+B-mock-final-2-23. What does flow control protect at the data-link layer? |
+   0) The data, from flags that appear inside the frame
+   1) The frames on the line, from noise and wrong bits
+   2) The link, from two stations that send at once
+   3) The receiver’s buffer, from a sender that is too fast
+
+B-mock-final-2-24. A receiver gets the word 0010001 and divides it by 1011. What is the syndrome? |
+   0) 010
+   1) 111
+   2) 001
+   3) 000
+
+B-mock-final-2-25. A dataword of 10 bits is protected by a CRC with the generator x^4 + x + 1. How long is the codeword? |
+   0) 14 bits
+   1) 13 bits
+   2) 12 bits
+   3) 15 bits
+
+B-mock-final-2-26. How many parity bits does a Hamming code need for 12 data bits? |
+   0) 3
+   1) 6
+   2) 5
+   3) 4
+
+B-mock-final-2-27. Which error is never noticed by the Internet checksum? |
+   0) One word in which a single bit has changed
+   1) One wrong bit in the checksum field itself
+   2) One word that is replaced by a larger value
+   3) Two words that arrive in exchanged places
+
+B-mock-final-2-28. A code has the four codewords 000000, 011011, 101101 and 110110. What is its minimum Hamming distance? |
+   0) 2
+   1) 4
+   2) 6
+   3) 3
+
+B-mock-final-2-29. A slotted ALOHA network runs at 1 Mbps with frames of 2,000 bits. What is the largest number of frames that can get through each second, on average? |
+   0) 500
+   1) 184
+   2) 368
+   3) 92
+
+B-mock-final-2-30. On a CSMA/CD cable the one-way time is 20 μs, and a frame lasts 30 μs. A starts at 0 μs and B at 18 μs. Which station notices the collision? |
+   0) A only
+   1) Neither A nor B
+   2) Both A and B
+   3) B only
+
+B-mock-final-2-31. A station finds the channel busy. It keeps listening and sends the moment the channel is free. Which method is this? |
+   0) p-persistent
+   1) Nonpersistent
+   2) 1-persistent
+   3) Slotted ALOHA
+
+B-mock-final-2-32. Five stations share a 4 Mbps channel with TDMA. A frame lasts 10 ms and gives each station one equal slot. How many bits can a station send in one frame? |
+   0) 1,600
+   1) 40,000
+   2) 8,000
+   3) 20,000
+
+B-mock-final-2-33. A signal of 4 MHz travels on a cable at 2 × 10^8 m/s. What is its wavelength? |
+   0) 50 m
+   1) 800 m
+   2) 0.02 m
+   3) 75 m
+
+B-mock-final-2-34. A sine wave starts one sixth of a cycle late. What is its phase shift in degrees? |
+   0) 6°
+   1) 90°
+   2) 60°
+   3) 30°
+
+B-mock-final-2-35. A noiseless channel has a bandwidth of 6 kHz. The signal has 16 levels. What is the highest bit rate? |
+   0) 48 kbps
+   1) 96 kbps
+   2) 192 kbps
+   3) 24 kbps
+
+B-mock-final-2-36. A signal made of several frequencies arrives with a changed shape, because its parts travelled at different speeds. What is this called? |
+   0) Attenuation
+   1) Distortion
+   2) Noise
+   3) Multiplexing
+
+B-mock-final-2-37 [figure: {"sys":"net-line","kind":"waves","hide":true,"numbers":true,"traces":[{"levels":[1,-1,1,-1,1,-1,-1,1,1,-1,1,-1,-1,1],"name":""}],"title":"A signal with a change in the middle of every bit","max":520}]. This signal uses Differential Manchester, and the level just before the first bit was high. Which bits does it carry? |
+   0) 0001001
+   1) 1110110
+   2) 1001101
+   3) 0110010
+
+B-mock-final-2-38. Data arrives at 40 Mbps and is coded with 4B/5B before it goes on the line. How many bits per second does the line carry? |
+   0) 45 Mbps
+   1) 80 Mbps
+   2) 32 Mbps
+   3) 50 Mbps
+
+B-mock-final-2-39. TDM joins four inputs of 100 kbps. A frame takes 1 bit from each input and adds one framing bit. What is the rate of the link? |
+   0) 401 kbps
+   1) 800 kbps
+   2) 500 kbps
+   3) 400 kbps
+
+B-mock-final-2-40. In DSSS every data bit is replaced by 8 chips. What happens to the bandwidth of the signal? |
+   0) It becomes 8 times larger
+   1) It becomes 16 times larger
+   2) It becomes 8 times smaller
+   3) It stays the same
+
+B-mock-final-2-41. Standard Ethernet sends 10 Mbps with Manchester code. How many signal elements per second are on the cable? |
+   0) 10 million
+   1) 40 million
+   2) 20 million
+   3) 5 million
+
+B-mock-final-2-42. Ethernet at 10 Mbps allows a length of 2,500 m. Fast Ethernet runs at 100 Mbps with the same smallest frame of 512 bits. What length does CSMA/CD still allow? |
+   0) 250 m
+   1) 2,500 m
+   2) 500 m
+   3) 25 m
+
+B-mock-final-2-43. One byte of an Ethernet address is B2 in hexadecimal. In which order do its bits go on the line? |
+   0) 00101011
+   1) 11010100
+   2) 01001101
+   3) 10110010
+
+B-mock-final-2-44. Host A broadcasts an ARP request for the IP address of host B. How does the answer travel? |
+   0) B sends it to A alone
+   1) The switch answers from its table
+   2) B broadcasts it on the link
+   3) The router sends it to A alone
+
+B-mock-final-2-45. A frame from A to B reaches a switch on port 3. What does the switch learn from it? |
+   0) B is on port 3
+   1) A is on port 3
+   2) B is on every other port
+   3) A is on every other port
+
+B-mock-final-2-46 [figure: {"sys":"net-switch","fig":"topo","w":420,"h":230,"nodes":[{"id":"S1","t":"switch","x":80,"y":40,"label":"S1"},{"id":"S2","t":"switch","x":320,"y":40,"label":"S2"},{"id":"S3","t":"switch","x":320,"y":180,"label":"S3"},{"id":"S4","t":"switch","x":80,"y":180,"label":"S4"}],"links":[{"a":"S1","b":"S2"},{"a":"S2","b":"S3"},{"a":"S3","b":"S4"},{"a":"S1","b":"S4"},{"a":"S2","b":"S4"}]}]. The IDs of the four switches are 21 for S1, 14 for S2, 35 for S3 and 28 for S4. Every link costs one hop. Spanning tree runs. Which links are blocked? |
+   0) S1 to S4 and S3 to S4
+   1) S1 to S2 and S2 to S3
+   2) S2 to S4 only
+   3) S2 to S4 and S1 to S4
+
+B-mock-final-2-47. A datagram crosses a router on its way from host A to host B. Which addresses has the router changed when the datagram leaves? |
+   0) Both link-layer addresses
+   1) Both IP addresses
+   2) Only the source link-layer address
+   3) Only the destination IP address
+
+B-mock-final-2-48. Encrypt the word “zoom” with the additive cipher and the key 7. What is the ciphertext? |
+   0) HWWU
+   1) SHHF
+   2) FUUS
+   3) GVVT
+
+B-mock-final-2-49. A message has two equal blocks, and Eve sees two equal blocks in the ciphertext. Which mode was used, and how does the other one prevent this? |
+   0) CBC. ECB encrypts each block on its own
+   1) ECB. CBC mixes in the previous ciphertext block
+   2) CBC. ECB changes the order of the blocks
+   3) ECB. CBC uses a new key for every block
+
+B-mock-final-2-50. Alice and Bob use Diffie-Hellman with p = 13 and g = 2. Alice’s secret is 5 and Bob’s is 7. Which key do they share? |
+   0) 7
+   1) 1
+   2) 11
+   3) 6
+
+B-mock-final-2-51. Alice wants to send Bob a short secret with RSA. Which key does she use to encrypt it? |
+   0) Alice’s private key
+   1) Bob’s private key
+   2) Alice’s public key
+   3) Bob’s public key
+
+B-mock-final-2-52. Which of these can a packet-filter firewall not do? |
+   0) Block all packets from one network
+   1) Block all packets that enter on one interface
+   2) Block one web page by its URL
+   3) Block all traffic to TCP port 23
+
+B-mock-final-2-53. A campus owns 192.168.96.0/21. The four networks get the smallest blocks that hold their addresses, placed one after the other from the lowest address, in the order of the table. |
+   Network | Addresses needed | Size of the block | Last address
+   Students | 900 | [ ] | [ ]
+   Staff | 300 | [ ] | [ ]
+   Servers | 200 | [ ] | [ ]
+   Cameras | 60 | [ ] | [ ]
+
+B-mock-final-2-54. Router D has three neighbors. The link to A costs 2, the link to B costs 5 and the link to C costs 1. The table shows what each neighbor says it costs to reach the networks N1 to N4. Fill in D’s new table. |
+   To | A says | B says | C says | D’s cost | Next router
+   N1 | 7 | 3 | 9 | [ ] | [ ]
+   N2 | 4 | 2 | 6 | [ ] | [ ]
+   N3 | 10 | 8 | 10 | [ ] | [ ]
+   N4 | 6 | 1 | 8 | [ ] | [ ]
+
+B-mock-final-2-55. A receiver gets the Hamming codeword 11000111100. Position 1 is on the right, the parity bits are at positions 1, 2, 4 and 8, and parity is even. At most one bit is wrong. Each check gives 0 when it holds and 1 when it fails. |
+   
+   Check for P1, positions 1, 3, 5, 7, 9, 11 | [ ]
+   Check for P2, positions 2, 3, 6, 7, 10, 11 | [ ]
+   Check for P4, positions 4, 5, 6, 7 | [ ]
+   Check for P8, positions 8, 9, 10, 11 | [ ]
+   Position of the wrong bit | [ ]
+   Corrected codeword | [ ]
+   Data bits | [ ]
+
+B-mock-final-2-56. Code the bits 1 0 1 1 0 1. Before the first bit the NRZ-I level was +, and the last AMI pulse was −. Give the level of each bit: +, 0 or −. The first three bits are done. |
+   Bit number | Bit | NRZ-I | AMI
+   1 | 1 | − | +
+   2 | 0 | − | 0
+   3 | 1 | + | −
+   4 | 1 | [ ] | [ ]
+   5 | 0 | [ ] | [ ]
+   6 | 1 | [ ] | [ ]
+
+B-mock-final-2-57. Encrypt the word “router” with the autokey cipher. The first subkey is 9, and letters count from a = 0 to z = 25. Write the six ciphertext letters. |
+   Plaintext letter | Its value | Ciphertext letter
+   r | 17 | [ ]
+   o | 14 | [ ]
+   u | 20 | [ ]
+   t | 19 | [ ]
+   e | 4 | [ ]
+   r | 17 | [ ]

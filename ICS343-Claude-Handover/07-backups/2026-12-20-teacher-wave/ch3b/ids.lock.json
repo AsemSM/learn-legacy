@@ -1,0 +1,457 @@
+{
+ "chapter": "ch3b",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 343 · Chapter 3B|Finding and fixing errors: how spare bits give a wrong bit away|",
+   "s": 0,
+   "t": "ICS 343 · Chapter 3B",
+   "h": "Finding and fixing errors: how spare bits give a wrong bit away",
+   "q": ""
+  },
+  {
+   "id": "burst",
+   "fp": "1|Errors and spare bits|Noise rarely changes only one bit|",
+   "s": 1,
+   "t": "Errors and spare bits",
+   "h": "Noise rarely changes only one bit",
+   "q": ""
+  },
+  {
+   "id": "noise-rate",
+   "fp": "1|Errors and spare bits|The same noise hits more bits on a faster link|",
+   "s": 1,
+   "t": "Errors and spare bits",
+   "h": "The same noise hits more bits on a faster link",
+   "q": ""
+  },
+  {
+   "id": "redundancy",
+   "fp": "1|Errors and spare bits|Give the receiver something to compare|",
+   "s": 1,
+   "t": "Errors and spare bits",
+   "h": "Give the receiver something to compare",
+   "q": ""
+  },
+  {
+   "id": "detect-or-correct",
+   "fp": "1|Errors and spare bits|Finding out that something is wrong, and finding where|",
+   "s": 1,
+   "t": "Errors and spare bits",
+   "h": "Finding out that something is wrong, and finding where",
+   "q": ""
+  },
+  {
+   "id": "codewords",
+   "fp": "1|Errors and spare bits|Send only some of the possible patterns|",
+   "s": 1,
+   "t": "Errors and spare bits",
+   "h": "Send only some of the possible patterns",
+   "q": ""
+  },
+  {
+   "id": "cube",
+   "fp": "1|Errors and spare bits|When an error goes unnoticed|",
+   "s": 1,
+   "t": "Errors and spare bits",
+   "h": "When an error goes unnoticed",
+   "q": ""
+  },
+  {
+   "id": "check-code",
+   "fp": "1|Check · Codewords|What does the receiver do?|<p>A code turns 00 into 000, 01 into 011, 10 into 101 and 11 into 110. The sender sends 011 and the receiver gets 101. What happens?</p>",
+   "s": 1,
+   "t": "Check · Codewords",
+   "h": "What does the receiver do?",
+   "q": "<p>A code turns 00 into 000, 01 into 011, 10 into 101 and 11 into 110. The sender sends 011 and the receiver gets 101. What happens?</p>"
+  },
+  {
+   "id": "distance",
+   "fp": "2|Distance|Counting the bits that differ|",
+   "s": 2,
+   "t": "Distance",
+   "h": "Counting the bits that differ",
+   "q": ""
+  },
+  {
+   "id": "dmin",
+   "fp": "2|Distance|The two closest codewords decide|",
+   "s": 2,
+   "t": "Distance",
+   "h": "The two closest codewords decide",
+   "q": ""
+  },
+  {
+   "id": "linear",
+   "fp": "2|Distance|A shortcut to the minimum distance|",
+   "s": 2,
+   "t": "Distance",
+   "h": "A shortcut to the minimum distance",
+   "q": ""
+  },
+  {
+   "id": "check-dmin",
+   "fp": "2|Check · Distance|What does this code guarantee?|<p>A code has the codewords 00000, 01011, 10101 and 11110. It is used only to detect errors. How many wrong bits is it sure to detect?</p>",
+   "s": 2,
+   "t": "Check · Distance",
+   "h": "What does this code guarantee?",
+   "q": "<p>A code has the codewords 00000, 01011, 10101 and 11110. It is used only to detect errors. How many wrong bits is it sure to detect?</p>"
+  },
+  {
+   "id": "parity-bit",
+   "fp": "3|Parity|One extra bit that makes the number of 1s even|",
+   "s": 3,
+   "t": "Parity",
+   "h": "One extra bit that makes the number of 1s even",
+   "q": ""
+  },
+  {
+   "id": "parity-misses",
+   "fp": "3|Parity|Two wrong bits hide each other|",
+   "s": 3,
+   "t": "Parity",
+   "h": "Two wrong bits hide each other",
+   "q": ""
+  },
+  {
+   "id": "parity-2d",
+   "fp": "3|Parity|Parity along the rows and down the columns|",
+   "s": 3,
+   "t": "Parity",
+   "h": "Parity along the rows and down the columns",
+   "q": ""
+  },
+  {
+   "id": "parity-2d-misses",
+   "fp": "3|Parity|The odd row and the odd column cross at the wrong bit|",
+   "s": 3,
+   "t": "Parity",
+   "h": "The odd row and the odd column cross at the wrong bit",
+   "q": ""
+  },
+  {
+   "id": "check-2d",
+   "fp": "3|Check · Two-dimensional parity|Rows fail, columns pass|<p>A receiver checks a block with two-dimensional even parity. Rows 1 and 3 have an odd number of 1s. Every column has an even number. What can it conclude?</p>",
+   "s": 3,
+   "t": "Check · Two-dimensional parity",
+   "h": "Rows fail, columns pass",
+   "q": "<p>A receiver checks a block with two-dimensional even parity. Rows 1 and 3 have an odd number of 1s. Every column has an even number. What can it conclude?</p>"
+  },
+  {
+   "id": "why-division",
+   "fp": "4|CRC|Three extra bits, and a recipe both sides know|",
+   "s": 4,
+   "t": "CRC",
+   "h": "Three extra bits, and a recipe both sides know",
+   "q": ""
+  },
+  {
+   "id": "xor-cancel",
+   "fp": "4|CRC|The only tool you need: XOR|",
+   "s": 4,
+   "t": "CRC",
+   "h": "The only tool you need: XOR",
+   "q": ""
+  },
+  {
+   "id": "take-off",
+   "fp": "4|CRC|The recipe: erase the 1s from the left|",
+   "s": 4,
+   "t": "CRC",
+   "h": "The recipe: erase the 1s from the left",
+   "q": ""
+  },
+  {
+   "id": "step-xor",
+   "fp": "4|Check · One round|Erase the first 1|<p>The word is 1101000 and the divisor is 1011. Put 1011 under the first 1 and XOR.</p>",
+   "s": 4,
+   "t": "Check · One round",
+   "h": "Erase the first 1",
+   "q": "<p>The word is 1101000 and the divisor is 1011. Put 1011 under the first 1 and XOR.</p>"
+  },
+  {
+   "id": "crc-why",
+   "fp": "4|CRC|Why the receiver ends in 000|",
+   "s": 4,
+   "t": "CRC",
+   "h": "Why the receiver ends in 000",
+   "q": ""
+  },
+  {
+   "id": "step-pad",
+   "fp": "4|Check · Make room|How much room does the remainder need?|<p>The dataword is 11010110 and the divisor is 10011.</p>",
+   "s": 4,
+   "t": "Check · Make room",
+   "h": "How much room does the remainder need?",
+   "q": "<p>The dataword is 11010110 and the divisor is 10011.</p>"
+  },
+  {
+   "id": "crc-sender",
+   "fp": "4|CRC|The same recipe, as you write it on paper|",
+   "s": 4,
+   "t": "CRC",
+   "h": "The same recipe, as you write it on paper",
+   "q": ""
+  },
+  {
+   "id": "step-remainder",
+   "fp": "4|Check · The sender|Divide on your own|<p>The dataword is 1011 and the divisor is 1101. Nothing is given away this time.</p>",
+   "s": 4,
+   "t": "Check · The sender",
+   "h": "Divide on your own",
+   "q": "<p>The dataword is 1011 and the divisor is 1101. Nothing is given away this time.</p>"
+  },
+  {
+   "id": "crc-receiver",
+   "fp": "4|CRC|CRC at the receiver: divide and look at what is left|",
+   "s": 4,
+   "t": "CRC",
+   "h": "CRC at the receiver: divide and look at what is left",
+   "q": ""
+  },
+  {
+   "id": "step-verdict",
+   "fp": "4|Check · The receiver|Does the receiver notice?|<p>The divisor is 1101 and 1011100 was sent. Two damaged copies arrive. Divide each, then decide.</p>",
+   "s": 4,
+   "t": "Check · The receiver",
+   "h": "Does the receiver notice?",
+   "q": "<p>The divisor is 1101 and 1011100 was sent. Two damaged copies arrive. Divide each, then decide.</p>"
+  },
+  {
+   "id": "cyclic-table",
+   "fp": "4|CRC|Why the code is called cyclic|",
+   "s": 4,
+   "t": "CRC",
+   "h": "Why the code is called cyclic",
+   "q": ""
+  },
+  {
+   "id": "poly",
+   "fp": "4|CRC|Writing a long bit pattern as powers of x|",
+   "s": 4,
+   "t": "CRC",
+   "h": "Writing a long bit pattern as powers of x",
+   "q": ""
+  },
+  {
+   "id": "step-poly",
+   "fp": "4|Check · Bits and powers|Translate both ways|<p>Read bits as powers of x, and powers as bits.</p>",
+   "s": 4,
+   "t": "Check · Bits and powers",
+   "h": "Translate both ways",
+   "q": "<p>Read bits as powers of x, and powers as bits.</p>"
+  },
+  {
+   "id": "poly-division",
+   "fp": "4|CRC|The same division, in powers of x|",
+   "s": 4,
+   "t": "CRC",
+   "h": "The same division, in powers of x",
+   "q": ""
+  },
+  {
+   "id": "check-remainder",
+   "fp": "4|Check · CRC, the whole job|From data to codeword, alone|<p>The dataword is 110101 and the divisor is x³ + 1.</p>",
+   "s": 4,
+   "t": "Check · CRC, the whole job",
+   "h": "From data to codeword, alone",
+   "q": "<p>The dataword is 110101 and the divisor is x³ + 1.</p>"
+  },
+  {
+   "id": "error-pattern",
+   "fp": "5|What a CRC catches|The only errors a CRC misses|",
+   "s": 5,
+   "t": "What a CRC catches",
+   "h": "The only errors a CRC misses",
+   "q": ""
+  },
+  {
+   "id": "choose-divisor",
+   "fp": "5|What a CRC catches|Two quick tests for a divisor|",
+   "s": 5,
+   "t": "What a CRC catches",
+   "h": "Two quick tests for a divisor",
+   "q": ""
+  },
+  {
+   "id": "burst-rule",
+   "fp": "5|What a CRC catches|How long a burst can a CRC stop?|",
+   "s": 5,
+   "t": "What a CRC catches",
+   "h": "How long a burst can a CRC stop?",
+   "q": ""
+  },
+  {
+   "id": "crc32",
+   "fp": "5|What a CRC catches|Reading the name CRC-32|",
+   "s": 5,
+   "t": "What a CRC catches",
+   "h": "Reading the name CRC-32",
+   "q": ""
+  },
+  {
+   "id": "check-divisor",
+   "fp": "5|Check · Choosing a divisor|What can slip past?|<p>A link uses a CRC with the divisor 110101. Which of these errors can pass unnoticed?</p>",
+   "s": 5,
+   "t": "Check · Choosing a divisor",
+   "h": "What can slip past?",
+   "q": "<p>A link uses a CRC with the divisor 110101. Which of these errors can pass unnoticed?</p>"
+  },
+  {
+   "id": "checksum-idea",
+   "fp": "6|Checksum|Higher up, add instead of dividing|",
+   "s": 6,
+   "t": "Checksum",
+   "h": "Higher up, add instead of dividing",
+   "q": ""
+  },
+  {
+   "id": "checksum-hex",
+   "fp": "6|Checksum|A 16-bit checksum, worked in hexadecimal|",
+   "s": 6,
+   "t": "Checksum",
+   "h": "A 16-bit checksum, worked in hexadecimal",
+   "q": ""
+  },
+  {
+   "id": "step-sum",
+   "fp": "6|Check · The sum|Add, wrap, flip|<p>The three words 8F21, B6C3 and 4D10 are sent. Work in hexadecimal.</p>",
+   "s": 6,
+   "t": "Check · The sum",
+   "h": "Add, wrap, flip",
+   "q": "<p>The three words 8F21, B6C3 and 4D10 are sent. Work in hexadecimal.</p>"
+  },
+  {
+   "id": "checksum-receiver",
+   "fp": "6|Checksum|The receiver sees only the total|",
+   "s": 6,
+   "t": "Checksum",
+   "h": "The receiver sees only the total",
+   "q": ""
+  },
+  {
+   "id": "check-checksum",
+   "fp": "6|Check · Checksum|Which change is sure to be detected?|<p>A message of 16-bit words is protected by a 16-bit checksum. Which change is the receiver sure to detect?</p>",
+   "s": 6,
+   "t": "Check · Checksum",
+   "h": "Which change is sure to be detected?",
+   "q": "<p>A message of 16-bit words is protected by a 16-bit checksum. Which change is the receiver sure to detect?</p>"
+  },
+  {
+   "id": "fec",
+   "fp": "7|Hamming code|When asking again takes too long|",
+   "s": 7,
+   "t": "Hamming code",
+   "h": "When asking again takes too long",
+   "q": ""
+  },
+  {
+   "id": "correct-distance",
+   "fp": "7|Hamming code|Repairing means choosing the nearest codeword|",
+   "s": 7,
+   "t": "Hamming code",
+   "h": "Repairing means choosing the nearest codeword",
+   "q": ""
+  },
+  {
+   "id": "tell-detect-correct",
+   "fp": "7|Check · Detect or correct|What does the distance guarantee?|<p>One code can be used in two ways. Fill in what is guaranteed for each smallest distance.</p>",
+   "s": 7,
+   "t": "Check · Detect or correct",
+   "h": "What does the distance guarantee?",
+   "q": "<p>One code can be used in two ways. Fill in what is guaranteed for each smallest distance.</p>"
+  },
+  {
+   "id": "overlap",
+   "fp": "7|Hamming code|Find the wrong bit with four counts|",
+   "s": 7,
+   "t": "Hamming code",
+   "h": "Find the wrong bit with four counts",
+   "q": ""
+  },
+  {
+   "id": "parity-places",
+   "fp": "7|Hamming code|Where the four extra bits go|",
+   "s": 7,
+   "t": "Hamming code",
+   "h": "Where the four extra bits go",
+   "q": ""
+  },
+  {
+   "id": "ham-size",
+   "fp": "7|Hamming code|How many parity bits are enough?|",
+   "s": 7,
+   "t": "Hamming code",
+   "h": "How many parity bits are enough?",
+   "q": ""
+  },
+  {
+   "id": "step-groups",
+   "fp": "7|Check · Groups|Think in sums of 1, 2, 4 and 8|<p>An 11-bit Hamming codeword has the checks 8, 4, 2 and 1.</p>",
+   "s": 7,
+   "t": "Check · Groups",
+   "h": "Think in sums of 1, 2, 4 and 8",
+   "q": "<p>An 11-bit Hamming codeword has the checks 8, 4, 2 and 1.</p>"
+  },
+  {
+   "id": "ham-sender",
+   "fp": "7|Hamming code|Hamming code at the sender, worked in full|",
+   "s": 7,
+   "t": "Hamming code",
+   "h": "Hamming code at the sender, worked in full",
+   "q": ""
+  },
+  {
+   "id": "step-parity",
+   "fp": "7|Check · Parity bits|Set three parity bits|<p>Positions 7 to 1 hold d d d r₄ d r₂ r₁. The data bits are 1 at 7, 0 at 6, 1 at 5 and 1 at 3. Parity is even.</p>",
+   "s": 7,
+   "t": "Check · Parity bits",
+   "h": "Set three parity bits",
+   "q": "<p>Positions 7 to 1 hold d d d r₄ d r₂ r₁. The data bits are 1 at 7, 0 at 6, 1 at 5 and 1 at 3. Parity is even.</p>"
+  },
+  {
+   "id": "ham-receiver",
+   "fp": "7|Hamming code|The receiver's four counts, as you write them on paper|",
+   "s": 7,
+   "t": "Hamming code",
+   "h": "The receiver's four counts, as you write them on paper",
+   "q": ""
+  },
+  {
+   "id": "check-hamming",
+   "fp": "7|Check · Hamming code|Which bit is flipped?|<p>An 11-bit Hamming codeword arrives. Positions are numbered from the right, starting at 1. The checks give P8 = 1, P4 = 0, P2 = 1, P1 = 0. What does the receiver do?</p>",
+   "s": 7,
+   "t": "Check · Hamming code",
+   "h": "Which bit is flipped?",
+   "q": "<p>An 11-bit Hamming codeword arrives. Positions are numbered from the right, starting at 1. The checks give P8 = 1, P4 = 0, P2 = 1, P1 = 0. What does the receiver do?</p>"
+  },
+  {
+   "id": "compare",
+   "fp": "7|Hamming code|The same damage against four methods|",
+   "s": 7,
+   "t": "Hamming code",
+   "h": "The same damage against four methods",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "7|Finish||",
+   "s": 7,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-19"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{TITLE}</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;--card:#FFFFFF;--soft:#F2F4F6;--ink:#15181C;--text:#2B2F35;--muted:#5F656D;--line:#DDE1E6;--line2:#EBEDF0;
+  --accent:#2E4A66;--accent-soft:#EBF0F5;--accent-line:#B7C6D5;
+  --amber:#9A7300;--amber-soft:#FAF1CF;--amber-line:#E6D184;--amber-ink:#6B5000;
+  --good:#2A7049;--good-soft:#EEF5F0;--good-line:#B6D5C2;--bad:#B03A2E;--bad-soft:#FBF0EE;--bad-line:#EAC3BC;
+  --mark:#FFE36E;--mark-ink:#15181C;
+  --f-head:"Literata",Georgia,"Times New Roman",serif;--f-read:"Literata",Georgia,"Times New Roman",serif;
+  --f-ui:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--r:12px}
+[data-theme="dark"]{
+  --bg:#141518;--card:#1B1D21;--soft:#212429;--ink:#E6E7E9;--text:#C8CACD;--muted:#8F949B;--line:#2B2F35;--line2:#22252A;
+  --accent:#A0B4C8;--accent-soft:#1F2731;--accent-line:#3A4B5D;
+  --amber:#D9B65A;--amber-soft:#29241A;--amber-line:#4F4426;--amber-ink:#DCC27A;
+  --good:#86C29C;--good-soft:#18211C;--good-line:#2E4838;--bad:#E39184;--bad-soft:#251B1A;--bad-line:#55322C;
+  --mark:#DCC04F;--mark-ink:#141518}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 var(--f-read);-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;font:600 14px/1.3 var(--f-ui);color:var(--muted)}
+.tgl{font:600 14px var(--f-ui);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer}
+.tgl:hover{border-color:var(--accent-line)}
+h1{font:700 34px/1.2 var(--f-head);color:var(--ink);margin:18px 0 8px;letter-spacing:-.01em}
+.lede{font-size:18px;color:var(--text);margin:0 0 18px}
+h2{font:700 24px/1.25 var(--f-head);color:var(--ink);margin:48px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font:600 18.5px/1.3 var(--f-ui);color:var(--ink);margin:26px 0 6px}
+p{margin:0 0 12px}
+b,strong{color:var(--ink)}
+ul,ol{margin:0 0 12px;padding-left:1.3em} li+li{margin-top:.35em} li::marker{color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:.04em .2em;margin:0 -.06em;border-radius:.2em .35em .25em .3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark b,mark strong,mark code{color:var(--mark-ink);background:none}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+code{background:var(--soft);padding:.08em .32em;border-radius:5px;color:var(--ink)}
+.toc{font:15px/1.5 var(--f-ui);background:var(--soft);border-radius:var(--r);padding:14px 18px;margin:8px 0 6px}
+.toc b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.toc ol{margin:0;columns:2;column-gap:28px}
+.toc a{color:var(--accent);text-decoration:none} .toc a:hover{text-decoration:underline}
+.link{font-style:italic;color:var(--muted);border-left:3px solid var(--accent-line);padding:2px 0 2px 12px;margin:14px 0 4px}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font:15.5px/1.45 var(--f-ui)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--ink);font-weight:700;background:var(--soft)}
+td.n,th.n{font-family:var(--f-mono);font-size:14px;white-space:nowrap}
+.tw{overflow-x:auto}
+.f{display:grid;grid-template-columns:minmax(180px,38%) 1fr;gap:4px 18px;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--r);padding:12px 16px;margin:10px 0 14px}
+.f .eq{font:600 16px/1.5 var(--f-mono);color:var(--ink)}
+.f .what{font:15.5px/1.5 var(--f-ui)}
+.f .what span{display:block;color:var(--muted)}
+.ex{background:var(--soft);border-radius:var(--r);padding:12px 16px;margin:10px 0 16px;font-size:16px}
+.ex>.lbl,.act>.lbl,.warn>.lbl,.err>.lbl{display:block;font:700 12.5px/1.2 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ex pre{font:14px/1.5 var(--f-mono);color:var(--ink);margin:6px 0;white-space:pre-wrap}
+.act{border:1px solid var(--good-line);background:var(--good-soft);border-radius:var(--r);padding:12px 16px;margin:12px 0 16px;font-size:16px}
+.act>.lbl{color:var(--good)}
+.warn{border:1px solid var(--bad-line);background:var(--bad-soft);border-radius:var(--r);padding:12px 16px;margin:12px 0 16px;font-size:16px}
+.warn>.lbl{color:var(--bad)}
+.err{border:1px solid var(--amber-line);background:var(--amber-soft);border-radius:var(--r);padding:12px 16px;margin:12px 0 16px;font-size:16px}
+.err>.lbl{color:var(--amber-ink)}
+.ans{font-weight:700;color:var(--ink)}
+footer{margin-top:50px;font:14px var(--f-ui);color:var(--muted)}
+@media (max-width:620px){.f{grid-template-columns:1fr}.toc ol{columns:1}h1{font-size:28px}body{font-size:16.5px}}
+@media print{
+  :root,[data-theme="dark"]{--bg:#fff;--card:#fff;--soft:#F2F4F6;--ink:#000;--text:#1b1b1b;--muted:#555;--line:#ccc;--accent:#2E4A66;--accent-soft:#F3F6F9;--accent-line:#B7C6D5;--amber-soft:#FBF4DA;--amber-line:#E6D184;--amber-ink:#6B5000;--good:#2A7049;--good-soft:#F2F8F4;--good-line:#B6D5C2;--bad:#B03A2E;--bad-soft:#FCF3F1;--bad-line:#EAC3BC;--mark:#FFE36E;--mark-ink:#000}
+  body{font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:none;padding:0}
+  .tgl,.toc{display:none}
+  h2{break-after:avoid;margin-top:26px}
+  h3{break-after:avoid}
+  .f,.ex,.act,.warn,.err,table{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>ICS 343 · Chapter 3 · Module summary</span><button class="tgl" id="tgl" type="button">Light mode</button></div>
+{BODY}
+<footer>Summary built from the Chapter 3 lesson deck and the professor's slides. Numbers recomputed.</footer>
+</div>
+<script>
+(function(){var h=document.documentElement,b=document.getElementById('tgl');
+try{var s=localStorage.getItem('ics343-sum-theme');if(s)h.setAttribute('data-theme',s);}catch(e){}
+function lab(){b.textContent=h.getAttribute('data-theme')==='dark'?'Light mode':'Dark mode';}
+lab();b.addEventListener('click',function(){var t=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',t);try{localStorage.setItem('ics343-sum-theme',t);}catch(e){}lab();});})();
+</script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+{
+ "chapter": "ch12",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 326 · Chapter 12|Logic coverage for source code: from the truth values you need to the inputs you type|",
+   "s": 0,
+   "t": "SWE 326 · Chapter 12",
+   "h": "Logic coverage for source code: from the truth values you need to the inputs you type",
+   "q": ""
+  },
+  {
+   "id": "four-steps",
+   "fp": "0|The procedure|Four steps from a program to its logic tests|",
+   "s": 0,
+   "t": "The procedure",
+   "h": "Four steps from a program to its logic tests",
+   "q": ""
+  },
+  {
+   "id": "pc-values",
+   "fp": "1|Satisfying values|A row of truth values becomes values for program variables|",
+   "s": 1,
+   "t": "Satisfying values",
+   "h": "A row of truth values becomes values for program variables",
+   "q": ""
+  },
+  {
+   "id": "acc-values",
+   "fp": "1|Satisfying values|Active clause rows come from the determination conditions|",
+   "s": 1,
+   "t": "Satisfying values",
+   "h": "Active clause rows come from the determination conditions",
+   "q": ""
+  },
+  {
+   "id": "infeasible-racc",
+   "fp": "1|Satisfying values|When the program rules out rows, RACC can fail where CACC still works|",
+   "s": 1,
+   "t": "Satisfying values",
+   "h": "When the program rules out rows, RACC can fail where CACC still works",
+   "q": ""
+  },
+  {
+   "id": "getting-there",
+   "fp": "2|Predicates from code|In programs, the hard part is getting there|",
+   "s": 2,
+   "t": "Predicates from code",
+   "h": "In programs, the hard part is getting there",
+   "q": ""
+  },
+  {
+   "id": "thermostat-code",
+   "fp": "2|Predicates from code|Thermostat: find the predicates|",
+   "s": 2,
+   "t": "Predicates from code",
+   "h": "Thermostat: find the predicates",
+   "q": ""
+  },
+  {
+   "id": "abbreviate",
+   "fp": "2|Predicates from code|Thermostat: abbreviate the clauses|",
+   "s": 2,
+   "t": "Predicates from code",
+   "h": "Thermostat: abbreviate the clauses",
+   "q": ""
+  },
+  {
+   "id": "reachability",
+   "fp": "3|Reachability and dTemp|Reachability: the condition for arriving at each decision|",
+   "s": 3,
+   "t": "Reachability and dTemp",
+   "h": "Reachability: the condition for arriving at each decision",
+   "q": ""
+  },
+  {
+   "id": "dtemp",
+   "fp": "3|Reachability and dTemp|dTemp: an internal variable, controlled through the program state|",
+   "s": 3,
+   "t": "Reachability and dTemp",
+   "h": "dTemp: an internal variable, controlled through the program state",
+   "q": ""
+  },
+  {
+   "id": "check-reach",
+   "fp": "3|Check · Reachability|Reaching line 35|<p>In the method below, with a, b, c, d the four clauses of lines 28 to 30, which condition must a test satisfy for line 35 to run?</p><pre class=\"code\">      if (((curTemp &lt; dTemp - thresholdDiff) ||\n           (override &amp;&amp; curTemp &lt; overTemp - thresholdDiff)) &amp;&amp;\n           (timeSinceLastRun &gt; minLag))\n      { // Turn on the heater\n         // How long? Assume 1 minute per degree (Fahrenheit)\n         int timeNeeded = curTemp - dTemp;\n         if (override)\n            timeNeeded = curTemp - overTemp;</pre>",
+   "s": 3,
+   "t": "Check · Reachability",
+   "h": "Reaching line 35",
+   "q": "<p>In the method below, with a, b, c, d the four clauses of lines 28 to 30, which condition must a test satisfy for line 35 to run?</p><pre class=\"code\">      if (((curTemp &lt; dTemp - thresholdDiff) ||\n           (override &amp;&amp; curTemp &lt; overTemp - thresholdDiff)) &amp;&amp;\n           (timeSinceLastRun &gt; minLag))\n      { // Turn on the heater\n         // How long? Assume 1 minute per degree (Fahrenheit)\n         int timeNeeded = curTemp - dTemp;\n         if (override)\n            timeNeeded = curTemp - overTemp;</pre>"
+  },
+  {
+   "id": "pc-backward",
+   "fp": "4|PC and CC on Thermostat|Predicate coverage: solve the row for inputs|",
+   "s": 4,
+   "t": "PC and CC on Thermostat",
+   "h": "Predicate coverage: solve the row for inputs",
+   "q": ""
+  },
+  {
+   "id": "pc-trace",
+   "fp": "4|PC and CC on Thermostat|Run the test, then make p false|",
+   "s": 4,
+   "t": "PC and CC on Thermostat",
+   "h": "Run the test, then make p false",
+   "q": ""
+  },
+  {
+   "id": "cc-values",
+   "fp": "4|PC and CC on Thermostat|Clause coverage: the false values|",
+   "s": 4,
+   "t": "PC and CC on Thermostat",
+   "h": "Clause coverage: the false values",
+   "q": ""
+  },
+  {
+   "id": "cc-short",
+   "fp": "4|PC and CC on Thermostat|Two tests satisfy CC, but short circuit hides clauses|",
+   "s": 4,
+   "t": "PC and CC on Thermostat",
+   "h": "Two tests satisfy CC, but short circuit hides clauses",
+   "q": ""
+  },
+  {
+   "id": "cacc-det",
+   "fp": "5|CACC on Thermostat|Where each Thermostat clause determines p|",
+   "s": 5,
+   "t": "CACC on Thermostat",
+   "h": "Where each Thermostat clause determines p",
+   "q": ""
+  },
+  {
+   "id": "cacc-table",
+   "fp": "5|CACC on Thermostat|Eight rows, two duplicates, six tests|",
+   "s": 5,
+   "t": "CACC on Thermostat",
+   "h": "Eight rows, two duplicates, six tests",
+   "q": ""
+  },
+  {
+   "id": "cacc-backward",
+   "fp": "5|CACC on Thermostat|Solving a CACC row: when one clause breaks another|",
+   "s": 5,
+   "t": "CACC on Thermostat",
+   "h": "Solving a CACC row: when one clause breaks another",
+   "q": ""
+  },
+  {
+   "id": "cacc-trace",
+   "fp": "5|CACC on Thermostat|The six CACC tests, run|",
+   "s": 5,
+   "t": "CACC on Thermostat",
+   "h": "The six CACC tests, run",
+   "q": ""
+  },
+  {
+   "id": "check-cacc",
+   "fp": "5|Check · CACC values|Making c false in test 1|<p>CACC test 1 for p = (a ∨ (b ∧ c)) ∧ d is the row T t f t. It already has dTemp = 69, curTemp = 63 and thresholdDiff = 5. Which overTemp makes clause c, curTemp &lt; overTemp − thresholdDiff, false?</p>",
+   "s": 5,
+   "t": "Check · CACC values",
+   "h": "Making c false in test 1",
+   "q": "<p>CACC test 1 for p = (a ∨ (b ∧ c)) ∧ d is the row T t f t. It already has dTemp = 69, curTemp = 63 and thresholdDiff = 5. Which overTemp makes clause c, curTemp &lt; overTemp − thresholdDiff, false?</p>"
+  },
+  {
+   "id": "transform-and",
+   "fp": "6|Transformation and side effects|Nested ifs do not give active clause coverage|",
+   "s": 6,
+   "t": "Transformation and side effects",
+   "h": "Nested ifs do not give active clause coverage",
+   "q": ""
+  },
+  {
+   "id": "transform-abc",
+   "fp": "6|Transformation and side effects|A bigger rewrite: neither criterion subsumes the other|",
+   "s": 6,
+   "t": "Transformation and side effects",
+   "h": "A bigger rewrite: neither criterion subsumes the other",
+   "q": ""
+  },
+  {
+   "id": "side-effects",
+   "fp": "6|Transformation and side effects|Side effects in predicates|",
+   "s": 6,
+   "t": "Transformation and side effects",
+   "h": "Side effects in predicates",
+   "q": ""
+  },
+  {
+   "id": "check-transform",
+   "fp": "6|Check · Transformation|What the nested version misses|<p>The code on the left is rewritten as the nested code on the right. A tester covers every branch of the rewrite with (a, b) = (t, t), (t, f) and (f, f). Which CACC requirement of the original is not met?</p><div class=\"ch12-two\"><pre class=\"code\">if (a &amp;&amp; b)\n   S1;\nelse\n   S2;</pre><pre class=\"code\">if (a)\n{\n   if (b)\n      S1;\n   else\n      S2;\n}\nelse\n   S2;</pre></div>",
+   "s": 6,
+   "t": "Check · Transformation",
+   "h": "What the nested version misses",
+   "q": "<p>The code on the left is rewritten as the nested code on the right. A tester covers every branch of the rewrite with (a, b) = (t, t), (t, f) and (f, f). Which CACC requirement of the original is not met?</p><div class=\"ch12-two\"><pre class=\"code\">if (a &amp;&amp; b)\n   S1;\nelse\n   S2;</pre><pre class=\"code\">if (a)\n{\n   if (b)\n      S1;\n   else\n      S2;\n}\nelse\n   S2;</pre></div>"
+  },
+  {
+   "id": "finish",
+   "fp": "6|Finish||",
+   "s": 6,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": []
+}

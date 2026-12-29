@@ -1,0 +1,2 @@
+const fs=require('fs');for(const c of process.argv.slice(2)){const S=[];new Function('S','window','document',fs.readFileSync('courses/db321/'+c+'/content.js','utf8'))(S,{},{});
+S.forEach(s=>{if(!s.idea){console.log('--',c,s.id,'(no text)');return}const x=s.idea.replace(/<\/p>/g,'\n').replace(/<[^>]+>/g,'').trim();console.log('##',c,s.id,'s'+s.s,x.split(/\s+/).length,'|',s.h,'\n'+x+'\nKEY '+(s.key||''))})}

@@ -1,0 +1,22 @@
+{
+ "id": "ch6",
+ "num": 6,
+ "short": "Diagram to tables",
+ "title": "From diagram to tables",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 6: turning an entity-relationship diagram into tables, keys and SQL. The exam is multiple choice only.",
+  "numbers": "",
+  "calcTopics": ""
+ }
+}

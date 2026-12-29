@@ -1,0 +1,1633 @@
+{
+ "module": "ch6",
+ "title": "Connecting devices and VLANs (whole chapter)",
+ "sections": [
+  0,
+  1,
+  2,
+  3,
+  4,
+  5,
+  6
+ ],
+ "method": "v2",
+ "links": false,
+ "note": "Written 2026-12-13 by the Chapter 6 author with the teaching method. One plan for the whole chapter (\"sections\" lists every LESSON section). Page numbers are hidden coverage data. Slide ids are explicit on the slides; pages, teaches and uses live in slideInfo. The seven class activities (1, 3 to 8; the professor's deck has no activity 2) are solved activity slides where he places them; their answer fields stay in Practice. Drills cut from the deck are listed in design/teaching/pending/ch6-practice.md.",
+ "source": {
+  "file": "Chapter6_Devices_VLANs.pdf",
+  "pages": 45
+ },
+ "chain": [
+  "Chapter 4 put frames on a cable, but a cable has limits, so networks need devices between cables, and what a device can do depends on how many layers it reads: hub 1, switch 1 and 2, router 1 to 3.",
+  "A repeater or hub reads only bits, so it regenerates a weakened signal and extends a LAN, but it cannot filter: every frame leaves every port, and stacked hubs remain one collision domain.",
+  "A switch also reads the data-link layer, so it filters by destination MAC through its switching table, which ends shared collisions and joins different rates and media, but it never changes the MAC addresses.",
+  "Filtering needs a table, and a transparent switch (IEEE 802.1d) must build it itself, so it learns from each frame's source and floods any frame whose destination it does not know yet.",
+  "But flooding plus a redundant switch, added for reliability, makes a loop: copies circle forever and the tables flip the sender between ports, so the third 802.1d criterion, loop-free, is needed.",
+  "Spanning tree meets it without unplugging anything: the smallest ID is the root, the shortest paths to it form the tree, and every port off the tree blocks, leaving exactly one path between any two LANs.",
+  "Switches still join stations into one network, so connecting independent networks needs a router, which reads layer 3, has a MAC and an IP address per interface, accepts only frames for its own MAC, and rewrites the MAC addresses because they are local.",
+  "Even a switched LAN ties group membership to cables, so moving people means rewiring; a VLAN defines the groups in switch software, and a VLAN is a broadcast domain.",
+  "The switch must then decide membership (port, MAC address or a combination), someone must configure it (manual, semiautomatic, automatic), and switches must share it (802.1Q frame tagging), which buys cost and time, virtual work groups and security."
+ ],
+ "concepts": [
+  {
+   "id": "device-layers",
+   "name": "Devices by layers: hub 1, switch 1-2, router 1-3, gateway 1-5",
+   "needs": [],
+   "usedLater": [
+    "switch-filtering",
+    "router"
+   ],
+   "misconceptions": []
+  },
+  {
+   "id": "repeater",
+   "name": "Repeater regenerates bits, no filtering, extends a LAN",
+   "needs": [
+    "device-layers"
+   ],
+   "usedLater": [
+    "hub"
+   ],
+   "misconceptions": [
+    "a repeater amplifies the signal (it regenerates the bits; noise does not pass)"
+   ]
+  },
+  {
+   "id": "hub",
+   "name": "Hub = multiport repeater: every frame out of every other port, no MAC address",
+   "needs": [
+    "repeater"
+   ],
+   "usedLater": [
+    "hub-hierarchy",
+    "device-comparison"
+   ],
+   "misconceptions": [
+    "a hub reads the destination MAC"
+   ]
+  },
+  {
+   "id": "hub-hierarchy",
+   "name": "Hierarchy of hubs extends past 100 m but stays one collision domain",
+   "needs": [
+    "hub"
+   ],
+   "usedLater": [],
+   "misconceptions": [
+    "each hub starts a new collision domain"
+   ]
+  },
+  {
+   "id": "switch-filtering",
+   "name": "Switch filters by destination MAC via its switching table; never changes MACs; same data-link layer",
+   "needs": [
+    "device-layers",
+    "hub"
+   ],
+   "usedLater": [
+    "switch-learning",
+    "device-comparison"
+   ],
+   "misconceptions": [
+    "a switch rewrites the source MAC to its own"
+   ]
+  },
+  {
+   "id": "switch-vs-hub",
+   "name": "Switch vs hub: filtering, no collisions (full duplex), mixed rates and media with one frame format",
+   "needs": [
+    "switch-filtering"
+   ],
+   "usedLater": [],
+   "misconceptions": []
+  },
+  {
+   "id": "transparent-switch",
+   "name": "Transparent switch, IEEE 802.1d: forwarding, learning, loop-free",
+   "needs": [
+    "switch-filtering"
+   ],
+   "usedLater": [
+    "switch-learning",
+    "loop-problem"
+   ],
+   "misconceptions": [
+    "transparent means every frame is visible"
+   ]
+  },
+  {
+   "id": "switch-learning",
+   "name": "Learn from the source, send by the destination; flood unknown out of all other ports",
+   "needs": [
+    "transparent-switch"
+   ],
+   "usedLater": [
+    "loop-problem"
+   ],
+   "misconceptions": [
+    "the switch learns from the destination",
+    "an unknown destination is dropped",
+    "a flood goes back out of the arrival port"
+   ]
+  },
+  {
+   "id": "loop-problem",
+   "name": "Redundant switches create loops: endless copies, tables flip the sender",
+   "needs": [
+    "switch-learning"
+   ],
+   "usedLater": [
+    "spanning-tree"
+   ],
+   "misconceptions": [
+    "replacing the hubs with switches removes the loop"
+   ]
+  },
+  {
+   "id": "spanning-tree",
+   "name": "Spanning tree: root, shortest paths, tree, forwarding/blocking; no cables move",
+   "needs": [
+    "loop-problem"
+   ],
+   "usedLater": [
+    "stp-lan-graph"
+   ],
+   "misconceptions": [
+    "spanning tree unplugs cables",
+    "a blocking port drops only some frames"
+   ]
+  },
+  {
+   "id": "stp-root-and-block",
+   "name": "Root = smallest ID; block the link on no shortest path (hop count)",
+   "needs": [
+    "spanning-tree"
+   ],
+   "usedLater": [],
+   "misconceptions": [
+    "the switch named S1 is the root"
+   ]
+  },
+  {
+   "id": "stp-lan-graph",
+   "name": "Switches and LANs as a graph: cost 1 switch to LAN, 0 LAN to switch; ties; blocking ports",
+   "needs": [
+    "stp-root-and-block"
+   ],
+   "usedLater": [],
+   "misconceptions": [
+    "every tie has one right answer in the professor material"
+   ]
+  },
+  {
+   "id": "router",
+   "name": "Router: layers 1-3, MAC and IP per interface, accepts only its own MAC, rewrites MACs (local jurisdiction)",
+   "needs": [
+    "device-layers",
+    "switch-filtering"
+   ],
+   "usedLater": [
+    "device-comparison"
+   ],
+   "misconceptions": [
+    "a router changes the IP addresses",
+    "a router forwards any frame like a switch"
+   ]
+  },
+  {
+   "id": "device-comparison",
+   "name": "Hub vs switch vs router: what each reads, changes, searches; overhead; collision and broadcast domains",
+   "needs": [
+    "router",
+    "hub"
+   ],
+   "usedLater": [
+    "vlan-broadcast-domain"
+   ],
+   "misconceptions": [
+    "the device that causes more traffic has more overhead"
+   ]
+  },
+  {
+   "id": "vlan-problem",
+   "name": "Physical groups mean rewiring when people move",
+   "needs": [
+    "device-comparison"
+   ],
+   "usedLater": [
+    "vlan"
+   ],
+   "misconceptions": []
+  },
+  {
+   "id": "vlan",
+   "name": "VLAN = LAN configured by switch software; spans switches and buildings",
+   "needs": [
+    "vlan-problem"
+   ],
+   "usedLater": [
+    "vlan-broadcast-domain"
+   ],
+   "misconceptions": []
+  },
+  {
+   "id": "vlan-broadcast-domain",
+   "name": "A VLAN is a broadcast domain",
+   "needs": [
+    "vlan"
+   ],
+   "usedLater": [
+    "vlan-advantages"
+   ],
+   "misconceptions": [
+    "VLANs block broadcasts"
+   ]
+  },
+  {
+   "id": "vlan-membership",
+   "name": "Membership by interface numbers, MAC addresses or a combination (book also IP)",
+   "needs": [
+    "vlan"
+   ],
+   "usedLater": [
+    "vlan-configuration"
+   ],
+   "misconceptions": [
+    "with MAC-based membership a new port changes the VLAN"
+   ]
+  },
+  {
+   "id": "vlan-configuration",
+   "name": "Configuration: manual, semiautomatic, automatic",
+   "needs": [
+    "vlan-membership"
+   ],
+   "usedLater": [],
+   "misconceptions": [
+    "interface numbers is a configuration type"
+   ]
+  },
+  {
+   "id": "vlan-switch-communication",
+   "name": "Switches share membership: table maintenance, frame tagging (IEEE 802.1Q, 1996), TDM",
+   "needs": [
+    "vlan"
+   ],
+   "usedLater": [
+    "vlan-advantages"
+   ],
+   "misconceptions": [
+    "802.1Q is the transparent switch standard (that is 802.1d)"
+   ]
+  },
+  {
+   "id": "vlan-advantages",
+   "name": "Cost and time, virtual work groups, security",
+   "needs": [
+    "vlan-broadcast-domain",
+    "vlan-switch-communication"
+   ],
+   "usedLater": [],
+   "misconceptions": []
+  }
+ ],
+ "pageMap": [
+  {
+   "pages": [
+    1
+   ],
+   "slides": [
+    "connecting-devices-and-vlans"
+   ]
+  },
+  {
+   "pages": [
+    2
+   ],
+   "slides": [
+    "connecting-devices-and-vlans"
+   ]
+  },
+  {
+   "pages": [
+    3
+   ],
+   "slides": [
+    "shout-ask-or-mail"
+   ]
+  },
+  {
+   "pages": [
+    4
+   ],
+   "slides": [
+    "shout-ask-or-mail"
+   ]
+  },
+  {
+   "pages": [
+    5
+   ],
+   "slides": [
+    "how-many-layers-each-device-understands"
+   ]
+  },
+  {
+   "pages": [
+    6
+   ],
+   "slides": [
+    "how-many-layers-each-device-understands"
+   ]
+  },
+  {
+   "pages": [
+    7
+   ],
+   "slides": [
+    "a-repeater-regenerates-it-doesnt-amplify"
+   ]
+  },
+  {
+   "pages": [
+    8
+   ],
+   "slides": [
+    "a-repeater-regenerates-it-doesnt-amplify"
+   ]
+  },
+  {
+   "pages": [
+    9
+   ],
+   "slides": [
+    "a-hub-is-a-multiport-repeater"
+   ]
+  },
+  {
+   "pages": [
+    10
+   ],
+   "slides": [
+    "stacking-hubs-to-go-further"
+   ]
+  },
+  {
+   "pages": [
+    11
+   ],
+   "slides": [
+    "the-receptionist-who-knows-every-desk"
+   ]
+  },
+  {
+   "pages": [
+    12
+   ],
+   "slides": [
+    "the-receptionist-who-knows-every-desk"
+   ]
+  },
+  {
+   "pages": [
+    13
+   ],
+   "slides": [
+    "why-the-switch-replaced-the-hub"
+   ]
+  },
+  {
+   "pages": [
+    14
+   ],
+   "slides": [
+    "invisible-on-purpose"
+   ]
+  },
+  {
+   "pages": [
+    15
+   ],
+   "slides": [
+    "how-a-switch-teaches-itself"
+   ]
+  },
+  {
+   "pages": [
+    16
+   ],
+   "slides": [
+    "how-a-switch-teaches-itself"
+   ]
+  },
+  {
+   "pages": [
+    17
+   ],
+   "slides": [
+    "watch-the-table-fill"
+   ]
+  },
+  {
+   "pages": [
+    18
+   ],
+   "slides": [
+    "watch-the-table-fill"
+   ]
+  },
+  {
+   "pages": [
+    19
+   ],
+   "slides": [
+    "when-a-backup-switch-makes-things-worse"
+   ]
+  },
+  {
+   "pages": [
+    20
+   ],
+   "slides": [
+    "copies-that-never-stop"
+   ]
+  },
+  {
+   "pages": [
+    21
+   ],
+   "slides": [
+    "keep-the-cables-remove-the-loop-logically"
+   ]
+  },
+  {
+   "pages": [
+    22
+   ],
+   "slides": [
+    "a-small-tree-worked-out"
+   ]
+  },
+  {
+   "pages": [
+    23
+   ],
+   "slides": [
+    "move-the-root-cut-a-cable"
+   ]
+  },
+  {
+   "pages": [
+    24
+   ],
+   "slides": [
+    "move-the-root-cut-a-cable"
+   ]
+  },
+  {
+   "pages": [
+    25
+   ],
+   "slides": [
+    "spanning-tree-on-a-bigger-system"
+   ]
+  },
+  {
+   "pages": [
+    26
+   ],
+   "slides": [
+    "spanning-tree-on-a-bigger-system",
+    "which-ports-block-and-why"
+   ]
+  },
+  {
+   "pages": [
+    27
+   ],
+   "slides": [
+    "the-post-office-between-networks"
+   ]
+  },
+  {
+   "pages": [
+    28
+   ],
+   "slides": [
+    "the-post-office-between-networks"
+   ]
+  },
+  {
+   "pages": [
+    29
+   ],
+   "slides": [
+    "four-claims-about-who-changes-what"
+   ]
+  },
+  {
+   "pages": [
+    30
+   ],
+   "slides": [
+    "four-claims-about-who-changes-what"
+   ]
+  },
+  {
+   "pages": [
+    31
+   ],
+   "slides": [
+    "hub-vs-switch-vs-router"
+   ]
+  },
+  {
+   "pages": [
+    32
+   ],
+   "slides": [
+    "the-problem-moving-people-means-moving"
+   ]
+  },
+  {
+   "pages": [
+    33
+   ],
+   "slides": [
+    "a-vlan-is-a-lan-defined-in-software"
+   ]
+  },
+  {
+   "pages": [
+    34
+   ],
+   "slides": [
+    "a-vlan-is-a-lan-defined-in-software"
+   ]
+  },
+  {
+   "pages": [
+    35
+   ],
+   "slides": [
+    "a-vlan-is-a-lan-defined-in-software"
+   ]
+  },
+  {
+   "pages": [
+    36
+   ],
+   "slides": [
+    "a-vlan-a-broadcast-domain"
+   ]
+  },
+  {
+   "pages": [
+    37
+   ],
+   "slides": [
+    "how-the-switch-decides-who-is-in-which-vlan"
+   ]
+  },
+  {
+   "pages": [
+    38
+   ],
+   "slides": [
+    "who-puts-a-station-into-its-vlan"
+   ]
+  },
+  {
+   "pages": [
+    39
+   ],
+   "slides": [
+    "match-the-scenario"
+   ]
+  },
+  {
+   "pages": [
+    40
+   ],
+   "slides": [
+    "match-the-scenario"
+   ]
+  },
+  {
+   "pages": [
+    41
+   ],
+   "slides": [
+    "how-switches-agree-on-vlan-membership"
+   ]
+  },
+  {
+   "pages": [
+    42
+   ],
+   "slides": [
+    "what-a-vlan-buys-you"
+   ]
+  },
+  {
+   "pages": [
+    43
+   ],
+   "slides": [
+    "cross-building-project"
+   ]
+  },
+  {
+   "pages": [
+    44
+   ],
+   "slides": [
+    "the-chapter-in-five-lines"
+   ]
+  },
+  {
+   "pages": [
+    45
+   ],
+   "slides": [
+    "the-chapter-in-five-lines"
+   ]
+  }
+ ],
+ "outline": [
+  {
+   "slide": "connecting-devices-and-vlans",
+   "does": "Improve lightly. Opens from Chapter 4 (one shared cable, MAC addresses, collisions), states the chapter's single idea (a device is defined by how many layers it reads) and the professor's four learning outcomes in words."
+  },
+  {
+   "slide": "shout-ask-or-mail",
+   "does": "Improve lightly. Class activity 1 as the professor places it (warm-up), solved with his answers and the reason for each; ends on \"how much the deliverer understands about the address\", which the layers slide makes precise."
+  },
+  {
+   "slide": "how-many-layers-each-device-understands",
+   "does": "Improve lightly. Says what reading each layer gives a device, then the four device categories with their other names; the gateway is placed and set aside."
+  },
+  {
+   "slide": "a-repeater-regenerates-it-doesnt-amplify",
+   "does": "Rework. Problem first (attenuation, the 100 m limit), then regenerate vs amplify with a why box, the professor's two-direction repeater figure drawn, and no filtering with its reason; ends by turning the repeater into a hub."
+  },
+  {
+   "slide": "a-hub-is-a-multiport-repeater",
+   "does": "Improve lightly. The professor's four-station hub case narrated (A to B: B keeps, C and D discard), the three properties, and the wasted-copies count."
+  },
+  {
+   "slide": "check-who-gets-a-hub-frame-bdb7",
+   "does": "Check on the hub: every other port, only B keeps it."
+  },
+  {
+   "slide": "stacking-hubs-to-go-further",
+   "does": "Improve lightly. The 100 m limit, why a hub can start a new cable run, the reach worked out (4 x 100 = 400 m versus 2 x 100 = 200 m), and the refutation: still one collision domain (term restated from Chapter 4)."
+  },
+  {
+   "slide": "check-hub-hierarchy-89ae",
+   "does": "Check on the hierarchy misconception."
+  },
+  {
+   "slide": "the-receptionist-who-knows-every-desk",
+   "does": "Improve lightly. Opens on the need to split a network; filtering defined with the switching table in the slide; the professor's lookup (frame for B in at port 1, out of port 2 only) as the worked example; never changes MACs; different physical layers, same data-link layer, each with its reason."
+  },
+  {
+   "slide": "why-the-switch-replaced-the-hub",
+   "does": "Improve lightly. The professor's comparison table, then the reason for each row (shared medium vs own port with full duplex; store the frame to change rate); errata flag kept as a muted line without pointing at a slide."
+  },
+  {
+   "slide": "check-switch-facts-7381",
+   "does": "Check on mixed rates and media."
+  },
+  {
+   "slide": "invisible-on-purpose",
+   "does": "Improve lightly. Opens on where the table comes from, defines transparent with the professor's advantages (page 15), and the three 802.1d criteria as formula rows; says why loop-free needs its own section."
+  },
+  {
+   "slide": "how-a-switch-teaches-itself",
+   "does": "Improve lightly. Source vs destination roles, the professor's two cases, why flooding beats dropping, and the professor's four-frame table as a full trace table in the slide."
+  },
+  {
+   "slide": "watch-the-table-fill",
+   "does": "Rework into Class activity 3 where the professor places it: the activity box, then each frame solved with its reason (which earlier frame taught the destination), the professor's answer as the Remember line."
+  },
+  {
+   "slide": "check-empty-switch-table-eefe",
+   "does": "Check rewritten on a half-full table (C to D floods 1, 2, 4, learns C) so it no longer repeats the activity's first frame."
+  },
+  {
+   "slide": "when-a-backup-switch-makes-things-worse",
+   "does": "Improve lightly. Picks up \"the arrival port tells the truth\"; single point of failure, the redundant switch, the loop, and the professor's four numbered steps; the break-it model with three wirings."
+  },
+  {
+   "slide": "copies-that-never-stop",
+   "does": "New (page 20). The textbook's four panels with both tables as a table: A, port 1 flips to A, port 2; why the tables lie; then the variations the book asks about (B to C on one LAN, hubs replaced by switches)."
+  },
+  {
+   "slide": "keep-the-cables-remove-the-loop-logically",
+   "does": "Improve lightly. Why removing the switch is no fix; switch ID and cost defined; the four steps as formula rows; why exactly one path remains (why box); blocking defined."
+  },
+  {
+   "slide": "a-small-tree-worked-out",
+   "does": "Improve lightly. The professor's ID 1/12/20/31 network with every hop count in the steps, and why S2-S3 is the link that blocks."
+  },
+  {
+   "slide": "check-how-loops-are-removed-3d25",
+   "does": "Check on the logical (blocking) fix."
+  },
+  {
+   "slide": "move-the-root-cut-a-cable",
+   "does": "Rework into Class activity 4 where the professor places it: the activity, the root by smallest ID (not the name S1), hop counts, the blocked link with its reason; the lab model follows."
+  },
+  {
+   "slide": "check-find-root-and-block-2fab",
+   "does": "Transfer check with new IDs."
+  },
+  {
+   "slide": "spanning-tree-on-a-bigger-system",
+   "does": "Rework. Port list in words, the graph with costs 1 and 0 and why, the full shortest-path table with every sum, the ties named, the textbook's choice."
+  },
+  {
+   "slide": "which-ports-block-and-why",
+   "does": "Rework. Each switch's ports judged in turn, the loop S5 port 1 would close, the count check 11 ports = 8 tree links (9 nodes - 1) + 3 blocking; the break-it model; ends on the tree still being one network."
+  },
+  {
+   "slide": "the-post-office-between-networks",
+   "does": "Improve lightly. Router defined against the one-network devices, the professor's figure described, the three differences (page 28) as a numbered list, local jurisdiction as a why box with the boarding pass restated, Alice's frame stepped."
+  },
+  {
+   "slide": "one-frame-four-destinations",
+   "does": "Improve lightly (extra). The three rules applied to four destinations, every outcome stated in the text; the broadcast inference flagged."
+  },
+  {
+   "slide": "four-claims-about-who-changes-what",
+   "does": "New: Class activity 5 where the professor places it (pages 29 and 30), solved with the layer reason for each statement."
+  },
+  {
+   "slide": "hub-vs-switch-vs-router",
+   "does": "Improve. The professor's table plus a row for the table each device searches (P6-1), overhead explained (Q6-10, Q6-11), collision and broadcast domains counted; ends on the switched LAN being one broadcast domain, which opens VLANs."
+  },
+  {
+   "slide": "check-which-device-0320",
+   "does": "Check: router connects networks and changes MACs."
+  },
+  {
+   "slide": "the-problem-moving-people-means-moving",
+   "does": "Improve. The professor's three-group figure drawn (3, 2, 4 computers) with the two engineers marked; the cable decides two things at once, which the VLAN separates."
+  },
+  {
+   "slide": "a-vlan-is-a-lan-defined-in-software",
+   "does": "Improve lightly. Definition, the textbook's nine-station VLAN switch, this week and next week as the professor shows, then VLANs across switches (page 35)."
+  },
+  {
+   "slide": "a-vlan-a-broadcast-domain",
+   "does": "Improve lightly. Broadcast restated, the professor's six-station case, broadcast domain defined, refutation (limit, not block)."
+  },
+  {
+   "slide": "check-vlan-broadcast-97a4",
+   "does": "Check on the broadcast domain."
+  },
+  {
+   "slide": "how-the-switch-decides-who-is-in-which-vlan",
+   "does": "Improve lightly. The three bases with the professor's values; the book's IP basis as a note (Q6-8); the port vs MAC move worked on the laptop."
+  },
+  {
+   "slide": "who-puts-a-station-into-its-vlan",
+   "does": "Improve lightly. Configuration vs membership, the three ways, the admin-work model."
+  },
+  {
+   "slide": "match-the-scenario",
+   "does": "New: Class activity 6 where the professor places it, solved by first sorting who-does-it from what-it-is-based-on."
+  },
+  {
+   "slide": "check-laptop-moves-port",
+   "does": "New check on the MAC-membership move trap (replaces two retired checks that repeated activity 6)."
+  },
+  {
+   "slide": "how-switches-agree-on-vlan-membership",
+   "does": "Improve lightly. Why switches must share membership, the three methods, 802.1Q vs 802.1d named apart, the tagging step player."
+  },
+  {
+   "slide": "what-a-vlan-buys-you",
+   "does": "Rework. The three advantages as a table, each tied to where it appeared in the chapter; security and reduced traffic from the broadcast domain (Q6-5 to Q6-7)."
+  },
+  {
+   "slide": "cross-building-project",
+   "does": "New: Class activity 7 where the professor places it, solved from the earlier slides; the two-building model moves here."
+  },
+  {
+   "slide": "review-802-1d-7bde",
+   "does": "Review check: 802.1d vs 802.1Q."
+  },
+  {
+   "slide": "review-vlan-sharing-3ad9",
+   "does": "Review check: the three VLAN sharing methods."
+  },
+  {
+   "slide": "the-chapter-in-five-lines",
+   "does": "Rework (was a drill). The professor's key takeaways as five lines, each with its reason, then Class activity 8 (exit ticket) solved, with the 802.1Q / 802.1d trap."
+  }
+ ],
+ "slideInfo": {
+  "connecting-devices-and-vlans": {
+   "pages": [
+    1,
+    2
+   ]
+  },
+  "shout-ask-or-mail": {
+   "pages": [
+    3,
+    4
+   ]
+  },
+  "how-many-layers-each-device-understands": {
+   "pages": [
+    5,
+    6
+   ],
+   "teaches": [
+    "device-layers"
+   ]
+  },
+  "a-repeater-regenerates-it-doesnt-amplify": {
+   "pages": [
+    7,
+    8
+   ],
+   "teaches": [
+    "repeater"
+   ],
+   "uses": [
+    "device-layers"
+   ]
+  },
+  "a-hub-is-a-multiport-repeater": {
+   "pages": [
+    9
+   ],
+   "teaches": [
+    "hub"
+   ],
+   "uses": [
+    "repeater"
+   ]
+  },
+  "check-who-gets-a-hub-frame-bdb7": {
+   "uses": [
+    "hub"
+   ]
+  },
+  "stacking-hubs-to-go-further": {
+   "pages": [
+    10
+   ],
+   "teaches": [
+    "hub-hierarchy"
+   ],
+   "uses": [
+    "hub"
+   ]
+  },
+  "check-hub-hierarchy-89ae": {
+   "uses": [
+    "hub-hierarchy"
+   ]
+  },
+  "the-receptionist-who-knows-every-desk": {
+   "pages": [
+    11,
+    12
+   ],
+   "teaches": [
+    "switch-filtering"
+   ],
+   "uses": [
+    "device-layers",
+    "hub"
+   ]
+  },
+  "why-the-switch-replaced-the-hub": {
+   "pages": [
+    13
+   ],
+   "teaches": [
+    "switch-vs-hub"
+   ],
+   "uses": [
+    "switch-filtering",
+    "hub"
+   ]
+  },
+  "check-switch-facts-7381": {
+   "uses": [
+    "switch-vs-hub",
+    "switch-filtering"
+   ]
+  },
+  "invisible-on-purpose": {
+   "pages": [
+    14
+   ],
+   "teaches": [
+    "transparent-switch"
+   ],
+   "uses": [
+    "switch-filtering"
+   ]
+  },
+  "how-a-switch-teaches-itself": {
+   "pages": [
+    15,
+    16
+   ],
+   "teaches": [
+    "switch-learning"
+   ],
+   "uses": [
+    "transparent-switch"
+   ]
+  },
+  "watch-the-table-fill": {
+   "pages": [
+    17,
+    18
+   ],
+   "uses": [
+    "switch-learning"
+   ]
+  },
+  "check-empty-switch-table-eefe": {
+   "uses": [
+    "switch-learning"
+   ]
+  },
+  "when-a-backup-switch-makes-things-worse": {
+   "pages": [
+    19
+   ],
+   "teaches": [
+    "loop-problem"
+   ],
+   "uses": [
+    "switch-learning"
+   ]
+  },
+  "copies-that-never-stop": {
+   "pages": [
+    20
+   ],
+   "uses": [
+    "loop-problem",
+    "switch-learning"
+   ]
+  },
+  "keep-the-cables-remove-the-loop-logically": {
+   "pages": [
+    21
+   ],
+   "teaches": [
+    "spanning-tree"
+   ],
+   "uses": [
+    "loop-problem",
+    "transparent-switch"
+   ]
+  },
+  "a-small-tree-worked-out": {
+   "pages": [
+    22
+   ],
+   "teaches": [
+    "stp-root-and-block"
+   ],
+   "uses": [
+    "spanning-tree"
+   ]
+  },
+  "check-how-loops-are-removed-3d25": {
+   "uses": [
+    "spanning-tree"
+   ]
+  },
+  "move-the-root-cut-a-cable": {
+   "pages": [
+    23,
+    24
+   ],
+   "uses": [
+    "stp-root-and-block"
+   ]
+  },
+  "check-find-root-and-block-2fab": {
+   "uses": [
+    "stp-root-and-block"
+   ]
+  },
+  "spanning-tree-on-a-bigger-system": {
+   "pages": [
+    25,
+    26
+   ],
+   "teaches": [
+    "stp-lan-graph"
+   ],
+   "uses": [
+    "stp-root-and-block"
+   ]
+  },
+  "which-ports-block-and-why": {
+   "pages": [
+    26
+   ],
+   "uses": [
+    "stp-lan-graph"
+   ]
+  },
+  "the-post-office-between-networks": {
+   "pages": [
+    27,
+    28
+   ],
+   "teaches": [
+    "router"
+   ],
+   "uses": [
+    "device-layers",
+    "switch-filtering"
+   ]
+  },
+  "one-frame-four-destinations": {
+   "uses": [
+    "router",
+    "switch-filtering"
+   ],
+   "extraWhy": "Applies the three router rules to the professor's Routers figure with four destinations (same switch, other switch, the Internet, a broadcast), so a switch and a router are compared on one frame; this working is what the professor does aloud and the book items P6-1 and Q6-10 need."
+  },
+  "four-claims-about-who-changes-what": {
+   "pages": [
+    29,
+    30
+   ],
+   "uses": [
+    "router",
+    "hub",
+    "switch-filtering"
+   ]
+  },
+  "hub-vs-switch-vs-router": {
+   "pages": [
+    31
+   ],
+   "teaches": [
+    "device-comparison"
+   ],
+   "uses": [
+    "router",
+    "hub",
+    "switch-filtering"
+   ]
+  },
+  "check-which-device-0320": {
+   "uses": [
+    "device-comparison"
+   ]
+  },
+  "the-problem-moving-people-means-moving": {
+   "pages": [
+    32
+   ],
+   "teaches": [
+    "vlan-problem"
+   ],
+   "uses": [
+    "device-comparison"
+   ]
+  },
+  "a-vlan-is-a-lan-defined-in-software": {
+   "pages": [
+    33,
+    34,
+    35
+   ],
+   "teaches": [
+    "vlan"
+   ],
+   "uses": [
+    "vlan-problem"
+   ]
+  },
+  "a-vlan-a-broadcast-domain": {
+   "pages": [
+    36
+   ],
+   "teaches": [
+    "vlan-broadcast-domain"
+   ],
+   "uses": [
+    "vlan"
+   ]
+  },
+  "check-vlan-broadcast-97a4": {
+   "uses": [
+    "vlan-broadcast-domain"
+   ]
+  },
+  "how-the-switch-decides-who-is-in-which-vlan": {
+   "pages": [
+    37
+   ],
+   "teaches": [
+    "vlan-membership"
+   ],
+   "uses": [
+    "vlan"
+   ]
+  },
+  "who-puts-a-station-into-its-vlan": {
+   "pages": [
+    38
+   ],
+   "teaches": [
+    "vlan-configuration"
+   ],
+   "uses": [
+    "vlan-membership"
+   ]
+  },
+  "match-the-scenario": {
+   "pages": [
+    39,
+    40
+   ],
+   "uses": [
+    "vlan-configuration",
+    "vlan-membership"
+   ]
+  },
+  "check-laptop-moves-port": {
+   "uses": [
+    "vlan-membership"
+   ]
+  },
+  "how-switches-agree-on-vlan-membership": {
+   "pages": [
+    41
+   ],
+   "teaches": [
+    "vlan-switch-communication"
+   ],
+   "uses": [
+    "vlan",
+    "transparent-switch"
+   ]
+  },
+  "what-a-vlan-buys-you": {
+   "pages": [
+    42
+   ],
+   "teaches": [
+    "vlan-advantages"
+   ],
+   "uses": [
+    "vlan-broadcast-domain",
+    "vlan-switch-communication"
+   ]
+  },
+  "cross-building-project": {
+   "pages": [
+    43
+   ],
+   "uses": [
+    "vlan-advantages",
+    "vlan-switch-communication",
+    "vlan-membership"
+   ]
+  },
+  "review-802-1d-7bde": {
+   "uses": [
+    "transparent-switch",
+    "vlan-switch-communication"
+   ]
+  },
+  "review-vlan-sharing-3ad9": {
+   "uses": [
+    "vlan-switch-communication",
+    "spanning-tree"
+   ]
+  },
+  "the-chapter-in-five-lines": {
+   "pages": [
+    44,
+    45
+   ],
+   "uses": [
+    "hub",
+    "switch-learning",
+    "spanning-tree",
+    "router",
+    "vlan-broadcast-domain",
+    "vlan-switch-communication"
+   ]
+  }
+ },
+ "assessment": [
+  {
+   "item": "QB:CA6-W1",
+   "needs": [
+    "device-layers"
+   ],
+   "taughtOn": [
+    "shout-ask-or-mail",
+    "how-many-layers-each-device-understands"
+   ]
+  },
+  {
+   "item": "QB:CA6-SW1",
+   "needs": [
+    "switch-learning"
+   ],
+   "taughtOn": [
+    "how-a-switch-teaches-itself",
+    "watch-the-table-fill"
+   ]
+  },
+  {
+   "item": "QB:CA6-ST1",
+   "needs": [
+    "stp-root-and-block"
+   ],
+   "taughtOn": [
+    "a-small-tree-worked-out",
+    "move-the-root-cut-a-cable"
+   ]
+  },
+  {
+   "item": "QB:CA6-TF1",
+   "needs": [
+    "router",
+    "switch-filtering",
+    "hub"
+   ],
+   "taughtOn": [
+    "the-post-office-between-networks",
+    "four-claims-about-who-changes-what"
+   ]
+  },
+  {
+   "item": "QB:CA6-VL1",
+   "needs": [
+    "vlan-configuration",
+    "vlan-membership"
+   ],
+   "taughtOn": [
+    "how-the-switch-decides-who-is-in-which-vlan",
+    "who-puts-a-station-into-its-vlan",
+    "match-the-scenario"
+   ]
+  },
+  {
+   "item": "QB:CA6-PR1",
+   "needs": [
+    "vlan-advantages",
+    "vlan-switch-communication",
+    "vlan-membership"
+   ],
+   "taughtOn": [
+    "a-vlan-is-a-lan-defined-in-software",
+    "how-switches-agree-on-vlan-membership",
+    "what-a-vlan-buys-you",
+    "cross-building-project"
+   ]
+  },
+  {
+   "item": "QB:CA6-EX1",
+   "needs": [
+    "hub",
+    "switch-learning",
+    "spanning-tree",
+    "vlan-switch-communication"
+   ],
+   "taughtOn": [
+    "the-chapter-in-five-lines"
+   ]
+  },
+  {
+   "item": "QB:Q6-3",
+   "needs": [
+    "hub"
+   ],
+   "taughtOn": [
+    "a-hub-is-a-multiport-repeater"
+   ]
+  },
+  {
+   "item": "QB:Q6-1",
+   "needs": [
+    "switch-filtering"
+   ],
+   "taughtOn": [
+    "the-receptionist-who-knows-every-desk"
+   ]
+  },
+  {
+   "item": "QB:Q6-9",
+   "needs": [
+    "switch-filtering"
+   ],
+   "taughtOn": [
+    "the-receptionist-who-knows-every-desk",
+    "hub-vs-switch-vs-router"
+   ]
+  },
+  {
+   "item": "QB:Q6-2",
+   "needs": [
+    "transparent-switch"
+   ],
+   "taughtOn": [
+    "invisible-on-purpose"
+   ]
+  },
+  {
+   "item": "QB:Q6-4",
+   "needs": [
+    "spanning-tree"
+   ],
+   "taughtOn": [
+    "keep-the-cables-remove-the-loop-logically",
+    "which-ports-block-and-why"
+   ]
+  },
+  {
+   "item": "QB:P6-2",
+   "needs": [
+    "loop-problem"
+   ],
+   "taughtOn": [
+    "copies-that-never-stop"
+   ]
+  },
+  {
+   "item": "QB:P6-3",
+   "needs": [
+    "loop-problem",
+    "switch-learning"
+   ],
+   "taughtOn": [
+    "copies-that-never-stop"
+   ]
+  },
+  {
+   "item": "QB:P6-45",
+   "needs": [
+    "loop-problem"
+   ],
+   "taughtOn": [
+    "copies-that-never-stop"
+   ]
+  },
+  {
+   "item": "QB:P6-6",
+   "needs": [
+    "stp-lan-graph"
+   ],
+   "taughtOn": [
+    "spanning-tree-on-a-bigger-system",
+    "which-ports-block-and-why"
+   ]
+  },
+  {
+   "item": "QB:P6-7",
+   "needs": [
+    "stp-lan-graph"
+   ],
+   "taughtOn": [
+    "spanning-tree-on-a-bigger-system",
+    "which-ports-block-and-why"
+   ]
+  },
+  {
+   "item": "QB:P6-1",
+   "needs": [
+    "device-comparison"
+   ],
+   "taughtOn": [
+    "hub-vs-switch-vs-router"
+   ]
+  },
+  {
+   "item": "QB:Q6-10",
+   "needs": [
+    "device-comparison"
+   ],
+   "taughtOn": [
+    "hub-vs-switch-vs-router"
+   ]
+  },
+  {
+   "item": "QB:Q6-11",
+   "needs": [
+    "device-comparison"
+   ],
+   "taughtOn": [
+    "hub-vs-switch-vs-router"
+   ]
+  },
+  {
+   "item": "QB:Q6-5",
+   "needs": [
+    "vlan",
+    "vlan-advantages"
+   ],
+   "taughtOn": [
+    "a-vlan-is-a-lan-defined-in-software",
+    "what-a-vlan-buys-you"
+   ]
+  },
+  {
+   "item": "QB:Q6-6",
+   "needs": [
+    "vlan-broadcast-domain",
+    "vlan-advantages"
+   ],
+   "taughtOn": [
+    "a-vlan-a-broadcast-domain",
+    "what-a-vlan-buys-you"
+   ]
+  },
+  {
+   "item": "QB:Q6-7",
+   "needs": [
+    "vlan-broadcast-domain",
+    "vlan-advantages"
+   ],
+   "taughtOn": [
+    "a-vlan-a-broadcast-domain",
+    "what-a-vlan-buys-you"
+   ]
+  },
+  {
+   "item": "QB:Q6-8",
+   "needs": [
+    "vlan-membership"
+   ],
+   "taughtOn": [
+    "how-the-switch-decides-who-is-in-which-vlan"
+   ]
+  },
+  {
+   "item": "EX:repeater-vs-amplifier",
+   "needs": [
+    "repeater"
+   ],
+   "taughtOn": [
+    "a-repeater-regenerates-it-doesnt-amplify"
+   ]
+  },
+  {
+   "item": "EX:hub-collision-domains",
+   "needs": [
+    "hub-hierarchy",
+    "device-comparison"
+   ],
+   "taughtOn": [
+    "stacking-hubs-to-go-further",
+    "hub-vs-switch-vs-router"
+   ]
+  },
+  {
+   "item": "EX:switch-trace-new-frames",
+   "needs": [
+    "switch-learning"
+   ],
+   "taughtOn": [
+    "how-a-switch-teaches-itself",
+    "watch-the-table-fill"
+   ]
+  },
+  {
+   "item": "EX:same-data-link-layer",
+   "needs": [
+    "switch-filtering",
+    "switch-vs-hub"
+   ],
+   "taughtOn": [
+    "the-receptionist-who-knows-every-desk",
+    "why-the-switch-replaced-the-hub"
+   ]
+  },
+  {
+   "item": "EX:loop-table-state",
+   "needs": [
+    "loop-problem"
+   ],
+   "taughtOn": [
+    "copies-that-never-stop"
+   ]
+  },
+  {
+   "item": "EX:stp-new-ids",
+   "needs": [
+    "stp-root-and-block"
+   ],
+   "taughtOn": [
+    "a-small-tree-worked-out",
+    "move-the-root-cut-a-cable"
+   ]
+  },
+  {
+   "item": "EX:stp-lan-graph-cost",
+   "needs": [
+    "stp-lan-graph"
+   ],
+   "taughtOn": [
+    "spanning-tree-on-a-bigger-system"
+   ]
+  },
+  {
+   "item": "EX:blocked-port-count",
+   "needs": [
+    "stp-lan-graph"
+   ],
+   "taughtOn": [
+    "which-ports-block-and-why"
+   ]
+  },
+  {
+   "item": "EX:router-frame-addresses",
+   "needs": [
+    "router"
+   ],
+   "taughtOn": [
+    "the-post-office-between-networks",
+    "one-frame-four-destinations"
+   ]
+  },
+  {
+   "item": "EX:router-ignores-frame",
+   "needs": [
+    "router"
+   ],
+   "taughtOn": [
+    "the-post-office-between-networks"
+   ]
+  },
+  {
+   "item": "EX:vlan-broadcast-count",
+   "needs": [
+    "vlan-broadcast-domain"
+   ],
+   "taughtOn": [
+    "a-vlan-a-broadcast-domain"
+   ]
+  },
+  {
+   "item": "EX:membership-port-vs-mac",
+   "needs": [
+    "vlan-membership"
+   ],
+   "taughtOn": [
+    "how-the-switch-decides-who-is-in-which-vlan"
+   ]
+  },
+  {
+   "item": "EX:config-type",
+   "needs": [
+    "vlan-configuration"
+   ],
+   "taughtOn": [
+    "who-puts-a-station-into-its-vlan",
+    "match-the-scenario"
+   ]
+  },
+  {
+   "item": "EX:8021q-vs-8021d",
+   "needs": [
+    "vlan-switch-communication",
+    "transparent-switch"
+   ],
+   "taughtOn": [
+    "invisible-on-purpose",
+    "how-switches-agree-on-vlan-membership"
+   ]
+  }
+ ],
+ "retired": {
+  "note": "Slide ids retired by the v2 rewrite (kept in ids.lock.json as retired, with aliases to the slide that now teaches the content).",
+  "cut": {
+   "be-the-switch": "drill of class activity 3; the activity is solved on watch-the-table-fill and its answer field is Practice CA6-SW1 (pending/ch6-practice.md)",
+   "find-the-tree": "drill of class activity 4 with random networks; solved on move-the-root-cut-a-cable; Practice CA6-ST1 and the generator go to Practice",
+   "which-ports-block": "recall drill on the textbook system; taught on which-ports-block-and-why; Practice",
+   "put-the-steps-in-order": "order drill on the four steps; taught on keep-the-cables-remove-the-loop-logically; Practice",
+   "does-the-vlan-change": "random membership/configuration drill; taught on how-the-switch-decides-who-is-in-which-vlan and match-the-scenario; Practice",
+   "count-the-domains": "random domain-counting drill (Ch4 and Ch6); domains taught on stacking-hubs-to-go-further, hub-vs-switch-vs-router and a-vlan-a-broadcast-domain; Practice",
+   "check-router-interface-9519": "repeated item 4 of class activity 5, now solved on four-claims-about-who-changes-what",
+   "check-grouping-by-ports-c0c5": "repeated item 4 of class activity 6, now solved on match-the-scenario",
+   "check-configuration-type-f070": "repeated item 3 of class activity 6, now solved on match-the-scenario",
+   "break-the-tree": "the Try-it model slide became the reasoning slide which-ports-block-and-why (same model, new content, so a new id)",
+   "follow-a-frame-across-the-slides-network": "title pointed at the slide; content reworked as one-frame-four-destinations",
+   "fill-in-the-blanks": "the exit-ticket drill became the closing slide the-chapter-in-five-lines (key takeaways plus class activity 8 solved)"
+  }
+ }
+}

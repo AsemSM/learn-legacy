@@ -1,0 +1,30 @@
+0 start h1145 
+1 one-cable h1458 
+2 rivals h1742 
+3 ieee802 h1566 
+4 manchester h1551 
+7 frame h1481 
+8 frame-size h1750 
+9 why-limits h1475 
+10 best-effort h1693 
+13 mac h1491 
+14 line-order h1392 
+15 three-types h1616 
+16 read-hex h1126 
+18 two-addresses h1681 small: 11.0px x8 [1|2|4]; 12.0px x12 [2|1|1]
+19 arp h1603 
+20 arp-far h1484 
+23 names10 h1523 
+24 efficiency h1063 scroll: nt-disp auto 100>28
+25 bridge h1449 
+26 switch-domains h1533 
+27 full-duplex h1510 
+30 ten-times h1556 
+31 fast-signal h1606 
+32 gigabit-mac h1625 
+33 gigabit-cables h1543 
+34 ten-gig h1493 
+35 what-survived h1665 
+37 topologies h1979 
+39 finish h1964 
+ERR []

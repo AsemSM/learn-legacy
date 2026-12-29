@@ -1,0 +1,241 @@
+## start | Can you still do every kind of question?
+You have studied the chapters. Tonight is only a check: one short page for each kind of question, from every chapter of the final.
+Every page has two sides. On one side is the method, on the other the same method on real numbers. Cover the numbers, do the example on paper, then compare.
+If you get it right, go on. If not, the link on the page opens the slide that teaches it.
+[figure] 
+[remember] Do the examples with a pen. Reading them feels like knowing them.
+
+## range | One address is given. Find its network.
+The address is 172.16.75.200/20. You want the first address, the last address and how many there are.
+Find the byte that the prefix cuts. 20 = 8 + 8 + 4, so it is byte 3, with 4 prefix bits inside.
+Write the mask of that byte: 4 ones give 11110000 = 240.
+Step = 256 − 240 = 16. Networks start at 0, 16, 32, 48, 64, 80.
+Take the start at or below your byte. For 75 that is 64.
+The last address has one less than the next start: 79. Every later byte is 255.
+Not clear? Open the fast way with one byte or masks.
+[figure] What Result Mask 255.255.240.0 First address 172.16.64.0 Last address 172.16.79.255 Addresses 232 − 20 = 212 = 4096 Usable by hosts 4096 − 2 = 4094
+[remember] Later bytes: all 0 in the first address, all 255 in the last one.
+
+## split | Divide a block among departments
+An office owns 200.10.5.0/24, 256 addresses. Its departments need 10, 120 and 60 addresses.
+Round each need up to a power of 2: 16, 128, 64.
+Add them up: 208 fits into 256.
+Sort from large to small, so that every block starts at a multiple of its own size.
+Place them one after the other. Last = first + size − 1.
+Prefix: 128 = 27, so 32 − 7 = 25.
+48 addresses are left, from .208 on. As blocks: 200.10.5.208/28 (16) and 200.10.5.224/27 (32).
+Not clear? Open dividing a block or the leftover blocks.
+[figure] Needs Gets Block Last address 120 128 200.10.5.0/25 200.10.5.127 60 64 200.10.5.128/26 200.10.5.191 10 16 200.10.5.192/28 200.10.5.207
+[remember] Read the question: 60 hosts need 62 addresses, because the first and the last one are not for hosts.
+
+## delay | How long does the packet take?
+A packet of 1500 bytes crosses a 10 Mbps link that is 2000 km long. The signal travels at 2 × 108 m/s.
+Bytes to bits: 1500 × 8 = 12,000 bits.
+Transmission delay = bits / rate. It is the time to push the whole packet out.
+Propagation delay = distance / speed. It is the trip of one bit.
+Add them. The last bit arrives after both.
+In a router come two more: processing (the work on the packet) and queuing (the wait in line). Along a path, the throughput is the rate of the slowest link.
+Not clear? Open the two delays or datagram or virtual circuit.
+[figure] Delay Sum Result Transmission 12,000 / 10,000,000 1.2 ms Propagation 2,000,000 / 200,000,000 10 ms Together 1.2 + 10 11.2 ms
+[remember] A longer packet changes only transmission. A longer cable changes only propagation.
+
+## dv | Update a distance vector
+Router A has a link to B with cost 2 and a link to C with cost 5. B and C tell A what each destination costs from them.
+For every destination: link to the neighbor + the neighbor's cost.
+Keep the smallest sum.
+The neighbor that gave it is the next hop.
+When a link breaks, the bad news spreads slowly and the costs keep rising: count to infinity. With split horizon a router does not tell a neighbor about a route that goes through that neighbor. With poisoned reverse it does tell, but with the cost infinity.
+Not clear? Open the rule or count to infinity.
+[figure] To Via B Via C A writes D 2 + 7 = 9 5 + 1 = 6 6, next hop C E 2 + 3 = 5 5 + 4 = 9 5, next hop B
+[remember] In round 2 use only the vectors of round 1, not numbers you just changed.
+
+## dijkstra | Dijkstra, row by row
+The links are A to B 2, A to C 5, B to C 1, B to D 7 and C to D 3. Start at A.
+The cheapest node outside the tree joins. Its cost is now final.
+Try each of its links: cost of the new node + link. If that is smaller, write it down with the letter of the new node.
+Repeat until every node has joined.
+Reading the table: the letter is the router just before. D came from C, C came from B, B came from A. So the path is A, B, C, D, and the next hop from A to D is B.
+Not clear? Open Dijkstra or from letters to next hops.
+[figure] Joins B C D A 2 (A) 5 (A) not known B 2 (A) 3 (B) 9 (B) C 3 (B) 6 (C) D 6 (C)
+[remember] The letter in the table is the previous router, not the next hop. Trace back to the root first.
+
+## protocols | RIP, OSPF and BGP side by side
+Inside one autonomous system (AS): RIP or OSPF. Between autonomous systems: BGP.
+RIP update: add 1 hop to everything received. Take the route if it is new, if it is cheaper, or if it comes from the router you already use, even when it got worse.
+BGP choice: first drop paths that contain your own AS, because they are loops. Then take the highest LOCAL-PREF, and only then the shortest AS path.
+eBGP runs between two ASs. iBGP runs between every pair of routers inside one AS: 4 routers need 4 × 3 / 2 = 6 sessions.
+Not clear? Open the RIP update or the BGP choice.
+[figure]  RIP OSPF BGP Method distance vector link state path vector Tells neighbors its whole area its sessions Cost hops, 16 = infinity sum of link costs policy first Runs on UDP IP, protocol 89 TCP, port 179
+[remember] Distance vector tells the neighbors about everyone. Link state tells everyone about the neighbors.
+
+## stuffing | Stuffing: hide the flag in the data
+The receiver ends the frame when it sees a flag. So the same pattern inside the data must be marked.
+Bytes: put an escape E before every flag F and before every E of the data.
+Bits: the flag is 01111110. After every five 1s in a row add a 0, also when the next bit is already a 0. Then start counting again.
+The receiver does the reverse: it drops each added E and keeps the byte behind it, or drops the 0 after five 1s.
+Stop-and-Wait: send one frame, wait for its ACK. No ACK before the timer ends: send the same frame again.
+Not clear? Open byte stuffing or bit stuffing.
+[figure]  Bytes Bits Data A F E B 0 11111 1 0 11111 0 Sent between the flags A E F E E B 0 11111 0 1 0 11111 0 0 Added 2 bytes 2 bits
+[remember] Five 1s: a 0 always follows, whatever comes next.
+
+## crc | CRC: compute the check bits
+The data is 110101 and the divisor is 1011.
+The divisor has 4 bits, so append 3 zeros: 110101000.
+Put the divisor under the first 1 and XOR: same gives 0, different gives 1.
+Go to the next 1 that is left and repeat, until the divisor no longer fits.
+The last 3 bits are the remainder. Write them in place of the zeros.
+The remainder is 111, so the sender sends 110101111. The receiver divides that whole word. Remainder 000: accept.
+Not clear? Open the division or a longer example.
+[figure] Bits above the divisor XOR with 1011 gives 1101 0110 1100 0111 1111 0100 1000 0011 1100 0111
+[remember] The sender appends zeros. The receiver appends nothing.
+
+## hamming | Hamming: find the wrong bit
+The data is 1011. Parity bits sit at positions 1, 2 and 4, the data at 7, 6, 5 and 3.
+Check 1 covers positions 1, 3, 5, 7. Check 2 covers 2, 3, 6, 7. Check 4 covers 4, 5, 6, 7.
+The sender picks each parity bit so that its check has an even number of 1s. Here that gives 1010101, from position 7 down to 1.
+The receiver gets 1110101 and counts the 1s of every check again.
+It adds the numbers of the odd checks. The sum is the position of the wrong bit.
+Number of parity bits: the smallest r with 2r ≥ m + r + 1, where m is the number of data bits. For 4 data bits, r = 3.
+Not clear? Open the sender or the receiver.
+[figure] Received 1110101 Its bits How many 1s Check 4: 7, 6, 5, 4 1 1 1 0 3, odd Check 2: 7, 6, 3, 2 1 1 1 0 3, odd Check 1: 7, 5, 3, 1 1 1 1 1 4, even Wrong position 4 + 2 6
+[remember] Write the positions from right to left: 1 is on the right.
+
+## checksum | Checksum, and what each code can do
+Three words of 16 bits: 4500, C1A8 and 2B3C in hexadecimal.
+Add them in base 16: 131E4.
+The sum has 5 digits. Add the extra digit to the rest: 31E4 + 1 = 31E5.
+Take 15 minus each digit: CE1A. That is the checksum.
+The receiver adds all four words, wraps and complements. 0000 means accept.
+Hamming distance of two words: XOR them and count the 1s. The minimum distance is the smallest distance between any two codewords. With 5 a code can detect 4 errors, or correct 2.
+Not clear? Open the checksum or correcting errors.
+[figure] Code or goal What to know Detect s errors distance s + 1 Correct t errors distance 2t + 1 One parity bit catches odd numbers of errors, misses even ones CRC with r check bits catches every burst of up to r bits Checksum misses swapped words
+[remember] A burst is counted from the first wrong bit to the last one, good bits in between included.
+
+## aloha | ALOHA numbers
+Frames of 200 bits on a 200 kbps channel. All stations together send 500 frames per second.
+Frame time first: 200 / 200,000 = 1 ms.
+Load G = frames per frame time: 500 per second is 0.5 per ms, so G = 0.5.
+Pure: S = G × e−2G. Slotted: S = G × e−G.
+S is the part of the frame times with a success. One second has 1000 frame times, so multiply by 1000.
+Danger time: pure ALOHA two frame times, slotted ALOHA one frame time, CSMA one propagation time.
+Not clear? Open the same on paper or the danger time.
+[figure] Start Addresses Routing Frames and errors Sharing Local networks Signals Security Easy to mix up | Sent per second G Pure: arrive Slotted: arrive 250 0.25 152 195 500 0.5 184 (best) 303 1000 1 135 368 (best)
+[remember] Best case: pure 18.4% at G = 0.5, slotted 36.8% at G = 1.
+
+## csma | CSMA: listen, then send
+CSMA/CD (cable) listens while it sends. A collision must be heard before the frame ends. The signal goes there and the news comes back, so:
+smallest frame = rate × 2 × Tp
+At 100 Mbps with a propagation time of 2 μs: 100,000,000 × 0.000004 = 400 bits = 50 bytes.
+CSMA/CA (wireless) cannot hear a collision, so it avoids one: wait a gap, wait random slots, RTS, CTS, data, ACK.
+No collisions at all: reservation (ask in a minislot), polling (the primary asks each station), token (only its holder may send).
+Not clear? Open the three ways to wait or the smallest frame.
+[figure] Method Line is busy Line is free 1-persistent keep listening send at once Nonpersistent leave, come back after a random time send at once p-persistent keep listening send with probability p, else wait a slot
+[remember] Twice the propagation time, and the answer is in bits. Divide by 8 for bytes.
+
+## cdma | CDMA: mix and separate
+Station 1 sends the bit 0, station 3 sends the bit 1, the others are silent.
+Bit 1 is +1, bit 0 is −1, silent is 0.
+Each station multiplies its code by that number.
+Add the columns. That is the channel.
+To read a station: channel × its code, add up, divide by 4.
+Read station 3: 0 + 0 + 2 + 2 = 4, divided by 4 is +1, so bit 1. Read station 2, with the code +1 −1 +1 −1: 0 + 0 − 2 + 2 = 0, so it was silent.
+FDMA gives each station its own band all the time. TDMA gives the whole band in its own slot.
+Not clear? Open sending or the code table.
+[figure] Station Code Sends 1 (bit 0) +1 +1 +1 +1 −1 −1 −1 −1 3 (bit 1) +1 +1 −1 −1 +1 +1 −1 −1 Channel 0 0 −2 −2
+[remember] The result is always +1, −1 or 0. Anything else is a slip in the signs.
+
+## ethernet | Read an Ethernet frame
+In a dump of a frame the first 6 bytes are the destination, the next 6 the source, then 2 bytes of type and at the end 4 bytes of CRC.
+Type of address: look at the second hex digit. Even: unicast. Odd: multicast. All FF: broadcast.
+ARP finds the link-layer address for a known IP address. The request goes to all, the reply to one. If the destination is in another network, ask for the router.
+Why 64 bytes? At 10 Mbps the news of a collision needs up to 51.2 μs to come back, which is 512 bits.
+Not clear? Open reading a dump or ARP to another network.
+[figure] What Value Data 46 to 1500 bytes Frame 64 to 1518 bytes 4A:30:10:21:10:1A A is even: unicast 47:20:1B:2E:08:EE 7 is odd: multicast 10Base-T 100 m, twisted pair 10Base5 500 m, thick coax Full duplex no collisions, no CSMA/CD
+[remember] On the way, the IP addresses stay. The link-layer addresses change at every router.
+
+## switching | What does the switch do with this frame?
+A frame comes in. The switch does two things:
+Look up the destination. Known: out of that one port. Unknown or broadcast: out of every port but the one it came in on. Known on the same port: not forwarded.
+Learn the source: write down its address and the port.
+Count the domains: a switch with 4 ports has 4 collision domains and 1 broadcast domain.
+A VLAN is a LAN made in software, and each one is its own broadcast domain. Between two VLANs a packet needs a router. The trunk between two switches carries the frames of all VLANs, marked with a tag (802.1Q).
+Not clear? Open learning or VLANs.
+[figure]  Hub Switch Router Layers 1 1, 2 1, 2, 3 Reads nothing link-layer address IP address too Splits collisions no yes yes Splits broadcasts no no yes Changes addresses no no link-layer ones
+[remember] It learns from the source and forwards by the destination.
+
+## spanning | Spanning tree: which ports close?
+Two paths between the same LANs make a loop, and flooded frames circle for ever. So the switches close ports until no loop is left.
+The switch with the smallest ID is the root.
+Every other switch finds its cheapest path to the root. The port where that path starts stays open.
+Every LAN is served by one switch port, the one that is cheapest from the root. On a tie the smaller ID wins. That port stays open too.
+All ports left over are blocked.
+Going from a switch to a LAN costs 1, from a LAN to a switch 0.
+Not clear? Open the steps or the version with LANs.
+[figure] Switches 1, 2, 3 in a triangle Result Root switch 1, the smallest ID Switch 2 its port toward 1 is open Switch 3 its port toward 1 is open Cable between 2 and 3 open at 2 (smaller ID), blocked at 3
+[remember] Blocked is not unplugged. If a link of the tree fails, a blocked port opens again.
+
+## limits | How fast can the channel be?
+A channel has a bandwidth of 4 kHz, the signal has 8 levels and the SNR is 255.
+Levels are given: Nyquist, 2 × bandwidth × log2(levels).
+The SNR is given: Shannon, bandwidth × log2(1 + SNR).
+Both are given: compute both and take the smaller one.
+If the SNR is in dB, turn it into a ratio first: SNR = 10dB / 10. 30 dB is 1000.
+Losses in dB are negative, gains positive, and you simply add them: −3 + 7 − 3 = +1 dB.
+Not clear? Open which limit to use or the SNR.
+[figure] Start Addresses Routing Frames and errors Sharing Local networks Signals Security Easy to mix up | What How Result Nyquist 2 × 4000 × 3 24 kbps Shannon 4000 × log2(256) = 4000 × 8 32 kbps Possible the smaller one 24 kbps Bandwidth highest − lowest frequency Hz Wavelength speed / frequency meters Bit length speed / bit rate meters
+[remember] Shannon never takes dB. Convert first.
+
+## linecode | Draw the line code
+Make one column for each bit and write the level before bit 1. Then ask in every column the question of the code.
+For NRZ-I and Differential Manchester the level before matters: look at the start of the bit. Both Manchester codes always change in the middle.
+Signal rate on average: half the bit rate for the NRZ codes and AMI, the full bit rate for RZ and both Manchester codes.
+4B/5B sends 5 bits for every 4, so 100 Mbps of data needs 125 Mbps on the line. It breaks long runs of 0s for NRZ-I.
+Not clear? Open drawing a code or reading a wave.
+[figure] Code Bit 0 Bit 1 Flat with long NRZ-L positive negative 0s or 1s NRZ-I no change change at the start 0s Manchester high to low low to high never Differential Manchester change at the start no change at the start never AMI zero volts + and − in turn 0s
+[remember] NRZ-I changes for a 1. Differential Manchester changes at the start for a 0.
+
+## mux | TDM and FDM in numbers
+TDM: four inputs of 250 kbps each. A slot holds 8 bits of one input, and every frame has 1 framing bit.
+Frame rate = rate of one input / bits per slot.
+Frame size = slots × bits + framing bit.
+Link rate = frame rate × frame size.
+Any duration is 1 / its rate.
+FDM: five channels of 100 kHz with guard bands of 10 kHz. Five channels have four gaps: 5 × 100 + 4 × 10 = 540 kHz.
+Synchronous TDM keeps empty slots. Statistical TDM gives slots only on demand, so each slot needs an address.
+Not clear? Open TDM numbers or framing bits.
+[figure] What Sum Result Frame rate 250,000 / 8 31,250 per second Frame size 4 × 8 + 1 33 bits Link rate 31,250 × 33 1.03125 Mbps Frame duration 1 / 31,250 32 μs T-1 (24 × 8 + 1) × 8000 1.544 Mbps
+[remember] Framing bits change the link rate, never the frame rate.
+
+## ciphers | The three sums of the security chapter
+Additive cipher with key 5: a = 0 to z = 25, add the key, mod 26. The word "net" is 13, 4, 19 and becomes 18, 9, 24, which is SJY. To decrypt, subtract the key.
+RSA with the primes 3 and 11 and the public e = 7:
+The modulus is 3 × 11 = 33, and φ = 2 × 10 = 20.
+Find d so that e × d leaves 1 when divided by φ: 7 × 3 = 21, so d = 3.
+Encrypt with the public e, decrypt with the private d, both mod 33.
+Diffie-Hellman with g = 5 and p = 23: both sides reach the same key, and the key itself is never sent.
+Not clear? Open finding d or large powers.
+[figure] Step Sum Result RSA encrypts 5 57 mod 33 14 RSA decrypts 14 143 mod 33 5 Alice, secret 4, sends 54 mod 23 4 Bob, secret 3, sends 53 mod 23 10 Alice's key 104 mod 23 18 Bob's key 43 mod 23 18
+[remember] Use φ only to find d. Encrypt and decrypt with the modulus.
+
+## tools | Which tool for which attack?
+Find the words in the question that name the danger. Then pick the tool.
+Secrecy: encrypt with the receiver's public key. Signature: sign with your own private key.
+Number of keys for 10 people: symmetric 10 × 9 / 2 = 45 shared secrets, asymmetric 10 private keys.
+DES: 64-bit block, 56-bit key, 16 rounds. AES: 128-bit block, with 128, 192 or 256-bit keys and 10, 12 or 14 rounds.
+IPSec: AH gives integrity and proves the source. ESP gives both and also secrecy. Transport mode protects the payload, tunnel mode the whole packet.
+Not clear? Open choosing a tool or AH and ESP.
+[figure] The question says Tool Was it changed? hash Changed, and who sent it? MAC The sender must not deny it signature An old message is sent again nonce Agree on a secret key Diffie-Hellman Whose public key is this? certificate Protect packets IPSec Protect a TCP connection SSL/TLS Protect one e-mail PGP, S/MIME Block by address and port packet filter Block by content proxy firewall
+[remember] Two people share the key of a MAC, so it cannot prove to a third person who wrote the message. A signature can.
+
+## mixups | Pairs that are easy to mix up
+Cover the right column and say the difference in your own words.
+If a pair is not clear, open its chapter. After that, close the laptop and sleep.
+In the exam: write down the units first. Bytes to bits, ms to seconds, k and M to zeros. A right method with wrong units still gives a wrong answer.
+[figure] Pair The difference Transmission, propagation the whole packet out, one bit across Flow, congestion one slow receiver, a full network Flow, error control too fast, damaged or lost Distance vector, link state costs to neighbors, own links to all Pure, slotted ALOHA any time, only at the start of a slot CSMA/CD, CSMA/CA detects on a cable, avoids in the air Collision, broadcast domain ends at a switch, ends at a router
+[remember] Units first, then the method.
+
+## finish | 
+
+[figure] 
+[remember] 
+

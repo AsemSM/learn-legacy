@@ -1,0 +1,2 @@
+/* Written by ch3b/_verify/make.js; edit that file. */
+BOOKLET={ "title": "CRC, less help: divisor 1101", "intro": "One division at the sender and three words at the receiver. No rows are printed.", "booklet": { "system": "test-practice", "group": "Problem sets", "chapter": "ch3b", "chip": "Problem set", "unit": "part", "label": "The problem", "hint": "the given values, kept open", "ex": "Generated", "key": "here", "views": [ { "kind": "text", "title": "Given", "html": "<p>Divisor <code>1101</code></p><p>Every codeword carries 5 data bits.</p>" } ] } };

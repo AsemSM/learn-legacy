@@ -1,0 +1,265 @@
+{
+ "chapter": "ch7",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 326 · Chapter 7|Graph coverage for design elements: testing the connections between units|",
+   "s": 0,
+   "t": "SWE 326 · Chapter 7",
+   "h": "Graph coverage for design elements: testing the connections between units",
+   "q": ""
+  },
+  {
+   "id": "cfg-not-enough",
+   "fp": "1|Call graphs|Why one control flow graph per unit is not enough|",
+   "s": 1,
+   "t": "Call graphs",
+   "h": "Why one control flow graph per unit is not enough",
+   "q": ""
+  },
+  {
+   "id": "call-graph",
+   "fp": "1|Call graphs|The call graph: units as nodes, calls as edges|",
+   "s": 1,
+   "t": "Call graphs",
+   "h": "The call graph: units as nodes, calls as edges",
+   "q": ""
+  },
+  {
+   "id": "draw-call-graph",
+   "fp": "1|Call graphs|Drawing a call graph from code|",
+   "s": 1,
+   "t": "Call graphs",
+   "h": "Drawing a call graph from code",
+   "q": ""
+  },
+  {
+   "id": "trace-tests",
+   "fp": "1|Call graphs|Following a test through the call graph|",
+   "s": 1,
+   "t": "Call graphs",
+   "h": "Following a test through the call graph",
+   "q": ""
+  },
+  {
+   "id": "cg-minimal",
+   "fp": "1|Call graphs|Minimal test sets for Node and Edge Coverage|",
+   "s": 1,
+   "t": "Call graphs",
+   "h": "Minimal test sets for Node and Edge Coverage",
+   "q": ""
+  },
+  {
+   "id": "cg-prime",
+   "fp": "1|Call graphs|Prime paths of a call graph, and the one no test takes|",
+   "s": 1,
+   "t": "Call graphs",
+   "h": "Prime paths of a call graph, and the one no test takes",
+   "q": ""
+  },
+  {
+   "id": "cg-loses",
+   "fp": "1|Call graphs|What the call graph cannot see|",
+   "s": 1,
+   "t": "Call graphs",
+   "h": "What the call graph cannot see",
+   "q": ""
+  },
+  {
+   "id": "check-call-coverage",
+   "fp": "1|Check · Call coverage|Is Edge Coverage met?|<p>In this call graph, a test set runs every unit, but F is only ever called from C. Which statement is right?</p><span class=\"ch7-qfig\"><svg viewBox=\"0 0 220 200\" width=\"200\" height=\"182\" role=\"img\" aria-label=\"Call graph: A calls B, C and D; C calls E and F; D calls F.\"><path d=\"M99.0 37.6L52.4 86.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M55.0 79.4L52.4 86.9L59.8 83.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M110.0 42.0L110.0 82.0\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M106.7 74.7L110.0 82.0L113.3 74.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M121.0 37.6L167.6 86.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M160.2 83.9L167.6 86.9L165.0 79.4\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M102.8 114.3L80.0 159.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M80.4 151.9L80.0 159.9L86.2 154.8\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M117.5 114.2L141.6 160.1\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M135.3 155.1L141.6 160.1L141.1 152.1\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M174.1 114.9L156.6 159.3\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M156.3 151.3L156.6 159.3L162.3 153.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M110 0L110 8\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M106 4L110 9L114 4\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><circle cx=\"110\" cy=\"26\" r=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"110\" y=\"31\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">A</text><circle cx=\"40\" cy=\"100\" r=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\"/><text x=\"40\" y=\"105\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">B</text><circle cx=\"110\" cy=\"100\" r=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"110\" y=\"105\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">C</text><circle cx=\"180\" cy=\"100\" r=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"180\" y=\"105\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">D</text><circle cx=\"72\" cy=\"176\" r=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\"/><text x=\"72\" y=\"181\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">E</text><circle cx=\"150\" cy=\"176\" r=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\"/><text x=\"150\" y=\"181\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">F</text></svg></span>",
+   "s": 1,
+   "t": "Check · Call coverage",
+   "h": "Is Edge Coverage met?",
+   "q": "<p>In this call graph, a test set runs every unit, but F is only ever called from C. Which statement is right?</p><span class=\"ch7-qfig\"><svg viewBox=\"0 0 220 200\" width=\"200\" height=\"182\" role=\"img\" aria-label=\"Call graph: A calls B, C and D; C calls E and F; D calls F.\"><path d=\"M99.0 37.6L52.4 86.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M55.0 79.4L52.4 86.9L59.8 83.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M110.0 42.0L110.0 82.0\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M106.7 74.7L110.0 82.0L113.3 74.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M121.0 37.6L167.6 86.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M160.2 83.9L167.6 86.9L165.0 79.4\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M102.8 114.3L80.0 159.9\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M80.4 151.9L80.0 159.9L86.2 154.8\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M117.5 114.2L141.6 160.1\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M135.3 155.1L141.6 160.1L141.1 152.1\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M174.1 114.9L156.6 159.3\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M156.3 151.3L156.6 159.3L162.3 153.7\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><path d=\"M110 0L110 8\" stroke=\"currentColor\" stroke-width=\"1.4\"/><path d=\"M106 4L110 9L114 4\" stroke=\"currentColor\" stroke-width=\"1.4\" fill=\"none\"/><circle cx=\"110\" cy=\"26\" r=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"110\" y=\"31\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">A</text><circle cx=\"40\" cy=\"100\" r=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\"/><text x=\"40\" y=\"105\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">B</text><circle cx=\"110\" cy=\"100\" r=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"110\" y=\"105\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">C</text><circle cx=\"180\" cy=\"100\" r=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.4\"/><text x=\"180\" y=\"105\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">D</text><circle cx=\"72\" cy=\"176\" r=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\"/><text x=\"72\" y=\"181\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">E</text><circle cx=\"150\" cy=\"176\" r=\"15\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"3.2\"/><text x=\"150\" y=\"181\" text-anchor=\"middle\" font-size=\"14\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">F</text></svg></span>"
+  },
+  {
+   "id": "stack",
+   "fp": "1|Call graphs|Where call graphs fall short: a Stack|",
+   "s": 1,
+   "t": "Call graphs",
+   "h": "Where call graphs fall short: a Stack",
+   "q": ""
+  },
+  {
+   "id": "cg-hard",
+   "fp": "1|Call graphs|Calls whose target is chosen at run time|",
+   "s": 1,
+   "t": "Call graphs",
+   "h": "Calls whose target is chosen at run time",
+   "q": ""
+  },
+  {
+   "id": "design-data-flow",
+   "fp": "2|Data between units|Data flow at the design level: three kinds of coupling|",
+   "s": 2,
+   "t": "Data between units",
+   "h": "Data flow at the design level: three kinds of coupling",
+   "q": ""
+  },
+  {
+   "id": "call-words",
+   "fp": "2|Data between units|Caller, callee, call site, and two kinds of parameter|",
+   "s": 2,
+   "t": "Data between units",
+   "h": "Caller, callee, call site, and two kinds of parameter",
+   "q": ""
+  },
+  {
+   "id": "check-actual-formal",
+   "fp": "2|Check · Parameters|Which word fits?|<p>Inside <code>main</code>, the statement <code>ok = Root (X, Y, Z);</code> calls the method <code>boolean Root (int A, int B, int C)</code>. Which statement is right?</p>",
+   "s": 2,
+   "t": "Check · Parameters",
+   "h": "Which word fits?",
+   "q": "<p>Inside <code>main</code>, the statement <code>ok = Root (X, Y, Z);</code> calls the method <code>boolean Root (int A, int B, int C)</code>. Which statement is right?</p>"
+  },
+  {
+   "id": "last-def-first-use",
+   "fp": "3|Last-defs and first-uses|Last-defs: the definitions that reach the other unit|",
+   "s": 3,
+   "t": "Last-defs and first-uses",
+   "h": "Last-defs: the definitions that reach the other unit",
+   "q": ""
+  },
+  {
+   "id": "first-use",
+   "fp": "3|Last-defs and first-uses|First-uses: the uses a value reaches first|",
+   "s": 3,
+   "t": "Last-defs and first-uses",
+   "h": "First-uses: the uses a value reaches first",
+   "q": ""
+  },
+  {
+   "id": "example-2",
+   "fp": "3|Last-defs and first-uses|Finding last-defs and first-uses on two graphs|",
+   "s": 3,
+   "t": "Last-defs and first-uses",
+   "h": "Finding last-defs and first-uses on two graphs",
+   "q": ""
+  },
+  {
+   "id": "coupling-pairs",
+   "fp": "3|Last-defs and first-uses|Coupling du-pairs: every last-def with every first-use|",
+   "s": 3,
+   "t": "Last-defs and first-uses",
+   "h": "Coupling du-pairs: every last-def with every first-use",
+   "q": ""
+  },
+  {
+   "id": "coupling-criteria",
+   "fp": "3|Last-defs and first-uses|The three coupling criteria|",
+   "s": 3,
+   "t": "Last-defs and first-uses",
+   "h": "The three coupling criteria",
+   "q": ""
+  },
+  {
+   "id": "check-transfer",
+   "fp": "3|Check · First-use|Where is the returned value first used?|<p>F and G run these lines (⋮ marks lines left out). Where is the first-use of the value G returns?</p><pre class=\"code ch7-qpre\">    F:  x = 14;\n        ⋮\n        y = G (x);\n        ⋮\n        print (y);\n    \n    G (a):  print (a);\n        ⋮\n        b = 42;\n        return (b);</pre>",
+   "s": 3,
+   "t": "Check · First-use",
+   "h": "Where is the returned value first used?",
+   "q": "<p>F and G run these lines (⋮ marks lines left out). Where is the first-use of the value G returns?</p><pre class=\"code ch7-qpre\">    F:  x = 14;\n        ⋮\n        y = G (x);\n        ⋮\n        print (y);\n    \n    G (a):  print (a);\n        ⋮\n        b = 42;\n        return (b);</pre>"
+  },
+  {
+   "id": "quadratic-params",
+   "fp": "4|Quadratic|A whole program: Quadratic and its parameters|",
+   "s": 4,
+   "t": "Quadratic",
+   "h": "A whole program: Quadratic and its parameters",
+   "q": ""
+  },
+  {
+   "id": "quadratic-shared-return",
+   "fp": "4|Quadratic|Quadratic: shared variables and the return value|",
+   "s": 4,
+   "t": "Quadratic",
+   "h": "Quadratic: shared variables and the return value",
+   "q": ""
+  },
+  {
+   "id": "coupling-cautions",
+   "fp": "4|Quadratic|Four rules that keep the pairs useful|",
+   "s": 4,
+   "t": "Quadratic",
+   "h": "Four rules that keep the pairs useful",
+   "q": ""
+  },
+  {
+   "id": "check-transitive",
+   "fp": "4|Check · Coupling pairs|Does the value travel two calls?|<p>Unit A sets <code>k = 5</code> and calls <code>B (k)</code>; B passes its formal parameter on with <code>C (p)</code>, and C uses its own formal parameter <code>q</code> first at line 70. Which coupling du-pairs come from these calls?</p>",
+   "s": 4,
+   "t": "Check · Coupling pairs",
+   "h": "Does the value travel two calls?",
+   "q": "<p>Unit A sets <code>k = 5</code> and calls <code>B (k)</code>; B passes its formal parameter on with <code>C (p)</code>, and C uses its own formal parameter <code>q</code> first at line 70. Which coupling du-pairs come from these calls?</p>"
+  },
+  {
+   "id": "trash-cfgs",
+   "fp": "5|trash and takeOut|trash and takeOut: from code to two CFGs|",
+   "s": 5,
+   "t": "trash and takeOut",
+   "h": "trash and takeOut: from code to two CFGs",
+   "q": ""
+  },
+  {
+   "id": "trash-pairs",
+   "fp": "5|trash and takeOut|Last-defs and first-uses in trash and takeOut|",
+   "s": 5,
+   "t": "trash and takeOut",
+   "h": "Last-defs and first-uses in trash and takeOut",
+   "q": ""
+  },
+  {
+   "id": "trash-trace",
+   "fp": "5|trash and takeOut|Running the pairs: which input tours which pair|",
+   "s": 5,
+   "t": "trash and takeOut",
+   "h": "Running the pairs: which input tours which pair",
+   "q": ""
+  },
+  {
+   "id": "trash-infeasible",
+   "fp": "5|trash and takeOut|The pair no input can reach|",
+   "s": 5,
+   "t": "trash and takeOut",
+   "h": "The pair no input can reach",
+   "q": ""
+  },
+  {
+   "id": "check-infeasible",
+   "fp": "5|Check · Infeasible pair|Can a different x reach the last pair?|<p>Here are the lines of trash and takeOut that decide the pair (trash(), n, 9) → (takeOut(), b, 23). A classmate tries one more value of x to tour it. What happens?</p><pre class=\"code ch7-qpre\"> 5  m = 0;\n 6  if (x &gt; 0)\n 7     m = 4;\n 8  if (x &gt; 5)\n 9     n = 3*m;\n10  else\n11     n = 4*m;\n12  int o = takeOut (m, n);  // m → a, n → b\n      ⋮\n20  if (a &gt; 0)\n21     e = 2*b+d;\n22  else\n23     e = b+d;</pre>",
+   "s": 5,
+   "t": "Check · Infeasible pair",
+   "h": "Can a different x reach the last pair?",
+   "q": "<p>Here are the lines of trash and takeOut that decide the pair (trash(), n, 9) → (takeOut(), b, 23). A classmate tries one more value of x to tour it. What happens?</p><pre class=\"code ch7-qpre\"> 5  m = 0;\n 6  if (x &gt; 0)\n 7     m = 4;\n 8  if (x &gt; 5)\n 9     n = 3*m;\n10  else\n11     n = 4*m;\n12  int o = takeOut (m, n);  // m → a, n → b\n      ⋮\n20  if (a &gt; 0)\n21     e = 2*b+d;\n22  else\n23     e = b+d;</pre>"
+  },
+  {
+   "id": "inheritance",
+   "fp": "6|Objects|Inheritance and polymorphism hide more connections|",
+   "s": 6,
+   "t": "Objects",
+   "h": "Inheritance and polymorphism hide more connections",
+   "q": ""
+  },
+  {
+   "id": "finish",
+   "fp": "6|Finish||",
+   "s": 6,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-18"
+  }
+ ]
+}

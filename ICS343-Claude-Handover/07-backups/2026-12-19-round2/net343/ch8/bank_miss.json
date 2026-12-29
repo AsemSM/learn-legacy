@@ -1,0 +1,493 @@
+{
+"1": {
+"0": {
+"why": "Hosts need no forwarding table. They hand every packet to their default router, so only routers decide the next hop."
+},
+"1": {
+"why": "The laptop only sends to its default router and needs no table of its own. The routers in the middle need tables too."
+},
+"2": {
+"why": "The server and its neighbouring router are not the only ones. All the routers on the path need forwarding tables, and the server needs none."
+}
+},
+"6": {
+"0": {
+"why": "This path does not mirror A to G. Reversing A, B, E, G gives G, E, B, A, so B cannot come first."
+},
+"2": {
+"why": "A direct G to A link is not implied. Least-cost routes are symmetric, so the return path is the same one reversed.",
+"tag": "direct-missed"
+},
+"3": {
+"why": "No costs are needed. Least-cost routes are symmetric, so the reverse of the known path is the answer.",
+"tag": "gave-up"
+}
+},
+"7": {
+"0": {
+"why": "This skips B, which is on the shortest path from A to H. Join A to H through B first.",
+"tag": "forgot-hop"
+},
+"1": {
+"why": "A, G, H, B, N goes through G and H in the wrong order, so it does not join the two known shortest paths."
+},
+"2": {
+"why": "A, B, G, N leaves out H. Since H is on the path, both known pieces must appear in order."
+}
+},
+"23": {
+"0": {
+"why": "N squared counts every pair of nodes. One received vector is processed once per destination, so about N updates.",
+"tag": "pairs-halved"
+},
+"2": {
+"why": "The loop runs over destinations, not neighbors. One vector from one neighbor still gives about N entries to compare.",
+"tag": "not-neighbors"
+},
+"3": {
+"why": "One update is not enough. Every destination entry in the received vector is compared, so about N comparisons.",
+"tag": "not-minimum"
+}
+},
+"25": {
+"0": {
+"why": "Split horizon is a cure that stops this loop. It is not the name of the problem itself.",
+"tag": "split-vs-poison"
+},
+"2": {
+"why": "Poisoned reverse is a fix that avoids the two-node loop. The problem itself is called count to infinity.",
+"tag": "split-vs-poison"
+},
+"3": {
+"why": "Flooding is how link-state routers spread LSPs. It has nothing to do with costs growing step by step."
+}
+},
+"26": {
+"0": {
+"why": "Sending infinity is poisoned reverse. With plain split horizon, B stays silent about X.",
+"tag": "poison-all"
+},
+"2": {
+"why": "With split horizon B does not repeat the cost it learned from A back to A. It leaves the entry out.",
+"tag": "poison-missed"
+},
+"3": {
+"why": "Distance-vector updates carry no requests for costs. B simply omits the entry it learned from A."
+}
+},
+"27": {
+"0": {
+"why": "Poisoned reverse fixes two-node instability. The remaining danger is a loop through three nodes.",
+"tag": "poison-wrong-entry"
+},
+"1": {
+"why": "No guarantee exists. Split horizon with poisoned reverse stops two-node loops, but longer loops can still count to infinity."
+},
+"3": {
+"why": "The slow case is rising costs, bad news. Falling costs spread quickly, so this is not the remaining risk."
+}
+},
+"28": {
+"0": {
+"why": "Good news, a cost decrease, spreads quickly. Bad news is the one that crawls."
+},
+"1": {
+"why": "A new low-cost router is good news and spreads quickly. Cost increases are what spread slowly."
+},
+"2": {
+"why": "Speeds differ. Good news travels in a few updates, while bad news can take many, even to infinity."
+}
+},
+"31": {
+"0": {
+"why": "A lower sequence number is older. Replacing the newer stored copy with it would lose current information.",
+"tag": "latest-joins"
+},
+"1": {
+"why": "The router does not reply with it. An older LSP is simply dropped, with no flooding and no reply."
+},
+"2": {
+"why": "Keeping both copies would leave stale data in the LSDB. Only the newest copy per router is kept.",
+"tag": "kept-larger"
+}
+},
+"32": {
+"0": {
+"why": "Back out the arriving interface is the one place it is not sent. It goes out every other interface."
+},
+"1": {
+"why": "Link-state flooding does not use the default router. The LSP goes to all neighbours except the one it came from."
+},
+"3": {
+"why": "Updating the LSDB alone is not enough. If the new LSP were not flooded, other routers would never learn it.",
+"tag": "no-flooding"
+}
+},
+"33": {
+"1": {
+"why": "This is distance-vector. Link-state tells everyone, but only about its own neighbours.",
+"tag": "lsp-vs-vector"
+},
+"2": {
+"why": "Link-state routers do not ask a source for paths. Each router computes its own routes from the LSDB."
+},
+"3": {
+"why": "A router keeps the whole LSDB, not only its neighbours. It tells everyone about its own neighbours.",
+"tag": "neighbor-only"
+}
+},
+"39": {
+"1": {
+"why": "Linear would mean one search per run. Dijkstra repeats a search over remaining nodes once per iteration."
+},
+"2": {
+"why": "Each iteration scans the remaining nodes with no tree structure, so logarithmic growth does not apply."
+},
+"3": {
+"why": "Cubic would need a third loop. There are n iterations of at most n comparisons, so n squared."
+}
+},
+"40": {
+"0": {
+"why": "Dijkstra works for any number of nodes. It needs the complete map, not an even count."
+},
+"1": {
+"why": "Routers do not send the LSDB back out before using it. The problem is missing links in the local copy."
+},
+"2": {
+"why": "Neighbours do not forbid anything. A router just cannot compute correct least-cost routes with part of the map."
+}
+},
+"41": {
+"0": {
+"why": "Path-vector nodes do not flood the whole map. They send vectors to neighbours, as distance-vector does.",
+"tag": "lsp-vs-vector"
+},
+"1": {
+"why": "Dijkstra is link-state. Path-vector nodes use a Bellman-Ford-like update instead.",
+"tag": "lsp-vs-vector"
+},
+"3": {
+"why": "Path-vector routing certainly exchanges messages. It sends path vectors to its neighbours."
+}
+},
+"42": {
+"1": {
+"why": "Prepending C to a path already holding C builds a loop. The receiver discards the path instead.",
+"tag": "loop-kept"
+},
+"2": {
+"why": "Accepting this path would create a loop through C itself. A path containing the receiver is rejected.",
+"tag": "loop-kept"
+},
+"3": {
+"why": "Path-vector routers do not forward a rejected path. C drops it because it already appears in the path."
+}
+},
+"43": {
+"0": {
+"why": "D, A, B, C, E is longer, with five ASs. D, A, B, E reaches E with fewer ASs.",
+"tag": "not-minimum"
+},
+"2": {
+"why": "The figure has no D to E link. D's only neighbour is A."
+},
+"3": {
+"why": "The figure has no D to B link. D reaches B only through A."
+}
+},
+"44": {
+"0": {
+"why": "C, E, B, A has B in the middle. C's policy forbids B as a middle node, so it is rejected.",
+"tag": "policy-on-destination"
+},
+"1": {
+"why": "C, B, A has B in the middle, which the policy forbids. Check each path against the rule.",
+"tag": "policy-on-destination"
+},
+"3": {
+"why": "There is no E to A link, so C, E, A does not exist. No path remains."
+}
+},
+"46": {
+"1": {
+"why": "The plus does not add numbers. Path vectors have no costs, and the sign joins x to the path.",
+"tag": "hops-not-cost"
+},
+"2": {
+"why": "The plus puts x at the front of the neighbour's path, not y at the end. Paths start at the sender.",
+"tag": "direction"
+},
+"3": {
+"why": "Vectors are not joined. The plus puts a single node in front of one path."
+}
+},
+"47": {
+"0": {
+"why": "A stub AS has only one connection. This company has two ISPs, so it is multihomed."
+},
+"2": {
+"why": "A transient AS lets traffic pass through. This company's policy forbids that, so it is not transient."
+},
+"3": {
+"why": "A backbone is a large transit provider. This company has two links but lets no traffic pass through."
+}
+},
+"48": {
+"0": {
+"why": "A stub AS has one connection and carries no transit traffic. This one links several ASs and carries traffic between them."
+},
+"1": {
+"why": "A multihomed AS has several links but refuses transit. This provider carries traffic between ASs, so it is transient."
+},
+"2": {
+"why": "A customer AS buys service and does not carry others' traffic. A regional provider carries traffic through, so it is transient."
+}
+},
+"49": {
+"0": {
+"why": "32,768 is half of 2^16. A 16-bit field has 2^16 values, counting all the bits.",
+"tag": "halved"
+},
+"1": {
+"why": "65,535 x 2 is not the count. The field has 2^16 = 65,536 values.",
+"tag": "sum-slip"
+},
+"2": {
+"why": "4,294,967,296 is 2^32, the number of 32-bit values. A 16-bit field gives 2^16.",
+"tag": "doubled"
+}
+},
+"50": {
+"0": {
+"why": "Addresses are not the reason. The reasons are table size and update traffic, and ISPs wanting control of their routing."
+},
+"2": {
+"why": "Cable types do not affect routing protocols. Protocols run above the physical layer."
+},
+"3": {
+"why": "Security is not the main reason. Scalability and administrative control are why one protocol is not used everywhere."
+}
+},
+"51": {
+"0": {
+"why": "This swaps the roles. RIP is intradomain and BGP is the only interdomain protocol.",
+"tag": "direction"
+},
+"2": {
+"why": "RIP and OSPF run inside one AS. Only BGP runs between ASs, so they are not all interdomain."
+},
+"3": {
+"why": "This swaps OSPF and BGP. OSPF is intradomain and BGP is interdomain.",
+"tag": "direction"
+}
+},
+"61": {
+"0": {
+"why": "TCP port 179 is BGP, not RIP. RIP uses UDP."
+},
+"1": {
+"why": "IP protocol 89 is OSPF, which runs directly on IP. RIP uses UDP port 520."
+},
+"3": {
+"why": "UDP is right, but port 179 belongs to BGP, which uses TCP. RIP uses port 520."
+}
+},
+"62": {
+"1": {
+"why": "RIP does not need reliability. It repeats its updates every 30 s, so a lost message is soon replaced."
+},
+"2": {
+"why": "TCP can carry any data, including routing messages. RIP chooses UDP for simplicity, not because TCP cannot."
+},
+"3": {
+"why": "UDP does not encrypt anything. It is chosen because periodic repeats make reliability unnecessary."
+}
+},
+"63": {
+"0": {
+"why": "One source address is not shared across interfaces. Each interface sends from its own IP address, and the destinations differ too.",
+"tag": "self-entry"
+},
+"1": {
+"why": "The source differs because each interface has its own address. The destinations, B and C, differ as well.",
+"tag": "self-entry"
+},
+"3": {
+"why": "The destinations are B and C, which are different routers. So the destination addresses are different, not the same.",
+"tag": "self-entry"
+}
+},
+"64": {
+"0": {
+"why": "Route expiry uses a separate 180 s timer. The random 25 to 35 s value only spaces out the periodic updates.",
+"tag": "timer-kind"
+},
+"2": {
+"why": "The garbage-collection timer starts when a route expires and is a different timer. The random value avoids synchronized updates.",
+"tag": "timer-kind"
+},
+"3": {
+"why": "The random timer does not speed up counting to infinity. It stops routers sending their updates at the same moment."
+}
+},
+"66": {
+"1": {
+"why": "Port 520 is RIP over UDP. OSPF has no port, because it rides directly in IP with protocol 89."
+},
+"2": {
+"why": "Port 179 is BGP over TCP. OSPF has no port number, because it rides directly in IP with protocol 89."
+},
+"3": {
+"why": "The IP header's protocol field already says 89, so you do not need to read the payload."
+}
+},
+"67": {
+"0": {
+"why": "One area per router adds overhead with no benefit. Areas help only in large ASs."
+},
+"2": {
+"why": "Several areas add summary messages that a tiny AS does not need. One backbone area is enough."
+},
+"3": {
+"why": "Areas are not required. A single backbone area is a valid OSPF design for a small AS."
+}
+},
+"68": {
+"0": {
+"why": "A network link advertisement is sent by the designated router for a transient network, not for a point-to-point link."
+},
+"2": {
+"why": "A summary link describes networks outside the area, and an external link describes outside the AS. Neither describes this neighbour."
+},
+"3": {
+"why": "An external link advertises a destination outside the AS. A neighbour router on a point-to-point link is advertised by a router link."
+}
+},
+"69": {
+"1": {
+"why": "A router link is a router describing its own links. A transient network cannot speak, so its designated router sends a network link."
+},
+"2": {
+"why": "A summary link to AS tells about a router outside the AS. It does not advertise a transient network."
+},
+"3": {
+"why": "An external link advertises a network outside the AS. A transient network inside the area uses a network link."
+}
+},
+"70": {
+"0": {
+"why": "An acknowledgment confirms a received update. It does not hand over the database after a hello."
+},
+"1": {
+"why": "The hello was already sent. The response that carries the database is a different message."
+},
+"3": {
+"why": "A link-state request asks for particular entries after the database description, not the first reply."
+}
+},
+"71": {
+"1": {
+"why": "OSPF runs directly on IP, not on TCP. Its robustness comes from every router computing its own routes."
+},
+"2": {
+"why": "OSPF floods link-state advertisements. That is how every router gets the same LSDB.",
+"tag": "no-flooding"
+},
+"3": {
+"why": "Hop count is RIP's metric. OSPF uses cost, and robustness comes from computing routes locally.",
+"tag": "hops-not-cost"
+}
+},
+"72": {
+"1": {
+"why": "One update can carry several advertisements. The message holds a list of them."
+},
+"2": {
+"why": "Any mix of the five kinds is allowed. Router links are not the only mixable ones."
+},
+"3": {
+"why": "The mix is not limited to the backbone area. Any area's update can carry several advertisement types."
+}
+},
+"78": {
+"0": {
+"why": "A border router also runs eBGP to the other AS. It runs RIP and iBGP, and eBGP too.",
+"tag": "ibgp-missed"
+},
+"1": {
+"why": "It must also run its intradomain protocol, RIP, and iBGP. eBGP alone does not give a complete table.",
+"tag": "default-missed"
+},
+"3": {
+"why": "The AS runs RIP inside, not OSPF. A border router runs RIP, eBGP and iBGP."
+}
+},
+"79": {
+"0": {
+"why": "TCP does not make messages smaller. It gives reliable, ordered delivery, which BGP needs for long sessions."
+},
+"2": {
+"why": "UDP can cross AS borders like any IP traffic. BGP uses TCP for reliability, not because UDP cannot."
+},
+"3": {
+"why": "TCP has nothing to do with BGP's metric. BGP chooses TCP for reliable, ordered delivery.",
+"tag": "hops-not-cost"
+}
+},
+"84": {
+"0": {
+"why": "AS-PATH is well known and mandatory, and it is passed on to the next AS."
+},
+"2": {
+"why": "NEXT-HOP is well known and mandatory, so it is not optional."
+},
+"3": {
+"why": "AGGREGATOR is optional but transitive, so it is passed on. MULT-EXIT-DISC is the non-transitive one."
+}
+},
+"85": {
+"0": {
+"why": "Keepalive messages only confirm the session is alive. A closing error is reported with a notification."
+},
+"1": {
+"why": "Open starts a session. Closing one after an error uses a notification message."
+},
+"2": {
+"why": "Update carries routes. An error that closes the session is reported by a notification."
+}
+},
+"86": {
+"0": {
+"why": "Optional is a separate flag. The E bit is about the length of the attribute, not its category."
+},
+"1": {
+"why": "Transitive is another flag. The E bit only says that the length field takes two bytes."
+},
+"2": {
+"why": "E does not mean an error or loss. It is the extended-length flag."
+}
+},
+"87": {
+"1": {
+"why": "RIP uses UDP and OSPF uses IP directly. The difference is that BGP carries full AS paths."
+},
+"2": {
+"why": "Costs inside an AS can differ. The point is that RIP and OSPF carry no AS list to apply policy to."
+},
+"3": {
+"why": "Law is not the reason. Policy needs path information, which only path vectors carry."
+}
+},
+"88": {
+"0": {
+"why": "An AS usually has many routers. Only one interdomain protocol is needed because all ASs must exchange reachability."
+},
+"1": {
+"why": "Intradomain protocols can run in parallel, and each AS picks its own. The single protocol is about the interdomain exchange."
+},
+"3": {
+"why": "No authority forces a single protocol per AS. All ASs simply need one common protocol, BGP, to talk to each other."
+}
+}
+}

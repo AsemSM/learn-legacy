@@ -1,0 +1,39 @@
+/* ===== design/tokens.css: Direction A "Paper and ink" (design/redesign-2026-12/DIRECTIONS.md) =====
+   Only for courses whose course.json has "look": "ink"; the build then adds html.look-ink. Every other course is unchanged.
+   Alias layer: the deck's existing names (--bg --side --card --soft --ink --text --muted --line ...) get Direction A values,
+   so lesson.css, course.css, systems and chapters keep working without edits. Students still see the look named Classic grey.
+   Neutrals: Radix Colors slate. Accent: the Classic grey ink. Contrast: design/redesign-2026-12/tools/contrast.py. */
+html.look-ink{
+  --bg:#FFFFFF; --side:#F9F9FB; --card:#FFFFFF; --soft:#F0F0F3; --raise:#FFFFFF; --elev:#FFFFFF; --elev-2:#FFFFFF;
+  --ink:#1C2024; --text:#2B2F35; --muted:#60646C; --line:#D9D9E0; --line2:#E8E8EC; --line-ctl:#7E828C; --track:#E0E1E6;
+  --accent:#2E4A66; --accent-soft:#EBF0F5; --accent-line:#B7C6D5; --fill:#2E4A66; --fill-hover:#253D55; --fill-ink:#FFFFFF;
+  --good:#2A7E3B; --good-soft:#E9F6E9; --good-line:#B2DDB5; --bad:#CE2C31; --bad-soft:#FEEBEC; --bad-line:#F4B3B5;
+  --glass:color-mix(in srgb,#FFFFFF 86%,transparent);
+  --f-head:"Literata",Cambria,"Sitka Text",Georgia,serif; --f-read:"Literata",Cambria,"Sitka Text",Georgia,serif; --f-body:"Literata",Cambria,"Sitka Text",Georgia,serif;
+  --f-ui:system-ui,"Segoe UI Variable Text","Segoe UI",-apple-system,"SF Pro Text",Roboto,"Noto Sans",sans-serif;
+  --f-mono:ui-monospace,"SF Mono","Cascadia Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --r-ctl:6px; --r-box:10px; --r:10px;
+  --shadow:none;
+}
+html.look-ink[data-theme="dark"]{
+  --bg:#111113; --side:#18191B; --card:#18191B; --soft:#212225; --raise:#18191B; --elev:#18191B; --elev-2:#212225;
+  --ink:#EDEEF0; --text:#D3D5D9; --muted:#B0B4BA; --line:#363A3F; --line2:#272A2D; --line-ctl:#696E77; --track:#2E3135;
+  --accent:#AFC2D6; --accent-soft:#1F2731; --accent-line:#3A4B5D; --fill:#3E576F; --fill-hover:#486580; --fill-ink:#F1F4F7;
+  --good:#71D083; --good-soft:#18241B; --good-line:#2E4838; --bad:#FF9592; --bad-soft:#2A1A1A; --bad-line:#5C2B2B;
+  --glass:color-mix(in srgb,#111113 80%,transparent);
+}
+@media (prefers-color-scheme:dark){html.look-ink:not([data-theme="light"]){
+  --bg:#111113; --side:#18191B; --card:#18191B; --soft:#212225; --raise:#18191B; --elev:#18191B; --elev-2:#212225;
+  --ink:#EDEEF0; --text:#D3D5D9; --muted:#B0B4BA; --line:#363A3F; --line2:#272A2D; --line-ctl:#696E77; --track:#2E3135;
+  --accent:#AFC2D6; --accent-soft:#1F2731; --accent-line:#3A4B5D; --fill:#3E576F; --fill-hover:#486580; --fill-ink:#F1F4F7;
+  --good:#71D083; --good-soft:#18241B; --good-line:#2E4838; --bad:#FF9592; --bad-soft:#2A1A1A; --bad-line:#5C2B2B;
+  --glass:color-mix(in srgb,#111113 80%,transparent);
+}}
+/* content panels: a hairline, no floating shadow (figures marked *-bare stay bare) */
+html.look-ink .panel:not(:where([class*="-bare"])){box-shadow:none!important;border:1px solid var(--line)!important;background:var(--card)!important;border-radius:var(--r-box)}
+html.look-ink[data-theme="dark"] .panel:not(:where([class*="-bare"])){background:var(--card)!important}
+/* one focus ring (Primer): 2 px ink, 2 px offset, keyboard only */
+html.look-ink :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+html.look-ink :is(h1,h2,h3,h4,h5,h6):focus{outline:none}
+/* numbers in reading text: Literata's lining tabular figures */
+html.look-ink body{font-variant-numeric:lining-nums}

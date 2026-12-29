@@ -1,0 +1,377 @@
+{
+ "chapter": "ch8",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 343 · Chapter 8|Routing: how a router finds a way it cannot see|",
+   "s": 0,
+   "t": "ICS 343 · Chapter 8",
+   "h": "Routing: how a router finds a way it cannot see",
+   "q": ""
+  },
+  {
+   "id": "hop-by-hop",
+   "fp": "1|The best route|Every router answers one question: which neighbor next?|",
+   "s": 1,
+   "t": "The best route",
+   "h": "Every router answers one question: which neighbor next?",
+   "q": ""
+  },
+  {
+   "id": "weighted-graph",
+   "fp": "1|The best route|Give every link a cost, and “best” becomes a sum|",
+   "s": 1,
+   "t": "The best route",
+   "h": "Give every link a cost, and “best” becomes a sum",
+   "q": ""
+  },
+  {
+   "id": "least-cost-tree",
+   "fp": "1|The best route|One tree holds every best route of a router|",
+   "s": 1,
+   "t": "The best route",
+   "h": "One tree holds every best route of a router",
+   "q": ""
+  },
+  {
+   "id": "tree-to-table",
+   "fp": "1|The best route|The forwarding table keeps the first step of each branch|",
+   "s": 1,
+   "t": "The best route",
+   "h": "The forwarding table keeps the first step of each branch",
+   "q": ""
+  },
+  {
+   "id": "check-next-hop",
+   "fp": "1|Check · Next hop|What does D write for G?|<p>In the network below, which line for destination <span class=\"nt\" data-k=\"node\" data-ln=\"node:G\">G</span> belongs in router <span style=\"white-space:nowrap\"><span class=\"nt\" data-k=\"node\" data-ln=\"node:D\">D</span>’s</span> forwarding table?</p>",
+   "s": 1,
+   "t": "Check · Next hop",
+   "h": "What does D write for G?",
+   "q": "<p>In the network below, which line for destination <span class=\"nt\" data-k=\"node\" data-ln=\"node:G\">G</span> belongs in router <span style=\"white-space:nowrap\"><span class=\"nt\" data-k=\"node\" data-ln=\"node:D\">D</span>’s</span> forwarding table?</p>"
+  },
+  {
+   "id": "distance-vector",
+   "fp": "2|Distance vector|At power-on, a router knows only its own links|",
+   "s": 2,
+   "t": "Distance vector",
+   "h": "At power-on, a router knows only its own links",
+   "q": ""
+  },
+  {
+   "id": "bellman-ford",
+   "fp": "2|Distance vector|What a neighbor’s claim is worth to you|",
+   "s": 2,
+   "t": "Distance vector",
+   "h": "What a neighbor’s claim is worth to you",
+   "q": ""
+  },
+  {
+   "id": "dv-update",
+   "fp": "2|Distance vector|B hears from A, then from E|",
+   "s": 2,
+   "t": "Distance vector",
+   "h": "B hears from A, then from E",
+   "q": ""
+  },
+  {
+   "id": "dv-rounds",
+   "fp": "2|Distance vector|Repeat until no vector changes|",
+   "s": 2,
+   "t": "Distance vector",
+   "h": "Repeat until no vector changes",
+   "q": ""
+  },
+  {
+   "id": "check-dv-update",
+   "fp": "2|Check · One update|E hears from F|<p><span class=\"nt\" data-k=\"node\" data-ln=\"node:E\">E</span> still has its boot vector when <span style=\"white-space:nowrap\"><span class=\"nt\" data-k=\"node\" data-ln=\"node:F\">F</span>’s</span> boot vector arrives. The link between them costs <span class=\"nt\" data-k=\"val\">2</span>. What changes at E?</p><table class=\"plain ch8-qt\"><tr><th>To</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr><tr><td>E’s vector</td><td>∞</td><td>4</td><td>∞</td><td>5</td><td>0</td><td>2</td><td>∞</td></tr><tr><td>F’s vector</td><td>∞</td><td>∞</td><td>4</td><td>∞</td><td>2</td><td>0</td><td>1</td></tr></table>",
+   "s": 2,
+   "t": "Check · One update",
+   "h": "E hears from F",
+   "q": "<p><span class=\"nt\" data-k=\"node\" data-ln=\"node:E\">E</span> still has its boot vector when <span style=\"white-space:nowrap\"><span class=\"nt\" data-k=\"node\" data-ln=\"node:F\">F</span>’s</span> boot vector arrives. The link between them costs <span class=\"nt\" data-k=\"val\">2</span>. What changes at E?</p><table class=\"plain ch8-qt\"><tr><th>To</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th></tr><tr><td>E’s vector</td><td>∞</td><td>4</td><td>∞</td><td>5</td><td>0</td><td>2</td><td>∞</td></tr><tr><td>F’s vector</td><td>∞</td><td>∞</td><td>4</td><td>∞</td><td>2</td><td>0</td><td>1</td></tr></table>"
+  },
+  {
+   "id": "link-fails",
+   "fp": "3|When a link fails|A link dies, and the old numbers live on|",
+   "s": 3,
+   "t": "When a link fails",
+   "h": "A link dies, and the old numbers live on",
+   "q": ""
+  },
+  {
+   "id": "count-to-infinity",
+   "fp": "3|When a link fails|When there is no other way, the count never stops|",
+   "s": 3,
+   "t": "When a link fails",
+   "h": "When there is no other way, the count never stops",
+   "q": ""
+  },
+  {
+   "id": "split-horizon",
+   "fp": "3|When a link fails|Do not tell A what A told you|",
+   "s": 3,
+   "t": "When a link fails",
+   "h": "Do not tell A what A told you",
+   "q": ""
+  },
+  {
+   "id": "three-routers",
+   "fp": "3|When a link fails|With three routers, the old news goes around|",
+   "s": 3,
+   "t": "When a link fails",
+   "h": "With three routers, the old news goes around",
+   "q": ""
+  },
+  {
+   "id": "check-poison",
+   "fp": "3|Check · Poisoned reverse|What may R say about C?|<p>The network below is stable, and every router uses poisoned reverse. <span class=\"nt\" data-k=\"node\" data-ln=\"node:R\">R</span> reaches <span class=\"nt\" data-k=\"node\" data-ln=\"node:C\">C</span> at cost <span class=\"nt\" data-k=\"val\">4</span> through <span style=\"white-space:nowrap\"><span class=\"nt\" data-k=\"node\" data-ln=\"node:A\">A</span>.</span> What does R send about C?</p>",
+   "s": 3,
+   "t": "Check · Poisoned reverse",
+   "h": "What may R say about C?",
+   "q": "<p>The network below is stable, and every router uses poisoned reverse. <span class=\"nt\" data-k=\"node\" data-ln=\"node:R\">R</span> reaches <span class=\"nt\" data-k=\"node\" data-ln=\"node:C\">C</span> at cost <span class=\"nt\" data-k=\"val\">4</span> through <span style=\"white-space:nowrap\"><span class=\"nt\" data-k=\"node\" data-ln=\"node:A\">A</span>.</span> What does R send about C?</p>"
+  },
+  {
+   "id": "check-first-round",
+   "fp": "3|Check · After a failure|What does B record first?|<p>The network below is stable: A reaches C at cost 5 through B, B at cost 2, and D at cost 4. Then the link between <span class=\"nt\" data-k=\"node\" data-ln=\"node:B\">B</span> and <span class=\"nt\" data-k=\"node\" data-ln=\"node:C\">C</span> fails. In round 1 of plain distance vector, what does B record for C?</p>",
+   "s": 3,
+   "t": "Check · After a failure",
+   "h": "What does B record first?",
+   "q": "<p>The network below is stable: A reaches C at cost 5 through B, B at cost 2, and D at cost 4. Then the link between <span class=\"nt\" data-k=\"node\" data-ln=\"node:B\">B</span> and <span class=\"nt\" data-k=\"node\" data-ln=\"node:C\">C</span> fails. In round 1 of plain distance vector, what does B record for C?</p>"
+  },
+  {
+   "id": "link-state",
+   "fp": "4|Link state|Send your own links to everyone, not your guesses to your neighbors|",
+   "s": 4,
+   "t": "Link state",
+   "h": "Send your own links to everyone, not your guesses to your neighbors",
+   "q": ""
+  },
+  {
+   "id": "lsdb",
+   "fp": "4|Link state|Seven packets make one map|",
+   "s": 4,
+   "t": "Link state",
+   "h": "Seven packets make one map",
+   "q": ""
+  },
+  {
+   "id": "dijkstra",
+   "fp": "4|Link state|Dijkstra: grow the tree from the cheapest node|",
+   "s": 4,
+   "t": "Link state",
+   "h": "Dijkstra: grow the tree from the cheapest node",
+   "q": ""
+  },
+  {
+   "id": "predecessors",
+   "fp": "4|Link state|Read the routes backwards|",
+   "s": 4,
+   "t": "Link state",
+   "h": "Read the routes backwards",
+   "q": ""
+  },
+  {
+   "id": "check-dijkstra",
+   "fp": "4|Check · Dijkstra|Which router joins next?|<p>Dijkstra runs at <span class=\"nt\" data-k=\"node\" data-ln=\"node:S\">S</span> in the network below. A has joined at 3, then R at 4. Which line describes the table now, and the next step?</p>",
+   "s": 4,
+   "t": "Check · Dijkstra",
+   "h": "Which router joins next?",
+   "q": "<p>Dijkstra runs at <span class=\"nt\" data-k=\"node\" data-ln=\"node:S\">S</span> in the network below. A has joined at 3, then R at 4. Which line describes the table now, and the next step?</p>"
+  },
+  {
+   "id": "dv-or-ls",
+   "fp": "4|Link state|The same failure, heard two ways|",
+   "s": 4,
+   "t": "Link state",
+   "h": "The same failure, heard two ways",
+   "q": ""
+  },
+  {
+   "id": "check-dv-ls",
+   "fp": "4|Check · Two algorithms|Whose message is it?|<p>A router in a network of 40 routers receives this message: “I am router K. My links: L, cost 4; M, cost 1.” It has never heard of K. Which algorithm is running, and what does the router do with the message?</p>",
+   "s": 4,
+   "t": "Check · Two algorithms",
+   "h": "Whose message is it?",
+   "q": "<p>A router in a network of 40 routers receives this message: “I am router K. My links: L, cost 4; M, cost 1.” It has never heard of K. Which algorithm is running, and what does the router do with the message?</p>"
+  },
+  {
+   "id": "path-vector",
+   "fp": "5|Path vector|When the cheapest route is not allowed|",
+   "s": 5,
+   "t": "Path vector",
+   "h": "When the cheapest route is not allowed",
+   "q": ""
+  },
+  {
+   "id": "pv-update",
+   "fp": "5|Path vector|Put yourself in front, unless you are already there|",
+   "s": 5,
+   "t": "Path vector",
+   "h": "Put yourself in front, unless you are already there",
+   "q": ""
+  },
+  {
+   "id": "pv-policy",
+   "fp": "5|Path vector|The same network under three policies|",
+   "s": 5,
+   "t": "Path vector",
+   "h": "The same network under three policies",
+   "q": ""
+  },
+  {
+   "id": "check-path-vector",
+   "fp": "5|Check · Path vector|Three offers for one destination|<p>Router C has no path to A. Its policy says: never use E as a middle node. Three paths to A arrive from its neighbors:</p><p><span class=\"nt\" data-k=\"path\">B, D, A</span><br><span class=\"nt\" data-k=\"path\">E, A</span><br><span class=\"nt\" data-k=\"path\">D, C, B, A</span></p><p>What does C store?</p>",
+   "s": 5,
+   "t": "Check · Path vector",
+   "h": "Three offers for one destination",
+   "q": "<p>Router C has no path to A. Its policy says: never use E as a middle node. Three paths to A arrive from its neighbors:</p><p><span class=\"nt\" data-k=\"path\">B, D, A</span><br><span class=\"nt\" data-k=\"path\">E, A</span><br><span class=\"nt\" data-k=\"path\">D, C, B, A</span></p><p>What does C store?</p>"
+  },
+  {
+   "id": "autonomous-systems",
+   "fp": "6|RIP and OSPF|Why the Internet does not run one algorithm|",
+   "s": 6,
+   "t": "RIP and OSPF",
+   "h": "Why the Internet does not run one algorithm",
+   "q": ""
+  },
+  {
+   "id": "rip-hops",
+   "fp": "6|RIP and OSPF|RIP: distance vector, counted in networks crossed|",
+   "s": 6,
+   "t": "RIP and OSPF",
+   "h": "RIP: distance vector, counted in networks crossed",
+   "q": ""
+  },
+  {
+   "id": "rip-update",
+   "fp": "6|RIP and OSPF|A RIP message arrives: add one, then three cases|",
+   "s": 6,
+   "t": "RIP and OSPF",
+   "h": "A RIP message arrives: add one, then three cases",
+   "q": ""
+  },
+  {
+   "id": "rip-timers",
+   "fp": "6|RIP and OSPF|What if R2 just goes silent?|",
+   "s": 6,
+   "t": "RIP and OSPF",
+   "h": "What if R2 just goes silent?",
+   "q": ""
+  },
+  {
+   "id": "check-rip",
+   "fp": "6|Check · RIP|Which lines does R1 change?|<p><span class=\"nt\" data-k=\"node\" data-ln=\"node:R1\">R1</span> receives this table from its neighbor <span style=\"white-space:nowrap\"><span class=\"nt\" data-k=\"node\" data-ln=\"node:R2\">R2</span>:</span></p><table class=\"plain ch8-qt\"><tr><th>Network</th><th>R1 now has</th><th>R2 sends</th></tr><tr><td>N6</td><td>cost 4, next R3</td><td>3</td></tr><tr><td>N7</td><td>cost 2, next R2</td><td>4</td></tr><tr><td>N8</td><td>cost 5, next R3</td><td>2</td></tr></table><p>Which lines change?</p>",
+   "s": 6,
+   "t": "Check · RIP",
+   "h": "Which lines does R1 change?",
+   "q": "<p><span class=\"nt\" data-k=\"node\" data-ln=\"node:R1\">R1</span> receives this table from its neighbor <span style=\"white-space:nowrap\"><span class=\"nt\" data-k=\"node\" data-ln=\"node:R2\">R2</span>:</span></p><table class=\"plain ch8-qt\"><tr><th>Network</th><th>R1 now has</th><th>R2 sends</th></tr><tr><td>N6</td><td>cost 4, next R3</td><td>3</td></tr><tr><td>N7</td><td>cost 2, next R2</td><td>4</td></tr><tr><td>N8</td><td>cost 5, next R3</td><td>2</td></tr></table><p>Which lines change?</p>"
+  },
+  {
+   "id": "ospf-cost",
+   "fp": "6|RIP and OSPF|OSPF: the same road, with real costs|",
+   "s": 6,
+   "t": "RIP and OSPF",
+   "h": "OSPF: the same road, with real costs",
+   "q": ""
+  },
+  {
+   "id": "ospf-areas",
+   "fp": "6|RIP and OSPF|One link changes: who has to hear about it?|",
+   "s": 6,
+   "t": "RIP and OSPF",
+   "h": "One link changes: who has to hear about it?",
+   "q": ""
+  },
+  {
+   "id": "ospf-messages",
+   "fp": "6|RIP and OSPF|A new router joins and asks for the map|",
+   "s": 6,
+   "t": "RIP and OSPF",
+   "h": "A new router joins and asks for the map",
+   "q": ""
+  },
+  {
+   "id": "check-ospf",
+   "fp": "6|Check · OSPF|RIP and OSPF on one network|<p>In the AS below, what cost does each protocol give <span class=\"nt\" data-k=\"node\" data-ln=\"node:R3\">R3</span> for network N1?</p>",
+   "s": 6,
+   "t": "Check · OSPF",
+   "h": "RIP and OSPF on one network",
+   "q": "<p>In the AS below, what cost does each protocol give <span class=\"nt\" data-k=\"node\" data-ln=\"node:R3\">R3</span> for network N1?</p>"
+  },
+  {
+   "id": "ebgp",
+   "fp": "7|BGP|At the border, two routers tell each other what lies behind them|",
+   "s": 7,
+   "t": "BGP",
+   "h": "At the border, two routers tell each other what lies behind them",
+   "q": ""
+  },
+  {
+   "id": "ibgp",
+   "fp": "7|BGP|Inside the AS, the news must reach every router|",
+   "s": 7,
+   "t": "BGP",
+   "h": "Inside the AS, the news must reach every router",
+   "q": ""
+  },
+  {
+   "id": "bgp-inject",
+   "fp": "7|BGP|From path tables to forwarding tables|",
+   "s": 7,
+   "t": "BGP",
+   "h": "From path tables to forwarding tables",
+   "q": ""
+  },
+  {
+   "id": "bgp-choice",
+   "fp": "7|BGP|Three ways to the same place: which one does BGP take?|",
+   "s": 7,
+   "t": "BGP",
+   "h": "Three ways to the same place: which one does BGP take?",
+   "q": ""
+  },
+  {
+   "id": "three-protocols",
+   "fp": "7|BGP|Three routers speak about the same network|",
+   "s": 7,
+   "t": "BGP",
+   "h": "Three routers speak about the same network",
+   "q": ""
+  },
+  {
+   "id": "check-bgp",
+   "fp": "7|Check · BGP|Who runs what?|<p>The internet below runs RIP inside every AS. Which statement about its routers is right?</p>",
+   "s": 7,
+   "t": "Check · BGP",
+   "h": "Who runs what?",
+   "q": "<p>The internet below runs RIP inside every AS. Which statement about its routers is right?</p>"
+  },
+  {
+   "id": "check-choice",
+   "fp": "7|Check · Route choice|AS7 has four offers|<p>A router in AS7 has four routes to the same network. Which one does BGP use?</p><table class=\"plain ch8-qt\"><tr><th>Route</th><th>LOCAL-PREF</th><th>AS path</th></tr><tr><td>W</td><td>200</td><td>AS4, AS9</td></tr><tr><td>X</td><td>300</td><td>AS2, AS3, AS9</td></tr><tr><td>Y</td><td>300</td><td>AS5, AS3, AS6, AS9</td></tr><tr><td>Z</td><td>500</td><td>AS8, AS7, AS9</td></tr></table>",
+   "s": 7,
+   "t": "Check · Route choice",
+   "h": "AS7 has four offers",
+   "q": "<p>A router in AS7 has four routes to the same network. Which one does BGP use?</p><table class=\"plain ch8-qt\"><tr><th>Route</th><th>LOCAL-PREF</th><th>AS path</th></tr><tr><td>W</td><td>200</td><td>AS4, AS9</td></tr><tr><td>X</td><td>300</td><td>AS2, AS3, AS9</td></tr><tr><td>Y</td><td>300</td><td>AS5, AS3, AS6, AS9</td></tr><tr><td>Z</td><td>500</td><td>AS8, AS7, AS9</td></tr></table>"
+  },
+  {
+   "id": "finish",
+   "fp": "7|Finish||",
+   "s": 7,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-19"
+  }
+ ]
+}

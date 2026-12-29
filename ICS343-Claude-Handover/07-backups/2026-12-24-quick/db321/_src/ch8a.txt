@@ -1,0 +1,959 @@
+8.1 Storage media
+Storage media
+Computers use a variety of media to store data, such as random-access memory, magnetic disk, optical disk, and magnetic tape. Computer media
+vary on four important dimensions:
+Speed. Speed is measured as access time and transfer rate. Access time is the time required to access the first byte in a read or write operation.
+Transfer rate is the speed at which data is read or written, following initial access.
+Cost. Cost typically ranges from pennies to dollars per gigabyte of memory, depending on the media type.
+Capacity. In principle, any media type can store any amount of data. In practice, capacity is limited by cost. Expensive media have limited
+capacity compared to inexpensive media.
+Volatility. Volatile memory is memory that is lost when disconnected from power. Non-volatile memory is retained without power.
+Three types of media are most important for database management:
+Main memory, also called random-access memory (RAM), is the primary memory used when computer programs execute. Main memory is fast,
+expensive, and has limited capacity.
+Flash memory, also called solid-state drive (SSD), is less expensive and higher capacity than main memory. Writes to flash memory are much
+slower than reads, and both are much slower than main memory writes and reads.
+Magnetic disk, also called hard-disk drive (HDD), is used to store large amounts of data. Magnetic disk is slower, less expensive, and higher
+capacity than flash memory.
+Main memory is volatile. Flash memory and magnetic disk are non-volatile and therefore considered storage media. Databases store data permanently
+on storage media and transfer data to and from main memory during program execution.
+Table 8.1.1: Media characteristics (circa 2018).
+@@8 p2
+Media type
+Access time
+(microseconds)
+Transfer rate
+(gigabyte/second)
+Cost
+($/gigabyte)
+Volatile
+Main memory .01 to .1 > 10 > 1 Yes
+Flash memory 20 to 100 .5 to 3 around .25 No
+Magnetic disk 5,000 to 10,000 .05 to .2 around .02 No
+PARTICIPATION
+ACTIVITY
+8.1.1: Storage media.
+Match the media type to the descriptive phrase.
+Reading one gigabyte takes about one second.
+Used to store petabytes (millions of gigabytes) of user data in the cloud.
+Upgrading from 16 to 32 gigabytes costs an extra $400 for an Apple laptop
+computer.
+Sectors, pages, and blocks
+Main memory Magnetic disk Flash memory
+@@8 p3
+Magnetic disk groups data in sectors, traditionally 512 bytes per sector but 4 kilobytes with newer disk formats. Flash memory groups data in pages,
+usually between 2 kilobytes and 16 kilobytes per page.
+Databases and file systems use a uniform size, called a block, when transferring data between main memory and storage media. Block size is
+independent of storage media. Storage media are managed by controllers, which convert between blocks and sectors or pages. This conversion is
+internal to the storage device, so the database is unaware of page and sector sizes.
+Block size must be uniform within a database but, in most database systems, can be specified by the database administrator. Database systems
+typically support block sizes ranging from 2 kilobytes to 64 kilobytes. Smaller block sizes are usually better for transactional applications, which
+access a few rows per query. Larger block sizes are usually better for analytic applications, which access many rows per query.
+PARTICIPATION
+ACTIVITY
+8.1.2: Sectors, pages, and blocks.
+@@8 p4
+PARTICIPATION
+ACTIVITY 8.1.3: Sectors, pages, and blocks.
+Animation content:
+Step 1: Magnetic disks store data in sectors. Each sector is a segment of a circular track. There is a circle labeled magnetic disk. There is a
+circle within the circle and labeled track. A section of the track is highlighted and labeled a sector.
+Step 2: Flash memory stores data in pages. There is a 6x6 grid of squares labeled flash memory. One square is highlighted and labeled a
+page.
+Step 3: Storage controllers convert blocks to pages on flash memory. There is a main memory that uses blocks and a storage controller that
+uses pages. There is a two way arrow between the main memory and storage controller and between the storage controller and the flash
+memory. A block moves from the main memory to the storage controller and then 3 pages leave the storage controller and enter the flash
+memory.
+Step 4: Storage controllers convert blocks to sectors on magnetic disk. A new storage controller appears that uses sectors and a two way
+arrow appears between the main memory and the new storage controller and between the new storage controller and the magnetic disk. A
+block goes from the main memory to the storage controller and then two sectors go from the storage controller to the magnetic disk.
+Animation captions:
+1. Magnetic disks store data in sectors. Each sector is a segment of a circular track.
+2. Flash memory stores data in pages.
+3. Storage controllers convert blocks to pages on flash memory.
+4. Storage controllers convert blocks to sectors on magnetic disk.
+@@8 p5
+Row-oriented storage
+Accessing storage media is relatively slow. Since data is transferred to and from storage media in blocks, databases attempt to minimize the number
+of blocks required for common queries.
+Most relational databases are optimized for transactional applications, which often read and write individual rows. To minimize block transfers,
+relational databases usually store an entire row within one block, which is called row-oriented storage.
+Row-oriented storage performs best when row size is small relative to block size, for two reasons:
+Improved query performance. When row size is small relative to block size, each block contains many rows. Queries that read and write multiple
+rows transfer fewer blocks, resulting in better performance.
+Less wasted storage. Row-oriented storage wastes a few bytes per block, since rows do not usually fit evenly into the available space. The
+wasted space is less than the row size. If row size is small relative to block size, this wasted space is insignificant.
+Consequently, database administrators might specify a larger block size for databases containing larger rows.
+1) Approximately how many sectors are required to store one megabyte
+of data?
+Always 8,000
+Always 2,000
+Either 250 or 2,000
+2) The database administrator specifies an eight-kilobyte block size.
+Flash memory page size is two kilobytes. A user runs a query that
+reads two pages of flash memory. How many blocks are transferred
+to main memory?
+One-half
+One
+Four
+@@8 p6
+Sometimes a table contains a very large column, such as 1 megabyte documents or 10 megabyte images. For tables with large columns, each row
+usually contains a link to the large column, which is stored in a different area. The large column might be stored in files managed by the operating
+system or in a special storage area managed by the database. This approach keeps row size small and improves performance of queries that do not
+access the large column.
+PARTICIPATION
+ACTIVITY 8.1.4: Row-oriented storage.
+8033
+14
+906
+American Airlines
+Lufthansa
+Air India
+5:05
+10:30
+3:15
+ORD
+FRA
+DXB
+SFO
+LHR
+BOM
+.
+.
+.
+1107 Air China 3:20 HKG PEK
+small columns
+block
+4 kilobytes
+16 bytes unused
+30 byte
+rows
+A Tale of Two Cities Charles Dickens It was the best of times, it was the worst of ...
+Moby Dick Herman Melville Call me Ishmael. Some years ago ...
+large column
+1.5 kilobyte
+rows
+1 kilobyte unused
+block
+4 kilobytes
+@@8 p7
+PARTICIPATION
+ACTIVITY
+8.1.5: Row-oriented storage with large columns.
+Animation content:
+Step 1: The row size is small relative to the block size, so many rows are transferred per block. A 4 kilobyte block of data appears with caption
+small columns. The block contains many data rows and one empty row. Each data row includes flight number, airline name, departure time,
+departure airport code, and arrival airport code.
+Step 2: 4 kilobytes - (30 bytes/row × 136 rows) = 4096 bytes - 4080 bytes = 16 bytes unused. So wasted space is insignificant. The caption 30 byte
+rows appears with arrows pointing to every data row. The empty row is labeled 16 bytes unused.
+Step 3: The row size is large relative to block size, so fewer rows are transferred per block. Another 4 kilobyte block appears with two data rows
+and one empty row. Each data row contains book title, book author, and book text. The book text column has caption large column.
+Step 4: 4 kilobytes - (1.5 kilobytes/row × 2 rows) = 1 kilobyte = 1024 bytes unused. So wasted space is significant. Next to the second block, the
+caption 1.5 kilobyte rows appears with arrows pointing to the data rows. The empty row is labeled 1 kilobyte unused.
+Animation captions:
+1. The row size is small relative to the block size, so many rows are transferred per block.
+2. 4 kilobytes - (30 bytes/row × 136 rows) = 4096 bytes - 4080 bytes = 16 bytes unused. So wasted space is insignificant.
+3. The row size is large relative to block size, so fewer rows are transferred per block.
+4. 4 kilobytes - (1.5 kilobytes/row × 2 rows) = 1 kilobyte = 1024 bytes unused. So wasted space is significant.
+large column
+@@8 p8
+A Tale of Two Cities Charles Dickens It was the best of times, it was the worst of ...
+Moby Dick Herman Melville Call me Ishmael. Some years ago ...
+1.5 kilobyte
+rows
+block
+4 kilobytes
+A Tale of Two Cities Charles Dickens
+Moby Dick Herman Melville
+.
+.
+.
+link
+link
+Les Miserables Victor Hugo link
+Don Quixote Miguel de Cervantes
+small columns
+It was the best of
+times, it was the
+worst of times ...
+Call me Ishmael.
+Some years ago ...
+block
+4 kilobytes
+1 kilobyte unused
+28 bytes unused
+36 byte
+rows
+large column
+stored externally
+link
+Animation content:
+Step 1: The large column allows only two rows to be transferred per block and wastes significant space. There is a 4 kilobyte block with two rows
+of 1.5 kilobytes with a large column and has 1 kilobyte unused.
+Step 2: Large columns are replaced by a link and are stored in a separate area. There is a new kilobyte block with two small columns. The large
+column is replaced by links and has been stored externally. This new 4 kilobyte block has more rows than the first 4 kilobyte block.
+@@8 p9
+PARTICIPATION
+ACTIVITY 8.1.6: Row-oriented storage.
+Column-oriented storage
+Step 3: More rows fit per block, and less space is wasted. Queries that do not access the large column are faster. Each row in the new block is 36
+bytes and has 28 bytes unused.
+Animation captions:
+1. The large column allows only two rows to be transferred per block and wastes significant space.
+2. Large columns are replaced by a link and are stored in a separate area.
+3. More rows fit per block, and less space is wasted. Queries that do not access the large column are faster.
+1) A database uses 16-kilobyte blocks. A table contains 18,200 rows of
+100 bytes each. Ignoring space used by the system for overhead,
+how many bytes are unused on each block? Assume one kilobyte =
+1,024 bytes.
+None
+84
+384
+2) 4-megabyte photographs are usually stored ____.
+in the same blocks as other columns of the table
+separate from other columns, managed by the file system
+separate from other columns, managed either within the
+database or by the file system
+@@8 p10
+Some newer relational databases are optimized for analytic applications rather than transactional applications. Analytic applications often read just a
+few columns from many rows. In this case, column-oriented storage is optimal. In column-oriented storage, also called columnar storage, each block
+stores values for a single column only.
+Column-oriented storage benefits analytic applications in several ways:
+Faster data access. More column values are transferred per block, reducing time to access storage media.
+Better data compression. Databases often apply data compression algorithms when storing data. Data compression is usually more effective
+when all values have the same data type. As a result, more values are stored per block, which reduces storage and access time.
+With column-oriented storage, reading or writing an entire row requires accessing multiple blocks. Consequently, column-oriented storage is a poor
+design for most transactional applications.
+PostgreSQL and Vertica are examples of relational databases that support column-oriented storage. Many NoSQL databases, described elsewhere in
+this material, are optimized for analytic applications and use column-oriented storage.
+PARTICIPATION
+ACTIVITY 8.1.7: Column-oriented storage.
+@@8 p11
+Animation content:
+Step 1: With column-oriented storage, a 4 kilobyte block contains up to 512 8-byte column values. There is a 4 kilobyte block with one column
+Income that takes up 8 bytes and the rest of the space is unused.
+Step 2: Computing the average of all incomes reads fewer blocks than row-oriented storage. SQL code appears and states SELECT AVG left
+parenthesis Income right parenthesis. FROM Person. The average income is 52844.
+Step 3: Different columns occupy separate blocks. Two more columns named Name and PostalCode appear with Name taking up 20 bytes
+and Postal Code taking up 5 bytes.
+Step 4: Selecting multiple columns reads multiple blocks and is slower than row-oriented storage. New SQL code appears and states SELECT
+Name comma PostalCode comma Income. FROM Person. WHERE PostalCode = 23200. A new table appears with columns Name,
+PostalCode, and Income with one row with the values Sam Snead 23200 and 30000.
+Animation captions:
+1. With column-oriented storage, a 4 kilobyte block contains up to 512 8-byte column values.
+2. Computing the average of all incomes reads fewer blocks than row-oriented storage.
+3. Different columns occupy separate blocks.
+4. Selecting multiple columns reads multiple blocks and is slower than row-oriented storage.
+@@8 p12
+Terminology
+In this material, the terms column-oriented and columnar refer to a data storage technique. Occasionally, these terms refer to a type of NoSQL
+database, commonly called a wide column database and described elsewhere in this material.
+PARTICIPATION
+ACTIVITY
+8.1.8: Column-oriented storage.
+Refer to the animation above. Assume the database contains 1,000,000 people.
+1) Assume column-oriented storage. How many blocks are required to
+compute average income by postal code for all people?
+1954 blocks
+3176 blocks
+The number of blocks depends on row size.
+2) Assume row-oriented storage. Each row contains Name, Income, and
+PostalCode only. How many blocks are required to compute average
+income by postal code for all people?
+3176 blocks
+4033 blocks
+8065 blocks
+@@8 p13
+Exploring further:
+PostgreSQL column-oriented storage
+Vertica column-oriented storage
+3) The term 'column-oriented' ____.
+always means a technique for organizing data on storage
+media
+always means queries that specify multiple columns in the
+SELECT clause
+means either a technique for organizing data on storage
+media or a type of NoSQL database
+8.2 Table structures
+Heap table
+Row-oriented storage performs better than column-oriented storage for most transactional databases. Consequently, relational databases commonly
+use row-oriented storage. A table structure is a scheme for organizing rows in blocks on storage media.
+Databases commonly support four alternative table structures:
+Heap table
+Sorted table
+Hash table
+Table cluster
+@@8 p14
+Each table in a database can have a different structure. Databases assign a default structure to all tables. Database administrators can override the
+default structure to optimize performance for specific queries.
+In a heap table, no order is imposed on rows. The database maintains a list of blocks assigned to the table, along with the address of the first available
+space for inserts. If all blocks are full, the database allocates a new block and inserts rows in the new block.
+When a row is deleted, the space occupied by the row is marked as free. Typically, free space is tracked as a linked list, as in the animation below.
+Inserts are stored in the first space in the list, and the head of the list is set to the next space.
+Heap tables optimize insert operations. Heap tables are particularly fast for bulk load of many rows, since rows are stored in load order. Heap tables
+are not optimal for queries that read rows in a specific order, such as a range of primary key values, since rows are scattered randomly across storage
+media.
+PARTICIPATION
+ACTIVITY 8.2.1: Heap table.
+14 Lufthansa 10:30 FRA LHR
+1107 Air China 3:20 HKG PEK
+894 American Airlines 13:50 LAX DXB
+552 Aer Lingus 18:00 DUB LHR
+free space
+free space
+pointer free space pointer
+4991 Air India 22:00 BOM LHR
+28 British Airways 9:35 LHR SFO
+Animation content:
+@@8 p15
+PARTICIPATION
+ACTIVITY
+8.2.2: Heap table.
+Step 1: In a heap table, the database maintains a pointer to free space, which indicates the location of the next insert. There is a table with five
+columns and has an end of table and a free space pointer to the end of the table.
+Step 2: When a row is inserted, the pointer moves to the next available space. A new row is added to the end of the table so the free space pointer
+must move to the new end of the table.
+Step 3: When a row is deleted, the pointer moves to the deleted space. The deleted space is linked to free space at the end of the table. A row is
+deleted in the table and the free space pointer moves to the deleted space. This new deleted space is linked to the end of the table.
+Step 4: As more rows are deleted, free space is linked together in a list. Another row is deleted that comes before in the table. The free space
+pointer moves to this deleted space and the deleted space is linked to the previously deleted row.
+Step 5: Inserts go to the first available space in the list. A new entry is added and it goes to the space with the free space pointer. The information
+is added and the free space pointer is moved to the other deleted row.
+Animation captions:
+1. In a heap table, the database maintains a pointer to free space, which indicates the location of the next insert.
+2. When a row is inserted, the pointer moves to the next available space.
+3. When a row is deleted, the pointer moves to the deleted space. The deleted space is linked to free space at the end of the table.
+4. As more rows are deleted, free space is linked together in a list.
+5. Inserts go to the first available space in the list.
+@@8 p16
+Refer to the heap table above. Four new rows are inserted into the table. Match the free space to the insert.
+First insert
+Second insert
+Third insert
+Free space C Free space B Free space A New block
+@@8 p17
+Fourth insert
+Sorted table
+In a sorted table, the database designer identifies a sort column that determines physical row order. The sort column is usually the primary key but can
+be a non-key column or group of columns.
+Rows are assigned to blocks according to the value of the sort column. Each block contains all rows with values in a given range. Within each block,
+rows are located in order of sort column values.
+Sorted tables are optimal for queries that read data in order of the sort column, such as:
+JOIN on the sort column
+SELECT with range of sort column values in the WHERE clause
+SELECT with ORDER BY the sort column
+Maintaining correct sort order of rows within each block can be slow. When a new row is inserted or when the sort column of an existing row is
+updated, free space may not be available in the correct location. To maintain the correct order efficiently, databases maintain pointers to the next row
+within each block, as in the animation below. With this technique, inserts and updates change two address values rather than move entire rows.
+When an attempt is made to insert a row into a full block, the block splits in two. The database moves half the rows from the initial block to a new
+block, creating space for the insert.
+In summary, sorted tables are optimized for read queries at the expense of insert and update operations. Since reads are more frequent than updates
+and inserts in many databases, sorted tables are often used, usually with the primary key as the sort column.
+PARTICIPATION
+ACTIVITY
+8.2.3: Sorted table.
+sort
+column
+@@8 p18
+8033 American Airlines 13:50 LAX DXB
+14 Lufthansa 10:30 FRA LHR
+552 Aer Lingus 18:00 DUB LHR
+941 American Airlines 5:05 ORD SFO
+906 Air India 3:15 DXB BOM
+1107 Air China 3:20 HKG PEK
+free space
+666 United Airlines 6:00 DUL ROM
+insert new
+row
+Animation content:
+Step 1: In a sorted table, rows are sorted on a sort column. A block contains a table with 5 columns and six rows. The first column is the sort
+column.
+Step 2: Inserting a new row requires moving all subsequent rows, which is inefficient. A new row is inserted in sorted order between rows one and
+two.
+Step 3: To avoid inefficient inserts, the sort column order is maintained with links, producing a linked list. The inserted row disappears. A new
+column appears. In each row, an arrow in the new column points to the next row.
+Step 4: The sort order is maintained during an insert by changing two links rather than moving rows. The row that was previously between rows
+one and two is inserted at the end of the table. The arrow for row one points to the new row. The arrow for the new row points to row two.
+Animation captions:
+1. In a sorted table, rows are sorted on a sort column.
+@@8 p19
+PARTICIPATION
+ACTIVITY
+8.2.4: Sorted table.
+Hash table
+2. Inserting a new row requires moving all subsequent rows, which is inefficient.
+3. To avoid inefficient inserts, the sort column order is maintained with links, producing a linked list.
+4. The sort order is maintained during an insert by changing two links rather than moving rows.
+1) Assume 100 rows fit in each block of a sorted table. If a block is full
+and an insert causes the block to split, roughly what percentage of
+the new and old blocks is empty?
+33%
+50%
+90%
+2) A database designer creates a new Employee table with primary key
+'EmployeeNumber', loads 1 million rows into the table, then runs
+many queries that join other tables on the EmployeeNumber column.
+What is the best structure for Employee?
+Sorted table
+Heap table
+Heap table initially, then restructure to sorted table after bulk
+load is complete
+3) Sorted tables are always sorted on a single column.
+True
+False
+@@8 p20
+In a hash table, rows are assigned to buckets. A bucket is a block or group of blocks containing rows. Initially, each bucket has one block. As a table
+grows, some buckets eventually fill up with rows, and the database allocates additional blocks. New blocks are linked to the initial block, and the
+bucket becomes a chain of linked blocks.
+The bucket containing each row is determined by a hash function and a hash key. The hash key is a column or group of columns, usually the primary
+key. The hash function computes the bucket containing the row from the hash key.
+Hash functions are designed to scramble row locations and evenly distribute rows across blocks. The modulo function is a simple hash function with
+four steps:
+1. Convert the hash key by interpreting the key's bits as an integer value.
+2. Divide the integer by the number of buckets.
+3. Interpret the division remainder as the bucket number.
+4. Convert the bucket number to the physical address of the block containing the row.
+As tables grow, a fixed hash function allocates more rows to each bucket, creating deep buckets consisting of long chains of linked blocks. Deep
+buckets are inefficient since a query may read several blocks to access a single row. To avoid deep buckets, databases may use dynamic hash
+functions. A dynamic hash function automatically allocates more blocks to the table, creates additional buckets, and distributes rows across all
+buckets. With more buckets, fewer rows are assigned to each bucket and, on average, buckets contain fewer linked blocks.
+Hash tables are optimal for inserts and deletes of individual rows, since row location is quickly determined from the hash key. For the same reason,
+hash tables are optimal for selecting a single row when the hash key value is specified in the WHERE clause. Hash tables are slow on queries that
+select many rows with a range of values, since rows are randomly distributed across many blocks.
+PARTICIPATION
+ACTIVITY
+8.2.5: Assigning rows to buckets with a modulo function.
+@@8 p21
+Animation content:
+Step 1: FlightNumber is the hash key for the Flight table. Table Flight has columns FlightNumber, AirlineName, DepartTime, DepartAirport, and
+ArriveAirport. The first column is labeled hash key.
+Step 2: The hash function is modulo 10, resulting in 10 buckets. Rows are assigned to buckets based on the last digit of the hash key. Buckets
+0 to 9 appear and row 1 is added to bucket 1 because its flight number 11 ends in a 1. Row 2 i s added to bucket 2 because its flight number
+552 ends in 2. All rows are added to their respective buckets.
+Step 3: If a bucket fills with rows, additional blocks are allocated and linked to the first block. Three new rows with flight numbers that end in 9
+are added. After bucket 9 is filled with three rows a new bucket 9 must be added. The old bucket is labeled block 1 and the new bucket is
+labeled block 2. The third new row is added to bucket 9 block 2.
+Animation captions:
+1. FlightNumber is the hash key for the Flight table.
+@@8 p22
+PARTICIPATION
+ACTIVITY
+8.2.6: Hash table.
+Assume blocks are 8 kilobytes, rows are 200 bytes, and the hash function is modulo 13.
+2. The hash function is modulo 10, resulting in 10 buckets. Rows are assigned to buckets based on the last digit of the hash key.
+3. If a bucket fills with rows, additional blocks are allocated and linked to the first block.
+1) If each bucket initially has one block, how many rows fit into a single
+bucket?
+13
+40
+520
+2) In a best-case scenario, what is the maximum number of row inserts
+before some bucket overflows?
+40
+520
+Unlimited
+3) 1,000,000 rows are inserted. In a worst-case scenario, what is the
+maximum number of blocks chained together in a single bucket?
+25,000
+100
+40
+@@8 p23
+CHALLENGE
+ACTIVITY
+8.2.1: Table structures.
+4) What happens when a new row is inserted into a full bucket?
+The full bucket splits in two, and half of the rows are moved to
+the new bucket.
+A new block is linked to the initial block, and half the rows are
+moved from the initial block to the new block.
+A new block is linked to the initial block, and the new row is
+stored in the new block.
+Start
+Refer to the heap table below. Free space A can accommodate two rows.
+1266 Maite OH
+472 Yulia NM
+854 Leroy CO
+1337 Ming MA
+377 Ximena MI
+1514 Yuna KS
+free space A
+@@8 p24
+Table clusters
+Table clusters, also called multi-tables, interleave rows of two or more tables in the same storage area. Table clusters have a cluster key, a column that
+is available in all interleaved tables. The cluster key determines the order in which rows are interleaved. Rows with the same cluster key value are
+stored together. Usually the cluster key is the primary key of one table and the corresponding foreign key of another, as in the animation below.
+Table clusters are optimal when joining interleaved tables on the cluster key, since physical row location is the same as output order. Table clusters
+perform poorly for many other queries:
+Join on columns other than cluster key. In a join on a column that is not the cluster key, physical row location is not the same as output order, so
+the join is slow.
+Read multiple rows of a single table. Table clusters spread each table across more blocks than other structures. Queries that read multiple rows
+may access more blocks.
+Update cluster key. Rows may move to different blocks when the cluster key changes.
+Table clusters are not optimal for many queries and therefore are not commonly used.
+2 3 4 5
+Where does the free space pointer point to?
+Row 472 is deleted and becomes free space B. What does the free space linked list look like?
+Select
+Select
+1
+@@8 p25
+PARTICIPATION
+ACTIVITY
+8.2.7: Table cluster.
+Animation content:
+@@8 p26
+PARTICIPATION
+ACTIVITY 8.2.8: Table clusters.
+Static figure:
+Two diagrams appear. The first diagram shows tables Airline and Flight. Table Airline has columns AirlineName, Code, and Country, with five
+rows. AirlineName is the primary key. Table Flight has columns FlightNumber, AirlineName, DepartTime, DepartAirport, and ArriveAirport, with
+six rows. FlightNumber is the primary key. An arrow points from AirlineName in table Flight to AirlineName in table Airline.
+A second diagram represents data storage and shows interleaved rows of tables Airline and Flight. Each Airline row is followed by all Flight
+rows with the same AirlineName.
+Step 1: Airline and Flight tables both contain an AirlineName column. The Airline and Flight tables appear. The AirlineName columns are
+highlighted.
+Step 2: AirlineName is the cluster key for the table cluster. The AirlineName columns in both tables are labeled cluster keys.
+Step 3: Rows of Airline and Flight are interleaved on storage media. The second diagram appears.
+Animation captions:
+1. Airline and Flight tables both contain an AirlineName column.
+2. AirlineName is the cluster key for the table cluster.
+3. Rows of Airline and Flight are interleaved on storage media.
+1) The cluster key is normally the primary key of both tables in a cluster.
+True
+False
+@@8 p27
+2) Table clusters are the most commonly used physical structure for
+tables.
+True
+False
+3) Cluster keys in a table cluster are similar to sort columns in a sorted
+table.
+True
+False
+4) Table clusters always contain exactly two tables.
+True
+False
+8.3 Single-level indexes
+Single-level indexes
+A single-level index is a file containing column values, along with pointers to rows containing the column value. The pointer identifies the block
+containing the row. In some indexes, the pointer also identifies the exact location of the row within the block. Indexes are created by database
+designers with the CREATE INDEX command, described elsewhere in this material.
+Single-level indexes are normally sorted on the column value. A sorted index is not the same as an index on a sorted table. Ex: An index on a heap table
+is a sorted index on an unsorted table.
+If an indexed column is unique, the index has one entry for each column value. If an indexed column is not unique, the index may have multiple entries
+for some column values, or one entry for each column value, followed by multiple pointers.
+@@8 p28
+An index is usually defined on a single column, but an index can be defined on multiple columns. In a multi-column index, each index entry is a
+composite of values from all indexed columns. In all other respects, multi-column indexes behave exactly like indexes on a single column.
+PARTICIPATION
+ACTIVITY
+8.3.1: Single-level index.
+140 Aer Lingus 10:30 DUB Boeing 737
+552 Lufthansa 18:00 FRA MD 111
+666 United Airlines 6:00 ATL Airbus 321
+698 Air India 3:15 DXB Boeing 747
+702 American Airlines 5:05 ORD Airbus 323
+799 Air China 3:20 DME Boeing 777
+803 British Airways 13:50 PHL Airbus 323
+971 Air India 19:35 LAX Boeing 747 
+1001 Southwest Airlines 5:05 SJC Airbus 323
+1107 Air China 3:20 HKG Boeing 787
+1154 American Airlines 13:50 ORD MD 111
+1222 Delta Airlines 8:25 SEA Boeing 747
+ATL
+DME
+DUB
+DXB
+FRA
+HKG
+LAX
+ORD
+PHL
+SEA
+SJC
+sorted
+single-level
+index table
+Animation content:
+Step 1: An index is on the DepartureAirport column of the Flight table. A 5-column flight index table has the column of destination city
+abbreviations highlighted.
+Step 2: Each column value appears in the index in sorted order. The city abbreviations are sorted into an alphabetic single-level index. The value
+@@8 p29
+PARTICIPATION
+ACTIVITY 8.3.2: Single-level indexes.
+Refer to the index and table in the animation above.
+ORD in the single-level index appears twice .
+Step 3: Each column value has a pointer to the row containing the value. The single-level index values connect to their matching rows in the flight
+index table via pointers.
+Step 4: If the column values are not unique, the index may have multiple entries for some values. The ORD values in the single-level index each
+connect to a different row in the table.
+Step 5: Alternatively, an index on a non-unique column may have multiple pointers for some values. The second entry of ORD in the single-level
+index is eliminated, leaving one ORD value that now has two pointers to the flight index table.
+Animation captions:
+1. An index is on the DepartureAirport column of the Flight table.
+2. Each column value appears in the index in sorted order.
+3. Each column value has a pointer to the row containing the value.
+4. If the column values are not unique, the index may have multiple entries for some values.
+5. Alternatively, an index on a non-unique column may have multiple pointers for some values.
+1) Which index entry refers to Air China flight 1107?
+The first entry
+The sixth entry
+The eleventh entry
+@@8 p30
+Query processing
+To execute a SELECT query, the database can perform a table scan or an index scan:
+A table scan is a database operation that reads table blocks directly, without accessing an index.
+An index scan is a database operation that reads index blocks sequentially, in order to locate the needed table blocks.
+Hit ratio, also called filter factor or selectivity, is the percentage of table rows selected by a query. When a SELECT query is executed, the database
+examines the WHERE clause and estimates hit ratio. If hit ratio is high, the database performs a table scan. If hit ratio is low, the query needs only a
+few table blocks, so a table scan would be inefficient. Instead, the database:
+2) Lufthansa flight 44, departing from Munich, is inserted into the table.
+The code for Munich is MUC. Where does the new index entry go?
+At the end of the index.
+At the first available free space in the index.
+Between the LAX and ORD index entries.
+3) An index entry requires 12 bytes. Pointers to table blocks require 8
+bytes. Index blocks are 4 kilobytes. Approximately how many rows
+can be referenced in one index block?
+200
+400
+Unlimited
+4) An index on a non-unique column can either:
+A) store multiple pointers after one value, or
+B) store duplicate values with one pointer each.
+What is the advantage of strategy A?
+Index is more compact.
+Index has variable length entries.
+@@8 p31
+1. Looks for an indexed column in the WHERE clause.
+2. Scans the index.
+3. Finds values that match the WHERE clause.
+4. Reads the corresponding table blocks.
+If the WHERE clause does not contain an indexed column, the database must perform a table scan.
+Since a column value and pointer occupy less space than an entire row, an index requires fewer blocks than a table. Consequently, index scans are
+much faster than table scans. In some cases, indexes are small enough to reside in main memory, and index scan time is insignificant. When hit ratio
+is low, additional time to read the table blocks containing selected rows is insignificant.
+PARTICIPATION
+ACTIVITY
+8.3.3: Query processing with single-level index.
+@@8 p32
+Animation content:
+Static figure:
+An index and table appear. The index has entries containing airport code and a pointer to a table row. Index entries are sorted by airport code.
+The table has twelve rows containing flight number, airline name, airport code, and other data. The table rows are sorted by flight number and
+represent data storage.
+Three statements appear. Each query is followed by a result table. All result tables have columns FlightNumber and AirlineName.
+The first statement is:
+Begin SQL code:
+SELECT FlightNumber, AirlineName
+FROM Flight;
+End SQL code.
+The first result includes all rows of the table.
+The second statement is:
+Begin SQL code:
+SELECT FlightNumber, AirlineName
+FROM Flight
+WHERE FlightNumber = 803;
+End SQL code.
+@@8 p33
+The second result has one row:
+803, British Airways
+The third statement is:
+Begin SQL code:
+SELECT FlightNumber, AirlineName
+FROM Flight
+WHERE DepartureAirport = 'HKG';
+End SQL code.
+The third result has one row:
+1107, AirChina
+Step 1: FlightNumber is the Flight table's primary key. FlightNumber is sorted but is not indexed. The index and table appear. The flight
+number data in the table is highlighted.
+Step 2: The SELECT statement has no WHERE clause, so the hit ratio is high. The database performs a table scan and reads all table blocks.
+The first statement appears. All three blocks of table data, labeled 0, 1 and 2, are highlighted. The first result appears.
+Step 3: The WHERE clause does not include an indexed column, so the database performs a table scan. The second statement appears. The
+WHERE clause is highlighted.
+Step 4: Only the first two blocks are read because FlightNumber 803 is found in the second table block. Blocks 0 and 1 of table data are
+highlighted. The row containing flight number 803 is in block 1 and is highlighted. The second result appears.
+Step 5: The WHERE clause contains an indexed column. Since the hit ratio is low, the database performs an index scan. The third query
+appears. Index entry HKG is highlighted. This index entry points to the table row containing HKG, which is highlighted. The third result
+appears.
+Animation captions:
+@@8 p34
+PARTICIPATION
+ACTIVITY
+8.3.4: Query processing with single-level indexes.
+Refer to the following scenario:
+A table occupies 2,000 blocks.
+FlightNumber is the primary key.
+An index on FlightNumber occupies 200 blocks.
+The WHERE clause of a SELECT specifies "FlightNumber = 3988".
+The query is executed with an index scan.
+1. FlightNumber is the Flight table's primary key. FlightNumber is sorted but is not indexed.
+2. The SELECT statement has no WHERE clause, so the hit ratio is high. The database performs a table scan and reads all table blocks.
+3. The WHERE clause does not include an indexed column, so the database performs a table scan.
+4. Only the first two blocks are read because FlightNumber 803 is found in the second table block.
+5. The WHERE clause contains an indexed column. Since the hit ratio is low, the database performs an index scan.
+1) What is the maximum number of blocks necessary to process the
+SELECT?
+2
+201
+2,000
+2) What is the minimum number of blocks necessary to process the
+SELECT?
+1
+2
+201
+@@8 p35
+Binary search
+When hit ratio is low, index scans are always faster than table scans. Consider the following scenario:
+A table has 10 million rows.
+Each row is 100 bytes.
+Each block is 4 kilobytes.
+Each index entry is 10 bytes, including a 6-byte value and a 4-byte pointer.
+Magnetic disk transfer rate is 0.1 gigabytes per second.
+If hit ratio is low, an index scan is roughly 10 times faster than a table scan:
+Table scan. The table contains 1 billion bytes (10 million rows × 100 bytes/row). The table scan takes around 10 seconds (1 gigabyte / 0.1
+gigabytes/sec).
+Index scan. The index contains 100 million bytes (10 million rows × 1 entry/row × 10 bytes/entry). The index scan takes around 1 second (0.1
+gigabyte / 0.1 gigabytes/sec). The index scan returns pointers to blocks containing rows selected by the query. When hit ratio is low, additional
+time to read table blocks is insignificant.
+Although index scans are faster than table scans, index scans are too slow in many cases. If a single-level index is sorted, each value can be located
+with a binary search. In a binary search, the database repeatedly splits the index in two until it finds the entry containing the search value:
+1. The database first compares the search value to an entry in the middle of the index.
+2. If the search value is less than the entry value, the search value is in the first half of the index. If not, the search value is in the second half.
+3. The database now compares the search value to the entry in the middle of the selected half, to narrow the search to one quarter of the index.
+3) Assume the table has no index. What is the maximum number of
+blocks necessary to process the SELECT?
+1
+201
+2,000
+@@8 p36
+4. The database continues in this manner until it finds the index block containing the search value.
+For an index with N blocks, a binary search reads log N blocks, rounded up to the nearest integer. In the example above, the index has 25,000 blocks
+(10,000,000 rows × 10 bytes/index entry / 4,000 bytes/ block) . The binary search reads at most log 25,000, rounded up, or 15 blocks. This search
+takes about 0.0006 seconds (15 blocks × 4 kilobytes/block / 0.1 gigabytes/sec).
+PARTICIPATION
+ACTIVITY 8.3.5: Binary search on a sorted index.
+2
+2
+@@8 p37
+Animation content:
+Static figure:
+Nine index blocks appear, labeled 0 through 8. Index entries contain an airport code and pointer to a table row. The first entry of blocks 0
+through 8 contains, respectively, airport code ATL, BWI, DFW, FLL, ORD, PHX, SEA, TOL, and YKM. The last entry of block 2 contains DUB. A
+middle entry of block 3 contains FWA.
+An SQL statement appears.
+Begin SQL code:
+SELECT FlightNumber, AirlineName
+FROM Flight
+WHERE DepartureAirport = 'DUB';
+End SQL code.
+Step 1: The DepartureAirport index occupies nine blocks. The SELECT query looks for the row containing DepartureAirport = 'DUB'. The index
+blocks and SQL statement appears. The WHERE clause is highlighted.
+Step 2: A binary search first examines the middle, block 4, of the sorted index. Block 0 is labeled first. Block 4 is labeled middle. Block 8 is
+labeled last.
+Step 3: Since 'DUB' precedes 'ORD', the binary search resets last to block 3 and middle to block 1. Block 0 is labeled first. Block 1 is labeled
+middle. Block 3 is labeled last.
+Step 4: Since 'DUB' follows 'BWI', search resets first and middle to block 2. Block 2 labeled first and middle. Block 3 is labeled last.
+Step 5: The binary search reads block 2 and finds 'DUB'. The database follows DUB's pointer to the table block containing the row. The last
+entry in block 2, containing DUB, is highlighted.
+Animation captions:
+@@8 p38
+PARTICIPATION
+ACTIVITY
+8.3.6: Binary search.
+Refer to the following scenario:
+A table has 100 million rows.
+Each row is 400 bytes.
+Each block is 8 kilobytes.
+Each index entry is 20 bytes.
+Magnetic disk transfer rate is 0.1 gigabytes per second.
+1. The DepartureAirport index occupies nine blocks. The SELECT query looks for the row containing DepartureAirport = 'DUB'.
+2. A binary search first examines the middle, block 4, of the sorted index.
+3. Since 'DUB' precedes 'ORD', the binary search resets last to block 3 and middle to block 1.
+4. Since 'DUB' follows 'BWI', search resets first and middle to block 2.
+5. The binary search reads block 2 and finds 'DUB'. The database follows DUB's pointer to the table block containing the row.
+1) Assuming no free space, a table scan requires approximately how
+many seconds?
+0.4
+40
+400
+2) Assuming the index is sorted, a binary search for one row reads
+approximately how many blocks?
+log 250,000
+log 5,000,000
+log 250,000
+2
+2
+10
+@@8 p39
+Primary and secondary indexes
+Indexes on a sorted table may be primary or secondary:
+A primary index, also called a clustering index, is an index on a sort column.
+A secondary index, also called a nonclustering index, is an index that is not on the sort column.
+A sorted table can have only one sort column, and therefore only one primary index. Usually, the primary index is on the primary key column(s). In
+some database systems, the primary index may be created on any column. Tables can have many secondary indexes. All indexes of a heap or hash
+table are secondary, since heap and hash tables have no sort column.
+Indexes may also be dense or sparse:
+A dense index contains an entry for every table row.
+A sparse index contains an entry for every table block.
+When a table is sorted on an index column, the index may be sparse, as illustrated in the animation below. Primary indexes are on sort columns and
+usually sparse. Secondary indexes are on non-sort columns and therefore are always dense.
+Sparse indexes are much faster than dense indexes since sparse indexes have fewer entries and occupy fewer blocks. Consider the following
+scenario:
+A table has 10 million rows.
+Each row is 100 bytes.
+Table and index blocks are 4 kilobytes.
+Each index entry is 10 bytes.
+The table occupies 250,000 blocks (10 million rows × 100 bytes/row / 4 kilobytes/block). A sparse index requires 250,000 entries (one entry per table
+block) and occupies 625 blocks (250,000 entries × 10 bytes/entry / 4 kilobytes/block). The sparse index can easily be retained in main memory.
+Primary indexes are usually sparse and sparse indexes are fast. As a result, database designers usually create a primary index on the primary key of
+large tables.
+PARTICIPATION
+ACTIVITY
+8.3.7: Dense and sparse indexes.
+@@8 p40
+Animation content:
+Static Figure: sparse index includes ATL with a pointer to the first row of block 0 (666, United Airlines, 6:00, ATL, Airbus 321) in the sorted
+table, FRA with a pointer to the first row of block 1 (552, Lufthansa, 18:00, FRA ,MD 111), and ORD with a pointer to the first row of block 2
+@@8 p41
+PARTICIPATION
+ACTIVITY
+8.3.8: Primary and secondary indexes.
+Match the term with the term's description.
+(1154, American Airlines, 13:50, ORD, MD 111).
+Step 1: The table is not sorted on DepartureAirport column. The index on DepartureAirport must be dense. A heap table has four blocks,
+labeled 0 through 3. Block 3 is empty. A dense index has two blocks, labeled 0 and 1. The dense index has one entry for each row of the heap
+table.
+Step 2: The table is sorted on DepartureAirport column. The index disappears. Rows of the heap table are sorted by the fourth column, airport
+code. The label heap table becomes sorted table.
+Step 3: The index on the sort column may be sparse. The index appears with caption sparse index. The sparse index has three entries. Each
+entry points to the first row of a block in the sorted table.
+Step 4: 'LAX' does not appear in the index, but the block containing 'LAX' can be determined from sort order. The airport code LAX appears
+between index entries for FRA and ORD. Index entry FRA points to block 1, which begins with a row containing FRA. Block 1 is highlighted. The
+row containing LAX is in block 1 and is highlighted.
+Animation captions:
+1. The table is not sorted on DepartureAirport column. The index on DepartureAirport must be dense.
+2. The table is sorted on DepartureAirport column.
+3. The index on the sort column may be sparse.
+4. 'LAX' does not appear in the index, but the block containing 'LAX' can be determined from sort order.
+@@8 p42
+Index with one entry for each table row.
+Index with one entry for each table block.
+An index on the table sort column.
+An index that is not on the table sort column.
+Terminology
+The meanings of primary index and clustering index vary. In some database systems, primary and clustering indexes are indexes on unique
+and non-unique sort columns, respectively. In this material, the terms are synonymous and refer to an index on any sort column.
+A clustering index is not the same as a cluster key. A cluster key refers to a table cluster storage structure, described elsewhere in this
+material, and is not an index.
+Inserts, updates, and deletes
+Inserts, updates, and deletes to tables have an impact on single-level indexes. Consider the behavior of dense indexes:
+Insert. When a row is inserted into a table, a new index entry is created. Since single-level indexes are sorted, the new entry must be placed in the
+correct index block. If this block is full, the block splits in two to create space for the new index entry, as in the animation below.
+Sparse index Secondary index Primary index Dense index
+@@8 p43
+Delete. When a row is deleted, the row's index entry must be deleted. The deleted entry can be either physically removed or marked as 'deleted'.
+Since single-level indexes are sorted, physically removing an entry requires moving all subsequent entries, which is slow. For this reason, index
+entries are marked as 'deleted'. Periodically, the database may reorganize the index to remove deleted entries and compress the index.
+Update. An update to a column that is not indexed does not affect the index. An update to an indexed column is like a delete followed by an
+insert. The index entry for the initial value is deleted and an index entry for the updated value is inserted.
+With a sparse index, each entry corresponds to a table block rather than a table row. Index entries are inserted or deleted when blocks split or merge.
+Since blocks contain many rows, block splits and mergers occur less often than row inserts and deletes. Aside from frequency, however, the behavior
+of sparse and dense indexes is similar.
+PARTICIPATION
+ACTIVITY
+8.3.9: Insert with dense sorted index.
+140 Aer Lingus 10:30 DUB Boeing 737
+552 Lufthansa 18:00 FRA MD 111
+666 United Airlines 6:00 ATL Airbus 321
+698 Air India 3:15 DXB Boeing 747
+702 American Airlines 5:05 ORD Airbus 323
+799 Air China 3:20 DME Boeing 777
+803 British Airways 13:50 PHL Airbus 323
+971 Air India 19:35 LAX Boeing 747 
+1001 Southwest Airlines 5:05 SJC Airbus 323
+1107 Air China 3:20 HKG Boeing 787
+1154 American Airlines 13:50 ORD MD 111
+1222 Delta Airlines 8:25 SEA Boeing 747
+ATL
+DME
+DUB
+DXB
+FRA
+HKG
+LAX
+ORD
+ORD
+ATL
+DME
+DUB
+DXB
+FRA
+HKG
+LAX
+ORD
+ORD
+PHL
+SEA
+SJC
+dense sorted
+index table
+1291 Lufthansa 4:10 PIT Boeing 777
+block 0
+@@8 p44
+PARTICIPATION
+ACTIVITY
+8.3.10: Inserts, updates, and deletes.
+PHL
+SEA
+SJC
+PIT
+.
+.
+.
+block 1
+Animation content:
+Step 1: A new row is inserted into the table with a dense sorted index. A new index entry 'PIT' must be inserted in sort order. There is a dense
+sorted index and a table. Every entry in the dense sorted index points to a row of the table. A new entry is added to the table. The value PIT
+appears between PHL and SEA in the index.
+Step 2: Since the index block is full, the block splits. Half of the existing entries are moved to the new block. Because the index block is full, it splits
+into blocks 0 and 1.
+Step 3: The block split creates space for the new index entry. Index entry PIT is inserted in block 1 between PHL and SEA.
+Animation captions:
+1. A new row is inserted into the table with a dense sorted index. A new index entry 'PIT' must be inserted in sort order.
+2. Since the index block is full, the block splits. Half of the existing entries are moved to the new block.
+3. The block split creates space for the new index entry.
+@@8 p45
+CHALLENGE
+ACTIVITY 8.3.1: Single-level indexes.
+1) Adding indexes to a table always slows down inserts.
+True
+False
+2) Inserts to a heap table are always faster when the table has no
+secondary indexes.
+True
+False
+3) Most large tables have a primary index.
+True
+False
+4) A table update may cause an index block split.
+True
+False
+Start
+(a)
+(b)
+(c)
+(d)
+@@8 p46
+2 3 4 5 6
+Select the index entry that refers to the row for American Airlines flight 1154.
+(e)
+(f)
+(g)
+(h)
+(i)
+(j)
+(k)
+(l)
+Pick

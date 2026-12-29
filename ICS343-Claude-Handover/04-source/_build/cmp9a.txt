@@ -1,0 +1,295 @@
+
+### start: One hundred dollars disappear
+OLD
+Sam moves 100 dollars from one account to another. The database takes 100 from account B, and in that moment the power fails. When it comes back, B has 900 dollars and C has never received anything. The money is gone, although no statement was wrong.
+In the chapters before, each query was alone and nothing broke. A real database is never so lucky. Machines fail in the middle of the work, and thousands of people use the same rows at the same time.
+So this chapter answers two questions. How does a database keep half-finished work from doing harm? And how does it let many people work at once, while each of them gets a result as if nobody else were there?
+KEY 
+NEW
+Sam moves 100 dollars from account B to account C. The database takes 100 from B, and then the power fails. B has 900 dollars and C has received nothing, although no statement was wrong.
+Machines fail, and thousands of people use the same rows at once. So how does a database keep half-finished work from doing harm, and how does it give each user a result as if nobody else were there?
+KEY 
+
+### transaction: Both steps or neither
+OLD
+The two steps of the transfer make sense only together, so the database must be told that they belong together. A transaction is a sequence of database operations that is completed or rejected as a whole. It has at least one operation, and a single UPDATE can be a transaction too.
+If everything went well, the transaction ends with a commit, and its results are saved. If something went wrong, it ends with a rollback, which puts back all the old values. In the figure, let the transfer fail after the first step: B gets its 1,000 dollars back, and the second step never runs.
+Three kinds of trouble lead to a rollback. A device fails, two transactions get in each other’s way, or the program itself notices a problem, for example that account C no longer exists.
+After a rollback the database tries again if the problem may pass, such as a weak network. If it will not pass, as with the deleted account, the transaction is given up. After a commit there is no way back. A committed transaction can never be rolled back.
+KEY Commit saves the whole transaction, rollback restores the old values. After commit, no rollback.
+NEW
+A transaction is a sequence of database operations that is completed or rejected as a whole, like the two steps of a money transfer. One operation, such as a single UPDATE, is enough.
+It ends either with a commit, which saves its results, or with a rollback, which puts back all the old values. In the figure, B gets its 1,000 dollars back when the transfer fails after the first step.
+A rollback happens when a device fails, when two transactions get in each other’s way, or when the program itself notices a problem, such as a deleted account. The database then tries again if the problem may pass, like a weak network, and otherwise gives the transaction up. But a committed transaction can never be rolled back.
+KEY Commit saves everything, rollback restores the old values.
+
+### acid: Four promises, and how to tell them apart
+OLD
+What exactly do we expect of a transaction? Four things, known by their first letters as ACID. They are easy to list and easy to mix up, so look at what goes wrong when each one is missing.
+Atomic. A raise for all employees is stopped by a failure, and only half of them have it. A part of the work was saved.
+Consistent. A row is saved whose foreign key matches no primary key. The work is complete, but it breaks a rule. The rule may hold for every relational database, like this one, or only for this business, such as “a transfer must not lose money”. In the middle of a transaction a rule may be broken for a moment. At the commit it must hold.
+Isolated. Two transactions run at the same time and give the same seat to two passengers. Each would have been fine alone.
+Durable. A transfer was committed, and then the disk failed and the result is lost. The work was complete and correct, and it disappeared after the commit.
+Atomic and durable both speak of failures, so ask when it happened. Before the commit, in the middle of the work: atomic. After the commit: durable.
+KEY Half done: atomic. Rule broken: consistent. Disturbed by another: isolated. Lost after commit: durable.
+NEW
+We expect four things of a transaction, known by their first letters as ACID. Here is what goes wrong when each one is missing.
+Atomic. A raise for all employees is stopped by a failure, and only half have it.
+Consistent. A complete transaction saves a row whose foreign key matches no primary key, so it breaks a rule. Some rules hold for every relational database, like this one, and some only for one business, such as “a transfer must not lose money”. A rule may be broken for a moment during the transaction, but not at the commit.
+Isolated. Two transactions run at the same time and give the same seat to two passengers. Each would have been fine alone.
+Durable. A transfer was committed, and then the disk failed and the result is lost.
+Atomic and durable both speak of failures. Before the commit it is atomic, after the commit durable.
+KEY Half done: atomic. Rule broken: consistent. Disturbed: isolated. Lost after commit: durable.
+
+### two-systems: Two parts of the database keep the promises
+OLD
+Who takes care of these four? Two parts of the database share the work, and the rest of this chapter follows them one after the other.
+The concurrency system looks after transactions that run at the same time, so it is mainly responsible for isolated. That is Chapter 9A. The recovery system looks after failures, so it is mainly responsible for atomic and durable. That is Chapter 9B.
+Consistent belongs to neither of them alone. Both help, together with other parts of the database, such as the one that checks primary and foreign keys.
+They also help each other. If the concurrency system keeps T2 away from unfinished data of T1, a rollback of T1 stays simple, and that supports atomic. The recovery system supports isolated in return, because it takes unfinished data away. Only durable gets nothing from the concurrency system, because being saved has nothing to do with who else is working.
+KEY Concurrency system: isolated. Recovery system: atomic and durable. Consistent: supported by both.
+NEW
+Two parts of the database keep the ACID promises. The concurrency system (Chapter 9A) looks after transactions that run at the same time, so it is mainly responsible for isolated. The recovery system (Chapter 9B) looks after failures, so it is mainly responsible for atomic and durable. Both support consistent, together with other parts, such as the one that checks primary and foreign keys.
+The concurrency system also supports atomic, because a rollback stays simple if no other transaction saw the unfinished data. The recovery system also supports isolated, because it removes unfinished data. Only durable gets nothing from the concurrency system, because saving does not depend on who else is working.
+KEY Concurrency system: isolated. Recovery system: atomic and durable. Both: consistent.
+
+### dirty: Reading something that never happened
+OLD
+Isolation fails in a few typical ways, and each has a name. The transactions are called T1 and T2, and time runs downwards in the figure.
+T1 upgrades a passenger from economy to first class. Before it commits, T2 reads the seat class and calculates the price of a first class ticket. Then T1 rolls back. The passenger sits in economy and pays for first.
+T2 worked with a value that was never committed, and so, for the database, never existed. This is a dirty read. A read is dirty when it takes data that another transaction has changed and not yet committed.
+A rollback is the clearest case, but not the only one. T1 could also change the seat a second time before it commits, and T2 would have the first, temporary value.
+KEY Dirty read: T2 reads what T1 has written but not committed.
+NEW
+T1 and T2 are transactions, and time runs downwards in the figure. T1 upgrades a passenger to first class. Before it commits, T2 reads the seat class and calculates a first class price. Then T1 rolls back, so the passenger sits in economy and pays for first.
+This is a dirty read: T2 read data that another transaction has changed and not yet committed. It is dirty even without a rollback, because T1 could change the seat a second time before it commits, and T2 would have the temporary value.
+KEY Dirty read: reading uncommitted data of another transaction.
+
+### nonrepeatable: The same question, two answers
+OLD
+Suppose we forbid dirty reads, so that everybody reads only committed data. Is T2 safe now?
+T2 reads the seat class, economy, and calculates the price. Then T1 upgrades the seat. T2 needs the class again, to decide who boards first, and now it finds first class. The passenger pays for economy and boards with first class.
+T2 read the same data twice and got two different values. This is a nonrepeatable read. Neither value needs to be dirty. Even if T1 commits at once and both values are correct in their moment, they do not fit together inside one transaction.
+So the sign is not who has committed. The sign is that one transaction reads the same data again, and another has updated it in between. If T2 had read the class only once, there would be no such problem.
+KEY Nonrepeatable read: one transaction reads the same data twice, and another updates it in between.
+NEW
+T2 reads a passenger’s seat class, economy, and calculates the price. Then T1 upgrades the seat. T2 reads the class again, to decide who boards first, and finds first class. The passenger pays for economy and boards with first class.
+This is a nonrepeatable read. Neither value needs to be dirty. Even if T1 commits at once, the two values do not fit together. So the sign is not who has committed, but that one transaction reads the same data again after another has updated it.
+KEY Nonrepeatable read: the same data read twice, updated in between.
+
+### phantom: A row that appears in the middle
+OLD
+Now protect every row that T1 has read, so that nobody can change it. Something can still go wrong, because the protection covers the rows that T1 has seen, and a new row was not among them.
+T1 counts the seats on a flight. It reads all first class seats. Then T2 reserves another first class seat, which adds a row. T1 continues with economy, adds the two numbers and writes a total. The new row is missing from it, although it was in the table before T1 finished.
+This is a phantom read: a row is inserted or deleted while another transaction is reading the set it belongs to.
+To tell the last two apart, look at what T2 did. If it changed a value in a row that T1 reads again, the read is nonrepeatable. If it changed which rows belong to the set, it is a phantom. An UPDATE can do that too. When Maria moves from Accounting to Development, a transaction that adds up the salaries of Accounting sees one row more or less.
+KEY Phantom read: the set of rows changes while a transaction is reading it.
+NEW
+T1 counts the seats on a flight and has read all first class seats. Then T2 reserves another one, which adds a row. T1 continues with economy and writes a total without the new row. Protecting the rows already read would not help, because the new one was not among them.
+This is a phantom read: a row is inserted or deleted while another transaction is reading the set it belongs to.
+If T2 changes a value in a row that T1 reads again, the read is nonrepeatable. If T2 changes which rows belong to the set, it is a phantom. An UPDATE can do that too: when Maria moves from Accounting to Development, a sum of the Accounting salaries sees one row more or less.
+KEY Phantom read: the set of rows changes during the reading.
+
+### outside: What a rollback cannot take back
+OLD
+One more thing can go wrong when the work also reaches outside the database. A program reserves a seat, sends an email to the customer and then has to roll back. The seat is free again, but the email has arrived. No database can call it back.
+The other order is no better. The seat is committed, the internet fails, and the customer hears nothing.
+For this reason the book uses two words. A transaction contains only database operations. An action may also touch external resources, such as email, other computers or files that the database does not manage. An action may break the ACID properties, because the software controls those resources only in part.
+One improvement is a message server that sends the email again and again until it is delivered. For a while the customer knows less than the database, but in the end both agree. This is called eventually consistent. Here the word means that the two agree, not that a rule holds.
+KEY ACID holds for transactions, not for actions with email, files or other external resources.
+NEW
+A program reserves a seat, emails the customer and then has to roll back. No database can call the email back. If it commits first and the internet then fails, the customer hears nothing.
+A transaction contains only database operations. An action may also touch external resources, such as email, other computers or files outside the database. It may break the ACID properties, because the software controls those resources only in part.
+A message server can help by sending the email until it is delivered. The customer knows less than the database for a while, but in the end both agree. This is eventually consistent, where the word means agreement, not that a rule holds.
+KEY ACID holds for transactions, not for actions with external resources.
+
+### conflict: When does the order matter?
+OLD
+All three wrong reads came from an unlucky order of operations. To prevent them, the database must know which orders are harmless. An order of the operations of several transactions is a schedule. Inside one transaction the order never changes, but the transactions may be mixed.
+Take two operations from different transactions and swap them. Two reads can always change places, because reading changes nothing. Operations on different data can change places too. But if both use the same data and at least one of them writes, the swap may change the result. Such operations conflict.
+In the figure T1 computes Z = X / 3 and T2 writes X = Y + 2. The start is X = 9, Y = 4, Z = 0. Read X in T1 and write X in T2 are the only conflict. If the read comes first, Z is 9 / 3 = 3. If the write comes first, X is 6 and Z is 2.
+Read Y in T2 conflicts with nothing. You may move it anywhere before the calculation of X, and Z does not notice.
+KEY Conflict: different transactions, same data, at least one write.
+NEW
+An order of the operations of several transactions is a schedule. The transactions may be mixed, but inside one transaction the order never changes.
+Two reads from different transactions can always change places, because reading changes nothing, and so can operations on different data. But if both use the same data and at least one of them writes, the swap may change the result. Such operations conflict.
+In the figure T1 computes Z = X / 3 and T2 writes X = Y + 2, starting from X = 9, Y = 4, Z = 0. Read X in T1 and write X in T2 are the only conflict: Z is 3 if the read comes first, and 2 if the write does, because X is then 6. Read Y conflicts with nothing.
+KEY Conflict: different transactions, same data, at least one write.
+
+### equivalent: Look only at the pairs that conflict
+OLD
+Two schedules can look very different and still do the same. How can we compare them without calculating everything? We check only the conflicts, because all other operations may move freely.
+If two schedules have the same transactions and every conflicting pair stands in the same order, they are equivalent, and they always give the same result. If some pair stands in a different order, they are conflicting schedules, and the results can differ. So conflicting operations are two single steps, and conflicting schedules are two complete orders.
+Read the word “can” carefully. With other start values a conflicting schedule may give the same number by chance. So equal results in one example do not prove that two schedules are equivalent. The order of the pairs does.
+Compare the three schedules in the figure. In two of them T1 reads X before T2 writes it, and Z is 3 in both. In the third the write comes first, and Z is 2.
+KEY Equivalent: all conflicting pairs in the same order, so always the same result.
+NEW
+To compare two schedules, two orders of the same operations, we check only the conflicts, because all other operations may move freely.
+If every conflicting pair stands in the same order in both, they are equivalent and always give the same result. If some pair stands in a different order, they are conflicting schedules, and the results can differ. So conflicting operations are two steps, and conflicting schedules are two complete orders.
+A conflicting schedule may still give the same number by chance, so equal results in one example do not prove equivalence.
+In the figure Z is 3 in the two schedules where T1 reads X before T2 writes it, and 2 in the third, where the write comes first.
+KEY Equivalent: all conflicting pairs in the same order.
+
+### serializable: As good as one after the other
+OLD
+We now need a schedule that is certainly right, to compare the others with. The safest is to run one transaction completely and then the next. This is a serial schedule. Nobody can disturb anybody, so all its transactions are isolated. It is also slow, because everybody waits.
+But if a mixed schedule is equivalent to some serial schedule, it gives the same result, and it is just as safe. It is called a serializable schedule. This is what a database aims for: transactions that run together, with the result of a queue.
+To test it, try to pull the operations apart. Swap neighbours from different transactions that do not conflict, until one transaction stands completely before the other. If a conflict stops you in both directions, the schedule is not serializable.
+Here is such a case. T1 reads X, T2 reads X, and then both write X. T1 must come before T2, because its read stands before the write of T2. And T2 must come before T1, because the read of T2 stands before the write of T1. No serial order fits both.
+KEY Serial: one after the other. Serializable: mixed, but equivalent to a serial schedule, so still isolated.
+NEW
+In a serial schedule one transaction runs completely and then the next. All are isolated, but it is slow, because everybody waits.
+A mixed schedule that is equivalent to some serial schedule always gives the same result as that one, so it is just as safe. This serializable schedule is what a database aims for.
+To test a schedule, swap neighbours from different transactions that do not conflict, until one transaction stands completely before the other. If conflicts stop you in both directions, it is not serializable. For example, T1 reads X, T2 reads X, and then both write X. Each reads X before the other writes it, so each must come first, and no serial order fits.
+KEY Serial: one after the other. Serializable: equivalent to a serial schedule, so still isolated.
+
+### levels: How much isolation do you want to pay for?
+OLD
+Full isolation makes transactions wait for each other. A report that needs only a rough number may prefer to be fast. So SQL lets you choose one of four isolation levels for each transaction.
+Remember them as a staircase, where each step gives up one more protection. SERIALIZABLE allows none of the three wrong reads. REPEATABLE READ protects the data you have read, so nobody can update it, but new rows may appear: phantoms are possible. READ COMMITTED only promises that what you read was committed. Others may change it afterwards, so nonrepeatable reads are possible as well. READ UNCOMMITTED promises nothing, and even dirty reads are possible.
+The names help if you read them as promises. Repeatable read means that a repeated read gives the same value. Read committed means that you read committed values.
+The level belongs to one transaction, not to the whole database, so transactions with different levels can run together. And SERIALIZABLE does not fix which transaction goes first. If two of them run at once, the result is that of one serial order, and it may be either.
+KEY From strict to loose: SERIALIZABLE, then phantom, then nonrepeatable, then dirty reads are allowed.
+NEW
+Full isolation makes transactions wait, but a report with rough numbers may prefer to be fast. So SQL lets you choose one of four isolation levels.
+SERIALIZABLE allows no dirty, nonrepeatable or phantom reads. REPEATABLE READ protects the data you have read, so reading it again gives the same value, but new rows may appear as phantoms. READ COMMITTED only promises that what you read was committed. Others may change it afterwards, so nonrepeatable reads are possible as well. READ UNCOMMITTED promises nothing, so even dirty reads are possible.
+The level belongs to one transaction, not to the whole database, so different levels can run together. SERIALIZABLE does not fix which transaction goes first: the result is that of one serial order, and it may be either.
+KEY Each looser level allows one more: phantom, then nonrepeatable, then dirty reads.
+
+### recoverable: What if the other transaction rolls back?
+OLD
+So far we asked whether results are right when all transactions commit. Now let one of them fail. T1 writes X, and T2 reads this X before T1 has committed. Then T1 has to roll back, and T2 has worked with a value that must disappear.
+If T2 is still running, it must be rolled back too. One rollback pulls the next behind it, and this is a cascading schedule. It has this name whenever a rollback of T1 would pull T2 along, even if T1 commits in the end. It is slow, but nothing is wrong at the end.
+If T2 has already committed, it cannot be rolled back any more. The database is stuck with a result that came from a value which never existed. This is a nonrecoverable schedule. It can break the ACID properties, so most databases do not permit it.
+Both disappear if T2 is not allowed to touch X until T1 has finished. This is a strict schedule, and most databases permit only this kind.
+So ask first whether T2 read or overwrote data that T1 had written and not yet committed. If not, the schedule is strict. If it did, look at who committed first. If T2 committed while T1 was still open, the schedule is nonrecoverable, and otherwise it is cascading.
+KEY Strict: no uncommitted data is used. Cascading: the reader must roll back too. Nonrecoverable: the reader has already committed.
+NEW
+T1 writes X, and T2 reads this X before T1 has committed. If T1 rolls back, T2 has worked with a value that must disappear.
+If T2 is still running, it must be rolled back too. This is a cascading schedule, even if T1 commits in the end, because a rollback would pull T2 along. It is slow, but the result is right.
+If T2 has already committed, it cannot be rolled back, and its wrong result stays. This nonrecoverable schedule can break the ACID properties.
+Most databases therefore permit only a strict schedule, where neither can happen, because T2 may not touch X until T1 has finished.
+So ask first whether T2 read or overwrote uncommitted data of T1. If not, the schedule is strict. If it did, it is nonrecoverable when T2 committed while T1 was still open, and otherwise cascading.
+KEY Strict: no uncommitted data used. Cascading: the reader rolls back too. Nonrecoverable: the reader has already committed.
+
+### two-questions: Serializable and strict are different promises
+OLD
+The words for schedules form two groups, and each group answers its own question. That is where many exam options try to catch you.
+Is the result as if they ran alone? Serial, serializable and not serializable answer this. It is a matter of isolation, and the concurrency system takes care of it.
+What happens after a rollback? Strict, cascading and nonrecoverable answer this. It is a matter of atomic and durable, and the recovery system needs it.
+One can hold without the other. T1 writes X, T2 reads X, then both commit, T1 first. This is serializable, since T1 simply comes before T2. But it is not strict, because T2 read X before the commit.
+It also works the other way. T1 reads X. T2 writes X and commits. T1 reads X again and commits. No uncommitted data was used, so it is strict. But T1 has two different values, and no serial order gives that. It is not serializable.
+KEY Serializable is about the result. Strict is about rollback. A schedule can be one without the other.
+NEW
+The words for schedules answer two different questions.
+Is the result as if they ran alone? Serial, serializable and not serializable answer this. It concerns isolated and the concurrency system.
+What happens after a rollback? Strict, cascading and nonrecoverable answer this. It concerns atomic, durable and the recovery system.
+One can hold without the other. If T1 writes X, T2 reads X, and then T1 and T2 commit in this order, the result is that of T1 before T2, so the schedule is serializable. But it is not strict, because T2 read uncommitted data.
+If T1 reads X, T2 writes X and commits, and T1 reads X again, it is strict, because no uncommitted data was used. But T1 has two different values, which no serial order gives, so it is not serializable.
+KEY Serializable is about the result, strict is about rollback.
+
+### locks: Ask before you touch the data
+OLD
+We know which schedules are good. But operations arrive one at a time, and nobody knows what comes next. How can the database make sure that the schedule turns out well? The most common answer is to let transactions wait.
+A lock is a permission for one transaction to read or write certain data. There are two kinds. A shared lock allows reading. An exclusive lock allows reading and writing.
+Which locks can exist together follows from what you know about conflicts. Two reads never conflict, so many transactions can hold shared locks on the same row. A write conflicts with everything, so an exclusive lock tolerates no other lock beside it, not even a shared one. Whoever asks for it must wait.
+The part of the concurrency system that grants, records and releases locks is the lock manager. You normally never ask for a lock yourself. The database does it, depending on the isolation level of your transaction.
+KEY Shared with shared: allowed. Exclusive with anything: wait.
+NEW
+Nobody knows which operation comes next, so to get a good schedule most databases let transactions wait for locks.
+A lock is a permission for one transaction to read or write certain data. A shared lock allows reading, and an exclusive lock allows reading and writing. Many transactions can hold shared locks on the same row, because reads never conflict. But a write conflicts with every other access, so an exclusive lock tolerates no other lock beside it, not even a shared one.
+The lock manager is the part of the concurrency system that grants, records and releases locks. The database asks for locks by itself, depending on your isolation level.
+KEY Shared with shared: allowed. Exclusive with anything: wait.
+
+### scope: You can be locked out of a row nobody uses
+OLD
+How much does a lock cover? That is its lock scope. It is often one row, but it can also be a block or the whole table.
+In the figure T1 updates flight 803. With an exclusive lock on the row, T2 can read any other flight. With an exclusive lock on the block, T2 must wait even for flight 1222, only because it lies in the same block. T1 does not use that row at all.
+So why would anybody lock more than a row? A transaction that reads ten thousand rows would need ten thousand locks, and one lock on the table is less work. A small scope lets others continue, and a large scope is easier to manage.
+Indexes are read and written too, so an index entry, an index block or a whole index can also be locked.
+KEY Lock scope: row, block, table or a part of an index. A larger scope means fewer locks and more waiting.
+NEW
+The lock scope is how much data a lock covers: often one row, but also a block or the whole table. An index entry, an index block or a whole index can be locked too, because indexes are also read and written.
+In the figure T1 updates flight 803. With an exclusive lock on the row, T2 can read any other flight. With one on the block, T2 must wait even for flight 1222, which T1 does not use but which lies in the same block.
+A large scope is still useful, because one lock on the table is easier to manage than ten thousand locks on its rows.
+KEY A larger scope means fewer locks and more waiting.
+
+### two-phase: Why locks alone are not enough
+OLD
+Suppose T1 locks X, writes it, releases it at once, and later locks Y. Between the two, another transaction can read the new X and the old Y, and write something based on both. Every single access was protected by a lock, and still the schedule may not be serializable.
+The mistake was to take a new lock after giving one back. Two-phase locking forbids exactly this. In the expand phase a transaction takes locks and releases none. In the contract phase it releases locks and takes none. This rule is enough to guarantee serializable schedules.
+It does not yet help with rollback. In the contract phase T1 may release X before it commits. T2 reads X, T1 rolls back, and T2 must roll back too, a cascading rollback.
+Keep in mind that the two phases divide the life of one transaction. They have nothing to do with two transactions or two kinds of locks.
+KEY Expand: only take locks. Contract: only release them. The result is serializable, but rollbacks can still cascade.
+NEW
+T1 locks X, writes it, releases it, and later locks Y. In between, another transaction can use the new X with the old Y. Every access was locked, and still the schedule may not be serializable.
+The mistake was to take a new lock after giving one back, and two-phase locking forbids this. In the expand phase a transaction takes locks and releases none, and in the contract phase it releases locks and takes none. This guarantees serializable schedules. Both phases belong to one transaction, not to two.
+But if T1 releases X before it commits, T2 reads X, and T1 rolls back, then T2 must roll back too, a cascading rollback.
+KEY First only take locks, then only release them. Serializable, but rollbacks can still cascade.
+
+### strict-rigorous: Basic, strict, rigorous: which locks are kept to the end?
+OLD
+A cascading rollback starts when somebody reads data that was written and not yet committed. The writer holds an exclusive lock on this data. So the cure is to keep exclusive locks until the commit or rollback. This is strict two-phase locking. Shared locks may still be released earlier, as soon as the transaction needs no further lock.
+Rigorous two-phase locking keeps all locks to the end, the shared ones too. Then no contract phase is left, and in effect there is only one phase.
+All three kinds give serializable schedules. Strict and rigorous also prevent cascading rollbacks. The difference between these two is waiting: with rigorous locking a transaction that wants to write must wait longer for the readers, and that makes it less efficient. In return it is easier to program, because the database need not find out when the last lock has been taken.
+Most relational databases use the one in the middle, strict. The word is well chosen, since strict two-phase locking produces strict schedules, in which nobody uses uncommitted data.
+KEY Kept until the end: basic nothing, strict the exclusive locks, rigorous all locks.
+NEW
+Basic two-phase locking may release a lock before the commit, so others can read uncommitted data and must roll back with the writer. Strict two-phase locking prevents this by keeping exclusive locks until the commit or rollback. Shared locks may be released earlier, as soon as the transaction needs no further lock.
+Rigorous two-phase locking keeps all locks to the end, so there is no contract phase.
+All three kinds give serializable schedules, and strict and rigorous also prevent cascading rollbacks. Rigorous is less efficient, because writers wait longer for readers, but easier to program, because the database need not find out when the last lock has been taken.
+Most relational databases use strict, which produces strict schedules.
+KEY Kept to the end: basic none, strict the exclusive locks, rigorous all.
+
+### deadlock: Each waits for the other, forever
+OLD
+Waiting made the schedules safe, and it creates a new problem. T1 locks X and T2 locks Y. Then T1 asks for Y and waits for T2, and T2 asks for X and waits for T1. Both would release their locks at the end, and neither can reach the end. This is a deadlock. It can even happen with a single row: both hold a shared lock on it, and then both ask for the exclusive one.
+More than two can be involved. In the figure each of three transactions holds a shared lock on what it has read, X, Y or Z. Then each asks to write the item that the next one holds. T1 waits for T2, T2 for T3, and T3 for T1. Draw an arrow for each wait. A cycle in this drawing means deadlock, and every deadlock has such a cycle.
+How many must roll back? One is enough. Its locks are released, the cycle is broken, and the others continue one after the other.
+Even a transaction with the level SERIALIZABLE can end in a deadlock. The level promises a correct result. It does not promise that nobody has to start again. A serializable schedule is something else: it is an order in which all operations were carried out, and with a deadlock they never are, so it contains none.
+KEY Deadlock: a cycle of transactions, each waiting for the next. Rolling back one of them breaks it.
+NEW
+T1 locks X and T2 locks Y. Then T1 asks for Y and T2 asks for X. Each waits for the other, and neither can reach the end, where it would release its locks. This is a deadlock. One row is enough, if both hold a shared lock on it and then ask for the exclusive one.
+In the figure three transactions each hold a shared lock on X, Y or Z, and each asks to write the item that the next one holds. With an arrow for each wait, a cycle in this drawing means deadlock, and every deadlock has one. One rollback is enough, because its locks are released and the others can continue.
+Even a transaction with the level SERIALIZABLE can end in a deadlock, because the level promises only a correct result. But a serializable schedule contains no deadlock, because there all operations were carried out, and in a deadlock they never are.
+KEY Deadlock: a cycle of waiting. Rolling back one transaction breaks it.
+
+### deadlock-cures: Prevent the cycle or repair it
+OLD
+What can a database do about it? A cycle needs two things: transactions that hold one lock while they wait for another, and different orders of locking. Each of the first two techniques takes one of them away.
+Aggressive locking asks for all locks at the start. A transaction gets all of them and runs to the end, or it waits and holds nothing. Data ordering gives all data a fixed order, for example X before Y, and everybody locks in that order. Two transactions that both begin with X cannot catch each other.
+The other two let a deadlock happen and then break it. Timeout rolls back a transaction that has waited too long. It is simple, but it can also hit a transaction that was only slow. Cycle detection looks for cycles from time to time and rolls back the cheapest transaction in one, perhaps the one with the fewest locked rows or the latest start.
+Cycle detection delays the fewest transactions, because it acts only when there really is a deadlock.
+KEY Aggressive locking and data ordering prevent deadlock. Timeout and cycle detection roll a transaction back.
+NEW
+A deadlock, a cycle of transactions that wait for each other, needs two things: holding one lock while waiting for another, and different orders of locking. The first two techniques each take one away.
+Aggressive locking asks for all locks at the start, so a transaction that waits holds nothing. Data ordering gives all data a fixed order, for example X before Y, and everybody locks in that order, so two transactions that both begin with X cannot catch each other.
+The other two break a deadlock after it happens. Timeout rolls back a transaction that has waited too long, which is simple but can hit one that was only slow. Cycle detection looks for cycles from time to time and rolls back the cheapest transaction in one, such as the one with the fewest locked rows or the latest start. It delays the fewest transactions, because it acts only on a real deadlock.
+KEY Aggressive locking and data ordering prevent deadlock, timeout and cycle detection repair it.
+
+### snapshot: Work on a private copy instead of waiting
+OLD
+Locks expect trouble and make everybody wait in advance. In a database with many reads and few updates, trouble is rare, and most of that waiting is for nothing. An optimistic technique does the opposite: work without locks, and check only at the end whether anything went wrong.
+The best known is snapshot isolation. When a transaction starts, it gets a private copy of the data it uses, the snapshot. It writes only into this copy. Before the commit the database checks whether another transaction that ran at the same time has written the same data. If not, the updates go to the database. If so, the snapshot is thrown away and the transaction starts again.
+In the figure T1 writes Y while T2 has only read it. With two-phase locking T1 must wait for T2. With snapshots neither waits, since only two writes of the same data count here, and T1 and T2 write different things.
+So the cost has moved. With locks you wait before the work, and with snapshots you may lose the work after it is done.
+KEY Snapshot: copy, write into the copy, check for write conflicts, then commit or restart. Nobody waits.
+NEW
+Locks make everybody wait in advance, mostly for nothing if there are many reads and few updates. An optimistic technique works without locks and checks only at the end whether anything went wrong.
+The best known is snapshot isolation. Each transaction starts with a private copy of the data it uses, the snapshot, and writes only into it. Before the commit the database checks whether another transaction that ran at the same time has written the same data. If so, the snapshot is thrown away and the transaction starts again. Otherwise the updates go to the database.
+In the figure T1 writes Y, which T2 has only read. With two-phase locking T1 must wait. With snapshots it need not, since only two writes of the same data count.
+KEY Locks: wait before the work. Snapshots: nobody waits, but finished work may be lost.
+
+### swap: What snapshot isolation does not see
+OLD
+Snapshot isolation looks only at writes. Is that enough? Take X = 1 and Y = 2. T1 copies X into Y, and T2 copies Y into X. One after the other, X and Y are equal at the end: both 1 if T1 goes first, both 2 if T2 does.
+Now run them together on snapshots. T1 sees X = 1 and writes Y = 1. T2 sees the old Y = 2 and writes X = 2. They wrote different data, so no conflict is reported, and both commit. The values have changed places. No serial order can give this result, so the schedule is not serializable.
+Two-phase locking would not have allowed it. T1 needs to write Y, which T2 has read, and T2 needs to write X, which T1 has read. That is a deadlock, one of them is rolled back, and the result stays correct.
+For this reason some databases, such as Postgres, offer serializable snapshot isolation, which closes this gap. Ordinary snapshot isolation is available in Oracle and SQL Server, while two-phase locking is still the most common technique.
+KEY Snapshot isolation can commit a schedule that is not serializable. Two-phase locking turns the same case into a deadlock.
+NEW
+Snapshot isolation, where each transaction works on its own copy, checks only the writes. With X = 1 and Y = 2, T1 copies X into Y, and T2 copies Y into X. In a serial order both end equal: 1 if T1 goes first, 2 if T2 does.
+Together on snapshots, T1 writes Y = 1 and T2, which sees the old Y, writes X = 2. They wrote different data, so no conflict is reported, and both commit. The values have changed places, which no serial order gives, so the schedule is not serializable.
+With two-phase locking each needs to write what the other has read. That is a deadlock, so one is rolled back, and the result stays correct.
+Some databases, such as Postgres, offer serializable snapshot isolation, which closes this gap. Oracle and SQL Server have ordinary snapshot isolation, but two-phase locking is still most common.
+KEY Snapshot isolation can commit a schedule that is not serializable.

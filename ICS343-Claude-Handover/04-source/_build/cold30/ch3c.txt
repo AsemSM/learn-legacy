@@ -1,0 +1,370 @@
+## start | Sharing the channel
+Frames are cut correctly now, and a damaged one is noticed. All of that assumed one sender at one end of the wire and one receiver at the other.
+Put twenty phones in one room. They share the same air. If two of them send at the same moment, the signals mix and neither message can be read.
+This chapter is about one question: when many stations share one channel, who may send, and when?
+People solved it in three ways. They let the stations compete, they made them take turns, or they split the channel so that nobody meets.
+[figure] 
+[remember] One channel, many stations. Compete, take turns, or split it.
+
+## shared-room | The rules of a meeting
+A shared link works like a meeting. Everyone may speak, but two people must not speak at once. On a link, two signals at the same time are a collision: both frames are destroyed. Everything that sends on the link, a computer or a phone, is called a station.
+The rules that prevent this are called multiple-access protocols, and they live in the MAC half of the data-link layer.
+In the first family, random access, each station decides alone when to send. Collisions happen and have to be repaired. In the second, controlled access, a station sends only after it got permission. In the third, channelization, each station has a part of the channel for itself.
+Only in the first family can frames collide, and most of this chapter is about making that rare.
+[figure] Start Send when you like Listen first Ask first A channel of your own | Sharing one channel Random access each decides alone ALOHA CSMA CSMA/CD CSMA/CA Controlled access permission first Reservation Polling Token passing Channelization a part for each FDMA TDMA CDMA
+[remember] Random access competes, controlled access asks first, channelization splits the channel.
+
+## pure-aloha | Just send, and see what happens
+In 1970 the University of Hawaii had to connect its islands by radio. Its first protocol, ALOHA, has the simplest rule possible: a station that has a frame sends it at once.
+The figure shows four stations sharing one radio channel, with two frames each. Look straight up and down: where two bars stand above each other in time, the frames overlap. Even one shared bit is enough to destroy both. Of eight frames, two get through.
+A station cannot see the collision. It waits for an acknowledgment from the receiver. If none arrives, it assumes the frame was lost and sends it again.
+This first version is called pure ALOHA. Two questions are open: when exactly to send again, and how bad this really is.
+[figure] Station 1 Station 2 Station 3 Station 4 ok ok time
+[remember] Pure ALOHA: send at any time. Any overlap, even one bit, destroys both frames.
+
+## backoff | Do not come back at the same time
+Two frames have just collided. Both stations wait for an ACK. It can take a trip to the farthest station and back, so they wait 2 × Tp, twice the propagation delay between the two most distant stations. With 600 km and signals at 3 × 108 m/s, Tp is 2 ms.
+Nothing arrives. If both now send again at once, they collide again, forever. So each waits an extra random time, the backoff time TB. Let K count the failed attempts. The station picks a random whole number R from 0 to 2K − 1 and waits
+TB = R × Tp
+After the second failure, R is 0, 1, 2 or 3, so the wait is 0, 2, 4 or 6 ms. Two stations collide again if both draw the same number. Each failure doubles the choices, so that gets rarer: 1 in 2 after the first failure, 1 in 4 after the second, 1 in 8 after the third. After 15 attempts a station gives up.
+[figure] After failure 1, R from 0 to 1 R = 0 0 ms A B R = 1 2 ms The same wait: they collide again. After failure 2, R from 0 to 3 R = 0 0 ms B R = 1 2 ms R = 2 4 ms A R = 3 6 ms Different waits: they no longer start together. After failure 3, R from 0 to 7 R = 0 0 ms R = 1 2 ms R = 2 4 ms R = 3 6 ms R = 4 8 ms R = 5 10 ms R = 6 12 ms R = 7 14 ms Not needed this time. Let A and B draw again
+[remember] After failure K: R random from 0 to 2K − 1, wait R × Tp. At most 15 attempts.
+
+## danger-time | How long is a frame in danger?
+In ALOHA everybody sends at any time, and frames that overlap are lost. To find out how well that works, we first need to know how easily a frame is hit. Station B sends a frame at time t. The frame has 200 bits and the channel carries 200 kbps, so sending it takes 200 / 200,000 s = 1 ms. This is the frame time, Tfr, the transmission delay of one frame.
+Whose frame can destroy it? Move the other frame and look for the overlap. If it starts less than 1 ms before B, it is still on the air when B begins. If it starts in the 1 ms after t, B is still sending. Any other start misses B.
+So no other station may start in the 1 ms before B, nor in the 1 ms during B. This stretch is the vulnerable time: in pure ALOHA it is two frame times.
+vulnerable time = 2 × Tfr = 2 ms
+[figure] t − 1 ms t t + 1 ms A our frame B a start in here hits B: 2 × Tfr The other frame starts A starts 0.6 ms before B and is still on the air when B begins. Both frames are lost.
+[remember] Pure ALOHA: a frame is in danger for one frame time before its start and one during it.
+
+## slotted | Start on the beat
+Half of the danger comes from frames that started a little earlier and are still running. If everybody started only at fixed moments, there would be no "a little earlier".
+So cut time into slots, each one Tfr long, and let a station start only at the beginning of a slot. A station that gets a frame in the middle waits for the next slot. This is slotted ALOHA.
+A frame from the slot before is finished when ours begins. It can only be hit by a frame that starts in the same slot. The vulnerable time is cut in half:
+vulnerable time = Tfr
+Collisions have not gone away. In the figure slots 2 and 3 are lost, because two stations picked each of them.
+[figure] slot 1 slot 2 slot 3 slot 4 slot 5 slot 6 Station 1 Station 2 Station 3 Station 4 ok ok ok ok time
+[remember] Slotted ALOHA: start only at a slot. Vulnerable time Tfr, half of pure ALOHA.
+
+## quiet-window | When must everybody else be quiet?
+The vulnerable time is the time in which no other station may start, or your frame is lost. Let us find it for real numbers. Frames have 1000 bits and the channel carries 1 Mbps. Your station starts to send at exactly 10 ms. When may no other station start?
+First, how long is a frame on the air? Tfr = 1000 bits ÷ 1,000,000 bits per second = 0.001 s = 1 ms. So your frame is on the air from 10 ms to 11 ms.
+Pure ALOHA. Somebody who started at 9.5 ms is still sending when you begin. Somebody who starts at 10.5 ms begins while you are sending. Both hit you. Only a start before 9 ms or after 11 ms is safe. So the dangerous stretch runs from 9 to 11 ms: 2 ms.
+Slotted ALOHA. Everybody starts on the beat, at 9, 10 or 11 ms. A frame from 9 ms ends exactly when yours begins. Only another start at 10 ms hits you, so the dangerous stretch is one slot: 1 ms.
+[figure] Another station starts at Pure ALOHA Slotted ALOHA 8.5 ms safe: it ends at 9.5 ms waits for the slot at 9 ms: safe 9.5 ms hits you until 10.5 ms waits for the slot at 10 ms: hits you 10.5 ms hits you from 10.5 ms waits for the slot at 11 ms: safe 11.5 ms safe: you ended at 11 ms waits for the slot at 12 ms: safe
+[remember] Frame time first. Pure: one frame time before and one during. Slotted: only the same slot.
+
+## load | More frames, less traffic
+Is ALOHA any good? To judge it, ask how much of the channel does useful work. Measure in frame times, so that the speed of the channel does not matter. Let G be the average number of frames that all stations together start in one frame time, the load. Let S be the average number that get through in one frame time, the throughput.
+Few frames: the channel is mostly empty. Many frames: they destroy each other. In between there is a best load.
+A frame survives only if nobody else starts in its vulnerable time. Frames start at random moments, and for such moments probability theory gives the chance that nobody starts: e−G for one frame time and e−2G for two. Here e is the fixed number 2.718. You use this result, you do not have to derive it. Load times chance gives what gets through:
+pure: S = G × e−2G   slotted: S = G × e−G
+What does such a number mean? Take pure ALOHA with G = ½, one frame in every two frame times. The chance that nobody else starts in those two frame times is e−1 = 0.368. So of the ½ frame that is sent, the part 0.368 survives: ½ × 0.368 = 0.184. In 100 frame times, about 18 frames arrive.
+At its best, pure ALOHA reaches 0.184, at G = ½. Slotted ALOHA reaches 0.368, at G = 1. So even in the best case more than 60% of the time is lost, and that is why people looked for something better. Try other loads in the figure.
+[figure] G = ¼ ½ 1 2 0.0 0.1 0.2 0.3 0.4 0 1 2 3 G, frames started per frame time S, frames that get through per frame time slotted pure G = ½ S Frames through in 1000 frame times Pure, dashed 0.184 184 Slotted, solid 0.303 303
+[remember] Pure: at most 18.4% at G = ½. Slotted: at most 36.8% at G = 1.
+
+## aloha-work | How many frames get through, on paper
+Frame time
+A question usually gives bits and seconds and asks how many frames arrive each second. The formulas work in frame times, so we change to frame times first, and back to seconds at the end. Frames of 200 bits on a channel of 200 kbps. All stations together start 500 frames per second. First the frame time: Tfr = 200 / 200,000 s = 1 ms. So one second holds 1000 frame times.
+Load
+500 frames spread over 1000 frame times: G = 500 / 1000 = ½.
+Throughput
+Pure ALOHA: S = ½ × e−1 = 0.184. Slotted: S = ½ × e−½ = 0.303. These are frames per frame time.
+Back to seconds
+One second has 1000 frame times, so 0.184 × 1000 = 184 frames per second survive in pure ALOHA, and 303 in slotted. Multiply by the 1000 frame times, not by the 500 frames. 
+You may also meet the number 92
+The course table multiplies differently: 0.184 × the 500 frames that were sent = 92. It reads 0.184 as "18.4% of the frames sent". But S counts frames per frame time, so 184 is the number that fits the formula.
+For you this means: work out 184. If the answers on the paper offer 92 and not 184, the question follows the course table, so choose 92.
+The best case
+If a question asks for the most frames possible, use 0.184 or 0.368 directly. At 10 Mbps with 1000-bit frames a second has 10,000 frame times: 1840 or 3680 frames.
+[figure]  1000 frames/s 500 frames/s 250 frames/s Frame times per second 1000 1000 1000 Load G 1 ½ ¼ Pure: S 0.135 0.184 0.152 Pure: survive per second 135 184 152 Slotted: S 0.368 0.303 0.195 Slotted: survive per second 368 303 195
+[remember] Tfr, then G, then S, then S × (frame times per second).
+
+## load-change | The network gets busier. Do more frames arrive?
+A pure ALOHA network runs at its best point, G = ½. Then more people join, and G rises to 1. Twice as many frames are sent. Do twice as many get through?
+Put both numbers into S = G × e−2G. At G = ½ it gives 0.184. At G = 1 it gives 0.135. More frames were sent, and fewer arrived. The extra frames mostly destroyed others.
+Now the opposite: people leave, and G falls to ¼. That gives 0.152, again less than 0.184. This time almost nothing collides, but the channel is often empty.
+So from the best point, the throughput falls in both directions, for two different reasons: too many collisions on one side, too much silence on the other.
+[figure] Load G S = G × e−2G What happens on the channel ¼ 0.152 few frames, often silent ½ 0.184 the best point 1 0.135 many frames, many collisions
+[remember] Pure ALOHA is best at G = ½. More load or less load both lower the throughput.
+
+## stations | Three stations, one slot
+Sometimes the load is not given as G. Instead each station has its own habit. Take slotted ALOHA, where a station may start only at the beginning of a slot. In every slot A sends with probability 0.2, that is in 2 of 10 slots, B with 0.3 and C with 0.4.
+When does B succeed? B must send, and both others must stay silent. A is silent with probability 1 − 0.2 = 0.8, C with 1 − 0.4 = 0.6. Three things must happen together, so multiply:
+0.3 × 0.8 × 0.6 = 0.144
+So B gets a frame through in about 14 of 100 slots.
+One sends, all the others stay silent: multiply. Only one station can win a slot, so the whole network gets the sum of the three.
+Waiting multiplies too. B wins for the first time in slot 2 if it fails once and then succeeds: (1 − 0.144) × 0.144 = 0.123.
+With N equal stations, each sending with probability p, one given station succeeds with probability p × (1 − p)N − 1.
+The first factor is the station that sends. The second is there once for each of the others, because all of them must be silent.
+That is ALOHA: very simple, but most of the time is lost. One small change makes it much better.
+[figure] Station It sends The others are silent It succeeds A 0.2 0.7 × 0.6 0.084 B 0.3 0.8 × 0.6 0.144 C 0.4 0.8 × 0.7 0.224 Network 0.452
+[remember] Success of one station = it sends × every other one is silent. Network = the sum over the stations.
+
+## practice-s1 | Practice questions
+4 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## listen-first | Listening helps, but news travels
+ALOHA stations talk even while somebody else is talking. On a cable that is easy to avoid: check first whether there is a signal. This is carrier sense multiple access (CSMA), listen before you talk.
+The figure shows four stations along one cable. Distance runs across and time runs down. B hears nothing and sends. Its signal spreads both ways, so it reaches each station a little later.
+C listens too. The signal from B has not arrived there yet, so C hears nothing either, and sends. In the dark area both signals are on the cable. Both frames are destroyed.
+Silence at your place does not mean silence everywhere. Listening makes collisions rare. It cannot remove them, because signals need time to travel.
+[figure] Start Send when you like Listen first Ask first A channel of your own | from B from C A B C D B starts C starts
+[remember] CSMA: sense before you send. It still collides, because a signal needs time to arrive.
+
+## first-bit | Until the first bit has arrived
+In CSMA a station listens first and sends only if the cable is quiet. So how long can its frame still be in danger? Take the worst case, two stations at the ends of the cable. The propagation delay between them, Tp, is 5 μs, and a frame takes Tfr = 10 μs.
+A starts. For 5 μs D hears nothing and might start as well. Then the first bit arrives, and from that moment D hears the signal and waits. Every station in between heard it even earlier.
+So the vulnerable time of CSMA is Tp, however long the frame is.
+Follow the same frame to its end. The last bit comes 10 μs after the first, because it left 10 μs after it. Some part of the cable carries this frame from 0 to 15 μs, that is Tfr + Tp.
+[figure] frame nothing heard yet A D sending 10 μs danger 5 μs frame arrives 10 μs 15 μs
+[remember] CSMA vulnerable time: Tp. The cable is in use for Tfr + Tp.
+
+## may-b-send | B listens at 8 μs, and again at 11 μs
+Use this time on a real cable. A and B are 2000 m apart on one cable, and signals travel at 2 × 108 m/s. A starts to send. B also has a frame and listens first. Everything depends on one question: has A's first bit reached B yet?
+So work that out first: Tp = 2000 ÷ (2 × 108) = 0.00001 s = 10 μs.
+B listens 8 μs after A started. The first bit needs 10 μs, so it is still on its way. B hears silence. By the rule of CSMA, B may send, and it does. The two signals meet on the cable: a collision. B did nothing wrong.
+B listens 11 μs after A started. The first bit arrived 1 μs ago. B hears the signal, so the channel is busy. B may not send, and there is no collision.
+B does not know when A started. B knows only what it hears at its own place.
+[figure] B listens after Where is A’s first bit? B hears Then 8 μs on the way, 2 μs from B silence B sends: collision 11 μs it arrived at 10 μs a signal B waits
+[remember] Find Tp first. Before Tp the other station hears nothing and may send. After Tp it hears the signal and waits.
+
+## patience | The line is busy. What now?
+A and B both have a frame, but C is sending. They have to wait, but how?
+The impatient way: keep listening and send the instant the line goes quiet. This is 1-persistent, and traditional Ethernet did it. No time is wasted. But A and B were both waiting, so they send at the same instant and collide for sure.
+The relaxed way, nonpersistent: go away, come back after a random time and listen again. Press the second button: A and B rarely come back together. The price is that the line may be quiet for a while although somebody has a frame.
+These rules are called persistence methods. Each gives up something: the first is prone to collisions, the second wastes time. Is there a way between?
+[figure] 1-persistent Nonpersistent C C is sending A keeps listening collision B keeps listening collision time Play Step back From the start 1-persistent: whoever waits sends the moment the line is quiet.
+[remember] 1-persistent: send as soon as the line is quiet. Nonpersistent: come back after a random time.
+
+## p-persistent | Throw a die in every slot
+The way between needs slots again, each at least Tp long, so that everybody hears what was decided in the last one. The station listens until the line is quiet, as before. Then it does not simply send. It sends with probability p and waits for the next slot otherwise.
+Say p = 0.3. Station A draws a random number between 0 and 1. 0.62 is more than 0.3: wait one slot. The line is still quiet, draw again. 0.21 is less: send.
+If the line is busy in that next slot, somebody else was faster, as happens to B. It then behaves as if it had collided and waits a random backoff time.
+This is p-persistent CSMA. Two waiting stations seldom send in the same slot, and the line is not left quiet for long.
+[figure] slot 1 slot 2 slot 3 C C is sending A listens 0.62 wait 0.21 A sends B listens 0.85 wait 0.74 wait busy random backoff time Play Step back From the start p = 0.3: send if the number is below 0.3.
+[remember] p-persistent: in each quiet slot send with probability p, otherwise wait a slot.
+
+## three-patients | Three ways to wait, side by side
+Exam questions describe a station and ask which method it uses. Two questions are enough to tell the three apart.
+What does the station do while the line is busy? A 1-persistent station keeps listening. A nonpersistent station goes away and comes back after a random time. A p-persistent station keeps listening too, but it thinks in slots.
+What does it do when the line is free? The first two send at once. Only the p-persistent station hesitates: it sends with probability p and otherwise waits one slot.
+What each one gains follows from that. Stations that all wait for the same moment collide the most, so 1-persistent has the highest chance of collision. Stations that go away leave the line empty for a while, so nonpersistent wastes the most time. p-persistent sits in between on both.
+Traditional Ethernet chose 1-persistent.
+[figure] Method Line is busy Line is free The price 1-persistent listens on sends at once most collisions nonpersistent leaves for a random time sends at once most silence p-persistent listens on sends with chance p, else waits a slot a little of both
+[remember] Busy: stay or leave? Free: send at once, or throw the die? Two questions name the method.
+
+## detect | Stop as soon as you hear trouble
+With CSMA alone, two stations that collide go on sending until their frames are finished. All of that time is wasted.
+Better: keep listening while you send. If you hear another signal besides your own, stop. This is CSMA/CD, with collision detection.
+In the figure A and C are 10 μs apart. A starts at 0. C starts at 4 μs, since it hears nothing yet. At 10 μs A's first bit reaches C: C has sent for 10 − 4 = 6 μs and stops. At 4 + 10 = 14 μs C's first bit reaches A: A stops after 14 μs.
+Each of them notices when the other's first bit arrives. A station that notices sends a short jamming signal before it goes silent, so that all the others notice the collision too.
+[figure] A C starts, 0 μs starts, 4 μs notices, 10 μs notices, 14 μs Play Step back From the start The rest of both signals runs off the cable, and it is quiet again.
+[remember] CSMA/CD: listen while sending, stop at a collision, send a short jam.
+
+## energy | What a collision sounds like
+To stop at a collision, a station must notice it first. How can a station on a cable tell that a second signal is there? It measures how strong the signal is, the energy level.
+In P there is nothing on the cable: zero. In Q one station sends: the normal level. In R two signals add up, and the level is about twice the normal one. Double energy means a collision. In S one station is sending again.
+What do we gain by listening and stopping early? Pure ALOHA got 18% of the channel to do useful work, slotted ALOHA 37%. CSMA/CD in its 1-persistent form reaches about 50%, at a load of G = 1. The nonpersistent form reaches up to 90% when G is between 3 and 8.
+[figure] 0 E 2E time P Q R S
+[remember] Zero: idle. Normal: one frame. Double: collision.
+
+## bad-news | How late can the bad news come?
+A station can only notice a collision while it is sending. So how long must it keep sending before it can be sure that nobody hit its frame? As long as bad news can still arrive.
+A and B are at the two ends, Tp = 25.6 μs apart, and A starts at 0. B starts at 5 μs, and A hears it one trip later, at 5 + 25.6 = 30.6. The later B starts, the later A hears the news. Try 15.
+How late can B start? Try 30. A's first bit has reached B at 25.6, so B hears it and stays silent. The last dangerous moment is just before 25.6. Then the news needs another 25.6 to travel back:
+latest bad news = Tp + Tp = 2 × Tp = 51.2 μs
+After one round trip without trouble, A is safe: its signal has reached everybody, and nobody new will start.
+[figure] B starts at 5 μs 15 μs just before 25.6 30 μs A B starts, 0 starts hears B, 30.6 μs B starts at 5, the news reaches A at 30.6 μs.
+[remember] A hears B at (B's start + Tp). B can start until Tp, so the latest news comes at 2 × Tp.
+
+## min-frame | Why a frame must not be too short
+Bad news can come as late as 51.2 μs on this cable. But once A's last bit is out, A throws its copy of the frame away and stops listening for collisions.
+The figure shows the worst case: B starts just before A's first bit arrives, and the news reaches A after almost a whole round trip.
+A must still be sending then. So the frame must last at least a full trip there and back:
+Tfr ≥ 2 × Tp
+Use the rule as a test. Say one trip takes 3 μs and a frame lasts 5 μs. The full trip takes 2 × 3 = 6 μs, longer than the frame. So some collisions would go unnoticed.
+Press the second button to see this happen: a frame of 30 μs is over too early. The news arrives, but A has stopped listening. It believes that all went well, so it never sends the lost frame again.
+[figure] Tfr = 51.2 μs Tfr = 30 μs A B starts starts just before A arrives notices at 51 μs A is still sending when the news comes.
+[remember] CSMA/CD works only if Tfr is at least 2 × Tp.
+
+## min-frame-work | From a distance to a number of bits
+One way
+The rule gives a time, but a frame is measured in bits. So we turn the shortest allowed time into a number of bits. On a 10 Mbps network a signal needs Tp = 25.6 μs from one end to the other. If a question gives a distance, find Tp first: the distance divided by the speed of the signal, usually 2 × 108 m/s in a cable.
+There and back
+The shortest allowed frame time is 2 × Tp = 51.2 μs.
+Into bits
+At 10 Mbps, 10 bits leave in every microsecond. 10 × 51.2 = 512 bits, which is 64 bytes.
+Faster, same length
+Now speed up the network and keep the cable. The trip still takes 51.2 μs, but ten times more bits leave in that time. The minimum frame grows with the rate: 5120 bits at 100 Mbps, 51,200 at 1 Gbps, 512,000 at 10 Gbps. The drill in Practice has new cables.
+[figure] Rate One way There and back Minimum frame 10 Mbps 25.6 μs 51.2 μs 512 bits 100 Mbps 25.6 μs 51.2 μs 5,120 bits 1 Gbps 25.6 μs 51.2 μs 51,200 bits 10 Gbps 25.6 μs 51.2 μs 512,000 bits
+[remember] Minimum frame = rate × 2 × Tp. At 10 Mbps and 25.6 μs: 512 bits = 64 bytes.
+
+## cd-work | Who notices the collision, on paper
+Write down the ends
+Two stations send on the same cable. Sending a frame takes the frame time, and crossing the cable takes the propagation time. We want to know if their frames collide, and which of the two notices. From the question, take four times: the frame time, the propagation time, and the two starts. Tfr = 40 μs, Tp = 25 μs. A starts at 0, B at 23 μs. A is finished at 0 + 40 = 40. B would be finished at 23 + 40 = 63.
+Do they collide?
+A's first bit reaches B at 0 + 25 = 25 μs. B starts at 23, before that. It heard nothing, so it sends: yes, they collide.
+Does B notice?
+The news reaches B at 25 μs. B is sending until 63. 25 is before 63, so B notices. It has sent for 2 μs.
+Does A notice?
+B's first bit reaches A at 23 + 25 = 48 μs. A was finished at 40. 48 is after 40, so A does not notice. It believes that its frame arrived.
+Why it failed
+A will never send this frame again, so it is lost. The reason is the rule from before: a frame must last a full trip there and back. 40 μs is less than 2 × 25 = 50 μs, so this frame is too short for the cable.
+[figure] A B starts, 0 μs starts, 23 μs notices, 25 μs too late, 48 μs done, 40 μs
+[remember] News arrives at the other start + Tp. Compare it with your own end.
+
+## cd-procedure | The whole life of one frame
+Put the pieces together: play the figure and follow one frame. The counter K starts at 0.
+The station listens, with one of the persistence methods, then sends and listens together. No collision until the last bit: done.
+At a collision it stops and sends the jam, and adds 1 to K. After 15 failures it gives up. Otherwise it backs off as in ALOHA: R random from 0 to 2K − 1, then wait, here with frame times: TB = R × Tfr. After the fourth collision R is between 0 and 15.
+Compared with ALOHA three things are new: it listens first, it listens while sending instead of waiting for an ACK, and it sends a jam.
+[figure] K = 0 Listen Send + listen Done Stop, jam K = K + 1 Give up Wait R × Tfr no collision collision K = 15 K below 15 again R: 0 to 2K − 1 Play Step back From the start Follow the arrows: only "Done" and "Give up" end the story.
+[remember] Listen, send and listen, jam, count, back off with R × Tfr, listen again.
+
+## avoid | In the air you cannot hear a collision
+On a wireless LAN, detecting does not work. While a station sends, its own signal is so strong at its own antenna that it drowns every other. So wireless LANs use CSMA/CA: collision avoidance. They spend time beforehand to make a collision unlikely.
+When the channel is quiet, the station still waits a short fixed gap, then a random number of slots. Like a backoff, this range grows after each failure.
+Then it asks with a tiny frame: RTS, request to send. The receiver answers CTS, clear to send. Everybody near either of them now knows that the air is taken. Only then the data goes out.
+Because the sender could not hear a collision, the receiver must confirm with an ACK.
+In all these methods the stations compete, so a collision is always possible. The second family takes that risk away.
+[figure] RTS CTS data ACK Sender Receiver air is quiet: short gap random slots Play Step back From the start Gap, random slots, RTS, CTS, data, ACK.
+[remember] CSMA/CA: gap, random slots, RTS, CTS, data, ACK. For wireless, where detection fails.
+
+## practice-s2 | Practice questions
+6 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## reservation | Raise your hand before you speak
+When many stations always have something to send, competing wastes most of the channel. The second family never collides, because a station sends only with permission.
+The first method is reservation. Time runs in rounds. Each round opens with a reservation frame: a short row of tiny slots, minislots, one for each station. Five stations, five minislots. A station that has a frame writes a 1 in its own.
+Everybody reads the row. In the first round it is 1 0 1 1 0, so stations 1, 3 and 4 send, one after the other. In the second only station 1 does.
+Two stations never write in the same minislot, so nothing collides. The price is the row itself: it is sent every round, even when nobody has anything to say.
+[figure] Start Send when you like Listen first Ask first A channel of your own | Round 1 1 1 2 0 3 1 4 1 5 0 data of station 1 data of station 3 data of station 4 Round 2 1 1 2 0 3 0 4 0 5 0 data of station 1 Round 3 1 0 2 0 3 0 4 0 5 0 nothing to send
+[remember] Reservation: one minislot per station. A 1 reserves a place in this round.
+
+## polling | One station asks all the others
+In polling one station is the boss, called the primary. The others, the secondaries, speak only when spoken to. All data goes through the primary.
+When it is ready to receive, the primary asks each station in turn: a poll frame. A has nothing and answers NAK, a "no". B has something and answers with its data. The primary confirms with an ACK.
+When the primary itself has data for a station, it first has to know that the station is ready. It sends a select frame, waits for the ACK, then sends the data. Press Select.
+Nobody sends without being asked, so nothing collides. But everything depends on one station: if the primary fails, the network is silent.
+[figure] Poll Select poll A NAK poll B data ACK Primary A B Play Step back From the start Poll: a station speaks only when asked.
+[remember] Poll: the primary asks for data. Select: it announces data. If the primary fails, all stops.
+
+## token | Only the one with the token speaks
+Can stations take turns without a boss? Let them form a ring, in which each knows who comes next, its successor. A special small frame, the token, goes around.
+Only the station that holds the token may send. Play the figure: station 1 has it and sends its frame. When it has finished, it passes the token to its successor, station 2. A station with nothing to send passes it on at once. This is token passing.
+The token needs care. A station must not keep it too long. If its holder breaks down, the token is gone, and somebody has to notice and make a new one. And stations with urgent data may be given priority over others.
+[figure] 1 2 3 4 successor of 1 token Play Step back From the start Only the station with the token may send. Then the token goes to the next.
+[remember] Holding the token is the right to send. Then it goes to the successor.
+
+## rings | A ring does not have to look like one
+What counts is the order of the stations, not the shape of the cables. In a physical ring every station is wired to the next. One broken cable and the token cannot come around: everything stops.
+A dual ring adds a second ring in the other direction, like a spare tire. It is used only after a break, when the two are joined into one. FDDI networks worked this way.
+Stations on one shared cable can be a bus ring, the Token Bus. Everybody hears everything there, so the token has to carry the address of the successor.
+In a star ring, as in IBM's Token Ring, the ring runs inside a box in the middle, a hub. If one cable fails, the hub goes past it and the others carry on.
+[figure] 1 2 3 4 Physical ring 1 2 3 4 Dual ring 1 2 3 4 Bus ring hub 1 2 3 4 Star ring
+[remember] Physical ring: one break stops all. Dual ring: a spare. Bus ring: token with an address. Star ring: the hub skips a broken link.
+
+## who-allows | Who gives the permission, and what can go wrong?
+Reservation, polling and token passing look different, but all three do the same thing: a station gets permission before it sends. That is why none of them has collisions.
+They differ in who gives the permission. In reservation, the station writes itself in, in its own minislot. In polling, the primary station asks. In token passing, whoever holds the token may send.
+Each method pays a price even when nobody has anything to say. The row of minislots is sent in every round. The primary keeps asking and collects one "no" after another. The token keeps going around.
+And each has its own weak point. If a question says "one device fails and everything stops", think of polling. If something is lost and must be made again, think of the token.
+Nothing collides any more, but asking takes time. The third family needs no asking at all.
+[figure] Method Who gives permission The price Weak point Reservation the station itself, in its minislot a reservation frame in every round minislots are sent even when unused Polling the primary station poll, select, NAK and ACK frames if the primary fails, all stops Token passing the holder of the token passing and watching the token a lost token, a broken ring
+[remember] Permission comes before sending, so there are no collisions. Ask who gives it, and what happens if that fails.
+
+## practice-s3 | Practice questions
+15 questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## own-channel | Split the channel and never meet
+The third family gives every station a part of the channel for itself. Nobody competes and nobody has to ask. Four stations share a channel that is 12 MHz wide and carries 8 Mbps. (MHz measures how wide a range of frequencies is. Picture a road 12 meters wide that can be cut into lanes.)
+Split the frequencies: FDMA. Each station gets its own band and may use it all the time. Between neighbors stays an empty strip, a guard band, so that they do not disturb each other. Four bands have three gaps. With 0.5 MHz each, 12 − 1.5 = 10.5 MHz are left, so each station has 10.5 / 4 = 2.625 MHz.
+Or split the time: TDMA. Each station gets the whole band, but only in its own slot. In a round of 20 ms each of the four slots lasts 20 / 4 = 5 ms. At 8 Mbps that is 8,000,000 × 0.005 = 40,000 bits.
+Nothing collides, but an empty band or slot is wasted when its owner is silent.
+[figure] Start Send when you like Listen first Ask first A channel of your own | FDMA TDMA time frequency station 1: 2.625 MHz, all the time station 2: 2.625 MHz, all the time station 3: 2.625 MHz, all the time station 4: 2.625 MHz, all the time
+[remember] FDMA: own band, all the time. TDMA: whole band, own slot.
+
+## chips | All at once, in different languages
+In one room four pairs talk at the same time, each in its own language. You follow yours, and the rest is noise. CDMA does this with numbers: all stations send at once, over the whole band, each with its own code.
+A code is a row of numbers, each +1 or −1, called chips. Station 3 has c3 = [+1 +1 −1 −1], station 1 has c1 = [+1 +1 +1 +1].
+What makes them different languages? Multiply two codes place by place and add up the four results. With two different codes the sum is 0. Press the second button: a code with itself gives 4, the number of chips.
+Different codes cancel, the same code adds up. Codes like these are called orthogonal, and this is all the receiver will need.
+[figure] c3 with c1 c3 with itself c3 +1 +1 −1 −1 c1 +1 +1 +1 +1 multiplied +1 +1 −1 −1 Added up: +1 +1 −1 −1 = 0
+[remember] Same code: the sum is the number of chips. Two different codes: the sum is 0.
+
+## chip-sums | Four small sums you will need for CDMA
+Everything in CDMA is done with rows of +1 and −1. If these four sums are easy for you, the rest is easy too. Work place by place, from the left.
+A row times a number. Multiply every place: 2 × [+1 +1 −1 −1] = [+2 +2 −2 −2]. Times −1, every sign turns around. That is how a station sends a 0.
+Two rows added. Add place by place: [+1 +1 −1 −1] + [+1 +1 +1 +1] = [+2 +2 0 0]. That is what happens on the channel when two stations send together.
+A row times itself, added up. The places give +1 +1 +1 +1, so the sum is 4. A minus times a minus is a plus.
+A row times another code, added up. [+1 +1 −1 −1] with [+1 +1 +1 +1] gives +1 +1 −1 −1, so the sum is 0. The other station disappears.
+[figure] What you do Place by place Result times 2 2 × [+1 +1 −1 −1] [+2 +2 −2 −2] add two rows [+1 +1 −1 −1] + [+1 +1 +1 +1] [+2 +2 0 0] with itself, added up +1 +1 +1 +1 4 with another code, added up +1 +1 −1 −1 0
+[remember] With itself: 4, the number of chips. With another code: 0. Rows are added place by place.
+
+## walsh | Where the codes come from
+CDMA works only if any two codes cancel. For many stations you cannot find such codes by trying. A Walsh table builds them. Every row is the code of one station.
+Start with a single +1, the table W1. To double a table, put four copies of it in a square, two above and two below. Three are exact copies. In the fourth, at the bottom right, every sign is turned: +1 becomes −1, and −1 becomes +1.
+So W2 has the rows +1 +1 and +1 −1. And W4, in the figure, is made of four copies of W2: three as they are and one turned. Its rows are the codes c1 to c4 of the next pages.
+Why does it work? c1 and c3 agree in the left half and differ in the right: +2 and −2 make 0. The turned copy does that.
+Doubling gives only 1, 2, 4, 8, 16 and so on. For five stations you need the table with 8 rows, and every bit then costs 8 chips. If the channel carries 8 million chips per second, each station sends 1 Mbps.
+[figure] W1 W2 W4 W8 c1 +1 +1 +1 +1 c2 +1 −1 +1 −1 c3 +1 +1 −1 −1 c4 +1 −1 −1 +1 Three copies of W2. The outlined quarter has every sign turned.
+[remember] Double a Walsh table: three copies, and the fourth with every sign turned.
+
+## cdma-send | Sending with CDMA, on paper
+A bit becomes a number
+The codes are ready, so let several stations really send. Four stations send at the same moment. So that their bits can be mixed and separated again, we first turn them into numbers. Bit 1 is sent as +1, bit 0 as −1, and a silent station counts as 0. Call this number d. Here station 1 sends 1, station 2 sends 0, station 3 is silent and station 4 sends 1: +1, −1, 0, +1. Bit 0 and silence are not the same.
+Multiply by the code
+Each station multiplies its code by its d. A 1 sends the code as it is, a 0 sends it with every sign turned. Look at station 2: +1 −1 +1 −1 becomes −1 +1 −1 +1.
+Add the columns
+On the channel the signals add up. First column: +1 −1 + 0 + 1 = +1. All four columns: +1 +1 −1 +3. This one row carries the bits of all stations at once.
+[figure] Station sends d d × its chips 1 1 +1 +1 +1 +1 +1 2 0 −1 −1 +1 −1 +1 3 silent 0 0 0 0 0 4 1 +1 +1 −1 −1 +1 on the channel +1 +1 −1 +3
+[remember] 1 is +1, 0 is −1, silent is 0. Multiply by the code, then add column by column.
+
+## cdma-read | Reading one station out of the sum
+Take the code of the one you want
+The sum of all signals is on the channel. Now somebody wants to hear only one of the stations. A receiver gets +1 +1 −1 +3 and wants station 2. It uses c2 = [+1 −1 +1 −1].
+Multiply and add
+This is the test you know: different codes cancel, the same code adds up. So only the part of station 2 should remain. Place by place: +1, −1, −1, −3. Added up: −4.
+Divide by the number of chips
+The bit was counted once for each of the 4 chips, so divide by 4 to get it back: −4 / 4 = −1, and −1 stands for bit 0. That is what station 2 sent. The others disappeared, and the next page shows where they went.
+A silent station
+With c3 the sum is +1 +1 +1 −3 = 0. So station 3 was silent. The result can only be +1, −1 or 0. Anything else means a slip in the arithmetic. The drill in Practice has new channels.
+[figure] station 1 station 2 station 3 station 4 channel +1 +1 −1 +3 c2 +1 −1 +1 −1 multiplied +1 −1 −1 −3 Sum −4, divided by 4 is −1: bit 0
+[remember] Channel × code, add up, divide by the number of chips: +1 is bit 1, −1 is bit 0, 0 is silent.
+
+## cdma-why | Where the other stations went
+The channel carried the signals of all stations, and still the sum gave back only station 2. To see why, undo the addition: multiply each station's own signal by c2 and add up each row.
+Station 1 sent its code c1. Two different codes cancel, so its row gives 0. Station 4 gives 0 for the same reason, and station 3 sent nothing.
+Station 2 meets its own code. Each chip times itself is +1, so every place gives the same number, its d = −1. Four places make −4, and dividing by 4 gives d back.
+Your own code counts every chip, every other code adds up to 0. The receiver only has the last row, but the order of adding does not matter: it finds the same −4.
+[figure] station 1 station 2 station 3 station 4 from its signal times c2 sum station 1 +1 +1 +1 +1 +1 −1 +1 −1 0 station 2 −1 +1 −1 +1 −1 −1 −1 −1 −4 station 3 0 0 0 0 0 0 0 0 0 station 4 +1 −1 −1 +1 +1 +1 −1 −1 0 channel +1 +1 −1 +3 +1 −1 −1 −3 −4 Only station 2 can leave something, because c2 is its code.
+[remember] Multiplied by the wanted code, every other station adds up to 0. The wanted one gives 4 × d.
+
+## families | Which way for which network?
+No family is the best one. It depends on how the stations talk.
+In an office most computers are quiet most of the time and then send a burst. Competing fits: a lone sender gets the channel at once, with nobody to ask. The price is collisions, and they get worse with the load.
+If many stations send all the time, or if each must get its turn within a known time, asking first pays. The price is the asking.
+If each needs a steady share all the time, as in a phone call, a channel of its own is simplest. The price is the part that its owner leaves unused.
+The next chapter takes the first case, an office cable with 1-persistent CSMA/CD at 10 Mbps, and follows what happened when it had to get faster.
+[figure] Family Who decides Collisions The price Random access each station alone yes frames sent again Controlled access a reservation, the primary or the token no time spent asking Channelization fixed in advance no unused parts
+[remember] Compete for rare bursts, ask first under heavy load, own a channel for steady traffic.
+
+## practice-s4 | Practice questions
+3 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[figure] 
+[remember] 
+
+## finish | 
+
+[figure] 
+[remember] 
+

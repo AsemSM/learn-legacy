@@ -1,0 +1,472 @@
+### B9-1-2-1 [mcq]
+How many SQL statements must be in one transaction?
+0) Exactly one
+1) At least one
+2) At least two
+
+### B9-1-2-2 [mcq]
+After a transaction commits, the transaction can be rolled back:
+0) Always
+1) Sometimes
+2) Never
+
+### B9-1-2-3 [mcq]
+After a rollback, the database restarts a transaction:
+0) Always
+1) Sometimes
+2) Never
+
+### B9-1-3-1 [fill]
+Each example violates an ACID property. Match the property with the violation.
+part 0: A transaction increases all employee salaries by 10%. Due to a system failure, increases for only half of the employees are written to the database. options 0=Isolated; 1=Atomic; 2=Consistent; 3=Durable
+part 1: A transaction saves a row with a foreign key. The foreign key is not NULL and does not match any values of the corresponding primary key. options 0=Isolated; 1=Atomic; 2=Consistent; 3=Durable
+part 2: Two transactions running in parallel reserve the same seat for different passengers. options 0=Isolated; 1=Atomic; 2=Consistent; 3=Durable
+part 3: A transaction withdraws $500 from account A and deposits $500 in account B. The withdrawal and deposit are written in the database, but due to a disk drive failure, the information is permanently lost. options 0=Isolated; 1=Atomic; 2=Consistent; 3=Durable
+
+### B9-1-C1 [fill]
+Select the ACID property violated in each example.
+part 0: (a) A transaction updates all accounts with a BalanceAmount of NULL to 0. The updates are written in the database, but due to a drive failure, the information is permanently lost. options 0=Isolated; 1=Atomic; 2=Consistent; 3=Durable
+part 1: (b) A transaction updates an account with a foreign key. The foreign key does not match any values of the corresponding primary key and is not NULL. options 0=Isolated; 1=Atomic; 2=Consistent; 3=Durable
+part 2: (c) A transaction removes expired subscriptions. Removes for only half of the subscriptions are written to the database due to a system failure. options 0=Isolated; 1=Atomic; 2=Consistent; 3=Durable
+part 3: (d) Transaction 1 slowly updates account A's balance by a complex algorithm that reads the balance. Transaction 2 quickly withdraws 5 from account A's balance. Transaction 2 starts before 1 finishes. options 0=Isolated; 1=Atomic; 2=Consistent; 3=Durable
+
+### B9-1-5-1 [fill]
+Match the conflict type with the corresponding transactions.
+part 0: T1 reads salaries of some Accounting department employees. T2 transfers Maria Rodriguez from Accounting to Development. T2 commits. T1 reads salaries of remaining Accounting employees. T1 computes and writes total salary of Accounting employees. T1 commits. options 0=Dirty read; 1=Nonrepeatable read; 2=Phantom read
+part 1: T1 increases Sam Snead's salary by 20%. T2 reads Sam Snead's salary. T1 rolls back. T2 computes and writes Sam Snead's bonus based on his salary. T2 commits. options 0=Dirty read; 1=Nonrepeatable read; 2=Phantom read
+part 2: T1 computes total salary for the entire company. T2 increases Sam Snead's salary by 20%. T2 commits. T1 computes total salary by department. T1 writes (department total / company total) for each department. T1 commits. options 0=Dirty read; 1=Nonrepeatable read; 2=Phantom read
+
+### B9-1-7-1 [tf]
+A bank stores checking account data in a database. The bank stores account owner data in a file on a different computer. An action creates a new owner in the file and assigns the owner to a checking account in the database.
+statement 0: The action is always atomic.
+
+### B9-1-7-2 [tf]
+A bank stores checking account data in a database. The bank stores account owner data in a file on a different computer. An action creates a new owner in the file and assigns the owner to a checking account in the database.
+statement 0: The action is always consistent.
+
+### B9-1-7-3 [tf]
+A bank stores checking account data in a database. The bank stores account owner data in a file on a different computer. An action creates a new owner in the file and assigns the owner to a checking account in the database.
+statement 0: The action is always isolated.
+
+### B9-1-7-4 [tf]
+A bank stores checking account data in a database. The bank stores account owner data in a file on a different computer. An action creates a new owner in the file and assigns the owner to a checking account in the database.
+statement 0: The action is always durable.
+
+### B9-2-2-1 [type]
+FIGURE {"sys":"db-tx","kind":"compare","init":{"X":9,"Y":4,"Z":0},"schedules":[{"label":"Conflicting Schedule","ops":["T2: read Y","T2: X = Y + 2","T2: write X","T1: read X","T1: Z = X / 3","T1: write Z","T1: commit","T2: commit"]},{"label":"Schedule","ops":["T1: read X","T1: Z = X / 3","T1: write Z","T1: commit","T2: read Y","T2: X = Y + 2","T2: write X","T2: commit"]},{"label":"Equivalent Schedule","ops":["T2: read Y","T1: read X","T1: Z = X / 3","T1: write Z","T1: commit","T2: X = Y + 2","T2: write X","T2: commit"]}]}
+Refer to the schedules in the animation. Use the initial values X = 9, Y = 4, Z = 0.
+After Schedule executes, what is the value of Z?
+
+
+### B9-2-2-2 [type]
+FIGURE {"sys":"db-tx","kind":"compare","init":{"X":9,"Y":4,"Z":0},"schedules":[{"label":"Conflicting Schedule","ops":["T2: read Y","T2: X = Y + 2","T2: write X","T1: read X","T1: Z = X / 3","T1: write Z","T1: commit","T2: commit"]},{"label":"Schedule","ops":["T1: read X","T1: Z = X / 3","T1: write Z","T1: commit","T2: read Y","T2: X = Y + 2","T2: write X","T2: commit"]},{"label":"Equivalent Schedule","ops":["T2: read Y","T1: read X","T1: Z = X / 3","T1: write Z","T1: commit","T2: X = Y + 2","T2: write X","T2: commit"]}]}
+Refer to the schedules in the animation. Use the initial values X = 9, Y = 4, Z = 0.
+After Equivalent Schedule executes, what is the value of Z?
+
+
+### B9-2-2-3 [type]
+FIGURE {"sys":"db-tx","kind":"compare","init":{"X":9,"Y":4,"Z":0},"schedules":[{"label":"Conflicting Schedule","ops":["T2: read Y","T2: X = Y + 2","T2: write X","T1: read X","T1: Z = X / 3","T1: write Z","T1: commit","T2: commit"]},{"label":"Schedule","ops":["T1: read X","T1: Z = X / 3","T1: write Z","T1: commit","T2: read Y","T2: X = Y + 2","T2: write X","T2: commit"]},{"label":"Equivalent Schedule","ops":["T2: read Y","T1: read X","T1: Z = X / 3","T1: write Z","T1: commit","T2: X = Y + 2","T2: write X","T2: commit"]}]}
+Refer to the schedules in the animation. Use the initial values X = 9, Y = 4, Z = 0.
+After Conflicting Schedule executes, what is the value of Z?
+
+
+### B9-2-2-4 [type]
+FIGURE {"sys":"db-tx","kind":"compare","init":{"X":9,"Y":4,"Z":0},"schedules":[{"label":"Conflicting Schedule","ops":["T2: read Y","T2: X = Y + 2","T2: write X","T1: read X","T1: Z = X / 3","T1: write Z","T1: commit","T2: commit"]},{"label":"Schedule","ops":["T1: read X","T1: Z = X / 3","T1: write Z","T1: commit","T2: read Y","T2: X = Y + 2","T2: write X","T2: commit"]},{"label":"Equivalent Schedule","ops":["T2: read Y","T1: read X","T1: Z = X / 3","T1: write Z","T1: commit","T2: X = Y + 2","T2: write X","T2: commit"]}]}
+Refer to the schedules in the animation.
+The __________ Schedule has the same result as Schedule.
+
+
+### B9-2-2-5 [type]
+FIGURE {"sys":"db-tx","kind":"compare","init":{"X":9,"Y":4,"Z":0},"schedules":[{"label":"Conflicting Schedule","ops":["T2: read Y","T2: X = Y + 2","T2: write X","T1: read X","T1: Z = X / 3","T1: write Z","T1: commit","T2: commit"]},{"label":"Schedule","ops":["T1: read X","T1: Z = X / 3","T1: write Z","T1: commit","T2: read Y","T2: X = Y + 2","T2: write X","T2: commit"]},{"label":"Equivalent Schedule","ops":["T2: read Y","T1: read X","T1: Z = X / 3","T1: write Z","T1: commit","T2: X = Y + 2","T2: write X","T2: commit"]}]}
+Refer to the schedules in the animation.
+The ___________ Schedule has a different result than Schedule.
+
+
+### B9-2-4-1 [fill]
+FIGURE {"sys":"db-tx","kind":"compare","init":{"X":16,"Y":0},"schedules":[{"label":"First","ops":["T1: read X","T1: Y = X + 4","T1: write Y","T1: commit","T2: read X","T2: X = X / 8","T2: write X","T2: commit"]},{"label":"Second","ops":["T1: read X","T1: Y = X + 4","T2: read X","T2: X = X / 8","T2: write X","T1: write Y","T1: commit","T2: commit"]},{"label":"Third","ops":["T1: read X","T1: X = X + 4","T2: read X","T2: X = X / 8","T2: write X","T1: write X","T1: commit","T2: commit"]}]}
+Match the schedule type to the example schedule.
+part 0: First schedule options 0=Serializable schedule; 1=Serial schedule; 2=Non-serializable schedule
+part 1: Second schedule options 0=Serializable schedule; 1=Serial schedule; 2=Non-serializable schedule
+part 2: Third schedule options 0=Serializable schedule; 1=Serial schedule; 2=Non-serializable schedule
+
+### B9-2-C1 [fill]
+FIGURE {"sys":"db-tx","kind":"compare","init":{"X":2,"Y":8,"Z":0},"schedules":[{"label":"Schedule A","ops":["T1: read Y","T1: X = Y + 4","T1: write X","T2: read X","T2: Z = X * 2","T2: write Z","T1: commit","T2: commit"]},{"label":"Schedule B","ops":["T2: read X","T2: Z = X * 2","T2: write Z","T2: commit","T1: read Y","T1: X = Y + 4","T1: write X","T1: commit"]},{"label":"Schedule C","ops":["T1: read Y","T2: read X","T2: Z = X * 2","T1: X = Y + 4","T2: write Z","T2: commit","T1: write X","T1: commit"]}]}
+Enter the value of Z after each schedule executes. Initial values: X = 2, Y = 8, Z = 0.
+part 0: Schedule A: Z =
+part 1: Schedule B: Z =
+part 2: Schedule C: Z =
+part 3: A and B are ... schedules. options 0=equivalent; 1=conflicting
+part 4: A and C are ... schedules. options 0=equivalent; 1=conflicting
+part 5: B and C are ... schedules. options 0=equivalent; 1=conflicting
+
+### B9-2-5-1 [tf]
+Isolation levels.
+statement 0: A SERIALIZABLE transaction can run concurrently with a READ COMMITTED transaction.
+
+### B9-2-5-2 [tf]
+Isolation levels.
+statement 0: When two READ UNCOMMITTED transactions run concurrently, the result may vary.
+
+### B9-2-5-3 [tf]
+Isolation levels.
+statement 0: Transactions A and B are both SERIALIZABLE, and A always starts before B. The result may vary.
+
+### B9-2-7-1 [fill]
+Match the schedule type to the description.
+part 0: Transaction A writes data and rolls back before transaction B reads the data. options 0=Cascading; 1=Nonrecoverable; 2=Strict
+part 1: Transaction A writes data. Transaction B reads the data and commits before transaction A commits. options 0=Cascading; 1=Nonrecoverable; 2=Strict
+part 2: Transaction A writes data. Transaction B reads the data. Transaction A rolls back before B commits. options 0=Cascading; 1=Nonrecoverable; 2=Strict
+
+### B9-3-2-1 [tf]
+Locking.
+statement 0: Several transactions can hold concurrent shared locks on the same row.
+
+### B9-3-2-2 [tf]
+Locking.
+statement 0: Several transactions can hold concurrent exclusive locks on the same row.
+
+### B9-3-2-3 [tf]
+Locking.
+statement 0: One transaction can hold an exclusive lock while other transactions hold shared locks on the same row.
+
+### B9-3-2-4 [tf]
+Locking.
+statement 0: Several transactions can hold concurrent exclusive locks on the same block, as long as the transactions access different rows in the block.
+
+### B9-3-2-5 [tf]
+Locking.
+statement 0: When a transaction takes a shared lock on a block, other transactions may be delayed.
+
+### B9-3-C1-1 [mcq]
+FIGURE {"sys":"db-tx","kind":"scope","name":"Country","cols":["CountryID","CountryName","Capital","IndepYear","Continent"],"blocks":[[[300,"Greece","Athens",1821,"Europe"],[222,"El Salvador","San Salvador",1821,"NAmerica"],[4,"Afghanistan","Kabul",1919,"Asia"]],[[566,"Nigeria","Abuja",1960,"Africa"],[348,"Hungary","Budapest",1989,"Europe"],[795,"Turkmenistan","Ashgabat",1991,"Asia"]],[[414,"Kuwait","Kuwait City",1961,"Asia"],[430,"Liberia","Monrovia",1847,"Africa"],[44,"Bahamas","Nassau",1973,"NAmerica"]]]}
+T1 runs
+SELECT IndepYear FROM Country
+WHERE CountryID = 414;and T2 then runs
+UPDATE Country SET IndepYear = 1865
+WHERE CountryID = 430;If lock scope is a single row, and T1 takes an exclusive lock on CountryID 414, what happens to T2?
+0) T2 waits until T1 releases its lock.
+1) T2 may read row 430 but not update it.
+2) T2 updates row 430 without waiting.
+3) T2 is rolled back at once.
+
+### B9-3-C1-2 [multi]
+FIGURE {"sys":"db-tx","kind":"scope","name":"Country","cols":["CountryID","CountryName","Capital","IndepYear","Continent"],"blocks":[[[300,"Greece","Athens",1821,"Europe"],[222,"El Salvador","San Salvador",1821,"NAmerica"],[4,"Afghanistan","Kabul",1919,"Asia"]],[[566,"Nigeria","Abuja",1960,"Africa"],[348,"Hungary","Budapest",1989,"Europe"],[795,"Turkmenistan","Ashgabat",1991,"Asia"]],[[414,"Kuwait","Kuwait City",1961,"Asia"],[430,"Liberia","Monrovia",1847,"Africa"],[44,"Bahamas","Nassau",1973,"NAmerica"]]]}
+If lock scope is a block, and T1 takes an exclusive lock on CountryID 414, select the row(s) that are locked.
+0) 300 Greece
+1) 222 El Salvador
+2) 4 Afghanistan
+3) 566 Nigeria
+4) 348 Hungary
+5) 795 Turkmenistan
+6) 414 Kuwait
+7) 430 Liberia
+8) 44 Bahamas
+
+### B9-3-4-1 [mcq]
+Which two-phase locking technique results in the longest wait times for concurrent transactions?
+0) Basic
+1) Strict
+2) Rigorous
+
+### B9-3-4-2 [mcq]
+Which two-phase locking technique has, in effect, just one phase?
+0) Basic
+1) Strict
+2) Rigorous
+
+### B9-3-4-3 [mcq]
+A database uses basic two-phase locking. Transaction A takes an exclusive lock on X. Transaction B requests a shared lock on X. When is the shared lock granted?
+0) During the contract phase of A
+1) Immediately, when B requests the shared lock
+2) After A commits or rolls back
+
+### B9-3-4-4 [mcq]
+A database uses strict two-phase locking. Transaction A takes an exclusive lock on X. Transaction B requests a shared lock on X. When is the shared lock granted?
+0) During the contract phase of A
+1) Immediately, when B requests the shared lock
+2) After A commits or rolls back
+
+### B9-3-6-1 [mcq]
+FIGURE {"sys":"db-tx","kind":"schedule","init":{"X":1,"Y":100,"Z":1},"ops":["T1: read X","T2: read Y","T3: read Z","T1: Y = X + 2","T1: write Y","T2: Z = Y / 100","T2: write Z","T3: X = Z * 89","T3: write X","T1: commit","T2: commit","T3: commit"]}
+Refer to the animation with three transactions. How many transactions must roll back to break the deadlock?
+0) One
+1) Two
+2) Three
+
+### B9-3-6-2 [tf]
+Deadlock.
+statement 0: Whenever deadlock occurs, a cycle of dependent transactions always exists.
+
+### B9-3-6-3 [tf]
+Deadlock.
+statement 0: Deadlock can occur in a serializable schedule.
+
+### B9-3-6-4 [tf]
+Deadlock.
+statement 0: A transaction with isolation level SERIALIZABLE can participate in a deadlock.
+
+### B9-3-6-5 [mcq]
+Which deadlock management technique delays the fewest possible transactions?
+0) Aggressive locking
+1) Data ordering
+2) Timeout
+3) Cycle detection
+
+### B9-3-9-1 [order]
+Place snapshot isolation steps in the correct order.
+put in order: Determine if any updates conflict with other transactions / Make a private copy of data accessed by the transaction / Write updates to a private copy of data / Write updates to the database or roll back the transaction
+
+### X9A-1 [mcq]
+Account A has 300 and account B has 500. Transaction 1 moves 100 from A to B and commits. Transaction 2 then moves 50 from B to A. It has taken the 50 out of B when a device fails. What do the accounts hold after the rollback?
+0) A has 200 and B has 550.
+1) A has 300 and B has 500.
+2) A has 250 and B has 550.
+3) A has 200 and B has 600.
+
+### X9A-2 [mcq]
+One transaction raises every salary by 10%, and another adds up all salaries at the same time. Both commit, and the total contains some old and some new salaries. Which property failed?
+0) Atomic, because only a part of the raises was carried out.
+1) Isolated, because one transaction saw the other in the middle of its work.
+2) Consistent, because a raise of 10% is a business rule.
+3) Durable, because the old salaries are lost.
+
+### X9A-3 [mcq]
+For a test, the concurrency system of a database is switched off, while the recovery system keeps working. Which ACID property loses no support at all?
+0) Atomic
+1) Consistent
+2) Durable
+3) Isolated
+
+### X9A-4 [mcq]
+A business rule says that every order has at least one order line. A transaction inserts an order and, two statements later, its first line. When must the rule be true?
+0) After every statement of the transaction
+1) When the transaction commits
+2) As soon as the order is inserted
+3) Only when another transaction reads the order
+
+### X9A-5 [mcq]
+FIGURE {"sys":"db-tx","kind":"schedule","init":{"X":5},"ops":["T1: read X","T2: write X = 8","T2: commit","T1: read X","T1: commit"]}
+X is 5 at the start. Which read problem does T1 have in this schedule?
+0) A dirty read
+1) A phantom read
+2) No problem, because T2 commits first
+3) A nonrepeatable read
+
+### X9A-6 [mcq]
+FIGURE {"sys":"db-tx","kind":"schedule","init":{"X":10},"ops":["T1: write X = 20","T2: read X","T1: write X = 30","T1: commit","T2: commit"]}
+X is 10 at the start, and nobody rolls back. How do you describe what T2 did?
+0) It made a dirty read.
+1) It made a nonrepeatable read.
+2) It made no error, because T1 commits.
+3) It made a phantom read.
+
+### X9A-7 [mcq]
+T1 adds up the amounts of all orders of customer 5, and later adds them up again. Between the two, T2 does one thing and commits. Which one makes a phantom read?
+0) T2 raises the amount of order 71 of customer 5.
+1) T2 inserts a new order for customer 8.
+2) T2 deletes order 71 of customer 5.
+3) T2 reads all orders of customer 5.
+
+### X9A-8 [mcq]
+Four salaries are 10, 20, 30 and 40. T1 reads the first two. Then T2 adds 10 to every salary and commits. T1 reads the other two and writes the total. Which statement is right?
+0) T1 writes 120, and only 140 would be right.
+1) T1 writes 120, and 100 or 140 would be right.
+2) T1 writes 100, because it started first.
+3) T1 writes 140, because T2 committed before it.
+
+### X9A-9 [mcq]
+An action books a room, commits, and hands a confirmation email to a message server that keeps sending until it is delivered. The internet is down for one hour. How do you describe the action?
+0) Inconsistent for an hour, and consistent in the end
+1) Consistent all the time, because the booking has committed
+2) Inconsistent for good, because the email was late
+3) Rolled back, because one part of it failed
+
+### X9A-10 [mcq]
+An action reserves a seat, the customer receives the confirmation message, and only then does the transaction roll back. What is the state afterwards?
+0) The seat stays reserved, because the message has been delivered.
+1) The seat is free again, and the message is recalled.
+2) The seat is free again, and the customer still has the message.
+3) The seat stays reserved until the customer answers.
+
+### X9A-11 [mcq]
+FIGURE {"sys":"db-tx","kind":"schedule","init":{"X":1,"Y":1},"ops":["T1: read X","T2: read X","T1: write X = 5","T2: read Y","T1: write Y = 6","T2: write X = 7"]}
+How many pairs of conflicting operations does this schedule have?
+0) 3
+1) 4
+2) 5
+3) 6
+
+### X9A-12 [mcq]
+FIGURE {"sys":"db-tx","kind":"schedule","init":{"X":1,"Y":1},"ops":["T1: read X","T1: write X = 5","T2: read X","T1: read Y","T2: write Y = 6"]}
+One operation is moved, and everything else stays. Which move gives an equivalent schedule?
+0) T2 reads X at the very beginning.
+1) T2 writes Y just before T1 reads Y.
+2) T1 writes X just before it reads X.
+3) T1 reads Y just before T2 reads X.
+
+### X9A-13 [mcq]
+FIGURE {"sys":"db-tx","kind":"schedule","init":{"X":9,"Y":9},"ops":["T1: read X","T2: read Y","T1: Y = X","T1: write Y","T2: X = Y","T2: write X","T1: commit","T2: commit"]}
+X and Y are both 9 at the start, and after this schedule both are 9 again. Every serial order gives the same final values. Is the schedule serializable?
+0) No, because its conflicts need T1 first and also T2 first
+1) Yes, because the final values are those of a serial schedule
+2) No, because the operations of T1 and T2 are mixed
+3) Yes, because T1 commits before T2
+
+### X9A-14 [mcq]
+FIGURE {"sys":"db-tx","kind":"schedule","init":{"X":1,"Y":1},"ops":["T3: read Y","T1: read X","T2: write X = 5","T1: commit","T2: write Y = 6","T3: commit","T2: commit"]}
+Which serial orders are equivalent to this schedule?
+0) T3, T1, T2 only
+1) T1, T3, T2 only
+2) T3, T1, T2 and T1, T3, T2
+3) None, because T2 conflicts with both
+
+### X9A-15 [mcq]
+FIGURE {"sys":"db-tx","kind":"schedule","init":{"X":10,"Y":6,"Z":0},"ops":["T1: read X","T2: read X","T2: X = X - 4","T2: write X","T2: read Y","T2: Y = Y + 4","T2: write Y","T2: commit","T1: read Y","T1: Z = X + Y","T1: write Z","T1: commit"]}
+X = 10, Y = 6 and Z = 0. T2 moves 4 from X to Y, and T1 writes the sum of both to Z. What is Z at the end, and could a serial schedule give the same?
+0) 16, as in both serial schedules
+1) 20, as in no serial schedule
+2) 12, as in no serial schedule
+3) 20, as when T2 runs first
+
+### X9A-16 [mcq]
+FIGURE {"sys":"db-tx","kind":"schedule","init":{"X":1,"Y":1,"Z":1},"ops":["T1: read X","T2: write X = 5","T1: read Z","T2: read Y","T1: write Y = 6"]}
+This schedule is not serializable. After which change is it still not serializable?
+0) T2 reads Y at the very end.
+1) T1 writes Y just after it reads Z.
+2) T1 reads X and Z just before it writes Y.
+3) T2 writes X just after T1 reads Z.
+
+### X9A-17 [mcq]
+A price check reads the same 20 rows twice and must find the same values both times. New rows from other transactions do no harm. Other transactions should be slowed down as little as possible. Which level fits?
+0) READ UNCOMMITTED
+1) READ COMMITTED
+2) REPEATABLE READ
+3) SERIALIZABLE
+
+### X9A-18 [mcq]
+FIGURE {"sys":"db-tx","kind":"schedule","init":{"X":5},"ops":["T2: write X = 7","T1: read X","T2: rollback","T1: read X","T1: commit"]}
+X is 5 at the start, and T1 runs at READ UNCOMMITTED. Which two values does T1 read?
+0) 7 and then 5
+1) 5 and then 5
+2) 7 and then 7
+3) 5 and then 7
+
+### X9A-19 [mcq]
+A REPEATABLE READ transaction counts the employees of department 10 and gets 8. It counts again and gets 9. What happened?
+0) The level failed, because a repeated count must agree.
+1) It read a row that was never committed.
+2) It must have changed a row itself.
+3) Another transaction inserted an employee, which the level allows.
+
+### X9A-20 [mcq]
+FIGURE {"sys":"db-tx","kind":"schedule","init":{"X":1},"ops":["T1: write X = 5","T2: read X","T1: commit","T2: commit"]}
+In the terms of the recovery system, which kind of schedule is this?
+0) Strict, because T1 commits before T2
+1) Cascading, because T2 reads X while T1 is open
+2) Nonrecoverable, because T2 reads X while T1 is open
+3) None of the three, because nobody rolls back
+
+### X9A-21 [mcq]
+FIGURE {"sys":"db-tx","kind":"schedule","init":{"X":1},"ops":["T1: write X = 5","T2: write X = 7","T1: commit","T2: commit"]}
+Nobody reads X in this schedule. Is it strict?
+0) Yes, because a strict schedule only forbids dirty reads
+1) Yes, because T1 commits before T2
+2) No, because T2 writes X before T1 has ended
+3) No, because T1 and T2 both write X
+
+### X9A-22 [mcq]
+FIGURE {"sys":"db-tx","kind":"schedule","init":{"X":1,"Y":1},"ops":["T1: write X = 5","T1: write Y = 6","T2: read X","T2: commit","T1: commit"]}
+This schedule is nonrecoverable. Which single move makes it strict?
+0) T1 commits just before T2 reads X.
+1) T2 commits at the very end.
+2) T1 commits just before T2 commits.
+3) T1 writes Y just before it commits.
+
+### X9A-23 [mcq]
+FIGURE {"sys":"db-tx","kind":"schedule","init":{"X":1,"Y":1},"ops":["T1: write X = 5","T2: read X","T2: write Y = 6","T2: commit","T1: commit"]}
+How is this schedule described by the concurrency system and by the recovery system?
+0) Not serializable, and nonrecoverable
+1) Serializable, and therefore strict
+2) Serializable, and nonrecoverable
+3) Not serializable, and cascading
+
+### X9A-24 [mcq]
+T1 and T2 both hold a shared lock on row 702. T1 now wants to update the row. What happens?
+0) T1 may write at once, because it already has a lock on the row.
+1) T1 waits until T2 releases its shared lock.
+2) T1 gets an exclusive lock, and T2 loses its shared lock.
+3) T1 may write at once, because T2 only reads.
+
+### X9A-25 [mcq]
+FIGURE {"sys":"db-tx","kind":"scope","name":"Part","cols":["PartNumber","PartName"],"blocks":[[[11,"Bolt"],[12,"Nut"],[13,"Ring"]],[[21,"Belt"],[22,"Hose"],[23,"Pump"]]]}
+The lock scope is a block. T1 is updating row 12, and T2 is reading row 23. Now T3 wants to read row 13, T4 wants to update row 21, and T5 wants to read row 22. Who has to wait?
+0) Nobody
+1) T3 only
+2) T3, T4 and T5
+3) T3 and T4
+
+### X9A-26 [mcq]
+A transaction does the following, in this order: it takes a shared lock on X, takes an exclusive lock on Y, releases X, commits, and releases Y. Which kinds of two-phase locking allow this?
+0) Basic and strict
+1) Basic only
+2) Basic, strict and rigorous
+3) None of them
+
+### X9A-27 [mcq]
+Under basic two-phase locking, T1 writes X, takes its last lock, and releases X. T2 takes a lock on X and reads it. Then T1 rolls back. Which statement is right?
+0) T1 broke the rules when it released X before its end.
+1) T2 can go on, because it had a proper lock on X.
+2) The rules were kept, and T2 has to roll back too.
+3) The locks prevent T1 from rolling back now.
+
+### X9A-28 [mcq]
+T1 gives every lock back as early as its technique allows. It has a shared lock on X and an exclusive lock on Y, takes its last lock at minute 2, needs X and Y until minute 4, and commits at minute 10. At minute 3, T2 asks to write X and T3 asks to read Y. When do they get their locks under strict two-phase locking?
+0) T2 at minute 4, and T3 at minute 4
+1) T2 at minute 4, and T3 at minute 10
+2) T2 at minute 10, and T3 at minute 10
+3) T2 at minute 10, and T3 at minute 4
+
+### X9A-29 [mcq]
+T1 to T5 each hold an exclusive lock on one item: T1 on A, T2 on B, T3 on C, T4 on D and T5 on E. T1 waits for B, T2 waits for C, and T4 waits for A. T3 and T5 are running. T3 now asks for one more item. Which request does not lead to a deadlock?
+0) A
+1) B
+2) D
+3) E
+
+### X9A-30 [mcq]
+FIGURE {"sys":"db-tx","kind":"schedule","init":{"X":1},"ops":["T1: read X","T2: read X","T1: write X = 5","T2: write X = 8"]}
+The database uses strict two-phase locking. What happens here?
+0) Nothing special, because only one data item is used
+1) T1 writes X, and T2 waits until T1 commits
+2) A deadlock, because each holds a shared lock that stops the other
+3) Both write, and the 8 is the final value
+
+### X9A-31 [mcq]
+A database uses aggressive locking. A new transaction needs locks on four items. Three are free, and the fourth belongs to another transaction. What does the new transaction do?
+0) It holds none of the four and waits until it can get all of them.
+1) It takes the three free ones and waits for the fourth.
+2) It takes the four in a fixed order and waits when it reaches the busy one.
+3) It takes three, and rolls back if the fourth does not come in time.
+
+### X9A-32 [mcq]
+T1 has been running for a long time and holds a lock on X. T2 has waited for X longer than the timeout period. There are no other transactions. What do timeout and cycle detection do?
+0) Both roll back one of the two transactions.
+1) Timeout rolls one back, and cycle detection does nothing.
+2) Cycle detection rolls one back, and timeout does nothing.
+3) Neither does anything, because T1 will finish.
+
+### X9A-33 [mcq]
+FIGURE {"sys":"db-tx","kind":"schedule","init":{"X":3,"Y":8},"ops":["T1: read X","T2: read Y","T1: Y = X + 1","T2: X = Y * 2","T1: write Y","T2: write X","T1: commit","T2: commit"]}
+X = 3 and Y = 8 at the start, and the database uses standard snapshot isolation. What are X and Y at the end?
+0) X = 8 and Y = 4
+1) X = 16 and Y = 17
+2) X = 3 and Y = 8
+3) X = 16 and Y = 4
+
+### X9A-34 [mcq]
+FIGURE {"sys":"db-tx","kind":"schedule","init":{"X":1,"Y":1,"Z":1},"ops":["T1: read X","T2: read Y","T3: read Z","T1: write Y = 5","T2: write Z = 6","T3: write Y = 7","T1: commit","T2: commit","T3: commit"]}
+Under standard snapshot isolation, the three transactions commit in the order T1, T2, T3. Which of them has to restart?
+0) T3 only
+1) T2 only
+2) T2 and T3
+3) None of them

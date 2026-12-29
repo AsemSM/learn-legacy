@@ -1,0 +1,83 @@
+F231-A2|1 Tunnel mode wraps the whole old packet, so its header comes before the old IP header, with a new IP header in front. That is what a VPN uses.|2 There is no transition mode in IPSec. It has only transport and tunnel.
+F231-A3 Fx-A96|0 19 is the number of people. It would be the number of key pairs if everybody used public keys.|1 342 is 19 × 18, which counts Alice with Bob and Bob with Alice as two. They share one secret, so divide by 2.|2 18 is what one person needs, one secret for each other person. The question asks for the whole group.
+F231-A9 Fx-A100|0 The receiver’s public key is what the sender uses to encrypt a secret message for the receiver. It has no part in a signature.|1 The receiver’s private key opens a message that was encrypted for the receiver. That is secrecy, not a signature.
+F231-A10|0 The one that carries all the data is the Record protocol, but three more work above it.|1 Two is the number of IPSec protocols, AH and ESP.|2 Three is only the number that sit on top of Record: Handshake, ChangeCipherSpec and Alert. Count Record too.
+F231-A17|0 One key for the whole message describes the additive cipher, where every letter is shifted by the same amount.|1 No cipher here uses one key for two letters. In autokey each letter has its own key.
+F231-A18 Fx-A103|0 SSL protects one connection at the transport layer, for example a web page. A VPN protects whole IP packets.|1 These are two protection tools for different layers. The second technique must be the one that hides the inner packet.
+F231-A25|1 o is 14, which is 12 + 2. Adding the key is encrypting.|2 i is 8, which subtracts 4. The key is only 2.|3 m is the ciphertext letter itself, which would be right only with the key 0.
+F231-A30|1 The transport layer is where SSL/TLS works.|2 The network layer is where IPSec works.|3 The physical layer only sends bits, so none of these tools works there.
+F231-A38|1 It is not about the format. The problem is that sender and receiver are not online together.|2 The encryption itself is not stronger. PGP and S/MIME fit because one message carries everything.|3 SSL can protect other programs too. What it needs is a live session.
+F231-A39|0 The IP addresses do that job, and they are in the IP header.|1 Integrity comes from the authentication data (the MAC) at the end of ESP.|2 Routing uses the destination IP address, not a sequence number.
+F231-A41|0 This floods the target with acknowledgment packets, not with new connections.|1 Ping of Death is one ping packet that is too large, and it crashes the target.|2 Teardrop sends broken fragments that overlap, so the target cannot put them together.
+F231-A42|0 Confidentiality is threatened by snooping and traffic analysis, where the attacker only reads.|2 Availability is threatened by denial of service, which stops the service.|3 Neither of the two attacks is about reading secrets, so confidentiality does not belong here.
+F231-A43|0 A digital signature does provide it, because only the sender has the private key.|2 With a MAC both sides have the same key, so the receiver could have made it too.|3 The digital signature provides it.
+F231-A44|0 AH never encrypts, so nothing is hidden. It gives only authentication and integrity.|1 Tunnel mode is right, but AH does not encrypt, so outsiders could read the inner packet.|2 ESP encrypts, but transport mode leaves the original IP header visible. That is for two hosts talking directly.
+Fx-A92|1 Denial of service threatens availability, because users cannot reach the service.|2 Snooping threatens confidentiality, because the attacker reads the message.
+Fx-A107|1 ESP does this too, but it was designed to add encryption. If the question mentions privacy or confidentiality, choose ESP.|2 A firewall decides which packets may pass. It does not authenticate the source.|3 PGP protects e-mail at the application layer.
+Fx-A110|0 Cryptography is a tool to reach the goals, and nonrepudiation is a service.|2 Encryption and decryption are the two steps of a cipher, not goals.
+Fx-A113|0 AH is part of IPSec, at the network layer.|1 ESP is part of IPSec, at the network layer.|3 PGP protects e-mail at the application layer.
+Fx-A117|0 With a MAC, Alice needs another shared key for each of the fifty people, and it still gives no non-repudiation.|2 A digest alone uses no key, so it shows only that the message did not change. Anybody can make one.|3 A nonce is a number used once, to stop replays. It does not sign anything.
+Fx-B2|0 Symmetric means the same key on both sides.|2 The public key is only one of the two keys. The name of the whole method is asymmetric.|3 The private key is only one of the two keys.
+Fx-B4|0 The application layer is what a proxy firewall reads.|1 The application layer is what a proxy firewall reads. A packet filter needs the IP addresses, at the network layer.|2 The data-link layer has MAC addresses, but the rules use IP addresses and ports.
+F231-A11|0 Amplitude is the height of the wave, its strength.|1 Time is only the axis. The question asks how fast the signal changes over it.|3 Phase is where the wave stands at time 0.
+F231-A20|1 Both cannot grow, because period = 1 / frequency.|2 That would be true for the amplitude, which does not depend on the frequency.
+F231-A46|0 5 Hz has a period of 200 ms.|2 20 Hz has a period of 50 ms.|3 50 Hz has a period of 20 ms.
+F231-A47|1 The bandwidth is a difference between the two ends. Subtract the lowest frequency from the highest.|2 155 Hz is the lowest frequency, one end of the band.|3 180 Hz is the highest frequency, one end of the band.
+F231-A48|0 This is 60 × 7, the bits of one line. Multiply by the lines and the pages too.|1 This does not include all the factors. Pages × lines × characters gives 60,000, and then come the bits.|2 Check the product: 50 × 20 × 60 = 60,000 characters, and each has 7 bits.
+F231-A49|0 2 bits can name only 4 levels.|2 4 bits name 16 levels, more than needed.|3 8 is the number of levels, not the number of bits.
+F231-A50|0 45 degrees is 1/8 of a cycle.|2 120 degrees is 1/3 of a cycle.|3 180 degrees is half a cycle.
+F232-A66|0 An analog signal can take any value, like a smooth slope.|2 Only one of them is limited. Analog has infinitely many values.
+Fx-A94|0 This would happen if the frequency were halved.|1 It would stay the same only if the speed doubled too.|3 The speed depends on the medium, and the question says it is constant.
+Fx-A98|0 A constant signal has frequency 0, so it would be a spike at 0 only.|2 A composite wave shows several spikes, one for each sine wave in it.|3 Noise has many frequencies, so it is spread out and not one spike.
+Fx-A105|0 30 m belongs to 10 MHz.|2 3 m belongs to 100 MHz.|3 0.3 m belongs to 1 GHz.
+F231-A27|0 On a noiseless channel nothing is lost, so sending again is never needed. Plain stop-and-wait, for flow control only, fits there.|2 The word ARQ means repeating lost frames, and a noiseless channel loses none.
+F231-A45|1 40 has one zero missing. Check 4 ms = 0.004 s.|2 20 would come from a smaller rate or time. Multiply rate × RTT first.|3 40,000 has too many zeros. Divide the 4,000,000 bits by 10,000.
+F232-A68|1 Source to destination is the network layer, the whole trip.|2 Process to process is the transport layer, from program to program.|3 Each layer has its own delivery, and the data-link layer covers one hop only.
+Fx-A111|1 Byte stuffing belongs to byte-oriented protocols, where an ESC character is added before a flag.|2 Parity bits find errors. They do not hide the flag.|3 With fixed-size frames no flag is needed at all, because the size shows the end.
+F231-A6|0 This would be the answer if the total of all the words had a 0 in it. See the note above about this exam’s key.
+F231-A8|0 Single-bit means only one position differs, as with H and L.|1 The course names two or more damaged bits a burst error.|3 Recoverable is not a type of error.
+F231-A13|0 A burst error needs two or more damaged bits, as with G and D.|1 Only one position differs here.|3 The course names two or more damaged bits a burst error, and here it is only one.
+F231-A21|0 8 is the number of remainder bits, and also of zeros added. The divisor has one more.|1 16 is the remainder of CRC-16.|3 4 is the remainder of CRC-4.
+F231-A28|0 5 is the length of the words. Count only the places that differ.|1 3 is the number of 1s in each word, not the number of differences.|2 A distance of 1 would be a single different place.
+F231-A26|0 129 is not a power of 2, so no Walsh table has this size.|1 228 is not a power of 2. The powers are 64, 128, 256.|2 128 is a power of 2, but one station would have no code.
+F232-A61|1 Turn it around: slotted is half of pure.|2 Slots do help, because a frame can no longer be hit from the slot before.|3 It follows from the rule itself: 2 frame times against 1.
+F232-A63|1 Nonpersistent waits only when the line is busy, and then for a random time, not one second.|2 1 − p is the chance that a p-persistent station waits for the next slot.|3 Sending with probability p is the p-persistent method.
+F232-A65|0 In CDMA everybody uses the whole band all the time, with different codes.|1 In TDMA a station gets the whole band, but only for part of the time.
+F232-A69|1 CSMA/CD is for cables, where a station can hear a collision, so it needs no RTS and CTS.|2 In token passing, the right to send is a token that goes round.
+Fx-A93|1 50% would mean that they sometimes miss each other. The first frame is surely still being sent.|2 0% would be true if it started after the first frame had ended.|3 36.8% is the best throughput of slotted ALOHA.
+Fx-A97|0 800 bits at 600 kbps last only 1.33 ms.|1 3800 bits last more than 6 ms, longer than the slot.|3 2800 bits last about 4.7 ms, longer than the slot.
+Fx-A101|1 1-persistent has the most collisions, because all waiting stations jump in when the line becomes idle.|2 With p = 1 it is the same as 1-persistent.|3 With p = 0.9 nearly every waiting station still sends at once.
+Fx-A104|1 7000 m is close to forgetting the way back. The frame must last for the trip there and back, so halve the time.|2 450 m would come from using 45 as if it were bits. Multiply the bytes by 8.|3 900 m is a quarter of the right length. Check bytes × 8, and halve only once.
+Fx-A108|0 100 kbps would be 10 slots.|1 1 Mbps is the whole channel. A user has it only during one slot out of 20.|3 10 Mbps is more than the channel has.
+Fx-A114|0 A result of 0 means that the station was silent.|1 −1 would mean that the station sent the bit 0.
+Fx-A118|0 This one is fine: it agrees in 4 places and differs in 4, so the sum is 0.|1 This one is fine: the first four places agree and the last four differ, so the sum is 0.|2 This one is fine: 4 places agree and 4 differ, so the sum is 0.
+Fx-B7|0 Everybody at the same time describes CDMA.|2 A frequency band for each user describes FDMA.|3 Slots on demand describe statistical TDM, not the fixed slots of TDMA.
+Fx-B11|0 The full bandwidth all the time describes CDMA.|2 One frequency shared by whoever needs it describes random access, such as ALOHA or CSMA.|3 One direction only is simplex, which has nothing to do with sharing.
+Fx-B12|1 Collisions belong to random access. In FDMA everybody has a separate band.|2 The noise does not grow because the band is divided.|3 Waiting for a turn belongs to TDMA. In FDMA a station may send at any time.
+F232-A74|0 Giving out IP addresses is the job of DHCP.|2 Watching the traffic is the job of a monitoring tool.|3 Encryption is the job of IPSec or SSL.
+F231-A1|0 /19 is 8192 addresses, twice what is needed.|2 /21 is 2048 addresses, just too few for 2105.|3 /22 is 1024 addresses, about half of the need.
+F231-A4|1 .255 would be the end of a /24. This block has only 32 addresses.|2 .82 is the address you were given, somewhere inside the block.|3 .95 is the last address, so it is the broadcast address. A host cannot have it.
+F232-A62|1 10 is the number of suffix bits, for the hosts. The prefix is the rest of the 32.|2 This raises 2 to the prefix length. The prefix is only the exponent, 32 − 10.|3 2 to the 10 is the size of the block, 1024.
+Fx-A95|0 0.15 forgets that a byte has 8 bits.|2 Check the units: 12,000 bits / 10,000,000 bits per second = 0.0012 s.|3 1200 is the time in microseconds, not milliseconds.
+Fx-A99|0 0.009 is the time in milliseconds.|2 Check the zeros: 2700 / 300,000,000 s is 9 microseconds.|3 10.8 does not come from distance / speed. Here only these two numbers count.
+Fx-A102|1 11.6 leaves out part of the delays. Count 4 links for transmission and propagation, and 3 routers for processing.|2 13.2 is too small, because the transmission on 4 links alone is 12.8 ms.|3 15.6 is too small. Transmission 12.8 and propagation 4 already make 16.8 ms.
+Fx-A106|1 4 Mbps is the edge link. It would be right if the middle link could carry all three flows, at least 12 Mbps.|2 The middle link has only 6 Mbps for all three flows together.|3 6 Mbps is what one flow would find there if it were alone, but three flows share it.
+Fx-A109|0 That is true, but it is only the first part of packetizing, at the source.|1 That is true, but the other two statements are part of it as well.|2 That is true, but it is only the last part, at the destination.
+Fx-A115|1 Propagation depends on distance and speed. The path was the same, so it did not change.|2 Transmission depends on packet size and rate. Both were the same.|3 Throughput is bits per second, not a delay.
+Fx-A116|0 .128/26 covers only 128 to 191, just the first block.|2 .0/25 covers 0 to 127, the other half of the network.|3 .0/26 covers 0 to 63, where none of the blocks lies.
+Fx-B1|0 This is the first address, so it is the network address.|1 This is the last address, so it is the broadcast address.|3 192.1 comes after the end of the block, so it belongs to the next one.
+Fx-B5|1 191 is a number just before a multiple of 64. It would be the end of a larger block.|2 127 would be the end of a /25 that starts at 0.|3 160 is the third byte copied into the last place.
+Fx-B6|0 Distance is the top of the formula, so it does matter.|1 Speed is the bottom of the formula, so it does matter.|2 The medium decides the speed of the signal, so it does matter.
+F231-A23|1 RIP runs inside an AS and is distance vector.|2 RIP runs inside an AS and is distance vector.
+F231-A24|0 3 is the cost of network N3 alone. The packet also crosses N2.|1 5 is the cost of N2 alone, only the first part of the way.|3 2 is the number of networks crossed, which is what RIP would count.
+F231-A31|0 c costs 5, but e costs 4 through d. The smallest joins first.|2 f costs 6 through d, more than e.|3 d is already in the tree.
+F231-A32|0 This is one possible meaning of the cost, but not the only one.|1 This is one possible meaning of the cost, but not the only one.|2 This is how RIP measures, but OSPF can measure in another way.|3 This is one possible meaning of the cost, but not the only one.
+F231-A33|0 3a is the right router, but it is in another AS, so the session is eBGP.|1 2c is the router we ask about. It does not learn from itself. This is the answer for 2d.|2 x is a network, not a router, so it tells nobody anything.|3 2c does not learn from itself.
+F231-A34|0 3a is in another AS, so it cannot use iBGP with 2d, and 2d has no cable to it.|2 x is a network, not a router, so it tells nobody anything.|3 2c is the right router, but it is in the same AS as 2d, so the session is iBGP.|4 This is the answer for 2c, which is the border router.
+F231-A37|1 Distance vector knows only the costs that its neighbors tell it.|2 Path vector knows only the paths that its neighbors tell it.|3 Only link state floods the links to everybody, so only there does each router have the map.
+F232-A67|0 They run it over the border, but they also need to pass the news on inside and to route inside.|1 Routers without a border run iBGP but not eBGP. A border router needs both.|2 These work only inside the AS. Without BGP, no news could cross the border.
+F232-A71|0 Telling everybody is link state, by flooding.|2 It tells all the neighbors, not only one of them.
+Fx-B3|0 Distance vector is RIP.|1 Path vector is BGP.
+Fx-B8|0 This is the answer for iBGP, which all routers run.|2 These are the routers without a cable to another AS.|3 This leaves out 1d and 3d, the two ends of the long link between AS1 and AS3.
+Fx-B9|1 These are the border routers, the answer for eBGP.|2 These are the inner routers. They run iBGP, but the border routers do too.|3 These are only some of the border routers.
+Fx-B10|0 RIP works only inside an AS.|1 OSPF works only inside an AS.|3 iBGP passes the news on inside the same AS.

@@ -1,0 +1,363 @@
+{
+ "sec": {
+  "64-65": 1,
+  "66-67": 4,
+  "68-72": 1,
+  "73-80": 2,
+  "81-84": 1,
+  "85-94": 3,
+  "95-97": 4,
+  "98-99": 1,
+  "100-102": 4,
+  "103-104": 1,
+  "105": 4,
+  "106-122": 5
+ },
+ "imp": "66,72,76,77,87,93,100,110,113,120",
+ "fix": {
+  "66": {
+   "prompt": "<p>In the figure, all links are half duplex. How many collision domains and broadcast domains are there?</p>",
+   "why": "Each switch port is a separate collision domain: the segment of hub 1, the segment of hub 2 and the link of F, 3 in all. A switch forwards broadcasts out of all ports, so there is 1 broadcast domain.",
+   "figjs": "{sys:'net-switch',fig:'topo',w:540,h:206,max:560,title:'A switch with two hubs and station F. Hub 1 has A, B and C, hub 2 has D and E',nodes:[{id:'S',t:'switch',x:270,y:30,label:'Switch'},{id:'H1',t:'hub',x:120,y:94,label:'Hub 1'},{id:'H2',t:'hub',x:330,y:94,label:'Hub 2'},{id:'A',x:50,y:162},{id:'B',x:120,y:162},{id:'C',x:190,y:162},{id:'D',x:290,y:162},{id:'E',x:370,y:162},{id:'F',x:490,y:100}],links:[['S','H1'],['S','H2'],['S','F'],['H1','A'],['H1','B'],['H1','C'],['H2','D'],['H2','E']].map(function(l){return {a:l[0],b:l[1]}})}",
+   "miss": {
+    "0": {
+     "why": "That gives every station a domain. The stations on one hub share one.",
+     "tag": "hub-separates"
+    },
+    "2": {
+     "why": "Each port of the switch ends a collision domain.",
+     "tag": "switch-as-hub"
+    },
+    "3": {
+     "why": "A switch ends collisions and passes broadcasts on.",
+     "tag": "switch-stops-broadcast"
+    }
+   },
+   "keyWhy": "Domains, as drawn on the slides"
+  },
+  "69": {
+   "prompt": "<p>Fast Ethernet must connect five stations. Which diagram shows the topology it uses for three or more stations?</p>",
+   "o": [
+    "<svg viewBox=\"0 0 180 74\" width=\"180\" role=\"img\" aria-label=\"First diagram: five stations on one cable\" style=\"vertical-align:middle;max-width:100%\"><path d=\"M8 50L172 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" style=\"stroke-width:4\"/><path d=\"M24 28L24 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M57 28L57 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M90 28L90 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M123 28L123 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M156 28L156 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"16\" y=\"14\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M18 28L30 28\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"49\" y=\"14\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M51 28L63 28\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"82\" y=\"14\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M84 28L96 28\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"115\" y=\"14\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M117 28L129 28\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"148\" y=\"14\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M150 28L162 28\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/></svg>",
+    "<svg viewBox=\"0 0 180 86\" width=\"180\" role=\"img\" aria-label=\"Second diagram: five stations, each joined to the next in a circle\" style=\"vertical-align:middle;max-width:100%\"><path d=\"M90 10L132 32\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M132 32L116 68\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M116 68L64 68\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M64 68L48 32\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M48 32L90 10\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"80\" y=\"2\" width=\"20\" height=\"18\" fill=\"var(--card,#fff)\"/><rect x=\"122\" y=\"24\" width=\"20\" height=\"18\" fill=\"var(--card,#fff)\"/><rect x=\"106\" y=\"60\" width=\"20\" height=\"18\" fill=\"var(--card,#fff)\"/><rect x=\"54\" y=\"60\" width=\"20\" height=\"18\" fill=\"var(--card,#fff)\"/><rect x=\"38\" y=\"24\" width=\"20\" height=\"18\" fill=\"var(--card,#fff)\"/><rect x=\"82\" y=\"4\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M84 18L96 18\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"124\" y=\"26\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M126 40L138 40\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"108\" y=\"62\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M110 76L122 76\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"56\" y=\"62\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M58 76L70 76\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"40\" y=\"26\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M42 40L54 40\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/></svg>",
+    "<svg viewBox=\"0 0 180 74\" width=\"180\" role=\"img\" aria-label=\"Third diagram: five stations, each with its own cable to a hub\" style=\"vertical-align:middle;max-width:100%\"><path d=\"M90 14L24 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M90 14L57 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M90 14L90 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M90 14L123 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M90 14L156 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"66\" y=\"4\" width=\"48\" height=\"20\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"90\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Hub</text><rect x=\"16\" y=\"52\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M18 66L30 66\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"49\" y=\"52\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M51 66L63 66\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"82\" y=\"52\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M84 66L96 66\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"115\" y=\"52\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M117 66L129 66\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"148\" y=\"52\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M150 66L162 66\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/></svg>",
+    "<svg viewBox=\"0 0 180 74\" width=\"180\" role=\"img\" aria-label=\"Fourth diagram: five stations joined one after the other\" style=\"vertical-align:middle;max-width:100%\"><path d=\"M32 40L49 40\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M65 40L82 40\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M98 40L115 40\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M131 40L148 40\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"16\" y=\"34\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M18 48L30 48\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"49\" y=\"34\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M51 48L63 48\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"82\" y=\"34\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M84 48L96 48\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"115\" y=\"34\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M117 48L129 48\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"148\" y=\"34\" width=\"16\" height=\"11\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M150 48L162 48\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/></svg>"
+   ],
+   "why": "Three or more Fast Ethernet stations form a star, with a hub or a switch at the center. The single shared cable belongs to the old Standard Ethernet."
+  },
+  "72": {
+   "figjs": "{sys:'net-switch',fig:'lan',hosts:['A','B','C','D'],table:{A:1,B:2,C:3,D:4},macs:{A:'3C:22:FB:10:4A:08',B:'02:1F:33:5A:00:9C',C:'5E:21:07:AB:00:10',D:'A0:B1:C2:00:07:5E'},max:520}",
+   "miss": {
+    "0": {
+     "why": "A frame never leaves through the port it came in on.",
+     "tag": "flood-includes-ingress"
+    },
+    "1": {
+     "why": "Flooding is for unknown destinations. This address is in the table.",
+     "tag": "flood-when-known"
+    },
+    "3": {
+     "why": "That is flooding, and even flooding skips the port of arrival.",
+     "tag": "flood-includes-ingress"
+    }
+   },
+   "keyWhy": "The switching table on the slides"
+  },
+  "76": {
+   "prompt": "<p>A switch starts with an empty table. Hosts A, B, C and D are on ports 1 to 4. The frames A to B, B to A, C to A and D to C are sent in that order. How many of these frames are flooded?</p>",
+   "figjs": "{sys:'net-switch',fig:'lan',hosts:['A','B','C','D'],max:480}",
+   "why": "Only the first frame is flooded, because B is unknown. A, B and C are learned as they send, so the other three frames go to known ports.",
+   "miss": {
+    "0": {
+     "why": "The table starts empty, so the first destination is unknown.",
+     "tag": "flood-count"
+    },
+    "1": {
+     "why": "B to A finds A in the table: A was learned from the first frame.",
+     "tag": "flood-learns-nothing"
+    },
+    "2": {
+     "why": "After the first frame every destination has already sent something.",
+     "tag": "flood-learns-nothing"
+    }
+   },
+   "keyWhy": "The class activity “Be the switch”, the same four frames"
+  },
+  "77": {
+   "prompt": "<p>Hosts A to D are on ports 1 to 4 of the switch in the figure, and its table starts empty. The frames A to D, D to B and B to A are sent in that order. Which table is correct now?</p>",
+   "figjs": "{sys:'net-switch',fig:'lan',hosts:['A','B','C','D'],max:480}",
+   "o": [
+    "<table class=\"plain\" style=\"width:auto;margin:0\"><tr><th>Host</th><th>Port</th></tr><tr><td>A</td><td>1</td></tr><tr><td>D</td><td>4</td></tr></table>",
+    "<table class=\"plain\" style=\"width:auto;margin:0\"><tr><th>Host</th><th>Port</th></tr><tr><td>A</td><td>1</td></tr><tr><td>D</td><td>4</td></tr><tr><td>B</td><td>2</td></tr></table>",
+    "<table class=\"plain\" style=\"width:auto;margin:0\"><tr><th>Host</th><th>Port</th></tr><tr><td>A</td><td>1</td></tr><tr><td>B</td><td>2</td></tr><tr><td>C</td><td>3</td></tr><tr><td>D</td><td>4</td></tr></table>",
+    "<table class=\"plain\" style=\"width:auto;margin:0\"><tr><th>Host</th><th>Port</th></tr><tr><td>D</td><td>1</td></tr><tr><td>B</td><td>4</td></tr><tr><td>A</td><td>2</td></tr></table>"
+   ],
+   "why": "The switch learns only from source addresses: A at port 1, then D at port 4, then B at port 2. C has not sent a frame, so it is not in the table.",
+   "miss": {
+    "0": {
+     "why": "B sent the third frame, so B is learned as well.",
+     "tag": "learn-from-source"
+    },
+    "2": {
+     "why": "C has not sent anything yet.",
+     "tag": "learn-from-source"
+    },
+    "3": {
+     "why": "That pairs each destination with the port of the sender. The source belongs to that port.",
+     "tag": "learn-from-destination"
+    }
+   },
+   "keyWhy": "The same frames as the learning example on the slides"
+  },
+  "78": {
+   "figjs": "{sys:'net-switch',fig:'lan',hosts:['A','B','C','D'],max:480,table:{A:1,D:4}}",
+   "miss": {
+    "1": {
+     "why": "An unknown destination is flooded, never dropped.",
+     "tag": "unknown-dropped"
+    },
+    "2": {
+     "why": "The frame does not go back out of port 4, where it came in.",
+     "tag": "flood-includes-ingress"
+    },
+    "3": {
+     "why": "B is not in the table, so the switch cannot know port 2.",
+     "tag": "lookup-source"
+    }
+   }
+  },
+  "82": {
+   "prompt": "<p>Station A sends a frame to station C through a hub. Which diagram shows the stations that receive the signal? (A filled station with a check mark receives it.)</p>",
+   "o": [
+    "<svg viewBox=\"0 0 180 84\" width=\"180\" role=\"img\" aria-label=\"Diagram: the signal reaches C\" style=\"vertical-align:middle;max-width:100%\"><path d=\"M90 16L24 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M90 16L68 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M90 16L112 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M90 16L156 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"66\" y=\"4\" width=\"48\" height=\"20\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"90\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Hub</text><rect x=\"15\" y=\"50\" width=\"18\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"24\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">A</text><rect x=\"59\" y=\"50\" width=\"18\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"68\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">B</text><rect x=\"103\" y=\"50\" width=\"18\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"currentColor\" fill-opacity=\".32\"/><text x=\"112\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">C ✓</text><rect x=\"147\" y=\"50\" width=\"18\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"156\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">D</text></svg>",
+    "<svg viewBox=\"0 0 180 84\" width=\"180\" role=\"img\" aria-label=\"Diagram: the signal reaches A, B, C, D\" style=\"vertical-align:middle;max-width:100%\"><path d=\"M90 16L24 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M90 16L68 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M90 16L112 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M90 16L156 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"66\" y=\"4\" width=\"48\" height=\"20\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"90\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Hub</text><rect x=\"15\" y=\"50\" width=\"18\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"currentColor\" fill-opacity=\".32\"/><text x=\"24\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">A ✓</text><rect x=\"59\" y=\"50\" width=\"18\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"currentColor\" fill-opacity=\".32\"/><text x=\"68\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">B ✓</text><rect x=\"103\" y=\"50\" width=\"18\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"currentColor\" fill-opacity=\".32\"/><text x=\"112\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">C ✓</text><rect x=\"147\" y=\"50\" width=\"18\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"currentColor\" fill-opacity=\".32\"/><text x=\"156\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">D ✓</text></svg>",
+    "<svg viewBox=\"0 0 180 84\" width=\"180\" role=\"img\" aria-label=\"Diagram: the signal reaches B, C, D\" style=\"vertical-align:middle;max-width:100%\"><path d=\"M90 16L24 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M90 16L68 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M90 16L112 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M90 16L156 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"66\" y=\"4\" width=\"48\" height=\"20\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"90\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Hub</text><rect x=\"15\" y=\"50\" width=\"18\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"24\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">A</text><rect x=\"59\" y=\"50\" width=\"18\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"currentColor\" fill-opacity=\".32\"/><text x=\"68\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">B ✓</text><rect x=\"103\" y=\"50\" width=\"18\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"currentColor\" fill-opacity=\".32\"/><text x=\"112\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">C ✓</text><rect x=\"147\" y=\"50\" width=\"18\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"currentColor\" fill-opacity=\".32\"/><text x=\"156\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">D ✓</text></svg>",
+    "<svg viewBox=\"0 0 180 84\" width=\"180\" role=\"img\" aria-label=\"Diagram: the signal reaches C, D\" style=\"vertical-align:middle;max-width:100%\"><path d=\"M90 16L24 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M90 16L68 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M90 16L112 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><path d=\"M90 16L156 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><rect x=\"66\" y=\"4\" width=\"48\" height=\"20\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"90\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Hub</text><rect x=\"15\" y=\"50\" width=\"18\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"24\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">A</text><rect x=\"59\" y=\"50\" width=\"18\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"68\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">B</text><rect x=\"103\" y=\"50\" width=\"18\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"currentColor\" fill-opacity=\".32\"/><text x=\"112\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">C ✓</text><rect x=\"147\" y=\"50\" width=\"18\" height=\"12\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"currentColor\" fill-opacity=\".32\"/><text x=\"156\" y=\"78\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">D ✓</text></svg>"
+   ],
+   "why": "A hub has no filtering. It sends the signal out of every port except the one it came from, so B, C and D receive it. B and D discard the frame, and only C keeps it."
+  },
+  "87": {
+   "figjs": "{sys:'net-switch',fig:'stp',show:'wired',quiet:true,switches:{S1:1,S2:2,S3:3,S4:4},lans:{LAN1:['S1:1','S2:1'],LAN2:['S1:2','S3:1'],LAN3:['S2:2','S4:1'],LAN4:['S3:2','S4:2']},pos:{S1:[60,36],LAN1:[230,36],S2:[400,36],LAN2:[60,118],LAN3:[400,118],S3:[60,200],LAN4:[230,200],S4:[400,200]},noId:true,w:460,h:224,max:480}",
+   "why": "S1 is the root. S2 reaches it through LAN 1 and S3 through LAN 2. LAN 3 is served by S2 and LAN 4 by S3. S4 keeps one port toward the root and must block the other, or a loop would remain.",
+   "miss": {
+    "0": {
+     "why": "S2 needs both ports: toward the root, and to serve LAN 3.",
+     "tag": "which-port-blocks"
+    },
+    "2": {
+     "why": "S3 needs both ports: toward the root, and to serve LAN 4.",
+     "tag": "which-port-blocks"
+    },
+    "3": {
+     "why": "The root keeps all its ports forwarding.",
+     "tag": "root-blocks"
+    }
+   },
+   "keyWhy": "The method of the spanning tree example on the slides"
+  },
+  "88": {
+   "figjs": "{sys:'net-switch',fig:'stp',show:'wired',quiet:true,switches:{A:50,B:14,C:37,D:22},links:[['A','B'],['B','C'],['B','D'],['A','D'],['C','D']],pos:{A:[70,110],B:[230,34],C:[390,110],D:[230,186]},sdy:{B:-24},w:460,h:230,max:460}",
+   "miss": {
+    "0": {
+     "why": "50 is the largest ID.",
+     "tag": "root-largest"
+    },
+    "1": {
+     "why": "22 is smaller than most, but 14 is smaller still.",
+     "tag": "root-largest"
+    },
+    "3": {
+     "why": "The place in the drawing does not matter. The ID does.",
+     "tag": "root-by-position"
+    }
+   }
+  },
+  "89": {
+   "figjs": "{sys:'net-switch',fig:'stp',show:'wired',quiet:true,switches:{A:50,B:14,C:37,D:22},links:[['A','B'],['B','C'],['B','D'],['A','D'],['C','D']],pos:{A:[70,110],B:[230,34],C:[390,110],D:[230,186]},sdy:{B:-24},w:460,h:230,max:460}",
+   "prompt": "<p>For the network in the figure (cost = 1 per link), which diagram shows the spanning tree? (Solid = forwarding, dashed = blocked.)</p>",
+   "o": [
+    "<svg viewBox=\"0 0 180 100\" width=\"180\" role=\"img\" aria-label=\"Diagram: blocked links A to B, B to C\" style=\"vertical-align:middle;max-width:100%\"><path d=\"M24 50L90 16\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-dasharray=\"3 6\"/><path d=\"M90 16L156 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-dasharray=\"3 6\"/><path d=\"M90 16L90 84\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" style=\"stroke-width:3\"/><path d=\"M24 50L90 84\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" style=\"stroke-width:3\"/><path d=\"M156 50L90 84\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" style=\"stroke-width:3\"/><rect x=\"11\" y=\"39\" width=\"26\" height=\"22\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"24\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">A</text><rect x=\"77\" y=\"5\" width=\"26\" height=\"22\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"90\" y=\"21\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">B</text><rect x=\"143\" y=\"39\" width=\"26\" height=\"22\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"156\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">C</text><rect x=\"77\" y=\"73\" width=\"26\" height=\"22\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"90\" y=\"89\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">D</text></svg>",
+    "<svg viewBox=\"0 0 180 100\" width=\"180\" role=\"img\" aria-label=\"Diagram: blocked links A to D, C to D\" style=\"vertical-align:middle;max-width:100%\"><path d=\"M24 50L90 16\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" style=\"stroke-width:3\"/><path d=\"M90 16L156 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" style=\"stroke-width:3\"/><path d=\"M90 16L90 84\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" style=\"stroke-width:3\"/><path d=\"M24 50L90 84\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-dasharray=\"3 6\"/><path d=\"M156 50L90 84\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-dasharray=\"3 6\"/><rect x=\"11\" y=\"39\" width=\"26\" height=\"22\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"24\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">A</text><rect x=\"77\" y=\"5\" width=\"26\" height=\"22\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"90\" y=\"21\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">B</text><rect x=\"143\" y=\"39\" width=\"26\" height=\"22\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"156\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">C</text><rect x=\"77\" y=\"73\" width=\"26\" height=\"22\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"90\" y=\"89\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">D</text></svg>",
+    "<svg viewBox=\"0 0 180 100\" width=\"180\" role=\"img\" aria-label=\"Diagram: blocked links B to D\" style=\"vertical-align:middle;max-width:100%\"><path d=\"M24 50L90 16\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" style=\"stroke-width:3\"/><path d=\"M90 16L156 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" style=\"stroke-width:3\"/><path d=\"M90 16L90 84\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-dasharray=\"3 6\"/><path d=\"M24 50L90 84\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" style=\"stroke-width:3\"/><path d=\"M156 50L90 84\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" style=\"stroke-width:3\"/><rect x=\"11\" y=\"39\" width=\"26\" height=\"22\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"24\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">A</text><rect x=\"77\" y=\"5\" width=\"26\" height=\"22\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"90\" y=\"21\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">B</text><rect x=\"143\" y=\"39\" width=\"26\" height=\"22\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"156\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">C</text><rect x=\"77\" y=\"73\" width=\"26\" height=\"22\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"90\" y=\"89\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">D</text></svg>",
+    "<svg viewBox=\"0 0 180 100\" width=\"180\" role=\"img\" aria-label=\"Diagram: blocked links A to D, B to C\" style=\"vertical-align:middle;max-width:100%\"><path d=\"M24 50L90 16\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" style=\"stroke-width:3\"/><path d=\"M90 16L156 50\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-dasharray=\"3 6\"/><path d=\"M90 16L90 84\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" style=\"stroke-width:3\"/><path d=\"M24 50L90 84\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" stroke-dasharray=\"3 6\"/><path d=\"M156 50L90 84\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\" style=\"stroke-width:3\"/><rect x=\"11\" y=\"39\" width=\"26\" height=\"22\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"24\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">A</text><rect x=\"77\" y=\"5\" width=\"26\" height=\"22\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"90\" y=\"21\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">B</text><rect x=\"143\" y=\"39\" width=\"26\" height=\"22\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"156\" y=\"55\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">C</text><rect x=\"77\" y=\"73\" width=\"26\" height=\"22\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"var(--card,#fff)\"/><text x=\"90\" y=\"89\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">D</text></svg>"
+   ],
+   "why": "B (ID 14) is the root. A, C and D each connect directly to B in 1 hop, so the links from B forward, and A to D and C to D are blocked."
+  },
+  "93": {
+   "figjs": "{sys:'net-switch',fig:'topo',w:560,h:260,max:560,title:'Two LANs joined by a left and a right switch. LAN 1 has hosts A, B and C, LAN 2 has D, E and F',nodes:[{id:'A',x:180,y:26},{id:'B',x:280,y:26},{id:'C',x:380,y:26},{id:'LAN1',t:'lan',x:280,y:92,label:'LAN 1',w:110},{id:'L',t:'switch',x:130,y:134,label:'Switch'},{id:'R',t:'switch',x:430,y:134,label:'Switch'},{id:'LAN2',t:'lan',x:280,y:176,label:'LAN 2',w:110},{id:'D',x:180,y:226},{id:'E',x:280,y:226},{id:'F',x:380,y:226}],links:[{a:'LAN1',b:'A'},{a:'LAN1',b:'B'},{a:'LAN1',b:'C'},{a:'LAN2',b:'D'},{a:'LAN2',b:'E'},{a:'LAN2',b:'F'},{a:'L',b:'LAN1'},{a:'R',b:'LAN1'},{a:'L',b:'LAN2'},{a:'R',b:'LAN2'}]}",
+   "miss": {
+    "0": {
+     "why": "Both switches forward it, because B is in neither table.",
+     "tag": "loop-copies"
+    },
+    "2": {
+     "why": "Each switch forwards the frame once, so there are two.",
+     "tag": "loop-copies"
+    },
+    "3": {
+     "why": "An unknown destination is flooded, never dropped.",
+     "tag": "unknown-dropped"
+    }
+   },
+   "keyWhy": "The loop example on the slides, the other way around"
+  },
+  "94": {
+   "figjs": "{sys:'net-switch',fig:'topo',w:560,h:260,max:560,title:'Two LANs joined by a left and a right switch. LAN 1 has hosts A, B and C, LAN 2 has D, E and F',nodes:[{id:'A',x:180,y:26},{id:'B',x:280,y:26},{id:'C',x:380,y:26},{id:'LAN1',t:'lan',x:280,y:92,label:'LAN 1',w:110},{id:'L',t:'switch',x:130,y:134,label:'Switch'},{id:'R',t:'switch',x:430,y:134,label:'Switch'},{id:'LAN2',t:'lan',x:280,y:176,label:'LAN 2',w:110},{id:'D',x:180,y:226},{id:'E',x:280,y:226},{id:'F',x:380,y:226}],links:[{a:'LAN1',b:'A'},{a:'LAN1',b:'B'},{a:'LAN1',b:'C'},{a:'LAN2',b:'D'},{a:'LAN2',b:'E'},{a:'LAN2',b:'F'},{a:'L',b:'LAN1'},{a:'R',b:'LAN1'},{a:'L',b:'LAN2'},{a:'R',b:'LAN2'}]}",
+   "prompt": "<p>Two hub-based LANs, LAN 1 and LAN 2, are joined by two switches whose tables are empty, as in the figure. Host B in LAN 1 sends a frame to host C, also in LAN 1. What happens?</p>",
+   "miss": {
+    "0": {
+     "why": "Both switches are in the same position, and both tables are empty.",
+     "tag": "loop-copies"
+    },
+    "1": {
+     "why": "They would do that if they knew C. Their tables are empty.",
+     "tag": "filter-needs-table"
+    },
+    "2": {
+     "why": "An unknown source is learned. It is never a reason to drop.",
+     "tag": "unknown-dropped"
+    }
+   }
+  },
+  "92": {
+   "prompt": "<p>When can loops be created in a system of transparent switches?</p>"
+  },
+  "95": {
+   "why": "A switch decides by link-layer (MAC) address; a router decides by network-layer address. Switch tables are normally learned automatically."
+  },
+  "98": {
+   "prompt": "<p>Which diagram shows the layers in which a link-layer switch operates (shaded)?</p>",
+   "o": [
+    "<svg viewBox=\"0 0 160 104\" width=\"150\" role=\"img\" aria-label=\"Shaded: Physical\" style=\"vertical-align:middle;max-width:100%\"><rect x=\"6\" y=\"4\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"80\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Application</text><rect x=\"6\" y=\"23\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"80\" y=\"37\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Transport</text><rect x=\"6\" y=\"42\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"80\" y=\"56\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Network</text><rect x=\"6\" y=\"61\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"80\" y=\"75\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Data link</text><rect x=\"6\" y=\"80\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"currentColor\" fill-opacity=\".32\"/><text x=\"80\" y=\"94\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Physical</text></svg>",
+    "<svg viewBox=\"0 0 160 104\" width=\"150\" role=\"img\" aria-label=\"Shaded: Network, Data link, Physical\" style=\"vertical-align:middle;max-width:100%\"><rect x=\"6\" y=\"4\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"80\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Application</text><rect x=\"6\" y=\"23\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"80\" y=\"37\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Transport</text><rect x=\"6\" y=\"42\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"currentColor\" fill-opacity=\".32\"/><text x=\"80\" y=\"56\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Network</text><rect x=\"6\" y=\"61\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"currentColor\" fill-opacity=\".32\"/><text x=\"80\" y=\"75\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Data link</text><rect x=\"6\" y=\"80\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"currentColor\" fill-opacity=\".32\"/><text x=\"80\" y=\"94\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Physical</text></svg>",
+    "<svg viewBox=\"0 0 160 104\" width=\"150\" role=\"img\" aria-label=\"Shaded: Data link, Physical\" style=\"vertical-align:middle;max-width:100%\"><rect x=\"6\" y=\"4\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"80\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Application</text><rect x=\"6\" y=\"23\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"80\" y=\"37\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Transport</text><rect x=\"6\" y=\"42\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"80\" y=\"56\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Network</text><rect x=\"6\" y=\"61\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"currentColor\" fill-opacity=\".32\"/><text x=\"80\" y=\"75\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Data link</text><rect x=\"6\" y=\"80\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"currentColor\" fill-opacity=\".32\"/><text x=\"80\" y=\"94\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Physical</text></svg>",
+    "<svg viewBox=\"0 0 160 104\" width=\"150\" role=\"img\" aria-label=\"Shaded: Data link\" style=\"vertical-align:middle;max-width:100%\"><rect x=\"6\" y=\"4\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"80\" y=\"18\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Application</text><rect x=\"6\" y=\"23\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"80\" y=\"37\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Transport</text><rect x=\"6\" y=\"42\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"80\" y=\"56\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Network</text><rect x=\"6\" y=\"61\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"currentColor\" fill-opacity=\".32\"/><text x=\"80\" y=\"75\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"600\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Data link</text><rect x=\"6\" y=\"80\" width=\"148\" height=\"19\" rx=\"3\" stroke=\"currentColor\" stroke-width=\"1.5\" fill=\"none\"/><text x=\"80\" y=\"94\" text-anchor=\"middle\" font-size=\"13\" font-weight=\"400\" fill=\"currentColor\" font-family=\"system-ui,sans-serif\">Physical</text></svg>"
+   ],
+   "why": "A link-layer switch works in the physical layer, where it regenerates the signal, and in the data-link layer, where it checks MAC addresses."
+  },
+  "100": {
+   "prompt": "<p>In the figure, host A sends a packet to host B through a router. Its two interfaces have the link-layer addresses R1 and R2. What are the MAC addresses in the frame that arrives at B?</p>",
+   "figjs": "{sys:'net-switch',fig:'topo',w:580,h:104,max:580,title:'A, a switch, a router with interfaces R1 and R2, a switch, and B',nodes:[{id:'A',x:32,y:44},{id:'S1',t:'switch',x:150,y:44,label:'Switch'},{id:'R',t:'router',x:290,y:44,label:'R'},{id:'S2',t:'switch',x:430,y:44,label:'Switch'},{id:'B',x:548,y:44}],links:[['A','S1'],['S1','R'],['R','S2'],['S2','B']].map(function(l){return {a:l[0],b:l[1]}}),notes:[{x:232,y:72,t:'R1',c:'b'},{x:348,y:72,t:'R2',c:'b'}]}",
+   "miss": {
+    "0": {
+     "why": "R1 is the interface toward A. The frame leaves by R2.",
+     "tag": "router-interface"
+    },
+    "1": {
+     "why": "R2 is the sender of this frame, not its receiver.",
+     "tag": "mac-end-to-end"
+    },
+    "2": {
+     "why": "That is the pair of IP addresses. The router writes a new link-layer source.",
+     "tag": "mac-end-to-end"
+    }
+   },
+   "keyWhy": "The router rewrites both addresses, on the slides"
+  },
+  "110": {
+   "prompt": "<p>The figure shows a switch with eight ports. The number under each station is its VLAN. The station on port 2 sends a broadcast frame. Out of which ports does the switch send it?</p>",
+   "figjs": "{sys:'net-switch',fig:'lan',hosts:['1','2','3','4','5','6','7','8'],vlan:{1:1,2:1,3:2,4:2,5:1,6:2,7:3,8:3},vshort:true,nolab:true,noTable:true,max:580}",
+   "miss": {
+    "0": {
+     "why": "Port 1 is in VLAN 1 as well.",
+     "tag": "vlan-members"
+    },
+    "1": {
+     "why": "Those are the ports of VLAN 2. The sender is in VLAN 1.",
+     "tag": "vlan-members"
+    },
+    "3": {
+     "why": "That is a switch without VLANs.",
+     "tag": "vlan-ignored"
+    }
+   },
+   "keyWhy": "The VLAN broadcast figure on the slides"
+  },
+  "75": {
+   "miss": {
+    "1": {
+     "why": "The destination tells the switch where to send. Where it is, the switch can only learn when it speaks.",
+     "tag": "learn-from-destination"
+    },
+    "2": {
+     "why": "A broadcast address belongs to no station, so nothing can be learned from it.",
+     "tag": "learn-from-destination"
+    },
+    "3": {
+     "why": "A layer 2 switch does not read IP addresses.",
+     "tag": "switch-reads-ip"
+    }
+   }
+  },
+  "86": {
+   "miss": {
+    "0": {
+     "why": "It is the smallest ID, wherever the switch is listed or drawn.",
+     "tag": "root-by-position"
+    },
+    "1": {
+     "why": "The largest ID loses.",
+     "tag": "root-largest"
+    },
+    "3": {
+     "why": "12 is smaller than 27.",
+     "tag": "root-largest"
+    }
+   }
+  },
+  "90": {
+   "miss": {
+    "0": {
+     "why": "That takes 9 − 6. A tree on 6 switches has 5 links.",
+     "tag": "tree-edge-count"
+    },
+    "1": {
+     "why": "6 is the number of switches.",
+     "tag": "tree-edge-count"
+    },
+    "2": {
+     "why": "5 links stay in the tree. The others are blocked.",
+     "tag": "tree-edge-count"
+    }
+   }
+  },
+  "111": {
+   "miss": {
+    "0": {
+     "why": "Without VLANs it would be one. Each VLAN is a domain of its own.",
+     "tag": "vlan-ignored"
+    },
+    "1": {
+     "why": "Each port is a collision domain, not a broadcast domain.",
+     "tag": "domain-swap"
+    },
+    "2": {
+     "why": "There are three VLANs, whether or not a router joins them.",
+     "tag": "vlan-members"
+    }
+   }
+  },
+  "119": {
+   "miss": {
+    "0": {
+     "why": "Swapping tables is another method, table maintenance.",
+     "tag": "trunk-methods"
+    },
+    "2": {
+     "why": "A tag on each frame is another method, frame tagging.",
+     "tag": "trunk-methods"
+    },
+    "3": {
+     "why": "The channel already tells the VLAN. A tag would be a second answer.",
+     "tag": "trunk-methods"
+    }
+   }
+  },
+  "113": {
+   "keyWhy": "The membership example on the slides"
+  },
+  "120": {
+   "keyWhy": "Asked in the exit ticket on the slides"
+  }
+ }
+}

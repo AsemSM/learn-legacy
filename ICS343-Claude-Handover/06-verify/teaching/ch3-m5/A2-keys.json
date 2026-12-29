@@ -1,0 +1,400 @@
+{
+ "assessment": [
+  {
+   "item": "CA:E1",
+   "needs": [
+    "collision-cause",
+    "controlled-access"
+   ],
+   "taughtOn": [
+    "why-collisions-belong-to-random-access-only",
+    "controlled-access-nobody-talks-without"
+   ]
+  },
+  {
+   "item": "CA:E2",
+   "needs": [
+    "cdma-data",
+    "cdma-encode-decode"
+   ],
+   "taughtOn": [
+    "encode-by-adding-decode-with-an-inner",
+    "your-turn-decode-a-cdma-channel"
+   ]
+  },
+  {
+   "item": "CA:Take-home",
+   "needs": [
+    "fdma",
+    "tdma",
+    "cdma-encode-decode"
+   ],
+   "taughtOn": [
+    "fdma-every-station-gets-its-own-band",
+    "tdma-every-station-gets-its-own-time-slot",
+    "encode-by-adding-decode-with-an-inner",
+    "one-channel-three-ways-to-split-it"
+   ]
+  },
+  {
+   "item": "QB:Q3-19",
+   "needs": [
+    "collision-cause"
+   ],
+   "taughtOn": [
+    "why-collisions-belong-to-random-access-only"
+   ]
+  },
+  {
+   "item": "QB:Q3-25",
+   "needs": [
+    "collision-cause",
+    "channelization"
+   ],
+   "taughtOn": [
+    "why-collisions-belong-to-random-access-only",
+    "channelization-split-the-channel-ahead-of"
+   ]
+  },
+  {
+   "item": "QB:CA3-E2",
+   "needs": [
+    "cdma-encode-decode"
+   ],
+   "taughtOn": [
+    "your-turn-decode-a-cdma-channel"
+   ]
+  },
+  {
+   "item": "QB:CA3-TH1",
+   "needs": [
+    "fdma",
+    "tdma",
+    "cdma-encode-decode"
+   ],
+   "taughtOn": [
+    "one-channel-three-ways-to-split-it"
+   ]
+  },
+  {
+   "item": "EX:read-reservation-frame",
+   "needs": [
+    "reservation"
+   ],
+   "taughtOn": [
+    "reservation-book-your-slot-before-you-send"
+   ]
+  },
+  {
+   "item": "EX:poll-or-select-sequence",
+   "needs": [
+    "polling",
+    "polling-cost"
+   ],
+   "taughtOn": [
+    "polling-the-primary-runs-the-meeting",
+    "counting-the-cost-of-polling"
+   ]
+  },
+  {
+   "item": "EX:logical-ring-failure",
+   "needs": [
+    "logical-ring"
+   ],
+   "taughtOn": [
+    "four-ways-to-wire-a-logical-ring"
+   ]
+  },
+  {
+   "item": "EX:controlled-weak-point",
+   "needs": [
+    "controlled-compare"
+   ],
+   "taughtOn": [
+    "reservation-polling-and-token-passing-side"
+   ]
+  },
+  {
+   "item": "EX:walsh-w8-row",
+   "needs": [
+    "walsh-table"
+   ],
+   "taughtOn": [
+    "data-as-numbers-and-walsh-tables-for-the"
+   ]
+  },
+  {
+   "item": "EX:orthogonality",
+   "needs": [
+    "chip-sequence"
+   ],
+   "taughtOn": [
+    "chip-sequences-and-the-rules-that-make-cdma",
+    "the-cdma-mixer"
+   ]
+  }
+ ],
+ "items": [
+  {
+   "id": "Q3-19",
+   "src": "Book (Forouzan 6e), Ch. 3, Q3-19; also asked as class activity E1, first part on Ch3 slides (261-Ch03-Module5_Controlled_access_Channelization.pdf), slide 12",
+   "sec": 4,
+   "kind": "mcq",
+   "form": "Original: multiple choice",
+   "ansFrom": "ours",
+   "prompt": "<p>Which of the following is a <b>random-access</b> protocol?</p>",
+   "o": [
+    "CSMA/CD",
+    "Polling",
+    "TDMA"
+   ],
+   "a": 0,
+   "why": "<b>CSMA/CD</b> is random access: stations compete and nobody is in charge.",
+   "whyNot": {
+    "1": "Polling is <b>controlled access</b>: a primary station decides who sends.",
+    "2": "TDMA is <b>channelization</b>: the channel is split into time slots."
+   }
+  },
+  {
+   "id": "Q3-25",
+   "src": "Book (Forouzan 6e), Ch. 3, Q3-25; also asked as class activity E1, second part on Ch3 slides (261-Ch03-Module5_Controlled_access_Channelization.pdf), slide 12",
+   "imp": 1,
+   "keyWhy": "M5 slide 12 class question E1",
+   "sec": 5,
+   "kind": "written",
+   "form": "Original: written",
+   "ansFrom": "ours",
+   "prompt": "<p>Explain why collision is an issue in random-access protocols but not in controlled-access or channelization protocols.</p>",
+   "model": "<p>In <b>random access</b> no station is in charge and there is no schedule: each station decides <b>on its own</b> when to send (ALOHA, CSMA, CSMA/CD, CSMA/CA). Two stations can make that decision at the same time, so their signals overlap on the shared medium and collide.</p><p>In <b>controlled access</b> a station may send only after it has <b>permission</b>: its own reserved minislot, a poll from the primary, or the token. Only one station holds the right at a time, so two never start together.</p><p>In <b>channelization</b> the channel is <b>divided ahead of time</b>, and each station has its own frequency band (FDMA), time slot (TDMA) or code (CDMA). No station competes for another's share. In CDMA the signals do add up, but the orthogonal codes let the receiver separate them, so nothing is lost.</p>",
+   "points": [
+    "Random access: each station decides independently when to send (no permission, no schedule), so two can send at once and collide",
+    "Controlled access: a station sends only with permission (reservation, polling or token), so only one station sends at a time",
+    "Channelization: each station has its own pre-assigned band, slot or code, so stations do not compete for the same share"
+   ],
+   "why": "The deciding question is who decides when a station sends. If each station decides alone, collisions are possible. If a station needs permission or has its own fixed share, there are no collisions."
+  },
+  {
+   "id": "CA3-E2",
+   "label": "E2",
+   "act": "E2",
+   "sec": 5,
+   "slideId": "ch3:your-turn-decode-a-cdma-channel",
+   "src": "Ch3 slides (261-Ch03-Module5_Controlled_access_Channelization.pdf), slide 21, class activity E2",
+   "kind": "fill",
+   "form": "Class activity: compute",
+   "ansFrom": "slides",
+   "orig": "Four stations use the W4 chips: c1 = [+1 +1 +1 +1] c2 = [+1 -1 +1 -1] c3 = [+1 +1 -1 -1] c4 = [+1 -1 -1 +1]. Station 1 sends 1, station 2 sends 0, station 3 is silent, station 4 sends 1. What is on the channel? Decode stations 2 and 3.",
+   "prompt": "<p>Four stations use the W<sub>4</sub> chips:</p><pre class=\"code\">c1 = [+1 +1 +1 +1]   c2 = [+1 −1 +1 −1]\nc3 = [+1 +1 −1 −1]   c4 = [+1 −1 −1 +1]</pre><p>Station 1 sends <b>1</b>, station 2 sends <b>0</b>, station 3 is <b>silent</b>, station 4 sends <b>1</b>. What is on the channel? Decode stations 2 and 3.</p>",
+   "parts": [
+    {
+     "label": "Channel, chip 1",
+     "num": 1
+    },
+    {
+     "label": "Channel, chip 2",
+     "num": 1
+    },
+    {
+     "label": "Channel, chip 3",
+     "num": -1
+    },
+    {
+     "label": "Channel, chip 4",
+     "num": 3
+    },
+    {
+     "label": "Station 2: channel · c2",
+     "num": -4,
+     "hints": [
+      {
+       "match": "^\\s*4\\b",
+       "msg": "Check the signs: c2 alternates +1, −1, +1, −1."
+      }
+     ]
+    },
+    {
+     "label": "Station 2 sent",
+     "sel": [
+      "bit 1",
+      "bit 0",
+      "nothing (silent)"
+     ],
+     "a": 1
+    },
+    {
+     "label": "Station 3: channel · c3",
+     "num": 0
+    },
+    {
+     "label": "Station 3 sent",
+     "sel": [
+      "bit 1",
+      "bit 0",
+      "nothing (silent)"
+     ],
+     "a": 2
+    }
+   ],
+   "hint": "Turn the data into numbers first: bit 1 = +1, bit 0 = −1, silent = 0. The channel is d1·c1 + d2·c2 + d3·c3 + d4·c4, chip by chip. To decode, take the inner product with that station's code and divide by 4.",
+   "why": "Data d = (+1, −1, 0, +1). Channel = c1 − c2 + c4 = [+1 +1 +1 +1] + [−1 +1 −1 +1] + [+1 −1 −1 +1] = <b>[+1 +1 −1 +3]</b>. <b>Station 2:</b> [+1 +1 −1 +3]·[+1 −1 +1 −1] = 1 − 1 − 1 − 3 = <b>−4</b>; −4 ÷ 4 = −1, so <b>bit 0</b>. <b>Station 3:</b> [+1 +1 −1 +3]·[+1 +1 −1 −1] = 1 + 1 + 1 − 3 = <b>0</b>, so station 3 was <b>silent</b>. (Stations 1 and 4 give +4 ÷ 4 = +1, bit 1.)"
+  },
+  {
+   "id": "CA3-TH1",
+   "label": "Take-home",
+   "act": "Take-home activity",
+   "sec": 5,
+   "slideId": "ch3:one-channel-three-ways-to-split-it",
+   "src": "Ch3 slides (261-Ch03-Module5_Controlled_access_Channelization.pdf), slide 24, take-home activity",
+   "kind": "fill",
+   "form": "Class activity: compute",
+   "ansFrom": "ours",
+   "orig": "A communication network consists of 4 stations (A, B, C, and D) sharing a channel with a total bandwidth of 12 MHz and a transmission rate of 8 Mbps. FDMA: Four equal frequency bands are allocated, with a 0.5 MHz guard band between adjacent bands. TDMA: Each station is assigned one equal-duration time slot in a repeating frame of 20 ms, with negligible guard time. CDMA: Each station uses a unique orthogonal spreading code of length 8 chips. (a) Using FDMA, calculate the usable bandwidth allocated to each station. (b) Using TDMA, determine the duration of each time slot and the maximum number of bits each station can transmit per frame, assuming 8 Mbps is the aggregate channel rate. (c) Using CDMA and assuming a chip rate of 8 Mchips/s, calculate the maximum data rate per station. (d) Which technique allows all four stations to transmit simultaneously over the same frequency band? Explain how their signals are distinguished at the receiver.",
+   "prompt": "<p>Four stations A, B, C, D share a channel with a total bandwidth of <b>12 MHz</b> and a transmission rate of <b>8 Mbps</b>.</p><ul><li><b>FDMA:</b> four equal frequency bands, with a <b>0.5 MHz guard band</b> between adjacent bands.</li><li><b>TDMA:</b> one equal time slot per station in a repeating <b>20 ms</b> frame, negligible guard time; 8 Mbps is the aggregate channel rate.</li><li><b>CDMA:</b> each station uses an orthogonal spreading code of <b>8 chips</b>, at a chip rate of <b>8 Mchips/s</b>.</li></ul>",
+   "parts": [
+    {
+     "label": "(a) FDMA usable bandwidth per station",
+     "num": 2.625,
+     "tol": 0.001,
+     "unit": "MHz",
+     "ph": "MHz",
+     "hints": [
+      {
+       "match": "^\\s*2\\.5\\b",
+       "msg": "Four bands have only three gaps between them, not four."
+      },
+      {
+       "match": "^\\s*3\\b",
+       "msg": "Take the guard bands out of the 12 MHz first."
+      },
+      {
+       "match": "^\\s*2\\.375",
+       "msg": "That puts guard bands at the two outer edges as well. The question places them only between adjacent bands: 3 gaps."
+      }
+     ]
+    },
+    {
+     "label": "(b) TDMA slot duration",
+     "num": 5,
+     "tol": 0.001,
+     "unit": "ms",
+     "ph": "ms"
+    },
+    {
+     "label": "(b) Bits per station per frame",
+     "num": 40000,
+     "tol": 0.001,
+     "unit": "bits",
+     "ph": "bits",
+     "hints": [
+      {
+       "match": "^\\s*160,?000",
+       "msg": "That is the whole 20 ms frame. Each station only gets its own 5 ms slot."
+      }
+     ]
+    },
+    {
+     "label": "(c) CDMA data rate per station",
+     "num": 1,
+     "tol": 0.001,
+     "unit": "Mbps",
+     "ph": "Mbps"
+    },
+    {
+     "label": "(d) All four send at once on the same band",
+     "sel": [
+      "CDMA",
+      "FDMA",
+      "TDMA"
+     ],
+     "a": 0
+    },
+    {
+     "label": "(d) How the receiver tells them apart",
+     "sel": [
+      "It takes the inner product of the channel with each station's code and divides by 8",
+      "Each station uses its own frequency band",
+      "Each station sends only in its own time slot",
+      "The stations take turns holding a token"
+     ],
+     "a": 0
+    }
+   ],
+   "hint": "(a) Guard bands sit only between adjacent bands: 4 bands, 3 gaps. (b) bits = rate × slot time. (c) data rate = chip rate ÷ chips per bit.",
+   "why": "<b>(a)</b> The wording puts a 0.5 MHz guard band <b>between adjacent bands</b>: 4 bands have 3 gaps, so 3 × 0.5 = 1.5 MHz and (12 − 1.5) / 4 = <b>2.625 MHz</b> per station. This is the reading the wording supports. (If a guard band were also placed at each outer edge, there would be 5 of them: (12 − 2.5) / 4 = 2.375 MHz. Nothing in the question puts guard bands at the edges.) <b>(b)</b> 20 ms / 4 = <b>5 ms</b> per slot; 8 × 10<sup>6</sup> bps × 0.005 s = <b>40,000 bits</b> per station per frame. <b>(c)</b> 8 Mchips/s ÷ 8 chips per bit = <b>1 Mbps</b> per station. <b>(d)</b> <b>CDMA</b>: all stations send at the same time over the whole band. The codes are orthogonal, so the receiver multiplies the channel by one station's code chip by chip, adds, and divides by 8; the other stations' signals cancel to 0. FDMA sends at once but on different bands; TDMA shares the band but takes turns.",
+   "note": "The slides give no answer for the take-home activity. Part (a) follows the wording (guard bands only between adjacent bands, 3 gaps); the edge reading, 2.375 MHz, is shown in the explanation."
+  }
+ ],
+ "shuffled": {
+  "note": "packet option order: map[new index] = original index",
+  "maps": {
+   "Q3-19": {
+    "o": [
+     2,
+     1,
+     0
+    ]
+   },
+   "CA3-E2": {
+    "parts[5].sel": [
+     2,
+     1,
+     0
+    ],
+    "parts[7].sel": [
+     1,
+     0,
+     2
+    ]
+   },
+   "CA3-TH1": {
+    "parts[4].sel": [
+     2,
+     0,
+     1
+    ],
+    "parts[5].sel": [
+     2,
+     1,
+     0,
+     3
+    ]
+   }
+  }
+ },
+ "exItems": {
+  "planned": [
+   "EX:read-reservation-frame",
+   "EX:poll-or-select-sequence",
+   "EX:logical-ring-failure",
+   "EX:controlled-weak-point",
+   "EX:walsh-w8-row",
+   "EX:orthogonality"
+  ],
+  "missing": [
+   "EX:read-reservation-frame",
+   "EX:poll-or-select-sequence",
+   "EX:logical-ring-failure",
+   "EX:controlled-weak-point",
+   "EX:walsh-w8-row",
+   "EX:orthogonality"
+  ]
+ },
+ "printedSolutions": [
+  "Q3-19 (class activity E1, solved on `why-collisions-belong-to-random-access-only`)",
+  "Q3-25 (class activity E1, solved on `why-collisions-belong-to-random-access-only`)",
+  "CA3-E2 (class activity E2, solved on `your-turn-decode-a-cdma-channel`)",
+  "CA3-TH1 (class activity Take-home activity, solved on `one-channel-three-ways-to-split-it`)"
+ ],
+ "slideIds": {
+  "CA3-E2": {
+   "slideId": "ch3:your-turn-decode-a-cdma-channel",
+   "resolved": "ch3:your-turn-decode-a-cdma-channel",
+   "how": "active"
+  },
+  "CA3-TH1": {
+   "slideId": "ch3:one-channel-three-ways-to-split-it",
+   "resolved": "ch3:one-channel-three-ways-to-split-it",
+   "how": "active"
+  }
+ }
+}

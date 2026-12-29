@@ -1,0 +1,611 @@
+=== Slide 1 (ch10-start) ===
+SWE 326, Chapter 10
+Fuzz testing: let a machine find the inputs
+
+The coverage criteria of the earlier chapters ask for inputs that reach chosen nodes, edges and paths of a program's graph. Finding those inputs by hand works for a ten-line method and fails on a real program.
+
+Fuzz testing hands that search to a machine. It runs the program on input after input and keeps the inputs that make it crash.
+
+This chapter shows three kinds of fuzzer, from blind random input to tools that watch coverage or read the code, all on one small file reader.
+
+Section	What you will be able to do
+Why fuzz	Say why picking inputs by hand does not scale, and what fuzz testing is
+Black-box fuzzing	Describe the random-input loop and why it rarely reaches deep code
+Grey-box fuzzing	Describe the coverage feedback loop and what instrumentation records
+Input mutation	Name the mutation operators from an input and its mutant; choose seeds
+White box and the three kinds	Tell black, grey and white box fuzzing apart from what each sees
+
+Remember
+Fuzzing automates the search for inputs; the three kinds differ in how much of the program the fuzzer sees.
+
+=== Slide 2 (ch10-why-fuzz) ===
+Why fuzz
+Notes
+Mark for review
+Coverage needs inputs, and inputs are hard to find
+Start
+Why fuzz
+Black-box fuzzing
+Grey-box fuzzing
+Input mutation
+White box and the three kinds
+
+Coverage criteria are stated on graphs of a program: a control flow graph, a call graph or a data flow graph. The goal is a set of test inputs that covers the graph's nodes, its edges or its paths.
+
+Choosing those inputs by hand does not scale. The number of paths grows exponentially with the size of the program. Complex input conditions make it hard to tell which inputs reach which paths, so even node coverage can be hard to reach.
+
+XPDF, an open source PDF viewer, has over 65,000 lines of code, and that counts as a small to medium program. Asked for a PDF file that reaches one chosen function deep inside it, a tester faces a puzzle with no obvious start.
+
+Picking inputs by hand cannot keep up with the size of real programs.
+
+3 decisions in a row: 2 × 2 × 2 = 8 paths
+Decisions in a row	Paths
+3	8
+10	1,024
+20	1,048,576
+30	1,073,741,824
+
+A condition no one solves at a glance (an illustration):
+
+if (h.ver == 3 && len % 4 == 0 && crc == crc32 (data))
+
+XPDF: over 65,000 lines. Which PDF file reaches one chosen function?
+
+Remember
+Coverage needs inputs that reach code; paths grow exponentially, so choosing them by hand is infeasible.
+[Figure labels: 3 decisions in a row: 2 × 2 × 2 = 8 paths]
+
+=== Slide 3 (ch10-parse-example) ===
+Why fuzz
+Notes
+Mark for review
+A small reader with a crash behind three checks
+
+The function on the right, parse, is written in C, the language of most programs fuzzers are pointed at. It reads the start of an image file, handed to it as an array of bytes b. Each byte is written as two hex digits: FF is 255, D8 is 216, 10 is 16.
+
+Lines 3 to 5 check the first three bytes against FF D8 FF, the start of every JPEG image (a common photo file format). Only then does line 6 read a length, len, from byte 5, and line 7 copy that many bytes into buf, which holds 16.
+
+A file whose byte 5 is more than 16 makes line 7 write past the end of buf, and the program crashes. To find that bug, a test needs an input that passes all three checks first.
+
+1int parse (unsigned char *b) {
+2  unsigned char buf[16];
+3  if (b[0] == 0xFF)
+4    if (b[1] == 0xD8)
+5      if (b[2] == 0xFF) {
+6        int len = b[5];            // length, read from the file
+7        memcpy (buf, b + 6, len);  // copy len bytes into buf
+8      }
+9  return 0;
+10}
+
+Remember
+parse crashes only for an input that starts FF D8 FF and has byte 5 above 16: the bug hides behind three checks.
+
+=== Slide 4 (ch10-what-is-fuzz) ===
+Why fuzz
+Notes
+Mark for review
+Fuzz testing, and its three kinds
+
+Fuzz testing is an automated testing technique that feeds random inputs to a program to find bugs. The program runs again and again, and any input that makes it crash is kept, so a developer can replay the crash.
+
+The technique is old. Barton Miller used it in 1988 to test Unix tools.
+
+Fuzzers differ in how much of the program they see. A black-box fuzzer sees nothing inside and feeds random or structured inputs, like a user. A grey-box fuzzer gets lightweight feedback, such as the code each input covered, and steers toward paths not yet explored. A white-box fuzzer reads the program itself and explores its paths systematically.
+
+Black box
+sees nothing inside
+Grey box
+sees the coverage of each run
+White box
+sees the code itself
+
+Remember
+Fuzz testing: automated, random inputs, crashes saved. Black box sees nothing, grey box sees coverage, white box sees the code.
+
+=== Slide 5 (ch10-practice-s1) ===
+Practice, Why fuzz
+Notes
+Mark for review
+Practice questions
+
+3 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 1
+Which statement describes fuzz testing?
+Question 2
+A team wants test inputs that give good node, edge or path coverage of a 65,000-line program. Why is choosing those inputs by hand infeasible?
+Question 3
+True or false?
+Start these questions
+Open this section in Practice
+
+=== Slide 6 (ch10-bb-loop) ===
+Black-box fuzzing
+Notes
+Mark for review
+Black-box fuzzing: random input, run, check for a crash
+Start
+Why fuzz
+Black-box fuzzing
+Grey-box fuzzing
+Input mutation
+White box and the three kinds
+
+A black-box fuzzer treats the program as a closed box. Its loop, on the right, has four steps: make a random input, feed it to the program, watch for a crash, then save the input if it crashed and discard it if not.
+
+The script under the loop is a whole black-box fuzzer for a program called target. Line 4 writes 1 to 1,024 random bytes into a file. Line 5 runs target on that file and stops it after one second. Line 7 checks the exit code: 139 means the program died of a segmentation fault, a bad memory access, so line 8 moves the file into the crashes folder.
+
+All a black-box fuzzer watches is whether the program crashed.
+
+Random input
+feed
+Run the program
+monitor
+Crash?
+yes
+Save input
+no
+Discard
+next
+input
+1mkdir -p inputs crashes
+2for i in $(seq 1 1000); do
+3  f="inputs/input_$i.bin"
+4  head -c $((RANDOM % 1024 + 1)) /dev/urandom > "$f"
+5  timeout 1 ./target < "$f" > /dev/null 2>&1
+6  rc=$?
+7  if [ "$rc" -eq 139 ]; then
+8    mv "$f" "crashes/segfault_$i.bin"; echo "segfault $i"
+9  else echo "ok $i"; fi
+10done
+
+Remember
+Black box: random input, run, crash? save it : discard it. No knowledge of the program's internals.
+[Figure labels: Random input feed Run the program monitor Crash? yes Save input no Discard next input]
+
+=== Slide 7 (ch10-bb-odds) ===
+Black-box fuzzing
+Notes
+Mark for review
+Why random input rarely gets deep
+
+Point a black-box fuzzer at parse, six random bytes per input. Each check on lines 3 to 5 wants one exact value out of 256. So about 1 input in 256 passes line 3, and 1 in 65,536 passes lines 3 and 4.
+
+All three checks pass for about 1 input in 16.7 million, which is 256 × 256 × 256. The counter on the right runs the inputs: after a million, the copy on line 7 has not run once, so the crash stays hidden.
+
+Random inputs pile up at the first check the program makes. Real file formats begin with checks like these, so blind random fuzzing finds shallow bugs and misses deep ones.
+
+1,000 inputs
+1,000,000 inputs
+Random inputs that	Counted	Expected
+pass line 3 (byte 0 is FF)	3,775	3,906
+also pass line 4 (byte 1 is D8)	17	15
+also pass line 5 and reach line 7	0.0000	0.06
+
+After 1,000,000 random inputs, line 7 never ran, so the crash was never seen.
+
+Remember
+A check for one exact byte passes 1 random input in 256; three such checks pass 1 in 16.7 million.
+
+=== Slide 8 (ch10-check-bb) ===
+Quick check 1 of 3, Black-box fuzzing
+Notes
+
+The function below crashes on line 7 when byte 5 of the input is more than 16. A black-box fuzzer runs it on one million inputs of six random bytes each. About how many of those inputs reach line 7?
+
+1int parse (unsigned char *b) {
+2  unsigned char buf[16];
+3  if (b[0] == 0xFF)
+4    if (b[1] == 0xD8)
+5      if (b[2] == 0xFF) {
+6        int len = b[5];            // length, read from the file
+7        memcpy (buf, b + 6, len);  // copy len bytes into buf
+8      }
+9  return 0;
+10}
+A
+About 500,000, since each check is true or false
+B
+About 3,900, the inputs that pass the check on line 3
+C
+About 15, the inputs that pass lines 3 and 4
+D
+Almost none: 0.06 expected, so most likely zero
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 9 (ch10-practice-s2) ===
+Practice, Black-box fuzzing
+Notes
+Mark for review
+Practice questions
+
+3 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 1
+The script below is a black-box fuzzer for a program called target. Exit code 139 means the program died of a segmentation fault. Which input files…
+Question 2
+A black-box fuzzer feeds inputs of six random bytes to the function below. About what fraction of them pass the checks on lines 3 and 4?
+Question 3
+Why does blind random (black-box) fuzzing tend to find shallow bugs and miss deep ones?
+Start these questions
+Open this section in Practice
+
+=== Slide 10 (ch10-gb-loop) ===
+Grey-box fuzzing
+Notes
+Mark for review
+Grey-box fuzzing: keep what reaches new code
+Start
+Why fuzz
+Black-box fuzzing
+Grey-box fuzzing
+Input mutation
+White box and the three kinds
+
+A grey-box fuzzer adds feedback to the black-box loop: it measures the code each input covered and uses that to improve the next inputs. Its loop is on the right.
+
+It starts from a corpus, a set of seed inputs. It picks one, mutates it (changes it a little) and runs the program on the mutant. A crash saves the mutant, as before. Otherwise one question decides: did this input increase code coverage? If yes, the mutant joins the corpus to be mutated further; if no, it is discarded.
+
+So effort goes to inputs that exercise new edges and branches of the program graph, and a grey-box fuzzer finds deeper bugs faster than blind random fuzzing.
+
+Corpus
+(seed inputs)
+pick
+Mutate it
+Run the
+instrumented program
+coverage map
+Crash?
+yes
+Save to
+crashes
+no
+Coverage
+increased?
+yes
+Add to corpus
+no
+Discard
+
+Remember
+Grey box: instrument, run, measure coverage, keep inputs that increase it, mutate those, repeat.
+[Figure labels: Corpus (seed inputs) pick Mutate it Run the instrumented program coverage map Crash? yes Save to crashes no Coverage increased? yes Add to corpus no Discard]
+
+=== Slide 11 (ch10-instrumentation) ===
+Grey-box fuzzing
+Notes
+Mark for review
+Instrumentation: how the fuzzer sees coverage
+
+To see what an input covered, the fuzzer adds code to the program. This coverage instrumentation has two halves.
+
+At compile time, each basic block gets an ID, and an instruction is added at each block that increments a global coverage map. On the right, the three-block graph before and after: block 0 gets cov[0]++, block 1 cov[1]++, and both arrows into block 2 get cov[2]++.
+
+At run time, the fuzzer runs the program on a mutated input and collects the map. Run inputs X and Y on the right.
+
+Which coverage is it? The map has one cell per block, so it records how often each node ran: node coverage. It keeps no cell per edge and no order of blocks, so it is not edge or path coverage.
+
+0
+1
+2
+before
+cov[0]++
+0
+cov[1]++
+1
+cov[2]++
+cov[2]++
+2
+after instrumentation
+Input X: [0, 1, 2]
+Input Y: [0, 2]
+cov[0] = 1
+cov[1] = 1
+cov[2] = 1
+
+Blocks 0, 1 and 2 each ran once.
+
+Remember
+Compile time: block IDs and cov[id]++. Run time: run the input, collect the map. One cell per block measures node coverage.
+[Figure labels: 0 1 2 before cov[0]++ 0 cov[1]++ 1 cov[2]++ cov[2]++ 2 after instrumentation]
+
+=== Slide 12 (ch10-gb-climb) ===
+Grey-box fuzzing
+Notes
+Mark for review
+Coverage feedback, run by run on parse
+
+The seed
+
+The graph on the right is parse: blocks 0, 1 and 2 are the three checks, block 3 the copy, block 4 the return. The only seed is six letters A, byte 41 each. Run 1 covers [0, 4]: new coverage, so it forms the corpus.
+
+Nothing new
+
+Run 2 changes byte 3 of the seed. The first check still fails, the same blocks run, and the mutant is discarded. Most runs end like this one.
+
+One check further
+
+Run 3 changes byte 0 of the seed to FF. Block 1 runs for the first time, so this mutant joins the corpus.
+
+Building on a keeper
+
+Run 4 mutates run 3's input, not the seed: byte 1 becomes D8, and block 2 runs for the first time. Kept.
+
+The crash
+
+Run 5 sets byte 2 of run 4's input to FF. Block 3 runs with len 41 hex, 65, and parse crashes: saved. Each kept input was one lucky byte away from the next. With one of six bytes and one of 256 values per try, a step takes about 1,500 tries: about 4,600 runs in all, not 16.7 million.
+
+Step through
+0
+1
+2
+3
+4
+byte 0 is FF?
+byte 1 is D8?
+byte 2 is FF?
+copy len bytes
+return 0
+
+Run 5: byte 2 of run 4 changed
+
+0
+FF
+1
+D8
+2
+FF
+3
+41
+4
+41
+5
+41
+
+len = 65: line 7 writes past buf, and parse crashes.
+Crash: saved to the crash files.
+
+Run 1
+Run 2
+Run 3
+Run 4
+Run 5
+
+Corpus after run 5: Run 1, Run 3, Run 4
+
+Remember
+Keeping each input that reaches a new block turns one impossible jump into several small steps.
+[Figure labels: 0 1 2 3 4 byte 0 is FF? byte 1 is D8? byte 2 is FF? copy len bytes return 0]
+
+=== Slide 13 (ch10-check-gb) ===
+Quick check 2 of 3, Grey-box fuzzing
+Notes
+
+A grey-box fuzzer is testing a program whose graph has blocks 0 to 4. So far its inputs have covered blocks 0, 1 and 4. Four mutants have just run. Which one is added to the corpus?
+
+A
+A mutant that ran cleanly and covered blocks 0 and 4
+B
+A mutant that ran cleanly and covered blocks 0, 1, 2 and 4
+C
+A mutant that crashed inside block 3, which nothing had reached
+D
+A mutant that covered blocks 0, 1 and 4 but ran twice as long
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 14 (ch10-practice-s3) ===
+Practice, Grey-box fuzzing
+Notes
+Mark for review
+Practice questions
+
+5 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 1
+Put the steps of grey-box fuzzing in order. (After the last step, the fuzzer repeats.)
+Question 2
+In a grey-box fuzzer, a mutant has just run without crashing. What decides whether it joins the corpus?
+Question 3
+Coverage instrumentation has a compile-time half and a run-time half. Which happens at compile time?
+Question 4
+The graph below has been instrumented: block 0 increments cov[0], the edge into block 1 increments cov[1], and both edges into block 2 increment…
+Question 5
+A fuzzer's coverage map has one cell per basic block, and the instruction cov[id]++ adds 1 to a block's cell each time that block runs. Which…
+Start these questions
+Open this section in Practice
+
+=== Slide 15 (ch10-mut-ops) ===
+Input mutation
+Notes
+Mark for review
+Mutation operators: small changes to a real input
+Start
+Why fuzz
+Black-box fuzzing
+Grey-box fuzzing
+Input mutation
+White box and the three kinds
+
+Input mutation generates new test inputs from existing ones, to explore paths the corpus has not covered yet. A mutation operator is one kind of change, and there are four basic kinds. On the right, each is applied to the same seed, the first eight bytes of a JPEG file.
+
+Bit flipping inverts random bits or bytes. Insertion and deletion add or remove bytes at random positions, which shifts every byte after them. Arithmetic mutation increments or decrements a number. Duplication repeats a section, to push sizes toward boundary cases.
+
+Press each operator: the changed bytes are marked, with what parse does with the mutant. Deleting one byte or adding 1 to byte 5 is enough to crash parse, though neither touches the three checks.
+
+Seed
+
+0
+FF
+1
+D8
+2
+FF
+3
+E0
+4
+00
+5
+10
+6
+4A
+7
+46
+
+parse reaches line 7, copies 16 bytes into buf, and returns.
+
+Bit flip
+Insertion
+Deletion
+Arithmetic
+Duplication
+
+Mutant
+
+0
+FF
+1
+D8
+2
+FF
+3
+E0
+4
+00
+5
+11
+6
+4A
+7
+46
+
+Byte 5 incremented: 10 becomes 11, so len goes from 16 to 17.
+len = 17: line 7 writes past buf, and parse crashes.
+
+Remember
+Operators: bit or byte flip, insertion or deletion, arithmetic (increment, decrement), duplication or repetition.
+
+=== Slide 16 (ch10-seeds) ===
+Input mutation
+Notes
+Mark for review
+Seeds: start from valid inputs
+
+The mutation workflow has four steps. Start with seed inputs, valid files or known cases. Apply mutation operators to create variants. Feed the variants to the program. Keep the variants that exercise new paths, and mutate them further.
+
+The seed decides where the search starts. The table compares this chapter's two seeds on parse. The six letters A stop at line 3, so the fuzzer needed three lucky mutations to get past the checks. The JPEG header passes all three checks on its first run, and one arithmetic mutation, 10 to 11, takes len from 16 to 17.
+
+A valid seed starts the search past the format checks, close to the boundaries where bugs live.
+
+Seed	Bytes 0 to 5	parse on the seed	Mutations to the crash
+AAAAAA	41 41 41 41 41 41	stops at line 3	three (bytes 0, 1, 2)
+JPEG header	FF D8 FF E0 00 10	reaches line 7, copies 16	one (byte 5 + 1)
+
+Remember
+Seeds are valid or known inputs; a valid seed already passes the format checks, so mutations start near deep code.
+
+=== Slide 17 (ch10-practice-s4) ===
+Practice, Input mutation
+Notes
+Mark for review
+Practice questions
+
+4 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 1
+What is the purpose of input mutation in a fuzzer?
+Question 2
+Each line shows an input, in hex bytes, and a mutant made from it by one operator. Name the operator.
+Question 3
+The function below copies len bytes into buf, which holds 16, so it crashes when byte 5 is more than 16 (hex 10). The seed is FF D8 FF E0 00 10 4A 46…
+Question 4
+A grey-box fuzzer for an image reader can start from a file of six letters A or from a real JPEG file. Why is the JPEG file the better seed?
+Start these questions
+Open this section in Practice
+
+=== Slide 18 (ch10-whitebox) ===
+White box and the three kinds
+Notes
+Mark for review
+White-box fuzzing, and the three kinds side by side
+Start
+Why fuzz
+Black-box fuzzing
+Grey-box fuzzing
+Input mutation
+White box and the three kinds
+
+A white-box fuzzer reads the program and explores its paths systematically, with program analysis or symbolic execution. Symbolic execution treats the input bytes as unknowns, collects the condition each branch needs, and solves those conditions for an input that takes the branch.
+
+On parse it would solve b[0] == 0xFF, b[1] == 0xD8, b[2] == 0xFF and b[5] > 16 and write the crashing file directly. Solving conditions for inputs returns in the logic coverage chapters.
+
+The more of the program a fuzzer sees, the fewer runs it needs to reach deep code. A real case: XPDF 3.02 has a known bug, CVE-2019-13288, and the Fuzzing101 exercise series shows a grey-box fuzzer finding an input that triggers it.
+
+Kind	What it sees	How it picks the next input	On parse
+Black box	Nothing inside	Random or structured input	1 in 16.7 million reach line 7
+Grey box	Coverage of each run	Mutates inputs that reached new code	About 4,600 runs to the crash
+White box	The code itself	Solves each branch condition	Solved directly
+
+Remember
+White box: symbolic execution or program analysis solves the branch conditions; it sees the most of the program.
+
+=== Slide 19 (ch10-check-kinds) ===
+Quick check 3 of 3, White box and the three kinds
+Notes
+
+A testing tool reads a program's source code, writes down the condition each branch needs, and solves those conditions to build an input that takes each branch. Which kind of fuzzer is it?
+
+A
+A grey-box fuzzer, since it uses information about the branches
+B
+A white-box fuzzer, since it reasons over the program's code
+C
+A black-box fuzzer, since it never measures coverage
+D
+Not a fuzzer, since its inputs are not random
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 20 (ch10-practice-s5) ===
+Practice, White box and the three kinds
+Notes
+Mark for review
+Practice questions
+
+One question from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+Question 1
+A tool compiles the program with a counter in every basic block, mutates inputs, and keeps each input that makes a counter fire for the first time.…
+Start these questions
+Open this section in Practice
+
+=== Slide 21 (ch10-finish) ===
+End of Chapter 10
+You haven't tried the checks yet.
+0/3
+0 of 3 right first try
+Answer the quick checks to see what to review.
+Start the checks
+Practice Chapter 10
+Start this chapter again
+That was the last chapter
+Mix the book questions from every chapter, or pick a chapter to go back to.
+Practice every chapter
+All chapters
+Key points
+Fuzz testing: an automated technique that feeds random inputs to a program to find bugs; an input that makes the program crash is saved. It dates from 1988 (Barton Miller, Unix tools).
+Black box: no knowledge of the internals. Loop: random input, run, crash? save it : discard it. Each check for one exact byte passes 1 input in 256, so deep code is rarely reached.
+Grey box: lightweight feedback, usually code coverage. Instrument, run many inputs, measure coverage, keep inputs that increase it, mutate those, repeat. Finds deeper bugs faster than blind random fuzzing.
+Instrumentation: at compile time each basic block gets an ID and cov[id]++; at run time the fuzzer runs a mutated input and collects the map. One cell per block: node coverage.
+Mutation operators: bit or byte flipping, insertion or deletion, arithmetic (increment, decrement), duplication. Start from seed inputs that are valid or known cases.
+White box: explores paths systematically with symbolic execution or program analysis, solving the condition each branch needs.
+Read: Deck 10, Fuzz testing (not covered in the textbook)
+[Figure labels: 0/3]

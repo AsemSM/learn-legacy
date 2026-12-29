@@ -1,0 +1,433 @@
+{
+ "module": "4",
+ "checks": [
+  {
+   "id": "m4-c6",
+   "topic": "Check · random access",
+   "q": "Which statement describes a <b>random-access</b> network?",
+   "options": [
+    "A station must hold the token before it sends",
+    "No station controls another, so stations compete for the medium",
+    "Each station owns a fixed time slot",
+    "A primary station polls the others one by one"
+   ]
+  },
+  {
+   "id": "m4-c15",
+   "topic": "Check · vulnerable time",
+   "q": "A <b>slotted</b> ALOHA network sends 500-bit frames at 250 kbps. What is the vulnerable time?",
+   "options": [
+    "1 ms",
+    "2 ms",
+    "4 ms",
+    "0.5 ms"
+   ]
+  },
+  {
+   "id": "m4-c23",
+   "topic": "Check · ALOHA throughput",
+   "q": "Slotted ALOHA reaches its <b>maximum</b> throughput when G is:",
+   "options": [
+    "½",
+    "1",
+    "2",
+    "0.368"
+   ]
+  },
+  {
+   "id": "m4-c28",
+   "topic": "Check · CSMA",
+   "q": "Why can CSMA <b>not</b> eliminate collisions?",
+   "options": [
+    "Stations stop sensing once they start sending",
+    "A station may sense idle because another station's first bit hasn't reached it yet",
+    "Frames are longer than the propagation time",
+    "CSMA has no acknowledgments"
+   ]
+  },
+  {
+   "id": "m4-c34",
+   "topic": "Check · persistence",
+   "q": "A station uses p-persistent CSMA with p = 0.3 and finds the channel <b>idle</b>. What does it do?",
+   "options": [
+    "Sends immediately",
+    "Sends with probability 0.3; otherwise waits one slot and senses again",
+    "Waits a random time, then senses again",
+    "Keeps sensing until the channel becomes busy"
+   ]
+  },
+  {
+   "id": "m4-c38",
+   "topic": "Check · CSMA/CD",
+   "q": "In CSMA/CD, how does station A learn that its frame collided?",
+   "options": [
+    "No acknowledgment arrives before the time-out",
+    "It senses another signal on the medium while it is still transmitting",
+    "The receiver sends back a negative acknowledgment",
+    "It checks the medium once after it finishes sending"
+   ]
+  },
+  {
+   "id": "m4-c48",
+   "topic": "Check · minimum frame",
+   "q": "A CSMA/CD network runs at <b>100 Mbps</b> and its maximum propagation time is <b>5 µs</b>. What is the minimum frame size?",
+   "options": [
+    "500 bits",
+    "1000 bits",
+    "125 bits",
+    "2000 bits"
+   ]
+  },
+  {
+   "id": "m4-c49",
+   "topic": "Check · who detects",
+   "q": "T<sub>p</sub> = 20 µs and T<sub>fr</sub> = 30 µs. A starts at 0 µs, B at the far end starts at 15 µs. Who detects the collision?",
+   "options": [
+    "Both A and B",
+    "Only A",
+    "Only B",
+    "Neither, because the frames don't collide"
+   ]
+  },
+  {
+   "id": "m4-c52",
+   "topic": "Check · mixed",
+   "q": "Which pairing is correct?",
+   "options": [
+    "Pure ALOHA: vulnerable time T<sub>fr</sub>",
+    "Slotted ALOHA: maximum throughput 36.8% at G = 1",
+    "CSMA: vulnerable time 2 × T<sub>p</sub>",
+    "CSMA/CD: T<sub>fr</sub> ≥ T<sub>p</sub>"
+   ]
+  }
+ ],
+ "book": [
+  {
+   "id": "Q3-19",
+   "sec": 4,
+   "imp": 1,
+   "kind": "mcq",
+   "form": "Original: multiple choice",
+   "src": "ours",
+   "prompt": "<p>Which of the following is a <b>random-access</b> protocol?</p>",
+   "o": [
+    "CSMA/CD",
+    "Polling",
+    "TDMA"
+   ]
+  },
+  {
+   "id": "Q3-20",
+   "sec": 4,
+   "imp": 1,
+   "kind": "type",
+   "form": "Original: compute",
+   "src": "ours",
+   "prompt": "<p>Stations in a <b>pure</b> Aloha network send frames of <b>1000 bits</b> at <b>1 Mbps</b>. What is the vulnerable time? Answer in ms.</p>",
+   "norm": "num",
+   "unit": "ms",
+   "placeholder": "ms"
+  },
+  {
+   "id": "Q3-21",
+   "sec": 4,
+   "imp": 1,
+   "kind": "fill",
+   "form": "Converted: step by step",
+   "src": "ours",
+   "orig": "In a pure Aloha network with G = 1/2, how is the throughput affected in each of the following cases? a. G is increased to 1. b. G is decreased to 1/4.",
+   "prompt": "<p>A pure Aloha network runs at <b>G = ½</b> (S = 0.184). Work out the new throughput in each case.</p>",
+   "parts": [
+    {
+     "label": "a. S when G rises to 1",
+     "num": 0.135,
+     "ph": "3 decimals"
+    },
+    {
+     "label": "a. So the throughput…",
+     "sel": [
+      "increases",
+      "decreases",
+      "stays the same"
+     ]
+    },
+    {
+     "label": "b. S when G falls to ¼",
+     "num": 0.152,
+     "ph": "3 decimals"
+    },
+    {
+     "label": "b. So the throughput…",
+     "sel": [
+      "increases",
+      "decreases",
+      "stays the same"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q3-22",
+   "sec": 4,
+   "imp": 1,
+   "kind": "fill",
+   "form": "Original: compute",
+   "src": "ours",
+   "prompt": "<p>The propagation delay in a broadcast network is <b>5 μs</b> and the frame transmission time is <b>10 μs</b>.</p><p>a. How long does it take for the first bit to reach the destination?<br>b. How long does it take for the last bit to reach the destination after the first bit has arrived?<br>c. How long is the network involved with this frame (vulnerable to collision)?</p>",
+   "parts": [
+    {
+     "label": "a (μs)",
+     "num": 5,
+     "ph": "μs"
+    },
+    {
+     "label": "b (μs)",
+     "num": 10,
+     "ph": "μs"
+    },
+    {
+     "label": "c (μs)",
+     "num": 15,
+     "ph": "μs"
+    }
+   ]
+  },
+  {
+   "id": "Q3-23",
+   "sec": 4,
+   "imp": 1,
+   "kind": "mcq",
+   "form": "Converted: multiple choice",
+   "src": "ours",
+   "orig": "Assume the propagation delay in a broadcast network is 3 μs and the frame transmission time is 5 μs. Can the collision be detected no matter where it occurs?",
+   "prompt": "<p>The propagation delay in a broadcast network is <b>3 μs</b> and the frame transmission time is <b>5 μs</b>. Can a collision be detected no matter where it occurs?</p>",
+   "o": [
+    "Yes, because the frame time is longer than the propagation delay",
+    "No, because the frame time is less than 2 × 3 = 6 μs",
+    "Yes, because collisions are detected by the receiver",
+    "No, because collisions can never be detected on a broadcast network"
+   ]
+  },
+  {
+   "id": "P3-13",
+   "sec": 4,
+   "kind": "fill",
+   "form": "Original: compute",
+   "src": "ours",
+   "prompt": "<p>Only three stations are active in a slotted Aloha network: A, B and C. In each slot they generate a frame with probabilities p<sub>A</sub> = 0.2, p<sub>B</sub> = 0.3 and p<sub>C</sub> = 0.4.</p><p>a. What is the throughput of each station? b. What is the throughput of the network?</p>",
+   "parts": [
+    {
+     "label": "a. A",
+     "num": 0.084,
+     "ph": "probability"
+    },
+    {
+     "label": "a. B",
+     "num": 0.144,
+     "ph": "probability"
+    },
+    {
+     "label": "a. C",
+     "num": 0.224,
+     "ph": "probability"
+    },
+    {
+     "label": "b. Network",
+     "num": 0.452,
+     "ph": "probability"
+    }
+   ]
+  },
+  {
+   "id": "P3-16",
+   "sec": 4,
+   "imp": 1,
+   "kind": "type",
+   "form": "Original: compute",
+   "src": "ours",
+   "prompt": "<p>One useful LAN parameter is the number of bits that fit in 1 meter of the medium, n<sub>b/m</sub>. Find it if the data rate is <b>100 Mbps</b> and the propagation speed is <b>2 × 10⁸ m/s</b>.</p>",
+   "norm": "num",
+   "unit": "bits/m",
+   "placeholder": "bits per meter"
+  },
+  {
+   "id": "P3-17",
+   "sec": 4,
+   "kind": "type",
+   "form": "Original: compute",
+   "src": "ours",
+   "prompt": "<p>The bit length of the medium, L<sub>b</sub>, is how many bits the medium holds at any time. Find it for a <b>100 Mbps</b> LAN where the two stations are <b>200 m</b> apart and the propagation speed is <b>2 × 10⁸ m/s</b>.</p>",
+   "norm": "num",
+   "unit": "bits",
+   "placeholder": "bits"
+  },
+  {
+   "id": "P3-18",
+   "sec": 4,
+   "kind": "written",
+   "form": "Original: written",
+   "src": "ours",
+   "prompt": "<p>The parameter a is the number of frames that fit in the medium between two stations, a = T<sub>p</sub> / T<sub>fr</sub>. Another definition is a = L<sub>b</sub> / F<sub>b</sub>, where L<sub>b</sub> is the bit length of the medium and F<sub>b</sub> is the frame length in bits. Show that the two definitions are equivalent.</p>"
+  },
+  {
+   "id": "P3-19",
+   "sec": 4,
+   "imp": 1,
+   "kind": "type",
+   "form": "Original: compute",
+   "src": "ours",
+   "prompt": "<p>In a bus CSMA/CD network with a data rate of <b>10 Mbps</b>, a collision occurs <b>20 μs</b> after the first bit of the frame leaves the sending station. How long must the frame be so the sender can detect the collision? Answer in bits.</p>",
+   "norm": "num",
+   "unit": "bits",
+   "placeholder": "bits"
+  },
+  {
+   "id": "P3-20",
+   "sec": 4,
+   "imp": 1,
+   "kind": "tf",
+   "form": "Converted: true or false",
+   "src": "ours",
+   "orig": "Assume that there are only two stations, A and B, in a bus CSMA/CD network. The distance between the two stations is 2000 m and the propagation speed is 2 × 10^8 m/s. If station A starts transmitting at time t1: a. Does the protocol allow station B to start transmitting at time t1 + 8 μs? If the answer is yes, what will happen? b. Does the protocol allow station B to start transmitting at time t1 + 11 μs? If the answer is yes, what will happen?",
+   "prompt": "<p>A and B are on a bus CSMA/CD network, <b>2000 m</b> apart, propagation speed <b>2 × 10⁸ m/s</b>. A starts transmitting at t<sub>1</sub>. True or false?</p>"
+  },
+  {
+   "id": "P3-21",
+   "sec": 4,
+   "kind": "fill",
+   "form": "Converted: step by step",
+   "src": "ours",
+   "orig": "There are only two stations, A and B, in a bus 1-persistence CSMA/CD network with Tp = 25.6 μs and Tfr = 51.2 μs. Station A has a frame to send to station B. The frame is unsuccessful 2 times and succeeds on the third try. Draw a time-line diagram for this problem. Assume that the R is 1 and 2, respectively, and ignore the time for sending a jamming signal.",
+   "prompt": "<p>A bus 1-persistent CSMA/CD network has T<sub>p</sub> = <b>25.6 μs</b> and T<sub>fr</sub> = <b>51.2 μs</b>. Station A fails twice and succeeds on the third try. After the failures it draws R = <b>1</b>, then R = <b>2</b>. Ignore the jamming time. Use your slides' rule T<sub>B</sub> = R × T<sub>fr</sub>.</p>",
+   "parts": [
+    {
+     "label": "After the 1st failure, R is chosen from",
+     "sel": [
+      "{0, 1}",
+      "{0, 1, 2}",
+      "{0, 1, 2, 3}",
+      "{1, 2}"
+     ]
+    },
+    {
+     "label": "1st backoff T<sub>B</sub> (μs)",
+     "num": 51.2,
+     "ph": "μs"
+    },
+    {
+     "label": "After the 2nd failure, R is chosen from",
+     "sel": [
+      "{0, 1}",
+      "{0, 1, 2}",
+      "{0, 1, 2, 3}",
+      "{1, 2, 3, 4}"
+     ]
+    },
+    {
+     "label": "2nd backoff T<sub>B</sub> (μs)",
+     "num": 102.4,
+     "ph": "μs"
+    },
+    {
+     "label": "Minimum frame time this network needs (μs)",
+     "num": 51.2,
+     "ph": "μs"
+    }
+   ]
+  },
+  {
+   "id": "P3-22",
+   "sec": 4,
+   "imp": 1,
+   "kind": "tf",
+   "form": "Converted: true or false",
+   "src": "ours",
+   "orig": "To understand why we need to have a minimum frame size Tfr = 2 × Tp in a CDMA/CD network, assume we have a bus network with only two stations, A and B, in which Tfr = 40 μs and Tp = 25 μs. Station A starts sending a frame at time t = 0.0 μs, and station B starts sending a frame at t = 23.0 μs. Answer the following questions: a. Do frames collide? b. If the answer to part a is yes, does station A detect collision? c. If the answer to part a is yes, does station B detect collision?",
+   "prompt": "<p>A bus with two stations: T<sub>fr</sub> = <b>40 μs</b>, T<sub>p</sub> = <b>25 μs</b>. A starts sending at <b>0 μs</b> and B at <b>23 μs</b>. True or false?</p>"
+  },
+  {
+   "id": "P3-23",
+   "sec": 4,
+   "imp": 1,
+   "kind": "fill",
+   "form": "Converted: step by step",
+   "src": "ours",
+   "orig": "In a bus 1-persistence CSMA/CD with Tp = 50 μs and Tfr = 120 μs, there are two stations A and B. Both stations start sending frames to each other at the same time. Because the frames collide, each station tries to retransmit. Station A comes out with R = 0 and station B with R = 1. Ignore any other delay including the delay for sending jamming signals. Do the frames collide again? Draw a time-line diagram to prove your claim. Does the generation of a random number help avoid collision in this case?",
+   "prompt": "<p>A bus 1-persistent CSMA/CD network, T<sub>p</sub> = <b>50 μs</b>, T<sub>fr</sub> = <b>120 μs</b>. A and B both start sending at 0. After the collision A draws R = <b>0</b> and B draws R = <b>1</b>. Ignore jamming. Use T<sub>B</sub> = R × T<sub>fr</sub>. Follow the timeline in μs.</p>",
+   "parts": [
+    {
+     "label": "When each station detects the collision and aborts",
+     "num": 50,
+     "ph": "μs"
+    },
+    {
+     "label": "When A's retry actually starts (it senses B's dying signal first)",
+     "num": 100,
+     "ph": "μs"
+    },
+    {
+     "label": "When B's backoff ends",
+     "num": 170,
+     "ph": "μs"
+    },
+    {
+     "label": "At that moment B senses the channel as",
+     "sel": [
+      "idle",
+      "busy"
+     ]
+    },
+    {
+     "label": "When B finally starts sending",
+     "num": 270,
+     "ph": "μs"
+    },
+    {
+     "label": "Do the frames collide again?",
+     "sel": [
+      "Yes",
+      "No"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P3-24",
+   "sec": 4,
+   "imp": 1,
+   "kind": "type",
+   "form": "Original: compute",
+   "src": "ours",
+   "prompt": "<p>A pure ALOHA network has a data rate of <b>10 Mbps</b>. What is the maximum number of <b>1000-bit</b> frames that can be successfully sent per second?</p>",
+   "norm": "num",
+   "unit": "frames/s",
+   "placeholder": "frames per second"
+  },
+  {
+   "id": "P3-25",
+   "sec": 4,
+   "imp": 1,
+   "kind": "fill",
+   "form": "Original: compute",
+   "src": "ours",
+   "prompt": "<p>In a CSMA/CD network with a data rate of <b>10 Mbps</b>, the minimum frame size is <b>512 bits</b> for correct collision detection. Keeping the network size the same, what should the minimum frame size be at each rate? Answer in bits.</p>",
+   "parts": [
+    {
+     "label": "a. 100 Mbps",
+     "num": 5120,
+     "ph": "bits"
+    },
+    {
+     "label": "b. 1 Gbps",
+     "num": 51200,
+     "ph": "bits"
+    },
+    {
+     "label": "c. 10 Gbps",
+     "num": 512000,
+     "ph": "bits"
+    }
+   ]
+  }
+ ]
+}

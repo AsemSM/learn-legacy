@@ -1,0 +1,2 @@
+A row of tappable cells (bits, bytes) needs class sm on the row, or test_figures counts every cell as a control.
+Generate own items and sets from one _verify/make.js that calls the engine, then check them in keys.js with a method that is not the engine (a regular expression is enough for stuffing).

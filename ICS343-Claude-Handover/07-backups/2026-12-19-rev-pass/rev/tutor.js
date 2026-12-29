@@ -1,0 +1,33 @@
+/* SWE 326 Chapter 1 (revision): tutor data. One note per hook; no calculator ops. */
+var WIDGET_NOTE={
+ rev_vmodel:'Static V model: requirements analysis to acceptance test, architectural design to system test, subsystem design to integration test, detailed design to module test, implementation to unit test.',
+ rev_mdtd:'Static MDTD flow: software artifact, analysis, model/structure, criterion, test requirements, refine, refined requirements/test specs, generate, input values, prefix/postfix/expected, test cases, automate, test scripts, execute, test results, evaluate, pass/fail; human-based design goes from artifact to test requirements; design abstraction level above, implementation below.',
+ rev_ripr:'RIPR walk on square/add (square returns x*2 instead of x*x; program uses the larger of r1 = a+b and r2 = square(x)). Select: x = 0 (not reached), x = 2 (reached, no infection), x = 3, a = b = 10 (infected, r2 = 6 vs 9, output 20 either way: no propagation), x = 3, a = b = 2 (output 6 vs 9: failure revealed), and the same input with a test that never checks the output (not revealed). Opens on x = 3, a = b = 2.',
+ rev_pairs:'Pair-wise grid for [A,B], [J,K], [Y,Z]: 8 configurations as toggle buttons, 12 pairs in three groups. Opens on AJY, AKZ, BJZ, BKY covering 12/12 = 100%. EC alone (AJY, BKZ) covers 6/12.',
+ rev_isp:'ISP counting table on the file-upload IDM (size 3 blocks, extension 3, source 2). Select: ACoC 18, EC 3, PW 9 (21 pairs), BC 6 with base (1-10 MB, pdf, local), MBC formula 10 with bases pdf and jpg, 9 distinct. Opens on BC.',
+ rev_ispsub:'Static ISP subsumption: AC above TW and MBC; TW above PW; MBC above BC; PW and BC above EC.',
+ rev_g3:'Three graphs (deck 4 s06): one initial node, three initial nodes, and one with N0 = {} which is not valid.',
+ rev_g10:'10-node graph (deck 4 s07, edges (0,3),(0,4),(1,4),(2,5),(2,6),(3,7),(4,7),(4,8),(5,1),(5,9),(6,9),(8,5)); select lights paths [0,3,7], [1,4,8,5,1], [2,6,9] or Reach(0) = {0,3,4,7,8,5,1,9}, Reach({0,2}) = G, Reach([2,6]) = {2,6,9}.',
+ rev_gdd:'Double diamond, SESE, four test paths [0,1,3,4,6], [0,1,3,5,6], [0,2,3,4,6], [0,2,3,5,6]; select one to see the nodes it visits and subpaths it tours.',
+ rev_gnc:'Coverage matrix on graph (0,1),(0,2),(1,2): NC met by [0,1,2]; EC needs [0,1,2] and [0,2]. Select criterion; toggling a test shows what drops.',
+ rev_gs18:'Coverage matrix on the 7-node deck 4 s18 graph: NC 7 TRs with 2 test paths, EC 9 TRs with 2, EPC 11 TRs with 4 (the last loops twice for [5,4,5]). Opens on EPC.',
+ rev_gs20:'Graph with two loops through 3 and 0: 23 simple paths, 8 prime paths (six loop rotations, [1,3,0,2] and [2,3,0,1]); click a prime path to light it.',
+ rev_gstep:'Prime-path stepper on the deck 4 s24 graph: lengths 0 to 4, ! = cannot extend, * = cycle; 38 simple paths, 9 prime. Opens on the finished table.',
+ rev_gppc:'PPC matrix on the deck 4 s18 graph with six test paths; six prime paths start at node 0, which has no incoming edge, so six is the minimum.',
+ rev_gtour:'Three panels on the touring graph for q = [0,1,2,4,5]: direct [0,1,2,4,5], sidetrip [0,1,2,3,2,4,5], detour [0,1,2,3,4,5] (skips edge (2,4)).',
+ rev_gself:'Self-loop graph 0-1-1-2: EPC TRs [0,1,1], [0,1,2], [1,1,1], [1,1,2]; PPC TRs [1,1] and [0,1,2]; three edge pairs are not simple, so PPC does not subsume EPC.',
+ rev_gsub1:'Static structural subsumption: CPC above PPC and EPC, both above EC, EC above NC.',
+ rev_gsub2:'Static full subsumption: CPC above PPC and EPC; PPC above ADUPC and EC; ADUPC above AUC; AUC above ADC and EC; EC above NC.',
+ rev_gx:'Graph 1-7 with X = 42 at 1, Z = X*2 at 5, Z = X-8 at 6; def(1) = {X}, def(5) = def(6) = {Z}, use(5) = use(6) = {X}.',
+ rev_gxc:'Matrix for X on the same graph: ADC 1 path [1,2,4,5]; AUC 2 pairs (1,5), (1,6); ADUPC 4 du-paths. Opens on AUC.',
+ rev_gpi:'Data-flow walker on patternIndex for isPat along [1,2,3,4,5,6,7,8,10,3,11]: def at 2 used on (3,4); def at 5 overwritten at 8; edge (3,11) uses the def from 8.',
+ rev_gpi2:'patternIndex graph; buttons for the eight du-paths of du(10, iSub); du(10, 10, iSub) has three.',
+ rev_gcfg:'Select if, while or switch: code beside its CFG (if: 3 nodes; while: x = 0 at 1, test at 2, body at 3 back to 2, exit 4; switch: node 1 to cases 2, 3, 4, all to 5). Opens on while.',
+ rev_gstats:'computeStats code beside its 8-node CFG; select a node to highlight its statements. Edges (1,2),(2,3),(3,4),(4,3),(3,5),(5,6),(6,7),(7,6),(6,8).',
+ rev_gstats2:'computeStats matrix: EC 9 TRs, 1 test path; EPC 12 TRs, 3 test paths; PPC 10 TRs, 5 test paths (iii and iv are infeasible: both loops run length times). Opens on PPC.',
+ rev_gstats3:'computeStats: select a variable to see its defs, uses (nodes and decision edges) and du-pairs with du-paths; var and sd have none (local use in node 8). Opens on length (six pairs).',
+ rev_gstats4:'computeStats 12 distinct du-paths: 4 expect a loop not entered, 6 need at least one iteration, 2 need two ([4,3,4], [7,6,7]); click to light one.',
+ rev_gwx:'7.3 Q1 fragment: select the code, or follow w along [1,2,4,5,7] (def at 1 used and replaced at 2, use at 7 from 2), or x along [1,3,4,6,7].'
+};
+var OPDOC={};
+var SCOPE='Revision of decks 1 to 6: why test (Therac-25, Ariane 5, cost of late faults), the V model, validation vs verification, Beizer levels 1 to 5, testing shows presence not absence, undecidability; fault, error, failure, program state, debugging; the RIPR model on the square/add example; test case parts (test case values, expected results, oracle, prefix, postfix, verification and exit values), test set, executable test script; white, black, grey box; MDTD tasks (criteria-based and human-based design, automation, execution, evaluation) and flow; test requirements, criteria, four structures, coverage, coverage level, infeasible requirements, subsumption, minimal and minimum; testability, observability, controllability, decomposability, stability, understandability, dependency injection, separation of concerns, interfaces, coupling and cohesion, trade-offs; input space partitioning: characteristics, partitions, complete and disjoint blocks, IDM steps, interface-based and functionality-based, triang and other IDMs, ACoC, EC, PW, TW, BC, MBC and their counts, subsumption, constraints; graphs (N, N0, Nf, E), paths, length, subpaths, reach, test paths, SESE, visit, tour, NC, EC, EPC, CPC, SPC, simple and prime paths, the prime path method, PPC, touring with sidetrips and detours, best effort touring, infeasible TRs, subsumption; data flow: defs, uses, du-pairs, def-clear, du-paths, du sets, ADC, AUC, ADUPC, subsumption; CFGs for if, while, switch, computeStats with its defs, uses, du-pairs and du-paths, and the w/x fragment.';

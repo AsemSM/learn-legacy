@@ -1,0 +1,626 @@
+{
+"1": {
+"q": "What does the term \"telecommunication\" refer to________",
+"o": [
+"Communication at a distance",
+"Local communication",
+"Communication within a network",
+"Communication between devices"
+],
+"a": 0,
+"e": "",
+"ref": ""
+},
+"2": {
+"q": "In a fully connected mesh topology with six computers, we need ________ links.",
+"o": [
+"6",
+"36",
+"15",
+"None of the choices are correct"
+],
+"a": 2,
+"e": "",
+"ref": ""
+},
+"3": {
+"q": "The main function of a router in a network is to:",
+"o": [
+"Direct data packets between different networks",
+"Connect computers within a LAN",
+"Provide wireless connectivity",
+"Encrypt data for transmission"
+],
+"a": 0,
+"e": "",
+"ref": ""
+},
+"4": {
+"q": "The presentation layer in the OSI model does not ensure ___",
+"o": [
+"Synchronization",
+"Compression",
+"Translation",
+"Encryption"
+],
+"a": 0,
+"e": "",
+"ref": ""
+},
+"5": {
+"q": "IMAP4 follows the following strategy _____",
+"o": [
+"Both push and pull",
+"Either push or pull",
+"Push",
+"Pull"
+],
+"a": 3,
+"e": "",
+"ref": ""
+},
+"6": {
+"q": "What is the main characteristic of a circuit-switched network?",
+"o": [
+"It uses packet switching.",
+"It provides a dedicated communication path.",
+"It allows multiple devices to share the same link.",
+"It operates asynchronously."
+],
+"a": 1,
+"e": "",
+"ref": ""
+},
+"7": {
+"q": "Which layer in the TCP/IP model adds a header with the source and destination IP  addresses?",
+"o": [
+"Application layer",
+"Transport layer",
+"Network layer",
+"Data-link layer"
+],
+"a": 2,
+"e": "",
+"ref": ""
+},
+"8": {
+"q": "The term \"port number\" is associated with which layer in the TCP/IP model?",
+"o": [
+"Physical layer",
+"Data-link layer",
+"Network layer",
+"Transport layer"
+],
+"a": 3,
+"e": "",
+"ref": ""
+},
+"9": {
+"q": "Which layer of the TCP/IP model is primarily responsible for error detection and  correction?",
+"o": [
+"Physical layer",
+"Data-link layer",
+"Network layer",
+"Application layer"
+],
+"a": 1,
+"e": "",
+"ref": ""
+},
+"10": {
+"q": "In the context of socket programming, what does the AF_INET constant represent?",
+"o": [
+"Address Family for IPv6",
+"Asynchronous File Input",
+"Address Family for IPv4",
+"Advanced File Integrity"
+],
+"a": 2,
+"e": "",
+"ref": ""
+},
+"11": {
+"q": "Which protocol is connection-oriented and provides reliable, ordered data delivery?",
+"o": [
+"UDP (`SOCK_DGRAM`)",
+"TCP (`SOCK_STREAM`)",
+"ICMP",
+"HTTP"
+],
+"a": 1,
+"e": "",
+"ref": ""
+},
+"12": {
+"q": "To create a UDP socket, you would use:….?",
+"o": [
+"s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)",
+"s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)",
+"s = socket.socket(socket.UDP, socket.DATAGRAM)",
+"s = socket.socket(socket.IP, socket.UDP)"
+],
+"a": 1,
+"e": "",
+"ref": ""
+},
+"13": {
+"q": "Which of the following scenarios necessarily requires the operating system to assign an  ephemeral port?",
+"o": [
+"A server binds to a well-known port (e.g., 80) to listen for HTTP requests",
+"A client initiates a TCP connection to a remote server",
+"A DNS server listens on port 53 for incoming UDP requests",
+"A raw socket is created for direct IP access"
+],
+"a": 1,
+"e": "",
+"ref": ""
+},
+"14": {
+"q": "A zone is defined by:……?",
+"o": [
+"A single IP address",
+"Root server configuration",
+"The top-level domain only",
+"The portion of the DNS namespace managed by one server"
+],
+"a": 3,
+"e": "",
+"ref": ""
+},
+"15": {
+"q": "In recursive resolution, if a resolver does not know the IP, it:",
+"o": [
+"Queries other DNS servers until an answer is found",
+"Returns an error immediately",
+"Waits for client to provide IP",
+"Stops resolution"
+],
+"a": 0,
+"e": "",
+"ref": ""
+},
+"16": {
+"q": "In iterative resolution, the client:",
+"o": [
+"Requests the resolver to find IP recursively",
+"Contacts each server in sequence using referrals",
+"Waits for resolver to resolve fully",
+"Does not contact any server"
+],
+"a": 1,
+"e": "",
+"ref": ""
+},
+"17": {
+"q": "In FTP active mode, which side opens the data connection?",
+"o": [
+"Client",
+"Both simultaneously",
+"Server",
+"Proxy"
+],
+"a": 2,
+"e": "",
+"ref": ""
+},
+"18": {
+"q": "What is the primary function of the SMTP protocol?",
+"o": [
+"Deliver emails to the recipient's inbox",
+"Encrypt emails for secure transmission",
+"Store emails on the mail server",
+"Transfer emails between mail servers"
+],
+"a": 3,
+"e": "",
+"ref": ""
+},
+"19": {
+"q": "Observe the following diagram: What are the A, B, and C protocols used in the above diagram?",
+"o": [
+"SMTP – SMTP – POP3 or IMAP4",
+"SMTP – POP3 – IMAP4",
+"POP3 – SMTP – IMAP4",
+"HTTP – POP3 - SMTP"
+],
+"a": 0,
+"e": "",
+"ref": ""
+},
+"20": {
+"q": "Which of the following is true for passive mode?",
+"o": [
+"Server initiates data connection",
+"Client initiates data connection to server’s chosen port",
+"Server listens only on port 20",
+"Control and data use same socket"
+],
+"a": 1,
+"e": "",
+"ref": ""
+},
+"21": {
+"q": "Which TCP port is used by default for FTP control connection?",
+"o": [
+"20",
+"22",
+"23",
+"21"
+],
+"a": 3,
+"e": "",
+"ref": ""
+},
+"22": {
+"q": "Which of the following correctly describes the sender’s sliding window movement in  Go-Back-N?",
+"o": [
+"Moves by one for every ACK",
+"Moves backward on timeout",
+"Moves by number of packets acknowledged cumulatively",
+"Moves independently of ACKs"
+],
+"a": 2,
+"e": "",
+"ref": ""
+},
+"23": {
+"q": "In Go-Back-N, the sender window size is 4, and the receiver window size is 1. What  happens if packet 2 arrives in the receiver while packet 1 is missing?",
+"o": [
+"Packet 2 is buffered",
+"Receiver sends ACK(3)",
+"Receiver drops packet 2 and sends ACK(1)",
+"Receiver sends NAK(2)"
+],
+"a": 2,
+"e": "",
+"ref": ""
+},
+"24": {
+"q": "Why does FTP separate control and data connections?",
+"o": [
+"To simplify authentication",
+"To allow simultaneous file and command exchange",
+"To reduce TCP port usage",
+"To avoid using SSL"
+],
+"a": 1,
+"e": "",
+"ref": ""
+},
+"25": {
+"q": "In Go-Back-N, suppose packets 0, 1, 2, 3 and 4 are sent; packet 1 and ACK(2) are both  lost. Which packets are re-transmitted after timeout?",
+"o": [
+"Packet 1 only",
+"Packets 2, 3, 4",
+"Packet 0 only",
+"Packets 1, 2, 3, 4"
+],
+"a": 3,
+"e": "",
+"ref": ""
+},
+"26": {
+"q": "GET /index.html HTTP/1.0 Host: www.example.com What will the server assume about the connection?",
+"o": [
+"It will keep the connection open by default",
+"It will close the connection by default",
+"It depends on the Connection header",
+"It will always pipeline requests"
+],
+"a": 1,
+"e": "",
+"ref": ""
+},
+"27": {
+"q": "A sender is using Selective Repeat with a window size of 4. The sequence numbers  available are from 0 to 7. What is the maximum number of outstanding packets that can be unacknowledged at a time?",
+"o": [
+"4",
+"8",
+"7",
+"3"
+],
+"a": 0,
+"e": "",
+"ref": ""
+},
+"28": {
+"q": "In non-persistent HTTP, downloading 4 objects from same server requires:…?",
+"o": [
+"1 TCP connection",
+"2 TCP connections",
+"4 TCP connections",
+"Unlimited reuse"
+],
+"a": 2,
+"e": "",
+"ref": ""
+},
+"29": {
+"q": "Which version of HTTP made persistent connection default?",
+"o": [
+"HTTP/0.9",
+"HTTP/1.0",
+"HTTP/1.1",
+"HTTP/2"
+],
+"a": 2,
+"e": "",
+"ref": ""
+},
+"30": {
+"q": "In Selective Repeat, Sender sends packets 0–3. Packet 1 lost, packets 2 and 3 buffered.  If packet 1 retransmission is lost again, what happens?",
+"o": [
+"Receiver discards packets 2 and 3",
+"Receiver delivers packets 2 and 3 out of order",
+"Receiver keeps waiting with packets 2 and 3 buffered",
+"Receiver sends cumulative ACK"
+],
+"a": 2,
+"e": "",
+"ref": ""
+},
+"31": {
+"q": "If Sf = 5, Sn = 8, and window size = 4, In Selective Repeat, which packets can the  sender still send?",
+"o": [
+"Packet 8",
+"Packets 8 and 9",
+"Packets 8,9,10",
+"None"
+],
+"a": 0,
+"e": "",
+"ref": ""
+},
+"32": {
+"q": "Cookies are mainly used for:.?",
+"o": [
+"Multiplexing connections",
+"Maintaining state/session",
+"Reducing packet size",
+"Upgrading protocols"
+],
+"a": 1,
+"e": "",
+"ref": ""
+},
+"33": {
+"q": "HTTP/1.1 200 OK Set-Cookie: theme=dark; Max-Age=3600 How long does this cookie persist?",
+"o": [
+"Until browser closes",
+"3600 seconds",
+"Forever",
+"Until logout"
+],
+"a": 1,
+"e": "",
+"ref": ""
+},
+"34": {
+"q": "What is the primary function of TCP flow control?",
+"o": [
+"To adjust the transmission rate based on congestion",
+"To detect and correct packet loss",
+"To ensure that the sender does not overwhelm the receiver with too much data",
+"To terminate idle connections"
+],
+"a": 2,
+"e": "",
+"ref": ""
+},
+"35": {
+"q": "Which is TRUE about Selective Repeat?",
+"o": [
+"It always uses cumulative ACKs",
+"Receiver discards out-of-order packets",
+"Requires smaller buffer than Go-Back-N",
+"Out-of-order packets are buffered"
+],
+"a": 3,
+"e": "",
+"ref": ""
+},
+"36": {
+"q": "Which protocol requires the largest buffer space at the receiver?",
+"o": [
+"Stop-and-Wait",
+"Go-Back-N",
+"Selective Repeat",
+"All equally"
+],
+"a": 2,
+"e": "",
+"ref": ""
+},
+"37": {
+"q": "In Selective Repeat, an ACK for packet 5 means:?",
+"o": [
+"Packets 0–5 are received",
+"Only packet 5 is received",
+"Packets 0–4 are received",
+"All previous packets are acknowledged"
+],
+"a": 1,
+"e": "",
+"ref": ""
+},
+"38": {
+"q": "UDP packets have a fixed-size header of _______ bytes.",
+"o": [
+"8",
+"16",
+"40",
+"32"
+],
+"a": 0,
+"e": "",
+"ref": ""
+},
+"39": {
+"q": "Which of the following does UDP provide?",
+"o": [
+"flow control",
+"connection-oriented delivery",
+"error control",
+"None of the choices are correct"
+],
+"a": 3,
+"e": "",
+"ref": ""
+},
+"40": {
+"q": "The ports ranging from 0 to 1,023 are called the ___________ ports. The ports ranging  from 1,024 to 49,151 are called ___________ ports. The ports ranging from 49,152 to 65,535 are called the ___________ ports.",
+"o": [
+"registered; dynamic or private; well-known",
+"private or dynamic; well-known; registered",
+"well-known; registered; dynamic or private",
+"private or dynamic; registered; well-known"
+],
+"a": 2,
+"e": "",
+"ref": ""
+},
+"41": {
+"q": "A UDP packet is called a:",
+"o": [
+"Segment",
+"Frame",
+"Datagram",
+"Cell"
+],
+"a": 2,
+"e": "",
+"ref": ""
+},
+"42": {
+"q": "Which application is best suited for UDP?",
+"o": [
+"Real-time video call",
+"Email transfer",
+"File transfer",
+"Banking transaction"
+],
+"a": 0,
+"e": "",
+"ref": ""
+},
+"43": {
+"q": "The first step in TCP connection establishment sets which flag?",
+"o": [
+"ACK",
+"FIN",
+"RST",
+"SYN"
+],
+"a": 3,
+"e": "",
+"ref": ""
+},
+"44": {
+"q": "TCP provides which type of delivery?",
+"o": [
+"Message-oriented",
+"Stream-oriented",
+"Frame-based",
+"Datagram-based"
+],
+"a": 1,
+"e": "",
+"ref": ""
+},
+"45": {
+"q": "Which TCP field indicates how much data the receiver can accept?",
+"o": [
+"Sequence number",
+"ACK number",
+"rwnd",
+"Urgent pointer"
+],
+"a": 2,
+"e": "",
+"ref": ""
+},
+"46": {
+"q": "TCP uses which mechanisms for reliability?",
+"o": [
+"GBN only",
+"SR only",
+"Combination of GBN and SR",
+"None"
+],
+"a": 2,
+"e": "",
+"ref": ""
+},
+"47": {
+"q": "Which protocol balances features of TCP and UDP for multimedia?",
+"o": [
+"FTP",
+"SCTP",
+"ARP",
+"HTTP"
+],
+"a": 1,
+"e": "",
+"ref": ""
+},
+"48": {
+"q": "Which TCP flag is used for connection termination?",
+"o": [
+"SYN",
+"FIN",
+"ACK",
+"URG"
+],
+"a": 1,
+"e": "",
+"ref": ""
+},
+"49": {
+"q": "TCP buffers are necessary because:",
+"o": [
+"IP is unreliable",
+"Applications write/read at different rates",
+"Ports are limited",
+"Segments are fixed size"
+],
+"a": 1,
+"e": "",
+"ref": ""
+},
+"50": {
+"q": "Which TCP feature limits the size of the receiver's buffer to avoid overwhelming it?",
+"o": [
+"Window Scaling",
+"Congestion Control",
+"Time-Wait Timer",
+"Flow Control"
+],
+"a": 3,
+"e": "",
+"ref": ""
+},
+"51": {
+"q": "If an ACK is corrupted, how does Selective Repeat recover?",
+"o": [
+"Sender assumes success",
+"Receiver retransmits ACK",
+"Sender retransmits the packet after timeout",
+"Deadlock occurs"
+],
+"a": 2,
+"e": "",
+"ref": ""
+},
+"52": {
+"q": "Which TCP/IP layer is responsible for packet delivery between networks?",
+"o": [
+"Application layer",
+"Network layer",
+"Transport layer",
+"Data-link layer"
+],
+"a": 1,
+"e": "",
+"ref": ""
+}
+}

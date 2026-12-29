@@ -1,0 +1,1083 @@
+=== Slide 1 (ch8-start) ===
+SWE 326, Chapter 8
+Graphs from specifications: testing the rules before the code
+
+Every graph so far came from code. But tests can be designed before the code exists, and some rules never show in the code at all.
+
+This chapter takes its graphs from the specification, the description of what the software should do. It does so in two ways.
+
+First, rules about the order in which a class's methods may be called. A program that uses the class is checked against them on its own graph.
+
+Second, finite state machines: graphs of how key variables change. Covering them uses criteria you already know. Drawing them is the hard part.
+
+Section	What you will be able to do
+Sequencing constraints	Find the rules on call order, implicit ones included, and tell must rules from should rules
+Static and dynamic checking	List the paths in a client's graph that break each rule, and write the dynamic test requirements
+Finite state machines	Read states, transitions, guards and triggers; cover an FSM by state, transition and transition pair
+Deriving an FSM: Watch	Derive an FSM from code four ways, count its states, and draw its transitions
+
+Remember
+Two graphs from a specification: call-order rules checked on a client's graph, and finite state machines.
+
+=== Slide 2 (ch8-design-specs) ===
+Sequencing constraints
+Notes
+Mark for review
+A specification is a model of what the software should do
+Start
+Sequencing constraints
+Static and dynamic checking
+Finite state machines
+Deriving an FSM: Watch
+
+A design specification describes aspects of the behaviour the software should show.
+
+It is written for the design, not read off the code. So it may or may not reflect the implementation; more exactly, the implementation may not match it. That gap is what tests built from a specification can find.
+
+Because it describes behaviour above the level of code, a design specification is often called a model of the software.
+
+This chapter uses two kinds of description. Each becomes a graph, as the table on the right shows, and graphs are what our coverage criteria work on.
+
+Description	What it says	The graph it gives
+Sequencing constraints on methods	In which order a class's methods may be called	The control flow graph of a client, a class that calls those methods, each node labelled with its calls
+State behaviour	Which states the software can be in, and how it moves between them	A finite state machine: states as nodes, transitions as edges
+
+Remember
+Design specification = a model of intended behaviour; here, sequencing constraints and state behaviour.
+
+=== Slide 3 (ch8-constraints) ===
+Sequencing constraints
+Notes
+Mark for review
+Methods that never call each other still have an order
+
+On the right is class Stack, with its three method headers. push adds an object on top, pop removes the top one, and isEmpty asks whether anything is left.
+
+None of the three calls another, so the call graph of Stack is three nodes and no edges: nothing to cover. Yet a test of a stack is a sequence of calls, and not every sequence makes sense.
+
+Sequencing constraint: a rule on the order in which methods may be called.
+
+For Stack, one such rule reads:
+
+a push(o) must come before each pop()
+
+A test that pops an empty stack breaks it. Such rules give an easy and effective way to choose which call sequences to test. The table on the right says where a tester finds them.
+
+class Stack
+   public void push (Object o)
+   public Object pop ( )
+   public boolean isEmpty ( )
+If the constraint is	The tester finds it
+written explicitly	in the documentation
+implied	in a precondition, such as "the stack is not empty" on pop
+not written at all	derived by the tester: design documents, then requirements, then the developers, and as the last choice the code
+
+Remember
+Sequencing constraint: a rule on the order in which methods may be called.
+
+=== Slide 4 (ch8-queue) ===
+Sequencing constraints
+Notes
+Mark for review
+An implicit constraint hides in a precondition
+
+On the right are two methods of a queue, each with one comment. deQueue removes the front element. Its comment is a precondition: a condition that must hold when the method is called.
+
+enQueue(e) adds e at the end. Its comment is a postcondition: what the method guarantees when it returns.
+
+Neither comment names the other method. But an element can only be on the queue if enQueue put it there, so the precondition implies a sequencing constraint:
+
+enQueue() must be called before deQueue()
+
+The table shows what such a rule cannot say. enQueue, deQueue, deQueue obeys it, yet the second deQueue finds the queue empty. A sequencing constraint says nothing about how many calls; counting needs state behaviour, later in this chapter.
+
+public int deQueue ()
+{
+   // Pre: At least one element must be on the queue.
+   ...
+public enQueue (int e)
+{
+   // Post: e is on the end of the queue.
+   ...
+Call sequence	enQueue before deQueue	The precondition
+deQueue	broken	broken
+enQueue, deQueue	holds	holds
+enQueue, deQueue, deQueue	holds	broken by the second deQueue
+
+Remember
+A precondition can imply a call order; counting calls needs state, not a sequencing constraint.
+
+=== Slide 5 (ch8-fileadt) ===
+Sequencing constraints
+Notes
+Mark for review
+Six rules for a file, and the words must and should
+
+Three calls, six rules
+
+Class FileADT has the three methods listed at the top right: open(f) opens the file named f, write(t) writes a line of text t, and close() closes the file and makes it unavailable. Six sequencing constraints apply, numbered 1 to 6 in the table on the right. In short:
+
+open before every write
+open before every close
+no write after a close, unless an open is between
+a write should come before every close
+no close after a close, unless an open is between
+no open after an open, unless a close is between
+
+Must and should
+
+Must and should: when a rule says must, breaking it is a fault. When it says should, breaking it is a potential fault: the software will not necessarily fail.
+
+Checking a sequence
+
+The figure on the right keeps the list of calls a client has made so far and checks every rule against that list. It starts with two calls, open(f) then close(). Rule 4 reports it broken at call 2, a close with no write before it. Rule 4 is the only should rule, so this is a potential fault: perhaps a forgotten write, perhaps harmless.
+
+Rules that look back
+
+Rules 3, 5 and 6 say "unless ... in between", so each looks back only to one earlier call: rules 3 and 5 to the last close(), asking whether an open(f) came after it; rule 6 to the last open(f), asking whether a close() came after it. Add calls and watch which rule each one breaks.
+
+Step through
+open (String fName)      // open file fName
+close ()                 // close it
+write (String textLine)  // write one line
+Next call 
+open(f)
+write(t)
+close()
+start over (empty)
+Call it
+1open(f)
+2close()
+1	An open(f) must be executed before every write(t)	holds
+2	An open(f) must be executed before every close()	holds
+3	A write(t) must not be executed after a close() unless an open(f) appears in between	holds
+4	A write(t) should be executed before every close()	broken at call 2: a potential fault
+5	A close() must not be executed after a close() unless an open(f) appears in between	holds
+6	An open(f) must not be executed after an open(f) unless a close() appears in between	holds
+Choose a call and press Call it to add it to the sequence a client runs. Each rule says whether it still holds.
+
+Remember
+FileADT: rules 1, 2, 3, 5, 6 are must (a fault); rule 4, write before close, is should (a potential fault).
+
+=== Slide 6 (ch8-check-rule) ===
+Quick check 1 of 7, Sequencing constraints
+Notes
+
+A client of FileADT runs open(f), write(t), close(), write(t). Which rule does the last call break?
+
+A
+Rule 1: an open(f) must be executed before every write(t)
+B
+Rule 3: no write(t) after close() unless open(f) is between
+C
+Rule 4: a write(t) should be executed before every close()
+D
+No rule: the file was opened at the start, so writing is allowed
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 7 (ch8-practice-s1) ===
+Practice, Sequencing constraints
+Notes
+Mark for review
+Practice questions
+
+4 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+D8-N1
+Class Stack has push(Object o), pop() and isEmpty(). Which of these statements about Stack is a sequencing constraint?
+D8-N2
+A queue's deQueue() has the precondition "at least one element must be on the queue", which implies the constraint "enQueue() before deQueue()".…
+D8-N3
+FileADT has these six sequencing constraints: An open(f) must be executed before every write(t) An open(f) must be executed before every close() A…
+D8-N4
+FileADT has these six sequencing constraints: An open(f) must be executed before every write(t) An open(f) must be executed before every close() A…
+Start these questions
+Open this section in Practice
+
+=== Slide 8 (ch8-static-a) ===
+Static and dynamic checking
+Notes
+Mark for review
+Static checking: is there a path that breaks a rule?
+Start
+Sequencing constraints
+Static and dynamic checking
+Finite state machines
+Deriving an FSM: Watch
+
+A client and its graph
+
+A class that uses FileADT is a client. On the right is graph (a), the control flow graph of one client. Beside each node is the call it makes: open at 1, write at 2 and 5, close at 6.
+
+A rule as a path question
+
+Static checking looks in this graph for a path that breaks a rule, without running the program. Each rule becomes a path question. Rule 4's question is:
+
+a path from an open() to a close() with no write()?
+
+Walk around the writes
+
+Such a path is called write-clear: no node on it, between the open and the close, makes a write. The write nodes are 2 and 5. Start at the open, node 1, and walk to the close at 6 while avoiding them:
+
+[1, 3, 4, 6]
+
+What the path means
+
+It breaks rule 4, a should rule: a violation, but not a failure. Choose the other questions: on graph (a) none of them has a path.
+
+Step through
+Is there 
+a path to a write() that does not go through an open()?
+a path to a close() that does not go through an open()?
+a path from a close() to a write()?
+a path from an open() to a close() with no write()?
+a path from a close() to a close() with no open()?
+a path from an open() to an open() with no close()?
+1
+2
+3
+4
+5
+6
+open(f)
+write(t)
+write(t)
+close()
+Each node is labelled with the FileADT call it makes.
+
+Yes: [1, 3, 4, 6]. Rule 4 is a should rule, so this path is a potential fault.
+
+Remember
+Static check: turn each rule into a path question on the client's graph. Graph (a): [1, 3, 4, 6] breaks rule 4.
+[Figure labels: 1 2 3 4 5 6 open(f) write(t) write(t) close()]
+
+=== Slide 9 (ch8-static-b) ===
+Static and dynamic checking
+Notes
+Mark for review
+Graph (b): a close() that leads back to a write()
+
+Graph (b), on the right, is a second client. It opens at 1, writes at 4 and 5, and closes at 7 and 8. Node 7 sits in a loop: the edge (7, 3) goes back up.
+
+Ask rule 3's question, a path from a close() to a write() with no open() between. Start from each close. Nothing leaves 8. From 7, take (7, 3), then (3, 4) or (3, 5):
+
+[7, 3, 4]   [7, 3, 5]
+
+Both write after a close. Rule 3 is a must rule, so if the program can run either path, it has a fault.
+
+The loop breaks rule 5 too, a second close with no open between: [7, 3, 4, 8] and [7, 3, 5, 7]. Choose rule 5's question to light them.
+
+On a large graph no one finds these by eye; the path questions make the search mechanical.
+
+Is there 
+a path to a write() that does not go through an open()?
+a path to a close() that does not go through an open()?
+a path from a close() to a write()?
+a path from an open() to a close() with no write()?
+a path from a close() to a close() with no open()?
+a path from an open() to an open() with no close()?
+1
+2
+3
+4
+5
+6
+7
+8
+open(f)
+write(t)
+write(t)
+close()
+close()
+Each node is labelled with the FileADT call it makes.
+
+Yes: [7, 3, 4], [7, 3, 5]. Rule 3 is a must rule, so this path would be a fault.
+
+Remember
+Graph (b): [7, 3, 4] and [7, 3, 5] write after a close, breaking must rule 3.
+[Figure labels: 1 2 3 4 5 6 7 8 open(f) write(t) write(t) close() close()]
+
+=== Slide 10 (ch8-why-dynamic) ===
+Static and dynamic checking
+Notes
+Mark for review
+A path in the graph may never run
+
+Back to graph (a) and its violation [1, 3, 4, 6]. Node 3 is a loop test. The edge (3, 5) enters the loop body, which writes and comes back to 3; the edge (3, 4) leaves the loop.
+
+The graph allows leaving at once. The program may not. If its logic makes the body run at least once, the edges [1, 3, 4] are never taken in a row, and the violation never happens.
+
+Can a static check tell which case holds? Not in general: whether a path can execute is undecidable, which means no algorithm can answer that question correctly for every program.
+
+So static checking is not enough: the program has to run. That is dynamic checking. On the right, switch what the program allows at node 3.
+
+At node 3 the program 
+may leave the loop at once
+runs the loop body at least once
+1
+2
+3
+4
+5
+6
+open(f)
+write(t)
+write(t)
+close()
+1
+2
+3
+4
+5
+Blue: the requirement. Dashed amber: the path a test can actually run.
+
+Every run goes through 5 before it reaches 4, as in [1, 3, 5, 3, 4, 6], so a write always comes first. [1, 3, 4, 6] is infeasible: the static violation never happens.
+
+Remember
+A static violation can be infeasible, and deciding it is undecidable, so we also check dynamically.
+[Figure labels: 1 2 3 4 5 6 open(f) write(t) write(t) close() 1 2 3 4 5]
+
+=== Slide 11 (ch8-dynamic-trs) ===
+Static and dynamic checking
+Notes
+Mark for review
+Dynamic checking: tests that try to break every rule
+
+Dynamic checking turns the sequencing constraints into test requirements, and the goal of each one is to violate a constraint.
+
+Test requirement here: every path of a given kind in the client's graph, which a test must actually run.
+
+FileADT gives the five test requirements (TRs) in the table on the right. The book numbers them TR 1 to TR 5, and the first column names the rule each one tries to break: TR 1 to TR 4 go with rules 1 to 4, and TR 5 goes with rule 6, no open after an open. Each is found like a static question. Worked on our graphs: on (a), TR 4 asks for [1, 3, 4, 6] and the rest are empty, since every path starts with the open at 1. On (b), TR 3 asks for [7, 3, 4] and [7, 3, 5].
+
+If the program is correct, all of these requirements are infeasible. This is not a contradiction: each TR asks for a run the rules forbid, so for these TRs infeasible means the rule always holds. A test that does meet one has run a forbidden sequence, and so reveals the fault.
+
+TR	Cover every path ...	(a)	(b)
+TR 1
+rule 1	from the start node to each write(), through no open()	none	none
+TR 2
+rule 2	from the start node to each close(), through no open()	none	none
+TR 3
+rule 3	from each close() to each write()	none	[7, 3, 4]
+[7, 3, 5]
+TR 4
+rule 4	from each open() to each close(), through no write()	[1, 3, 4, 6]	none
+TR 5
+rule 6	from each open() to each open()	none	none
+
+Rule 5, no close() after a close() unless an open() is between, has no TR in the list. One written the same way, from each close() to each close() through no open(), would add [7, 3, 4, 8] and [7, 3, 5, 7] on (b).
+
+Remember
+Five dynamic TRs, each trying to violate a rule (TR 5 targets rule 6; rule 5 has none). In a correct program every one is infeasible.
+
+=== Slide 12 (ch8-check-static) ===
+Quick check 2 of 7, Static and dynamic checking
+Notes
+
+Static checking of client graph (a) finds the path [1, 3, 4, 6], from the open() at node 1 to the close() at node 6 with no write(). What does this finding show?
+
+A
+A failure: the program closes the file without writing to it
+B
+A fault, because writing before closing is a must rule
+C
+A possible rule 4 violation that may never actually run
+D
+Nothing, because static checking only reports must rules
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 13 (ch8-check-dynamic) ===
+Quick check 3 of 7, Static and dynamic checking
+Notes
+
+A tester writes the five dynamic test requirements for a client of FileADT and finds that no test can meet any of them. What does that suggest?
+
+A
+The client never runs a forbidden call sequence
+B
+The requirements were written wrongly, since a test requirement must be feasible
+C
+More tests are needed until coverage is reached
+D
+The client has a fault that static checking missed
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 14 (ch8-practice-s2) ===
+Practice, Static and dynamic checking
+Notes
+Mark for review
+Practice questions
+
+4 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+D8-N5
+Below is the control flow graph of a FileADT client, each node labelled with the call it makes. Which path answers rule 3's static question, a path…
+D8-N6
+Below is a FileADT client's graph. Rule 1's static question asks for a path from the start node to a write() that goes through no open(). The answer…
+D8-N7
+Dynamic checking test requirement TR 4, aimed at rule 4, says: cover every path from each open() to each close() that goes through no write(). On the…
+D8-N8
+Why are static methods not enough to check a client against sequencing constraints?
+Start these questions
+Open this section in Practice
+
+=== Slide 15 (ch8-fsm) ===
+Finite state machines
+Notes
+Mark for review
+A finite state machine: a state is a set of values
+Start
+Sequencing constraints
+Static and dynamic checking
+Finite state machines
+Deriving an FSM: Watch
+
+Now the second kind of specification, state behaviour. A finite state machine (FSM) is a graph that describes how software variables change during execution.
+
+Its nodes are states, each a set of values for key variables. Its edges are transitions, the possible changes from one state to another.
+
+On the right, a storm is described by two variables, circulation and windspeed. Each oval is a state; Tropical Depression is every moment with
+
+circulation = yes, windspeed < 39 mph
+
+A storm also has a pressure, but no state mentions it: other variables may exist without being part of the state. Pick a reading to find its state.
+
+Reading 
+circulation yes, wind 30 mph
+circulation yes, wind 55 mph
+circulation yes, wind 90 mph
+circulation yes, wind 120 mph
+circulation no, wind 20 mph
+circulation yes, wind 30 mph, pressure 1004 hPa
+Tropical Depression
+circulation = yes
+windspeed < 39mph
+Tropical Storm
+circulation = yes
+windspeed = 39..73 mph
+Something Else
+circulation = no
+windspeed = 0..38 mph
+Major Hurricane
+circulation = yes
+windspeed >= 110 mph
+Hurricane
+circulation = yes
+windspeed 74..109 mph
+Five states, each a set of values of circulation and windspeed; arrows are the transitions.
+
+Circulation and wind under 39 mph: the Tropical Depression state.
+
+Remember
+FSM: nodes are states (sets of values for key variables), edges are transitions (possible changes in the state).
+[Figure labels: Tropical Depression circulation = yes windspeed < 39mph Tropical Storm circulation = yes windspeed = 39..73 mph Something Else circulation = no windspeed = 0..38 mph Major Hurricane circulation = yes windspeed >= 110 mph Hurricane circulation = yes windspeed 74..109 mph]
+
+=== Slide 16 (ch8-fsm-uses) ===
+Finite state machines
+Notes
+Mark for review
+Where FSMs fit, and where they stop
+
+FSMs can accurately model many kinds of software, listed on the right. Embedded and control software is the classic case: remote controls, appliances, watches, traffic signals.
+
+Drawing one pays off by itself. A tester who draws the FSM of existing software often finds design problems on the way.
+
+Many notations express FSMs. This chapter uses a plain one, close to UML statecharts but not exactly the same.
+
+The limit is size. A program with very many states, such as a graphical user interface, is not practical to model as an FSM.
+
+	
+Fits well	Embedded and control software, abstract data types, compilers and operating systems, web applications
+Notations	UML statecharts, automata, state tables (SCR), Petri nets
+Not practical	Programs with lots of states, such as GUIs
+
+Remember
+FSMs fit embedded software, ADTs, compilers, OSs and web apps; they stop being practical with very many states.
+
+=== Slide 17 (ch8-annotations) ===
+Finite state machines
+Notes
+Mark for review
+Guards and triggers on transitions
+
+FSMs can carry actions: on transitions, on entry to a state and on exit from it. An action may change variables or state a condition on them. This chapter uses two kinds.
+
+A precondition, or guard, is a condition that must be true for a transition to be taken. A triggering event is a change to a variable that causes a transition to be taken.
+
+On the right, the transition from Closed to Open opens an elevator door. Its guard, in blue, is elevSpeed = 0. Its trigger, in amber, is openButton = pressed.
+
+A transition is taken only when its trigger happens while its guard is true. Pressing the button while the elevator moves does nothing.
+
+Closed is the transition's pre-state and Open its post-state; the variables' values before and after it are its before-values and after-values.
+
+Closed
+Open
+open elevator door
+pre: elevSpeed = 0
+trigger: openButton = pressed
+Pressing the button (the trigger) opens the door only if the elevator is not moving (the guard).
+
+Remember
+Guard (precondition): must be true for the transition. Trigger: the variable change that causes it.
+[Figure labels: Closed Open open elevator door pre: elevSpeed = 0 trigger: openButton = pressed]
+
+=== Slide 18 (ch8-cover-fsm) ===
+Finite state machines
+Notes
+Mark for review
+Covering an FSM with the criteria you know
+
+An FSM is a graph, so the graph criteria apply, under new names. State coverage is node coverage: execute every state. Transition coverage is edge coverage: every transition. Transition-pair coverage is edge-pair coverage: every pair of consecutive transitions.
+
+One step comes first. A test path runs from an initial to a final node, but an FSM often has no final node. The tester chooses the initial and final states, sometimes arbitrarily. The figure on the right shortens the storm's five states to TD (Tropical Depression), TS (Tropical Storm), H (Hurricane), MH (Major Hurricane) and SE (Something Else, no circulation). Here the storm starts in TD and ends in SE.
+
+Worked on the right: transition coverage lists the 10 arrows. Four enter SE, and a test stops there, so at least four tests.
+
+Data flow rarely fits: states seldom hold defs or uses, and an FSM models only some variables.
+
+Criterion 
+State coverage (node coverage)
+Transition coverage (edge coverage)
+Transition-pair coverage (edge-pair)
+
+Showing Transition coverage (edge coverage): one row per transition. Change the criterion above to change the rows. The tests, one column each:
+
+t1 = [TD, TS, TD, SE]
+t2 = [TD, TS, H, MH, H, TS, SE]
+t3 = [TD, TS, H, SE]
+t4 = [TD, TS, H, MH, SE]
+
+A + in a cell means that test runs the row's requirement; +! or +d means it does so only with a sidetrip or detour. The # column counts the tests that run the row.
+
+TD
+TS
+SE
+MH
+H
+TR	t1	t2	t3	t4	#
+(TD, TS)	+	+	+	+	4
+(TS, TD)	+				1
+(TD, SE)	+	+d	+d	+d	1
+(TS, SE)	+d	+	+d	+d	1
+(TS, H)		+	+	+	3
+(H, TS)		+			1
+(H, SE)		+d	+	+d	1
+(MH, SE)		+d		+	1
+(MH, H)		+			1
+(H, MH)		+		+	2
+
++ tours directly; +d tours with a detour (only direct tours count here).
+
+All 10 requirements are toured. No test can be left out, so this set is minimal.
+
+Four transitions enter the final state SE, and a test stops there, so at least four tests.
+
+Remember
+State, transition, transition-pair coverage = NC, EC, EPC. Choose initial and final states first.
+[Figure labels: TD TS SE MH H]
+
+=== Slide 19 (ch8-check-guard) ===
+Quick check 4 of 7, Finite state machines
+Notes
+
+In the elevator FSM, the transition from Closed to Open has pre: elevSpeed = 0 and trigger: openButton = pressed. The elevator is moving when someone presses the open button. What happens?
+
+A
+The door opens, because the triggering event occurred
+B
+Nothing: the trigger occurs while the guard is false
+C
+The door opens once the elevator stops
+D
+The FSM moves to Open and then back to Closed
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 20 (ch8-check-cover) ===
+Quick check 5 of 7, Finite state machines
+Notes
+
+The storm FSM is tested with Tropical Depression as the initial state and Something Else (SE) as the final state. Why can no single test path achieve transition coverage?
+
+A
+A test path may not visit a state twice, so the loops need extra tests
+B
+Transition coverage needs a separate test for each transition
+C
+SE has no way out, so each test takes just one of the four transitions into SE
+D
+Hurricane has three outgoing transitions, and a test can take only one of them
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 21 (ch8-practice-s3) ===
+Practice, Finite state machines
+Notes
+Mark for review
+Practice questions
+
+6 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+D8-N9
+A storm FSM has two state variables, circulation and windspeed, and the five states below. State circulation windspeed Tropical Depression (TD) yes <…
+D8-N10
+In an elevator's state machine, one transition carries two annotations: Transition Annotations Closed → Open (open elevator door) elevSpeed = 0…
+D8-N11
+A test set for a finite state machine takes every pair of consecutive transitions at least once. Which criterion does it satisfy, under its state…
+D8-N12
+A thermostat's finite state machine has four states and no final state, since the device runs for ever. What must the tester do before writing test…
+D8-N13
+The storm FSM below is tested from TD (initial) to SE (final), the tester's choice. SE has no outgoing transitions. What is the smallest number of…
+D8-N14
+Why do data flow criteria rarely apply to finite state machines?
+Start these questions
+Open this section in Practice
+
+=== Slide 22 (ch8-watch) ===
+Deriving an FSM: Watch
+Notes
+Mark for review
+A digital watch, and four ways to draw its FSM
+Start
+Sequencing constraints
+Static and dynamic checking
+Finite state machines
+Deriving an FSM: Watch
+
+Where does an FSM come from? Sometimes one was drawn during design, and the tester checks that it still matches the code. Often there is none, and the tester derives one.
+
+The example is class Watch, a digital watch, with its code on the right. Its fields hold three buttons (NEXT, UP, DOWN), three modes (TIME, STOPWATCH, ALARM), the current mode, and three Time objects, each with an hour and a minute.
+
+doTransition(button) handles a press. On NEXT it moves to the next mode; otherwise it calls changeTime(button) on the current mode's time, which adds or takes away one minute.
+
+Four strategies derive an FSM: combining control flow graphs, using the software structure, modelling state variables, and using specifications.
+
+Show 
+Fields and constructor
+doTransition()
+changeTime() in class Time
+public void doTransition (int button)  // Handles inputs
+{
+   switch (mode)
+   {
+      case TIME:
+         if (button == NEXT)
+            mode = STOPWATCH;
+         else
+            watch.changeTime (button);
+         break;
+      case STOPWATCH:
+         if (button == NEXT)
+            mode = ALARM;
+         else
+            stopwatch.changeTime (button);
+         break;
+      case ALARM:
+         if (button == NEXT)
+            mode = TIME;
+         else
+            alarm.changeTime (button);
+         break;
+      default:
+         break;
+   }
+}  // end doTransition()
+Class Watch keeps three times; the inner class Time holds hour and minute.
+
+Remember
+Four strategies: combine CFGs, software structure, state variables, specifications.
+
+=== Slide 23 (ch8-combine-cfgs) ===
+Deriving an FSM: Watch
+Notes
+Mark for review
+Strategy 1: link the control flow graphs
+
+The first instinct of an inexperienced developer is to draw each method's control flow graph and link them. On the right, doTransition is the left box (nodes 1 to 14) and changeTime the right box (nodes 1 to 12).
+
+doTransition calls changeTime at nodes 6, 8 and 10, so a dashed call edge runs from each into changeTime's entry.
+
+Now the way back. A method must return to the call site it came from, so node 12 gets three return edges, to 6, 8 and 10, and the graph cannot say which is taken. That is built-in nondeterminism: several possible next steps and nothing to choose between them. Pick a call site to see it.
+
+Worse, the nodes are statements, not states, so this is not really an FSM. The code must exist first, and the graph does not scale.
+
+changeTime() was called from 
+node 6: watch.changeTime
+node 8: stopwatch.changeTime
+node 10: alarm.changeTime
+doTransition()
+changeTime()
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+1
+2
+2
+4
+4
+6
+6
+8
+8
+10
+10
+12
+Dashed: calls into changeTime and returns out of node 12.
+
+Blue: the call from node 6 and the return it needs. Red: 12 → 8 and 12 → 10 are in the graph too. Nothing in the graph says which return to take, so node 12 is nondeterministic.
+
+doTransition node	Code
+1	switch (mode)
+2, 3, 4	if (button == NEXT), in case TIME, STOPWATCH, ALARM
+5, 7, 9	mode = STOPWATCH, ALARM, TIME
+6, 8, 10	watch, stopwatch, alarm .changeTime (button)
+11, 12, 13	break
+14	end of doTransition
+changeTime 1 to 12	entry at 1, the minute and hour updates in between, exit (return) at 12
+
+Remember
+Linked CFGs: nodes are not states, returns are nondeterministic, the code must exist, no scaling.
+[Figure labels: doTransition() changeTime() 1 2 3 4 5 6 7 8 9 10 11 12 13 14 1 2 2 4 4 6 6 8 8 10 10 12]
+
+=== Slide 24 (ch8-structure) ===
+Deriving an FSM: Watch
+Notes
+Mark for review
+Strategy 2: one state per method
+
+A more experienced programmer may map each method to a state: inMain, inDoTransition and inChangeTime on the right, with transitions labelled by the button and what it changes.
+
+These are not really states. A method is usually an action, something the software does; a state is a situation that lasts.
+
+The drawing shows the trouble through its own question marks. Should inChangeTime go back to inMain? What triggers the return to inDoTransition? The answers depend on who draws it: the strategy is subjective, and different testers get different graphs.
+
+It also needs in-depth knowledge of the implementation, and the detailed design must exist before it can start.
+
+inMain
+inDoTransition
+inChangeTime
+button
+button==NEXT /
+change mode
+button==UP or
+button==DOWN
+??? Not clear what
+triggers this ...
+??? Should inChangeTime
+transit back to inMain???
+button==UP / change
+hour, minute
+button==DOWN /
+change hour, minute
+The question marks are on the original drawing: the structure does not say what triggers these transitions.
+
+Remember
+Software structure: methods as states; subjective, needs deep implementation knowledge and the detailed design.
+[Figure labels: inMain inDoTransition inChangeTime button button==NEXT / change mode button==UP or button==DOWN ??? Not clear what triggers this ... ??? Should inChangeTime transit back to inMain??? button==UP / change hour, minute button==DOWN / change hour, minute]
+
+=== Slide 25 (ch8-state-vars) ===
+Deriving an FSM: Watch
+Notes
+Mark for review
+Strategy 3: model the state variables
+
+State variables
+
+Strategy 3 is more mechanical. It starts from the state variables, the variables whose values define the state; they are usually fixed early in design.
+
+Keep the relevant ones
+
+First identify all of them, then keep the relevant ones. In Watch, the constants NEXT, UP, DOWN, TIME, STOPWATCH and ALARM are really just values, so they go. mode stays, with three values. Each of the three Time objects, watch, stopwatch and alarm, is replaced by its hour and minute.
+
+Count units of time
+
+In theory every combination of values is a different state, and ints have endless values. So count them as units of time, as the book does: an hour takes one of 24 values and a minute one of 60, so one time has 24 × 60 = 1440 values. Three times and the mode give
+
+1440 × 1440 × 1440 × 3 = 8,957,952,000 states
+
+Group values that act alike
+
+Far too many; counting only the 12 hours the watch shows, 12 × 60 = 720 per time, is still far too many. So group values that act alike, which takes real knowledge of the program: 12:00, the rest of the 12 o'clock hour, and 01:00 to 11:59. Three groups per time give 3 × 3 × 3 × 3 = 81.
+
+Only the current mode's time
+
+Last, in each mode only that mode's time is shown and changed: in TIME mode the stopwatch and alarm do not matter. So a state is a mode plus a group of its own time, such as mode = TIME, watch = 12:00. Each mode gives 3 states and no state lies in two modes, so the counts add:
+
+3 (TIME) + 3 (STOPWATCH) + 3 (ALARM) = 9 states
+
+Step through
+Every value
+Units of time
+Groups
+Current mode
+State variable	Values	Count
+mode	TIME, STOPWATCH, ALARM	3
+watch	12:00, 12:01..12:59, 01:00..11:59	3
+stopwatch	12:00, 12:01..12:59, 01:00..11:59	3
+alarm	12:00, 12:01..12:59, 01:00..11:59	3
+
+3. Group values that behave alike: 3 × 3 × 3 × 3 = 81 states
+
+The rollovers at noon and midnight and from one hour to the next are the special cases, so 12:00 stands alone and the rest fall into two ranges.
+
+Remember
+Identify state variables, drop constants, group values: 24 × 60 = 1440 values per time, grouped into 3: 3 × 3 × 3 × 3 = 81; only the current mode's time matters, so 3 + 3 + 3 = 9.
+
+=== Slide 26 (ch8-watch-row) ===
+Deriving an FSM: Watch
+Notes
+Mark for review
+Drawing the transitions: every state meets every button
+
+One procedure
+
+With the states fixed, the transitions come from one procedure:
+
+Take a state and one button.
+Run the code on a value in the state, at the edge of its range.
+See which state the new value falls in, and draw an edge labelled with the button.
+
+From 12:00
+
+On the right this is done in full for the TIME row: three states, two buttons, six steps.
+
+From 12:01..12:59
+
+In a range state, try the end value, 12:59 for up, because inside the range the time stays put.
+
+From 01:00..11:59
+
+Each step reads changeTime: one minute more or less, and the hour rolls over at the edges. The same six edges appear in the STOPWATCH and ALARM rows.
+
+Step through
+Step
+1
+2
+3
+4
+5
+6
+up
+mode = TIME
+watch = 12:00
+mode = TIME
+watch = 12:01..12:59
+mode = TIME
+watch = 01:00..11:59
+Filled: the state we start from. Dashed outline: where the button leads. Blue: the edge drawn in this step.
+
+Step 1 of 6: 12:00 and press up. changeTime adds a minute: 12:01, which lies in 12:01..12:59. Draw up from 12:00 to 12:01..12:59.
+
+Remember
+Transitions: for each state and each button, run the code on the state's edge value and draw an edge to the state it lands in.
+[Figure labels: up mode = TIME watch = 12:00 mode = TIME watch = 12:01..12:59 mode = TIME watch = 01:00..11:59]
+
+=== Slide 27 (ch8-nine-states) ===
+Deriving an FSM: Watch
+Notes
+Mark for review
+Nine states, and a next button with three answers
+
+The full model, on the right, is three such rows, one per mode, with up and down inside each row. To fit, the figure shortens mode STOPWATCH to STOP and the stopwatch variable to stopw.
+
+Now press next in the state mode = TIME, watch = 12:00. The watch moves to mode = STOP. But which of the three stopwatch states? That depends on the stopwatch's value, which this state does not record. So every state has three transitions on next. Click a state to draw them.
+
+This nondeterminism is in the model, not in the code, where the stopwatch's value decides. The 81-state model would not have it.
+
+A smaller nondeterministic model or a larger deterministic one: choosing is a test design decision.
+
+up
+down
+up
+down
+down
+up
+up
+down
+up
+down
+down
+up
+up
+down
+up
+down
+down
+up
+next ×3
+mode = TIME
+watch = 12:00
+mode = TIME
+watch = 12:01..12:59
+mode = TIME
+watch = 01:00..11:59
+mode = STOP
+stopw = 12:00
+mode = STOP
+stopw = 12:01..12:59
+mode = STOP
+stopw = 01:00..11:59
+mode = ALARM
+alarm = 12:00
+mode = ALARM
+alarm = 12:01..12:59
+mode = ALARM
+alarm = 01:00..11:59
+Click a state: its three next transitions are drawn dashed. Up and down are drawn for every state.
+
+From mode = TIME, next goes to mode = STOP, but to which of its three states depends on the stopwatch value, which this state does not record. Three transitions on the same input: nondeterminism.
+
+Remember
+Each of the 9 states has three next transitions: nondeterminism in the model, not in the code. The 81-state model avoids it.
+[Figure labels: up down up down down up up down up down down up up down up down down up next ×3 mode = TIME watch = 12:00 mode = TIME watch = 12:01..12:59 mode = TIME watch = 01:00..11:59 mode = STOP stopw = 12:00 mode = STOP stopw = 12:01..12:59 mode = STOP stopw = 01:00..11:59 mode = ALARM alarm = 12:00 mode = ALARM alarm = 12:01..12:59 mode = ALARM alarm = 01:00..11:59]
+
+=== Slide 28 (ch8-spec-fsm) ===
+Deriving an FSM: Watch
+Notes
+Mark for review
+Strategy 4: start from the specification
+
+Strategy 4 starts from explicit requirements or a formal specification of the behaviour; the tester may write one if none exists.
+
+Watch's specification, in short: it keeps three times, the current time, the stopwatch and the alarm. Next moves from one to the following and back round. Up adds a minute to the time shown and down takes one away. Hours run from 1 to 12.
+
+Each sentence becomes a piece of the FSM, as the table on the right shows, and for Watch the result is the same nine-state model.
+
+FSMs from specifications are usually the cleanest and easiest to understand. Their weakness is shared by all FSM testing: some implementation decisions are not modelled.
+
+The specification says	The FSM gets
+three times: current, stopwatch, alarm	three modes, one time each
+next: current time, stopwatch, alarm, back	next transitions from each mode to the following one
+up and down change the time shown by one minute	up and down transitions inside each mode
+12-hour format, hours 1 to 12	the groups 12:00, 12:01..12:59, 01:00..11:59
+
+Remember
+From the specification: the same nine states for Watch, usually the cleanest FSM.
+
+=== Slide 29 (ch8-tradeoffs) ===
+Deriving an FSM: Watch
+Notes
+Mark for review
+What FSM testing gains and what it costs
+
+Graph coverage on FSMs has two advantages. Tests can be designed before the implementation exists, and analysing an FSM is much easier than analysing source code.
+
+It has three disadvantages. Some implementation decisions are not modelled, so tests can miss them. Deriving an FSM is partly subjective, so results vary from tester to tester.
+
+And tests must be mapped to actual inputs. The names in the FSM, such as next or mode = STOP, may not be the program's names, so each test path is turned into real calls:
+
+next  →  doTransition(NEXT)
+
+The table on the right compares the four strategies.
+
+Strategy	Nodes are	Needs	Main problem
+1. Combine CFGs	statements	the code	not states; return edges nondeterministic; does not scale
+2. Software structure	methods	detailed design, deep knowledge	subjective; methods are actions
+3. State variables	sets of variable values	the design	judgement in grouping values; next is nondeterministic in the 9-state model
+4. Specifications	states named by the spec	requirements	some implementation decisions not modelled
+
+Remember
+Two advantages (early tests, easier analysis); three disadvantages (unmodelled decisions, subjectivity, mapping tests to inputs).
+
+=== Slide 30 (ch8-check-derive) ===
+Quick check 6 of 7, Deriving an FSM: Watch
+Notes
+
+A tester's graph for Watch has a node with three outgoing edges, one back to each place a method is called from, and nothing in the graph says which edge is taken. Which derivation strategy produced it?
+
+A
+Using the software's structure
+B
+Modelling state variables
+C
+Using the specification
+D
+Combining control flow graphs
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 31 (ch8-check-nondet) ===
+Quick check 7 of 7, Deriving an FSM: Watch
+Notes
+
+In the 9-state model of Watch, why does the state mode = TIME, watch = 12:00 have three outgoing transitions on next?
+
+A
+doTransition chooses the next mode at random, so the model shows every choice
+B
+The stopwatch value is not in this state, so any stopwatch state can follow
+C
+Pressing next also changes the watch time, which has three groups
+D
+Watch has three buttons, so every state has one transition per button
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 32 (ch8-practice-s4) ===
+Practice, Deriving an FSM: Watch
+Notes
+Mark for review
+Practice questions
+
+3 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+D8-N15
+Watch has the state variable mode (TIME, STOPWATCH or ALARM) and three times, watch, stopwatch and alarm, each grouped into 12:00, 12:01..12:59 and…
+D8-N16
+A tester draws Watch's finite state machine with one state per method: inMain, inDoTransition and inChangeTime. What is the main weakness of this…
+D8-N17
+Which of these is an advantage of applying coverage criteria to finite state machines?
+Start these questions
+Open this section in Practice
+
+=== Slide 33 (ch8-finish) ===
+End of Chapter 8
+You haven't tried the checks yet.
+0/7
+0 of 7 right first try
+Answer the quick checks to see what to review.
+Start the checks
+Practice Chapter 8
+Start this chapter again
+That was the last chapter
+Mix the book questions from every chapter, or pick a chapter to go back to.
+Practice every chapter
+All chapters
+Key points
+A design specification describes what behaviour the software should show; it is a model, and the implementation may not exactly reflect it.
+A sequencing constraint is a rule on the order in which methods may be called: explicit, implicit (a precondition) or not written, in which case the tester derives it.
+Must: breaking the rule is a fault. Should: a potential fault, the software will not necessarily fail.
+Static checking asks whether the client's graph has a path that breaks a rule, such as [1, 3, 4, 6] (open to close with no write) or [7, 3, 4] (write after close).
+A static violation may be infeasible, and deciding that is undecidable. Dynamic checking writes test requirements that try to violate every rule; if the program is correct, all are infeasible.
+An FSM: nodes are states (sets of values of key variables), edges are transitions. Guards must be true for a transition; triggering events cause it.
+State, transition and transition-pair coverage are node, edge and edge-pair coverage. The tester chooses initial and final states.
+Watch: combining CFGs (not states, return nondeterminism), software structure (subjective), state variables (81 states, 9 when only the current mode's time counts, next is nondeterministic), specifications (cleanest).
+Read: Introduction to Software Testing, 2nd edition: section 7.5
+[Figure labels: 0/7]

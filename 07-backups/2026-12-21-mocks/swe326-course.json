@@ -1,0 +1,21 @@
+{
+ "id": "swe326",
+ "code": "SWE 326",
+ "title": "Software Testing",
+ "school": "KFUPM",
+ "chapters": ["rev", "ch7", "ch8", "ch9", "ch10", "ch11", "ch12", "final"],
+ "dirs": {"rev": "rev", "ch11": "ch11", "ch8": "ch8", "ch9": "ch9", "ch7": "ch7", "ch12": "ch12", "ch10": "ch10", "final": "final"},
+ "tutor": "tutor.md",
+ "synonyms": "synonyms.json",
+ "systems": ["test-graph", "test-logic", "test-practice", "ui-palette", "reading", "code-panel"],
+ "search": "An interactive course on Software Testing (SWE 326, KFUPM): test design and the RIPR model, testability, input space partitioning, graph coverage (structural and data flow) for source code, design elements, specifications and use cases, fuzz testing, and logic coverage for predicates and source code, with step-by-step models, the book's exercises as worked problem sets, and a built-in AI tutor.",
+ "layout": "wide",
+ "look": "desk",
+ "glyphs": {"rev": "graph", "ch11": "logic"},
+ "public": true,
+ "lang": "Java",
+ "qb": {"word": "Book", "guessMark": true, "booklets": true, "title": "Practice questions", "setWord": "the exercise set", "words": {"past": "Past exam", "practice": "Book exercise", "new": "Generated"}, "srcNotes": {"sol": "Authors' published solution.", "ours": "Worked out here and checked with the course's graph and logic engines.", "book": "Checked against the textbook section."}},
+ "home": {"lead": "The final is a paper exam: written problems on graphs from design, specifications and use cases, and on logic coverage, plus multiple-choice questions on the whole course.", "next": true, "practice": {"title": "Practice", "row": "By chapter", "sub": "Questions written for each chapter", "booklets": {"row": "Problem sets", "sub": "The book's exercises, worked on paper, checked step by step"}}},
+ "glossary": "glossary.json",
+ "notation": ["ch11", "ch8", "rev", "ch7", "ch12", "ch9", "ch10", "final"]
+}

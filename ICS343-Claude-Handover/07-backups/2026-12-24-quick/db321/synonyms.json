@@ -1,0 +1,20 @@
+{
+ "key": "primary foreign candidate",
+ "null": "missing empty optional",
+ "crow's foot": "many plural",
+ "diamond": "weak identifying",
+ "bcnf": "boyce-codd",
+ "3nf": "third normal form",
+ "2nf": "second normal form",
+ "1nf": "first normal form",
+ "fd": "functional dependence",
+ "ssd": "flash memory",
+ "hdd": "magnetic disk",
+ "ram": "main memory",
+ "selectivity": "hit ratio",
+ "filter factor": "hit ratio",
+ "clustering index": "primary index",
+ "multi-table": "table cluster",
+ "b+-tree": "b+tree",
+ "fanout": "fan-out"
+}

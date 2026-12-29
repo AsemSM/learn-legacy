@@ -1,0 +1,36 @@
+0 start rem652 
+1 burst rem777 
+2 noise-rate rem651 
+3 redundancy rem674 
+4 detect-or-correct rem689 
+5 codewords rem700 
+6 cube rem673 
+9 distance rem769 
+10 dmin rem748 
+11 linear rem733 
+14 parity-bit rem746 
+15 parity-misses rem690 
+16 parity-2d rem725 
+17 parity-2d-misses rem690 
+20 why-division rem794 
+21 crc-sender rem0 scroll: nt-disp auto 100>28
+22 crc-receiver rem673 
+23 cyclic-table rem696 
+24 poly rem759 
+25 poly-division rem0 
+28 error-pattern rem780 
+29 choose-divisor rem764 
+30 burst-rule rem730 
+31 crc32 rem690 
+34 checksum-idea rem771 
+35 checksum-hex rem0 scroll: nt-disp auto 104>28
+36 checksum-receiver rem752 
+39 fec rem768 
+40 correct-distance rem688 
+41 overlap rem771 
+42 ham-size rem752 
+43 ham-sender rem0 scroll: nt-disp auto 143>28
+44 ham-receiver rem748 
+46 compare rem690 
+48 finish rem0 
+ERR []

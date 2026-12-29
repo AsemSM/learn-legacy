@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ICS 343 Ch3 M3 summary: Module 3: HDLC and PPP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=Source+Sans+3:wght@400;600;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFFFFF;--card:#FFFFFF;--soft:#F2F4F6;--ink:#15181C;--text:#2B2F35;--muted:#5F656D;--line:#DDE1E6;--line2:#EBEDF0;
+  --accent:#2E4A66;--accent-soft:#EBF0F5;--accent-line:#B7C6D5;
+  --amber:#9A7300;--amber-soft:#FAF1CF;--amber-line:#E6D184;--amber-ink:#6B5000;
+  --good:#2A7049;--good-soft:#EEF5F0;--good-line:#B6D5C2;--bad:#B03A2E;--bad-soft:#FBF0EE;--bad-line:#EAC3BC;
+  --mark:#FFE36E;--mark-ink:#15181C;
+  --f-head:"Literata",Georgia,"Times New Roman",serif;--f-read:"Literata",Georgia,"Times New Roman",serif;
+  --f-ui:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;--r:12px}
+[data-theme="dark"]{
+  --bg:#141518;--card:#1B1D21;--soft:#212429;--ink:#E6E7E9;--text:#C8CACD;--muted:#8F949B;--line:#2B2F35;--line2:#22252A;
+  --accent:#A0B4C8;--accent-soft:#1F2731;--accent-line:#3A4B5D;
+  --amber:#D9B65A;--amber-soft:#29241A;--amber-line:#4F4426;--amber-ink:#DCC27A;
+  --good:#86C29C;--good-soft:#18211C;--good-line:#2E4838;--bad:#E39184;--bad-soft:#251B1A;--bad-line:#55322C;
+  --mark:#DCC04F;--mark-ink:#141518}
+*{box-sizing:border-box}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 var(--f-read);-webkit-font-smoothing:antialiased}
+.wrap{max-width:860px;margin:0 auto;padding:28px 22px 90px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;font:600 14px/1.3 var(--f-ui);color:var(--muted)}
+.tgl{font:600 14px var(--f-ui);color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 14px;min-height:40px;cursor:pointer}
+.tgl:hover{border-color:var(--accent-line)}
+h1{font:700 34px/1.2 var(--f-head);color:var(--ink);margin:18px 0 8px;letter-spacing:-.01em}
+.lede{font-size:18px;color:var(--text);margin:0 0 18px}
+h2{font:700 24px/1.25 var(--f-head);color:var(--ink);margin:48px 0 10px;padding-top:14px;border-top:1px solid var(--line)}
+h3{font:600 18.5px/1.3 var(--f-ui);color:var(--ink);margin:26px 0 6px}
+p{margin:0 0 12px}
+b,strong{color:var(--ink)}
+ul,ol{margin:0 0 12px;padding-left:1.3em} li+li{margin-top:.35em} li::marker{color:var(--muted)}
+mark{background:var(--mark);color:var(--mark-ink);padding:.04em .2em;margin:0 -.06em;border-radius:.2em .35em .25em .3em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark b,mark strong,mark code{color:var(--mark-ink);background:none}
+code,.mono{font-family:var(--f-mono);font-size:.86em}
+code{background:var(--soft);padding:.08em .32em;border-radius:5px;color:var(--ink)}
+.toc{font:15px/1.5 var(--f-ui);background:var(--soft);border-radius:var(--r);padding:14px 18px;margin:8px 0 6px}
+.toc b{display:block;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.toc ol{margin:0;columns:2;column-gap:28px}
+.toc a{color:var(--accent);text-decoration:none} .toc a:hover{text-decoration:underline}
+.link{font-style:italic;color:var(--muted);border-left:3px solid var(--accent-line);padding:2px 0 2px 12px;margin:14px 0 4px}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font:15.5px/1.45 var(--f-ui)}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+th{color:var(--ink);font-weight:700;background:var(--soft)}
+td.n,th.n{font-family:var(--f-mono);font-size:14px;white-space:nowrap}
+.tw{overflow-x:auto}
+.f{display:grid;grid-template-columns:minmax(180px,38%) 1fr;gap:4px 18px;background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:var(--r);padding:12px 16px;margin:10px 0 14px}
+.f .eq{font:600 16px/1.5 var(--f-mono);color:var(--ink)}
+.f .what{font:15.5px/1.5 var(--f-ui)}
+.f .what span{display:block;color:var(--muted)}
+.ex{background:var(--soft);border-radius:var(--r);padding:12px 16px;margin:10px 0 16px;font-size:16px}
+.ex>.lbl,.act>.lbl,.warn>.lbl,.err>.lbl{display:block;font:700 12.5px/1.2 var(--f-ui);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.ex pre{font:14px/1.5 var(--f-mono);color:var(--ink);margin:6px 0;white-space:pre-wrap}
+.act{border:1px solid var(--good-line);background:var(--good-soft);border-radius:var(--r);padding:12px 16px;margin:12px 0 16px;font-size:16px}
+.act>.lbl{color:var(--good)}
+.warn{border:1px solid var(--bad-line);background:var(--bad-soft);border-radius:var(--r);padding:12px 16px;margin:12px 0 16px;font-size:16px}
+.warn>.lbl{color:var(--bad)}
+.err{border:1px solid var(--amber-line);background:var(--amber-soft);border-radius:var(--r);padding:12px 16px;margin:12px 0 16px;font-size:16px}
+.err>.lbl{color:var(--amber-ink)}
+.ans{font-weight:700;color:var(--ink)}
+footer{margin-top:50px;font:14px var(--f-ui);color:var(--muted)}
+@media (max-width:620px){.f{grid-template-columns:1fr}.toc ol{columns:1}h1{font-size:28px}body{font-size:16.5px}}
+@media print{
+  :root,[data-theme="dark"]{--bg:#fff;--card:#fff;--soft:#F2F4F6;--ink:#000;--text:#1b1b1b;--muted:#555;--line:#ccc;--accent:#2E4A66;--accent-soft:#F3F6F9;--accent-line:#B7C6D5;--amber-soft:#FBF4DA;--amber-line:#E6D184;--amber-ink:#6B5000;--good:#2A7049;--good-soft:#F2F8F4;--good-line:#B6D5C2;--bad:#B03A2E;--bad-soft:#FCF3F1;--bad-line:#EAC3BC;--mark:#FFE36E;--mark-ink:#000}
+  body{font-size:11pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .wrap{max-width:none;padding:0}
+  .tgl,.toc{display:none}
+  h2{break-after:avoid;margin-top:26px}
+  h3{break-after:avoid}
+  .f,.ex,.act,.warn,.err,table{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="top"><span>ICS 343 · Chapter 3 · Module summary</span><button class="tgl" id="tgl" type="button">Light mode</button></div>
+<h1>Module 3: HDLC and PPP</h1>
+<p class="lede">Flags, stuffing (Module 1) and a CRC (Module 2) are parts, not yet a working link. Two machines on one link must also agree who may send, how frames are numbered, how to say "got it" or "send again", and how to open and close the link. A <b>data-link control (DLC) protocol</b> is that complete rule book. This module follows two: <b>HDLC</b>, which numbers frames and repairs errors itself, and <b>PPP</b>, which drops numbering but adds login and address setup for a home link.</p>
+
+<nav class="toc"><b>Contents</b><ol>
+<li><a href="#modes">HDLC transfer modes: NRM vs ABM</a></li>
+<li><a href="#frames">HDLC frame types and the address field</a></li>
+<li><a href="#control">The control field</a></li>
+<li><a href="#scodes">S-frame codes</a></li>
+<li><a href="#session">An HDLC session</a></li>
+<li><a href="#ppp">PPP: what it does and leaves out</a></li>
+<li><a href="#pppframe">The PPP frame and its size</a></li>
+<li><a href="#phases">PPP transition phases</a></li>
+<li><a href="#protocols">Protocols and protocol-field values</a></li>
+<li><a href="#auth">PAP vs CHAP</a></li>
+<li><a href="#multilink">Multilink PPP</a></li>
+<li><a href="#compare">HDLC vs PPP</a></li>
+<li><a href="#mistakes">Common mistakes and errata</a></li>
+<li><a href="#activities">Class activities: final answers</a></li>
+</ol></nav>
+
+<h2 id="modes">1. HDLC transfer modes: NRM vs ABM</h2>
+<p><b>HDLC</b> (High-level Data Link Control) is <b>bit-oriented</b>: a frame is any number of bits between two flags 01111110, and bit stuffing (a 0 after every five 1s of data) keeps the flag out of the data. Before any frame is sent, the stations must agree who may start talking. HDLC gives two answers, the <b>transfer modes</b>.</p>
+<div class="tw"><table><tr><th></th><th>NRM (normal response mode)</th><th>ABM (asynchronous balanced mode)</th></tr>
+<tr><td>Stations</td><td>Unequal: one <b>primary</b>, one or more <b>secondaries</b></td><td>Equal: two <b>combined</b> stations, each primary and secondary at once</td></tr>
+<tr><td>Who sends</td><td>Primary sends <b>commands</b>; secondaries send only <b>responses</b>, after being polled (P = 1)</td><td>Either end, whenever it has data</td></tr>
+<tr><td>Links</td><td>Point-to-point <b>or multipoint</b></td><td><b>Point-to-point only</b></td></tr>
+<tr><td>Picture</td><td>A teacher and a class</td><td>Two people on a phone call</td></tr></table></div>
+<p><mark>ABM is the common mode today</mark>, because most links join two routers that each have their own traffic; in NRM one would wait for permission.</p>
+
+<p class="link">Whichever mode a link runs, the stations talk in frames, and HDLC has three frame types for three jobs.</p>
+
+<h2 id="frames">2. HDLC frame types and the address field</h2>
+<p>All three types share one skeleton: <b>Flag, Address, Control</b>, then the middle part, then <b>FCS, Flag</b>. The middle decides the type.</p>
+<div class="tw"><table><tr><th>Type</th><th>Middle part</th><th>Job</th></tr>
+<tr><td><b>I-frame</b> (information)</td><td>User data</td><td>Carries data; can also <b>piggyback</b> an acknowledgment in N(R)</td></tr>
+<tr><td><b>S-frame</b> (supervisory)</td><td><b>Nothing</b></td><td>Flow and error control only: "got it", "wait", "send again"</td></tr>
+<tr><td><b>U-frame</b> (unnumbered)</td><td>Management information</td><td>Link management: open and close the link</td></tr></table></div>
+<p>Fields: flag 01111110 at both ends; address; control (1 or 2 bytes, flow and error control, and its first bits give the type); <b>FCS</b> (frame check sequence), a 2- or 4-byte CRC.</p>
+<div class="ex"><span class="lbl">Example</span>An S-frame with a 1-byte address, 1-byte control and 2-byte FCS: 1 + 1 + 1 + 2 + 1 = <b>6 bytes</b> (48 bits), with no user data. Its whole message sits in the 8 control bits.</div>
+<h3>Why one address is enough</h3>
+<p>Every exchange is between the primary and a secondary, and there is only one primary, so its address tells nobody anything. <mark>The address field always holds the secondary's address: a "to" address when the primary sends, a "from" address when the secondary sends.</mark> In ABM it holds the station in the secondary (answering) role.</p>
+
+<p class="link">An S-frame's whole message fits in the control field, and in I-frames the same field carries the numbering. So the control field is where HDLC does its work.</p>
+
+<h2 id="control">3. The control field</h2>
+<p>Read the 8 bits with <b>bit 1 on the left</b>. <mark>The first bits give the type: 0 = I-frame, 10 = S-frame, 11 = U-frame.</mark></p>
+<div class="tw"><table><tr><th>Type</th><th>Bit 1</th><th>Bits 2 to 4</th><th>Bit 5</th><th>Bits 6 to 8</th></tr>
+<tr><td>I-frame</td><td>0</td><td>N(S)</td><td>P/F</td><td>N(R)</td></tr>
+<tr><td>S-frame</td><td colspan="2">1 0, then 2-bit code (bits 3, 4)</td><td>P/F</td><td>N(R)</td></tr>
+<tr><td>U-frame</td><td colspan="2">1 1, then 2 code bits (bits 3, 4)</td><td>P/F</td><td>3 more code bits</td></tr></table></div>
+<div class="f"><div class="eq">N(S) = own frame number<br>N(R) = next frame expected</div><div class="what">Only I-frames have N(S). <mark>N(R) acknowledges every frame up to N(R) − 1.</mark> Both are 3 bits: 0 to 7, then back to 0.</div></div>
+<p><b>P/F</b> (bit 5) is the <b>poll</b> bit in a command ("please answer") and the <b>final</b> bit in a response ("this is my last frame").</p>
+<div class="ex"><span class="lbl">Example</span>Control field 0 000 0 011: bit 1 = 0, so an I-frame. N(S) = 000 = 0. P/F = 0. N(R) = 011 = 3: the sender has received frames 0, 1, 2 and expects 3. One frame carries data and acknowledges three frames the other way.</div>
+<div class="ex"><span class="lbl">Example: wrap-around</span>A sends N(S) = 6, 7, 0, all arrive. B's RR has N(R) = <b>1</b> (after 0 comes 1; 8 does not fit in 3 bits).</div>
+
+<p class="link">An S-frame has no N(S), only a 2-bit code and N(R). The code chooses one of four messages, and it changes what N(R) points at.</p>
+
+<h2 id="scodes">4. S-frame codes</h2>
+<div class="tw"><table><tr><th>Code</th><th>Name</th><th>Meaning of N(R)</th></tr>
+<tr><td class="n">00</td><td><b>RR</b>, receive ready</td><td>ACK: frames up to N(R) − 1 arrived; send N(R) next</td></tr>
+<tr><td class="n">10</td><td><b>RNR</b>, receive not ready</td><td>ACK up to N(R) − 1, but buffer full: stop until RR (flow control)</td></tr>
+<tr><td class="n">01</td><td><b>REJ</b>, reject</td><td>NAK: resend frame N(R) <b>and every frame after it</b></td></tr>
+<tr><td class="n">11</td><td><b>SREJ</b>, selective reject</td><td>NAK: resend <b>only</b> frame N(R)</td></tr></table></div>
+<p><mark>Mind the codes: RR 00, RNR 10, REJ 01, SREJ 11 (not 00, 01, 10, 11).</mark> REJ resends the later frames too because a REJ receiver accepts frames only in order and has thrown the later good ones away. A SREJ receiver keeps them in a buffer.</p>
+<div class="ex"><span class="lbl">Example</span>A sent 3, 4, 5. All fine: <b>RR, N(R) = 6</b>. All fine but buffer full: <b>RNR, N(R) = 6</b>. Frame 4 fails the CRC: <b>REJ, N(R) = 4</b> (A resends 4 and 5), or <b>SREJ, N(R) = 4</b> (A resends only 4).</div>
+
+<p class="link">With the frame types and codes in place, a whole session reads like a phone call: U-frames open and close it, I-frames talk, S-frames say "uh-huh".</p>
+
+<h2 id="session">5. An HDLC session (professor's bank example)</h2>
+<p>Router A sends a file to Router B over a leased line in ABM. U-frames: <b>SABM</b> (set asynchronous balanced mode, "let's talk as equals"), <b>UA</b> (unnumbered acknowledgment, "OK"), <b>DISC</b> (disconnect, "bye").</p>
+<div class="tw"><table><tr><th>#</th><th>Frame</th><th>What it does</th></tr>
+<tr><td>1</td><td>U: SABM (A)</td><td>Ask to open the link in ABM</td></tr>
+<tr><td>2</td><td>U: UA (B)</td><td>Link is up; no data has moved yet</td></tr>
+<tr><td>3</td><td>I: N(S) = 0 (A)</td><td>First part of the file</td></tr>
+<tr><td>4</td><td>I: N(S) = 1 (A)</td><td>Next part, without waiting for an ACK</td></tr>
+<tr><td>5</td><td>S: RR, N(R) = 2 (B)</td><td>"Got 0 and 1, send 2". Control 10 00 0 010</td></tr>
+<tr><td>6</td><td>I: N(S) = 2 (A)</td><td>Corrupted: CRC fails, B discards it</td></tr>
+<tr><td>7</td><td>S: REJ, N(R) = 2 (B)</td><td>"Resend from 2". Control 10 01 0 010</td></tr>
+<tr><td>8</td><td>I: N(S) = 2 (A)</td><td>Resent; CRC passes</td></tr>
+<tr><td>9</td><td>I: N(S) = 0, N(R) = 3 (B)</td><td>B's own data with a <b>piggybacked ACK</b>. Each direction numbers its own frames from 0. Control 0 000 0 011</td></tr>
+<tr><td>10</td><td>U: DISC (A)</td><td>"I am done"</td></tr>
+<tr><td>11</td><td>U: UA (B)</td><td>Link closed</td></tr></table></div>
+<div class="act"><span class="lbl">Class activity C1</span><b>Why one address field?</b> <span class="ans">Only the secondary is ever addressed</span>: the primary writes it as a "to" address, the secondary as a "from" address, and the single primary needs no address.
+<ol type="a"><li><code>0 010 1 110</code>: <span class="ans">I-frame, N(S) = 2, P/F = 1, N(R) = 6</span> (acknowledges up to 5).</li>
+<li><code>10 00 0 011</code>: <span class="ans">S-frame RR, N(R) = 3</span> (frames up to 2 arrived).</li>
+<li><code>10 01 0 101</code>: <span class="ans">S-frame REJ, N(R) = 5</span> (resend from 5). Not RNR, whose code is 10.</li></ol></div>
+
+<p class="link">HDLC numbers every frame and repairs errors itself. PPP makes the opposite choice: no numbering and no repair, but what a home connection needs instead.</p>
+
+<h2 id="ppp">6. PPP: what it does and leaves out</h2>
+<p><b>PPP</b> (Point-to-Point Protocol) is what a home router (earlier, a dial-up modem) uses on its one link to the ISP. It is <b>byte-oriented</b>.</p>
+<div class="tw"><table><tr><th>PPP provides</th><th>PPP does not provide</th></tr>
+<tr><td>A frame format for data</td><td><b>Flow control</b></td></tr>
+<tr><td>Link negotiation and establishment</td><td>Real error control: there is a CRC, but a bad frame is <b>silently discarded</b></td></tr>
+<tr><td>Payloads from several network-layer protocols</td><td><b>Sequence numbers</b> (cannot detect out-of-order frames)</td></tr>
+<tr><td>Optional <b>authentication</b> (login)</td><td>Multipoint addressing (address is always 11111111)</td></tr>
+<tr><td><b>Network-address configuration</b> (IP address)</td><td></td></tr></table></div>
+
+<p class="link">What PPP keeps is a frame that looks much like HDLC's, with one important addition: a protocol field.</p>
+
+<h2 id="pppframe">7. The PPP frame and its size</h2>
+<div class="tw"><table><tr><th>Field</th><th>Size</th><th>Value</th></tr>
+<tr><td>Flag</td><td>1 byte</td><td>01111110 = <b>0x7E</b></td></tr>
+<tr><td>Address</td><td>1 byte</td><td>11111111 = <b>0xFF</b> (broadcast: "the other end")</td></tr>
+<tr><td>Control</td><td>1 byte</td><td>00000011 = <b>0x03</b></td></tr>
+<tr><td>Protocol</td><td>1 or 2 bytes</td><td>What the payload carries (0x0021 = IP)</td></tr>
+<tr><td>Payload</td><td>variable, up to 1500 bytes by default</td><td>Padded if shorter than the agreed size</td></tr>
+<tr><td>FCS</td><td>2 or 4 bytes</td><td>CRC</td></tr>
+<tr><td>Flag</td><td>1 byte</td><td>0x7E</td></tr></table></div>
+<p>Address and control never change, so they carry no real information. <b>Byte stuffing</b>: before any payload byte that looks like the flag (7E) or the escape byte (7D), the sender inserts the escape byte <b>01111101 = 0x7D</b>.</p>
+<div class="f"><div class="eq">size = 1 + 1 + 1 + protocol + payload + escapes + FCS + 1</div><div class="what">protocol = 1 or 2; FCS = 2 or 4; escapes = number of 7E and 7D bytes in the payload. <mark>Only the payload grows from stuffing.</mark></div></div>
+<div class="ex"><span class="lbl">Example</span>100-byte IP packet, no 7E or 7D inside, 2-byte protocol, 2-byte FCS: 1 + 1 + 1 + 2 + 100 + 2 + 1 = <b>108 bytes</b>. On the wire it starts <code>7E FF 03 00 21</code>.</div>
+<div class="ex"><span class="lbl">Example</span>300-byte IP packet holding two 7E bytes and one 7D byte: escapes = 3, payload on the wire 303. Frame = 1 + 1 + 1 + 2 + 303 + 2 + 1 = <b>311 bytes</b>.</div>
+
+<p class="link">Before any frame can carry user data, the link must be set up. PPP tracks how far it has got with transition phases.</p>
+
+<h2 id="phases">8. PPP transition phases</h2>
+<div class="tw"><table><tr><th>Phase</th><th>What happens</th><th>Leaves when</th></tr>
+<tr><td><b>Dead</b></td><td>No carrier on the line</td><td>Carrier detected</td></tr>
+<tr><td><b>Establish</b></td><td>Negotiate options (frame size, login method)</td><td>Options agreed: to Authenticate, or straight to Network if no authentication</td></tr>
+<tr><td><b>Authenticate</b></td><td>Check the user</td><td>Success: to Network. Failure: to Terminate</td></tr>
+<tr><td><b>Network</b></td><td>Configure the network layer (get an IP address)</td><td>Network-layer configuration done</td></tr>
+<tr><td><b>Open</b></td><td><mark>The only phase in which user data flows</mark></td><td>Done</td></tr>
+<tr><td><b>Terminate</b></td><td>Close the link</td><td>Carrier dropped: back to Dead</td></tr></table></div>
+<p>Network comes before Open because a router cannot send IP packets before it has an IP address.</p>
+
+<p class="link">Each phase has its own protocol, and all of them share the same link. The receiver tells them apart only by the protocol field.</p>
+
+<h2 id="protocols">9. Protocols and protocol-field values</h2>
+<p><b>LCP</b> (Link Control Protocol) establishes, maintains, configures and terminates the link. An <b>AP</b> (authentication protocol), PAP or CHAP, checks the user. An <b>NCP</b> (network control protocol) configures one network layer; for IP it is <b>IPCP</b>. That many protocols share one link and the protocol field says which one a payload belongs to is PPP's <b>multiplexing</b>.</p>
+<div class="tw"><table><tr><th>Protocol field</th><th>Protocol</th><th>Phase / role</th><th>Hotel picture</th></tr>
+<tr><td class="n">0xC021</td><td>LCP</td><td>Establish and Terminate</td><td>Agree the house rules; check out</td></tr>
+<tr><td class="n">0xC023</td><td>PAP</td><td>Authenticate (password)</td><td rowspan="2">Show your ID</td></tr>
+<tr><td class="n">0xC223</td><td>CHAP</td><td>Authenticate (challenge)</td></tr>
+<tr><td class="n">0x8021</td><td>IPCP</td><td>Network (get an IP address)</td><td>Get your room key</td></tr>
+<tr><td class="n">0x0021</td><td>IP data</td><td>Open (user data)</td><td>Use the hotel</td></tr>
+<tr><td class="n">0x003D</td><td>Multilink fragment</td><td>Fragment of a logical frame</td><td></td></tr></table></div>
+<p><mark>Memory aid: link and login protocols start with C (C021, C023, C223); IPCP 8021 is IP's 0021 with an 8 in front.</mark></p>
+
+<p class="link">The Authenticate phase has two protocols, and they differ in one thing that matters a lot: whether the password crosses the link.</p>
+
+<h2 id="auth">10. PAP vs CHAP</h2>
+<div class="tw"><table><tr><th></th><th>PAP (Password Authentication Protocol)</th><th>CHAP (Challenge Handshake Authentication Protocol)</th></tr>
+<tr><td>Protocol field</td><td class="n">0xC023</td><td class="n">0xC223</td></tr>
+<tr><td>Steps</td><td><b>2</b>: user sends ID and password; system accepts or denies</td><td><b>3</b>: system sends a random challenge; user returns f(challenge, password); system compares and sends success or failure</td></tr>
+<tr><td>Password on the link?</td><td><b>Yes</b>: an eavesdropper can copy and replay it</td><td><b>Never</b>: a copied response is useless, because the next challenge is different</td></tr>
+<tr><td>Security</td><td>Weak, simple</td><td>Stronger</td></tr></table></div>
+<div class="ex"><span class="lbl">Example: a full PPP session (home router to ISP)</span>
+<pre>Establish     LCP Configure-Request, Configure-Ack     0xC021
+Authenticate  CHAP Challenge, Response, Success        0xC223
+Network       IPCP Configure-Request, address offer    0x8021  (203.0.113.25)
+Open          IP request and web page                  0x0021
+Terminate     LCP Terminate-Request, Terminate-Ack     0xC021
+then carrier drops: Dead</pre></div>
+<div class="act"><span class="lbl">Class activity C2: PAP with a wrong password</span>
+<span class="ans">Dead</span> (no carrier) → <span class="ans">Establish</span>, LCP agrees on PAP, <b>0xC021</b> → <span class="ans">Authenticate</span>, PAP ID and wrong password, rejected, <b>0xC023</b> → <span class="ans">Terminate</span>, LCP, <b>0xC021</b> → <span class="ans">Dead</span> (carrier dropped). Never reached: <span class="ans">Network</span> (no IPCP, no IP address) and <span class="ans">Open</span> (no IP data).
+<div class="tw"><table><tr><th>Phase</th><th>CHAP, right password</th><th>PAP, wrong password</th><th>No login</th></tr>
+<tr><td>Establish</td><td>0xC021</td><td>0xC021</td><td>0xC021</td></tr>
+<tr><td>Authenticate</td><td>0xC223</td><td>0xC023, rejected</td><td>skipped</td></tr>
+<tr><td>Network</td><td>0x8021</td><td>never reached</td><td>0x8021</td></tr>
+<tr><td>Open</td><td>0x0021</td><td>never reached</td><td>0x0021</td></tr>
+<tr><td>Terminate</td><td>0xC021</td><td>0xC021</td><td>0xC021</td></tr></table></div></div>
+
+<p class="link">One protocol-field value, 0x003D, belongs to a special case: one link made of several channels.</p>
+
+<h2 id="multilink">11. Multilink PPP</h2>
+<p>When one point-to-point link is made of <b>several channels</b> (for example bundled telephone lines), <b>multilink PPP</b> cuts one logical PPP frame's payload into fragments and sends each in its own PPP frame (protocol field <b>0x003D</b>) across the channels. Fragments on a faster channel can overtake others, so <mark>multilink PPP needs a sequence number on each fragment</mark>, even though ordinary PPP has none. The number is only for reordering; PPP still has no acknowledgments.</p>
+<div class="ex"><span class="lbl">Example</span>Four fragments on channels 1, 2, 1, 2 with channel 2 1.5 times as fast arrive in the order 2, 1, 4, 3. Without sequence numbers the payload would be rebuilt scrambled.</div>
+
+<p class="link">Side by side, the two protocols show their opposite choices about errors.</p>
+
+<h2 id="compare">12. HDLC vs PPP</h2>
+<div class="tw"><table><tr><th></th><th>HDLC</th><th>PPP</th></tr>
+<tr><td>Oriented</td><td>Bit (bit stuffing)</td><td>Byte (byte stuffing, escape 01111101 = 0x7D)</td></tr>
+<tr><td>Links</td><td>Point-to-point and multipoint</td><td>Point-to-point</td></tr>
+<tr><td>Address</td><td>The secondary ("to" or "from")</td><td>Always 11111111</td></tr>
+<tr><td>Control</td><td>Type, N(S), P/F, N(R)</td><td>Always 00000011</td></tr>
+<tr><td>Numbering</td><td>N(S) and N(R), 0 to 7</td><td>None (multilink fragments only)</td></tr>
+<tr><td>Errors</td><td>CRC, then RR, REJ, SREJ</td><td>CRC only; bad frames silently discarded</td></tr>
+<tr><td>Flow control</td><td>Yes (RNR)</td><td>No</td></tr>
+<tr><td>Link setup</td><td>U-frames: SABM, UA, DISC</td><td>LCP, then PAP or CHAP, then IPCP</td></tr>
+<tr><td>What is inside</td><td>Frame type from control bits</td><td>Protocol field (0x0021 = IP)</td></tr>
+<tr><td>Extras</td><td></td><td>Login and IP address setup</td></tr></table></div>
+<p><mark>HDLC numbers frames and repairs errors itself. PPP has no numbers and drops bad frames, but adds login and IP address setup.</mark> Both assume the order of speaking is settled; Module 4 asks who may send on a shared broadcast link.</p>
+
+<h2 id="mistakes">13. Common mistakes and errata</h2>
+<div class="warn"><span class="lbl">Watch out</span><ul>
+<li>Reading N(R) as the last frame received. It is the <b>next frame expected</b>: RR N(R) = 5 acknowledges up to 4.</li>
+<li>REJ's N(R) points at the bad frame itself, not the one after it.</li>
+<li>Confusing REJ (resend from N(R), all later frames too) with SREJ (resend only N(R)).</li>
+<li>Swapping the codes: RNR is 10 and REJ is 01.</li>
+<li>Forgetting the wrap: after 7 comes 0.</li>
+<li>Saying ABM works multipoint. ABM is point-to-point only; NRM can be multipoint.</li>
+<li>Saying PPP has flow control or sequence numbers. It has neither (except multilink fragment numbers).</li>
+<li>Mixing 0x8021 (IPCP) and 0x0021 (IP data), or 0xC023 (PAP) and 0xC223 (CHAP).</li>
+<li>Putting authentication after Network. Order: Establish, Authenticate, Network, Open.</li>
+<li>Adding escape bytes to fields other than the payload.</li></ul></div>
+<div class="err"><span class="lbl">Errata</span>The professor's PPP phase diagram (slides 13 and 20) has <b>no arrow for a failed login</b>. His own solution to C2 sends the link from <b>Authenticate to Terminate</b>; use that path.</div>
+
+<h2 id="activities">14. Class activities: final answers</h2>
+<div class="tw"><table><tr><th>Activity</th><th>Final answer</th></tr>
+<tr><td>C1 (one address)</td><td>Only the secondary is addressed ("to" from the primary, "from" from the secondary)</td></tr>
+<tr><td>C1 a, b, c</td><td>I-frame N(S) = 2, P/F = 1, N(R) = 6; S-frame RR N(R) = 3; S-frame REJ N(R) = 5</td></tr>
+<tr><td>C2 (wrong PAP password)</td><td>Dead, Establish (0xC021), Authenticate (0xC023, rejected), Terminate (0xC021), Dead; Network and Open never happen</td></tr></table></div>
+
+<footer>Summary built from the Chapter 3 lesson deck and the professor's slides. Numbers recomputed.</footer>
+</div>
+<script>
+(function(){var h=document.documentElement,b=document.getElementById('tgl');
+try{var s=localStorage.getItem('ics343-sum-theme');if(s)h.setAttribute('data-theme',s);}catch(e){}
+function lab(){b.textContent=h.getAttribute('data-theme')==='dark'?'Light mode':'Dark mode';}
+lab();b.addEventListener('click',function(){var t=h.getAttribute('data-theme')==='dark'?'light':'dark';h.setAttribute('data-theme',t);try{localStorage.setItem('ics343-sum-theme',t);}catch(e){}lab();});})();
+</script>
+</body>
+</html>

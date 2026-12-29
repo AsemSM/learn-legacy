@@ -1,0 +1,604 @@
+Q1. A database uses blocks of 16 kilobytes. It is moved from a disk with sectors of 4 kilobytes to a flash drive with pages of 2 kilobytes. What changes for the database system?
+   A) It must use blocks of 2 kilobytes, because a block cannot be larger than a page.
+   B) It sends the same blocks, and the controller now cuts each one into 8 pages.
+   C) It sends eight small blocks instead of one, so that each block fills one page.
+   D) It sends the same blocks, and each one fills 4 pages as it filled 4 sectors.
+
+Q2. Each row of Book had 2,500 bytes, of which 2,420 were the column Description, in blocks of 4,096 bytes. Now Description is stored in a separate area and the row keeps a link of 20 bytes. Assume that the block of a wanted row is always known. Which query reads more blocks than before?
+   A) The titles of all books
+   B) The average price of all books
+   C) The title and description of one book
+   D) The title and price of one book
+
+Q3. [FIGURE DATA {"sys":"db-store","kind":"heap","ask":true,"table":{"name":"Guest","cols":["Space","GuestName"],"rows":[["1","Huda"],["2","Omar"],["3","Lina"],["4","Sami"],["5","Noor"],["6","Badr"]],"cap":8},"holes":[]}]
+A heap table has six rows in spaces 1 to 6, and the free space behind them is the end of the table. The rows in space 3, then in space 6, then in space 2 are deleted. After that two rows are inserted. What does the free space list look like now?
+   A) Space 3, then the end of the table
+   B) Space 6, then the end of the table
+   C) Space 2, then the end of the table
+   D) Only the end of the table
+
+Q4. [FIGURE DATA {"sys":"db-store","kind":"heap","ask":true,"table":{"name":"Guest","cols":["Space","GuestName"],"rows":[["1","Ali"],["2","Bana"],["3","Cem"],["4","Dana"],["5","Esra"]],"cap":8},"holes":[]}]
+The heap table below is full except for the free space at its end. These steps follow one after another: delete Dana, insert Pia, delete Ali, delete Esra, insert Qays, insert Rana. Then the table is read from the first space to the last. In which order do the names appear?
+   A) Bana, Cem, Pia, Qays, Rana
+   B) Qays, Bana, Cem, Pia, Rana
+   C) Rana, Bana, Cem, Pia, Qays
+   D) Rana, Bana, Cem, Qays, Pia
+
+Q5. [FIGURE DATA {"sys":"db-kit","kind":"rows","tables":[{"name":"Seat","cols":["Position","SeatNumber","Next"],"pk":[],"rows":[["1","10","2"],["2","20","5"],["3","30","4"],["4","40","none"],["5","25","3"]]}]}]
+A sorted table keeps its order with links. The figure shows one block, where "Next" is the position of the next row in sort order. A row with SeatNumber 27 is now stored at position 6. Which addresses are written?
+   A) Position 2 gets 6, and position 6 gets 3
+   B) Position 5 gets 6, and position 6 gets 3
+   C) Position 4 gets 6, and position 6 gets none
+   D) Position 5 gets 6, and position 6 gets 4
+
+Q6. [FIGURE DATA {"sys":"db-store","kind":"split","ask":true,"values":[12,15,21,30,34,40],"insert":33,"cap":6,"noun":"table block"}]
+A block of a sorted table holds at most 6 rows, and this one is full. Rows with the values 33, 31, 32 and 35 are inserted, one after another. A full block splits in two, with half of its rows in each part, before the new row goes in. How many rows are in each block at the end?
+   A) 6 and 4 rows
+   B) 3, 3 and 4 rows
+   C) 3 and 7 rows
+   D) 5 and 5 rows
+
+Q7. Student is a hash table on StudentID with 900 blocks, and no bucket has more than one block. There is no index. StudentID and EmailAddress are both unique. How many blocks are read at most for each query?
+Query 1: SELECT * FROM Student WHERE StudentID = 4471;
+Query 2: SELECT * FROM Student WHERE EmailAddress = 'a@x.org';
+   A) 1 and 1
+   B) 1 and 900
+   C) 900 and 900
+   D) 900 and 1
+
+Q8. Flight is sorted on FlightCode. Index I is on FlightCode and has one entry for each row. Index J is on FareClass and also has one entry for each row. Which description is right?
+   A) Both are primary, because each has an entry for every row
+   B) Both are secondary, because a primary index is sparse
+   C) I is primary and sparse, and J is secondary and dense
+   D) I is primary, J is secondary, and both are dense
+
+Q9. An index block holds 4 entries. A sorted dense index has the two full blocks (ATL, DUB, FRA, HKG) and (LAX, ORD, PHL, SEA). A row with the airport GVA is inserted into the table. What does the index look like afterwards?
+   A) (ATL, DUB) (FRA, GVA, HKG) (LAX, ORD, PHL, SEA)
+   B) (ATL, DUB, FRA, GVA) (HKG, LAX, ORD, PHL) (SEA)
+   C) (ATL, DUB, FRA, HKG) (GVA) (LAX, ORD, PHL, SEA)
+   D) (ATL, DUB, FRA, HKG) (LAX, ORD) (PHL, SEA, GVA)
+
+Q10. Order is sorted on OrderID. It has a sparse index on OrderID and a dense index on CustomerID. One row is deleted. It is not the first row of its block, and no table blocks are merged. In which index is an entry removed or marked as deleted?
+   A) In both indexes
+   B) Only in the index on CustomerID
+   C) Only in the index on OrderID
+   D) In neither index
+
+Q11. Product is a heap table with 3 indexes, on ProductCode, Price and CityName. It has a fourth column, Color, without an index. These four statements each touch one row: insert a row, change a price, delete a row, change a color. How many times is an index entry inserted or marked as deleted?
+   A) 4
+   B) 7
+   C) 8
+   D) 10
+
+Q12. [FIGURE DATA {"sys":"db-store","kind":"binary","ask":true,"blocks":[[5,11,16],[20,26,30],[33,39,45],[47,52,58],[60,66,71],[78,83,88],[91,95,99],[104,110,117],[120,126,130],[133,139,147],[150,158,163]],"find":99}]
+A sorted index has 11 blocks, numbered 0 to 10. A binary search always reads the middle block of the part that is left. When two blocks are in the middle, it takes the one with the lower number. Which blocks does it read to find the value 99?
+   A) 5, then 8, then 6
+   B) 5, then 6
+   C) 5, then 8, then 7, then 6
+   D) 5, then 7, then 6
+
+Q13. Person is a heap table with 4,000 blocks. It has one index, on LastName, with 60 blocks. FirstName is not indexed and not unique. How many blocks are read for this query, which returns one row?
+SELECT LastName FROM Person
+WHERE FirstName = 'Omar';
+   A) 7
+   B) 61
+   C) 4,060
+   D) 4,000
+
+Q14. Flight has 500 blocks and is sorted on FlightNumber, which is unique. There is no index. Flight 803 is in block 120, counting from 1, and it is the only flight of the airline Omni. AirlineName is not unique. How many blocks does a table scan read for each query?
+Query 1: SELECT * FROM Flight WHERE FlightNumber = 803;
+Query 2: SELECT * FROM Flight WHERE AirlineName = 'Omni';
+   A) 120 and 120
+   B) 120 and 500
+   C) 1 and 500
+   D) 500 and 500
+
+Q15. A table with 5,000 rows in 250 full blocks is sorted on CityName, which has 40 different values. The table gets a sparse index on CityName. How many entries does its bottom level have?
+   A) 250
+   B) 40
+   C) 5,000
+   D) 20
+
+Q16. Member is a heap table with a dense index of three levels on CityCode. A query asks for one city, and 12 members live there. Their 12 index entries stand together in one bottom block. No block is in memory. What is the largest number of blocks the query reads?
+   A) 4
+   B) 15
+   C) 13
+   D) 48
+
+Q17. [FIGURE DATA {"sys":"db-store","kind":"tree","ask":true,"unique":true,"per":3,"cap":3,"keys":[105,118,126,140,155,172,180,183,231,260,268,281,300,322,347,365,371,402,410,433,466,480,495,512,530,548,560]}]
+Orders is sorted on OrderID, which is unique, and the index on OrderID is sparse. The figure shows all blocks. What happens when a query asks for OrderID 275?
+   A) One block is read. 275 is not in the top level, so the order does not exist.
+   B) Three blocks are read. Only the table block shows that the order does not exist.
+   C) Two blocks are read. 275 is not in the bottom level, so the order does not exist.
+   D) Four blocks are read. The order may be in the table block of 260 or of 300.
+
+Q18. [FIGURE DATA {"sys":"db-store","kind":"tree","ask":true,"unique":true,"per":3,"cap":3,"keys":[105,118,126,140,155,172,180,183,231,260,268,281,300,322,347,365,371,402,410,433,466,480,495,512,530,548,560]}]
+Orders is sorted on OrderID, which is unique, and the index on OrderID is sparse. The figure shows all blocks. A query has the condition OrderID = 172 OR OrderID = 183. A block that has been read once is not read again. How many blocks are read, index and table together?
+   A) 4
+   B) 6
+   C) 3
+   D) 5
+
+Q19. Sale is a heap table with 200,000 rows in 10,000 blocks of 4,000 bytes. It has a dense index of three levels on PaymentType. A query on one payment type selects 30% of the rows, and they are spread over the whole table. How does the database most likely run it?
+   A) A tree search, which reads 3 index blocks and 1 table block
+   B) An index scan, because PaymentType is in the WHERE clause and indexed
+   C) A binary search, because the bottom level of the index is sorted
+   D) A table scan, which reads at most 10,000 blocks
+
+Q20. A sorted table has a sparse index with two levels. All index blocks are full. One table block has room for exactly one more row. Two rows are inserted one after the other, and both belong in this block. How many levels does the index have after the first and after the second insert?
+   A) 3, then 3
+   B) 2, then 3
+   C) 2, then 2
+   D) 3, then 4
+
+Q21. A dense index has three levels. Two bottom blocks, P and Q, are full and stand under the same middle block. That middle block has room for one more entry, and the top block has plenty of room. One insert goes to P, the next one to Q. How many new index blocks are created in total?
+   A) 2
+   B) 4
+   C) 3
+   D) 5
+
+Q22. A dense index has three levels, and every index block is full. One row is inserted. How long are the branches afterwards, counted in blocks from the top to the bottom?
+   A) The branch of the new entry has 4 blocks, the others have 3.
+   B) All have 3 until the index is reorganized.
+   C) The branches under the split blocks have 4, the others have 3.
+   D) All have 4, also those far from the new entry.
+
+Q23. A sorted table has the full block [20, 24, 30, 37]. The full bottom block of its sparse index is [5, 12, 20, 41]. When a full block splits, its last two values first move to a new block, and then the new value is put in its place. A row with the value 22 is inserted. Which new entries does the index get?
+   A) 22 in the bottom level and 20 one level up
+   B) 30 in the bottom level and 30 one level up
+   C) 30 in the bottom level and 20 one level up
+   D) 22 in the bottom level and 22 one level up
+
+Q24. An index has three levels, and its top block has two entries. After many deletes, the two middle blocks merge into one. Which result agrees with the way indexes stay balanced?
+   A) The merged block becomes the top, and all branches are one block shorter.
+   B) The branches that lost entries become shorter, the others keep their length.
+   C) The bottom level disappears, because deletes remove bottom entries.
+   D) The table pointers move up into the merged block to fill it.
+
+Q25. Booking has a dense index on SeatCode, and all index blocks are full. Which statement can make this index deeper?
+   A) UPDATE Booking SET Price = 90 WHERE SeatCode = 'C17';
+   B) UPDATE Booking SET SeatCode = 'C17' WHERE BookingID = 5;
+   C) DELETE FROM Booking WHERE SeatCode = 'C17' AND Price = 90;
+   D) SELECT Price FROM Booking WHERE SeatCode = 'C17';
+
+Q26. Two dense indexes are on the same column, which is unique. Each bracket is one index block.
+B+tree
+Top level:     [10, 40, 70]
+Bottom level:  [10, 20, 30]  [40, 50, 60]  [70, 80, 90]B-tree (between its values, the top block also has pointers to the bottom blocks)
+Top level:     [40, 70]
+Bottom level:  [10, 20, 30]  [50, 60]  [80, 90]A query looks for the row with the value 40. No block is in memory. How many blocks are read, index and table together?
+   A) B+tree 3, B-tree 3
+   B) B+tree 2, B-tree 3
+   C) B+tree 2, B-tree 2
+   D) B+tree 3, B-tree 2
+
+Q27. Two dense indexes are on the same column, which is unique. Each bracket is one index block.
+B+tree
+Top level:     [10, 40, 70]
+Bottom level:  [10, 20, 30]  [40, 50, 60]  [70, 80, 90]B-tree (between its values, the top block also has pointers to the bottom blocks)
+Top level:     [40, 70]
+Bottom level:  [10, 20, 30]  [50, 60]  [80, 90]A program lists all values by reading only the bottom level, from left to right. What is missing from its list?
+   A) Nothing from either tree
+   B) 40 and 70 from both trees
+   C) 40 and 70 from the B-tree only
+   D) 40 and 70 from the B+tree only
+
+Q28. Rental is an InnoDB table with the primary key RentalID and two foreign keys, CarPlate and CustomerID. No index has been created by hand. Then this statement runs:
+CREATE INDEX PeriodIndex
+ON Rental (StartDate, CarPlate);How many rows does SHOW INDEX FROM Rental; return?
+   A) 2
+   B) 4
+   C) 5
+   D) 3
+
+Q29. Member is an InnoDB table with 800 rows. CityCode is a foreign key and may be NULL. The members live in 25 different cities, and some members have no city. What does SHOW INDEX print in the row of CityCode?
+   A) Non_unique 1, Cardinality 25, Null YES
+   B) Non_unique 0, Cardinality 25, Null YES
+   C) Non_unique 1, Cardinality 800, Null YES
+   D) Non_unique 1, Cardinality 25, Null blank
+
+Q30. EventLog is an InnoDB table without a primary key. Its first index is made with CREATE INDEX TimeIndex ON EventLog (EventTime);. What kind of index is this in the words of the chapter?
+   A) Primary, with a sparse bottom level
+   B) Secondary, with a sparse bottom level
+   C) Secondary, with a dense bottom level
+   D) Primary, with a dense bottom level
+
+Q31. [FIGURE DATA {"sys":"db-store","kind":"explain","ask":true,"rows":[{"select_type":"SIMPLE","table":"Ticket","type":"ALL","possible_keys":"StatusIndex","key":"NULL","ref":"NULL","rows":"900","filtered":"40.00"}]}]
+This is the EXPLAIN result of a query with the condition StatusCode = 'open'. What does it say?
+   A) There is no index that could help with StatusCode.
+   B) StatusIndex was used, and 40% of its entries were read.
+   C) About 40 rows of the table have the status open.
+   D) StatusIndex could be used, but a table scan was chosen.
+
+Q32. How many rows does the result of this EXPLAIN have, and what stands under select_type? Use the chapter's description of the result table.
+EXPLAIN SELECT Title, DueDate
+FROM Loan, Book
+WHERE Loan.BookID = Book.BookID
+  AND Loan.MemberID IN
+    (SELECT MemberID
+     FROM Member, City
+     WHERE Member.CityID = City.CityID
+       AND CityName = 'Taif');
+   A) 4 rows: PRIMARY twice, SUBQUERY twice
+   B) 2 rows: PRIMARY once, SUBQUERY once
+   C) 4 rows: SIMPLE twice, SUBQUERY twice
+   D) 4 rows: PRIMARY once, SUBQUERY three times
+
+Q33. [FIGURE DATA {"sys":"db-store","kind":"explain","ask":true,"rows":[{"select_type":"SIMPLE","table":"Trip","type":"ALL","possible_keys":"DriverID","key":"NULL","ref":"NULL","rows":"40000","filtered":"0.50"},{"select_type":"SIMPLE","table":"Driver","type":"eq_ref","possible_keys":"PRIMARY","key":"PRIMARY","ref":"Trip.DriverID","rows":"1","filtered":"100.00"}]}]
+Trip and Driver are InnoDB tables. DriverID is the primary key of Driver and a foreign key in Trip. This query is slow:
+SELECT DriverName
+FROM Trip, Driver
+WHERE Trip.DriverID = Driver.DriverID
+  AND Trip.TripDate = '2026-05-04';Below is its EXPLAIN result. Which statement is most likely to help?
+   A) CREATE INDEX I1 ON Driver (DriverID);
+   B) CREATE INDEX I1 ON Trip (DriverID);
+   C) CREATE INDEX I1 ON Trip (TripDate);
+   D) CREATE INDEX I1 ON Driver (DriverName);
+
+Q34. An administrator checks four indexes of a busy table that gets many inserts. Which one can be dropped with the least risk?
+EmailIndex is never in the key column for slow queries, but fast queries use it.
+CityIndex is in the key column for one slow query.
+BranchIndex is listed under possible_keys for some queries, but no query, fast or slow, ever has it under key.
+PRIMARY is used in joins only.
+   A) EmailIndex
+   B) BranchIndex
+   C) CityIndex
+   D) PRIMARY
+
+Q35. Reading has 900 million rows. After the indexes have been tuned, one query is still slow. It asks for the average Temperature of all stations with ReadingDate BETWEEN '2026-01-01' AND '2026-01-31', a small part of the table. What fits step 5 of the chapter's process?
+   A) Partition by ranges of ReadingID, since it is the primary key
+   B) Partition by ranges of Temperature, since the query computes with it
+   C) Do not partition, since the query reads a small part of the table
+   D) Partition by ranges of ReadingDate, since the condition is on it
+
+Q36. Member has 800 rows. A query counts the members of each city with GROUP BY CityCode. Before an index was created, EXPLAIN showed key NULL and rows 800. After CREATE INDEX CityIndex ON Member (CityCode); it shows key CityIndex and rows 800. How do you read the new result?
+   A) The rows are read through the index, in the order of the cities.
+   B) The index is useless, because rows is as high as before.
+   C) It is still a table scan, because all 800 rows are read.
+   D) The query returns 800 rows, one for each index entry.
+
+Q37. Account A has 300 and account B has 500. Transaction 1 moves 100 from A to B and commits. Transaction 2 then moves 50 from B to A. It has taken the 50 out of B when a device fails. What do the accounts hold after the rollback?
+   A) A has 200 and B has 550.
+   B) A has 300 and B has 500.
+   C) A has 250 and B has 550.
+   D) A has 200 and B has 600.
+
+Q38. For a test, the concurrency system of a database is switched off, while the recovery system keeps working. Which ACID property loses no support at all?
+   A) Atomic
+   B) Consistent
+   C) Durable
+   D) Isolated
+
+Q39. In which of these stories is there a nonrepeatable read?
+   A) T1 reads X. T1 writes X. T1 reads X.
+   B) T1 reads X. T2 writes Y. T2 commits. T1 reads X.
+   C) T1 reads X. T2 writes X. T2 commits. T2 reads X.
+   D) T2 reads X. T1 writes X. T1 commits. T2 reads X.
+
+Q40. Four salaries are 10, 20, 30 and 40. T1 reads the first two. Then T2 adds 10 to every salary and commits. T1 reads the other two and writes the total. Which statement is right?
+   A) T1 writes 120, and only 140 would be right.
+   B) T1 writes 120, and 100 or 140 would be right.
+   C) T1 writes 100, because it started first.
+   D) T1 writes 140, because T2 committed before it.
+
+Q41. [FIGURE DATA {"sys":"db-tx","kind":"schedule","init":{"X":1,"Y":1},"ops":["T1: read X","T2: read X","T1: write X = 5","T2: read Y","T1: write Y = 6","T2: write X = 7"]}]
+How many pairs of conflicting operations does this schedule have?
+   A) 3
+   B) 4
+   C) 5
+   D) 6
+
+Q42. [FIGURE DATA {"sys":"db-tx","kind":"schedule","init":{"X":1,"Y":1},"ops":["T1: read X","T1: write X = 5","T2: read X","T1: read Y","T2: write Y = 6"]}]
+One operation is moved, and everything else stays. Which move gives an equivalent schedule?
+   A) T2 reads X at the very beginning.
+   B) T2 writes Y just before T1 reads Y.
+   C) T1 writes X just before it reads X.
+   D) T1 reads Y just before T2 reads X.
+
+Q43. [FIGURE DATA {"sys":"db-tx","kind":"schedule","init":{"X":9,"Y":9},"ops":["T1: read X","T2: read Y","T1: Y = X","T1: write Y","T2: X = Y","T2: write X","T1: commit","T2: commit"]}]
+X and Y are both 9 at the start, and after this schedule both are 9 again. Every serial order gives the same final values. Is the schedule serializable?
+   A) No, because its conflicts need T1 first and also T2 first
+   B) Yes, because the final values are those of a serial schedule
+   C) No, because the operations of T1 and T2 are mixed
+   D) Yes, because T1 commits before T2
+
+Q44. [FIGURE DATA {"sys":"db-tx","kind":"schedule","init":{"X":1,"Y":1},"ops":["T3: read Y","T1: read X","T2: write X = 5","T1: commit","T2: write Y = 6","T3: commit","T2: commit"]}]
+Which serial orders are equivalent to this schedule?
+   A) T3, T1, T2 only
+   B) T1, T3, T2 only
+   C) T3, T1, T2 and T1, T3, T2
+   D) None, because T2 conflicts with both
+
+Q45. [FIGURE DATA {"sys":"db-tx","kind":"schedule","init":{"X":10,"Y":6,"Z":0},"ops":["T1: read X","T2: read X","T2: X = X - 4","T2: write X","T2: read Y","T2: Y = Y + 4","T2: write Y","T2: commit","T1: read Y","T1: Z = X + Y","T1: write Z","T1: commit"]}]
+X = 10, Y = 6 and Z = 0. T2 moves 4 from X to Y, and T1 writes the sum of both to Z. What is Z at the end, and could a serial schedule give the same?
+   A) 16, as in both serial schedules
+   B) 20, as in no serial schedule
+   C) 12, as in no serial schedule
+   D) 20, as when T2 runs first
+
+Q46. [FIGURE DATA {"sys":"db-tx","kind":"schedule","init":{"X":1,"Y":1,"Z":1},"ops":["T1: read X","T2: write X = 5","T1: read Z","T2: read Y","T1: write Y = 6"]}]
+This schedule is not serializable. After which change is it still not serializable?
+   A) T2 reads Y at the very end.
+   B) T1 writes Y just after it reads Z.
+   C) T1 reads X and Z just before it writes Y.
+   D) T2 writes X just after T1 reads Z.
+
+Q47. A REPEATABLE READ transaction counts the employees of department 10 and gets 8. It counts again and gets 9. What happened?
+   A) The level failed, because a repeated count must agree.
+   B) It read a row that was never committed.
+   C) It must have changed a row itself.
+   D) Another transaction inserted an employee, which the level allows.
+
+Q48. [FIGURE DATA {"sys":"db-tx","kind":"schedule","init":{"X":1},"ops":["T1: write X = 5","T2: read X","T1: commit","T2: commit"]}]
+In the terms of the recovery system, which kind of schedule is this?
+   A) Strict, because T1 commits before T2
+   B) Cascading, because T2 reads X while T1 is open
+   C) Nonrecoverable, because T2 reads X while T1 is open
+   D) None of the three, because nobody rolls back
+
+Q49. [FIGURE DATA {"sys":"db-tx","kind":"schedule","init":{"X":1},"ops":["T1: write X = 5","T2: write X = 7","T1: commit","T2: commit"]}]
+Nobody reads X in this schedule. Is it strict?
+   A) Yes, because a strict schedule only forbids dirty reads
+   B) Yes, because T1 commits before T2
+   C) No, because T2 writes X before T1 has ended
+   D) No, because T1 and T2 both write X
+
+Q50. [FIGURE DATA {"sys":"db-tx","kind":"schedule","init":{"X":1,"Y":1},"ops":["T1: write X = 5","T1: write Y = 6","T2: read X","T2: commit","T1: commit"]}]
+This schedule is nonrecoverable. Which single move makes it strict?
+   A) T1 commits just before T2 reads X.
+   B) T2 commits at the very end.
+   C) T1 commits just before T2 commits.
+   D) T1 writes Y just before it commits.
+
+Q51. [FIGURE DATA {"sys":"db-tx","kind":"schedule","init":{"X":1,"Y":1},"ops":["T1: read X","T2: write X = 5","T2: write Y = 6","T2: commit","T1: read Y","T1: commit"]}]
+How is this schedule described by the concurrency system and by the recovery system?
+   A) Serializable, and strict
+   B) Serializable, and cascading
+   C) Not serializable, but strict
+   D) Not serializable, and nonrecoverable
+
+Q52. [FIGURE DATA {"sys":"db-kit","kind":"rows","tables":[{"name":"Block 1","cols":["PartNumber","PartName"],"pk":["PartNumber"],"rows":[[11,"Bolt"],[12,"Nut"],[13,"Ring"]]},{"name":"Block 2","cols":["PartNumber","PartName"],"pk":["PartNumber"],"rows":[[21,"Belt"],[22,"Hose"],[23,"Pump"]]}]}]
+The lock scope is a block. T1 is updating row 12, and T2 is reading row 23. Now T3 wants to read row 13, T4 wants to update row 21, and T5 wants to read row 22. Who has to wait?
+   A) Nobody
+   B) T3 only
+   C) T3, T4 and T5
+   D) T3 and T4
+
+Q53. A transaction does the following, in this order: it takes a shared lock on X, takes an exclusive lock on Y, releases X, commits, and releases Y. Which kinds of two-phase locking allow this?
+   A) Basic and strict
+   B) Basic only
+   C) Basic, strict and rigorous
+   D) None of them
+
+Q54. Under basic two-phase locking, T1 writes X, takes its last lock, and releases X. T2 takes a lock on X and reads it. Then T1 rolls back. Which statement is right?
+   A) T1 broke the rules when it released X before its end.
+   B) T2 can go on, because it had a proper lock on X.
+   C) The rules were kept, and T2 has to roll back too.
+   D) The locks prevent T1 from rolling back now.
+
+Q55. T1 gives every lock back as early as its technique allows. It has a shared lock on X and an exclusive lock on Y, takes its last lock at minute 2, needs X and Y until minute 4, and commits at minute 10. At minute 3, T2 asks to write X and T3 asks to read Y. When do they get their locks under strict two-phase locking?
+   A) T2 at minute 4, and T3 at minute 4
+   B) T2 at minute 4, and T3 at minute 10
+   C) T2 at minute 10, and T3 at minute 10
+   D) T2 at minute 10, and T3 at minute 4
+
+Q56. T1 to T5 each hold an exclusive lock on one item: T1 on A, T2 on B, T3 on C, T4 on D and T5 on E. T1 waits for B, T2 waits for C, and T4 waits for A. T3 and T5 are running. T3 now asks for one more item. Which request does not lead to a deadlock?
+   A) A
+   B) B
+   C) D
+   D) E
+
+Q57. [FIGURE DATA {"sys":"db-tx","kind":"schedule","init":{"X":1},"ops":["T1: read X","T2: read X","T1: write X = 5","T2: write X = 8"]}]
+The database uses strict two-phase locking. What happens here?
+   A) Nothing special, because only one data item is used
+   B) T1 writes X, and T2 waits until T1 commits
+   C) A deadlock, because each holds a shared lock that stops the other
+   D) Both write, and the 8 is the final value
+
+Q58. T1 has been running for a long time and holds a lock on X. T2 has waited for X longer than the timeout period. There are no other transactions. What do timeout and cycle detection do?
+   A) Both roll back one of the two transactions.
+   B) Timeout rolls one back, and cycle detection does nothing.
+   C) Cycle detection rolls one back, and timeout does nothing.
+   D) Neither does anything, because T1 will finish.
+
+Q59. [FIGURE DATA {"sys":"db-tx","kind":"schedule","init":{"X":3,"Y":8},"ops":["T1: read X","T2: read Y","T1: Y = X + 1","T2: X = Y * 2","T1: write Y","T2: write X","T1: commit","T2: commit"]}]
+X = 3 and Y = 8 at the start, and the database uses standard snapshot isolation. What are X and Y at the end?
+   A) X = 8 and Y = 4
+   B) X = 16 and Y = 17
+   C) X = 3 and Y = 8
+   D) X = 16 and Y = 4
+
+Q60. [FIGURE DATA {"sys":"db-tx","kind":"schedule","init":{"X":1,"Y":1,"Z":1},"ops":["T1: read X","T2: read Y","T3: read Z","T1: write Y = 5","T2: write Z = 6","T3: write Y = 7","T1: commit","T2: commit","T3: commit"]}]
+Under standard snapshot isolation, the three transactions commit in the order T1, T2, T3. Which of them has to restart?
+   A) T3 only
+   B) T2 only
+   C) T2 and T3
+   D) None of them
+
+Q61. T1 changes X from 5 to 8. All of main memory is then saved to storage media. T2 changes Y from 1 to 6 and commits. Now the operating system fails, and T1 has not committed. What must recovery do with the values on storage media?
+   A) Leave X at 8 and set Y to 6
+   B) Set X back to 5 and leave Y at 1
+   C) Set X back to 5 and set Y to 6
+   D) Leave both, because the disk was not damaged
+
+Q62. After a system failure, for which transaction do the values on storage media already have the right content, so that nothing has to change there?
+   A) T1, which committed after the last checkpoint
+   B) T2, which committed before the last checkpoint
+   C) T3, which made changes before the last checkpoint and never ended
+   D) T4, which made changes before the last checkpoint and rolled back after it
+
+Q63. X is 9 and Y is 4 at the start. An update record shows the original value and then the new value, and an undo record shows the restored value. In one line of this log a single number is wrong. Which line is it?
+1  start T1
+2  update T1, X, 9, 6
+3  start T2
+4  update T2, Y, 4, 8
+5  update T1, X, 6, 2
+6  undo T1, X, 9
+7  undo T1, X, 9
+8  rollback T1
+   A) Line 6
+   B) Line 7
+   C) Line 5
+   D) Line 2
+
+Q64. A transaction reads a row, inserts another row, changes that new row, and then rolls back. How many records does the log contain for this transaction, from its start to its end?
+   A) 4
+   B) 5
+   C) 6
+   D) 7
+
+Q65. [FIGURE DATA {"sys":"db-tx","kind":"log","init":{"X":1,"Y":1,"Z":1},"ops":["T1: write X = 2","T2: read Y","T1: commit","T3: write Y = 5","T3: rollback","T4: write Z = 7"],"parts":["log"]}]
+The log contains these records, and then a checkpoint is taken. Which transactions does the checkpoint record list?
+   A) T1, T2, T3 and T4
+   B) T2 and T4
+   C) T2, T3 and T4
+   D) T4 only
+
+Q66. X is 5. T1 changes it to 8 and later to 3, and then rolls back. By mistake, a program reads the log forward while it restores the original values. What is X at the end?
+   A) 3
+   B) 5
+   C) 0
+   D) 8
+
+Q67. [FIGURE DATA {"sys":"db-tx","kind":"log","init":{"X":7},"ops":["save","T1: write X = 5","T1: rollback","T2: write X = 3","T2: commit","T3: write X = 8","T3: write X = 6","crash"],"parts":["log"]}]
+X is 7 on storage media, and the log below begins at the last checkpoint, where no transaction was active. Then the system fails. Which values are written to X during redo, and which during undo?
+   A) Redo 3, then undo nothing
+   B) Redo 5, 7, 3, 8, 6, then undo 3
+   C) Redo 3, 8, 6, then undo 8, 3
+   D) Redo 5, 7, 3, 8, 6, then undo 8, 3
+
+Q68. [FIGURE DATA {"sys":"db-tx","kind":"log","init":{"X":1,"Y":1,"Z":1},"ops":["T1: write X = 2","T2: write Y = 3","save","T3: write Z = 4","T1: commit","T3: rollback","T4: write X = 9","crash"],"parts":["log"]}]
+The system fails at the end of this log. During redo, the recovery system keeps a list of active transactions. How many names does the list hold when it is at its longest?
+   A) 3
+   B) 1
+   C) 4
+   D) 2
+
+Q69. [FIGURE DATA {"sys":"db-tx","kind":"log","init":{"X":2,"Y":4,"Z":6},"ops":["T1: write X = 4","save","T2: write Y = 9","T2: commit","T1: write Z = 7","crash"],"parts":["log"]}]
+The log below ends with a system failure. What are X, Y and Z after recovery?
+   A) X = 4, Y = 9 and Z = 6
+   B) X = 2, Y = 4 and Z = 6
+   C) X = 2, Y = 9 and Z = 6
+   D) X = 4, Y = 9 and Z = 7
+
+Q70. [FIGURE DATA {"sys":"db-tx","kind":"log","init":{"W":1,"X":1,"Y":1,"Z":1},"ops":["T1: write W = 2","T1: commit","T2: write X = 2","T3: write Y = 2","save","T4: write Z = 2","T3: commit","crash"],"parts":["log"]}]
+The system fails at the end of this log. Where does the undo phase stop reading?
+   A) At the checkpoint
+   B) At start T4
+   C) At start T1
+   D) At start T2
+
+Q71. [FIGURE DATA {"sys":"db-tx","kind":"log","init":{"X":5,"Y":1,"Z":3},"ops":["save","T1: write X = 6","T3: write Y = 2","T1: write Z = 4","crash"],"parts":["log"]}]
+T1 and T3 are both unfinished when the system fails. Which records does the undo phase add to the log, in this order?
+   A) undo T1, Z / undo T1, X / rollback T1 / undo T3, Y / rollback T3
+   B) undo T1, Z / undo T3, Y / rollback T3 / undo T1, X / rollback T1
+   C) undo T1, X / undo T3, Y / undo T1, Z / rollback T1 / rollback T3
+   D) undo T1, Z / undo T3, Y / undo T1, X / rollback T1 / rollback T3
+
+Q72. [FIGURE DATA {"sys":"db-tx","kind":"log","init":{"X":1,"Y":1},"ops":["save","T1: write X = 5","T1: write Y = 6","T1: rollback","T2: write X = 8","T2: commit","crash"],"parts":["log"]}]
+The system fails at the end of this log. How many times does the redo phase write a value into the database?
+   A) 5 times
+   B) 3 times
+   C) 1 time
+   D) 9 times
+
+Q73. Sessions P and Q are both open, with the level READ COMMITTED. In session Q, the administrator runs the statement below. Then Q runs a transaction, P runs a transaction, and P disconnects, connects again and runs another one. Which levels do these three transactions have, in this order?
+SET GLOBAL TRANSACTION
+ISOLATION LEVEL SERIALIZABLE;
+   A) SERIALIZABLE, READ COMMITTED, SERIALIZABLE
+   B) READ COMMITTED, READ COMMITTED, SERIALIZABLE
+   C) SERIALIZABLE, SERIALIZABLE, SERIALIZABLE
+   D) READ COMMITTED, READ COMMITTED, READ COMMITTED
+
+Q74. One session runs these statements. Which isolation levels do transactions A, B and C have?
+SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ;
+SET TRANSACTION ISOLATION LEVEL SERIALIZABLE;
+START TRANSACTION;
+...                -- transaction A
+COMMIT AND CHAIN;
+...                -- transaction B
+COMMIT;
+START TRANSACTION;
+...                -- transaction C
+COMMIT;
+   A) A: SERIALIZABLE, B: REPEATABLE READ, C: REPEATABLE READ
+   B) A: SERIALIZABLE, B: SERIALIZABLE, C: SERIALIZABLE
+   C) A: REPEATABLE READ, B: SERIALIZABLE, C: REPEATABLE READ
+   D) A: SERIALIZABLE, B: SERIALIZABLE, C: REPEATABLE READ
+
+Q75. The table is empty at the start. Which rows are stored at the end, with autocommit OFF and with autocommit ON?
+INSERT row a;
+INSERT row b;
+COMMIT;
+INSERT row c;
+ROLLBACK;
+INSERT row d;
+COMMIT;
+   A) OFF: a, b and d. ON: a, b, c and d.
+   B) OFF: a, b, c and d. ON: a, b and d.
+   C) OFF: a, b and d. ON: a, b and d.
+   D) OFF: d. ON: a, b, c and d.
+
+Q76. Autocommit is ON, and the table Guest is empty. What exists after these statements?
+START TRANSACTION;
+INSERT row a INTO Guest;
+CREATE TABLE Room (...);
+INSERT row b INTO Guest;
+ROLLBACK;
+   A) The table Room, and no row in Guest
+   B) Row a and the table Room
+   C) Row a, row b and the table Room
+   D) Neither of the rows, and no table Room
+
+Q77. [FIGURE DATA {"sys":"db-tx","kind":"bounds","lines":["START TRANSACTION;","UPDATE 1;","COMMIT AND CHAIN;","UPDATE 2;","ROLLBACK;","UPDATE 3;","ROLLBACK;"],"autocommit":"ON"}]
+Which changes are stored at the end?
+   A) UPDATE 1 only
+   B) UPDATE 1 and UPDATE 3
+   C) UPDATE 1, UPDATE 2 and UPDATE 3
+   D) None of them
+
+Q78. Autocommit is ON, and the table holds rows 1 and 2. Which rows does it hold at the end?
+START TRANSACTION;
+INSERT row 3;
+SAVEPOINT P;
+INSERT row 4;
+ROLLBACK TO P;
+INSERT row 5;
+ROLLBACK;
+INSERT row 6;
+   A) 1, 2, 3 and 6
+   B) 1, 2, 3, 5 and 6
+   C) 1 and 2
+   D) 1, 2 and 6
+
+Q79. Autocommit is ON, and the table is empty. Which actors are stored at the end?
+INSERT actor A;
+START TRANSACTION;
+INSERT actor B;
+SAVEPOINT S;
+DELETE actor A;
+ROLLBACK TO S;
+COMMIT AND CHAIN;
+DELETE actor B;
+ROLLBACK;
+   A) Only A
+   B) Only B
+   C) A and B
+   D) Neither
+
+Q80. In MySQL, a transaction runs these statements, and nothing else is saved in between. Then the power fails. What had reached the storage media?
+START TRANSACTION;
+UPDATE A ...;
+FLUSH TABLES;
+UPDATE B ...;
+FLUSH LOGS;
+   A) The new A and the new B, and the log records of both
+   B) The new A, and the log records of A and B
+   C) The new A, and the log record of B only
+   D) The log records of A and B, and a checkpoint record
+
+Q81. A transaction changes row 1, sets savepoint S and changes row 2. The database then takes a checkpoint. The transaction changes row 3, and the power fails before it commits. Which of its changes are still there after recovery?
+   A) None
+   B) The change of row 1
+   C) The changes of rows 1 and 2
+   D) The changes of rows 1, 2 and 3

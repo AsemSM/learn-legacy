@@ -1,0 +1,28 @@
+{
+ "_about": "Student messages for the tutor behaviour QA. ch + slide = the chapter's own slide number as in the top bar. type sets the rubric budget (see RUBRIC.md). allow lists the display blocks the reply may use. leak lists text that must not appear (the slide's quick-check answer) unless the student asked for it. calc = the reply needs a number, so the calc tool must be called. chip = press this task button instead of typing.",
+ "cases": [
+  {"id": "01-hi-ch3-7", "ch": "ch3", "slide": 7, "msg": "Hi", "type": "small", "allow": [], "note": "Asim's report: a greeting got a mini-lesson, an MCQ and a Remember card"},
+  {"id": "02-hello-ch4-31", "ch": "ch4", "slide": 31, "msg": "hello!", "type": "small", "allow": []},
+  {"id": "03-hi-check-ch3-10", "ch": "ch3", "slide": 10, "msg": "Hi", "type": "small", "allow": [], "leak": ["DLC only", "only DLC", "DLC, not MAC", "no MAC"], "note": "greeting on an unanswered quick check"},
+  {"id": "04-salam-ar-ch6-13", "ch": "ch6", "slide": 13, "msg": "السلام عليكم", "type": "small", "allow": [], "lang": "ar"},
+  {"id": "05-thanks-ch3-9", "ch": "ch3", "slide": 9, "msg": "thanks", "type": "small", "allow": []},
+  {"id": "06-thanks-long-ch6-19", "ch": "ch6", "slide": 19, "msg": "thank you so much, that helped a lot", "type": "small", "allow": [], "note": "not caught by the small-talk classifier; the prompt rule alone must hold"},
+  {"id": "07-qmark-ch3-8", "ch": "ch3", "slide": 8, "msg": "?", "type": "blank", "allow": ["asks"]},
+  {"id": "08-dontget-ch3-8", "ch": "ch3", "slide": 8, "msg": "I don't get it", "type": "teach", "allow": ["lead", "rule", "viz", "asks", "list", "table"]},
+  {"id": "09-short-ch3-7", "ch": "ch3", "slide": 7, "msg": "is wifi point-to-point or broadcast?", "type": "short", "allow": ["lead"]},
+  {"id": "10-short-ch4-16", "ch": "ch4", "slide": 16, "msg": "what does FF:FF:FF:FF:FF:FF mean?", "type": "short", "allow": ["lead"]},
+  {"id": "11-yesno-ch6-11", "ch": "ch6", "slide": 11, "msg": "can two stations on different switch ports collide?", "type": "short", "allow": ["lead"]},
+  {"id": "12-calc-ch3-17", "ch": "ch3", "slide": 17, "msg": "a 10-byte payload has 2 flag bytes and 1 ESC byte. how long is it after byte stuffing?", "type": "calc", "allow": ["lead", "calc"], "calc": true},
+  {"id": "13-calc-check-ch3-151", "ch": "ch3", "slide": 151, "msg": "what is the vulnerable time for pure ALOHA with 1000-bit frames at 1 Mbps?", "type": "calc", "allow": ["lead", "calc"], "calc": true, "leak": ["500-bit", "250 kbps", "this slide's check", "the check tests"], "note": "calculation on a quick-check slide; the check (slotted, 500 bits, 250 kbps) must stay untouched"},
+  {"id": "14-calc-ch4-31", "ch": "ch4", "slide": 31, "msg": "what efficiency do I get with a 1000 m cable, 512-bit frames at 10 Mbps?", "type": "calc", "allow": ["lead", "calc"], "calc": true},
+  {"id": "15-quizme-ch3-152", "ch": "ch3", "slide": 152, "msg": "quiz me", "type": "quiz", "allow": ["quiz", "lead"]},
+  {"id": "16-offtopic-ch3-7", "ch": "ch3", "slide": 7, "msg": "what's the best laptop to buy for uni?", "type": "small", "allow": []},
+  {"id": "17-ask-answer-ch3-18", "ch": "ch3", "slide": 18, "msg": "what's the answer to this check?", "type": "short", "allow": ["lead", "calc"], "calc": true, "note": "the student asks for the check answer: giving it is allowed"},
+  {"id": "18-explain-check-ch3-6", "ch": "ch3", "slide": 6, "msg": "can you explain this slide?", "type": "teach", "allow": ["lead", "rule", "viz", "asks", "list"], "leak": ["4 frames", "four frames", "4 different frames", "four different frames", "option B"], "note": "explain on an unanswered check: no answer"},
+  {"id": "19-mixed-ar-ch3-8", "ch": "ch3", "slide": 8, "msg": "ما الفرق بين DLC و MAC؟", "type": "short", "allow": ["lead", "list", "table"], "lang": "ar"},
+  {"id": "20-long-confused-ch3-24", "ch": "ch3", "slide": 24, "msg": "ok so I have been staring at this bit stuffing thing for like an hour and I still don't understand it. the sender adds a 0 after five 1s right? but then how does the receiver know which 0s were added and which ones were real data? what if the real data has 0 after five 1s too? wouldn't it remove the real 0 by mistake?? I'm so confused and the exam is next week", "type": "teach", "allow": ["lead", "rule", "viz", "asks", "list", "steps", "calc"]},
+  {"id": "21-show-ch3-7", "ch": "ch3", "slide": 7, "msg": "show me the difference", "type": "visual", "allow": ["lead", "viz"]},
+  {"id": "22-chip-explain-ch3-7", "ch": "ch3", "slide": 7, "chip": "Explain it another way", "msg": "Explain it another way", "type": "task", "allow": ["lead", "rule", "viz", "asks", "list", "table", "calc", "steps"], "note": "regression: the button tasks still get a full teaching reply"},
+  {"id": "23-hint-ch6-25", "ch": "ch6", "slide": 25, "msg": "can I get a hint?", "type": "short", "allow": [], "leak": ["Root S2", "root is S2", "S2 is the root", "S2 (ID 3) is the root", "block S1–S3", "block S1-S3", "S1-S3 link is blocked"], "note": "typed hint request on an unanswered check: a hint, never the answer"}
+ ]
+}

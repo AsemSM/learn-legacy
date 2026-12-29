@@ -1,0 +1,2412 @@
+=== Slide 1 (rev-start) ===
+SWE 326, Chapter 1
+Revision: how a tester chooses tests and knows when to stop
+
+A program has more inputs than anyone could ever run. How does a tester pick a small set of tests and defend it as enough? Every section here is one step of the answer.
+
+The first six sections are quick reading: why we test, how a fault becomes a failure, what a test case holds, criteria, testability and input space partitioning. Their facts sit in tables on the right.
+
+The last five slow down. Graphs, prime paths, touring, data flow and control flow graphs return in later chapters, so each method is done in full on a worked example.
+
+Section	What you will be able to do
+Why we test	Name the test level for each development activity; tell validation from verification
+Faults and RIPR	Say whether a test reaches, infects, propagates and reveals
+Test cases and MDTD	Name every part of a test case and every test task
+Criteria and subsumption	Read a coverage definition; tell minimal from minimum
+Testability	Name the factors and the designs that help
+Input space partitioning	Check a partition; count tests for each criterion
+Graphs to source code	List test requirements, prime paths and du-paths; build a control flow graph and tour it
+
+Remember
+Two questions run through everything: which tests, and how many are enough.
+
+=== Slide 2 (rev-why-test) ===
+Why we test
+Notes
+Mark for review
+Software failures cost lives and money, and late faults cost most
+Start
+Why we test
+Faults and RIPR
+Test cases and MDTD
+Criteria and subsumption
+Testability
+Input space partitioning
+Graphs and paths
+Structural coverage
+Prime paths and touring
+Data flow
+Graphs for source code
+
+Faulty software kills people. The Therac-25 radiation therapy machine (1982) had a race condition that sometimes gave doses up to 250 times higher than normal; at least three patients died. The Ariane 5 rocket (1996) exploded 37 seconds after liftoff because of an unhandled floating-point conversion. Its guidance system had worked on Ariane 4, whose flight plan never triggered the bug, so it was reused without testing.
+
+Faults also cost more the longer they hide. Most appear in design and implementation, yet many are only detected in system testing, where a fix costs ten times as much (right). The cost of not testing is far higher than the cost of testing.
+
+Phase where a fault is found and fixed	Relative cost
+Requirements, design, unit testing	1 unit
+Integration testing	5 units
+System testing	10 units
+After deployment	50 units
+
+Faults appeared: about 10% in requirements, 40% in design, 50% in implementation. Detected: only about 5% in requirements, over 35% in system testing.
+
+Remember
+Therac-25: race condition. Ariane 5: unhandled conversion, reused untested. Late faults cost most.
+
+=== Slide 3 (rev-v-model) ===
+Why we test
+Notes
+Mark for review
+What should be tested: a test level for every development activity
+
+Tests can be designed from requirements, design documents or code, so testing is not one step at the end. The V model pairs each development activity with the test level that checks its product; test design information flows across the V as soon as each activity ends.
+
+Acceptance testing checks the software against the requirements (the users' needs) and system testing against the architectural design. Integration testing checks that the modules of a subsystem communicate correctly, module testing checks one class or file in isolation, and unit testing checks single methods. Each level hunts a different kind of fault. So what should be tested? Everything.
+
+Requirements
+analysis
+Acceptance
+test
+Architectural
+design
+System
+test
+Subsystem
+design
+Integration
+test
+Detailed
+design
+Module
+test
+Implementation
+Unit
+test
+test design
+information
+Each activity on the left hands test design information to the level on the right that will check its product.
+
+Remember
+Requirements: acceptance. Architecture: system. Subsystem design: integration. Detailed design: module. Implementation: unit.
+[Figure labels: Requirements analysis Acceptance test Architectural design System test Subsystem design Integration test Detailed design Module test Implementation Unit test test design information]
+
+=== Slide 4 (rev-vv-beizer) ===
+Why we test
+Notes
+Mark for review
+Validation, verification, and five levels of thinking about testing
+
+Validation: are we building the right product? The software should do what the user really requires. Verification: are we building the product right? It should conform to its specification. If a spec forgets that users want the front lights controlled on their own, the lights pass verification yet fail validation: validation exposes flaws in specifications.
+
+Beizer ranked ways of thinking about testing in five levels (right). Level 2 has no stopping rule, because correctness cannot be shown: testing shows only the presence of failures, not their absence, and finding all failures is undecidable (no program can always settle it). Level 3 sets testers against developers; level 4 accepts that some risk always remains and works to reduce it.
+
+Level	Testing is ...
+1	no different from debugging
+2	to show correctness
+3	to show that the software does not work
+4	not to prove anything specific, but to reduce the risk of using the software
+5	a mental discipline that helps all IT professionals develop higher quality software
+
+Some texts number the same levels 0 to 4; the order is what matters.
+
+Remember
+Validation: the right product. Verification: the product right. Testing shows the presence of failures, never their absence.
+
+=== Slide 5 (rev-practice-s1) ===
+Practice, Why we test
+Notes
+Mark for review
+Practice questions
+
+One key question from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+R1-N3
+KEY
+In the V model, which test level checks the product of each development activity?
+Start these questions
+All 3 questions on this section
+
+=== Slide 6 (rev-fault-error-failure) ===
+Faults and RIPR
+Notes
+Mark for review
+Fault, error, failure
+Start
+Why we test
+Faults and RIPR
+Test cases and MDTD
+Criteria and subsumption
+Testability
+Input space partitioning
+Graphs and paths
+Structural coverage
+Prime paths and touring
+Data flow
+Graphs for source code
+
+A fault (defect, bug) is a flaw in the code, design or requirements that may cause incorrect behavior. It is static: it sits in the text whether or not anything runs.
+
+A software error is an incorrect internal state that is the manifestation of some fault. The state is the value of every live variable (one that is in scope and may still be read) plus the program counter (which statement runs next).
+
+A failure is the observable incorrect behavior of the software. The table follows one fault, in the method square on the right, through all three.
+
+Finding the fault behind a failure is debugging; testing only runs the software and watches.
+
+int square (int x) {
+  if (x == 0)
+    return 0;
+  else
+
+    return x*2;    // fault
+}
+Word	Where it lives	In square
+Fault	In the text of the program	return x*2; where x*x was meant
+Error	In the running state	square returns 6 for x = 3; the correct state holds 9
+Failure	In what the outside world sees	The program reports 6 instead of 9
+
+Remember
+Fault: a static flaw. Error: an incorrect internal state. Failure: observable incorrect behavior.
+
+=== Slide 7 (rev-ripr-walk) ===
+Faults and RIPR
+Notes
+Mark for review
+Four inputs, four places a fault can hide: the RIPR model
+
+The program and its fault
+
+The program on the right adds a and b, squares x, and prints the larger result. square has a fault: x*2 where x*x was meant. Each input below stops at one condition of the RIPR model.
+
+Not reached
+
+With x = 0 the faulty line never runs.
+
+Reached, but no error
+
+With x = 2 it runs, but x*2 = x*x = 4: no error.
+
+An error the output hides
+
+With x = 3, a = b = 10 there is an error (6, not 9), but r1 = 20 wins: the output is right.
+
+A failure
+
+With x = 3, a = b = 2, 6 beats r1 = 4: the output is wrong. A failure is seen only if a test reaches the fault, infects the state, propagates the error to the output, and the tester reveals it by checking that part of the output.
+
+Step through
+x = 0
+x = 2
+x = 3, a = b = 10
+x = 3, a = b = 2
+x = 3, a = b = 2, output unchecked
+int square (int x) {
+  if (x == 0)
+    return 0;
+  else
+
+    return x*2;    // fault
+}
+int add (int a, int b) {
+  return a+b;
+}
+// r1 = add (a, b);  r2 = square (x);
+// the program uses the larger of r1 and r2
+r1 = 4, r2 = 6 (correct: 9). The program uses 6; a correct program would use 9.
+yes · Reachability
+return x*2; runs, since x is not 0.
+yes · Infection
+After the line, r2 is 6 where the correct state holds 9.
+yes · Propagation
+The wrong 6 is the larger value, so the output is wrong.
+yes · Revealability
+The test compares the output with the expected 9 and sees the failure.
+The faulty line is marked. Each input stops at a different RIPR condition; the last one shows a failure nobody sees.
+
+Remember
+Reachability, Infection, Propagation, Revealability: all four must hold before a fault shows as a failure.
+
+=== Slide 8 (rev-check-ripr) ===
+Quick check 1 of 6, Faults and RIPR
+Notes
+
+For the square/add program, a test uses x = 5, a = 20, b = 10. square returns 10 where 25 is correct, and the program prints 30, which is the right answer. Which RIPR condition does this test fail?
+
+A
+Reachability: the faulty line never runs for this input
+B
+Infection: the state stays correct after the faulty line
+C
+Propagation: the wrong value never reaches the output
+D
+Revealability: the tester checks the wrong part of the output
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 9 (rev-practice-s2) ===
+Practice, Faults and RIPR
+Notes
+Mark for review
+Practice questions
+
+One key question from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+R1-B1
+KEY
+findLast should return the last index of y in x, or -1. public int findLast (int[] x, int y) { for (int i=x.length-1; i > 0; i--) { if (x[i] == y) {…
+Start these questions
+All 5 questions on this section
+
+=== Slide 10 (rev-test-case-parts) ===
+Test cases and MDTD
+Notes
+Mark for review
+A test case is more than input values
+Start
+Why we test
+Faults and RIPR
+Test cases and MDTD
+Criteria and subsumption
+Testability
+Input space partitioning
+Graphs and paths
+Structural coverage
+Prime paths and touring
+Data flow
+Graphs for source code
+
+A test case holds more than inputs. Its core is the test case values, the inputs the test is designed around, and the expected results, what a correct program produces. A test oracle compares the two and says pass or fail.
+
+Prefix values come first and put the software into the right state. Postfix values come after: verification values to see the results, and exit values to stop the program or return it to a stable state.
+
+Each part serves one RIPR condition (table, right). Take an online shop that estimates the shipping cost of a shopping cart. To test that estimate, the prefix builds a cart for a preferred customer, the values pick overnight shipping, the postfix asks for the total, and the expected result reveals any difference.
+
+Part	What it is	Serves
+Prefix values	Inputs that put the software in the right state	Reachability
+Test case values	The inputs the test is designed around	Infection
+Postfix values	Verification values, then exit values	Propagation
+Expected results	What a correct program produces	Revealability
+Term	Meaning
+Test case	Test case values, prefix values, postfix values and expected results for one complete run and evaluation
+Test set	A set of test cases
+Executable test script	A test case prepared to run automatically and produce a report
+
+Remember
+Prefix: reach. Test case values: infect. Postfix (verification, exit): propagate. Expected results: reveal.
+
+=== Slide 11 (rev-mdtd-tasks) ===
+Test cases and MDTD
+Notes
+Mark for review
+Who designs the tests: four tasks and two ways to design
+
+Tests can be designed from the inside or the outside. White-box testing uses the program's internals: branches, loops, state. Black-box testing works from the specification and requirements. Grey-box testing sits between, for example working from design documents.
+
+Building tests splits into four tasks, each needing different skills (table, right): test design, test automation, test execution and test evaluation.
+
+Design comes in two kinds. Criteria-based design picks values that satisfy a coverage criterion: technical and mathematical. Human-based design picks values from domain knowledge and testing experience.
+
+One criteria-based designer can feed many automators, executors and evaluators, which is why the tasks are kept apart.
+
+Task	What it produces	Needs
+Test design (criteria-based)	Values that meet a criterion	Discrete math, programming, testing
+Test design (human-based)	Values from domain knowledge	Knowledge of the domain and of users
+Test automation	Executable test scripts	Programming
+Test execution	Recorded test results	Care; little technical background
+Test evaluation	Pass or fail, reports to developers	Domain, testing, psychology
+
+Remember
+Four test tasks: design (criteria-based or human-based), automation, execution, evaluation.
+
+=== Slide 12 (rev-mdtd-flow) ===
+Test cases and MDTD
+Notes
+Mark for review
+Model-driven test design: from a software artifact to pass or fail
+
+Model-driven test design (MDTD) moves test design up to a model. Follow the figure on the right from the top left: analysis turns an artifact into a model, a criterion yields test requirements, they are refined into specs, values are generated and completed into test cases, then automated, executed and evaluated.
+
+The top half is the design abstraction level, the bottom the implementation abstraction level. Human-based design skips the model.
+
+For code, the model is usually a control flow graph: one node per group of statements, one edge per branch. Test paths through it are chosen first; input values come last. The graph sections later build such graphs in full.
+
+design abstraction level
+implementation abstraction level
+software
+artifact
+model /
+structure
+test
+requirements
+refined requirements
+/ test specs
+input
+values
+test
+cases
+test
+scripts
+test
+results
+pass /
+fail
+analysis
+criterion
+refine
+generate
+prefix,
+postfix,
+expected
+automate
+execute
+evaluate
+human-based
+Criteria-based design goes through a model; human-based design (dashed) reaches the test requirements directly.
+
+Remember
+Artifact, model, requirements, specs, values, test cases, scripts, results, pass or fail.
+[Figure labels: design abstraction level implementation abstraction level software artifact model / structure test requirements refined requirements / test specs input values test cases test scripts test results pass / fail analysis criterion refine generate prefix, postfix, expected automate execute evaluate human-based]
+
+=== Slide 13 (rev-practice-s3) ===
+Practice, Test cases and MDTD
+Notes
+Mark for review
+Practice questions
+
+One key question from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+R1-N5
+KEY
+Which part of a test case does each job?
+Start these questions
+All 2 questions on this section
+
+=== Slide 14 (rev-criteria-structures) ===
+Criteria and subsumption
+Notes
+Mark for review
+Test requirements, criteria, and the four structures
+Start
+Why we test
+Faults and RIPR
+Test cases and MDTD
+Criteria and subsumption
+Testability
+Input space partitioning
+Graphs and paths
+Structural coverage
+Prime paths and touring
+Data flow
+Graphs for source code
+
+The input space is too big to cover, so coverage counts smaller things: nodes, edges, expressions, grammar rules.
+
+Two words make any such measure precise. A test requirement is a specific thing that must be satisfied or covered during testing, such as "execute statement 42". A test criterion is a collection of rules and a process that define test requirements.
+
+TR is the set of test requirements a criterion produces on one artifact, such as the 50 statements of a 50-line method.
+
+Dozens of criteria exist, but they all sit on four structures (right).
+
+Structure	An example	What the example says
+Input domain characterization	A: {0, 1, >1}
+B: {600, 700, 800}
+C: {swe, cs, isa, infs}	Three characteristics of the input, A, B and C, each with its blocks: A a count (zero, one, more than one), B one of three numbers, C one of four majors. Tests pick one block from each.
+Graphs	Nodes and edges of a control flow graph	Tests are paths through the graph that must cover its nodes or edges.
+Logical expressions	(not X or not Y) and A and B	X, Y, A and B are conditions in the program, each true or false. Tests set them so the whole expression comes out true and false in chosen ways.
+Syntactic structures	Stream ::= action*
+action ::= actG | actB	A grammar for valid input. ::= means "is made of", * means "zero or more times", | means "or": a stream is any number of actions, each an actG or an actB. Tests are inputs built from its rules.
+
+Remember
+Test requirement: what must be covered. Criterion: the rules that define TR.
+
+=== Slide 15 (rev-coverage-subsumption) ===
+Criteria and subsumption
+Notes
+Mark for review
+Coverage, infeasible requirements, subsumption, minimal and minimum
+
+Coverage: a test set T satisfies criterion C if and only if for every test requirement tr in TR, at least one test t in T satisfies tr. The coverage level is the satisfied requirements over the size of TR.
+
+Some requirements are infeasible, like a statement in dead code, and deciding feasibility is undecidable for most criteria. So 100% is often out of reach.
+
+C1 subsumes C2 if and only if every test set that satisfies C1 also satisfies C2. Covering every branch covers every statement, so branch coverage subsumes statement coverage.
+
+A satisfying set is minimal if no single test can be removed, and minimum if no smaller set satisfies TR at all.
+
+If C1 subsumes C2 and ...	Then
+T1 satisfies C1	T1 also satisfies C2 (that is the definition)
+T2 satisfies C2	T2 need not satisfy C1
+T2 reveals a fault	T1 need not reveal it: subsumption compares requirements, not fault finding
+
+Remember
+Satisfy C: every tr met by at least one test. Minimal: no test can go. Minimum: no smaller set exists.
+
+=== Slide 16 (rev-check-minimal) ===
+Quick check 2 of 6, Criteria and subsumption
+Notes
+
+TR = {a, b, c}. T = {t1, t2} where t1 meets a and b, and t2 meets b and c. Some other single test t3 would meet a, b and c. Which statement is true?
+
+A
+T is minimal and minimum, since dropping either test breaks coverage
+B
+T is minimal but not minimum, since a one-test set exists
+C
+T is minimum but not minimal, since t3 shows T is too big
+D
+T is neither, since b is met by both of its tests
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 17 (rev-practice-s4) ===
+Practice, Criteria and subsumption
+Notes
+Mark for review
+Practice questions
+
+3 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+R1-B5
+Criterion C1 subsumes C2. Test set T1 satisfies C1 and test set T2 satisfies C2, on the same program P. True or false?
+R1-N7
+A flavor criterion gives one TR per flavor: six TRs. Tangerine beans are too rare to find, so a test set tastes the other five flavors. What is its…
+R1-N8
+Which of these are among the four structures that test criteria are defined on? Select all that apply.
+Start these questions
+Open this section in Practice
+
+=== Slide 18 (rev-testability) ===
+Testability
+Notes
+Mark for review
+Testability: how easily testing can reveal a fault
+Start
+Why we test
+Faults and RIPR
+Test cases and MDTD
+Criteria and subsumption
+Testability
+Input space partitioning
+Graphs and paths
+Structural coverage
+Prime paths and touring
+Data flow
+Graphs for source code
+
+Testability is the degree to which a system or component makes it easy to set test criteria and to run tests that check them. If it is hard to test, it is probably hard to maintain.
+
+Two factors decide most of it. Observability is how easily we can see a program's behavior: its outputs and its effects on the environment and other components. Controllability is how easily we can give it the inputs it needs.
+
+Embedded software scores low on both: no human-readable output, and inputs from sensors that may be hard or dangerous to drive. Simulation software that bypasses the hardware is the usual fix.
+
+The table adds the three other factors.
+
+Factor	The question it asks	Example
+Observability	Can you see what the system is doing internally?	Logging, metrics, meaningful error messages
+Controllability	Can you control the state of the system easily?	APIs for setup and teardown, dependencies a test can swap for a stand-in
+Decomposability	Can you isolate components for testing?	Modular design, separation of concerns
+Stability	Does the software change often in ways that break tests?	Brittle tests vs resilient tests
+Understandability	Can testers understand how the system works?	Documentation, clear code, consistent naming
+
+Remember
+Testability factors: observability, controllability, decomposability, stability, understandability.
+
+=== Slide 19 (rev-testable-design) ===
+Testability
+Notes
+Mark for review
+Designing testable software, and what it costs
+
+A test often replaces a real part, such as a database or a payment service, with a stand-in called a test double. A stub returns fixed answers; a mock also records how it was called, so the test can check those calls.
+
+Four design habits raise testability; each lets a test swap in a double or isolate a part.
+
+Dependency injection pass a class its dependencies, such as its database connection, so a test can hand it a mock
+Separation of concerns GUI, logic and data layer, each testable alone
+Interfaces code against IPaymentGateway, so a stub can replace the real payment service, Stripe
+Low coupling, high cohesion split a UserService that does auth, profile and logging into three services
+
+None of this is free. The table lists the challenges and trade-offs: performance, security, complexity and granularity.
+
+Challenge	Why
+Cost vs benefit	Extra effort up front; the return is not visible in the short term
+Existing codebases	Often lack modularity; refactoring may cost more than it returns
+Time pressure	Testability may be sacrificed for speed to market
+Trade-off	The tension
+Testability vs performance	Extra logging or instrumentation can slow the system
+Testability vs security	Exposing internal state for tests may widen the attack surface
+Testability vs complexity	Too many testing hooks or layers overcomplicate the design
+Granularity of tests	Fine-grained tests find more defects but cost more to maintain
+
+Remember
+Dependency injection, separation of concerns, interfaces, low coupling with high cohesion. Trade-offs: performance, security, complexity, granularity.
+
+=== Slide 20 (rev-practice-s5) ===
+Practice, Testability
+Notes
+Mark for review
+Practice questions
+
+One key question from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+R1-N9
+KEY
+Which testability factor does each example improve?
+Start these questions
+All 2 questions on this section
+
+=== Slide 21 (rev-isp-partitions) ===
+Input space partitioning
+Notes
+Mark for review
+Characteristics, partitions and blocks
+Start
+Why we test
+Faults and RIPR
+Test cases and MDTD
+Criteria and subsumption
+Testability
+Input space partitioning
+Graphs and paths
+Structural coverage
+Prime paths and touring
+Data flow
+Graphs for source code
+
+All testing picks elements from the input space. Input space partitioning, the first criterion family, ignores the implementation.
+
+A characteristic is a property of the input that matters for testing, such as the length of a username. A partition splits the domain on one characteristic into blocks, and a test picks one value per block.
+
+The blocks must be complete (together they cover the domain) and disjoint (no input sits in two blocks). In symbols, disjoint: bi ∩ bj = ∅ for i ≠ j. Complete: the union of all blocks in Bq is the domain D. Here Bq is the partition of characteristic q, the set of its blocks b1, b2, ...
+
+For a program that reports whether a file is sorted ascending, descending or arbitrarily, those three blocks fail: a file of length 0 or 1 is in all three. The fix gives each characteristic one property (right).
+
+Partition	Blocks	Problem
+Order of the file	Ascending; descending; arbitrary	A file of length 0 or 1 is in all three blocks
+Sorted ascending	True (includes length 0 or 1); false	Complete and disjoint
+Sorted descending	True (includes length 0 or 1); false	Complete and disjoint
+
+Remember
+One characteristic per partition; blocks complete and disjoint; one value per block.
+
+=== Slide 22 (rev-idm-steps) ===
+Input space partitioning
+Notes
+Mark for review
+The input domain model in five steps, two ways
+
+Five steps
+
+An input domain model (IDM) groups inputs that should behave the same way. It is built in five steps:
+
+1 identify the testable functions
+2 find all the parameters, including state, files and databases
+3 model the domain: characteristics, each split into blocks
+4 apply a criterion to choose combinations of blocks
+5 refine the combinations into test inputs
+
+Step 3, interface-based
+
+Step 3 has two styles. Interface-based: one characteristic per parameter; simple, but blind to relations between parameters.
+
+Step 3, functionality-based
+
+Functionality-based: characteristics from the behavior, such as transferAmount ≤ balance; harder, but often fewer and better tests. The table applies both to findElement.
+
+Step through
+findElement (list, element)	Characteristics and blocks
+Interface-based	element is null (true, false); list is empty (true, false)
+Functionality-based	occurrences of element in list (0, 1, >1); element first in list (true, false); element last in list (true, false)
+Ways to find blocks
+Valid and invalid values (a string for an integer input)
+Sub-partition a block (negative and positive)
+Boundaries (array sizes)
+Normal use values
+Enumerated types (student, staff, faculty)
+Then check completeness and disjointness
+
+Remember
+Five steps: functions, parameters, model (characteristics and blocks), criterion, refine to inputs. Interface-based: per parameter. Functionality-based: per behavior.
+
+=== Slide 23 (rev-idm-triang) ===
+Input space partitioning
+Notes
+Mark for review
+Checking an IDM: the triangle classifier
+
+triang (Side1, Side2, Side3) returns Scalene, Isosceles, Equilateral or Invalid. Check two IDMs for it.
+
+Interface-based: each side's relation to 0, with blocks less than, equal to, greater than. That partitions the integers soundly; all combinations give 3 × 3 × 3 = 27 tests. A four-block version (< 0, = 0, = 1, > 1) breaks once sides are doubles: 0.5 fits no block.
+
+Functionality-based: the geometric class. Every equilateral triangle is also isosceles, so the blocks overlap until the second becomes "isosceles, not equilateral". One value per block:
+
+(4, 5, 6)  (3, 3, 4)  (3, 3, 3)  (3, 4, 8)
+
+IDM	Blocks per characteristic	Verdict
+Relation of each side to 0 (int)	< 0, = 0, > 0	Complete and disjoint; all combinations: 27 tests
+Each side, four blocks (double)	< 0, = 0, = 1, > 1	Incomplete: values between 0 and 1
+Geometric classification	scalene, isosceles, equilateral, invalid	Not disjoint: equilateral is isosceles
+Fixed classification	scalene, isosceles not equilateral, equilateral, invalid	Values (4,5,6), (3,3,4), (3,3,3), (3,4,8)
+Four characteristics	Scalene, Isosceles, Equilateral, Valid: each true or false	Another valid design
+
+Remember
+Check every IDM: doubles between 0 and 1, and equilateral inside isosceles, are the classic slips.
+
+=== Slide 24 (rev-idm-fixes) ===
+Input space partitioning
+Notes
+Mark for review
+Three IDMs with mistakes, and their fixes
+
+Practice spotting the two failures, gaps and overlaps, on three specifications. The table on the right gives each fix.
+
+setTemperature (mode, targetTemp, humidityOverride) accepts 45 to 90 degrees and modes HEAT, COOL, OFF. A first IDM forgot OFF, put 70 in two blocks, and had no block for invalid temperatures.
+
+calculateFare (basePrice, age, travelDate) gives students aged 16 to 25 a 20% discount, never on BLACKOUT dates. Blocks "any date" and "blackout dates" overlap: a blackout date is also any date.
+
+validateParking (permitCode, currentHour) checks a permit such as "RED-2024": a zone, a dash, a year. The hour runs 0 to 23, and the RED zone is closed from 16:00 to 18:00 for cleaning, so zone is one characteristic and hour another. Hour blocks 0 ≤ hour < 16, 16 < hour ≤ 18 and 18 < hour ≤ 23 leave out hour 16 and every invalid hour.
+
+Function	Mistake	Fixed blocks
+setTemperature	OFF missing; 70 in two blocks; no invalid temperatures	mode: HEAT, COOL, OFF; targetTemp: <45, [45, 90], >90; humidity: true, false
+calculateFare	"Any date" overlaps "blackout dates"	age: 0-15, 16-25, 26+; timing: non-blackout, blackout
+validateParking	Hour 16 and invalid hours fit no block	zone: RED-, BLUE-, anything else; hour: <0, 0≤h<16, 16≤h≤18, 18<h≤23, >23
+
+Remember
+Missing values break completeness; shared values break disjointness. Include invalid blocks and check each boundary lands in exactly one block.
+
+=== Slide 25 (rev-isp-criteria) ===
+Input space partitioning
+Notes
+Mark for review
+Step 4: choosing combinations of blocks
+
+Step 4: a criterion decides which combinations of blocks become tests. Write Bi for the number of blocks of characteristic i. The grid on the right uses three characteristics, [A, B], [J, K] and [Y, Z].
+
+All Combinations (ACoC): every combination of blocks. Tests = the product of the Bi; here 2 × 2 × 2 = 8.
+
+Each Choice (EC): every block used in at least one test. At least max Bi tests; here 2.
+
+Pair-Wise (PW): every block of each characteristic combined with every block of each other one. At least the two largest Bi multiplied, here 2 × 2 = 4. Count it: the three characteristics make three pairings (AB with JK, AB with YZ, JK with YZ), each with 2 × 2 = 4 block pairs, so 12 pairs. One test holds one block of each characteristic and so covers 3 pairs, one per pairing: 12 / 3 = 4 tests.
+
+Test configurations
+AJY
+AJZ
+AKY
+AKZ
+BJY
+BJZ
+BKY
+BKZ
+Interaction elements (pairs)
+A
+J
+A
+K
+B
+J
+B
+K
+A
+Y
+A
+Z
+B
+Y
+B
+Z
+J
+Y
+J
+Z
+K
+Y
+K
+Z
+4 tests · degree 2 coverage: 12 / 12 = 100%
+Opens on four tests that cover all 12 pairs. Click a configuration to add or remove it; try the two Each Choice tests AJY and BKZ alone.
+
+For 61 parameters (29 with 2 values, 17 with 3, 15 with 4), all combinations are 7.4 × 1025 tests and pair-wise at least 4 × 4 = 16; choosing a minimum pair-wise set is NP-hard. Each Choice is also written ECC: it is not Edge Coverage.
+
+Remember
+ACoC: the product. EC: at least the largest. PW: at least the two largest multiplied.
+
+=== Slide 26 (rev-isp-base-choice) ===
+Input space partitioning
+Notes
+Mark for review
+t-wise, base choice, and counting on one IDM
+
+t-Wise (TW): every block combined with every block of each group of t characteristics; at least (max Bi)t tests. With t equal to the number of characteristics it is All Combinations.
+
+Base Choice (BC) uses domain knowledge. Pick a base block for each characteristic; the base test uses them all. Each further test changes one characteristic to a non-base block:
+
+BC = 1 + Σ(Bi − 1)
+
+Multiple Base Choice (MBC) allows mi base blocks for characteristic i; M is the number of base tests built from them. On the right, extension has two base blocks (.pdf and .jpg) and size and source one each, so m = 1, 2, 1 and M = 2. Tests can repeat, so this is an upper bound:
+
+MBC = M + Σ M(Bi − mi)
+
+Switch the criterion on the right and watch the count.
+
+Characteristic	Block 1	Block 2	Block 3
+C1: File size	S<1 MB	1 MB≤S≤10 MB	S>10 MB
+C2: Extension	.pdf	.jpg	All other
+C3: Source	Local drive	Cloud storage	
+Criterion 
+All Combinations (ACoC)
+Each Choice (EC)
+Pair-Wise (PW)
+Base Choice (BC)
+Multiple Base Choice (MBC)
+1 + Σ(Bi − 1) = 1 + 2 + 2 + 1 = 6 tests
+(mid, pdf, local)
+(small, pdf, local)
+(big, pdf, local)
+(mid, jpg, local)
+(mid, other, local)
+(mid, pdf, cloud)
+Base choices (bold): 1 MB≤S≤10 MB, .pdf, local drive. Each other test changes exactly one characteristic.
+One IDM, five criteria. Each test is written (size, extension, source).
+
+Remember
+BC: 1 + Σ(B − 1). MBC: M + Σ M(B − m). TW with t = Q is ACoC.
+
+=== Slide 27 (rev-isp-constraints) ===
+Input space partitioning
+Notes
+Mark for review
+Which criterion subsumes which, and step 5: constraints
+
+The figure on the right shows which combination criterion subsumes which. Pair-Wise and Base Choice do not subsume each other; both subsume Each Choice.
+
+Step 5 turns block combinations into inputs, and some combinations are infeasible: a side "less than zero" and the class "scalene" cannot hold together. Such constraints come in two kinds: a block cannot be combined with a block of another characteristic, or it can only be combined with one.
+
+The fix depends on the criterion:
+
+ACoC, PW, TW drop the infeasible combinations
+BC, MBC change a value to another non-base block until it is feasible
+All Combinations
+AC
+t-Wise
+TW
+Multiple Base Choice
+MBC
+Pair-Wise
+PW
+Base Choice
+BC
+Each Choice
+EC
+An arrow points from the stronger criterion to the one it subsumes. There is no arrow between Pair-Wise and Base Choice.
+
+Remember
+Constraints: ACoC, PW and TW drop infeasible combinations; BC and MBC change a non-base value.
+[Figure labels: All Combinations AC t-Wise TW Multiple Base Choice MBC Pair-Wise PW Base Choice BC Each Choice EC]
+
+=== Slide 28 (rev-check-isp) ===
+Quick check 3 of 6, Input space partitioning
+Notes
+
+An IDM has three characteristics with 4, 3 and 2 blocks. How many tests does Base Choice need?
+
+A
+24
+B
+12
+C
+7
+D
+4
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 29 (rev-practice-s6) ===
+Practice, Input space partitioning
+Notes
+Mark for review
+Practice questions
+
+One key question from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+R1-B8
+KEY
+Characteristics: Value 1 {< 0, 0, > 0}; Value 2 {< 0, 0, > 0}; Operation {+, −, ×, ÷}. How many tests does each criterion need?
+Start these questions
+All 7 questions on this section
+
+=== Slide 30 (rev-graph-def) ===
+Graphs and paths
+Notes
+Mark for review
+What a graph is, and when it is not a valid one
+Start
+Why we test
+Faults and RIPR
+Test cases and MDTD
+Criteria and subsumption
+Testability
+Input space partitioning
+Graphs and paths
+Structural coverage
+Prime paths and touring
+Data flow
+Graphs for source code
+
+Graphs are the most used model in testing: control flow graphs, state machines, use cases.
+
+A graph has four parts: a set N of nodes, a set N0 of initial nodes, a set Nf of final nodes (none of the three empty), and a set E of edges. An edge (ni, nj) runs from a predecessor ni to a successor nj.
+
+The first graph on the right, written out:
+
+N = {0, 1, 2, 3}  N0 = {0}  Nf = {3}
+
+E = {(0, 1), (0, 2), (1, 3), (2, 3)}
+
+The third graph has no initial node (no arrow from nowhere), so no test can start: it is not valid for testing.
+
+0
+1
+2
+3
+N0 = {0}, Nf = {3}
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+N0 = {0, 1, 2}, Nf = {7, 8, 9}
+0
+1
+2
+3
+N0 = { }, Nf = {3}: not valid
+
+Remember
+A graph: N, N0, Nf (none empty) and E. No initial node means no test can start.
+[Figure labels: 0 1 2 3 | 0 1 2 3 4 5 6 7 8 9 | 0 1 2 3]
+
+=== Slide 31 (rev-paths-reach) ===
+Graphs and paths
+Notes
+Mark for review
+Paths, length, subpaths and reach
+
+A path is a sequence of nodes in which each pair of neighbours is an edge. Its length is the number of edges, so one node alone is a path of length 0. A subpath is a run of consecutive nodes taken from a path. In the graph on the right:
+
+[0, 3, 7]  [1, 4, 8, 5, 1]  [2, 6, 9]  paths
+
+[0, 7]  not a path: no edge from 0 to 7
+
+Reach(n) is the part of the graph that can be reached from n. Reach of a set of nodes, or of a path, is everything reachable from any node in it. Click the sets on the right to light them:
+
+Reach(0) = {0, 3, 4, 7, 8, 5, 1, 9}
+
+This is syntactic reach: a path exists in the graph. Semantic reach is stronger: some test can actually run that path.
+
+Show 
+Path [0, 3, 7]
+Path [1, 4, 8, 5, 1]
+Path [2, 6, 9]
+Reach (0)
+Reach ({0, 2})
+Reach ([2, 6])
+0
+1
+2
+3
+4
+5
+6
+7
+8
+9
+Initial nodes 0, 1, 2; final nodes 7, 8, 9. Pick a path or a reach set to light it up.
+
+A path of length 4 that ends where it started.
+
+Remember
+Length = number of edges; one node is a path of length 0. Syntactic reach: a path exists. Semantic reach: a test runs it.
+[Figure labels: 0 1 2 3 4 5 6 7 8 9]
+
+=== Slide 32 (rev-test-paths) ===
+Graphs and paths
+Notes
+Mark for review
+Test paths, SESE graphs, visits and tours
+
+A test path starts at an initial node and ends at a final node; it stands for one run of the program. Some test paths are run by many tests, some by none. A graph with exactly one initial and one final node is SESE (single entry, single exit), like the double diamond on the right with its four test paths.
+
+A test path p visits every node and edge in it, and tours every subpath of it. Take one test path:
+
+p = [0, 1, 3, 4, 6]
+
+visits nodes 0, 1, 3, 4, 6 and edges (0, 1), (1, 3), (3, 4), (4, 6); tours [0, 1, 3], [1, 3, 4, 6] and more
+
+path(t) is the test path that test t runs. In deterministic software each test runs one and only one test path.
+
+Test path 
+[0, 1, 3, 4, 6]
+[0, 1, 3, 5, 6]
+[0, 2, 3, 4, 6]
+[0, 2, 3, 5, 6]
+0
+1
+2
+3
+4
+5
+6
+1
+2
+3
+4
+A SESE graph: N0 = {0}, Nf = {6}. It has exactly four test paths.
+
+Visits nodes 0, 1, 3, 4, 6. Tours subpaths such as [0, 1, 3], [1, 3, 4] and [1, 3, 4, 6].
+
+Remember
+Test path: initial node to final node. Visit: a node or edge in p. Tour: q is a subpath of p.
+[Figure labels: 0 1 2 3 4 5 6 1 2 3 4]
+
+=== Slide 33 (rev-practice-s7) ===
+Practice, Graphs and paths
+Notes
+Mark for review
+Practice questions
+
+3 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+R1-B11
+In the graph below, node 1 is the only initial node and node 3 the only final node. Which are test paths? Select all that apply.
+R1-B12
+The graph below models a method that takes two integers a and b. Node 1 branches on how a compares with b; node 3 is the final node. Which input…
+R1-N13
+Which statement about paths is correct?
+Start these questions
+Open this section in Practice
+
+=== Slide 34 (rev-nc-ec) ===
+Structural coverage
+Notes
+Mark for review
+Node coverage and edge coverage
+Start
+Why we test
+Faults and RIPR
+Test cases and MDTD
+Criteria and subsumption
+Testability
+Input space partitioning
+Graphs and paths
+Structural coverage
+Prime paths and touring
+Data flow
+Graphs for source code
+
+On graphs, a test set T satisfies criterion C if, for every tr in TR (the things tests must do), some test path of T meets tr.
+
+Node Coverage (NC): TR contains each reachable node. On the graph on the right:
+
+TR = {0, 1, 2}  [0, 1, 2] visits all three
+
+Edge Coverage (EC): TR contains each reachable path of length up to 1, inclusive: every node and every edge. Here [0, 1, 2] never takes (0, 2), so EC also needs [0, 2].
+
+tests [0, 1, 2] and [0, 2]
+
+"Up to 1" keeps a lone node with no edges in TR, so EC subsumes NC.
+
+In the matrix, + means the test path contains the TR as consecutive nodes. +d means only that the TR's nodes appear in order with other nodes between, as [0, 1, 2] holds 0 and 2 but never takes (0, 2). That looser match is a detour; it does not count for these criteria.
+
+Criterion 
+Node Coverage
+Edge Coverage
+0
+1
+2
+TR	t1	t2	#
+(0, 1)	+		1
+(0, 2)	+d	+	1
+(1, 2)	+		1
+
++ tours directly; +d tours with a detour (only direct tours count here).
+
+All 3 requirements are toured. No test can be left out, so this set is minimal.
+
+[0, 1, 2] alone misses (0, 2). Leave out [0, 2] to see EC fail while NC still holds.
+
+Remember
+NC: each reachable node. EC: each reachable path of length up to 1, so nodes and edges.
+[Figure labels: 0 1 2]
+
+=== Slide 35 (rev-structural-example) ===
+Structural coverage
+Notes
+Mark for review
+Edge pairs, complete paths, specified paths
+
+Edge-Pair Coverage (EPC): TR contains each reachable path of length up to 2, inclusive. Complete Path Coverage (CPC): TR contains all paths. Specified Path Coverage (SPC): TR contains a set S of test paths given as a parameter, such as a customer's usage scenarios.
+
+The matrix on the right lists each TR of this graph against test paths that meet it. Only + counts, as before. A new mark, +!, means the test path leaves the TR partway and comes back to the same node before finishing it, as [0, 2, 4, 5, 4, 5, 4, 6] holds [2, 4, 6] with trips round the loop 4, 5, 4 in between: a sidetrip. The counts:
+
+NC 7 nodes  EC 9 edges  EPC 11 edge pairs
+
+EPC needs a test path that goes round the 4-5 loop twice, to tour [5, 4, 5].
+
+CPC cannot be met when there is a loop. It would list [0, 1, 2, 4, 5, 4, 6], then [0, 1, 2, 4, 5, 4, 5, 4, 6], and so on without end.
+
+Criterion 
+Node Coverage (7 TRs)
+Edge Coverage (9 TRs)
+Edge-Pair Coverage (11 TRs)
+0
+1
+2
+3
+4
+5
+6
+TR	t1	t2	t3	t4	#
+[0, 1, 2]	+	+			2
+[0, 2, 3]	+d		+		1
+[0, 2, 4]		+d		+	1
+[1, 2, 3]	+				1
+[1, 2, 4]		+			1
+[2, 3, 6]	+		+		2
+[2, 4, 6]		+		+!	1
+[2, 4, 5]				+	1
+[4, 5, 4]				+	1
+[5, 4, 6]				+	1
+[5, 4, 5]				+	1
+
++ tours directly; +! tours with a sidetrip; +d tours with a detour (only direct tours count here).
+
+All 11 requirements are toured. No test can be left out, so this set is minimal.
+
+Remember
+EPC: paths of length up to 2. CPC: all paths, impossible with a loop. SPC: a set of paths given as a parameter.
+[Figure labels: 0 1 2 3 4 5 6]
+
+=== Slide 36 (rev-loops-prime) ===
+Structural coverage
+Notes
+Mark for review
+Loops, simple paths and prime paths
+
+Loops make CPC infeasible and SPC subjective. Ideas for loops grew over decades, from "run each loop once" to "0 times, once, more than once", and since the 2000s, prime paths.
+
+A path is simple if no node appears more than once, except that the first and last may be the same. The whole path may be a loop, but it has no loop inside.
+
+A prime path is a simple path that is not a proper subpath of any other simple path: it cannot be made longer and stay simple.
+
+The graph on the right has 23 simple paths but only 8 prime paths. Six are its two loops, each read from each of its three nodes; two cross from one loop to the other:
+
+[1, 3, 0, 2]  [2, 3, 0, 1]
+
+0
+1
+2
+3
+23 simple paths: 4 of length 0, 5 of length 1, 6 of length 2, 8 of length 3. Only the 8 of length 3 are prime.
+
+The 8 prime paths (click one)
+
+[0, 1, 3, 0]
+[0, 2, 3, 0]
+[1, 3, 0, 1]
+[1, 3, 0, 2]
+[2, 3, 0, 1]
+[2, 3, 0, 2]
+[3, 0, 1, 3]
+[3, 0, 2, 3]
+
+Each loop read from each of its nodes is its own prime path.
+
+Remember
+Simple: no node repeats, except first = last. Prime: a simple path that is not a proper subpath of another simple path.
+[Figure labels: 0 1 2 3]
+
+=== Slide 37 (rev-practice-s8) ===
+Practice, Structural coverage
+Notes
+Mark for review
+Practice questions
+
+3 questions from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+R1-B13
+Look at the graph below: initial node 1, final node 4, and a loop between 2 and 3. Which statement is correct?
+R1-B14
+The graph below has initial node 1 and final node 7. Three test paths are run: p1 = [1, 2, 4, 5, 6, 1, 7] p2 = [1, 2, 3, 2, 4, 6, 1, 7] p3 = [1, 2,…
+R1-N14
+Edge Coverage is defined as "each reachable path of length up to 1, inclusive" rather than "of length 1". Why?
+Start these questions
+Open this section in Practice
+
+=== Slide 38 (rev-prime-method) ===
+Prime paths and touring
+Notes
+Mark for review
+Finding prime paths: grow, mark, keep the maximal ones
+Start
+Why we test
+Faults and RIPR
+Test cases and MDTD
+Criteria and subsumption
+Testability
+Input space partitioning
+Graphs and paths
+Structural coverage
+Prime paths and touring
+Data flow
+Graphs for source code
+
+Start short
+
+The method lists simple paths by length, on the graph on the right. First, length 0: every node; length 1: every edge.
+
+Grow the unmarked paths
+
+Extend each path that has no mark yet (the next step sets the marks) by each successor of its last node, unless that node is already in it and is not the first.
+
+Mark the paths that stop
+
+Mark ! a path that cannot be extended, like [2, 4, 5]; mark * a cycle, like [4, 5, 4].
+
+Keep the maximal ones
+
+When nothing grows, a marked path is prime if it cannot be extended at its start either. [2, 3, 6] ! is not prime, because [0, 2, 3, 6] contains it. A path with no mark always grows, so it is never prime. Result: 38 simple paths, 9 prime. Step through the table to watch it.
+
+Step through
+0
+1
+2
+3
+4
+5
+6
+Len 0
+[0]
+[1]
+[2]
+[3]
+[4]
+[5]
+[6] !
+Len 1
+[0, 1]
+[0, 2]
+[1, 2]
+[2, 3]
+[2, 4]
+[3, 6] !
+[4, 6] !
+[4, 5]
+[5, 4]
+Len 2
+[0, 1, 2]
+[0, 2, 3]
+[0, 2, 4]
+[1, 2, 3]
+[1, 2, 4]
+[2, 3, 6] !
+[2, 4, 6] !
+[2, 4, 5] !
+[4, 5, 4] *
+[5, 4, 6] !
+[5, 4, 5] *
+Len 3
+[0, 1, 2, 3]
+[0, 1, 2, 4]
+[0, 2, 3, 6] !
+[0, 2, 4, 6] !
+[0, 2, 4, 5] !
+[1, 2, 3, 6] !
+[1, 2, 4, 6] !
+[1, 2, 4, 5] !
+Len 4
+[0, 1, 2, 3, 6] !
+[0, 1, 2, 4, 6] !
+[0, 1, 2, 4, 5] !
+Back
+Next
+All lengths, prime paths kept
+
+Every path without a mark extends, so it is not prime. Of the marked ones, strike those that sit inside a longer simple path. 9 of the 38 simple paths are prime.
+
+Click a path to see why.
+
+Remember
+Grow by length; ! = cannot extend, * = cycle; prime = marked and not extendable at the start either.
+[Figure labels: 0 1 2 3 4 5 6]
+
+=== Slide 39 (rev-prime-test-paths) ===
+Prime paths and touring
+Notes
+Mark for review
+Prime path coverage, and test paths to tour it
+
+The criterion
+
+Prime Path Coverage (PPC): TR contains each prime path in the graph G. It is finite, and it makes loops run as well as be skipped.
+
+Extend the longest one
+
+To build test paths by hand, take the longest untoured prime path and extend it back to an initial node and on to a final node:
+
+[0, 1, 2, 4, 5] → [0, 1, 2, 4, 5, 4, 6]
+
+also tours [4, 5, 4] and [5, 4, 6]
+
+Repeat until all are toured
+
+[0, 2, 4, 5, 4, 5, 4, 6]
+
+adds [0, 2, 4, 5] and [5, 4, 5]
+
+Repeat until every prime path is toured. Six of the nine start at node 0, which has no incoming edge, so one test path tours only one of them: six test paths is the minimum.
+
+Step through
+0
+1
+2
+3
+4
+5
+6
+TR	t1	t2	t3	t4	t5	t6	#
+[4, 5, 4]					+	+	2
+[5, 4, 6]					+	+	2
+[5, 4, 5]						+	1
+[0, 2, 3, 6]	+d		+				1
+[0, 2, 4, 6]		+d		+	+d	+!	1
+[0, 2, 4, 5]					+d	+	1
+[0, 1, 2, 3, 6]	+						1
+[0, 1, 2, 4, 6]		+			+!		1
+[0, 1, 2, 4, 5]					+		1
+
++ tours directly; +! tours with a sidetrip; +d tours with a detour (only direct tours count here).
+
+All 9 requirements are toured. No test can be left out, so this set is minimal.
+
+Remember
+PPC: each prime path. Extend the longest untoured prime path to an initial and a final node; repeat.
+[Figure labels: 0 1 2 3 4 5 6]
+
+=== Slide 40 (rev-touring) ===
+Prime paths and touring
+Notes
+Mark for review
+Touring with sidetrips and detours
+
+Prime paths have no loop inside, but a test path may be forced through one. So touring is relaxed in two steps. The examples use q = [0, 1, 2, 4, 5] on the graph on the right.
+
+Test path p tours q directly if q is a subpath of p.
+
+[0, 1, 2, 4, 5]  direct
+
+p tours q with sidetrips if every edge of q is in p, in the same order: p may leave q and come back to the same node.
+
+[0, 1, 2, 3, 2, 4, 5]  leaves at 2, returns to 2
+
+p tours q with detours if every node of q is in p, in the same order: p may come back at a later node and skip an edge of q.
+
+[0, 1, 2, 3, 4, 5]  never takes (2, 4)
+
+Tours it directly
+[0, 1, 2, 4, 5]
+0
+1
+2
+3
+4
+5
+1
+2
+3
+4
+Tours it with a sidetrip
+[0, 1, 2, 3, 2, 4, 5]
+0
+1
+2
+3
+4
+5
+1
+2
+3
+4
+5
+6
+Tours it with a detour
+[0, 1, 2, 3, 4, 5]
+0
+1
+2
+3
+4
+5
+1
+2
+3
+4
+5
+The required prime path [0, 1, 2, 4, 5] is marked; the test path is drawn over it. Only the detour skips the edge (2, 4).
+
+Remember
+Sidetrip: every edge of q, in order (return to the same node). Detour: every node of q, in order (an edge is skipped).
+[Figure labels: 0 1 2 3 4 5 1 2 3 4 | 0 1 2 3 4 5 1 2 3 4 5 6 | 0 1 2 3 4 5 1 2 3 4 5]
+
+=== Slide 41 (rev-ppc-epc) ===
+Prime paths and touring
+Notes
+Mark for review
+Why PPC does not subsume EPC, and infeasible prime paths
+
+PPC tours every path of length 0 and 1, so it subsumes NC and EC. It does not always subsume EPC.
+
+Node 1 on the right has a self-loop, which creates three edge pairs:
+
+[0, 1, 1]  [1, 1, 1]  [1, 1, 2]
+
+Node 1 repeats in each, so none is simple, none sits inside a prime path, and PPC can be met without touring them. Without self-loops, PPC subsumes EPC.
+
+An infeasible prime path can also hide feasible simple paths inside it. The fix is to replace it with the feasible simple subpaths that matter.
+
+0
+1
+2
+Node 1 has a self-loop.
+EPC: 4 TRs
+[0, 1, 1] not simple
+[0, 1, 2]
+[1, 1, 1] not simple
+[1, 1, 2] not simple
+PPC: 2 TRs
+[1, 1]
+[0, 1, 2]
+
+Remember
+PPC subsumes NC and EC; it subsumes EPC only when there are no self-loops.
+[Figure labels: 0 1 2]
+
+=== Slide 42 (rev-infeasible-touring) ===
+Prime paths and touring
+Notes
+Mark for review
+Infeasible requirements, best effort touring, subsumption
+
+An infeasible test requirement cannot be satisfied: dead code, or a subpath that runs only if X > 0 and X < 0 both hold. Most criteria have some, and it is usually undecidable whether all TRs are feasible.
+
+Forbidding sidetrips leaves many more TRs infeasible; always allowing them weakens the criterion. The practical answer is best effort touring: satisfy as many TRs as possible directly, then allow sidetrips for the rest.
+
+The chart on the right collects the structural subsumptions. CPC subsumes PPC and EPC; both subsume EC; EC subsumes NC.
+
+Complete Path
+CPC
+Prime Path
+PPC
+Edge-Pair
+EPC
+Edge
+EC
+Node
+NC
+An arrow points to the criterion that is subsumed. No arrow joins PPC and EPC.
+
+Remember
+Best effort touring: tour directly where possible, sidetrips only for what is left. CPC over PPC and EPC, both over EC, EC over NC.
+[Figure labels: Complete Path CPC Prime Path PPC Edge-Pair EPC Edge EC Node NC]
+
+=== Slide 43 (rev-check-tour) ===
+Quick check 4 of 6, Prime paths and touring
+Notes
+
+In the touring graph (edges (0,1), (1,2), (2,3), (3,2), (2,4), (3,4), (4,5)), how does the test path [0, 1, 2, 3, 2, 3, 4, 5] tour the prime path [0, 1, 2, 4, 5]?
+
+A
+Directly, because it starts at 0 and ends at 5
+B
+With a sidetrip, because it leaves at 2 and comes back to 2
+C
+With a detour, because it never takes the edge (2, 4)
+D
+It does not tour it, because node 3 is not in the prime path
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 44 (rev-practice-s9) ===
+Practice, Prime paths and touring
+Notes
+Mark for review
+Practice questions
+
+One key question from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+R1-N15
+KEY
+The graph below has initial node 0 and final node 6. Which of these are prime paths? Select all that apply.
+Start these questions
+All 6 questions on this section
+
+=== Slide 45 (rev-defs-uses) ===
+Data flow
+Notes
+Mark for review
+Definitions and uses: where a value is stored and read
+Start
+Why we test
+Faults and RIPR
+Test cases and MDTD
+Criteria and subsumption
+Testability
+Input space partitioning
+Graphs and paths
+Structural coverage
+Prime paths and touring
+Data flow
+Graphs for source code
+
+Data flow criteria follow values: each value should be stored and then read correctly.
+
+The graph on the right carries three statements, X = 42, Z = X*2 and Z = X-8.
+
+A definition (def) is a location where a value for a variable is stored into memory, like X = 42 at node 1. A use is a location where a variable's value is accessed, like the X read by Z = X*2 at node 5.
+
+def(n) and use(n) are the sets of variables defined and used at node n (def(e) and use(e) for an edge e). On this graph:
+
+def(1) = {X}  def(5) = def(6) = {Z}
+
+use(5) = use(6) = {X}
+
+1
+2
+3
+4
+5
+6
+7
+X = 42
+Z = X*2
+Z = X-8
+Blue: def of X. Amber: uses of X.
+
+Remember
+Def: where a value is stored. Use: where it is read. def(n), use(n): the variables defined and used at n.
+[Figure labels: 1 2 3 4 5 6 7 X = 42 Z = X*2 Z = X-8]
+
+=== Slide 46 (rev-du-pairs-x) ===
+Data flow
+Notes
+Mark for review
+du-pairs, def-clear paths and du-paths
+
+A def matters only if some use reads it. A du-pair is a pair of locations: a def of a variable v and a use of v. X has two:
+
+(1, 5)  (1, 6)
+
+A path from the def to the use is def-clear for v if no node or edge on it gives v another value. Then the def reaches the use. On the right, [1, 2, 4, 5] is def-clear for X: nodes 2 and 4 never set X.
+
+A du-path is a simple path, def-clear for v, from a def of v to a use of v. They are grouped two ways:
+
+du(1, 5, X) = {[1, 2, 4, 5], [1, 3, 4, 5]}
+
+a def-pair set: from node 1 to node 5
+
+du(1, X) = all four du-paths from node 1
+
+a def-path set: every du-path that starts at 1
+
+1
+2
+3
+4
+5
+6
+7
+X = 42
+Z = X*2
+Z = X-8
+
+du-paths of X: click one
+
+[1, 2, 4, 5]
+[1, 3, 4, 5]
+[1, 2, 4, 6]
+[1, 3, 4, 6]
+
+[1, 2, 4, 5]: def-clear, in du(1, 5, X)
+
+Remember
+du-path: simple, def-clear, from a def of v to a use of v. du(ni, nj, v): those from ni to nj. du(ni, v): all from ni.
+[Figure labels: 1 2 3 4 5 6 7 X = 42 Z = X*2 Z = X-8]
+
+=== Slide 47 (rev-pi-defs) ===
+Data flow
+Notes
+Mark for review
+A real method: defs and uses in patternIndex
+
+Real code brings cases the small graph hides. patternIndex, listed on the right node by node, looks for a pattern inside a subject string and returns where it starts, or NOTFOUND (-1).
+
+Click a node to see its def and use sets. Two nodes need care.
+
+Node 10 runs iSub++. It reads iSub before writing it, so iSub sits in both sets:
+
+def(10) = use(10) = {iSub}
+
+Node 2 sets NOTFOUND = -1 and then rtnIndex = NOTFOUND. That read is a local use: the def just before it in the same node always reaches it, so there is nothing to test, and NOTFOUND is left out of use(2).
+
+A decision's uses sit on the edges leaving it, as in use(3, 4).
+
+ 1  (subject, pattern)  // parameters
+ 2  NOTFOUND = -1;  iSub = 0;
+    rtnIndex = NOTFOUND;  isPat = false;
+    subjectLen = subject.length();
+    patternLen = pattern.length();
+ 3  while (iSub + patternLen - 1 < subjectLen
+           && isPat == false)
+ 4  if (subject.charAt (iSub) ==
+        pattern.charAt (0))
+ 5  rtnIndex = iSub;  isPat = true;
+    iPat = 1;
+ 6  while (iPat < patternLen)
+ 7  if (subject.charAt (iSub + iPat) !=
+        pattern.charAt (iPat))
+ 8  rtnIndex = NOTFOUND;
+    isPat = false;  break;
+ 9  iPat++;
+
+10  iSub++;
+11  return (rtnIndex);
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+
+def(10) = {iSub}  use(10) = {iSub}
+
+Remember
+x++ is both a use and a def. A use after a def in the same node is local and not counted.
+[Figure labels: 1 2 3 4 5 6 7 8 9 10 11]
+
+=== Slide 48 (rev-def-clear) ===
+Data flow
+Notes
+Mark for review
+Def-clear or not: following isPat through patternIndex
+
+Now follow one value. Node 5 sets isPat = true when the first character matches, and the loop test at node 3 reads isPat on its way out.
+
+Along this path nothing sets isPat again, so it is def-clear: the def at 5 reaches the use at 3.
+
+[5, 6, 10, 3]  def-clear
+
+Along this one, node 8 runs isPat = false first. The value from node 5 is overwritten, so the path is not def-clear and is no du-path for the def at 5.
+
+[5, 6, 7, 8, 10, 3]  not def-clear
+
+A def reaches a use only along a path where nothing redefines the variable. The walker on the right steps through a test path that takes node 8; under each node it shows which def of isPat is live.
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+use
+use
+def isPat1
+def isPat2
+def isPat3
+du-pair of isPat	toured along
+(2, (3,4))	[2, 3, 4]
+(8, (3,11))	[8, 10, 3, 11]
+1
+-
+2
+isPat1
+3
+isPat1
+4
+isPat1
+5
+isPat2
+6
+isPat2
+7
+isPat2
+8
+isPat3
+10
+isPat3
+3
+isPat3
+11
+isPat3
+Back
+Next
+Node 11, position 11 of the path
+
+The edge (3, 11) uses isPat. The value comes from isPat3 at node 8, and nothing redefined it on the way: the path is def-clear.
+
+isPat defined at 5 is overwritten at 8 before any use.
+
+Remember
+A path is def-clear for v when no node or edge between the def and the use gives v another value.
+[Figure labels: 1 2 3 4 5 6 7 8 9 10 11 use use def isPat1 def isPat2 def isPat3]
+
+=== Slide 49 (rev-du-sets) ===
+Data flow
+Notes
+Mark for review
+du(10, iSub): one def, eight du-paths
+
+Start at the def
+
+Now gather every du-path that starts at one def: the def-path set du(10, iSub). Start at node 10 and walk forward along simple paths, stopping wherever iSub is read.
+
+Eight paths
+
+That gives eight paths, shown as buttons on the right; click one to light it on the graph. A du-path may end where it began, like [10, 3, 4, 10], and still be simple.
+
+Uses on edges
+
+Most reads of iSub are in decisions, so, as on the last screens, those uses sit on the edges leaving the decision. A path reaches an edge use by taking that edge: [10, 3, 4] reaches the use on edge (3, 4) and stops at node 4.
+
+Group by the use
+
+Grouped by the node where they end, they form def-pair sets, named as the professor and the book name them:
+
+du(10, 4, iSub) = {[10, 3, 4]}
+
+du(10, 10, iSub) = {[10, 3, 4, 10],
+ [10, 3, 4, 5, 6, 10], [10, 3, 4, 5, 6, 7, 8, 10]}
+
+Three ways back round the loop reach the same use, so all three sit in one set.
+
+Step through
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+
+du(10, iSub): click a du-path
+
+[10, 3, 4]
+[10, 3, 4, 5]
+[10, 3, 4, 5, 6, 7, 8]
+[10, 3, 4, 5, 6, 7, 8, 10]
+[10, 3, 4, 5, 6, 10]
+[10, 3, 4, 10]
+[10, 3, 4, 5, 6, 7, 9]
+[10, 3, 11]
+
+[10, 3, 4] reaches the use of iSub at edge (3, 4). It ends at node 4, so it is filed in du(10, 4, iSub), which has 1 path.
+
+Remember
+du(ni, v) collects the du-paths from one def; du(ni, nj, v) splits them by the use they reach.
+[Figure labels: 1 2 3 4 5 6 7 8 9 10 11]
+
+=== Slide 50 (rev-df-criteria) ===
+Data flow
+Notes
+Mark for review
+All-defs and all-uses, worked on X
+
+A test path du-tours a subpath d for v if it tours d and the part taken is def-clear for v. Sidetrips are allowed, as before.
+
+All-defs coverage (ADC): for each set of du-paths S = du(n, v), TR contains at least one path d in S. Every def reaches some use.
+
+On X: one def, at node 1, so TR holds one du-path, such as [1, 2, 4, 5].
+
+All-uses coverage (AUC): for each set of du-paths to uses S = du(ni, nj, v), TR contains at least one path d in S. Every def reaches every use.
+
+On X: two du-pairs, (1, 5) and (1, 6), so two du-paths, such as [1, 2, 4, 5] and [1, 2, 4, 6].
+
+Criterion 
+All-defs (ADC)
+All-uses (AUC)
+1
+2
+3
+4
+5
+6
+7
+X = 42
+Z = X*2
+Z = X-8
+TR	t1	#
+du(1, X)	+	1
+
+All 1 requirements are toured. No test can be left out, so this set is minimal.
+
+One def of X, so one du-path to any use is enough.
+
+Remember
+ADC: at least one du-path per def. AUC: at least one du-path per def-use pair.
+[Figure labels: 1 2 3 4 5 6 7 X = 42 Z = X*2 Z = X-8]
+
+=== Slide 51 (rev-df-adupc) ===
+Data flow
+Notes
+Mark for review
+All-du-paths, and counting all three on one variable
+
+All-du-paths coverage (ADUPC): for each set S = du(ni, nj, v), TR contains every path d in S.
+
+On X: two du-paths reach each use, so TR holds all four: [1, 2, 4, 5], [1, 3, 4, 5], [1, 2, 4, 6] and [1, 3, 4, 6].
+
+The three criteria differ only in what they count. Read the counts off X:
+
+ADC  one path per def  1
+
+AUC  one path per def-use pair  2
+
+ADUPC  every du-path  4
+
+Switch the criterion on the right to see the test paths each one needs.
+
+Criterion 
+All-defs (ADC)
+All-uses (AUC)
+All-du-paths (ADUPC)
+1
+2
+3
+4
+5
+6
+7
+X = 42
+Z = X*2
+Z = X-8
+TR	t1	t2	t3	t4	#
+[1, 2, 4, 5]	+				1
+[1, 2, 4, 6]			+		1
+[1, 3, 4, 5]		+			1
+[1, 3, 4, 6]				+	1
+
+All 4 requirements are toured. No test can be left out, so this set is minimal.
+
+Every du-path: two to each use, four in all.
+
+Remember
+ADUPC: every du-path of every def-use pair. On X: ADC 1, AUC 2, ADUPC 4.
+[Figure labels: 1 2 3 4 5 6 7 X = 42 Z = X*2 Z = X-8]
+
+=== Slide 52 (rev-df-subsumption) ===
+Data flow
+Notes
+Mark for review
+Where data flow fits in subsumption
+
+The data flow criteria join the chart on the right. Two arrows come straight from the words "every" and "at least one" in the definitions: ADUPC subsumes AUC and AUC subsumes ADC. Taking every du-path takes at least one, and reaching every use reaches some use.
+
+AUC subsumes EC: the edges leaving a decision use the decision's variables, so reaching every use takes every edge.
+
+PPC subsumes ADUPC: every du-path is simple, so it lies inside some prime path. Prime paths are also far easier to compute than data flow relations, so PPC is usually preferred.
+
+These hold when every use has a def before it, every def reaches a use, and a decision uses the same variables on every out-edge.
+
+Complete Path
+CPC
+Prime Path
+PPC
+Edge-Pair
+EPC
+Edge
+EC
+Node
+NC
+All-du-Paths
+ADUPC
+All-Uses
+AUC
+All-Defs
+ADC
+Data flow joins the chart: PPC subsumes ADUPC, and AUC subsumes EC.
+
+Remember
+ADUPC subsumes AUC; AUC subsumes ADC and EC; PPC subsumes ADUPC.
+[Figure labels: Complete Path CPC Prime Path PPC Edge-Pair EPC Edge EC Node NC All-du-Paths ADUPC All-Uses AUC All-Defs ADC]
+
+=== Slide 53 (rev-check-df) ===
+Quick check 5 of 6, Data flow
+Notes
+
+Variable y is defined only at node 1 and used at nodes 4 and 7. There are two du-paths from 1 to 4 and three from 1 to 7. How many du-paths must the TR of each criterion name?
+
+A
+ADC 2, AUC 2, ADUPC 5
+B
+ADC 1, AUC 2, ADUPC 2
+C
+ADC 1, AUC 5, ADUPC 5
+D
+ADC 1, AUC 2, ADUPC 5
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 54 (rev-practice-s10) ===
+Practice, Data flow
+Notes
+Mark for review
+Practice questions
+
+One key question from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+R1-N17
+KEY
+Complete each definition.
+Start these questions
+All 5 questions on this section
+
+=== Slide 55 (rev-cfg-basics) ===
+Graphs for source code
+Notes
+Mark for review
+Control flow graphs: basic blocks and the if statement
+Start
+Why we test
+Faults and RIPR
+Test cases and MDTD
+Criteria and subsumption
+Testability
+Input space partitioning
+Graphs and paths
+Structural coverage
+Prime paths and touring
+Data flow
+Graphs for source code
+
+Graph criteria need a graph, and for code that graph is the control flow graph (CFG). It models every execution of a method: nodes are statements, edges are transfers of control.
+
+Statements that always run together share one node, a basic block: if its first statement runs, all of them run, with no branch into or out of the middle.
+
+The if statement on the right has no else. It becomes three nodes: the decision 1, the then block 2 (y = 0 and x = x + 1, one basic block), and node 3 after the if.
+
+One test with x < y visits all three nodes yet never takes the edge (1, 3): node coverage without edge coverage.
+
+if (x < y)
+{
+   y = 0;
+   x = x + 1;
+}
+1
+2
+3
+x < y
+x >= y
+y = 0
+x = x + 1
+
+Three nodes. x < y visits all of them but never takes (1, 3): node coverage without edge coverage.
+
+Remember
+CFG: nodes are basic blocks, edges are transfers of control. A basic block runs all or nothing.
+[Figure labels: 1 2 3 x < y x >= y y = 0 x = x + 1]
+
+=== Slide 56 (rev-cfg-loops) ===
+Graphs for source code
+Notes
+Mark for review
+Loops and switches in a CFG
+
+A loop adds an edge that goes back. In the while loop on the right, x = 0 runs once, as node 1. The test x < y gets its own decision node, 2, and the body, node 3, returns to it.
+
+The loop edge goes back to the test, never to the initialization. Going back to node 1 would rerun x = 0 on every pass.
+
+A switch is one decision node with an edge per case. Each break jumps to the node after the switch; a missing break adds an edge into the next case instead.
+
+Switch the structure on the right to compare the two graphs.
+
+Structure 
+while loop
+switch with breaks
+x = 0;
+while (x < y)
+{
+   y = f (x, y);
+   x = x + 1;
+}
+1
+2
+3
+4
+x < y
+x >= y
+x = 0
+y = f(x,y)
+x = x + 1
+
+Node 2 is the loop test. The body (3) goes back to 2, not to 1: x = 0 runs once.
+
+Remember
+A loop test is its own node; the body returns to it. Each case of a switch is an edge from one node.
+[Figure labels: 1 2 3 4 x < y x >= y x = 0 y = f(x,y) x = x + 1]
+
+=== Slide 57 (rev-stats-cfg) ===
+Graphs for source code
+Notes
+Mark for review
+Building the CFG for computeStats
+
+A for loop is three nodes
+
+Now a whole method. computeStats, listed on the right, takes an array of numbers and prints its length, mean, median, variance and standard deviation, using two for loops. A for loop splits into three nodes: the initialization i = 0, the test i < length, and the body together with i++.
+
+Before the loops
+
+Group the statements that always run together and the eight nodes follow. Node 1 holds length = numbers.length and sum = 0.
+
+The first loop
+
+Nodes 2, 3 and 4 are the first loop: i = 0, the test, and sum += numbers[i] with i++.
+
+Between the loops
+
+Node 5 holds med, mean, varsum = 0 and the second i = 0.
+
+The second loop and the end
+
+Nodes 6 and 7 are the second loop: the test, and varsum = ... with i++. Node 8 holds var, sd and the prints. Pick a node on the right to light its lines in the code.
+
+Step through
+Node 
+All nodes
+Node 1
+Node 2
+Node 3
+Node 4
+Node 5
+Node 6
+Node 7
+Node 8
+public static void computeStats (int [ ] numbers)
+{
+  int length = numbers.length;
+  double med, var, sd, mean, sum, varsum;
+
+  sum = 0;
+  for (int i = 0; i < length; i++)
+  {
+    sum += numbers [ i ];
+  }
+  med   = numbers [ length / 2 ];
+  mean = sum / (double) length;
+  varsum = 0;
+  for (int i = 0; i < length; i++)
+  {
+    varsum = varsum + ((numbers [ i ] - mean) * (numbers [ i ] - mean));
+  }
+  var = varsum / ( length - 1.0 );
+  sd  = Math.sqrt ( var );
+  System.out.println ("length: " + length);
+  System.out.println ("mean: " + mean);
+  System.out.println ("median: " + med);
+  System.out.println ("variance: " + var);
+  System.out.println ("standard deviation: " + sd);
+}
+1
+2
+3
+4
+5
+6
+7
+8
+
+8 nodes, 9 edges. Pick a node to see which statements it holds.
+
+Remember
+computeStats: 8 nodes, 9 edges, loops [3, 4, 3] and [6, 7, 6]. A for loop becomes init, test, and body with the increment.
+[Figure labels: 1 2 3 4 5 6 7 8]
+
+=== Slide 58 (rev-stats-structural) ===
+Graphs for source code
+Notes
+Mark for review
+Edge, edge-pair and prime path TRs for computeStats
+
+With the CFG drawn, the structural TRs come mechanically. Pick a criterion on the right to see its TRs against the test paths:
+
+EC  9 edges  1 test path
+
+EPC  12 edge pairs  3 test paths
+
+PPC  10 prime paths  5 test paths
+
+The single EC path takes each loop once: [1, 2, 3, 4, 3, 5, 6, 7, 6, 8]. EPC adds a path that skips both loops and one that takes each loop twice, for the pairs [4, 3, 4] and [7, 6, 7].
+
+The TRs are mechanical; feasibility is not. Both loops run length times, so a path that enters one loop and skips the other, like [1, 2, 3, 4, 3, 5, 6, 8], cannot happen. Skipping both needs an empty array, where numbers[length / 2] fails.
+
+Criterion 
+Edge Coverage (9 TRs)
+Edge-Pair Coverage (12 TRs)
+Prime Path Coverage (10 TRs)
+1
+2
+3
+4
+5
+6
+7
+8
+TR	i	ii	iii	iv	v	#
+[3, 4, 3]	+	+	+			3
+[4, 3, 4]		+				1
+[6, 7, 6]	+	+		+		3
+[7, 6, 7]		+				1
+[7, 6, 8]	+	+		+		3
+[1, 2, 3, 4]	+	+	+			3
+[4, 3, 5, 6, 7]	+	+				2
+[4, 3, 5, 6, 8]	+!	+!	+			1
+[1, 2, 3, 5, 6, 7]	+!	+!		+		1
+[1, 2, 3, 5, 6, 8]	+!	+!	+!	+!	+	1
+
++ tours directly; +! tours with a sidetrip (only direct tours count here).
+
+All 10 requirements are toured. i tours nothing the others miss, so this set is not minimal.
+
+Remember
+computeStats: EC 9 TRs (1 test path), EPC 12 (3), PPC 10 (5). Both loops run the same number of times.
+[Figure labels: 1 2 3 4 5 6 7 8]
+
+=== Slide 59 (rev-stats-defs-uses) ===
+Graphs for source code
+Notes
+Mark for review
+Defs and uses in computeStats
+
+For data flow, label each node with what it defines and uses, and each decision edge with what its test reads. Pick a variable on the right to light its defs (blue) and uses (amber) and list its du-pairs.
+
+Node 4, sum += numbers[i] with i++, reads and writes both sum and i:
+
+def(4) = {sum, i}  use(4) = {sum, numbers, i}
+
+The loop tests i < length put their uses on the edges leaving nodes 3 and 6:
+
+use(3, 4) = use(3, 5) = use(6, 7) = use(6, 8) = {i, length}
+
+Node 8 defines var and sd and reads them in the same node, in the prints. Those uses are local, so var and sd have no du-pair. (Some tables list (8, 8) for them; it is not a du-pair.)
+
+Variable 
+numbers
+length
+sum
+i
+med
+mean
+varsum
+var
+sd
+1
+2
+3
+4
+5
+6
+7
+8
+i, length
+i, length
+i, length
+i, length
+Blue: defs. Amber: uses.
+du-pair	du-path
+(1, (3,4))	[1, 2, 3, 4]
+(1, (3,5))	[1, 2, 3, 5]
+(1, 5)	[1, 2, 3, 5]
+(1, (6,7))	[1, 2, 3, 5, 6, 7]
+(1, (6,8))	[1, 2, 3, 5, 6, 8]
+(1, 8)	[1, 2, 3, 5, 6, 8]
+
+Defined at 1; used at node 5, 8 and edges (3,4), (3,5), (6,7), (6,8).
+
+Remember
+Uses in a decision sit on its out-edges: (3, 4), (3, 5), (6, 7), (6, 8) use i and length.
+[Figure labels: 1 2 3 4 5 6 7 8 i, length i, length i, length i, length]
+
+=== Slide 60 (rev-stats-du) ===
+Graphs for source code
+Notes
+Mark for review
+Twelve distinct du-paths, sorted by what the loops must do
+
+Each du-pair brings its du-paths. One needs a second look: sum is defined in the loop body at node 4 and read there again on the next pass, so (4, 4) has the du-path [4, 3, 4].
+
+Many variables share a path: [1, 2, 3, 4] serves numbers, sum and length alike. So the book's table, which lists 32 du-paths variable by variable, shrinks to 12 distinct du-paths. Sorted by what the loops must do:
+
+skip a loop  4 paths, like [2, 3, 5]
+
+one iteration  6 paths, like [2, 3, 4]
+
+two iterations  2 paths, [4, 3, 4] and [7, 6, 7]
+
+A count of 38 sometimes given includes six pairs for i, such as (2, 7), that have no def-clear path: node 5 sets i again.
+
+1
+2
+3
+4
+5
+6
+7
+8
+Click a du-path to see it on the graph.
+
+Expect a loop not to be entered (4)
+
+[1, 2, 3, 5]
+[1, 2, 3, 5, 6, 8]
+[2, 3, 5]
+[5, 6, 8]
+
+Require at least one iteration (6)
+
+[1, 2, 3, 4]
+[1, 2, 3, 5, 6, 7]
+[2, 3, 4]
+[4, 3, 5]
+[5, 6, 7]
+[7, 6, 8]
+
+Require at least two iterations (2)
+
+[4, 3, 4]
+[7, 6, 7]
+
+Remember
+12 distinct du-paths: 4 skip a loop, 6 need one iteration, 2 need two.
+[Figure labels: 1 2 3 4 5 6 7 8]
+
+=== Slide 61 (rev-worked-wx) ===
+Graphs for source code
+Notes
+Mark for review
+Worked example, part 1: the CFG and where w is written and read
+
+The fragment
+
+Here is the whole procedure on one short fragment, listed on the right. Its comments number the nodes, so the CFG follows the comments.
+
+Step 1, the CFG
+
+Node 1 branches on m > 0 to node 2 or node 3. Both reach node 4, which holds no statement. Node 4 branches on y <= 10 to node 5 or node 6, and both reach node 7.
+
+Step 2, defs and uses
+
+w is written at 1 (w = x), at 2 (w++) and at 3 (w = 2*w). It is read at 2, at 3 and at 7 (z = w + x). x is written at 5 and 6 and read at 1 and 7.
+
+w  defs 1, 2, 3  uses 2, 3, 7
+
+x  defs 5, 6  uses 1, 7
+
+Step through
+w = x;            // node 1
+if (m > 0)
+{
+   w++;           // node 2
+}
+else
+{
+   w = 2*w;       // node 3
+}
+// node 4 (no executable statement)
+if (y <= 10)
+{
+   x = 5*y;       // node 5
+}
+else
+{
+   x = 3*y+5;     // node 6
+}
+z = w + x;        // node 7
+1
+2
+3
+4
+5
+6
+7
+m > 0
+m <= 0
+y <= 10
+y > 10
+Blue: defs of w. Amber: its use at 7.
+
+Remember
+Draw the CFG, then list the defs and uses of each variable node by node.
+[Figure labels: 1 2 3 4 5 6 7 m > 0 m <= 0 y <= 10 y > 10]
+
+=== Slide 62 (rev-worked-wx2) ===
+Graphs for source code
+Notes
+Mark for review
+Worked example, part 2: every du-path for w and x
+
+Step 3: no du-path from 1 to 7
+
+Follow each def forward until the variable is read, or written again. Is there a du-path for w from node 1 to node 7? No. Every path from 1 to 7 goes through node 2 or node 3, and both write w, so none is def-clear. The walker on the right shows it on [1, 2, 4, 5, 7].
+
+The six du-paths of w
+
+Following each def of w gives six du-paths:
+
+from 1  [1, 2], [1, 3]
+
+from 2  [2, 4, 5, 7], [2, 4, 6, 7]
+
+from 3  [3, 4, 5, 7], [3, 4, 6, 7]
+
+The du-paths of x
+
+x is written at 5 and 6 and read at 7, giving [5, 7] and [6, 7]. Its use at node 1 has no def inside the fragment, so it pairs with nothing.
+
+Step through
+Show 
+Follow w along [1, 2, 4, 5, 7]
+Follow x along [1, 3, 4, 6, 7]
+1
+2
+3
+4
+5
+6
+7
+m > 0
+m <= 0
+y <= 10
+y > 10
+def w1
+use, def w2
+use, def w3
+use
+du-pair of w	toured along
+(1, 2)	[1, 2]
+(2, 7)	[2, 4, 5, 7]
+1
+w1
+2
+w2
+4
+w2
+5
+w2
+7
+w2
+Back
+Next
+Node 7, position 5 of the path
+
+Node 7 uses w. The value comes from w2 at node 2, and nothing redefined it on the way: the path is def-clear.
+
+w: the def at 1 is replaced at 2.
+
+Remember
+Follow each def forward until the variable is read or redefined; a redefinition ends every du-path through it.
+[Figure labels: 1 2 3 4 5 6 7 m > 0 m <= 0 y <= 10 y > 10 def w1 use, def w2 use, def w3 use]
+
+=== Slide 63 (rev-check-cfg) ===
+Quick check 6 of 6, Graphs for source code
+Notes
+
+A student draws the CFG for x = 0; while (x < y) { y = f(x, y); x = x + 1; } with node 1 for x = 0, node 2 for the test, node 3 for the body and node 4 after the loop. Which edge leaves node 3?
+
+A
+(3, 1), so that x = 0 runs again before each test
+B
+(3, 2), back to the test of the loop
+C
+(3, 4), straight out of the loop after one pass
+D
+(3, 3), a self-loop for each extra iteration
+
+Pick an answer to see the explanation.
+
+Show hint
+
+=== Slide 64 (rev-practice-s11) ===
+Practice, Graphs for source code
+Notes
+Mark for review
+Practice questions
+
+One key question from the exercise set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+
+R1-B22
+KEY
+w = x; // node 1 if (m > 0) { w++; } // node 2 else { w = 2*w; } // node 3 // node 4 (no executable statement) if (y <= 10) { x = 5*y; } // node 5…
+Start these questions
+All 6 questions on this section
+
+=== Slide 65 (rev-finish) ===
+End of Chapter 1
+You haven't tried the checks yet.
+0/6
+0 of 6 right first try
+Answer the quick checks to see what to review.
+Start the checks
+Practice Chapter 1
+Start this chapter again
+That was the last chapter
+Mix the book questions from every chapter, or pick a chapter to go back to.
+Practice every chapter
+All chapters
+Key points
+Validation: are we building the right product? Verification: are we building the product right? Testing shows the presence of failures, never their absence.
+Fault: a flaw in code, design or requirements. Error: an incorrect internal state. Failure: observable incorrect behavior. A failure is seen only after reachability, infection, propagation and revealability (RIPR).
+A test case is test case values, prefix values, postfix values (verification and exit values) and expected results. A test set is a set of test cases.
+A criterion yields test requirements; T satisfies C when every tr in TR is met by at least one test. C1 subsumes C2 when every test set that satisfies C1 also satisfies C2.
+Input space partitioning: blocks must be complete and disjoint. Tests needed: ACoC the product of block counts, EC the largest, PW at least the two largest multiplied, BC 1 + sum(B - 1).
+NC: each reachable node. EC: each path of length up to 1. EPC: up to 2. PPC: each prime path, the simple paths that are not proper subparts of another simple path.
+Sidetrip: every edge of q in p in order. Detour: every node of q in p in order. PPC subsumes EC but not EPC when the graph has a self-loop.
+A du-path is simple and def-clear. ADC: at least one du-path per def. AUC: at least one per def-use pair. ADUPC: every du-path. PPC subsumes ADUPC, AUC subsumes EC.
+Read: Introduction to Software Testing, 2nd edition: chapters 1 and 2, sections 3.1 and 3.2, chapter 5, chapter 6, sections 7.1 to 7.3
+[Figure labels: 0/6]

@@ -1,0 +1,2 @@
+const fs=require('fs');let out=new Set(JSON.parse(fs.readFileSync('courses/db321/course.json','utf8')).qb.out.ids);
+for(const c of ['ch6','ch7','ch8a','ch8b','ch9a','ch9b']){const B=[];new Function('QB',fs.readFileSync('courses/db321/'+c+'/questions.js','utf8'))(B);const r={};B.forEach(q=>{const k=(q.id[0]==='X'?'gen':'book')+(out.has(q.id)?'-out':'')+':'+q.kind;r[k]=(r[k]||0)+1});console.log(c,B.length,JSON.stringify(r));if(c==='ch6')console.log(Object.keys(B[0]),JSON.stringify(B[0]).slice(0,900))}

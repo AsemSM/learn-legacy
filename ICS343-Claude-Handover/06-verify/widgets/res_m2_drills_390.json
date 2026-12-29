@@ -1,0 +1,56 @@
+[
+ {
+  "mod": 2,
+  "slide": 4,
+  "hook": "m2_dburst",
+  "vp": 390,
+  "what": "drill: 15 fresh problems solved independently (13 distinct); empty check, 69 wrong answers rejected (24 hints verified), correct accepted, 45 alt-format checks, working verified",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 16,
+  "hook": "m2_dhd",
+  "vp": 390,
+  "what": "pair: 15 fresh problems solved independently (15 distinct); empty check, 42 wrong answers rejected (12 hints verified), correct accepted, 15 alt-format checks, working verified; code: 15 fresh problems solved independently (15 distinct); empty check, 45 wrong answers rejected (30 hints verified), correct accepted, 0 alt-format checks, working verified",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 25,
+  "hook": "m2_dpar",
+  "vp": 390,
+  "what": "bit: 15 fresh problems solved independently (15 distinct); empty check, 45 wrong answers rejected (15 hints verified), correct accepted, 15 alt-format checks, working verified; rx: 15 fresh problems solved independently (15 distinct); empty check, 15 wrong answers rejected (0 hints verified), correct accepted, 0 alt-format checks, working verified",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 34,
+  "hook": "m2_dcrc",
+  "vp": 390,
+  "what": "tx: 15 fresh problems solved independently (15 distinct); empty check, 51 wrong answers rejected (20 hints verified), correct accepted, 15 alt-format checks, working verified; rx: 15 fresh problems solved independently (15 distinct); empty check, 45 wrong answers rejected (15 hints verified), correct accepted, 0 alt-format checks, working verified",
+  "ok": false,
+  "details": "long-division in \"Show working\" is line-wrapped (broken layout): ('Dataword 1000100, divisor 11001. Find the CRC remainder and the codeword the sen', ['23 text lines drawn as 29 rows (white-space:pre-wrap)'])"
+ },
+ {
+  "mod": 2,
+  "slide": 46,
+  "hook": "m2_dck",
+  "vp": 390,
+  "what": "c4: 15 fresh problems solved independently (15 distinct); empty check, 73 wrong answers rejected (28 hints verified), correct accepted, 30 alt-format checks, working verified; c16: 15 fresh problems solved independently (15 distinct); empty check, 60 wrong answers rejected (15 hints verified), correct accepted, 45 alt-format checks, working verified; rx: 15 fresh problems solved independently (15 distinct); empty check, 45 wrong answers rejected (15 hints verified), correct accepted, 15 alt-format checks, working verified",
+  "ok": true,
+  "details": ""
+ },
+ {
+  "mod": 2,
+  "slide": 57,
+  "hook": "m2_dham",
+  "vp": 390,
+  "what": "size: 15 fresh problems solved independently (11 distinct); empty check, 45 wrong answers rejected (15 hints verified), correct accepted, 15 alt-format checks, working verified; fix: 15 fresh problems solved independently (14 distinct); empty check, 50 wrong answers rejected (5 hints verified), correct accepted, 15 alt-format checks, working verified",
+  "ok": true,
+  "details": ""
+ }
+]

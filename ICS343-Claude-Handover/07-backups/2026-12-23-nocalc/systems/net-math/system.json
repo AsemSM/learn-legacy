@@ -1,0 +1,6 @@
+{
+ "id": "net-math",
+ "title": "Math notation: formulas drawn as real math (MathML)",
+ "files": ["engine.js", "main.js"],
+ "registers": {"kinds": []}
+}

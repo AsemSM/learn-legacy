@@ -1,0 +1,24 @@
+{
+ "id": "ch3a",
+ "num": "3A",
+ "short": "Framing",
+ "title": "Framing and flow control",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js",
+  "bank.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 3A: Framing and flow control: nodes and links, point-to-point and broadcast links, DLC and MAC, why messages are cut into frames, flags, byte stuffing and unstuffing, bit stuffing and unstuffing, flow control, error control and Stop-and-Wait with a lost frame and a lost ACK. Practice uses multiple choice and short written parts with one mark per blank.",
+  "numbers": "Byte stuffing adds one escape before every flag and every escape in the data. Bit stuffing adds a 0 after every five 1s in a row in the data, also when the next bit is 0. Show the count step by step.",
+  "calcTopics": ""
+ },
+ "exam": "Final material"
+}

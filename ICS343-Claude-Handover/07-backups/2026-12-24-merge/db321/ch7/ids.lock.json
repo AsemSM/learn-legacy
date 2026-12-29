@@ -1,0 +1,233 @@
+{
+ "chapter": "ch7",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 321 · Chapter 7|One passenger, two names|",
+   "s": 0,
+   "t": "ICS 321 · Chapter 7",
+   "h": "One passenger, two names",
+   "q": ""
+  },
+  {
+   "id": "repeated-fact",
+   "fp": "1|Repeated facts|A repeated value is fine, a repeated fact is not|",
+   "s": 1,
+   "t": "Repeated facts",
+   "h": "A repeated value is fine, a repeated fact is not",
+   "q": ""
+  },
+  {
+   "id": "depends",
+   "fp": "2|Dependence|Which column decides which?|",
+   "s": 2,
+   "t": "Dependence",
+   "h": "Which column decides which?",
+   "q": ""
+  },
+  {
+   "id": "rows-cannot-prove",
+   "fp": "2|Dependence|Rows can break a rule but never prove it|",
+   "s": 2,
+   "t": "Dependence",
+   "h": "Rows can break a rule but never prove it",
+   "q": ""
+  },
+  {
+   "id": "two-on-the-left",
+   "fp": "2|Dependence|When it takes two columns to decide|",
+   "s": 2,
+   "t": "Dependence",
+   "h": "When it takes two columns to decide",
+   "q": ""
+  },
+  {
+   "id": "why-repeated",
+   "fp": "2|Dependence|The cause of every repeated fact in this chapter|",
+   "s": 2,
+   "t": "Dependence",
+   "h": "The cause of every repeated fact in this chapter",
+   "q": ""
+  },
+  {
+   "id": "q-dep",
+   "fp": "2|Check · Dependence|A cinema and its halls|Rule: each film has one director. A director may make several films. Which statement is certain?",
+   "s": 2,
+   "t": "Check · Dependence",
+   "h": "A cinema and its halls",
+   "q": "Rule: each film has one director. A director may make several films. Which statement is certain?"
+  },
+  {
+   "id": "candidate",
+   "fp": "3|Finding the keys|Unique is not enough, a key must also be minimal|",
+   "s": 3,
+   "t": "Finding the keys",
+   "h": "Unique is not enough, a key must also be minimal",
+   "q": ""
+  },
+  {
+   "id": "find-keys",
+   "fp": "3|Finding the keys|The key that hides behind an arrow|",
+   "s": 3,
+   "t": "Finding the keys",
+   "h": "The key that hides behind an arrow",
+   "q": ""
+  },
+  {
+   "id": "non-key",
+   "fp": "3|Finding the keys|A non-key column is in no key at all|",
+   "s": 3,
+   "t": "Finding the keys",
+   "h": "A non-key column is in no key at all",
+   "q": ""
+  },
+  {
+   "id": "q-keys",
+   "fp": "3|Check · Candidate keys|Rooms booked by the hour|Rules: a room holds one meeting at a time, and a manager is in one meeting at a time. MeetingID is unique. Which are all the candidate keys?",
+   "s": 3,
+   "t": "Check · Candidate keys",
+   "h": "Rooms booked by the hour",
+   "q": "Rules: a room holds one meeting at a time, and a manager is in one meeting at a time. MeetingID is unique. Which are all the candidate keys?"
+  },
+  {
+   "id": "first",
+   "fp": "4|First, second, third|First normal form: the table has a primary key|",
+   "s": 4,
+   "t": "First, second, third",
+   "h": "First normal form: the table has a primary key",
+   "q": ""
+  },
+  {
+   "id": "second",
+   "fp": "4|First, second, third|Second normal form: no column may need only a part of the key|",
+   "s": 4,
+   "t": "First, second, third",
+   "h": "Second normal form: no column may need only a part of the key",
+   "q": ""
+  },
+  {
+   "id": "third",
+   "fp": "4|First, second, third|Third normal form: nothing but the key|",
+   "s": 4,
+   "t": "First, second, third",
+   "h": "Third normal form: nothing but the key",
+   "q": ""
+  },
+  {
+   "id": "third-formal",
+   "fp": "4|First, second, third|The exact definition, for tables with several keys|",
+   "s": 4,
+   "t": "First, second, third",
+   "h": "The exact definition, for tables with several keys",
+   "q": ""
+  },
+  {
+   "id": "q-form",
+   "fp": "4|Check · Normal forms|The highest form it reaches|OrderNumber is the only candidate key. Each city belongs to one delivery zone. What is the highest normal form of this table?",
+   "s": 4,
+   "t": "Check · Normal forms",
+   "h": "The highest form it reaches",
+   "q": "OrderNumber is the only candidate key. Each city belongs to one delivery zone. What is the highest normal form of this table?"
+  },
+  {
+   "id": "bcnf",
+   "fp": "5|Boyce-Codd|What third normal form lets through|",
+   "s": 5,
+   "t": "Boyce-Codd",
+   "h": "What third normal form lets through",
+   "q": ""
+  },
+  {
+   "id": "bcnf-employee",
+   "fp": "5|Boyce-Codd|One arrow, two verdicts|",
+   "s": 5,
+   "t": "Boyce-Codd",
+   "h": "One arrow, two verdicts",
+   "q": ""
+  },
+  {
+   "id": "ladder",
+   "fp": "5|Boyce-Codd|Turn the arrows on and off|",
+   "s": 5,
+   "t": "Boyce-Codd",
+   "h": "Turn the arrows on and off",
+   "q": ""
+  },
+  {
+   "id": "q-bcnf",
+   "fp": "5|Check · Boyce-Codd|Tutors and languages|Rules: a student has one tutor per language, and each tutor teaches one language. The primary key is (StudentID, Language). Which is true?",
+   "s": 5,
+   "t": "Check · Boyce-Codd",
+   "h": "Tutors and languages",
+   "q": "Rules: a student has one tutor per language, and each tutor teaches one language. The primary key is (StudentID, Language). Which is true?"
+  },
+  {
+   "id": "normalize",
+   "fp": "6|Splitting tables|From a wide table to clean ones|",
+   "s": 6,
+   "t": "Splitting tables",
+   "h": "From a wide table to clean ones",
+   "q": ""
+  },
+  {
+   "id": "two-causes",
+   "fp": "6|Splitting tables|Two causes, so two new tables|",
+   "s": 6,
+   "t": "Splitting tables",
+   "h": "Two causes, so two new tables",
+   "q": ""
+  },
+  {
+   "id": "lossy",
+   "fp": "6|Splitting tables|A split that invents rows|",
+   "s": 6,
+   "t": "Splitting tables",
+   "h": "A split that invents rows",
+   "q": ""
+  },
+  {
+   "id": "lab",
+   "fp": "6|Splitting tables|Three repairs on one table|",
+   "s": 6,
+   "t": "Splitting tables",
+   "h": "Three repairs on one table",
+   "q": ""
+  },
+  {
+   "id": "denormalize",
+   "fp": "6|Splitting tables|When repeated facts are worth it|",
+   "s": 6,
+   "t": "Splitting tables",
+   "h": "When repeated facts are worth it",
+   "q": ""
+  },
+  {
+   "id": "q-split",
+   "fp": "6|Check · Splitting|What stays behind?|LoanID is unique, and each member has one phone number. The table is split to reach Boyce-Codd. Which columns remain in Loan?",
+   "s": 6,
+   "t": "Check · Splitting",
+   "h": "What stays behind?",
+   "q": "LoanID is unique, and each member has one phone number. The table is split to reach Boyce-Codd. Which columns remain in Loan?"
+  },
+  {
+   "id": "finish",
+   "fp": "6|Finish||",
+   "s": 6,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-23"
+  }
+ ]
+}

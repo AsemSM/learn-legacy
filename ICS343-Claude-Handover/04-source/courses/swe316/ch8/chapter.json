@@ -1,0 +1,23 @@
+{
+ "id": "ch8",
+ "num": 8,
+ "short": "Singleton",
+ "title": "Singleton Pattern",
+ "files": [
+  "content.js",
+  "origfigs.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE"
+ },
+ "tutor": {
+  "focus": "Chapter 8: Singleton Pattern (Lecture 08, Threads handout, ID Generator class activity; Head First Design Patterns ch. 5). The student is learning it for the final exam: true/false, multiple choice, code repair and code writing.",
+  "numbers": "This chapter has no calculations. Quote code and names exactly as on the slides (getInstance, m_instance, singletonOfMyClass).",
+  "calcTopics": ""
+ }
+}

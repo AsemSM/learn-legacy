@@ -1,0 +1,2 @@
+/* Written by ch3b/_verify/make.js; edit that file. */
+BOOKLET={ "title": "Hamming code, less help", "intro": "A longer codeword, one wrong bit, and what two wrong bits do.", "booklet": { "system": "test-practice", "group": "Problem sets", "chapter": "ch3b", "chip": "Problem set", "unit": "part", "label": "The problem", "hint": "the given values, kept open", "ex": "Generated", "key": "here", "views": [ { "kind": "text", "title": "Given", "html": "<p>Position 1 is on the right. Parity bits sit at the powers of two. Even parity.</p>" } ] } };

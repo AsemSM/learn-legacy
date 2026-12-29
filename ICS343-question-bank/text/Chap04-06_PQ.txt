@@ -1,0 +1,1008 @@
+--- page 1 ---
+Page 1 of 28
+Chapter 4 (Section 4.1) and Chapter 6: Practice MCQs
+Choose the one best answer for each question. The answer key with explanations is at the end.
+Part A: Ethernet (Chapter 4.1)
+1. A company upgrades its LAN from Standard Ethernet to Gigabit Ethernet. By what factor 
+does the data rate increase?
+a) 10 times
+b) 100 times
+c) 10,000 times
+d) 1000 times
+2. Which pairing of Ethernet generation and data rate is correct?
+a) Standard Ethernet – 100 Mbps
+b) Fast Ethernet – 100 Mbps
+c) 10 Gigabit Ethernet – 1 Gbps
+d) Gigabit Ethernet – 10 Gbps
+3. How long does it take to transmit one maximum-size Ethernet frame (1518 bytes, 
+without preamble and SFD) on Fast Ethernet?
+a) 15.18 µs
+b) 12.144 µs
+c) 121.44 µs
+d) 1214.4 µs
+4. Ignoring all overhead, how long does it take to send a 50-Mbyte file (1 Mbyte = 106 bytes) 
+over Gigabit Ethernet?
+a) 4 s
+b) 0.4 s
+c) 0.05 s
+d) 40 s
+5. What does the IEEE committee call the 10 Gigabit Ethernet standard?
+a) 802.3ae
+b) 802.3z
+c) 802.1Q
+d) 802.1d
+6. Which Standard Ethernet implementation uses thin coaxial cable with a maximum 
+segment length of 185 m?
+a) 10Base-T
+b) 10Base5
+c) 10Base-F
+d) 10Base2
+7. In the name 10Base5, what do the parts “10”, “Base” and “5” mean?
+a) 10 Mbps, broadband signal, 500 m segment
+b) 10 Mbps, baseband signal, 5 km segment
+c) 10 Mbps, baseband signal, 500 m segment
+d) 10 stations, baseband signal, 5 repeaters
+--- page 2 ---
+Page 2 of 28
+8. Two buildings are 1.5 km apart. Which Standard Ethernet implementation can join them 
+with a single cable segment?
+a) 10Base-F
+b) 10Base2
+c) 10Base5
+d) 10Base-T
+9. The figure shows a 10-Mbps Ethernet LAN. Each station connects to a hub by a twisted￾pair cable up to 100 m long. Which implementation is it?
+a) 10Base5
+b) 100Base-TX
+c) 10Base2
+d) 10Base-T
+10. Which kind of signal and encoding does Standard Ethernet use?
+a) Baseband digital signal with Manchester encoding
+b) Baseband signal with 4B/5B and MLT-3
+c) Baseband signal with 8B/10B and NRZ
+d) Broadband analog signal with QAM
+--- page 3 ---
+Page 3 of 28
+11. Use the IEEE 802.3 Manchester rule: bit 0 = high-to-low change in the middle of the bit, 
+bit 1 = low-to-high change in the middle of the bit. Which waveform encodes the bits 1 
+0 1 1?
+a)
+b)
+c)
+d)
+12. Why is Manchester encoding called self-synchronizing?
+a) A parity bit is added to every byte
+b) Every bit has a transition in its middle
+c) It uses three voltage levels
+d) It sends the clock on a separate wire
+13. Which Fast Ethernet implementation uses four pairs of UTP cable and 8B/6T encoding?
+a) 100Base-T4
+b) 100Base-FX
+c) 100Base-TX
+d) 1000Base-T
+14. 100Base-TX applies 4B/5B block coding to its 100-Mbps data before MLT-3. What bit rate 
+is fed to the MLT-3 encoder?
+a) 80 Mbps
+b) 100 Mbps
+c) 200 Mbps
+d) 125 Mbps
+15. Why did the Fast Ethernet designers not use Manchester encoding on twisted-pair cable?
+a) It is not self-synchronizing
+b) It would need a 200-Mbaud signal rate
+c) It cannot carry 48-bit addresses
+d) It works only on fiber-optic cable
+--- page 4 ---
+Page 4 of 28
+16. Standard Ethernet allows a maximum network length of 2500 m. Fast Ethernet keeps 
+the 512-bit minimum frame and uses CSMA/CD with a hub. What is its maximum network 
+length?
+a) 250 m
+b) 25 m
+c) 2500 m
+d) 25,000 m
+17. Which feature did Fast Ethernet keep unchanged from Standard Ethernet?
+a) The bus topology on coaxial cable
+b) The 2500-m maximum network length
+c) The frame format and 48-bit address
+d) The 10-Mbps data rate
+18. A new 100-Mbps network card is plugged into an older device that supports only 10 Mbps. 
+Which Fast Ethernet feature lets the two agree to work at 10 Mbps?
+a) Autonegotiation
+b) Carrier extension
+c) The spanning tree algorithm
+d) Frame bursting
+19. Which encoding does 100Base-FX use?
+a) 8B/6T
+b) 8B/10B with NRZ
+c) 4B/5B with NRZ-I
+d) 4B/5B with MLT-3
+20. A school already has Category 5 twisted-pair cable in every room and wants Gigabit 
+Ethernet without new wiring. Which implementation was designed for this case?
+a) 1000Base-CX
+b) 1000Base-SX
+c) 1000Base-LX
+d) 1000Base-T
+21. Two campus buildings are 3 km apart. Which Gigabit Ethernet implementation can link 
+them with one cable run?
+a) 1000Base-SX
+b) 1000Base-LX
+c) 1000Base-T
+d) 1000Base-CX
+22. In the traditional half-duplex method, Gigabit Ethernet keeps the 512-bit minimum 
+frame. What is its slot time?
+a) 0.512 µs
+b) 4.096 µs
+c) 51.2 µs
+d) 5.12 µs
+--- page 5 ---
+Page 5 of 28
+23. With the traditional half-duplex method, what is the maximum network length of 
+Gigabit Ethernet?
+a) 200 m
+b) 2500 m
+c) 25 m
+d) 250 m
+24. With carrier extension, the minimum frame length is 512 bytes. A station has a 100-byte 
+frame to send. How many bytes of extension must it add?
+a) 0 bytes
+b) 3996 bytes
+c) 412 bytes
+d) 448 bytes
+25. Why was frame bursting proposed for half-duplex Gigabit Ethernet?
+a) Frames longer than 1518 bytes had to be split
+b) Manchester encoding needed 2 Gbaud
+c) Full-duplex links had too many collisions
+d) Carrier extension wastes capacity on short frames
+26. In full-duplex Gigabit Ethernet, what limits the maximum cable length?
+a) The minimum frame size
+b) Signal attenuation in the cable
+c) The number of stations
+d) The time to detect a collision
+27. Which encoding do the two-wire Gigabit implementations (1000Base-SX, 1000Base-LX 
+and 1000Base-CX) use?
+a) 4B/5B with MLT-3
+b) 4D-PAM5
+c) Manchester
+d) 8B/10B with NRZ
+28. Which goal was part of the Gigabit Ethernet design?
+a) Use Manchester encoding on all media
+b) Keep the same minimum and maximum frame lengths
+c) Replace the 48-bit address with a 64-bit address
+d) Drop support for autonegotiation
+29. An operator must connect two sites 25 km apart with 10 Gigabit Ethernet. Which 
+implementation from the textbook can span this distance?
+a) 10GBase-SR
+b) 10GBase-X4
+c) 10GBase-EW
+d) 10GBase-LR
+30. Why is CSMA/CD not used in 10 Gigabit Ethernet?
+a) Its frames have no source address
+b) It operates only in full-duplex mode
+c) It uses a bus topology
+d) It uses token passing instead
+--- page 6 ---
+Page 6 of 28
+31. The WAN PHY of 10 Gigabit Ethernet connects its links through which technology?
+a) Infrared light
+b) Thick coaxial cable
+c) Category 5 UTP
+d) SONET OC-192
+32. Which block encoding do 10GBase-SR and 10GBase-LR use?
+a) 4B/5B
+b) 8B/6T
+c) 64B/66B
+d) 8B/10B
+33. How is the SFD different from the preamble?
+a) The preamble is checked by the CRC, but the SFD is not
+b) The SFD ends in 11 and marks where the frame starts
+c) The preamble is 1 byte long and the SFD is 7 bytes long
+d) The SFD carries the source address of the frame
+34. Which bit pattern is the Start Frame Delimiter (SFD)?
+a) 01111110
+b) 10101010
+c) 10101011
+d) 11111111
+35. At which layer are the preamble and the SFD added to an Ethernet frame?
+a) Physical layer
+b) Network layer
+c) Transport layer
+d) LLC sublayer
+36. Including the preamble and SFD, how many bits does a minimum-size Ethernet frame 
+occupy on the line?
+a) 576 bits
+b) 568 bits
+c) 512 bits
+d) 672 bits
+37. The figure shows the Ethernet frame. Which field is marked “?”?
+a) Preamble
+b) Type
+c) Start frame delimiter
+d) CRC
+--- page 7 ---
+Page 7 of 28
+38. An upper layer gives Ethernet a 30-byte packet. How many bytes of padding are added?
+a) 16 bytes
+b) 34 bytes
+c) 18 bytes
+d) 0 bytes
+39. A 4000-byte IP packet must be carried by Ethernet. Ignoring any headers added by 
+fragmentation, what is the minimum number of frames?
+a) 1
+b) 2
+c) 4
+d) 3
+40. A host sends a 10-byte message in one Ethernet frame. What percentage of the frame 
+(without preamble and SFD) is the message?
+a) About 35.7%
+b) About 21.7%
+c) About 15.6%
+d) About 13.9%
+41. A receiver finds that a frame is corrupted because its CRC check fails. What happens?
+a) The receiver drops the frame silently
+b) The receiver sends a negative acknowledgment
+c) The sender's Ethernet layer resends it after a timeout
+d) The receiver corrects the error using the CRC
+42. Why does Ethernet limit the maximum frame length to 1518 bytes?
+a) To let the CRC correct errors
+b) To make collision detection work on long cables
+c) To save buffer memory and prevent monopolizing
+d) To make room for the 48-bit destination address
+43. Why must an Ethernet frame be at least 64 bytes long?
+a) So that CSMA/CD can detect a collision before sending ends
+b) So that the NIC buffer is always full
+c) So that every frame can carry an IP header
+d) So the receiver has time to check the CRC
+44. Which destination address is a multicast address?
+a) 02:1B:3C:4D:5E:6F
+b) 4B:30:10:21:10:1A
+c) 1C:01:02:03:04:05
+d) 4A:30:10:21:10:1B
+45. A captured frame shows the source address 01:00:5E:00:00:01. What can you conclude?
+a) It is a valid broadcast source address
+b) It is a valid multicast source address
+c) It is a valid unicast source address
+d) It is not a valid source address
+--- page 8 ---
+Page 8 of 28
+46. An Ethernet destination address is 07:01:02:03:04:05. What type of address is it?
+a) Multicast
+b) It depends on the Type field
+c) Broadcast
+d) Unicast
+47. A station receives an Ethernet frame. In which case does it drop the frame instead of 
+passing the data up?
+a) The destination is its own unicast address
+b) The destination is FF:FF:FF:FF:FF:FF
+c) The destination is a multicast group it belongs to
+d) The destination is another station's unicast address
+48. Which bit tells a receiver whether a destination address is unicast or multicast?
+a) The most significant bit of the last byte
+b) The least significant bit of the last byte
+c) The most significant bit of the first byte
+d) The least significant bit of the first byte
+49. What is the hexadecimal form of the Ethernet address 01011010 00010001 01010101 
+00011000 10101010 00001111?
+a) 5A:11:55:18:AA:0F
+b) 5A:21:55:18:AA:0F
+c) A5:11:55:81:AA:F0
+d) 5A:11:55:18:AA:F0
+50. How does the address 1A:2B:3C:4D:5E:6F appear on the line? (The first bit sent is on the 
+left.)
+a) 01101111 01011110 01001101 00111100 00101011 00011010
+b) 11110110 01111010 10110010 00111100 11010100 01011000
+c) 01011000 11010100 00111100 10110010 01111010 11110110
+d) 00011010 00101011 00111100 01001101 01011110 01101111
+51. The address 47:20:1B:2E:08:EE is sent on the line. What is the first bit sent, and what 
+does it tell the receiver?
+a) 0, so the address is unicast
+b) 1, so the address is broadcast
+c) 0, so the address is multicast
+d) 1, so the address is multicast
+52. A 10Base5 network is 2500 m long. Signals travel at 2 × 108 m/s, and the equipment adds 
+10 µs of delay. How long does a bit take to travel from one end to the other?
+a) 35 µs
+b) 22.5 µs
+c) 25 µs
+d) 12.5 µs
+--- page 9 ---
+Page 9 of 28
+53. A 10-Mbps CSMA/CD LAN is 1000 m long, and signals travel at 2 × 108 m/s. Ignore 
+equipment delay. A frame must last at least one round-trip time. What is the minimum 
+frame size?
+a) 200 bits
+b) 50 bits
+c) 100 bits
+d) 1000 bits
+54. A Standard Ethernet LAN runs at 10 Mbps. The medium is 2500 m long, frames are 512 
+bits, and signals travel at 2 × 108 m/s. Using Efficiency = 1/(1 + 6.4a), what is the 
+efficiency?
+a) About 24%
+b) About 94%
+c) About 39%
+d) About 61%
+55. A Standard Ethernet LAN runs at 10 Mbps. The medium is 2500 m long, frames are 12,144 
+bits, and signals travel at 2 × 108 m/s. Using Efficiency = 1/(1 + 6.4a), what is the 
+efficiency?
+a) About 99%
+b) About 94%
+c) About 50%
+d) About 39%
+56. In the Ethernet efficiency formula, what does a = (propagation delay)/(transmission 
+delay) represent?
+a) The ratio of payload to header
+b) The number of frames that fit on the medium
+c) The fraction of frames that collide
+d) The number of stations on the LAN
+57. A LAN has 100 employees. Each downloads a 10-Mbyte file 10 times during an 8-hour day 
+(1 Mbyte = 106 bytes). What average data rate does the LAN carry for these files?
+a) About 80 Mbps
+b) About 0.35 Mbps
+c) About 22.2 Mbps
+d) About 2.78 Mbps
+58. One employee must receive a 10-Mbyte file in 1 second (1 Mbyte = 106 bytes). What data 
+rate is needed, and what is the slowest Ethernet generation that can provide it?
+a) 80 Mbps, so Standard Ethernet
+b) 10 Mbps, so Standard Ethernet
+c) 800 Mbps, so Gigabit Ethernet
+d) 80 Mbps, so Fast Ethernet
+59. Each employee needs 250 kbps for Internet access, and 10 employees may use it at the 
+same time. What data rate must the LAN support for this traffic?
+a) 25 Mbps
+b) 25 kbps
+c) 2.5 Mbps
+d) 250 kbps
+--- page 10 ---
+Page 10 of 28
+60. Each employee receives 10 e-mails per hour, 100 kbytes each on average (1 kbyte = 1000 
+bytes). Half of the 100 employees may receive e-mail at the same time. What data rate 
+is needed?
+a) About 13.9 kbps
+b) About 222 kbps
+c) About 2.2 kbps
+d) About 111 kbps
+61. On a Standard Ethernet LAN, 1000-byte frames are sent back to back. A 2-ms burst of 
+noise starts exactly at the beginning of a frame. How many frames are destroyed?
+a) 3
+b) 25
+c) 2
+d) 1
+62. On a Fast Ethernet LAN, 1000-byte frames are sent back to back. A 2-ms burst of noise 
+starts exactly at the beginning of a frame. How many frames are destroyed?
+a) 20
+b) 250
+c) 25
+d) 3
+63. What is the job of ARP (Address Resolution Protocol)?
+a) To find the IP address for a domain name
+b) To detect errors in a received frame
+c) To choose the best route to a network
+d) To find the link-layer address of a host or router
+64. In full-duplex switched Ethernet, a station connects to the switch with one 10-Mbps link 
+for sending and one for receiving. What is the total capacity of the station's connection?
+a) 20 Mbps
+b) 100 Mbps
+c) 10 Mbps
+d) 5 Mbps
+65. Twelve stations share one 10-Mbps Ethernet segment. A bridge splits them into 4 
+segments of 3 stations each. Ignoring the bridge, what is the average bandwidth per 
+station before and after?
+a) 0.83 Mbps before, 2.5 Mbps after
+b) 0.83 Mbps before, 3.33 Mbps after
+c) 10 Mbps before, 40 Mbps after
+d) 3.33 Mbps before, 0.83 Mbps after
+--- page 11 ---
+Page 11 of 28
+66. In the figure, all links are half-duplex. How many collision domains and broadcast 
+domains are there?
+a) 6 collision domains and 1 broadcast domain
+b) 3 collision domains and 1 broadcast domain
+c) 1 collision domain and 1 broadcast domain
+d) 3 collision domains and 3 broadcast domains
+67. A datagram travels from host N1 through two routers to host N8. What stays the same 
+in every frame along the way?
+a) The source and destination IP addresses
+b) The source MAC address only
+c) The source and destination MAC addresses
+d) The destination MAC address only
+68. IEEE Project 802 divides the data-link layer into which two sublayers?
+a) MAC and IP
+b) ARP and CRC
+c) DLC and PHY
+d) LLC and MAC
+--- page 12 ---
+Page 12 of 28
+69. Fast Ethernet must connect five stations. Which diagram shows the topology it uses for 
+three or more stations?
+a)
+b)
+c)
+d)
+Part B: Connecting Devices and VLANs (Chapter 6)
+70. What do we mean when we say that a link-layer switch filters traffic?
+a) It forwards a frame only out of the needed port
+b) It changes the MAC addresses in each frame
+c) It blocks all broadcast frames
+d) It removes corrupted bits from every frame
+71. Why is filtering by a link-layer switch important?
+a) It makes every station receive every frame
+b) It keeps unneeded frames off other links
+c) It lets the switch change IP addresses
+d) It removes the need for MAC addresses
+--- page 13 ---
+Page 13 of 28
+72. A frame with destination 5E:21:07:AB:00:10 arrives at port 1 of the switch in the 
+figure. What does the switch do?
+a) Sends it back out of port 1
+b) Sends it out of ports 2, 3 and 4
+c) Sends it out of port 3 only
+d) Sends it out of all four ports
+73. What is a transparent switch?
+a) A switch whose presence the stations are unaware of
+b) A switch that changes MAC addresses
+c) A switch that has no MAC address table
+d) A switch that works only with fiber
+74. According to IEEE 802.1d, a system of transparent switches must meet which three 
+criteria?
+a) Forwarding, routing and fragmentation
+b) Filtering, tagging and routing
+c) Flooding, aging and encryption
+d) Forwarding, learning and loop prevention
+75. When a learning switch receives a frame, which address does it use to add or update a 
+table entry?
+a) The source MAC address
+b) The destination MAC address
+c) The broadcast address
+d) The destination IP address
+76. A switch starts with an empty table. Hosts A, B, C and D are on ports 1 to 4. The frames 
+A→B, B→A, C→A and D→C are sent in that order. How many of these frames are flooded?
+a) 0
+b) 2
+c) 4
+d) 1
+--- page 14 ---
+Page 14 of 28
+77. Hosts A to D are on ports 1 to 4 of the switch in the figure, and its table starts empty. 
+The frames A→ D, D→ B and B→ A are sent in that order. Which table is correct now?
+a)
+b)
+c)
+d)
+78. A switch has hosts A to D on ports 1 to 4. Its table holds only A (port 1) and D (port 4). 
+D sends a frame to B. Out of which ports does the frame leave?
+a) Ports 1, 2 and 3
+b) No port; it is dropped
+c) Ports 1, 2, 3 and 4
+d) Port 2 only
+79. A switch learned station A on port 1. Station A is then moved to port 3 and sends a 
+frame. What happens to the table?
+a) Every entry in the table is deleted
+b) A's entry is updated to port 3
+c) A stays on port 1 forever
+d) A is listed on both port 1 and port 3
+--- page 15 ---
+Page 15 of 28
+80. A printer on a switched LAN only receives frames and never sends any. What is the 
+effect?
+a) The switch learns it from destination addresses
+b) It is never learned, so frames to it flood
+c) The switch asks the printer for its address
+d) The switch blocks all frames sent to it
+81. How is a hub related to a repeater?
+a) A hub is a multiport repeater at the center of a star
+b) A hub is a router that regenerates signals
+c) A hub is a repeater that filters by MAC address
+d) A hub is a repeater that works at the network layer
+82. Station A sends a frame to station C through a hub. Which diagram shows the stations 
+that receive the signal? (Blue = receives.)
+a)
+b)
+c)
+d)
+83. Which statement about a hub (repeater) is correct?
+a) It neither has nor checks MAC addresses
+b) It changes the source MAC address of each frame
+c) It blocks frames that contain errors
+d) It keeps a table of MAC addresses
+84. In an office, a message is shouted so that everyone hears it, but only the named person 
+keeps it. Which device works like this?
+a) A router
+b) A link-layer switch
+c) A VLAN-aware switch
+d) A hub
+--- page 16 ---
+Page 16 of 28
+85. What is the difference between a forwarding port and a blocking port?
+a) A forwarding port connects hosts; a blocking port connects routers
+b) A forwarding port is full-duplex; a blocking port is half-duplex
+c) A forwarding port is on the spanning tree; a blocking port is not
+d) A forwarding port floods; a blocking port filters
+86. Four switches have the IDs 31, 12, 45 and 27. Which ID belongs to the root switch?
+a) 31
+b) 45
+c) 12
+d) 27
+87. In the figure, S1 has the smallest ID and each hop costs 1. After the spanning tree 
+algorithm runs, which switch has a blocking port?
+a) S2
+b) S4
+c) S3
+d) S1
+88. Which switch in the figure becomes the root switch?
+a) A (ID 50)
+b) D (ID 22)
+c) B (ID 14)
+d) C (ID 37)
+--- page 17 ---
+Page 17 of 28
+89. For the network in the figure (cost = 1 per link), which diagram shows the spanning 
+tree? (Solid = forwarding, dashed = blocked.)
+a)
+b)
+c)
+d)
+90. Six switches are connected directly to each other by 9 links, with no LANs between 
+them. After the spanning tree algorithm runs, how many links are blocked?
+a) 3
+b) 6
+c) 5
+d) 4
+--- page 18 ---
+Page 18 of 28
+91. Redundant switches make a LAN more reliable but can create loops. What does the IEEE 
+require switches to use to prevent loops?
+a) Carrier extension
+b) Autonegotiation
+c) Frame tagging
+d) The spanning tree algorithm
+92. According to the textbook, when can loops be created in a system of transparent 
+switches?
+a) When stations send frames to multicast addresses
+b) When a single switch connects two separate hubs
+c) When broadcast LANs are joined by more than one switch
+d) When a router connects two different VLANs
+93. In the figure, both switching tables are empty. Host F in LAN 2 sends a frame to host B 
+in LAN 1. After both switches forward it once, how many copies of the frame are on 
+LAN 1?
+a) 1
+b) 2
+c) 4
+d) 0
+94. Two hub-based LANs, LAN 1 and LAN 2, are joined by two switches whose tables are 
+empty. Host B in LAN 1 sends a frame to host C, also in LAN 1. What happens?
+a) Only one switch forwards it, and the copy stops on LAN 2
+b) Neither switch forwards it because B and C share a LAN
+c) Both switches drop it because the source is unknown
+d) Both switches forward it to LAN 2, and copies keep looping
+95. A switch uses a filtering table and a router uses a routing table. How does a filtering 
+table differ from a routing table?
+a) It uses MAC addresses; a routing table uses network-layer addresses
+b) It must always be typed in by hand
+c) It uses IP addresses; a routing table uses MAC addresses
+d) Both tables use MAC addresses only
+--- page 19 ---
+Page 19 of 28
+96. Which device has more processing overhead, a switch or a router?
+a) Both have the same overhead
+b) A switch, because it rewrites MAC addresses
+c) A switch, because it checks IP addresses
+d) A router, because it also processes network-layer addresses
+97. Which device has more processing overhead, a hub or a switch?
+a) A hub, because it checks every MAC address
+b) Both have the same overhead
+c) A hub, because it changes MAC addresses
+d) A switch, because it checks MAC addresses
+98. Which diagram shows the layers in which a link-layer switch operates (shaded)?
+a)
+b)
+c)
+d)
+99. Which device operates in the physical, data-link and network layers?
+a) Router
+b) Repeater
+c) Link-layer switch
+d) Hub
+--- page 20 ---
+Page 20 of 28
+100. In the figure, host A sends a packet to host B. What are the MAC addresses in the 
+frame that arrives at B?
+a) Source R1, destination B
+b) Source A, destination R2
+c) Source A, destination B
+d) Source R2, destination B
+101. Which statement is one of the three differences between a router and a switch?
+a) A router never checks link-layer addresses
+b) A router forwards every frame out of all its ports
+c) A router changes the source and destination MAC addresses
+d) A router has no network-layer address
+102. Why must a router change the MAC addresses of a packet it forwards?
+a) Switches cannot read MAC addresses
+b) MAC addresses are encrypted on each link
+c) MAC addresses have only local jurisdiction
+d) The CRC field holds the MAC address
+103. Can a link-layer switch connect a host using 10-Mbps twisted pair to a host using 100-
+Mbps fiber?
+a) Yes, if the data-link frame format is the same
+b) Yes, but only if the switch rewrites the MAC addresses
+c) No, a router is always required for this
+d) No, both hosts must use the same medium
+104. Which advantage does a link-layer switch give over a hub?
+a) It needs no table to forward frames
+b) It joins independent networks into an internet
+c) It removes collisions; hosts send any time
+d) It changes MAC addresses to hide hosts
+105. Two independent networks are connected by a router. What do they form?
+a) An internetwork (internet)
+b) A virtual LAN
+c) A single collision domain
+d) A spanning tree
+106. Two engineers move from Group 1 to Group 3 for one week and then move back. The 
+company uses VLANs. What must change each time?
+a) The cables to the engineers' computers
+b) The MAC addresses of the engineers' computers
+c) Only the VLAN membership in the software
+d) The switch hardware in both groups
+--- page 21 ---
+Page 21 of 28
+107. How does a VLAN save a company time and money?
+a) It removes the need for switches
+b) Groups change by software, not by rewiring
+c) It lets hubs filter frames
+d) It doubles the data rate of every link
+108. How does a VLAN provide extra security?
+a) It encrypts every frame on the LAN
+b) It hides MAC addresses from the switch
+c) It blocks all multicast traffic
+d) Broadcasts in one group are not received by other groups
+109. How can VLANs reduce network traffic?
+a) Switches stop learning MAC addresses
+b) A broadcast reaches only the members of one VLAN
+c) Frames are compressed before they are sent
+d) Each station gets its own 10-Gbps link
+110. In the figure, the station on port 2 sends a broadcast frame. Out of which ports does 
+the switch send it?
+a) Port 5 only
+b) Ports 3, 4 and 6 only
+c) Ports 1 and 5 only
+d) Ports 1, 3, 4, 5, 6, 7 and 8
+111. One switch is set up with three VLANs and is not connected to a router. How many 
+broadcast domains are there?
+a) 1
+b) One for each switch port
+c) 2
+d) 3
+112. An administrator moves a station from VLAN 1 to VLAN 2 using software. Which broadcast 
+messages does the station now receive?
+a) None until it is rewired
+b) Only those sent to VLAN 2
+c) Only those sent to VLAN 1
+d) Those sent to both VLANs
+--- page 22 ---
+Page 22 of 28
+113. An administrator states that stations on ports 1, 2, 3 and 7 belong to VLAN 1. Which 
+membership characteristic is used?
+a) Frame tagging
+b) Time-division multiplexing
+c) MAC addresses
+d) Interface (port) numbers
+114. A laptop user often plugs into different switch ports but must stay in the same VLAN 
+with no action by the administrator. Which membership characteristic fits best?
+a) The time slot on the trunk
+b) The laptop's MAC address
+c) The cable length
+d) The switch port number
+115. VLAN stations are assigned by hand at setup, but later moves between VLANs happen 
+automatically. What type of configuration is this?
+a) Automatic
+b) Manual
+c) Physical
+d) Semiautomatic
+116. Stations join and leave VLANs only by a rule the administrator defined (for example, the 
+project number). Nobody assigns stations by hand, even at setup. What type of 
+configuration is this?
+a) Automatic
+b) Manual
+c) Semiautomatic
+d) Physical
+117. In a multiswitched backbone, each switch records a station's VLAN when the station 
+broadcasts, and the switches send their tables to each other periodically. Which method 
+is this?
+a) Table maintenance
+b) Time-division multiplexing
+c) Frame tagging
+d) The spanning tree algorithm
+118. Which method adds an extra header to the MAC frame to show the destination VLAN 
+while the frame travels between switches?
+a) Table maintenance
+b) Carrier extension
+c) Frame tagging
+d) Time-division multiplexing
+119. A backbone carries 6 VLANs using the time-division multiplexing method. How is the 
+trunk organized, and how does the receiving switch find a frame's VLAN?
+a) 2 channels; the switches swap tables
+b) 6 channels; the arrival channel shows the VLAN
+c) 1 channel; each frame carries a VLAN tag
+d) 6 channels; each frame also needs a VLAN tag
+--- page 23 ---
+Page 23 of 28
+120. Which IEEE standard, passed in 1996, defines the format for VLAN frame tagging?
+a) IEEE 802.1Q
+b) IEEE 802.1d
+c) IEEE 802.3ae
+d) IEEE 802.3z
+121. What is a virtual LAN (VLAN)?
+a) A LAN built from hubs only
+b) A LAN configured by software, not by physical wiring
+c) A LAN that uses only wireless links
+d) A LAN connected to the Internet by a router
+122. Prof. X (Computer Science building) and Prof. Y (Physics building) work on one project. 
+Their PCs are on different switches joined by a backbone. How can they be put in one 
+broadcast group?
+a) Put both PCs in the same VLAN
+b) Move both PCs into one building
+c) Give both PCs the same MAC address
+d) Join the two switches with a hub
+--- page 24 ---
+Page 24 of 28
+Answer Key
+Q Key Correct choice (first 4 words) Explanation
+1 b 100 times Standard Ethernet runs at 10 Mbps and Gigabit Ethernet at 1000 Mbps: 1000 
+÷ 10 = 100.
+2 b Fast Ethernet – 100 The four generations are Standard (10 Mbps), Fast (100 Mbps), Gigabit (1 
+Gbps) and 10 Gigabit (10 Gbps).
+3 c 121.44 µs 1518 × 8 = 12,144 bits; 12,144 bits ÷ 100 Mbps = 121.44 µs. (1214.4 µs is the 
+10-Mbps time; 12.144 µs is the 1-Gbps time.)
+4 b 0.4 s 50 × 106 × 8 = 4 × 108 bits; 4 × 108 ÷ 109 bps = 0.4 s. Fast Ethernet would need 
+4 s and Standard Ethernet 40 s.
+5 a 802.3ae 10 Gigabit Ethernet is 802.3ae. Gigabit Ethernet is 802.3z, 802.1Q is VLAN 
+frame tagging and 802.1d covers transparent switches.
+6 d 10Base2 Table 4.1: 10Base5 = thick coax, 500 m; 10Base2 = thin coax, 185 m; 10Base￾T = UTP, 100 m; 10Base-F = fiber, 2000 m.
+7 c 10 Mbps, baseband signal, 10 = data rate (10 Mbps), Base = baseband (digital) signal, 5 = maximum 
+cable length in hundreds of metres (500 m).
+8 a 10Base-F Only 10Base-F (fiber, 2000 m) reaches 1.5 km. 10Base5 is limited to 500 m, 
+10Base2 to 185 m and 10Base-T to 100 m.
+9 d 10Base-T A star around a hub, twisted pair, 100 m and 10 Mbps match 10Base-T. 
+10Base2 and 10Base5 use a coaxial bus; 100Base-TX runs at 100 Mbps.
+10 a Baseband digital signal with Standard Ethernet sends a baseband (digital) signal at 10 Mbps using 
+Manchester encoding. 4B/5B + MLT-3 is 100Base-TX; 8B/10B + NRZ is Gigabit 
+Ethernet.
+11 b [Diagram] rises mid-bit for 1 Each 1 must rise and each 0 must fall in the middle of the bit. One wrong 
+waveform has no mid-bit changes (NRZ), one uses the opposite rule, and one 
+encodes 1 0 0 1.
+12 b Every bit has a The change in the middle of every bit lets the receiver recover the sender's 
+clock.
+13 a 100Base-T4 Table 4.2: 100Base-T4 is the four-wire UTP version with 8B/6T. 100Base-TX 
+and 100Base-FX are two-wire versions.
+14 d 125 Mbps 4B/5B sends 5 bits for every 4 data bits: 100 × 5/4 = 125 Mbps.
+15 b It would need a Manchester needs two signal changes per bit, so 100 Mbps needs 200 
+Mbaud: too much bandwidth for twisted pair.
+16 a 250 m Sending 10 times faster with the same minimum frame means a collision 
+must be detected 10 times sooner, so the network must be 10 times shorter: 
+2500 ÷ 10 = 250 m.
+17 c The frame format and The goals of Fast Ethernet: upgrade to 100 Mbps, stay compatible, keep the 
+48-bit address and keep the same frame format.
+18 a Autonegotiation Autonegotiation lets two devices negotiate the mode or data rate, so a 10-
+Mbps device can talk to a 100-Mbps device.
+19 c 4B/5B with NRZ-I Table 4.2: 100Base-FX (fiber) uses 4B/5B + NRZ-I. 100Base-TX uses 4B/5B + 
+MLT-3 and 100Base-T4 uses 8B/6T.
+20 d 1000Base-T 1000Base-T uses four pairs of Category 5 UTP (100 m). SX and LX need fiber, 
+and CX uses short STP (25 m).
+21 b 1000Base-LX Table 4.3: 1000Base-LX (long-wave fiber) reaches 5000 m. SX reaches 550 m, 
+CX 25 m and T 100 m.
+22 a 0.512 µs 512 bits × 1/1000 µs = 0.512 µs. 51.2 µs is the 10-Mbps value and 5.12 µs the 
+100-Mbps value.
+23 c 25 m Collisions must be detected 100 times sooner than in 10-Mbps Ethernet: 
+2500 m ÷ 100 = 25 m. A 200-m network needs carrier extension.
+24 c 412 bytes 512 − 100 = 412 bytes. (448 = 512 − 64 uses the wrong frame size; 3996 = 
+4096 − 100 mixes bits and bytes.)
+25 d Carrier extension wastes capacity With carrier extension every short frame carries padding. Frame bursting 
+sends several frames together, with padding only between them, so they 
+look like one large frame.
+26 b Signal attenuation in the In full-duplex mode there are no collisions and CSMA/CD is not used, so only 
+signal attenuation limits the length.
+--- page 25 ---
+Page 25 of 28
+Q Key Correct choice (first 4 words) Explanation
+27 d 8B/10B with NRZ Table 4.3: the two-wire versions use 8B/10B with NRZ; the four-wire UTP 
+version uses 4D-PAM5. Manchester would need 2 Gbaud.
+28 b Keep the same minimum Gigabit Ethernet keeps the 48-bit address, the frame format and the 
+minimum and maximum frame lengths, and supports autonegotiation.
+29 c 10GBase-EW Table 4.4: 10GBase-EW reaches 40 km. LR reaches 10 km, SR 300 m and X4 
+300 m to 10 km.
+30 b It operates only in 10 Gigabit Ethernet works only in full-duplex mode, so there is no contention 
+and no need for CSMA/CD.
+31 d SONET OC-192 The standard defines LAN PHY (for existing LANs) and WAN PHY, which uses 
+links connected through SONET OC-192.
+32 c 64B/66B Table 4.4: SR and LR use 64B/66B; 10GBase-X4 uses 8B/10B.
+33 b The SFD ends in The preamble is 7 bytes of alternating 1s and 0s for alerting and clock 
+synchronization. The 1-byte SFD (10101011) is a flag that marks the start of 
+the frame; its last two bits (11) say the destination address is next.
+34 c 10101011 The SFD is 10101011. The preamble bytes are 10101010 (alternating bits).
+35 a Physical layer Both are added at the physical layer and are not formally part of the frame.
+36 a 576 bits 64-byte frame + 7-byte preamble + 1-byte SFD = 72 bytes = 576 bits. (568 bits 
+forgets the SFD.)
+37 b Type The 2-byte field after the source address is Type. It names the upper-layer 
+protocol carried in the frame (IP, ARP, OSPF and so on).
+38 a 16 bytes The data field must be at least 46 bytes: 46 − 30 = 16 bytes of padding. (34 = 
+64 − 30 forgets the 18 bytes of header and trailer.)
+39 d 3 The maximum payload is 1500 bytes: 1500 + 1500 + 1000 = 4000, so 3 frames 
+are needed.
+40 c About 15.6% The frame is padded to the 64-byte minimum: 10 ÷ 64 ≈ 15.6%. (21.7% = 
+10/46 ignores the header; 13.9% = 10/72 counts the preamble and SFD.)
+41 a The receiver drops the Ethernet is connectionless and unreliable: a corrupted frame is discarded 
+silently. Higher-level protocols must find out about the loss.
+42 c To save buffer memory Two historical reasons: memory was expensive, so a limit reduced buffer 
+size, and a limit prevents one station from blocking the shared medium.
+43 a So that CSMA/CD can The minimum length is required for the correct operation of CSMA/CD: the 
+sender must still be sending when news of a collision comes back.
+44 b 4B:30:10:21:10:1A Check the second hex digit from the left. B = 1011 is odd, so 4B:… is 
+multicast. 4A, 02 and 1C have an even second digit, so they are unicast; the 
+last byte does not matter.
+45 d It is not a The second hex digit (1) is odd, so this is a multicast address. A source 
+address is always unicast because a frame comes from only one station.
+46 a Multicast The second hex digit, 7 = 0111, is odd, so the address is multicast. A 
+broadcast address is FF:FF:FF:FF:FF:FF.
+47 d The destination is another A station keeps frames sent to its own address, to a multicast group it 
+belongs to, or to the broadcast address. Frames for other stations are 
+dropped.
+48 d The least significant bit The least significant bit of the first byte: 0 = unicast, 1 = multicast. Because 
+each byte is sent least significant bit first, it is the first bit on the line.
+49 a 5A:11:55:18:AA:0F Convert each 4-bit group: 0101 1010 = 5A, 0001 0001 = 11, 0101 0101 = 55, 
+0001 1000 = 18, 1010 1010 = AA, 0000 1111 = 0F.
+50 c 01011000 11010100 00111100 
+10110010
+Bytes are sent left to right, but each byte is sent least significant bit first: 1A = 
+00011010 → 01011000, 2B = 00101011 → 11010100, and so on.
+51 d 1, so the address 47 = 01000111. Its least significant bit (1) is sent first, and a first bit of 1 
+means multicast.
+52 b 22.5 µs Propagation time = 2500 ÷ (2 × 108
+) = 12.5 µs. Adding the 10-µs equipment 
+delay gives 22.5 µs.
+53 c 100 bits One-way delay = 1000 ÷ (2 × 108
+) = 5 µs; round trip = 10 µs; 10 µs × 10 Mbps 
+= 100 bits.
+54 c About 39% Propagation delay = 12.5 µs and transmission delay = 51.2 µs, so a = 
+12.5/51.2 ≈ 0.244. Efficiency = 1/(1 + 6.4 × 0.244) ≈ 0.39.
+--- page 26 ---
+Page 26 of 28
+Q Key Correct choice (first 4 words) Explanation
+55 b About 94% Transmission delay = 1214.4 µs, so a = 12.5/1214.4 ≈ 0.0103. Efficiency = 1/(1 
++ 0.066) ≈ 0.94. Longer frames make Ethernet more efficient.
+56 b The number of frames The slides define a as the number of frames that can fit on the medium: 
+propagation delay divided by transmission delay.
+57 d About 2.78 Mbps 100 × 10 × 10 × 106 × 8 = 8 × 1010 bits in 8 × 3600 = 28,800 s, which is about 
+2.78 Mbps.
+58 d 80 Mbps, so Fast 10 × 106 × 8 = 80 × 106 bits in 1 s = 80 Mbps. That is above 10 Mbps but 
+below 100 Mbps, so Fast Ethernet is the slowest that works.
+59 c 2.5 Mbps 10 × 250 kbps = 2500 kbps = 2.5 Mbps.
+60 d About 111 kbps 50 × 10 × 100,000 × 8 = 4 × 108 bits per hour; 4 × 108 ÷ 3600 s ≈ 111 kbps. 
+(13.9 kbps forgets × 8; 222 kbps counts all 100 employees.)
+61 a 3 One frame lasts 8000 bits ÷ 10 Mbps = 0.8 ms. 2 ms covers 2.5 frame times, 
+so the noise hits 3 frames (two fully, the third in part).
+62 c 25 One frame lasts 8000 bits ÷ 100 Mbps = 0.08 ms; 2 ms ÷ 0.08 ms = 25 frames 
+exactly.
+63 d To find the link-layer ARP finds the link-layer (MAC) address of another host or router in the same 
+network.
+64 a 20 Mbps Two separate links, one to send and one to receive, double the capacity from 
+10 to 20 Mbps. CSMA/CD is not needed.
+65 b 0.83 Mbps before, 3.33 Before: 10 ÷ 12 ≈ 0.83 Mbps. After: each segment has its own 10 Mbps 
+shared by 3 stations: 10 ÷ 3 ≈ 3.33 Mbps.
+66 b 3 collision domains and Each switch port is a separate collision domain (the hub-1 segment, the hub￾2 segment and F's link) = 3. A switch forwards broadcasts out of all ports, so 
+there is 1 broadcast domain.
+67 a The source and destination Each frame carries the same datagram with the same IP addresses, but the 
+link-layer addresses change from link to link.
+68 d LLC and MAC IEEE splits the data-link layer into logical link control (LLC) and media access 
+control (MAC).
+69 c [Diagram] star around a hub Three or more Fast Ethernet stations are connected in a star topology with a 
+hub or switch at the centre. The coaxial bus belongs to the old Standard 
+Ethernet.
+70 a It forwards a frame Filtering means the switch checks the destination MAC address and sends 
+the frame only out of the port that leads to it.
+71 b It keeps unneeded frames Frames go only where they are needed, so the other links stay free. This 
+reduces load and collisions.
+72 c Sends it out of The table maps 5E:21:07:AB:00:10 to port 3, so the switch sends the frame 
+only through port 3.
+73 a A switch whose presence Stations are completely unaware of a transparent switch. Adding or 
+removing one needs no station reconfiguration.
+74 d Forwarding, learning and loop Frames must be forwarded, the table must be learned automatically, and 
+loops must be prevented.
+75 a The source MAC address The destination address is used for the forwarding decision; the source 
+address is used to add and update entries.
+76 d 1 Only A→B is flooded (B is unknown). A, then B, then C are learned as they 
+send, so B→A, C→A and D→C all go to known ports.
+77 b [Table] A-1, D-4, B-2 The switch learns only from source addresses: A (port 1), then D (port 4), 
+then B (port 2). C has not sent a frame, so it is not in the table.
+78 a Ports 1, 2 and B is unknown, so the frame is flooded out of every port except the one it 
+arrived on (port 4).
+79 b A's entry is updated The source address is used for adding and for updating entries, so A's entry 
+now points to port 3.
+80 b It is never learned, A switch learns only from source addresses. A station that never sends will 
+never have an entry, so frames to it are always flooded.
+81 a A hub is a In a star topology a repeater is a multiport device called a hub: it is the 
+connecting point and regenerates the signal.
+82 c [Diagram] B, C and D receive A hub has no filtering. It regenerates the signal and sends it out of every port 
+except the one it came from. B and D receive it but discard it; only C keeps it.
+--- page 27 ---
+Page 27 of 28
+Q Key Correct choice (first 4 words) Explanation
+83 a It neither has nor A hub is a physical-layer device. It has no link-layer address and does not 
+check the addresses in a frame; it only regenerates bits.
+84 d A hub A hub sends every frame out of all other ports; all stations receive it and only 
+the addressed station keeps it.
+85 c A forwarding port is Forwarding ports are part of the spanning tree and forward frames. Blocking 
+ports are not part of the tree and block the frames they receive.
+86 c 12 The switch with the smallest ID is chosen as the root of the spanning tree.
+87 b S4 S1 is the root. S2 reaches it through LAN 1 and S3 through LAN 2. LAN 3 is 
+served best by S2 and LAN 4 by S3. S4 keeps one port toward the root and 
+must block the other, or a loop would remain.
+88 c B (ID 14) The switch with the smallest ID (14) is selected as the root.
+89 b [Diagram] B joined to A, C, D B (ID 14) is the root. A, C and D each connect directly to B (1 hop), so links B–
+A, B–C and B–D forward, and A–D and C–D are blocked.
+90 d 4 A tree that joins 6 switches has 6 − 1 = 5 links, so 9 − 5 = 4 links are blocked.
+91 d The spanning tree algorithm The IEEE specification requires the spanning tree algorithm, which creates a 
+loop-free logical topology over the physical one.
+92 c When broadcast LANs are Loops can be created only when two or more broadcasting LANs (those using 
+hubs, for example) are connected by more than one switch.
+93 b 2 Neither switch knows B, so both forward the frame from LAN 2 to LAN 1: two 
+copies. Each copy is then sent back to LAN 2, and the loop goes on.
+94 d Both switches forward it C still gets the frame on LAN 1, but with empty tables neither switch knows 
+where C is, so both forward it to LAN 2. Each then gets the other's copy and 
+sends it back: the loop problem.
+95 a It uses MAC addresses; A switch decides by link-layer (MAC) address; a router decides by network￾layer address. Switch tables are normally learned automatically.
+96 d A router, because it A router works in three layers, checks network-layer addresses and changes 
+the MAC addresses of every packet. A switch works in two layers and does 
+not change addresses.
+97 d A switch, because it A hub only regenerates bits. A switch must check the MAC addresses of every 
+frame and keep its table up to date.
+98 c [Diagram] physical and data link A link-layer switch works in the physical layer (it regenerates the signal) and 
+in the data-link layer (it checks MAC addresses).
+99 a Router Hub = layer 1, switch = layers 1–2, router = layers 1–3.
+100 d Source R2, destination B A router changes both link-layer addresses when it forwards a packet. On the 
+last link the frame goes from router interface R2 to B. The switches do not 
+change addresses.
+101 c A router changes the A router has a link-layer and a network-layer address on each interface, acts 
+only on frames addressed to the arrival interface, and changes both MAC 
+addresses.
+102 c MAC addresses have only MAC addresses are meaningful only on one link (local jurisdiction), so the 
+router writes new ones for the next link.
+103 a Yes, if the data-link A switch can connect devices with different data rates and media as long as 
+the frame format at the data-link layer does not change.
+104 c It removes collisions; hosts A switch eliminates collisions, which raises the average bandwidth per host; 
+there is no need for carrier sensing and collision detection.
+105 a An internetwork (internet) A router is an internetworking device: two networks connected by a router 
+form an internetwork, or internet.
+106 c Only the VLAN membership With VLANs, group membership is defined by software, not hardware, so no 
+rewiring is needed.
+107 b Groups change by software, Physical reconfiguration takes time and costs money. Moving a station to 
+another VLAN by software is quicker and cheaper.
+108 d Broadcasts in one group Members of a group can send broadcast messages knowing that users in 
+other groups will not receive them.
+109 b A broadcast reaches only A VLAN is a broadcast domain, so broadcasts stay inside the group. Virtual 
+work groups can also replace IP multicasting.
+110 c Ports 1 and 5 Port 2 is in VLAN 1 together with ports 1 and 5. A VLAN is a broadcast 
+domain, so the broadcast goes only to the other VLAN 1 ports.
+--- page 28 ---
+Page 28 of 28
+Q Key Correct choice (first 4 words) Explanation
+111 d 3 Each VLAN is a separate broadcast domain, so three VLANs give three 
+broadcast domains.
+112 b Only those sent to After the move it receives broadcasts sent to VLAN 2 and no longer receives 
+broadcasts sent to VLAN 1.
+113 d Interface (port) numbers Using switch interface numbers is one way to define VLAN membership.
+114 b The laptop's MAC address The 48-bit MAC address stays with the laptop, so it keeps the laptop in the 
+same VLAN on any port. Port-based membership would change when the 
+port changes.
+115 d Semiautomatic Semiautomatic configuration is between manual and automatic: the 
+initializing is manual and migrations are automatic.
+116 a Automatic In automatic configuration, stations are connected to or disconnected from a 
+VLAN by criteria the administrator defined.
+117 a Table maintenance In table maintenance, switches record membership in a table and exchange 
+their tables periodically.
+118 c Frame tagging Frame tagging adds a header that the receiving switches use to find the 
+destination VLAN.
+119 b 6 channels; the arrival The trunk is divided into one timeshared channel per VLAN (6 here). The 
+receiving switch knows the VLAN from the channel the frame arrived on.
+120 a IEEE 802.1Q IEEE 802.1Q defines the frame-tagging format and enables multivendor VLAN 
+equipment.
+121 b A LAN configured by A VLAN is a local area network configured by software, not by physical 
+wiring; it divides a LAN into logical segments.
+122 a Put both PCs in VLANs can group stations connected to different switches, so the two 
+professors can form one virtual work group.

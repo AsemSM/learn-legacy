@@ -1,0 +1,43 @@
+# Course Registration: keys checked on Node v24.13.0, Express 5.3.0, Mongoose 9.13.6 (mongodb-memory-server), React 18.3.1 in Chromium (playwright-core 1.66.0)
+
+- first screen: All departments SWE ICS Open sections only SWE206 Intro to Software Engineering 15 seats left Register SWE363 Web Engineering 1 seats left Register
+- unticked: network: ["GET /api/courses?dept=SWE&open=true 200","GET /api/courses?dept=SWE&open=false 200"]
+- unticked: route saw: [{"query":{"dept":"SWE","open":"true"},"openType":"string"},{"query":{"dept":"SWE","open":"false"},"openType":"string"}]
+- unticked: screen: All departments SWE ICS Open sections only SWE206 Intro to Software Engineering 15 seats left Register SWE363 Web Engineering 1 seats left Register
+- if (req.query.open === "true"): ticked: SWE206 Intro to Software Engineering 15 seats left Register SWE363 Web Engineering 1 seats left Register | unticked: SWE206 Intro to Software Engineering 15 seats left Register SWE316 Software Design 0 seats left Register SWE363 Web Engineering 1 seats left Register
+- if (req.query.open === true): ticked: SWE206 Intro to Software Engineering 15 seats left Register SWE316 Software Design 0 seats left Register SWE363 Web Engineering 1 seats left Register | unticked: SWE206 Intro to Software Engineering 15 seats left Register SWE316 Software Design 0 seats left Register SWE363 Web Engineering 1 seats left Register
+- if (req.query.open !== undefined): ticked: SWE206 Intro to Software Engineering 15 seats left Register SWE363 Web Engineering 1 seats left Register | unticked: SWE206 Intro to Software Engineering 15 seats left Register SWE363 Web Engineering 1 seats left Register
+- if (req.query.open.length > 0): ticked: SWE206 Intro to Software Engineering 15 seats left Register SWE363 Web Engineering 1 seats left Register | unticked: SWE206 Intro to Software Engineering 15 seats left Register SWE363 Web Engineering 1 seats left Register
+- register SWE363: network: ["GET /api/courses?dept=SWE&open=true 200","POST /api/courses/SWE363/students 201"]
+- register SWE363: server terminal, in order: ["checking SWE363","after checkSeats","saved SWE363"]
+- register SWE363: route saw: [{"studentId":"202312340","studentIdType":"string"}]
+- register SWE363: row: "SWE363\tWeb Engineering\t0 seats left\tRegister Registered", button disabled true
+- register SWE363: database: ["ICS343:12/35:[]","SWE206:10/25:[]","SWE316:30/30:[]","SWE363:40/40:[\"202312340\"]"]
+- register SWE363: after refresh: All departments SWE ICS Open sections only SWE206 Intro to Software Engineering 15 seats left Register | student ID box ""
+- stale SWE363, as written: network: ["GET /api/courses?dept=SWE&open=true 200","POST /api/courses/SWE363/students 400"], terminal ["checking SWE363","after checkSeats"]
+- stale SWE363, as written: row: "SWE363\tWeb Engineering\t1 seats left\tRegister Section is full", button disabled false
+- stale SWE363, Q12 A status 400: network: ["GET /api/courses?dept=SWE&open=true 200","POST /api/courses/SWE363/students 400"], terminal ["checking SWE363","after checkSeats"]
+- stale SWE363, Q12 A status 400: row: "SWE363\tWeb Engineering\t0 seats left\tRegister Section is full", button disabled true
+- empty student ID, Q12 A status 400: row: "SWE206\tIntro to Software Engineering\t0 seats left\tRegister Enter your student ID", button disabled true
+- stale SWE363, Q12 B course.enrolled = capacity: network: ["GET /api/courses?dept=SWE&open=true 200","POST /api/courses/SWE363/students 400"], terminal ["checking SWE363","after checkSeats"]
+- stale SWE363, Q12 B course.enrolled = capacity: row: "SWE363\tWeb Engineering\t1 seats left\tRegister Section is full", button disabled false
+- empty student ID, Q12 B course.enrolled = capacity: row: "SWE206\tIntro to Software Engineering\t15 seats left\tRegister Enter your student ID", button disabled false
+- stale SWE363, Q12 C result.seatsLeft === 0: network: ["GET /api/courses?dept=SWE&open=true 200","POST /api/courses/SWE363/students 400"], terminal ["checking SWE363","after checkSeats"]
+- stale SWE363, Q12 C result.seatsLeft === 0: row: "SWE363\tWeb Engineering\t1 seats left\tRegister Section is full", button disabled false
+- empty student ID, Q12 C result.seatsLeft === 0: row: "SWE206\tIntro to Software Engineering\t15 seats left\tRegister Enter your student ID", button disabled false
+- stale SWE363, Q12 D Section is full (key): network: ["GET /api/courses?dept=SWE&open=true 200","POST /api/courses/SWE363/students 400"], terminal ["checking SWE363","after checkSeats"]
+- stale SWE363, Q12 D Section is full (key): row: "SWE363\tWeb Engineering\t0 seats left\tRegister Section is full", button disabled true
+- empty student ID, Q12 D Section is full (key): row: "SWE206\tIntro to Software Engineering\t15 seats left\tRegister Enter your student ID", button disabled false
+- empty student ID: network: ["GET /api/courses?dept=SWE&open=true 200","POST /api/courses/SWE206/students 400"], row "SWE206\tIntro to Software Engineering\t15 seats left\tRegister Enter your student ID"
+- < 0, POST SWE316: 201 {"seatsLeft":-1}, database ["ICS343:12/35:[]","SWE206:10/25:[]","SWE316:31/30:[\"202399999\"]","SWE363:39/40:[]"]
+- as written, POST SWE316: 400 {"error":"Section is full"}
+- effect with [], picked ICS: network: ["GET /api/courses?dept=SWE&open=true 200"], select ICS, screen All departments SWE ICS Open sections only SWE206 Intro to Software Engineering 15 seats left Register SWE363 Web Engineering 1 seats left Register
+- picked ICS: network: ["GET /api/courses?dept=ICS&open=true 200"], Course.find filter ["{\"dept\":\"ICS\"}"], screen All departments SWE ICS Open sections only ICS343 Computer Networks 23 seats left Register
+- loading case: server stopped, then pick ICS: All departments SWE ICS Open sections only Loading... | page error: Failed to fetch
+- loading case: without setIsLoading(false): All departments SWE ICS Open sections only Loading...
+- loading case: GET route without res.json(courses): All departments SWE ICS Open sections only Loading...
+- loading case: GET route sends res.status(500).json(courses): All departments SWE ICS Open sections only Could not load courses
+- disabled={!seatsLeft}: SWE206 (15 left) disabled false, SWE363 after taking the last seat disabled true
+- disabled={seatsLeft <= 0}: SWE206 (15 left) disabled false, SWE363 after taking the last seat disabled true
+- disabled={seatsLeft === "0"}: SWE206 (15 left) disabled false, SWE363 after taking the last seat disabled false
+- disabled={seatsLeft.length === 0}: SWE206 (15 left) disabled false, SWE363 after taking the last seat disabled false

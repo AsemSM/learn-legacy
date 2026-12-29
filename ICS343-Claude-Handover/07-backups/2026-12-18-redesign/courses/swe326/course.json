@@ -1,0 +1,15 @@
+{
+ "id": "swe326",
+ "code": "SWE 326",
+ "title": "Software Testing",
+ "school": "KFUPM",
+ "chapters": ["rev", "ch11"],
+ "dirs": {"rev": "rev", "ch11": "ch11"},
+ "tutor": "tutor.md",
+ "synonyms": "synonyms.json",
+ "systems": ["test-graph", "test-logic", "test-practice", "ui-palette"],
+ "search": "An interactive course on Software Testing (SWE 326, KFUPM): test design and the RIPR model, testability, input space partitioning, graph coverage (structural and data flow) for source code, design elements, specifications and use cases, fuzz testing, and logic coverage for predicates and source code, with step-by-step models, the book's exercises as worked problem sets, and a built-in AI tutor.",
+ "layout": "wide",
+ "public": true,
+ "lang": "Java"
+}

@@ -1,0 +1,32 @@
+0 start rem0 
+1 across-networks rem818 
+2 the-carrier rem812 
+3 datagrams rem786 
+4 virtual-circuit rem798 
+5 two-approaches rem810 
+8 two-delays rem808 
+9 which-knob rem787 
+10 inside-router rem748 
+11 total-delay rem819 
+13 throughput rem782 
+14 packet-loss rem749 
+17 an-address rem808 
+18 notations rem783 
+19 prefix-suffix rem789 
+20 classes rem777 
+21 class-waste rem802 
+22 slash rem757 
+23 first-last rem0 scroll: nt-disp auto 104>28
+24 mask rem777 
+25 fast-byte rem0 scroll: nt-disp auto 157>28
+27 network-address rem775 
+28 usable rem785 
+30 block-rules rem819 
+31 equal-subnets rem753 
+32 vlsm rem0 scroll: nt-disp auto 59>28
+33 leftovers rem752 
+35 cannot-fit rem737 
+36 aggregation rem799 
+37 merge-or-not rem0 
+40 finish rem0 
+ERR []

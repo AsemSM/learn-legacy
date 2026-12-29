@@ -1,0 +1,474 @@
+## start | The physical layer: how bits travel on a wire, and how many users can share it
+Every chapter so far moved frames and packets. Neither can travel by itself. A copper cable carries electricity and a fibre carries light, nothing else.
+So how does a row of bits become something a cable can carry, how fast can it go, and how do many conversations share one cable?
+The first part follows one signal down a cable, from the numbers that describe it to the speed limit set by noise. The second part picks the voltages that stand for 0 and 1, then packs many users onto one link.
+[fig] Section What you will be able to do Signals Read amplitude, frequency, phase and wavelength off a wave Frequency and bandwidth Turn a signal into its 
+[remember] Bits become signals, signals have a speed limit, and one link can carry many of them.
+## bits-to-signals | The layer that turns bits into something physical
+Alice sends Bob a file. When it leaves her data-link layer it is a frame, a row of bits in memory. Bits in memory cannot cross a room.
+Her physical layer takes the bits and makes a signal out of them. A signal is a voltage, a light or a radio wave that changes with time. At the other end of the link, the next physical layer reads the bits back from it.
+This happens on every link. Alice's signal ends at the router, which recovers the bits and makes a fresh signal for the next link.
+The physical layer is the only layer that deals with the connection itself: the cables, the connectors, the frequencies and the pulses that stand for 0 and 1.
+[fig] Start Signals Frequency and bandwidth Damage and speed limits Line codes Block codes and devices Sharing by frequency Sharing by time Spreading and sw
+[remember] The data-link layer hands over a frame; the physical layer carries its bits across one link as a signal.
+## analog-digital | Smooth or stepped: analog and digital
+The hands of a wall clock pass through every position between 8:05 and 8:06. A digital clock jumps from 8:05 to 8:06 with nothing in between.
+Information comes in both kinds. Analog data is continuous, like the position of the hands or a voice. Digital data has separate states, like the minutes on the display or the bits of a file.
+Signals come in the same two kinds. An analog signal passes through infinitely many levels. A digital signal uses only a limited number of them, often as few as 1, 0 and −1.
+The data and its signal need not be the same kind. A file is digital data, and a telephone line carries it as an analog signal.
+[fig] Analog signal time Digital signal time 1 0 −1
+[remember] Analog means any value in between; digital means a limited set of values. Data and signals can each be either.
+## periodic | Does the pattern repeat?
+Watch the upper wave. It finishes a pattern and starts the same one again. A signal that does this is periodic. One complete pattern is a cycle, and the time one cycle takes is the period. Here the period is 1/6 of a second.
+The lower signal carries the bits 10110001. Its level follows the data, and data does not repeat on a schedule, so this signal is nonperiodic.
+Analog or digital, periodic or not, that makes four kinds of signal. Networks mostly use two: periodic analog signals and nonperiodic digital signals. The first kind is described by how often it repeats, the second by how many bits it sends each second. The next slides take the repeating kind.
+[fig] Periodic one period, 1/6 s time 1 0 1 1 0 0 0 1 Nonperiodic, the bits decide + 0 −
+[remember] A periodic signal repeats one cycle every period. A signal that carries data as levels is usually nonperiodic.
+## sine | The sine wave: how high and how often
+The simplest periodic analog signal is the sine wave: one smooth arc above the time axis, one below it, again and again. It cannot be taken apart into simpler waves.
+Its value at any moment is its amplitude then. Three numbers describe the whole wave. The first is its peak amplitude, the greatest height it reaches, 5 volts here. A higher wave carries more energy.
+The second is its frequency f, the number of cycles in one second, measured in hertz (Hz). The upper wave fits 12 cycles into one second, so it runs at 12 Hz. The lower wave runs at 6 Hz, and one cycle takes 1/6 of a second.
+That last step always works. The period T and the frequency f are each one divided by the other.
+T = 1 / f   and   f = 1 / T
+[fig] 12 Hz 1 second 6 Hz 5 V T = 1/6 s time
+[remember] Frequency counts cycles per second; the period is the time of one cycle. 6 Hz means a period of 1/6 s.
+## phase | Phase: where the wave stands at time 0
+Two waves can have the same height and the same frequency and still differ. The third number says where the wave is in its cycle at time 0. It is the phase.
+A full cycle is 360 degrees. The first wave starts at zero and rises, so its phase is 0°. The second is already a quarter of a cycle along, at its peak, so its phase is 90°. The third is half a cycle along, at zero and falling, so its phase is 180°.
+To get a phase from a shift, take the same fraction of 360°. A wave that is 1/6 of a cycle ahead has a phase of 1/6 × 360 = 60°. Angles are also given in radians, where a full cycle is 2π instead of 360°. Then 1/6 of a cycle is 2π/6 = π/3, about 1.05 radians.
+Phase is a shift along the time axis, not a change of shape.
+[fig] 0° starts at 0, rising 90° starts at the peak, 1/4 cycle along 180° starts at 0, falling, 1/2 cycle along time
+[remember] Phase = fraction of a cycle × 360°. A quarter of a cycle is 90°, half a cycle is 180°.
+## wavelength | Wavelength: the same wave measured with a ruler
+So far you stood at one point and measured the wave with a clock. Now look at the whole cable and use a ruler. The length of one cycle is the wavelength λ.
+Drag the time back to t and then forward. While one period passes, the front of the wave moves forward by exactly one wavelength. Distance is speed multiplied by time, so with v as the speed of the signal in the cable:
+λ = v × T = v / f
+A 100 MHz wave in a cable where signals move at 2 × 10⁸ m/s has a wavelength of 2 × 10⁸ / 10⁸ = 2 metres.
+The sender sets the frequency; the medium sets the speed. In air, at 3 × 10⁸ m/s, the same wave is 3 metres long.
+[fig] The cable at time t + T front at time t one wavelength distance along the cable Time t + T
+[remember] Wavelength is the distance a wave travels in one period: propagation speed divided by frequency.
+## practice-s1 | Practice questions
+3 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[fig] 
+[remember] 
+## domains | From a wave to a single spike
+Drawing a sine wave cycle after cycle repeats the same news. Only two facts matter: how high and how often.
+So draw those two facts instead. Put frequency on the horizontal axis and give each wave one spike, as tall as its peak. A plot over time is the time domain; this new one is the frequency domain, also called the spectrum.
+In the upper plot, three signals share one second. One stays at 15 V and never repeats, so its frequency is 0. One reaches 10 V at 8 Hz. One reaches 5 V at 16 Hz. They are hard to tell apart.
+In the lower plot, the same three signals are three separate spikes. One sine wave in time is one spike in frequency.
+[fig] Start Signals Frequency and bandwidth Damage and speed limits Line codes Block codes and devices Sharing by frequency Sharing by time Spreading and sw
+[remember] Time domain: amplitude against time. Frequency domain: amplitude against frequency, one spike per sine wave.
+## composite | One sine wave carries no message
+The power company sends one 60 Hz sine wave to your house. It carries energy, and it tells you nothing new. A burglar alarm can use one too, and all it can say is "danger".
+To carry data a signal has to keep changing, and a changing signal is more than one sine wave. It is a composite signal, a sum of sine waves with different frequencies, amplitudes and phases.
+The dashed line is the stepped signal we would like to send. Press the first button to see one sine wave at frequency f. Then add a smaller one at 3f, and a smaller one still at 9f. The sum gets closer to the steps each time.
+Sharper corners need higher frequencies. A link that cannot carry high frequencies cannot carry sharp steps.
+[fig] f f + 3f f + 3f + 9f The sum of three The parts Amplitude f 3f 9f Frequency
+[remember] Any composite signal is a sum of sine waves. Sending data needs several frequencies, not one.
+## bandwidth | Bandwidth: how wide the spectrum is
+A composite signal occupies a range of frequencies. The width of that range is its bandwidth: the highest frequency minus the lowest.
+Both signals on the right run from 1000 Hz to 5000 Hz, so both bandwidths are 5000 − 1000 = 4000 Hz.
+They differ in one way. The first is periodic, and its spectrum is a row of separate spikes. The second is nonperiodic, and its spectrum is continuous: every frequency in the range is present. A human voice is like that, with frequencies from 0 to 4 kHz.
+A cable or a radio channel has a bandwidth too, the range of frequencies it lets through. A signal fits only if its whole range fits inside the channel's range.
+[fig] Amplitude 1000 5000 5000 − 1000 = 4000 Hz Frequency (Hz) Amplitude 1000 5000 5000 − 1000 = 4000 Hz Frequency (Hz)
+[remember] Bandwidth = highest frequency − lowest frequency. Periodic signals have spikes; nonperiodic ones have a continuous spectrum.
+## bandwidth-worked | Three bandwidth problems, worked
+Every bandwidth problem uses one subtraction. Write what is given, then solve for the missing one.
+A signal is the sum of five sine waves at 100, 300, 500, 700 and 900 Hz. Its bandwidth is 900 − 100 = 800 Hz. The number of waves does not matter.
+A signal has a bandwidth of 20 Hz and its highest frequency is 60 Hz. Then 20 = 60 − lowest, so the lowest frequency is 40 Hz.
+A nonperiodic signal has a bandwidth of 200 kHz around a middle frequency of 140 kHz. Half of the range lies on each side, 100 kHz below and 100 kHz above. It runs from 40 kHz to 240 kHz.
+When the middle is given, go half the bandwidth each way, not the whole of it.
+[fig] Amplitude 10 V 100 300 500 700 900 900 − 100 = 800 Hz Frequency (Hz) Amplitude 20 V 40 140 240 100 below + 100 above = 200 kHz Frequency (kHz)
+[remember] Highest − lowest = bandwidth. From a middle frequency, go half the bandwidth to each side.
+## practice-s2 | Practice questions
+4 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[fig] 
+[remember] 
+## attenuation | Attenuation: the signal gets weaker
+What is received is never exactly what was sent. The damage, transmission impairment, has three forms. The first is loss.
+A cable resists the signal and turns some of it into heat. The signal arrives with the same shape as the original but smaller. This is attenuation. An amplifier puts the height back.
+Loss and gain are counted in decibels (dB), from the ratio of the power after to the power before:
+dB = 10 × log10(power after / power before)
+log10 asks: 10 to which power gives this number? 100 is 10², so log10(100) = 2. Ten times the power is 10 × 1 = +10 dB. Half the power is 10 × log10(0.5) = 10 × (−0.3) = −3 dB. Along a path, add them: −3 + 10 = +7 dB.
+[fig] Start Signals Frequency and bandwidth Damage and speed limits Line codes Block codes and devices Sharing by frequency Sharing by time Spreading and sw
+[remember] Attenuation: same shape, lower height. Losses are negative dB, gains are positive, and they add up.
+## distortion | Distortion: the parts arrive out of step
+An amplifier cannot repair everything. A composite signal is a sum of sine waves, and in a cable each frequency travels at its own speed.
+At the sender the parts start together and add up to a clean, square-looking shape. On the way the faster part gets ahead. Every part still arrives whole, but shifted against the others, so their phases no longer match.
+Adding them up now gives a different shape. A signal whose form has changed has suffered distortion.
+Distortion needs at least two frequencies. A single sine wave can be delayed, but it has no other part to fall out of step with.
+[fig] Sent Its parts at the sender in step Received Its parts at the receiver the faster one is ahead
+[remember] Distortion changes the shape, because each frequency has its own speed and its own delay.
+## noise | Noise: something nobody sent
+The third form of damage adds to the signal. Noise is an unwanted signal that mixes with the one you sent, so the receiver gets their sum.
+Thermal noise comes from electrons moving at random in the wire. Induced noise comes from outside sources such as motors. Crosstalk is the effect of one wire on the wire beside it.
+What matters is how much stronger the signal is than the noise. That ratio of average powers is the signal-to-noise ratio (SNR). A signal of 10 milliwatts is 10 000 microwatts. Over 1 microwatt of noise its SNR is 10 000. Written in decibels:
+SNR in dB = 10 × log10(SNR) = 10 × log10(10 000) = 40 dB
+A high SNR means a clean signal.
+[fig] Sent Noise Received = sent + noise
+[remember] SNR = average signal power / average noise power. In decibels it is 10 × log10 of that ratio.
+## levels | More levels, more bits in every step
+Now the stepped kind of signal. It does not repeat, so period and frequency say little about it. It is measured by its bit rate, the number of bits sent in one second, in bits per second (bps).
+The upper signal has two levels. One level can stand for only one bit, 0 or 1, so eight steps in a second carry 8 bps.
+The lower signal also makes eight steps, but it has four levels, and four levels can name the pairs 00, 01, 10 and 11. Two bits per step give 16 bps.
+With L levels, each step carries log2(L) bits, so 8 levels carry 3 bits and 16 levels carry 4.
+To double the bits per step you square the number of levels. The levels crowd together, and a little noise can push one into the next.
+[fig] 8 bits in 1 s 1 0 1 1 0 0 0 1 Level 1 Level 2 16 bits in 1 s 11 10 01 01 00 00 00 10 Level 1 Level 2 Level 3 Level 4
+[remember] Bit rate = bits per second. A signal with L levels carries log2(L) bits in each step.
+## bit-length | How long is one bit on the cable?
+A stepped signal moves along the cable like any other, so each bit takes up some length of it. That is the bit length, the cousin of the wavelength:
+bit length = propagation speed × bit duration
+The drawing freezes 200 metres of cable where signals move at 2 × 10⁸ m/s. At 1 Mbps, a million bits per second, a bit lasts one millionth of a second, 1 µs. In that time its front travels 200 m. One bit fills the whole cable.
+At 2 Mbps a bit lasts half as long, so two bits fit. At 10 Mbps each bit is 20 m long and ten bits are on the cable at once.
+A faster rate does not make the signal travel faster. It makes each bit shorter.
+[fig] 1 Mbps 200 m per bit 1 2 Mbps 100 m per bit 1 0 10 Mbps 20 m per bit 1 0 1 1 0 0 0 1 0 1 200 m of cable
+[remember] Bit length = propagation speed / bit rate. Ten times the rate means bits one tenth as long.
+## nyquist | Bandwidth limits how often the signal can step
+How fast can bits go through a channel? Leave noise out for now. Take a channel that passes frequencies up to 3 kHz.
+The fastest movement it lets through is a 3 kHz wave, three cycles in a millisecond. Each cycle has one high and one low, so it can carry two steps. Quicker steps would need higher frequencies, and the channel cuts those off.
+So a channel of bandwidth B carries at most 2 × B steps per second, here 6000. Each step carries log2(L) bits. Together they give the Nyquist bit rate:
+bit rate = 2 × B × log2(L)
+Four levels give 2 × 3000 × 2 = 12 000 bps. Press 8 and 16: the steps stay, only the bits on them grow.
+Bandwidth fixes the number of steps. The formula puts no limit on L, so something else must.
+[fig] 2 levels 4 8 16 The fastest wave it passes: 3 kHz high low Its steps, with 4 levels 11 00 01 11 10 00 6 steps × 2 bits = 12 bits in 1 ms = 12 kbps
+[remember] Nyquist, noiseless channel: bit rate = 2 × bandwidth × log2(levels).
+## noise-levels | Noise limits how many levels you can tell apart
+The sender has limited power, so its signal has a limited height. More levels must share that height and move closer together.
+Noise shakes every level up and down. The strip around each level shows where it can arrive. With 8 levels the strips just touch. Press 4: there is clear space between them. Press 16: they overlap, and a value in the overlap could belong to two levels.
+How many strips fit? SNR = 63 means: if the noise has power 1, the signal has power 63. Together that is 63 + 1 = 64.
+But the picture shows heights, and power is the square of the height. So a power of 64 is a height of √64 = 8, and the noise is √1 = 1 high. One strip is 1 high, so about 8 strips fit into 8.
+The noise, not the bandwidth, decides how many levels are useful. A cleaner channel has thinner strips and room for more of them.
+[fig] 4 levels 8 16 8 levels in the same height just touching strip: reach of the noise time
+[remember] Levels must be further apart than the noise shakes them. The higher the SNR, the more levels fit.
+## shannon | Noise sets a ceiling
+Put the two limits together for a channel of 1 MHz with an SNR of 63. The bandwidth allows 2 million steps per second. The noise leaves room for 8 levels, 3 bits per step. That makes 6 Mbps.
+Shannon proved that no signal, however clever, can do better. His formula says it in one line, the Shannon capacity:
+capacity = B × log2(1 + SNR)
+Here 1 + 63 = 64, and 64 = 2⁶, so log2(64) = 6. The capacity is 10⁶ × 6 = 6 Mbps, the same number.
+SNR is the plain ratio. If a problem gives it in dB, turn it back first: divide by 10, then raise 10 to that power. 30 dB: 30 ÷ 10 = 3, and 10³ = 1000.
+16 levels would need 8 Mbps and cannot have it. Drag the slider for a cleaner channel. Doubling a high SNR helps little: it adds about 1 bit per second for each hertz. Doubling the bandwidth doubles the ceiling.
+Above the ceiling, more levels only bring more errors.
+[fig] Mbps 0 2 4 6 8 2 L = 2 4 L = 4 6 L = 8 8, too fast L = 16 Shannon ceiling: 6 Mbps Nyquist rate for each number of levels, B = 1 MHz SNR 63
+[remember] Shannon, noisy channel: capacity = bandwidth × log2(1 + SNR), with SNR as a ratio.
+## which-limit | Nyquist or Shannon? Look for the noise
+What the problem gives
+A channel has a bandwidth of 1 MHz and an SNR of 63. Find a suitable bit rate and the number of levels. Noise is mentioned, so Shannon comes first. Without a word about noise, you would use Nyquist alone.
+The ceiling
+Capacity = 10⁶ × log2(1 + 63) = 10⁶ × 6 = 6 Mbps. No choice of levels beats this.
+Choose a rate
+Right at the ceiling, errors are hard to avoid. Engineers stay below it, at 4 Mbps say.
+The levels
+Now use Nyquist backwards: 4 Mbps = 2 × 1 MHz × log2(L). So log2(L) = 2 and L = 4.
+If both are given
+Some problems give the levels and the SNR. Compute both rates; the smaller one is the limit. With 16 levels on this channel Nyquist says 8 Mbps and Shannon 6, so the answer is 6.
+Shannon says how fast the channel can go. Nyquist says how many levels reach that rate.
+Practice has this with new numbers: "Decibels, Nyquist and Shannon".
+[fig] Step Work Given B = 1 MHz, SNR = 63 Ceiling Shannon: 10⁶ × log2(64) = 6 Mbps Choice below it: 4 Mbps Levels Nyquist: 4 = 2 × 1 × log2(L), so L = 4 Bot
+[remember] Noiseless with levels: Nyquist. SNR: Shannon. Both given: compute both and take the smaller.
+## practice-s3 | Practice questions
+5 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[fig] 
+[remember] 
+## line-coding | Choosing a voltage for 0 and for 1
+The speed limit is known. Now the sender has to choose the signal itself. Turning a row of bits into a digital signal is line coding, or encoding. Turning it back at the receiver is decoding.
+The simplest choice uses a voltage for 1 and no voltage for 0. In the figure, the bits 10110 become high, zero, high, high, zero. The voltage is never negative, so the code is unipolar. It holds its level for the whole bit and does not return to zero in the middle. Such codes are called NRZ, non-return-to-zero.
+Press a bit to flip it and watch the wave.
+It is very simple, and hardly anyone uses it. It wastes power, and it has two deeper problems. The next two slides show them.
+[fig] Start Signals Frequency and bandwidth Damage and speed limits Line codes Block codes and devices Sharing by frequency Sharing by time Spreading and sw
+[remember] Line coding turns bits into a digital signal. Unipolar NRZ: 1 is a positive voltage, 0 is zero volts.
+## sync | The wire stayed high. How many 1s was that?
+A receiver sees only a voltage. To cut it into bits it needs a clock that ticks once per bit, and no two clocks run at exactly the same speed.
+This receiver's clock is a little fast. The sender sends eight 1s. The wire stays high the whole time, the ticks creep ahead of the bits, and the receiver reads nine. The voltage was perfect. The counting was wrong.
+Press the second button. The clock is just as fast, but now the level changes every few bits. At each change a new bit must begin, so the receiver sets its clock right there. The error never has time to grow, and all eight bits are correct.
+A signal with enough changes to keep the two clocks in step is self-synchronizing.
+First question for every line code: how long can the signal stay flat?
+[fig] A long run Bits that change Sent: 8 bits 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 Read by a slightly fast clock: 9 bits Nothing changes, so nothing corrects 
+[remember] Receivers count bits with a clock and correct it at every level change. Long unchanged runs lose the count.
+## baseline | What counts as high? The moving baseline
+The second problem is the voltage itself. The signal lost some height in the cable, so the receiver does not know in advance how high a 1 will be.
+It compares instead. It keeps the average of what arrived lately, the baseline. In this code, above it is a 1 and below it is a 0. With mixed bits the baseline stays near the middle.
+Now send a long run of 1s. The average climbs after the signal, and the distance between them shrinks until a little noise can turn a 1 into a 0. This is baseline wandering.
+An average that is not zero also means that the signal has a constant part, a frequency of 0, called the DC component. Many links, such as telephone lines, do not pass it, so the signal arrives out of shape.
+Second question for every line code: is it above zero as much as below?
+[fig] Mixed bits A long run of 1s 1 0 1 1 1 1 1 1 1 1 1 1 V 0 baseline Distance left (thick bar): almost none.
+[remember] Levels are judged against a running average. Long runs pull that baseline away. A nonzero average is a DC component.
+## nrz | NRZ-L looks at the level, NRZ-I looks for a change
+A polar code uses a positive and a negative voltage, so mixed bits average close to zero. The first two hold their level for the whole bit, so both are NRZ.
+In NRZ-L the Level is the bit. A positive voltage, at the + line, is a 0. A negative one, at the − line, is a 1.
+In NRZ-I the Inversion is the bit. At the start of each bit the level either flips, for a 1, or stays, for a 0. To draw it you need the level just before the first bit, here high.
+Flip the second bit. In NRZ-L only that bit changes. In NRZ-I everything after it turns over, because each bit builds on the one before.
+A long run of 1s now changes in every bit under NRZ-I. A long run of 0s still does not. NRZ-L loses the clock on both, and any flat run moves the baseline.
+[fig] 0 1 0 0 1 1 1 0 NRZ-L + 0 − NRZ-I starts high + 0 − ● the level flips at the start: 1 ○ it stays: 0
+[remember] NRZ-L: 0 is positive, 1 is negative. NRZ-I: 1 inverts the level at the start of the bit, 0 keeps it.
+## rz-manchester | Put a change inside every bit
+A long run of 0s still defeats NRZ-I, on both questions. The cure is to change the level inside every bit, whatever its value.
+RZ, return-to-zero, does it with three levels. A 1 is positive and then returns to zero in the middle of the bit. A 0 is negative and then returns to zero.
+Manchester needs only two levels. You met it on Ethernet. It moves in the middle of the bit, and the direction is the data: high to low is 0, low to high is 1.
+Both give the receiver a tick in every bit. The two halves of a Manchester bit also cancel, one above zero and one below, so the baseline stays put and there is no DC component.
+Press bits to make a run of 0s: the wave never goes flat. It never rests either. NRZ-L changes once per bit at most, Manchester can change twice.
+Manchester answers both questions and pays for it with extra changes.
+[fig] 0 1 0 0 1 1 RZ + 0 − Manchester + 0 −
+[remember] RZ: 1 is + then 0, 0 is − then 0. Manchester: 0 goes high to low, 1 goes low to high, in the middle of the bit.
+## diff-manchester | Differential Manchester: ask about the start
+Combine the two ideas. Keep a change in the middle of every bit for the clock, and put the data in a change or no change, like NRZ-I. That is Differential Manchester, used in token ring networks.
+Here the middle says nothing about the bit. Look at the start of each bit. A change there means 0. No change means 1.
+Draw it bit by bit. The line is high before the first bit. Bit 1 is a 0, so it drops to low at the start, then rises in the middle. Bit 2 is a 1, so it stays high across the boundary, then falls in the middle. Bit 3 is a 0, so it changes at the start, to high, and falls in the middle.
+It resists noise better than Manchester, since a change is easier to detect than a direction, but it is more complicated.
+NRZ-I changes for a 1. Differential Manchester changes for a 0. Mixing them up is the usual mistake.
+[fig] 0 1 0 0 1 1 Manchester + 0 − Differential Manchester starts high + 0 − ● a change at the start: 0 ○ no change at the start: 1
+[remember] Differential Manchester: always a change in the middle. A change at the start means 0, no change at the start means 1.
+## signal-elements | What do the extra changes cost?
+Two things to count
+A data element is one bit: what you want to send. A signal element is the shortest flat piece of the wave: what travels on the wire.
+Now ask: how many bits does one piece carry? Call that r. In case a, NRZ-L, one piece carries one bit, so r = 1.
+More pieces, or fewer
+Case b is Manchester. Every bit needs two pieces, so each piece carries half a bit: r = 1/2.
+Case c has four levels. Each level can stand for two bits (00, 01, 10 or 11), so r = 2.
+Bits that share pieces
+Case d has three levels and uses three pieces together. That makes 3 × 3 × 3 = 27 different patterns. Four bits have only 2 × 2 × 2 × 2 = 16 values, so 27 patterns are enough. Four bits travel on three pieces: r = 4/3.
+Pieces per second
+The number of signal elements per second is the signal rate S, in baud. Divide the bit rate N by the bits each piece carries:
+S = N / r
+Manchester at 1 Mbps: 1 ÷ 1/2 = 2 million pieces a second, 2 Mbaud.
+That is the most. The average is half
+When two neighbouring pieces have the same level, the wave does not change between them, and they join into one longer piece. So ordinary data needs fewer.
+The usual average is half of N / r. That is N/2 for NRZ and N for Manchester, which needs twice the bandwidth.
+[fig] a. r = 1 1 element, 1 bit 1 0 1 b. r = 1/2 2 elements, 1 bit 1 0 1 c. r = 2 1 element, 2 bits 11 01 11 d. r = 4/3 3 elements, 4 bits 1101
+[remember] Signal rate: at most N&nbsp;/&nbsp;r baud, and half of that on average, with r the bits per signal element.
+## bipolar | AMI: silence and alternating pulses
+Can a code balance the voltage without doubling the signal rate? The bipolar codes do it with three levels, at the N/2 of NRZ.
+In AMI a 0 is zero volts. A 1 is a pulse, and the pulses take turns: positive, negative, positive. The name says so, alternate mark inversion, where "mark" is an old word for 1. Each pulse cancels the one before, so there is no DC component. This made AMI common on long-distance lines.
+Pseudoternary swaps the roles. A 1 is zero volts, and the 0s alternate.
+To draw either one, you need the last pulse before the first bit. Here it was negative, so the next one is positive.
+A long run of 1s changes in every bit, but a long run of 0s in AMI is a flat line at zero, and the clock is lost again.
+[fig] 0 1 0 0 1 0 AMI last pulse was negative + 0 − Pseudoternary last pulse was negative + 0 −
+[remember] AMI: 0 is zero volts, 1s alternate + and −. Pseudoternary: 1 is zero volts, 0s alternate.
+## all-codes | One row of bits, five answers
+Here are the same bits in five codes. The note beside each name is its longest stretch without a change. Press All 0s and compare the notes.
+With all 0s, NRZ-L, NRZ-I and AMI are flat for the whole row. Now press All 1s. Only NRZ-L is flat this time, because in NRZ-I and AMI every 1 is a change.
+Manchester and Differential Manchester never stay flat for longer than one bit, whatever you press. Compare how busy they are.
+The same bits can be told apart by the wave alone, if you know which code drew it. Without the name of the code, a waveform has no meaning.
+[fig] Mixed All 0s All 1s 0 1 0 0 0 0 1 1 NRZ-L flat for 4 bits at most + 0 − NRZ-I flat for 5 bits at most + 0 − Manchester flat for 1 bit at most + 0 − Di
+[remember] Long 0s flatten NRZ-L, NRZ-I and AMI. Long 1s flatten only NRZ-L. The Manchester codes never go flat.
+## code-families | What each family pays and gets
+The codes fall into families by the voltages they use. Unipolar stays on one side of zero. Polar uses both sides. Bipolar uses both sides and zero, with pulses that alternate.
+Each code was judged by three questions: what does it cost, when does it lose the clock, and does its average leave zero? The table has a column for each.
+Read the first two against each other. The codes that never lose the clock are exactly the ones that run at N.
+For 1 Mbps, NRZ-I averages 500 kbaud and Manchester 1 Mbaud.
+Two more families exist: multilevel codes such as 2B/1Q, which pack several bits into each level, and the multitransition code MLT-3.
+[fig] Family Codes Average signal rate Clock is lost on DC component Unipolar NRZ N/2 long 0s or 1s always Polar NRZ-L N/2 long 0s or 1s on long runs NRZ-I 
+[remember] Codes that average N/2 are cheap but can lose the clock. RZ and the Manchester codes run at N and never lose it.
+## draw-code | On paper: draw a code bit by bit
+An exam gives you a row of bits and the name of a code. The layout is always the same.
+First, write the bits with one column for each. The Manchester codes need a line down the middle of every column too.
+Second, mark what came before bit 1. NRZ-I and Differential Manchester need the level, AMI needs the sign of the last pulse. Here the line was high, and the last pulse was negative.
+Third, go from left to right and ask the code's own question in every column. Drag the slider back to bit 1, say what comes next, then move on one bit and compare.
+One wrong bit in NRZ-I, Differential Manchester or AMI spoils what follows, so check each bit before the next. Practice has this with new bits: "One byte, four waveforms" and "Pulses: RZ, AMI and pseudoternary".
+[fig] NRZ-L NRZ-I Manchester Differential AMI 0 1 1 0 0 1 Differential Manchester starts high + 0 −
+[remember] One column per bit, the level before bit 1, then the code's own question in every column.
+## decode | From a waveform back to the bits
+Know the rule first
+Now backwards: three 8-bit waveforms, and the bits are missing. Before reading one, say what carries the data: the level, a change at the start of the bit, or a pulse.
+NRZ-I
+Compare each bit with the level before it. The line was low before bit 1, so the jump up is a 1. Then two bits with no change, 0 and 0. A change, 1. A change, 1. Two bits flat, 0 and 0. A change, 1. The bits are 10011001.
+Differential Manchester
+Ignore the middles and look only at the starts. No change at the start of bit 1, so 1. None at bit 2, so 1. Changes at bits 3, 4 and 5, so 0, 0, 0. None at bit 6, so 1. Changes at bits 7 and 8. The bits are 11000100.
+AMI
+Zero volts is 0 and any pulse is 1, whatever its sign. The bits are 01110001. The signs are still useful: two pulses in a row with the same sign mean that an error happened.
+The set "Reading waveforms" has more of these.
+[fig] 1 2 3 4 5 6 7 8 NRZ-I low before bit 1 + 0 − 1 0 0 1 1 0 0 1 Differential Manchester low before bit 1 + 0 − 1 1 0 0 0 1 0 0 AMI + 0 − 0 1 1 1 0 0 0 1
+[remember] Ask what carries the bit: the level (NRZ-L), a change at the start (NRZ-I, Differential Manchester), the direction in the middle (Manchester), or a pulse (AMI).
+## practice-s4 | Practice questions
+5 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[fig] 
+[remember] 
+## block-coding | 4B/5B: remove the long runs before they reach the wire
+NRZ-I is cheap and has one weakness, long runs of 0s. Instead of changing the line code, change the bits.
+Block coding cuts the data into groups and replaces each group with a longer one. In 4B/5B every 4 bits become 5. No replacement starts with more than one 0 or ends with more than two, so at most three 0s can ever meet.
+Here twelve bits contain a run of 0s nine bits long. After the swap the longest run is two. NRZ-I then gives the receiver frequent changes.
+The cost is one extra bit in every five sent, so 100 Mbps of data needs a line of 125 Mbps. That is far cheaper than Manchester, which doubles the signal rate. 8B/10B does the same with groups of 8.
+[fig] Start Signals Frequency and bandwidth Damage and speed limits Line codes Block codes and devices Sharing by frequency Sharing by time Spreading and sw
+[remember] 4B/5B turns each 4 bits into 5, so long runs of 0s never reach NRZ-I. The line runs 5/4 times the data rate.
+## control-codes | The codes that are not data
+Four bits have 16 values. Five bits have 32. So 4B/5B uses half of the five-bit codes for data and has 16 left over.
+Eight of the spare ones carry control messages between the two ends. J and K mark the start of data, T marks its end, and I fills the line when nobody is sending. They cannot be confused with data, because no data group uses those five bits.
+The other eight are never sent. If one arrives, some bit was damaged on the way. That is a small, built-in error check that comes free with the extra bit.
+You do not need the table by heart to use it. Split the stream into groups of four, look each one up, and write the answers in a row. For example 0100 becomes 01010 and 0000 becomes 11110.
+Redundancy buys synchronization and some error detection. The set "From data to 4B/5B to the wire" drills the look-up.
+[fig] Data Sent as 0000 11110 0001 01001 0010 10100 0011 10101 0100 01010 0101 01011 0110 01110 0111 01111 1000 10010 1001 10011 1010 10110 1011 10111 1100 
+[remember] 16 of the 32 five-bit codes carry data, 8 are control codes, and 8 are invalid, so receiving one reveals an error.
+## modem | Modem: digital data over a telephone line
+A home telephone line was built for voices. It passes about 3 kHz of bandwidth. The steps of a digital signal need high frequencies, so on this line they would arrive badly distorted.
+A modem solves it. It changes the bits of computer A into an analog signal that fits the line. At the other end a second modem turns the signal back into bits for computer B. The name joins the two jobs, modulation and demodulation.
+Inside the telephone company, between its offices, the signal is digital again.
+Voiceband modems stayed inside the voice channel and went from 300 bps up to 56 kbps. Broadband modems, such as DSL, ADSL and cable TV modems, use a much wider range of frequencies and reach megabits per second.
+A modem converts digital to analog and back. It does not amplify or route anything.
+[fig] Computer A 01101 Modem telephone office Computer B 01101 Modem telephone office network digital analog, on the home line
+[remember] Modem = modulator + demodulator: digital data out as an analog signal, and back.
+## devices | Walking along a link: the devices that only see signals
+Follow a cable out of a laptop. It starts at the network interface card (NIC), which works partly in the physical layer and partly in the data-link layer. A copper UTP cable with an RJ-45 plug leads to a hub, which sends every signal out of all its other ports.
+The signal is now weak. A repeater regenerates it: it reads the bits, then makes a fresh, clean signal. An amplifier would have made the noise bigger too. A hub is in fact a repeater with many ports.
+A media converter then changes the electrical signal into light for the fibre, whose plugs are of type SC or ST. An L1 switch connects an input port to an output port without reading the frames.
+None of them, except the NIC, knows what a frame or an address is.
+[fig] NIC in the laptop UTP copper, RJ-45 plug Hub copies to every port UTP copper, the signal is weak Repeater makes a fresh signal copper, clean again Med
+[remember] A repeater regenerates the signal, a hub is a repeater with many ports, and a media converter joins copper to fibre.
+## practice-s5 | Practice questions
+3 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[fig] 
+[remember] 
+## multiplexing | One wire for four conversations
+Four computers in one building talk to four in another. One cable per pair means four cables, each idle most of the time.
+Multiplexing sends several signals over a single link at the same time. A multiplexer (MUX) combines the inputs at one end. A demultiplexer (DEMUX) separates them at the other. Each conversation gets a share of the link, called a channel.
+Analog signals share by frequency. This is frequency-division multiplexing (FDM), or wavelength-division multiplexing (WDM) when the signal is light. Digital signals share by time, which is time-division multiplexing (TDM).
+FDM and WDM divide the bandwidth. TDM divides the time.
+[fig] Start Signals Frequency and bandwidth Damage and speed limits Line codes Block codes and devices Sharing by frequency Sharing by time Spreading and sw
+[remember] Multiplexing carries several signals over one link. Analog: FDM and WDM. Digital: TDM.
+## fdm | FDM: move each voice to its own band
+Three callers share one link. Each voice occupies 0 to 4 kHz, so if they were simply added, they would mix beyond repair.
+The link offers the range from 20 to 32 kHz. FDM shifts each voice to a different part of it. A device called a modulator multiplies the voice by a carrier, a high-frequency sine wave. The result is the same voice, moved up by the frequency of the carrier. With a carrier of 20 kHz, 0 to 4 kHz becomes 20 to 24 kHz.
+The first voice moves to 20 to 24 kHz, the second to 24 to 28, the third to 28 to 32. All three now travel at the same time and do not overlap.
+At the far end a filter passes one band and blocks the rest, and a demodulator shifts the voice back to 0 to 4 kHz.
+FDM works only if the link's bandwidth is at least the sum of the signals' bandwidths. Cable TV sends its many channels down one cable this way.
+[fig] Each voice After its modulator 0 4 kHz 20 24 0 4 kHz 24 28 0 4 kHz 28 32 On the link, all at once 20 24 28 32 Frequency (kHz)
+[remember] FDM is analog: each signal modulates a different carrier, so all of them travel at once in separate bands.
+## guard-bands | Leave a gap between neighbours
+Filters are not perfectly sharp, so channels that touch would leak into each other. FDM leaves an unused strip between neighbours, a guard band.
+Five channels of 100 kHz each are combined with guard bands of 10 kHz. How much bandwidth does the link need? Count the strips in the drawing. Five channels have four gaps between them.
+5 × 100 + 4 × 10 = 540 kHz
+Move the slider to widen the guard bands. The channels keep their size and the total grows by four gaps each time.
+There is always one guard band fewer than there are channels, because nothing needs protecting at the two outer edges. The set "Packing channels into a band" has more.
+[fig] 100 kHz 100 kHz 100 kHz 100 kHz 100 kHz guard band, 10 kHz 5 × 100 + 4 × 10 = 540 kHz Frequency Guard band 10 kHz
+[remember] Add up the channels, then one guard band for each gap. Five channels have four gaps.
+## analog-hierarchy | Telephone companies did it again and again
+One multiplexed line can itself become an input of a larger multiplexer. Telephone companies built a ladder this way, to fill their long-distance cables.
+At the bottom, 12 voice channels of 4 kHz make a group of 48 kHz. Five groups make a supergroup. Ten supergroups make a master group, and six of those make a jumbo group of 3600 calls.
+Check the arithmetic on the way up. Five groups of 48 kHz are exactly 240 kHz. But ten supergroups would be 2.4 MHz, and the master group uses 2.52 MHz. The extra 0.12 MHz is guard bands.
+From the master group up, the bandwidth is more than the sum of its parts, because neighbours need gaps.
+[fig] Level Made of Voice channels Bandwidth Group 12 voice channels 12 48 kHz Supergroup 5 groups 60 240 kHz Mastergroup 10 supergroups 600 2.52 MHz Jumbog
+[remember] Group 12 calls, supergroup 60, master group 600, jumbo group 3600. The analog ladder is FDM on FDM.
+## wdm | WDM: the same idea with colours
+An optical fibre can carry far more data than a copper cable. One sender cannot fill it, so a fibre with a single signal wastes most of what it can do.
+WDM puts several beams of light into one fibre, each with its own wavelength. For light, a different wavelength is a different colour.
+A glass prism bends each colour by a different angle. That is all a multiplexer needs. One prism merges the beams into the fibre, and a second one at the far end spreads them apart again.
+Wavelength and frequency are two ways to name the same wave, since one is the speed divided by the other. So WDM is FDM for light. Both are analog techniques, and only the devices differ.
+[fig] λ₁ λ₁ λ₂ λ₂ λ₃ λ₃ λ₁ + λ₂ + λ₃ one fibre multiplexer demultiplexer
+[remember] WDM combines light beams of different wavelengths in one fibre. It is FDM at the frequencies of light.
+## practice-s6 | Practice questions
+4 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[fig] 
+[remember] 
+## tdm | TDM: take turns, very quickly
+The deadline
+Digital signals share in a different way. Each input gets the whole link, but only for a moment. Here three inputs each send one bit every millisecond. A1, B1 and C1 arrive together, and one millisecond later the next three arrive. So the first three must leave within that millisecond.
+Cut it into slots
+Three bits in 1 ms: each gets 1/3 ms, its time slot. The multiplexer sends A1, then B1, then C1. This is TDM.
+One round is a frame
+One full round of slots is a frame. It lasts 3 × 1/3 = 1 ms, exactly as long as one input bit. It is not the data-link layer's frame, only one round of turns.
+Repeat
+Every millisecond brings three new bits and one more frame: 1000 frames per second, 3 bits in each, 3 kbps. With three inputs the link is three times faster and each slot three times shorter.
+Move the slider. More inputs make thinner slots, and the frame keeps its length.
+[fig] Start Signals Frequency and bandwidth Damage and speed limits Line codes Block codes and devices Sharing by frequency Sharing by time Spreading and sw
+[remember] One frame holds one slot per input and lasts as long as one input unit.
+## tdm-numbers | TDM on paper: zoom from a second to a bit
+The problem
+Four channels, P, Q, R and S, each send 100 bytes per second. The multiplexer takes 1 byte from each channel at a time. The top line is one second of the link.
+Frame size
+Open one frame. It holds one unit from every channel: 4 bytes, or 4 × 8 = 32 bits.
+Frame rate
+Look at channel P only. It has 100 bytes to send each second, and every frame takes one of them. So there must be 100 frames per second.
+Frame duration
+100 frames share one second, so a frame lasts 1/100 s = 10 ms.
+Link rate
+Frames per second × bits per frame = 100 × 32 = 3200 bps. Check it: each channel sends 800 bps, and 4 × 800 is also 3200.
+Slot and bit
+Keep dividing. Four slots share the 10 ms, so one slot lasts 2.5 ms. Eight bits share the slot, so one bit lasts 2.5 / 8 = 0.3125 ms. That is also 1 / 3200 s, one divided by the link rate.
+Practice has this with new numbers: "TDM step by step".
+[fig] One second: 100 frames Frame 1 Frame 2 Frame 3 … Frame 100 P2, 1 byte Q2, 1 byte R2, 1 byte S2, 1 byte 1 frame = 1/100 s = 10 ms 0 1 1 0 0 1 0 1 1 slo
+[remember] Frame rate = one input's rate / unit. Link rate = frame rate × frame size. Each duration is 1 divided by its rate.
+## framing-bits | Which slot is mine?
+Picture a switch at each end of the link. The sender's touches input A, then B, then C, which is called interleaving. The receiver's must touch output A, B, C at the same moments.
+Press One slot late. The receiver's switch lags by a single slot, and every output gets somebody else's data. Nothing in the data reveals it.
+So the multiplexer adds an extra bit at the start of each frame, a framing bit. These bits follow a pattern known to both ends, such as 1, 0, 1, 0. A receiver that finds the pattern at equal distances knows where each frame starts.
+The framing bits belong to no input, so the link runs a little faster than the inputs together. With 100 frames per second, one bit each adds 100 bps.
+Add framing bits to the frame size, never to the frame rate.
+[fig] In step One slot late With framing bits Arriving on the link The receiver's switch touches output 1 A1 A B1 B C1 C 0 A2 A B2 B C2 C 1 A3 A B3 B C3 C W
+[remember] Framing bits keep the two ends in step. They enlarge the frame and the link rate; the frame rate stays the same.
+## t1 | The T-1 line, bit by bit
+The classic TDM link carries 24 telephone calls at once. Build its rate from one voice.
+A voice reaches 4 kHz. To make it digital, measure the height of its wave 8000 times a second, twice its highest frequency. A 4 kHz wave has 4000 cycles a second, each with one high and one low, and you need a measurement on both. Write each measurement, called a sample, as an 8-bit number. This is PCM, pulse code modulation. One voice becomes 8000 × 8 = 64 kbps.
+The multiplexer puts one 8-bit sample from each of the 24 channels into a frame and adds 1 framing bit. The frame has 24 × 8 + 1 = 193 bits.
+Each voice gives 8000 samples a second, so there are 8000 frames a second, one every 125 µs.
+8000 × 193 = 1 544 000 bps = 1.544 Mbps
+The voices take 24 × 64 = 1536 kbps. The other 8 kbps are the framing bits.
+[fig] One frame 1 Channel 1 8 bits Channel 2 8 bits … Channel 24 8 bits 1 framing bit 1 + 24 × 8 = 193 bits in 125 µs One second Frame 1 Frame 2 Frame 3 … F
+[remember] T-1: 24 × 8 + 1 = 193 bits per frame, 8000 frames per second, 1.544 Mbps.
+## ds-hierarchy | The digital ladder: DS services and T lines
+T-1 lines are multiplexed again, as the analog groups were. In the American system the service is called a digital signal, DS, and the line that carries it is a T line. A single 64 kbps voice is DS-0, and DS-1 travels on a T-1 line.
+Four DS-1 signals make a DS-2. Four times 1.544 is 6.176, yet the table says 6.312 Mbps. The difference is overhead, extra bits for framing at that level.
+Europe has its own ladder, the E lines. E-1 has 30 voice channels at 2.048 Mbps.
+At every step the rate is a little more than the sum of its inputs, because each multiplexer adds its own framing.
+[fig] Service Line Rate (Mbps) Voice channels DS-1 T-1 1.544 24 DS-2 T-2 6.312 96 DS-3 T-3 44.736 672 DS-4 T-4 274.176 4032 Line (Europe) Rate (Mbps) Voice 
+[remember] DS names the service, T names the line. T-1 carries 24 voices at 1.544 Mbps; E-1 carries 30 at 2.048 Mbps.
+## unequal-rates | When the inputs have different speeds
+So far all inputs had the same rate, so one slot each was fair. Real inputs differ. There are three ways to even them out, one per button.
+Multilevel multiplexing joins the slow inputs first. Two lines of 20 kbps become one of 40 kbps, and it now matches the other three.
+Multiple-slot multiplexing works the other way. A 50 kbps line among 25 kbps lines is given two slots in every frame.
+Both need rates that are multiples of each other. If they are not, pulse stuffing adds dummy bits to the slow line. A 46 kbps input is filled up to 50 kbps, and the receiver throws the extra bits away.
+All three end in the same place: every slot in the frame carries the same rate.
+[fig] Multilevel Multiple-slot Pulse stuffing Two slow lines are joined first 20 kbps 20 kbps 40 kbps 40 kbps 40 kbps 40 MUX 160 kbps The frame sees four in
+[remember] Join slow inputs (multilevel), give a fast input more slots (multiple-slot), or pad with dummy bits (pulse stuffing).
+## statistical | Empty slots, and how to avoid them
+In the TDM seen so far each slot belongs to one input forever. This is synchronous TDM. If an input has nothing to send, its slot travels empty.
+On the right input 1 is busy, and the other two pause now and then. The synchronous link sends 12 slots and 3 of them are empty.
+Statistical TDM, also called asynchronous, hands out slots on demand. It looks at the inputs in turn and skips the silent ones. The same data fits into three full frames instead of four.
+There is a price. The position of a slot no longer tells whose data it is, so each slot must also carry the address of its output.
+Reserved slots need no address. Slots on demand need one.
+[fig] 1 A1 A2 A3 A4 2 B1 B2 B3 3 C1 C2 Synchronous TDM A1 C1 Frame 1 A2 B1 Frame 2 A3 B2 C2 Frame 3 A4 B3 Frame 4 Statistical TDM A1 C1 A2 Frame 1 B1 A3 B2 
+[remember] Synchronous TDM: fixed slots, some empty. Statistical TDM: slots on demand, each carrying an address.
+## box-or-rule | One box joins them, or they share by a rule
+In FDM and TDM the signals meet at one device. The lines of A, B and C run into the multiplexer, and it alone decides which band or which slot each of them gets. A single signal leaves it.
+Sharing the channel was another problem. Stations in different places used the same channel, and no box stood in front of it. So every station must keep to its own band or slot by itself. That is multiple access, and its names end in A: FDMA and TDMA.
+The cut is the same: F cuts the band, T cuts the time. What differs is who makes it. Multiplexing is done by a device, in the physical layer. Multiple access is a rule that all stations follow, in the data-link layer.
+[fig] Multiplexing A B C MUX one link DEMUX Multiple access one shared channel A B C D
+[remember] FDM, TDM: one device joins the signals. FDMA, TDMA: the stations share a channel by a rule.
+## practice-s7 | Practice questions
+4 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[fig] 
+[remember] 
+## fhss | Frequency hopping: never stay in one place
+A radio signal on one fixed frequency is easy to overhear and easy to ruin with noise. Spread spectrum protects it by using much more bandwidth than it needs.
+The first way is FHSS, frequency hopping. The sender changes its carrier after every short interval. Both ends run the same generator, which gives a new code of k bits for every hop. Here k = 3, so the table has 2³ = 8 rows. The first code is 101. Look up its row: the first hop uses 700 kHz. The next code, 111, gives 900 kHz.
+The codes look random, but the receiver has the same ones and hops along. A listener without it hears only short pieces, and noise on one frequency spoils one hop out of many.
+Compare the two grids. In FDM a user keeps one frequency all the time. In FHSS four users still never collide, because they hop to different frequencies in every interval.
+[fig] Start Signals Frequency and bandwidth Damage and speed limits Line codes Block codes and devices Sharing by frequency Sharing by time Spreading and sw
+[remember] FHSS changes the carrier again and again, in an order that only the two ends know.
+## dsss | Direct sequence: spread each bit over many chips
+The second way keeps the carrier and changes the bits. In DSSS, direct sequence, each data bit becomes a row of shorter bits called chips, which follow a spreading code.
+Here each data bit is combined with the six chips of the code. Write the two levels as +1 and −1. For a 1, the code itself is sent. For a 0, every chip is turned around. The chips come six times as fast as the bits, so the signal rate is six times higher and so is the bandwidth.
+The receiver multiplies each chip by the same chip of the code and adds the six results. Equal chips give +1, opposite chips give −1. So a 1 adds up to +6 and a 0 to −6. Without the code, the signal looks like noise.
+You have seen this before. When every station gets its own code, several can send at once in the same band. That is CDMA, and second and third generation mobile networks used it.
+FHSS spreads by moving a narrow signal around. DSSS spreads by making the signal itself wide.
+[fig] Data, 2 bits Spreading code, 6 chips per bit Sent: data × code B 6 × B
+[remember] DSSS replaces each bit by several chips. Six chips per bit means six times the bandwidth. Different codes give code division.
+## packet-switch | Inside a packet switch
+A shared link still has to end somewhere. The device at the junction of many links, a switch or a router, must move each packet from the link it came in on to the link it goes out on. Such a device, a packet switch, has four parts.
+An input port does the physical and data-link work: it turns the signal into bits and takes the packet out of its frame.
+The routing processor works at the network layer. It looks up the destination address in the forwarding table to find the output port.
+The switching fabric is the hardware that carries the packet across, from the input side to the output side.
+An output port does the reverse of an input port. Packets may wait there in a queue, then go out as a new frame and a new signal.
+The processor decides, the fabric moves, the ports connect to the links.
+[fig] Routing processor and forwarding table Switching fabric Port 1 Port 1 Port 2 Port 2 Port N Port N ⋮ ⋮ Input ports Output ports
+[remember] A packet switch has input ports, output ports, a routing processor and a switching fabric.
+## practice-s8 | Practice questions
+3 key questions from the problem set on this section. Open one to answer it. Each question gets its own page in Practice, and the result shows up here.
+[fig] 
+[remember] 
+## story | Can you tell the story without the slides?
+Each line on the right is a problem. Say what solves it and why it works, then open the line.
+The order matters. Every answer leaves the next problem behind, so if you can go from top to bottom you hold the whole chapter.
+If a line stops you, its section is the one to read again.
+[fig] 
+[remember] Signal, limits, code, sharing: each answer leaves the next problem.
+## finish | 
+[fig] 
+[remember] 

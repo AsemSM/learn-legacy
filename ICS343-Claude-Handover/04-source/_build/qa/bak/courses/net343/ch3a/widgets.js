@@ -1,0 +1,53 @@
+/* ICS 343 Chapter 3A: figures. Stuffing strips come from systems/net-small, Stop-and-Wait from systems/net-time; the small drawings are here. */
+var ch3a_NS=K.use('net-small'),ch3a_NT=K.use('net-time');
+if(!document.getElementById('ch3a-css')){var ch3a_st=document.createElement('style');ch3a_st.id='ch3a-css';ch3a_st.textContent=[
+'.ch3a-w{font:400 15px/1.4 var(--fk-f-label);color:var(--fk-ink)}.ch3a-fk .ch3a-w svg{max-width:600px;height:auto}.ch3a-fk .ch3a-w svg text{font-size:15px;fill:var(--fk-ink);font-family:var(--fk-f-label)}.ch3a-fk .ch3a-w svg text.s{font-size:14px;fill:var(--fk-ink2)}.ch3a-fk .ch3a-w svg text.b{font-weight:700}.ch3a-fk .ch3a-w svg text.r{fill:var(--fk-hit);font-weight:700}.ch3a-fk .ch3a-w svg text.w{fill:var(--fk-paper);font-weight:700}',
+'.ch3a-w svg .l{stroke:var(--fk-ink);stroke-width:1.6;fill:none}.ch3a-w svg .bx{fill:var(--fk-paper);stroke:var(--fk-ink);stroke-width:1.5}.ch3a-w svg .a{fill:var(--fk-a-fill);stroke:var(--fk-a);stroke-width:1.6}.ch3a-w svg .b2{fill:var(--fk-b-fill);stroke:var(--fk-b);stroke-width:1.6}.ch3a-w svg .h{fill:var(--fk-hit-fill);stroke:var(--fk-hit);stroke-width:1.6}.ch3a-w svg .k{fill:var(--fk-ink);stroke:var(--fk-ink)}.ch3a-w svg .al{stroke:var(--fk-a);stroke-width:2.6;fill:none}.ch3a-w svg .d{stroke:var(--fk-ink2);stroke-width:1.5;stroke-dasharray:5 4;fill:none}.ch3a-w svg .xx{stroke:var(--fk-hit);stroke-width:3;fill:none;stroke-linecap:round}',
+'.ch3a-lay{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:540px;margin:0 auto}.ch3a-lay p{font:600 15px/1.35 var(--fk-f-label);margin:0 0 10px;text-align:center}.ch3a-lay .bxs{border:1.5px solid var(--fk-ink);border-radius:4px;overflow:hidden;background:var(--fk-paper);text-align:center}.ch3a-lay .bxs>div{padding:17px 8px;font:600 15.5px/1.35 var(--fk-f-label)}.ch3a-lay .bxs small{display:block;font:400 14px/1.35 var(--fk-f-label);color:var(--fk-ink2)}.ch3a-lay .bxs>div+div{border-top:1.5px solid var(--fk-ink)}.ch3a-lay .m{background:var(--fk-a-fill)}.ch3a-lay .bxs>div.no{border-top-style:dashed;color:var(--fk-ink2)}.ch3a-lay .ph{font:400 14.5px/1.4 var(--fk-f-label);color:var(--fk-ink2);margin:10px 0 0}',
+'.ch3a-strip{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 3px}.ch3a-strip span{min-width:34px;height:36px;box-sizing:border-box;border:1.4px solid var(--fk-hair);border-radius:5px;font:600 17px/33px var(--fk-f-mono);text-align:center;background:var(--fk-paper);color:var(--fk-ink);padding:0 4px}.ch3a-strip span.fl{background:var(--fk-ink);color:var(--fk-paper);border-color:var(--fk-ink)}.ch3a-strip span.end{border:2.5px solid var(--fk-hit);line-height:31px}.ch3a-strip span.lost{border-style:dashed;color:var(--fk-ink2);text-decoration:line-through}.ch3a-strip span.ex{border:2px solid var(--fk-a);background:var(--fk-a-fill);line-height:32px}.ch3a-lab{font:600 14.5px/1.4 var(--fk-f-label);color:var(--fk-ink2);text-align:center;margin:16px 0 6px}',
+'@media (max-width:520px){.ch3a-fk .ch3a-w svg text{font-size:21px}.ch3a-fk .ch3a-w svg text.s{font-size:20px}.ch3a-lay{gap:12px}.ch3a-lay .bxs>div{padding:13px 5px;font-size:14.5px}.ch3a-strip span{min-width:30px}}'
+].join('\n');document.head.appendChild(ch3a_st)}
+function ch3a_hook(name,fn){AFTER['ch3a_'+name]=function(){var h=document.getElementById('ch3a-'+name);if(h){h.classList.add('ch3a-fk');fn(h)}}}
+function ch3a_html(h,html,max){return FIGK.figure(h,{html:'<div class="ch3a-w">'+html+'</div>',max:max||600,caption:''}).fig}
+function ch3a_t(x,y,s,c,a){return '<text x="'+x+'" y="'+y+'" text-anchor="'+(a||'middle')+'"'+(c?' class="'+c+'"':'')+'>'+s+'</text>'}
+function ch3a_svg(w,h,d,b){return '<svg viewBox="0 0 '+w+' '+h+'" role="img" aria-label="'+d+'"><defs><marker id="c3a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L8 4L0 8Z" fill="var(--fk-ink)"/></marker></defs>'+b+'</svg>'}
+function ch3a_r(x,y,w,h,c,ln,r){return '<rect class="'+c+'" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(r==null?3:r)+'"'+(ln?' data-ln="'+ln+'"':'')+'/>'}
+
+/* Alice to Bob: six nodes, five links */
+ch3a_hook('path',function(h){var N=['Alice','R2','R4','R5','R7','Bob'],X=function(i){return 42+i*91},b='',i;
+  b+='<g data-ln="e2e"><path class="d" d="M42 76C42 34 497 34 497 76" marker-end="url(#c3a)"/>'+ch3a_t(270,22,'network layer and above: end to end','b')+'</g><g data-ln="lnk">';
+  for(i=0;i<5;i++)b+='<path class="al" d="M'+(X(i)+24)+' 100H'+(X(i+1)-24)+'"/><path class="l" d="M'+(X(i)+8)+' 132H'+(X(i+1)-8)+'" marker-start="url(#c3a)" marker-end="url(#c3a)"/>'+ch3a_t((X(i)+X(i+1))/2,155,i+1,'b');
+  b+='</g>';N.forEach(function(n,k){var e=k===0||k===5;b+='<g data-ln="n:'+n+'">'+(e?ch3a_r(X(k)-26,84,52,32,'bx'):'<ellipse class="bx" cx="'+X(k)+'" cy="100" rx="24" ry="16"/>')+ch3a_t(X(k),105,n,'b')+'</g>'});
+  b+=ch3a_t(270,182,'data-link layer: node to node, five times','b');
+  ch3a_html(h,ch3a_svg(540,194,'Six nodes from Alice to Bob joined by five links',b),620)});
+/* the datagram unwrapped and wrapped again at the router */
+ch3a_hook('wrap',function(h){var b='';function fr(x,c,n){return ch3a_r(x,128,34,36,c,'hd')+ch3a_r(x+34,128,94,36,'bx','dg',0)+ch3a_r(x+128,128,34,36,c,'tr')+ch3a_t(x+17,120,'header','s')+ch3a_t(x+145,120,'trailer','s')+ch3a_t(x+81,151,'datagram')+ch3a_t(x+81,102,n,'b')}
+  b+=ch3a_r(2,196,72,34,'bx')+ch3a_t(38,218,'Alice','b')+'<ellipse class="bx" cx="270" cy="213" rx="42" ry="19"/>'+ch3a_t(270,218,'router','b')+ch3a_r(466,196,70,34,'bx')+ch3a_t(501,218,'Bob','b')+'<path class="al" d="M74 213H228M312 213H466"/>';
+  b+=fr(60,'a','frame on link 1')+fr(318,'b2','frame on link 2')+ch3a_t(151,190,'link 1','s')+ch3a_t(381,190,'link 2','s');
+  b+=ch3a_r(220,24,100,34,'bx','dg')+ch3a_t(270,46,'datagram')+'<path class="l" d="M176 84C182 56 196 44 216 42" marker-end="url(#c3a)"/><path class="l" d="M324 42C344 44 356 56 362 84" marker-end="url(#c3a)"/>'+ch3a_t(172,52,'unwrap','s','end')+ch3a_t(368,52,'wrap again','s','start');
+  ch3a_html(h,ch3a_svg(540,240,'A router takes the datagram out of the frame of link 1 and puts it in a new frame for link 2',b),620)});
+ch3a_hook('layers',function(h){ch3a_html(h,'<div class="ch3a-lay"><div><p>Point-to-point link</p><div class="bxs"><div data-ln="dlc">DLC<small>frames, errors, speed</small></div><div class="no">no MAC<small>only two devices</small></div></div><p class="ph">a home phone line, a leased line between two routers</p></div><div><p>Broadcast link</p><div class="bxs"><div data-ln="dlc">DLC<small>frames, errors, speed</small></div><div class="m" data-ln="mac">MAC<small>whose turn is it?</small></div></div><p class="ph">cell phones, Wi-Fi, a cable shared by many PCs</p></div></div>',560)});
+ch3a_hook('cost',function(h){var b=ch3a_t(0,18,'One huge frame: all 20 MB go again','b','start')+ch3a_r(0,28,520,40,'h','big')+'<path class="xx" d="M317 38l12 20M329 38l-12 20"/>',i;
+  b+='<path class="d" d="M323 72V122"/>'+ch3a_t(314,94,'the same flipped bit','r','end')+ch3a_t(0,112,'Small frames: one of them goes again','b','start');for(i=0;i<20;i++)b+=ch3a_r(i*26,124,22,40,i===12?'h':'a','small',2);b+='<path class="xx" d="M317 134l12 20M329 134l-12 20"/>';
+  ch3a_html(h,ch3a_svg(524,172,'One flipped bit spoils one huge frame, or just one small frame',b),600)});
+ch3a_hook('sizes',function(h){var b=ch3a_t(0,16,'Fixed size: after 53 bytes a new cell begins','b','start'),i;
+  for(i=0;i<3;i++)b+='<g data-ln="fixed">'+ch3a_r(i*173,28,30,40,'a',0,0)+ch3a_r(i*173+30,28,142,40,'bx',0,0)+ch3a_t(i*173+15,53,'5','b')+ch3a_t(i*173+101,53,'48 bytes')+'</g>';
+  b+=ch3a_t(0,118,'Variable size: a flag at both ends','b','start');function fl(x){return ch3a_r(x,130,44,40,'k','flag',0)+'<g data-ln="flag">'+ch3a_t(x+22,155,'flag','w')+'</g>'}
+  b+=fl(0)+ch3a_r(44,130,74,40,'bx',0,0)+ch3a_t(81,155,'80')+fl(118)+fl(174)+ch3a_r(218,130,256,40,'bx',0,0)+ch3a_t(346,155,'1500 bytes')+fl(474);
+  ch3a_html(h,ch3a_svg(520,180,'Cells of 53 bytes in a row, and frames of different length between flags',b),600)});
+/* the flag inside the data, without and with the escape */
+function ch3a_c(s,k,ln){return '<span'+(k?' class="'+k+'"':'')+' data-ln="'+(ln||'dat')+'">'+s+'</span>'}
+ch3a_hook('cut',function(h){var c=ch3a_c,F=ch3a_NT.frame(h,{title:'A flag byte inside the data',max:600}),V=[
+   '<div class="ch3a-lab">On the link</div><div class="ch3a-strip">'+c('F','fl','flag')+c('D')+c('D')+c('F','end','cut')+c('D','lost')+c('D','lost')+c('D','lost')+c('F','fl','flag')+'</div><div class="ch3a-lab">What the receiver hands up</div><div class="ch3a-strip">'+c('D')+c('D')+'</div><p class="net-time-say">It stops at the F in the data. That F and the three bytes behind it are missing.</p>',
+   '<div class="ch3a-lab">On the link</div><div class="ch3a-strip">'+c('F','fl','flag')+c('D')+c('D')+c('E','ex','esc')+c('F','','cut')+c('D')+c('D')+c('D')+c('F','fl','flag')+'</div><div class="ch3a-lab">What the receiver hands up</div><div class="ch3a-strip">'+c('D')+c('D')+c('F','','cut')+c('D')+c('D')+c('D')+'</div><p class="net-time-say">It drops the E and keeps the F as data. All six bytes arrive.</p>'];
+  ch3a_NT.choose(F,'',['Without an escape','With an escape'],0,function(i){return V[i]})});
+ch3a_hook('bytes',function(h){ch3a_NS.figure(h,{show:'byteStuff',data:'D E D D F D D E E D F D',flip:true,max:600})});
+ch3a_hook('undo',function(h){ch3a_NS.figure(h,{show:'byteUnstuff',data:'D E E E F D',max:560})});
+ch3a_hook('flagbits',function(h){ch3a_NS.figure(h,{show:'bitStuff',data:'01111110',frame:true,back:true,max:560})});
+ch3a_hook('bits',function(h){ch3a_NS.figure(h,{show:'bitStuff',data:'0001111111001111101000111111111110000111',max:640})});
+ch3a_hook('flow',function(h){var b='',i;b+='<g data-ln="send">'+ch3a_r(4,40,130,96,'bx')+ch3a_t(69,28,'Sending node','b')+ch3a_t(69,84,'pushes')+ch3a_t(69,104,'frames')+'</g>'+ch3a_r(386,40,130,96,'bx')+ch3a_t(451,28,'Receiving node','b');
+  for(i=0;i<3;i++)b+=ch3a_r(168+i*62,54,40,24,'a');b+='<path class="l" d="M136 94H382" marker-end="url(#c3a)"/><g data-ln="buf">';for(i=0;i<4;i++)b+=ch3a_r(399+i*26,56,22,30,'h');b+=ch3a_t(451,114,'buffer full','r')+'</g>';
+  b+='<g data-ln="back"><path class="d" d="M451 138V182H69V142" marker-end="url(#c3a)"/>'+ch3a_t(260,172,'flow control: "wait"','b')+'</g>';
+  ch3a_html(h,ch3a_svg(520,192,'The sender pushes frames, the buffer of the receiver is full, flow control tells the sender to wait',b),600)});
+ch3a_hook('saw',function(h){ch3a_NT.figure(h,{type:'stopWait',tr:2,pg:3,ack:.8,height:360})});
+ch3a_hook('loss',function(h){ch3a_NT.figure(h,{type:'stopWait',tr:2,pg:3,ack:.8,slack:1.2,height:440,states:[{label:'Frame lost',lose:'frame'},{label:'ACK lost',lose:'ack'}]})});

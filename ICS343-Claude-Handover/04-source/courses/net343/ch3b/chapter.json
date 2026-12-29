@@ -1,0 +1,25 @@
+{
+ "id": "ch3b",
+ "num": "3B",
+ "short": "Error control",
+ "title": "Finding and fixing errors",
+ "files": [
+  "content.js",
+  "widgets.js",
+  "tutor.js",
+  "questions.js",
+  "bank.js",
+  "finals.js"
+ ],
+ "exports": {
+  "notes": "WIDGET_NOTE",
+  "opdoc": "OPDOC",
+  "scope": "SCOPE",
+  "ops": "OPS"
+ },
+ "tutor": {
+  "focus": "Chapter 3B: finding and fixing errors (parity, two-dimensional parity, Hamming distance, CRC, checksum, Hamming code). The written part asks for full paper work: CRC division at sender and receiver, a checksum in hexadecimal, a Hamming codeword and its correction.",
+  "numbers": "every computed value must come from the calc tool (ops ch3b.*) when it is available. Never do arithmetic in your head.",
+  "calcTopics": "parity, CRC, checksum, Hamming code"
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "id": "ch8b",
+ "num": "8B",
+ "short": "Trees and design",
+ "title": "Multi-level indexes and physical design",
+ "files": ["content.js", "widgets.js", "tutor.js", "questions.js"],
+ "exports": {"notes": "WIDGET_NOTE", "opdoc": "OPDOC", "scope": "SCOPE"},
+ "tutor": {
+  "focus": "Chapter 8B: Multi-level indexes and physical design. The student is learning it from these slides for a quiz (multiple choice and short answers).",
+  "numbers": "every computed value must come from the calc tool (ops ch8b.*) when it is available. Never do arithmetic in your head.",
+  "calcTopics": ""
+ }
+}

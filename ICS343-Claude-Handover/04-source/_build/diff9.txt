@@ -1,0 +1,161 @@
+# ch6 start
+An airline has drawn its world: a box for flights, a box for airports, and a line that says each flight arrives somewhere. A database cannot store a drawing, only tables, so this chapter translates one into the other.
+# ch6 table-words
+Rows have no fixed order, so to talk about one row we need a column whose value picks out that row and no other, the primary key. Table diagrams mark it with a bullet, a small dot.
+It must be unique and required, or it could not pick out exactly one row. The bullet already says both, so we never write R or U after a primary key column.
+# ch6 must-should
+Any column that is unique and required could be the primary key. To choose between several, the book gives three more wishes.
+A good key is stable, because other tables store copies of it in their foreign keys. If it changes, every copy must change too. It is simple, because a small whole number is easier to type and faster to compare than a long word.
+It is also meaningless. If a door handle has the code RED-12 because it is red, the code must change when the factory paints it blue. So meaning is what makes a key unstable.
+Unique and required are conditions, and the other three are preferences. A question that asks for a good key means all five. A bank account number of 24 characters that begins with the country and the bank is unique, required and never changes, so it is allowed, but it is not a good key, because it is long and describes something.
+# ch6 part-key
+A factory gives each part a name, a code, a size and a number. PartName is marked R and U, so it is allowed to be the key, but it is long and describes the part, so the wording may change. PartCode alone is not unique, because the code B7 is used for several sizes. (PartCode, PartSize) is unique as a pair, and a key made of several columns is called composite. This one is legal but poor, since a size can change. That leaves PartNumber, a small number that says nothing about the part.
+Choosing one key does not cancel the other promises, so all R and U marks stay. If somebody enters the same passport twice, the second row gets a new PassengerKey, and only the bracket with U on the two identification columns catches it.
+# ch6 weak-idea
+A company runs projects, and the tasks are numbered 1, 2, 3 inside each project. So “task 1” alone does not tell you which row is meant.
+# ch6 cascade
+If a project is renamed or deleted, its tasks would point at a project that no longer exists. The database never allows that, so each foreign key gets referential integrity actions, which say what to do instead.
+# ch6 weak-chain
+Delete building N and cascade deletes its rooms, and then their beds. Deleting a bed does nothing to the room.
+# ch6 subtype
+This looks like a weak table with a singular entity, and the actions are the same, cascade and restrict. But a task and its project are two things, while these two rows are one person.
+# ch6 many-one
+Each flight arrives at one airport, and each airport has many arriving flights, which is a many-one relationship.
+It is named after the key it points to, with an optional prefix from the relationship: ArrivalAirportCode. The prefix is needed when a second line, for the departure, gives Flight a second foreign key, DepartureAirportCode.
+Whether it is required depends on the minimum in the marks beside Airport. Two bars mean a flight always has an airport, so the foreign key gets R. A circle means it may have none, so the column may be NULL and gets no letter.
+Now press the minimum mark beside Flight, the one behind the crow’s foot. The tables do not change, because they cannot object to an airport with no flights. So only the minimum mark beside the table the arrow points to has an effect.
+# ch6 one-one
+The Address table also stores the homes of passengers, so it has six rows against two in Airport. With the key in Airport, both cells are filled. Press “Key in Address” and four of the six rows hold NULL. So the foreign key usually goes in the table with fewer rows. Also, a key in Address could not force an airport to have an address.
+# ch6 same-boxes
+Only the marks on the line between Doctor and Clinic change here.
+# ch6 types
+In SQL each column needs a data type. To store the same kind of value in one way everywhere, the designers agree on a list of attribute types, such as Code and Name, and choose one SQL data type for each. The list is kept in a document called the glossary, at the top right.
+# ch6 create
+The bracket says that the two identification columns, here under shorter names, are unique as a pair, so the constraint needs its own line at the end: UNIQUE (IDNumber, IDType). Writing UNIQUE after each column would make each one unique alone, and only one passenger in the table could have a passport.
+# ch6 person
+In the second lab of this chapter, a shop has the tables customer and staff, and both store a first name, a last name, an address and an email. Customers and staff are all persons, so the common facts can move up into a supertype table, person.
+First create person with a new key person_id and the common columns. Then remove those columns from customer and staff. One of them, address_id, is a foreign key to the address table, so the constraint must be dropped before the column, with ALTER TABLE customer DROP FOREIGN KEY and the name of the constraint.
+# ch6 steps
+Designers go back and forth between the steps, may handle a many-many line before a many-one, and in a small project may skip the formal drawing and begin with tables. A table from step 5 may still gain a foreign key in step 6 or lose a plural attribute in step 7.
+# ch7 start
+This chapter shows how to find the column that causes the trouble and split the table so that every fact is written once.
+# ch7 repeated-fact
+Redundancy makes updates slower and harder to write, because every copy must be changed, and a missed one leaves two answers.
+# ch7 depends
+The airline gives each passenger number to one person, so the number settles the name. The book says that PassengerName depends on PassengerNumber, and writes it with an arrow that starts at the column that decides:
+This functional dependence means that each value on the left goes with at most one value on the right.
+Rows can disprove an arrow, but never prove one. In these five rows each name goes with only one number, so the name seems to decide the number. Add a second Mary Hutcher, and that arrow breaks. A dependence is about every row there will ever be, so it comes from a business rule, such as “each student receives one letter grade in a course”. In an exam, take the arrows from the sentence above the table, not from its rows.
+# ch7 two-on-the-left
+Passenger 222 flies in three classes, and the three people on GC848 sit in three, so the fare class needs both columns to decide it:
+These two columns are also the primary key of Booking. (In Chapter 6 a passenger could book the same flight twice, so the key needed a booking number. Here that is not possible.) A primary key value appears in one row only, so every column depends on the primary key, always.
+# ch7 candidate
+To judge a table we must know everything in it that is unique. In the table Course, each course has its own CourseCode. Two departments may both teach Discrete Mathematics, but inside one department a course name is never used twice, so (DepartmentCode, CourseName) is unique too.
+Minimal does not mean shortest: the pair, a composite key, and CourseCode, a simple key, are both minimal. The designer picks one candidate key as the primary key, and the others stay candidate keys.
+# ch7 find-keys
+For any table, start with a few columns, follow the arrows and keep adding what they settle. If you end up with every column, the set you started from is unique. Then check that no column can be removed.
+# ch7 first
+Then no two rows are the same, and every non-key column depends on the key. A table without duplicate rows and NULLs can always be given a primary key, at worst all its columns together.
+First normal form is described in four ways: a primary key, non-key columns that depend on it, no duplicate rows, and exactly one value in each cell. The first three mean the same. The last one is weaker, because it is true of any table in a relational database, even one with duplicate rows and no key.
+In relational theory a table is a set of rows, which never holds the same row twice, so every table is in first normal form. In practice tables with duplicate rows exist, for example for outside data that is not cleaned yet.
+# ch7 second
+The primary key of Booking is (PassengerNumber, FlightCode), but PassengerName needs only the first half, which is not unique, so the name is repeated.
+# ch7 third-formal
+So take one arrow at a time. If it ends at a key column, third leaves it alone. If it ends at a non-key column, its left side must be unique. DepartmentCode repeats, so Course fails, and the chair has to move out.
+# ch7 bcnf-employee
+State belongs to the candidate key (LicenseNumber, State), so this arrow is excused. The only non-key column, Name, depends on nothing but the three candidate keys. Third normal form: yes.
+Boyce-Codd asks only whether the left side repeats. Boyce-Codd: no. The redundancy is real, because the table says twice that 94015-1648 lies in California.
+# ch7 normalize
+CourseName and Credit depend on CourseNumber alone, and many students take Math 240, so its name and credit are repeated.
+# ch7 lossy
+Now ask for the phone of D1. The first table says floor 2, and the second has two phones for floor 2, so the join returns both. Two rows went in and four come out, and two of them were never true, so we no longer know which phone belongs to which doctor.
+# ch7 denormalize
+Joining split tables back together on purpose is called denormalization. Redundancy hurts when data changes, but a database used mostly for reports is loaded and then read thousands of times. There joining tables costs time in every report, so Booking, Passenger and Fare can be stored as one wide table.
+The price is a lower normal form, and how low depends on the table you join back. With Passenger joined back, on a part of the key, the table is only in first. With only Fare, on the ordinary column FareClass, it is in second.
+# ch8a start
+Main memory answers in about 0.1 microseconds, a magnetic disk in up to 10,000, so nearly all the waiting is for the disk.
+# ch8a blocks
+Waiting for the first byte is the slow part, so the database never takes only one row. It always moves a piece of a fixed size, called a block. All blocks of a database have the same size, which the administrator can choose, usually 2 to 64 kilobytes.
+The devices have their own pieces. A magnetic disk has sectors of 512 bytes, or 4 kilobytes on newer disks, and flash has pages of 2 to 16 kilobytes. A controller inside the device translates between them and blocks, so the database never sees them.
+Small blocks suit a booking system, which reads a few rows for each query. Large blocks suit a yearly report, which reads very many rows and then needs fewer trips.
+# ch8a row-storage
+So this storage works best when rows are small compared with the block. Otherwise the administrator can choose a larger block.
+If only one column makes them large, it is stored somewhere else, and the row keeps a link to it. A book row then takes 36 bytes, and 113 fit instead of two. A search for titles no longer carries the text along, but a query that needs the text must follow the link and read a second place. That place can be files managed by the operating system, or a special storage area managed by the database.
+# ch8a sorted
+But a new row has one correct place, and moving all later rows down would be very slow. So the database writes the row into free space and repairs the order with links, where each row points to the next.
+# ch8a hash
+The same key always leads to the same bucket, so one row is quickly found, inserted or deleted.
+# ch8a deep
+When a bucket of a hash table is full, no row can move to another bucket, because the calculation would still lead to the old one. So the database links a new block to the bucket, which becomes a chain of blocks.
+Take 13 buckets, blocks of 8 kilobytes and rows of 200 bytes, so 40 rows fit in a block. In the worst case every key gives the same remainder, and a million rows form one chain of 25,000 blocks that may be read for a single row. So a hash table is only as fast as its function is fair.
+# ch8a cluster
+A table cluster mixes the rows of two or more tables in the same blocks: after the row of Lufthansa come its flights, then the next airline.
+# ch8a dense-sparse
+Suppose the table is sorted on the airport, and the index has one entry for each block, holding the first airport in it. One block starts at FRA and the next at ORD. LAX comes between them, so it must be in the FRA block, if it exists at all.
+# ch8a scan-or-index
+For each query the database decides how to find the rows. A table scan reads the table blocks directly. An index scan reads the index blocks one after another, and then the table blocks that the matching entries point to.
+# ch8a count-scan
+An index scan is faster than a table scan because an index entry is much shorter than a row. So more entries fit in a block, and the index lies in fewer blocks.
+A faster disk shortens both equally, but longer rows make only the table larger, so the index helps even more.
+# ch8a binary
+An index is sorted, so it need not be read from the beginning. A binary search opens the middle block. The figure looks for DUB in blocks 0 to 8. Block 4 begins with ORD, which comes after DUB, so blocks 4 to 8 are out. Two more reads find it, and one table block follows.
+If the table doubles, only one more read is needed. But the 400 entries in each block could divide the rest into 400 parts instead of two. That needs an index on top of the index, and Chapter 8B starts with that idea. The 15 reads will become 3.
+# ch8b fan-out
+The book writes this as a logarithm, which counts how many times you can divide by the fan-out until one is left:
+# ch8b top-in-memory
+Our index has levels of 1, 63 and 25,000 blocks. The two upper levels together have only 64 blocks, and every search needs them, so the database keeps them in main memory.
+# ch8b grow
+Insert a flight from FSK into the figure. Its table block is full, so it splits, and a sparse index needs an entry for the new block. The bottom-level block for that entry is also full, so this block splits too and needs an entry one level higher. There the top block splits as well. So the database adds a new top level with two entries above the two halves.
+A branch of an index is a path from the top block to a bottom block. A level added at the top makes all branches longer by one at the same time, so the index stays balanced. A level added at the bottom would make only one branch longer. Such an index is imbalanced, and nobody could say in advance how long a query takes.
+# ch8b b-trees
+So far MIN stands in the top level of the index and again in the bottom level. A B-tree does not keep this second copy. A value in a higher level has its table pointer right there, so the index is more compact, and a search for MIN can stop at the top. For other values, a pointer between two values leads down.
+# ch8b physical
+The test is whether the choice can change the result of a query. UNIQUE can, because it refuses certain rows, so it is logical design, like primary and foreign keys. An index or a table structure only changes the speed, so it is physical design.
+What you may choose depends on the storage engine, the part of a database system that reads and writes the storage. In MySQL, InnoDB is the default, with full support for transactions, foreign keys and locking. MyISAM supports these only in a limited way and is common for analytic databases with few updates. MEMORY keeps all data in main memory and also has hash indexes.
+# ch8b show-index
+Non_unique is worded as a negative: 0 means unique, as for the primary key, and 1 means that values may repeat.
+# ch8b tuning
+For a slow query on the city Aurora, EXPLAIN shows key NULL, rows 600, filtered 10. Most of the rows read are thrown away. A high rows value with a low filtered value is the sign of a missing index. So the fourth step is an index on the column in the WHERE clause. Afterwards key shows the new index and rows is 1.
+# ch9a start
+So how does a database keep half-finished work from doing harm, and how does it give each of thousands of users a result as if nobody else were there?
+# ch9a acid
+A transaction must keep four promises, called ACID. Here is what goes wrong when each one is missing.
+# ch9a dirty
+This is a dirty read: T2 read data that another transaction has changed and not yet committed. It is dirty even without a rollback, because T1 could still change the seat again.
+# ch9a phantom
+T1 counts the seats on a flight and has read all first class seats. Then T2 reserves another one, which adds a row. T1 continues with economy and writes a total without the new row.
+# ch9a outside
+A program reserves a seat, emails the customer and then has to roll back. No database can call the email back.
+A message server can help by sending the email until it is delivered. The customer then knows less for a while, but in the end both agree. This is eventually consistent, where the word means agreement, not that a rule holds.
+# ch9a equivalent
+To compare two orders of the same operations, we check only the conflicts, because all other operations may move freely.
+If every conflicting pair stands in the same order in both, they are equivalent and always give the same result. If some pair stands in a different order, they are conflicting schedules, and the results can differ.
+# ch9a serializable
+In a serial schedule one transaction runs completely and then the next, which is safe but slow.
+# ch9a levels
+Full isolation makes transactions wait, so SQL lets you choose one of four isolation levels.
+# ch9a recoverable
+T2 reads an X that T1 has written but not committed, and then T1 rolls back.
+So if T2 never read or overwrote uncommitted data of T1, the schedule is strict. If it did, it is nonrecoverable when T2 committed while T1 was still open, and otherwise cascading.
+# ch9a deadlock
+In the figure three transactions each hold a shared lock on X, Y or Z, and each asks to write the item that the next one holds. The arrows of waiting form a cycle, as in every deadlock. One rollback is enough, because its locks are released and the others can continue.
+# ch9a deadlock-cures
+A deadlock needs two things: holding one lock while waiting for another, and different orders of locking. The first two techniques each take one away.
+# ch9a snapshot
+If there are many reads and few updates, waiting for locks is mostly for nothing. An optimistic technique works without locks and checks only at the end whether anything went wrong.
+# ch9b failures
+The three kinds of failure differ in what was lost, not in what caused it.
+In a storage media failure the database itself is damaged or cannot be reached. So a broken network between application and database server belongs here, although the disk is healthy. But if the storage system switches to a second copy by itself, there is no failure.
+# ch9b log
+The database writes who changed what, and who committed, in order into the recovery log, which lies on a different storage medium, so that one accident does not destroy both. When a transaction commits, its log records are already there, even if its data blocks are not yet on the disk.
+# ch9b rollback
+It must go backwards. If T1 changed X from 1 to 2 and then to 5, going forwards would leave X at 2, a value that T1 itself had written.
+# ch9b checkpoint
+After a crash the database cannot read years of log, so it begins at the last checkpoint. The database stops processing for a short time and writes all unsaved data and log records from main memory to the disk. Then the log gets a checkpoint record, and recovery begins to read at the last checkpoint.
+# ch9b backups
+If the disk itself is destroyed, rebuilding everything from years of log takes too long, so there are backups. How long a system may stop depends on the availability that is needed, the percentage of time in which the system works from the point of view of its users. A stock exchange needs nearly 100 percent.
+# ch9b set-level
+With no word at all it counts for the next transaction only, and then the level of the session returns, as transactions 3, 4 and 5 in the figure show.
+# ch9b savepoint
+A savepoint lets you return to a point in the middle.
+# ch9b flush
+A savepoint belongs to one transaction, but a checkpoint concerns the whole database and prepares it for a crash. It writes a checkpoint record and saves all unsaved log records and all dirty blocks. A dirty block was changed in memory and is not on the disk yet.

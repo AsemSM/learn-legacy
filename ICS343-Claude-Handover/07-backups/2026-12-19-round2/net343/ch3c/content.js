@@ -1,0 +1,330 @@
+/* ICS 343 Chapter 3C: Sharing the channel. Plan: STORY.md. Many stations, one medium: compete, take turns, or get a channel of your own.
+   Figures: systems/net-time (lanes, vulnerable time, S against G, cable diagrams), systems/net-small (CDMA), the rest in widgets.js. Slide ids never change. */
+var LESSON={name:'Sharing the channel: compete, take turns, or split it',
+  sections:['Start','Send when you like','Listen first','Ask first','A channel of your own'],
+  keyPoints:[
+   'Vulnerable time: pure ALOHA 2 × T<sub>fr</sub>, slotted ALOHA T<sub>fr</sub>, CSMA T<sub>p</sub>.',
+   'ALOHA: S = G × e<sup>−2G</sup>, at most 0.184 at G = 1/2. Slotted: S = G × e<sup>−G</sup>, at most 0.368 at G = 1. Survivors per second = S × (frame times per second).',
+   'Backoff: after the K-th failure, R is random from 0 to 2<sup>K</sup> − 1. Wait R × T<sub>p</sub> or R × T<sub>fr</sub>. Give up after 15.',
+   'CSMA listens before sending. Busy: 1-persistent keeps listening, nonpersistent waits a random time, p-persistent decides slot by slot.',
+   'CSMA/CD listens while sending and stops at a collision. It needs T<sub>fr</sub> at least 2 × T<sub>p</sub>, so minimum frame = rate × 2 × T<sub>p</sub>.',
+   'CSMA/CA is for the air, where a sender cannot hear a collision: wait, random slots, RTS, CTS, data, ACK.',
+   'Reservation, polling and token passing give permission first, so nothing collides.',
+   'FDMA: own band. TDMA: own time slot. CDMA: own code, all at once. 0 is sent as −1, 1 as +1, silence as 0.',
+   'CDMA: add d × chips of all stations. To read one station, multiply by its chips, add up, divide by the number of chips.'],
+  reading:'Data Communications and Networking with TCP/IP Protocol Suite, 6th edition: section 3.3'};
+
+/* ---------- helpers: notation tokens, terms, linked words, beats ---------- */
+function ch3c_n(k,h,ln){return '<span class="nt" data-k="'+k+'"'+(ln?' data-ln="'+ln+'"':'')+'>'+h+'</span>'}
+function ch3c_s(h,ln){return ch3c_n('sym',h,ln)}
+function ch3c_f(h){return ch3c_n('pred',h)}
+function ch3c_v(h,ln){return ch3c_n('val',h,ln)}
+var ch3c_Tf=ch3c_s('T<sub>fr</sub>'),ch3c_Tp=ch3c_s('T<sub>p</sub>'),ch3c_TB=ch3c_s('T<sub>B</sub>'),ch3c_G=ch3c_s('G'),ch3c_S=ch3c_s('S');
+function ch3c_k(h){return h.replace(/T<sub>(fr|p|B)<\/sub>/g,function(x){return ch3c_s(x)})}
+function ch3c_c(i,ln){return ch3c_s('c<sub>'+i+'</sub>',ln)}
+function ch3c_lk(h,ln){return '<span class="lk" data-ln="'+ln+'">'+h+'</span>'}
+function ch3c_tm(h,t,ln){return '<span class="'+(ln?'lk ':'')+'tm" data-t="'+(t||h)+'"'+(ln?' data-ln="'+ln+'"':'')+'>'+h+'</span>'}
+function ch3c_disp(h){return '<p class="nt-disp">'+h+'</p>'}
+function ch3c_p(){return [].map.call(arguments,function(h){return /^<p/.test(h)?h:'<p>'+h+'</p>'}).join('')}
+function ch3c_beats(L){return '<ol class="beats">'+L.map(function(b){return '<li class="beat"'+(b.show?' data-show="'+b.show+'"':'')+(b.press?' data-press="'+b.press+'"':'')+'><p class="bt">'+b.t+'</p><div class="bb">'+(/^<p/.test(b.p)?b.p:'<p>'+b.p+'</p>')+'</div></li>'}).join('')+'</ol>'}
+function ch3c_fig(id){return '<div id="ch3c-'+id+'"></div>'}
+
+S.push(
+/* ===================== 0 Start ===================== */
+{id:'start',s:0,t:'ICS 343 · Chapter 3C',h:'Sharing the channel',hero:true,
+ idea:ch3c_p('Frames are cut correctly now, and a damaged one is noticed. All of that assumed one sender at one end of the wire and one receiver at the other.',
+  'Put twenty phones in one room. They share the same air. If two of them send at the same moment, the signals mix and neither message can be read.',
+  '<b>This chapter is about one question: when many stations share one channel, who may send, and when?</b>',
+  'People solved it in three ways. They let the stations compete, they made them take turns, or they split the channel so that nobody meets.'),
+ key:'One channel, many stations. Compete, take turns, or split it.'},
+
+/* ===================== 1 Send when you like ===================== */
+{id:'shared-room',s:1,t:'Send when you like',h:'The rules of a meeting',
+ idea:ch3c_p('A shared link works like a meeting. Everyone may speak, but two people must not speak at once. On a link, two signals at the same time are a '+ch3c_tm('collision')+': both frames are destroyed. Everything that sends on the link, a computer or a phone, is called a station.',
+  'The rules that prevent this are called '+ch3c_tm('multiple-access protocols','multiple access')+', and they live in the MAC half of the data-link layer.',
+  'In the '+ch3c_lk('first family','fam:r')+', '+ch3c_tm('random access')+', each station decides alone when to send. Collisions happen and have to be repaired. In the '+ch3c_lk('second','fam:c')+', '+ch3c_tm('controlled access')+', a station sends only after it got permission. In the '+ch3c_lk('third','fam:s')+', '+ch3c_tm('channelization')+', each station has a part of the channel for itself.',
+  '<b>Only in the first family can frames collide</b>, and most of this chapter is about making that rare.'),
+ b:ch3c_fig('tree'),after:'ch3c_tree',
+ key:'Random access competes, controlled access asks first, channelization splits the channel.'},
+
+{id:'pure-aloha',s:1,t:'Send when you like',h:'Just send, and see what happens',
+ idea:ch3c_p('In 1970 the University of Hawaii had to connect its islands by radio. Its first protocol, '+ch3c_tm('ALOHA','pure ALOHA')+', has the simplest rule possible: <b>a station that has a frame sends it at once.</b>',
+  'The figure shows four stations sharing one radio channel, with two frames each. Look straight up and down: where two bars stand above each other in time, the frames overlap. Even one shared bit is enough to destroy both. Of eight frames, '+ch3c_lk('two get through','alive')+'.',
+  'A station cannot see the collision. It waits for an acknowledgment from the receiver. If none arrives, it assumes the frame was lost and sends it again.',
+  'This first version is called pure ALOHA. Two questions are open: when exactly to send again, and how bad this really is.'),
+ b:ch3c_fig('eight'),after:'ch3c_eight',
+ key:'Pure ALOHA: send at any time. Any overlap, even one bit, destroys both frames.'},
+
+{id:'backoff',s:1,t:'Send when you like',h:'Do not come back at the same time',
+ idea:ch3c_p('Two frames have just collided. Both stations wait for an ACK. It can take a trip to the farthest station and back, so they wait '+ch3c_v('2 ×')+' '+ch3c_Tp+', twice the propagation delay between the two most distant stations. With 600 km and signals at 3 × 10<sup>8</sup> m/s, '+ch3c_Tp+' is 2 ms.',
+  'Nothing arrives. If both now send again at once, they collide again, forever. So each waits an extra random time, the '+ch3c_tm('backoff','backoff')+' time '+ch3c_TB+'. Let '+ch3c_s('K','k')+' count the failed attempts. The station picks a random whole number '+ch3c_s('R','r')+' from 0 to '+ch3c_f('2<sup>K</sup> − 1')+' and waits',
+  ch3c_disp(ch3c_f('T<sub>B</sub> = R × T<sub>p</sub>')),
+  'After the second failure, '+ch3c_s('R','r:2')+' is 0, 1, 2 or 3, so the wait is '+ch3c_lk('0, 2, 4 or 6 ms','k:2')+'. <b>Each failure doubles the choices</b>, so two stations rarely pick the same one twice. After 15 attempts a station gives up.'),
+ b:ch3c_fig('back'),after:'ch3c_back',
+ key:ch3c_k('After failure K: R random from 0 to 2<sup>K</sup> − 1, wait R × T<sub>p</sub>. At most 15 attempts.')},
+
+{id:'danger-time',s:1,t:'Send when you like',h:'How long is a frame in danger?',
+ idea:ch3c_p('Station '+ch3c_lk('B sends a frame','fb')+' at time t. The frame has 200 bits and the channel carries 200 kbps, so sending it takes 200 / 200,000 s = 1 ms. This is the '+ch3c_tm('frame time','T_fr')+', '+ch3c_Tf+', the transmission delay of one frame.',
+  'Whose frame can destroy it? Anyone who starts while B is sending: '+ch3c_lk('C','fc')+' hits its end. But also somebody who started up to 1 ms earlier: '+ch3c_lk('A','fa')+' is still on the air when B begins, and hits its start.',
+  'So no other station may start in the 1 ms before B, nor in the 1 ms during B. This stretch is the '+ch3c_tm('vulnerable time','vulnerable time','window')+': <b>in pure ALOHA it is two frame times.</b>',
+  ch3c_disp(ch3c_f('vulnerable time = 2 × T<sub>fr</sub>')+' = 2 ms')),
+ b:ch3c_fig('danger'),after:'ch3c_danger',
+ key:'Pure ALOHA: a frame is in danger for one frame time before its start and one during it.'},
+
+{id:'slotted',s:1,t:'Send when you like',h:'Start on the beat',
+ idea:ch3c_p('Half of the danger comes from frames that started a little earlier and are still running. If everybody started only at fixed moments, there would be no "a little earlier".',
+  'So cut time into '+ch3c_lk('slots','slot:1 slot:2 slot:3 slot:4 slot:5 slot:6')+', each one '+ch3c_Tf+' long, and let a station start <b>only at the beginning of a slot</b>. A station that gets a frame in the middle waits for the next slot. This is '+ch3c_tm('slotted ALOHA')+'.',
+  'A frame from the slot before is finished when ours begins. It can only be hit by a frame that starts in '+ch3c_lk('the same slot','slot:2 slot:3')+'. The vulnerable time is cut in half:',
+  ch3c_disp(ch3c_f('vulnerable time = T<sub>fr</sub>')),
+  'Collisions have not gone away. In the figure slots 2 and 3 are lost, because two stations picked each of them.'),
+ b:ch3c_fig('slots'),after:'ch3c_slots',
+ key:ch3c_k('Slotted ALOHA: start only at a slot. Vulnerable time T<sub>fr</sub>, half of pure ALOHA.')},
+
+{id:'check-danger',s:1,t:'Check · Vulnerable time',h:'Who can hit the frame?',
+ q:'<p>Frames last 2 ms in a pure ALOHA network. One station starts sending at 10 ms. Which other start destroys its frame?</p>',
+ o:['A start at 7 ms','A start at 13 ms','A start at 8.5 ms','A start at 12.5 ms'],a:2,
+ why:'The frame is in danger from starts between 8 ms and 12 ms. A frame that starts at 8.5 ms runs until 10.5 ms and overlaps the first half millisecond.',
+ miss:{0:{why:'That frame is finished at 9 ms, before ours begins.',tag:'vulnerable-before'},1:{why:'Ours is finished at 12 ms.',tag:'vulnerable-after'},3:{why:'Ours runs from 10 to 12 ms and is already over.',tag:'vulnerable-after'}},
+ hint:'Draw both frames as bars of 2 ms and look for an overlap.',src:'deck ch3-m4 s11, s12'},
+
+{id:'load',s:1,t:'Send when you like',h:'More frames, less traffic',
+ idea:ch3c_p('How much of the channel does useful work? Measure in frame times. Let '+ch3c_G+' be the average number of frames that all stations together start in one frame time, the load. Let '+ch3c_S+' be the average number that get through in one frame time, the throughput.',
+  'Few frames: the channel is mostly empty. Many frames: they destroy each other. In between there is a best load.',
+  'A frame survives only if nobody else starts in its vulnerable time. That chance is e<sup>−G</sup> for one frame time (e is 2.718) and e<sup>−2G</sup> for two. Load times chance gives what gets through:',
+  ch3c_disp('pure: '+ch3c_f('S = G × e<sup>−2G</sup>')+' &emsp; slotted: '+ch3c_f('S = G × e<sup>−G</sup>')),
+  '<b>At its best, pure ALOHA reaches 0.184, at '+ch3c_G+' = ½. Slotted ALOHA reaches 0.368, at '+ch3c_G+' = 1.</b> More than 60% of the time is lost even then. Try other loads in the figure.'),
+ b:ch3c_fig('curve'),after:'ch3c_curve',
+ key:'Pure: at most 18.4% at G = ½. Slotted: at most 36.8% at G = 1.'},
+
+{id:'aloha-work',s:1,t:'Send when you like',h:'How many frames get through, on paper',
+ idea:ch3c_beats([
+  {t:'Frame time',show:'r:tfr',p:'Frames of 200 bits on a channel of 200 kbps. All stations together start 500 frames per second. First the frame time: '+ch3c_Tf+' = 200 / 200,000 s = 1 ms. So one second holds '+ch3c_v('1000')+' frame times.'},
+  {t:'Load',show:'r:g',p:'500 frames spread over 1000 frame times: '+ch3c_G+' = 500 / 1000 = ½.'},
+  {t:'Throughput',show:'r:s',p:'Pure ALOHA: '+ch3c_S+' = ½ × e<sup>−1</sup> = 0.184. Slotted: '+ch3c_S+' = ½ × e<sup>−½</sup> = 0.303. These are frames per <b>frame time</b>.'},
+  {t:'Back to seconds',show:'r:n',p:'One second has 1000 frame times, so 0.184 × 1000 = '+ch3c_v('184')+' frames per second survive in pure ALOHA, and 303 in slotted. <b>Multiply by the 1000 frame times, not by the 500 frames.</b> The course table prints 500 × 0.184 = 92 here, which counts the 500 twice: they are already inside '+ch3c_S+' through '+ch3c_G+'. If an answer list offers 92 but not 184, it follows that table.'},
+  {t:'The best case',show:'c:best',p:'If a question asks for the most frames possible, use 0.184 or 0.368 directly. At 10 Mbps with 1000-bit frames a second has 10,000 frame times: 1840 or 3680 frames.'}]),
+ b:ch3c_fig('work'),after:'ch3c_work',
+ key:ch3c_k('T<sub>fr</sub>, then G, then S, then S × (frame times per second).')},
+
+{id:'stations',s:1,t:'Send when you like',h:'Three stations, one slot',
+ idea:ch3c_p('Sometimes the load is not given as '+ch3c_G+'. Instead each station has its own habit. In every slot A sends with probability 0.2, B with 0.3 and C with 0.4.',
+  'When does '+ch3c_lk('B','row:B')+' succeed? B must send, and both others must stay silent. A is silent with probability 1 − 0.2 = 0.8, C with 1 − 0.4 = 0.6. Three things must happen together, so multiply:',
+  ch3c_disp(ch3c_f('0.3 × 0.8 × 0.6 = 0.144')),
+  '<b>One sends, all the others stay silent: multiply.</b> Only one station can win a slot, so '+ch3c_lk('the whole network','row:Network')+' gets the sum of the three.',
+  'Waiting multiplies too. B wins for the first time in slot 2 if it fails once and then succeeds: (1 − 0.144) × 0.144 = 0.123.',
+  'With '+ch3c_v('N')+' equal stations, each sending with probability '+ch3c_v('p')+', one given station succeeds with probability '+ch3c_f('p × (1 − p)<sup>N − 1</sup>')+'.'),
+ b:'<figure class="fk ch3c-fk"><table class="nt-tab"><thead><tr><th>Station</th><th>It sends</th><th>The others are silent</th><th>It succeeds</th></tr></thead><tbody><tr><td>A</td><td>0.2</td><td>0.7 × 0.6</td><td>0.084</td></tr><tr><td>B</td><td>0.3</td><td>0.8 × 0.6</td><td><b>0.144</b></td></tr><tr><td>C</td><td>0.4</td><td>0.8 × 0.7</td><td>0.224</td></tr><tr><td>Network</td><td></td><td></td><td><b>0.452</b></td></tr></tbody></table></figure>',
+ key:'Success of one station = it sends × every other one is silent. Network = the sum over the stations.'},
+
+{id:'check-load',s:1,t:'Check · ALOHA numbers',h:'Survivors per second',
+ q:'<p>A slotted ALOHA network sends 500-bit frames at 1 Mbps. All stations together start 2000 frames per second. About how many get through each second? (e<sup>−1</sup> = 0.368)</p>',
+ o:['368','270','1000','736'],a:3,
+ why:'A frame takes 0.5 ms, so a second has 2000 slots and G = 1. S = 1 × e<sup>−1</sup> = 0.368 per slot, and 0.368 × 2000 = 736.',
+ miss:{0:{why:'That is S × 1000. Here a slot lasts 0.5 ms, so a second has 2000 slots.',tag:'frame-times-per-second'},1:{why:'That is the result for pure ALOHA, with e<sup>−2</sup>.',tag:'pure-vs-slotted'},2:{why:'Half of the frames never get through: the best is 0.368 per slot.',tag:'aloha-max'}},
+ hint:'Frame time first. How many of them fit in one second?',src:'deck ch3-m4 s21'},
+
+/* ===================== 2 Listen first ===================== */
+{id:'listen-first',s:2,t:'Listen first',h:'Listening helps, but news travels',
+ idea:ch3c_p('ALOHA stations talk even while somebody else is talking. On a cable that is easy to avoid: check first whether there is a signal. This is '+ch3c_tm('carrier sense multiple access (CSMA)','CSMA')+', listen before you talk.',
+  'The figure shows four stations along one cable. Distance runs across and time runs down. '+ch3c_lk('B hears nothing and sends','b0')+'. Its signal spreads both ways, so it reaches each station a little later.',
+  ch3c_lk('C listens too','c0')+'. The signal from B has not arrived there yet, so C hears nothing either, and sends. In '+ch3c_lk('the dark area','both')+' both signals are on the cable. Both frames are destroyed.',
+  '<b>Silence at your place does not mean silence everywhere.</b> Listening makes collisions rare. It cannot remove them, because signals need time to travel.'),
+ b:ch3c_fig('collide'),after:'ch3c_collide',
+ key:'CSMA: sense before you send. It still collides, because a signal needs time to arrive.'},
+
+{id:'first-bit',s:2,t:'Listen first',h:'Until the first bit has arrived',
+ idea:ch3c_p('How long is a CSMA frame in danger? Take the worst case, two stations at the ends of the cable. The propagation delay between them, '+ch3c_Tp+', is 5 μs, and a frame takes '+ch3c_Tf+' = 10 μs.',
+  'A starts. For 5 μs D hears nothing and might start as well. Then '+ch3c_lk('the first bit arrives','first')+', and from that moment D hears the signal and waits. Every station in between heard it even earlier.',
+  '<b>So the vulnerable time of CSMA is '+ch3c_Tp+'</b>, however long the frame is.',
+  'Follow the same frame to its end. The last bit comes '+ch3c_lk('10 μs after the first','tf')+', because it left 10 μs after it. Some part of the cable carries this frame from 0 to 15 μs, that is '+ch3c_Tf+' + '+ch3c_Tp+'.'),
+ b:ch3c_fig('first'),after:'ch3c_first',
+ key:ch3c_k('CSMA vulnerable time: T<sub>p</sub>. The cable is in use for T<sub>fr</sub> + T<sub>p</sub>.')},
+
+{id:'patience',s:2,t:'Listen first',h:'The line is busy. What now?',
+ idea:ch3c_p('A station wants to send and hears a signal. It has to wait, but how?',
+  'The impatient way: keep listening and <b>send the instant the line goes quiet</b>. This is '+ch3c_lk('1-persistent','per:1')+', and traditional Ethernet did it. No time is wasted. But if two stations were waiting, both send at that same instant and collide for sure.',
+  'The relaxed way, '+ch3c_lk('nonpersistent','per:n')+': go away, <b>come back after a random time</b> and listen again. Two stations rarely come back together. The price is that the line may be quiet for a while although somebody has a frame.',
+  'These rules are called '+ch3c_tm('persistence methods','persistence')+'. Each gives up something: the first is prone to collisions, the second wastes time. Is there a way between?'),
+ b:ch3c_fig('patience'),after:'ch3c_patience',
+ key:'1-persistent: send as soon as the line is quiet. Nonpersistent: come back after a random time.'},
+
+{id:'p-persistent',s:2,t:'Listen first',h:'Throw a die in every slot',
+ idea:ch3c_p('The way between needs slots again, each at least '+ch3c_Tp+' long, so that everybody hears what was decided in the last one. The station listens until the line is quiet, as before. Then it does not simply send. <b>It sends with probability '+ch3c_s('p','p')+' and waits for the next slot otherwise.</b>',
+  'Say '+ch3c_s('p','p')+' = 0.3. The station draws a random number between 0 and 1. '+ch3c_lk('0.62','d1')+' is more than 0.3: wait one slot. The line is still quiet, draw again. '+ch3c_lk('0.21','d2')+' is less: send.',
+  'If the line is busy in that next slot, somebody else was faster. The station then behaves as if it had collided and waits a random backoff time.',
+  'This is '+ch3c_tm('p-persistent','p-persistent')+' CSMA. Two waiting stations seldom send in the same slot, and the line is not left quiet for long.'),
+ b:ch3c_fig('dice'),after:'ch3c_dice',
+ key:'p-persistent: in each quiet slot send with probability p, otherwise wait a slot.'},
+
+{id:'check-start',s:2,t:'Check · CSMA',h:'May B send?',
+ q:'<p>A and B are 2000 m apart on one cable, and signals travel at 2 × 10<sup>8</sup> m/s. A starts sending at time 0. B gets a frame at 8 μs and listens. What happens?</p>',
+ o:['B hears A and waits until A has finished','B hears nothing and sends, and the frames collide','B hears nothing and sends, and the frames pass each other','B waits 2 μs more, because A may have started'],a:1,
+ why:'The signal needs 2000 / (2 × 10<sup>8</sup>) = 10 μs. At 8 μs it has not reached B, so B hears silence and sends. The signals meet on the cable.',
+ miss:{0:{why:'A is sending, but B can only hear what has arrived. The first bit arrives at 10 μs.',tag:'sense-is-local'},2:{why:'Two signals on one cable mix where they meet. Both frames are lost.',tag:'signals-pass'},3:{why:'B knows nothing about A. It hears silence and follows its rule.',tag:'sense-is-local'}},
+ hint:'When does the first bit of A reach B?',src:'deck ch3-m4 s42, s43'},
+
+{id:'detect',s:2,t:'Listen first',h:'Stop as soon as you hear trouble',
+ idea:ch3c_p('With CSMA alone, two stations that collide go on sending until their frames are finished. All of that time is wasted.',
+  'Better: <b>keep listening while you send.</b> If you hear another signal besides your own, stop. This is '+ch3c_tm('CSMA/CD')+', with collision detection.',
+  'In the figure A and C are 10 μs apart. A starts at 0. C starts at 4 μs, since it hears nothing yet. At 10 μs '+ch3c_lk('A\'s first bit reaches C','b1')+': C has sent for 10 − 4 = 6 μs and stops. At 4 + 10 = 14 μs '+ch3c_lk('C\'s first bit reaches A','a1')+': A stops after 14 μs.',
+  'Each of them notices when the other\'s first bit arrives. A station that notices sends a short '+ch3c_tm('jamming signal')+' before it goes silent, so that all the others notice the collision too.'),
+ b:ch3c_fig('detect'),after:'ch3c_detect',
+ key:'CSMA/CD: listen while sending, stop at a collision, send a short jam.'},
+
+{id:'energy',s:2,t:'Listen first',h:'What a collision sounds like',
+ idea:ch3c_p('How can a station on a cable tell that a second signal is there? It measures how strong the signal is, the '+ch3c_tm('energy level')+'.',
+  'In '+ch3c_lk('P','e:P')+' there is nothing on the cable: zero. In '+ch3c_lk('Q','e:Q')+' one station sends: the normal level. In '+ch3c_lk('R','e:R')+' two signals add up, and the level is about twice the normal one. <b>Double energy means a collision.</b> In '+ch3c_lk('S','e:S')+' one station is sending again.',
+  'Stopping early pays off. ALOHA got 18 or 37% of the channel to do useful work. CSMA/CD in its 1-persistent form reaches about 50%, at a load of '+ch3c_G+' = 1. The nonpersistent form reaches up to 90% when '+ch3c_G+' is between 3 and 8.'),
+ b:ch3c_fig('energy'),after:'ch3c_energy',
+ key:'Zero: idle. Normal: one frame. Double: collision.'},
+
+{id:'min-frame',s:2,t:'Listen first',h:'Why a frame must not be too short',
+ idea:ch3c_p('A station listens only while it is sending. Once the last bit is out, it throws its copy away and stops listening. What if the bad news comes after that?',
+  'Take the worst case: A and B at the two ends, '+ch3c_Tp+' apart. A starts. Just before its first bit arrives, B starts too. The signals meet right at B, and the news has the whole way back to go. It reaches '+ch3c_lk('A after almost a whole round trip','a1')+'.',
+  'A must still be sending then. <b>So the frame must last at least a full trip there and back:</b>',
+  ch3c_disp(ch3c_f('T<sub>fr</sub> ≥ 2 × T<sub>p</sub>')),
+  'With '+ch3c_Tp+' = 25.6 μs that is 51.2 μs. Press the second button: a frame of 30 μs is over too early. A believes that all went well, and the frame is lost.'),
+ b:ch3c_fig('min'),after:'ch3c_min',
+ key:ch3c_k('CSMA/CD works only if T<sub>fr</sub> is at least 2 × T<sub>p</sub>.')},
+
+{id:'min-frame-work',s:2,t:'Listen first',h:'From a distance to a number of bits',
+ idea:ch3c_beats([
+  {t:'One way',show:'c:tp',p:'A 10 Mbps network is as long as '+ch3c_Tp+' = 25.6 μs. If a question gives a distance, find '+ch3c_Tp+' first: distance / speed.'},
+  {t:'There and back',show:'c:tfr',p:'The shortest allowed frame time is '+ch3c_f('2 × T<sub>p</sub>')+' = 51.2 μs.'},
+  {t:'Into bits',show:'row:10Mbps',p:'At 10 Mbps, 10 bits leave in every microsecond. 10 × 51.2 = '+ch3c_v('512')+' bits, which is 64 bytes.'},
+  {t:'Faster, same length',show:'row:100Mbps row:1Gbps row:10Gbps',p:'Now speed up the network and keep the cable. The trip still takes 51.2 μs, but ten times more bits leave in that time. <b>The minimum frame grows with the rate:</b> 5120 bits at 100 Mbps, 51,200 at 1 Gbps, 512,000 at 10 Gbps.'}]),
+ b:ch3c_fig('rates'),after:'ch3c_rates',
+ key:ch3c_k('Minimum frame = rate × 2 × T<sub>p</sub>. At 10 Mbps and 25.6 μs: 512 bits = 64 bytes.')},
+
+{id:'cd-work',s:2,t:'Listen first',h:'Who notices the collision, on paper',
+ idea:ch3c_beats([
+  {t:'Write down the ends',show:'a0 b0',p:ch3c_Tf+' = 40 μs, '+ch3c_Tp+' = 25 μs. A starts at 0, B at 23 μs. A is finished at 0 + 40 = '+ch3c_v('40')+'. B would be finished at 23 + 40 = '+ch3c_v('63')+'.'},
+  {t:'Do they collide?',show:'b0',p:'A\'s first bit reaches B at 0 + 25 = 25 μs. B starts at 23, before that. It heard nothing, so it sends: yes, they collide.'},
+  {t:'Does B notice?',show:'b1',p:'The news reaches B at 25 μs. B is sending until 63. <b>25 is before 63, so B notices.</b> It has sent for 2 μs.'},
+  {t:'Does A notice?',show:'a1 aend',p:'B\'s first bit reaches A at 23 + 25 = 48 μs. A was finished at 40. <b>48 is after 40, so A does not notice.</b> It believes that its frame arrived.'},
+  {t:'Why it failed',show:'aend',p:'The frame is too short for this cable: 40 μs is less than 2 × 25 = 50 μs.'}]),
+ b:ch3c_fig('who'),after:'ch3c_who',
+ key:ch3c_k('News arrives at the other start + T<sub>p</sub>. Compare it with your own end.')},
+
+{id:'check-cd',s:2,t:'Check · CSMA/CD timing',h:'How long did it send?',
+ q:'<p>Two stations are 12 μs apart on a CSMA/CD cable, with frames of 100 μs. A starts at 0 and B at 5 μs. How long does <b>A</b> send before it stops?</p>',
+ o:['7 μs','12 μs','24 μs','17 μs'],a:3,
+ why:'A stops when B\'s first bit arrives: 5 + 12 = 17 μs after A started.',
+ miss:{0:{why:'That is how long B sends: from 5 until 12 μs.',tag:'cd-whose-time'},1:{why:'At 12 μs A\'s bit reaches B. A itself hears B later.',tag:'cd-whose-time'},2:{why:'A full trip there and back is the worst case. Here B started earlier than that, at 5 μs.',tag:'cd-worst-case'}},
+ hint:'A can only hear what has arrived at A.',src:'deck ch3-m4 s34'},
+
+{id:'cd-procedure',s:2,t:'Listen first',h:'The whole life of one frame',
+ idea:ch3c_p('Put the pieces together and follow one frame through the figure. The counter '+ch3c_s('K','k')+' starts at 0.',
+  'The station '+ch3c_lk('listens','f:sense')+', with one of the persistence methods, then '+ch3c_lk('sends and listens together','f:send')+'. No collision until the last bit: done.',
+  'At a collision it '+ch3c_lk('stops and sends the jam','f:jam')+', and adds 1 to '+ch3c_s('K','k')+'. After 15 failures it '+ch3c_lk('gives up','f:abort')+'. Otherwise it '+ch3c_lk('backs off','f:wait')+' as in ALOHA: '+ch3c_s('R','r')+' random from 0 to '+ch3c_f('2<sup>K</sup> − 1')+', then wait, here with frame times: '+ch3c_f('T<sub>B</sub> = R × T<sub>fr</sub>')+'. After the fourth collision '+ch3c_s('R','r')+' is between 0 and 15.',
+  '<b>Compared with ALOHA three things are new:</b> it listens first, it listens while sending instead of waiting for an ACK, and it sends a jam.'),
+ b:ch3c_fig('flow'),after:'ch3c_flow',
+ key:ch3c_k('Listen, send and listen, jam, count, back off with R × T<sub>fr</sub>, listen again.')},
+
+{id:'avoid',s:2,t:'Listen first',h:'In the air you cannot hear a collision',
+ idea:ch3c_p('On a wireless LAN, detecting does not work. While a station sends, its own signal is so strong at its own antenna that it drowns every other. So wireless LANs use '+ch3c_tm('CSMA/CA')+': collision avoidance. <b>They spend time beforehand to make a collision unlikely.</b>',
+  'When the channel is quiet, the station still waits '+ch3c_lk('a short fixed gap','ifs')+', then '+ch3c_lk('a random number of slots','cw')+'. Like a backoff, this range grows after each failure.',
+  'Then it asks with a tiny frame: '+ch3c_lk('RTS','rts')+', request to send. The receiver answers '+ch3c_lk('CTS','cts')+', clear to send. Everybody near either of them now knows that the air is taken. Only then the '+ch3c_lk('data','data')+' goes out.',
+  'Because the sender could not hear a collision, the receiver must confirm with '+ch3c_lk('an ACK','ack')+'.'),
+ b:ch3c_fig('avoid'),after:'ch3c_avoid',
+ key:'CSMA/CA: gap, random slots, RTS, CTS, data, ACK. For wireless, where detection fails.'},
+
+/* ===================== 3 Ask first ===================== */
+{id:'reservation',s:3,t:'Ask first',h:'Raise your hand before you speak',
+ idea:ch3c_p('When many stations always have something to send, competing wastes most of the channel. The second family never collides, because a station sends only with permission.',
+  'The first method is '+ch3c_tm('reservation')+'. Time runs in rounds. Each round opens with a '+ch3c_lk('reservation frame','res')+': a short row of tiny slots, '+ch3c_tm('minislots','minislot')+', one for each station. Five stations, five minislots. A station that has a frame writes a 1 in its own.',
+  'Everybody reads the row. In the first round it is 1 0 1 1 0, so '+ch3c_lk('stations 1, 3 and 4','d1')+' send, one after the other. In the second only '+ch3c_lk('station 1','d2')+' does.',
+  '<b>Two stations never write in the same minislot, so nothing collides.</b> The price is the row itself: it is sent every round, even when nobody has anything to say.'),
+ b:ch3c_fig('reserve'),after:'ch3c_reserve',
+ key:'Reservation: one minislot per station. A 1 reserves a place in this round.'},
+
+{id:'polling',s:3,t:'Ask first',h:'One station asks all the others',
+ idea:ch3c_p('In '+ch3c_tm('polling')+' one station is the boss, called the primary. The others, the secondaries, speak only when spoken to. All data goes through the primary.',
+  'When it is ready to receive, the primary asks each station in turn: a '+ch3c_lk('poll','poll')+' frame. A has nothing and answers '+ch3c_lk('NAK','nak')+', a "no". B has something and answers with '+ch3c_lk('its data','data')+'. The primary confirms with an ACK.',
+  'When the primary itself has data for a station, it first has to know that the station is ready. It sends a '+ch3c_tm('select','select (SEL)','sel')+' frame, waits for the ACK, then sends the data. Press Select.',
+  '<b>Nobody sends without being asked, so nothing collides.</b> But everything depends on one station: if the primary fails, the network is silent.'),
+ b:ch3c_fig('poll'),after:'ch3c_poll',
+ key:'Poll: the primary asks for data. Select: it announces data. If the primary fails, all stops.'},
+
+{id:'token',s:3,t:'Ask first',h:'Only the one with the token speaks',
+ idea:ch3c_p('Can stations take turns without a boss? Let them form a ring, in which each knows who comes next, its successor. A special small frame, the '+ch3c_tm('token')+', goes around.',
+  '<b>Only the station that holds the token may send.</b> In the figure '+ch3c_lk('station 1','hold')+' has it and sends its frame. When it has finished, it passes the token to '+ch3c_lk('its successor','next')+', station 2. A station with nothing to send passes it on at once. This is '+ch3c_tm('token passing')+'.',
+  'The token needs care. A station must not keep it too long. If its holder breaks down, the token is gone, and somebody has to notice and make a new one. And stations with urgent data may be given priority over others.'),
+ b:ch3c_fig('token'),after:'ch3c_token',
+ key:'Holding the token is the right to send. Then it goes to the successor.'},
+
+{id:'rings',s:3,t:'Ask first',h:'A ring does not have to look like one',
+ idea:ch3c_p('What counts is the order of the stations, not the shape of the cables. In a '+ch3c_lk('physical ring','ring:p')+' every station is wired to the next. One broken cable and the token cannot come around: everything stops.',
+  'A '+ch3c_lk('dual ring','ring:d')+' adds a second ring in the other direction, like a spare tire. It is used only after a break, when the two are joined into one. FDDI networks worked this way.',
+  'Stations on one shared cable can be a '+ch3c_lk('bus ring','ring:b')+', the Token Bus. Everybody hears everything there, so <b>the token has to carry the address of the successor</b>.',
+  'In a '+ch3c_lk('star ring','ring:s')+', as in IBM\'s Token Ring, the ring runs inside a box in the middle, a hub. If one cable fails, the hub goes past it and the others carry on.'),
+ b:ch3c_fig('rings'),after:'ch3c_rings',
+ key:'Physical ring: one break stops all. Dual ring: a spare. Bus ring: token with an address. Star ring: the hub skips a broken link.'},
+
+{id:'check-turns',s:3,t:'Check · Taking turns',h:'Whose turn?',
+ q:'<p>Four stations use reservation. The reservation frame of this round is <b>0 1 0 1</b>, for stations 1 to 4. During the round station 3 gets a frame to send. When may it go out?</p>',
+ o:['At once, if it hears that the channel is quiet','After station 4, at the end of this round','In the next round, after marking its minislot','As soon as station 2 hands over the right to send'],a:2,
+ why:'Only stations 2 and 4 reserved. Station 3 writes a 1 in its minislot of the next reservation frame and sends in that round.',
+ miss:{0:{why:'Listening first belongs to CSMA. Here the right to send comes only from the reservation.',tag:'family-mix'},1:{why:'The round has room for those who reserved. Station 3 did not.',tag:'reservation-order'},3:{why:'Handing over the right is token passing.',tag:'family-mix'}},
+ hint:'What gives a station the right to send in this method?',src:'deck ch3-m5 s4'},
+
+/* ===================== 4 A channel of your own ===================== */
+{id:'own-channel',s:4,t:'A channel of your own',h:'Split the channel and never meet',
+ idea:ch3c_p('The third family gives every station a part of the channel for itself. Four stations share a channel of 12 MHz that carries 8 Mbps.',
+  'Split the frequencies: '+ch3c_tm('FDMA')+'. Each station gets '+ch3c_lk('its own band','band')+' and may use it all the time. Between neighbors stays an empty strip, a '+ch3c_tm('guard band','guard band','guard')+', so that they do not disturb each other. Four bands have three gaps. With 0.5 MHz each, 12 − 1.5 = 10.5 MHz are left, so each station has 10.5 / 4 = 2.625 MHz.',
+  'Or split the time: '+ch3c_tm('TDMA')+'. Each station gets the whole band, but only in '+ch3c_lk('its own slot','band')+'. In a round of 20 ms a slot lasts 5 ms, and at 8 Mbps that is 40,000 bits.',
+  '<b>Nothing collides, but an empty band or slot is wasted when its owner is silent.</b>'),
+ b:ch3c_fig('split'),after:'ch3c_split',
+ key:'FDMA: own band, all the time. TDMA: whole band, own slot.'},
+
+{id:'chips',s:4,t:'A channel of your own',h:'All at once, in different languages',
+ idea:ch3c_p('In one room four pairs talk at the same time, each in its own language. You follow yours, and the rest is noise. '+ch3c_tm('CDMA')+' does this with numbers: all stations send at once, over the whole band, each with its own code.',
+  'A code is a row of numbers, each +1 or −1, called '+ch3c_tm('chips','chip')+'. Station 3 has '+ch3c_c(3,'ca')+' = [+1 +1 −1 −1], station 1 has '+ch3c_c(1,'cb')+' = [+1 +1 +1 +1].',
+  'What makes them different languages? Multiply two codes place by place and add up the four results. With two different codes '+ch3c_lk('the sum is 0','total')+'. Press the second button: a code with itself gives 4, the number of chips.',
+  '<b>Different codes cancel, the same code adds up.</b> Codes like these are called '+ch3c_tm('orthogonal')+', and this is all the receiver will need.'),
+ b:ch3c_fig('chips'),after:'ch3c_chips',
+ key:'Same code: the sum is the number of chips. Two different codes: the sum is 0.'},
+
+{id:'walsh',s:4,t:'A channel of your own',h:'Where the codes come from',
+ idea:ch3c_p('Codes that cancel each other cannot be picked by hand for many stations. A '+ch3c_tm('Walsh table')+' builds them. Every row is the code of one station.',
+  'Start with a single +1, the table '+ch3c_s('W<sub>1</sub>')+'. To double a table, <b>copy it three times and write the fourth copy, at the bottom right, with every sign turned.</b>',
+  'So '+ch3c_s('W<sub>2</sub>')+' has the rows +1 +1 and +1 −1. And '+ch3c_s('W<sub>4</sub>')+', in the figure, is made of four copies of '+ch3c_s('W<sub>2</sub>')+': '+ch3c_lk('three as they are','copy')+' and '+ch3c_lk('one turned','inv')+'. Its rows are the codes '+ch3c_c(1)+' to '+ch3c_c(4)+' of the next pages.',
+  'Doubling gives only 1, 2, 4, 8, 16 and so on. For five stations you need the table with 8 rows, and every bit then costs 8 chips. With 8 million chips per second, each station sends 1 Mbps.'),
+ b:ch3c_fig('walsh'),after:'ch3c_walsh',
+ key:'Double a Walsh table: three copies, and the fourth with every sign turned.'},
+
+{id:'cdma-send',s:4,t:'A channel of your own',h:'Sending with CDMA, on paper',
+ idea:ch3c_beats([
+  {t:'A bit becomes a number',show:'d:1 d:2 d:3 d:4',p:'Bit 1 is sent as +1, bit 0 as −1, and a silent station counts as 0. Call this number '+ch3c_s('d','d:1 d:2 d:3 d:4')+'. Here station 1 sends 1, station 2 sends 0, station 3 is silent and station 4 sends 1: +1, −1, 0, +1. <b>Bit 0 and silence are not the same.</b>'},
+  {t:'Multiply by the code',show:'st:1 st:2 st:4',p:'Each station multiplies its code by its '+ch3c_s('d')+'. A 1 sends the code as it is, a 0 sends it with every sign turned. Look at '+ch3c_lk('station 2','st:2')+': +1 −1 +1 −1 becomes −1 +1 −1 +1.'},
+  {t:'Add the columns',show:'channel',p:'On the channel the signals add up. First column: +1 −1 + 0 + 1 = +1. All four columns: '+ch3c_lk('+1 +1 −1 +3','channel')+'. This one row carries the bits of all stations at once.'}]),
+ b:ch3c_fig('send'),after:'ch3c_send',
+ key:'1 is +1, 0 is −1, silent is 0. Multiply by the code, then add column by column.'},
+
+{id:'cdma-read',s:4,t:'A channel of your own',h:'Reading one station out of the sum',
+ idea:ch3c_beats([
+  {t:'Take the code of the one you want',show:'channel chip',press:'station 2',p:'A receiver gets +1 +1 −1 +3 and wants station 2. It uses '+ch3c_c(2,'chip')+' = [+1 −1 +1 −1].'},
+  {t:'Multiply and add',show:'prod total',press:'station 2',p:'Place by place: +1, −1, −1, −3. Added up: −4.'},
+  {t:'Divide by the number of chips',show:'total',press:'station 2',p:'−4 / 4 = −1, and −1 stands for bit 0. That is what station 2 sent. <b>The others disappeared</b>, because their codes cancel against '+ch3c_c(2,'chip')+'.'},
+  {t:'A silent station',show:'total',press:'station 3',p:'With '+ch3c_c(3,'chip')+' the sum is +1 +1 +1 −3 = 0. So station 3 was silent. The result can only be +1, −1 or 0. Anything else means a slip in the arithmetic.'}]),
+ b:ch3c_fig('read'),after:'ch3c_read',
+ key:'Channel × code, add up, divide by the number of chips: +1 is bit 1, −1 is bit 0, 0 is silent.'},
+
+{id:'check-cdma',s:4,t:'Check · CDMA',h:'Read station 4',
+ q:'<p>The channel carries <b>[−1 −1 −3 +1]</b>. Station 4 has the code [+1 −1 −1 +1]. What did station 4 send?</p>',
+ o:['Bit 1','Bit 0','Nothing, it was silent','Two bits, because the sum is 4'],a:0,
+ why:'(−1)(+1) + (−1)(−1) + (−3)(−1) + (+1)(+1) = −1 + 1 + 3 + 1 = 4. Divided by 4 that is +1, so bit 1.',
+ miss:{1:{why:'Check the signs: −3 times −1 is +3. The sum is +4, not −4.',tag:'cdma-sign'},2:{why:'Silence gives the sum 0. Here the sum is 4.',tag:'cdma-silence'},3:{why:'The sum is divided by the number of chips, 4. The result +1 is one bit.',tag:'cdma-divide'}},
+ hint:'Multiply place by place, add up, divide by 4.',src:'deck ch3-m5 s20'},
+
+{id:'families',s:4,t:'A channel of your own',h:'Which way for which network?',
+ idea:ch3c_p('No family is the best one. It depends on how the stations talk.',
+  'In an office most computers are quiet most of the time and then send a burst. '+ch3c_lk('Competing','row:Randomaccess')+' fits: a lone sender gets the channel at once, with nobody to ask. The price is collisions, and they get worse with the load.',
+  'If many stations send all the time, or if each must get its turn within a known time, '+ch3c_lk('asking first','row:Controlledaccess')+' pays. The price is the asking.',
+  'If each needs a steady share all the time, as in a phone call, '+ch3c_lk('a channel of its own','row:Channelization')+' is simplest. The price is the part that its owner leaves unused.',
+  '<b>The next chapter takes the first case, an office cable with 1-persistent CSMA/CD at 10 Mbps</b>, and follows what happened when it had to get faster.'),
+ b:ch3c_fig('families'),after:'ch3c_families',
+ key:'Compete for rare bursts, ask first under heavy load, own a channel for steady traffic.'},
+
+{id:'finish',s:4,t:'Finish',finish:true}
+);

@@ -1,0 +1,159 @@
+{
+ "chapter": "ch9",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 326 · Chapter 9|Graphs from use cases: testing from the requirements|",
+   "s": 0,
+   "t": "SWE 326 · Chapter 9",
+   "h": "Graphs from use cases: testing from the requirements",
+   "q": ""
+  },
+  {
+   "id": "use-cases",
+   "fp": "1|Use cases|A use case diagram is a graph, but a thin one|",
+   "s": 1,
+   "t": "Use cases",
+   "h": "A use case diagram is a graph, but a thin one",
+   "q": ""
+  },
+  {
+   "id": "elaboration",
+   "fp": "1|Use cases|The text behind a use case|",
+   "s": 1,
+   "t": "Use cases",
+   "h": "The text behind a use case",
+   "q": ""
+  },
+  {
+   "id": "elaboration-2",
+   "fp": "1|Use cases|The rest of the text: the withdrawal itself|",
+   "s": 1,
+   "t": "Use cases",
+   "h": "The rest of the text: the withdrawal itself",
+   "q": ""
+  },
+  {
+   "id": "find-graph",
+   "fp": "2|From text to graph|Find a graph, then cover it|",
+   "s": 2,
+   "t": "From text to graph",
+   "h": "Find a graph, then cover it",
+   "q": ""
+  },
+  {
+   "id": "build-graph",
+   "fp": "2|From text to graph|The ATM text becomes a graph, sentence by sentence|",
+   "s": 2,
+   "t": "From text to graph",
+   "h": "The ATM text becomes a graph, sentence by sentence",
+   "q": ""
+  },
+  {
+   "id": "graph-traits",
+   "fp": "2|From text to graph|What a use case graph looks like, and what that rules out|",
+   "s": 2,
+   "t": "From text to graph",
+   "h": "What a use case graph looks like, and what that rules out",
+   "q": ""
+  },
+  {
+   "id": "check-build",
+   "fp": "2|Check · From text to graph|Box or diamond?|<p>A use case for a ticket machine has the step \"5. System checks that the ticket is valid.\" and the alternative \"If the ticket has expired, the system displays an error and returns the ticket.\" How does this go into the activity graph?</p>",
+   "s": 2,
+   "t": "Check · From text to graph",
+   "h": "Box or diamond?",
+   "q": "<p>A use case for a ticket machine has the step \"5. System checks that the ticket is valid.\" and the alternative \"If the ticket has expired, the system displays an error and returns the ticket.\" How does this go into the activity graph?</p>"
+  },
+  {
+   "id": "node-cov",
+   "fp": "3|Covering the graph|Node coverage: one test per way the run can end|",
+   "s": 3,
+   "t": "Covering the graph",
+   "h": "Node coverage: one test per way the run can end",
+   "q": ""
+  },
+  {
+   "id": "edge-cov",
+   "fp": "3|Covering the graph|Edge coverage: the main path plus one test per alternative|",
+   "s": 3,
+   "t": "Covering the graph",
+   "h": "Edge coverage: the main path plus one test per alternative",
+   "q": ""
+  },
+  {
+   "id": "test-values",
+   "fp": "3|Covering the graph|From a test path to a test case|",
+   "s": 3,
+   "t": "Covering the graph",
+   "h": "From a test path to a test case",
+   "q": ""
+  },
+  {
+   "id": "pin-limit",
+   "fp": "3|Covering the graph|The 3-PIN limit: a path the ATM never runs|",
+   "s": 3,
+   "t": "Covering the graph",
+   "h": "The 3-PIN limit: a path the ATM never runs",
+   "q": ""
+  },
+  {
+   "id": "check-ec",
+   "fp": "3|Check · Covering the graph|How many tests for edge coverage?|<p>A use case graph has one initial node and three final nodes. Two edges end at the first final node, three at the second and one at the third. What is the fewest test paths that can meet edge coverage?</p>",
+   "s": 3,
+   "t": "Check · Covering the graph",
+   "h": "How many tests for edge coverage?",
+   "q": "<p>A use case graph has one initial node and three final nodes. Two edges end at the first final node, three at the second and one at the third. What is the fewest test paths that can meet edge coverage?</p>"
+  },
+  {
+   "id": "check-feas",
+   "fp": "3|Check · Covering the graph|Why can that path not run?|<p>In the ATM graph, branch 11 has the guards <code>[&lt; 3 tries]</code> back to Prompt for PIN and <code>[&gt;= 3 tries]</code> to Confiscate Card (node 8). Why is the test path <code>[1, 2, 4, 5, 6, 7, 9, 10, 11, 8]</code> infeasible?</p>",
+   "s": 3,
+   "t": "Check · Covering the graph",
+   "h": "Why can that path not run?",
+   "q": "<p>In the ATM graph, branch 11 has the guards <code>[&lt; 3 tries]</code> back to Prompt for PIN and <code>[&gt;= 3 tries]</code> to Confiscate Card (node 8). Why is the test path <code>[1, 2, 4, 5, 6, 7, 9, 10, 11, 8]</code> infeasible?</p>"
+  },
+  {
+   "id": "scenarios",
+   "fp": "4|Scenarios|Scenarios: complete paths that make sense to users|",
+   "s": 4,
+   "t": "Scenarios",
+   "h": "Scenarios: complete paths that make sense to users",
+   "q": ""
+  },
+  {
+   "id": "spc",
+   "fp": "4|Scenarios|Specified path coverage, with the scenarios as S|",
+   "s": 4,
+   "t": "Scenarios",
+   "h": "Specified path coverage, with the scenarios as S",
+   "q": ""
+  },
+  {
+   "id": "levels",
+   "fp": "4|Scenarios|Where each graph of the course sits|",
+   "s": 4,
+   "t": "Scenarios",
+   "h": "Where each graph of the course sits",
+   "q": ""
+  },
+  {
+   "id": "check-spc",
+   "fp": "4|Check · Scenarios|Scenarios and edge coverage|<p>A tester meets specified path coverage on a use case graph, with S = the scenarios the users wrote. Does the test set also meet edge coverage?</p>",
+   "s": 4,
+   "t": "Check · Scenarios",
+   "h": "Scenarios and edge coverage",
+   "q": "<p>A tester meets specified path coverage on a use case graph, with S = the scenarios the users wrote. Does the test set also meet edge coverage?</p>"
+  },
+  {
+   "id": "finish",
+   "fp": "4|Finish||",
+   "s": 4,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": []
+}

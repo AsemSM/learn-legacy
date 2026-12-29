@@ -1,0 +1,920 @@
+{
+ "module": "m3",
+ "title": "HDLC and PPP",
+ "section": 3,
+ "method": "v2",
+ "links": false,
+ "note": "Written 2026-12-13 by the Module 3 author with the teaching method. Page numbers are hidden coverage data; slide fields live in slideInfo. Module 1 prerequisites (flag, bit and byte stuffing) are restated in clauses on the slides and not referenced by id, because the Module 1 plan was being written in parallel; link them as ch3:<id> once it exists. QA pass 2026-12-13 (06-verify/teaching/ch3-m3): ABM addressing, bit positions in words, failure path on the phases slide, terms from other chapters defined at first use, hotel slide merged.",
+ "source": {
+  "file": "261-Ch03-Module3_HDLC_PPP.pdf",
+  "pages": 22
+ },
+ "chain": [
+  "Flags, stuffing and a CRC make frames, but two stations on one link also need rules for who talks, numbering, acknowledging and opening and closing the link, so a DLC protocol is the full rule book.",
+  "HDLC answers \"who talks\" with two transfer modes: NRM, where one primary commands and secondaries respond, and ABM, where two combined stations are equals, which is the common mode today because both routers have data.",
+  "Stations talk in three frame types on one skeleton (I carries data, S only flow and error control, U manages the link), and the single address field names the secondary because the primary is always the other party.",
+  "The work happens in the control field: its first bits give the type, N(S) numbers each I-frame and N(R) names the next frame expected, so one number acknowledges everything before it, and the S-frame codes RR, RNR, REJ and SREJ turn N(R) into \"got it\", \"wait\" or \"send again\".",
+  "A bank session puts it together: U-frames open the link, numbered I-frames flow without waiting, RR acknowledges, REJ repairs a frame that failed the CRC, an I-frame piggybacks an acknowledgment, and U-frames close the link; class activity C1 reads such frames.",
+  "But a home link to an ISP needs login and an address more than repair, so PPP drops numbering, flow control and real error control and adds authentication and address configuration.",
+  "PPP keeps an HDLC-like byte-oriented frame with fixed address and control and a new protocol field, byte-stuffed with escape 7D, so its size is 1 + 1 + 1 + protocol + payload + escapes + FCS + 1.",
+  "Because the link must be set up before data flows, PPP moves through phases Dead, Establish, Authenticate, Network, Open, Terminate, and the protocol field tells apart the protocols of each phase: LCP, PAP or CHAP, IPCP, and IP data.",
+  "CHAP is safer than PAP because the password never crosses the link, and a real home-router session shows every protocol-field value in order, while multilink PPP, spreading one frame over several channels, is the one place PPP needs a sequence number.",
+  "Class activity C2 shows that a failed login goes from Authenticate to Terminate and never reaches Network or Open, which closes the comparison: HDLC repairs errors itself, PPP sets up a home connection, and Module 4 turns to links shared by many stations."
+ ],
+ "concepts": [
+  {
+   "id": "dlc-protocol",
+   "name": "A DLC protocol as the full rule book of one link",
+   "needs": [
+    "crc-decode"
+   ],
+   "usedLater": [
+    "hdlc-modes",
+    "ppp-services"
+   ],
+   "misconceptions": [
+    "a flag and a CRC alone make a protocol (they do not say who talks, numbering or setup)"
+   ]
+  },
+  {
+   "id": "hdlc-modes",
+   "name": "HDLC transfer modes NRM and ABM; primary, secondary, combined stations",
+   "needs": [
+    "dlc-protocol"
+   ],
+   "usedLater": [
+    "hdlc-address",
+    "hdlc-session"
+   ],
+   "misconceptions": [
+    "ABM works on multipoint links (it is point-to-point only)",
+    "in NRM a secondary may start on its own (it waits for the primary)"
+   ]
+  },
+  {
+   "id": "hdlc-frame-types",
+   "name": "I-, S- and U-frames on one skeleton; flag, address, control, FCS; piggybacking",
+   "needs": [
+    "hdlc-modes",
+    "crc-decode"
+   ],
+   "usedLater": [
+    "control-field",
+    "ppp-frame"
+   ],
+   "misconceptions": [
+    "an S-frame carries data",
+    "the FCS is something other than the CRC of Module 2"
+   ]
+  },
+  {
+   "id": "hdlc-address",
+   "name": "One address field: the secondary, as a to or from address",
+   "needs": [
+    "hdlc-modes",
+    "hdlc-frame-types"
+   ],
+   "usedLater": [],
+   "misconceptions": [
+    "the address field holds the receiver's address in both directions"
+   ]
+  },
+  {
+   "id": "control-field",
+   "name": "Control field layout: type bits 0/10/11, N(S), P/F, N(R), 3-bit numbers mod 8",
+   "needs": [
+    "hdlc-frame-types"
+   ],
+   "usedLater": [
+    "s-frame-codes",
+    "hdlc-session"
+   ],
+   "misconceptions": [
+    "N(R) is the last frame received (it is the next expected)",
+    "after 7 comes 8 (it wraps to 0)",
+    "bits are read from the right"
+   ]
+  },
+  {
+   "id": "s-frame-codes",
+   "name": "S-frame codes RR 00, RNR 10, REJ 01, SREJ 11",
+   "needs": [
+    "control-field"
+   ],
+   "usedLater": [
+    "hdlc-session"
+   ],
+   "misconceptions": [
+    "RNR is 01 and REJ is 10 (it is the other way)",
+    "REJ resends only the bad frame (that is SREJ)",
+    "REJ's N(R) is the frame after the bad one"
+   ]
+  },
+  {
+   "id": "u-frame-commands",
+   "name": "U-frame commands SABM, UA, DISC and the phone-call picture",
+   "needs": [
+    "hdlc-frame-types",
+    "s-frame-codes"
+   ],
+   "usedLater": [
+    "hdlc-session"
+   ],
+   "misconceptions": []
+  },
+  {
+   "id": "hdlc-session",
+   "name": "A full HDLC session: open, send, acknowledge, reject, piggyback, close",
+   "needs": [
+    "u-frame-commands",
+    "control-field",
+    "s-frame-codes"
+   ],
+   "usedLater": [
+    "ppp-services"
+   ],
+   "misconceptions": [
+    "each direction shares one numbering (each counts its own frames from 0)"
+   ]
+  },
+  {
+   "id": "ppp-services",
+   "name": "PPP services provided and not provided",
+   "needs": [
+    "hdlc-session"
+   ],
+   "usedLater": [
+    "ppp-frame",
+    "ppp-phases"
+   ],
+   "misconceptions": [
+    "PPP asks for a bad frame again (it silently discards it)",
+    "PPP has sequence numbers"
+   ]
+  },
+  {
+   "id": "ppp-frame",
+   "name": "PPP frame fields and values; byte stuffing with escape 7D",
+   "needs": [
+    "ppp-services",
+    "hdlc-frame-types"
+   ],
+   "usedLater": [
+    "ppp-frame-size",
+    "ppp-multiplexing"
+   ],
+   "misconceptions": [
+    "the address field names the other station (it is always 11111111)"
+   ]
+  },
+  {
+   "id": "ppp-frame-size",
+   "name": "Counting a PPP frame's bytes, stuffing included",
+   "needs": [
+    "ppp-frame"
+   ],
+   "usedLater": [],
+   "misconceptions": [
+    "stuffing makes other fields grow",
+    "forgetting one of the two flags"
+   ]
+  },
+  {
+   "id": "ppp-phases",
+   "name": "PPP transition phases and the events between them",
+   "needs": [
+    "ppp-services"
+   ],
+   "usedLater": [
+    "ppp-multiplexing",
+    "pap-chap"
+   ],
+   "misconceptions": [
+    "Authenticate is always visited",
+    "user data flows before Network"
+   ]
+  },
+  {
+   "id": "ppp-multiplexing",
+   "name": "LCP, AP, NCP and the protocol field values",
+   "needs": [
+    "ppp-phases",
+    "ppp-frame"
+   ],
+   "usedLater": [
+    "pap-chap",
+    "multilink-ppp"
+   ],
+   "misconceptions": [
+    "0x8021 is IP data (it is IPCP; IP data is 0x0021)",
+    "LCP only opens the link (it also closes it)"
+   ]
+  },
+  {
+   "id": "pap-chap",
+   "name": "PAP two-step versus CHAP three-way authentication",
+   "needs": [
+    "ppp-multiplexing"
+   ],
+   "usedLater": [],
+   "misconceptions": [
+    "CHAP sends the password encrypted (it never sends it)",
+    "PAP is 0xC223 (that is CHAP)"
+   ]
+  },
+  {
+   "id": "multilink-ppp",
+   "name": "Multilink PPP: fragments over several channels with sequence numbers",
+   "needs": [
+    "ppp-multiplexing",
+    "ppp-services"
+   ],
+   "usedLater": [],
+   "misconceptions": [
+    "multilink sequence numbers are acknowledgments"
+   ]
+  }
+ ],
+ "pageMap": [
+  {
+   "pages": [
+    1,
+    2
+   ],
+   "slides": [
+    "hdlc-and-ppp-the-rules-that-run-a-link"
+   ]
+  },
+  {
+   "pages": [
+    3
+   ],
+   "slides": [
+    "who-is-allowed-to-talk-first"
+   ]
+  },
+  {
+   "pages": [
+    4
+   ],
+   "slides": [
+    "three-frame-types-one-skeleton",
+    "why-one-address-is-enough"
+   ]
+  },
+  {
+   "pages": [
+    5
+   ],
+   "slides": [
+    "eight-bits-that-run-the-conversation",
+    "four-ways-to-say-got-it-or-send-again"
+   ]
+  },
+  {
+   "pages": [
+    6
+   ],
+   "slides": [
+    "u-opens-and-closes-i-talks-s-says-uh-huh"
+   ]
+  },
+  {
+   "pages": [
+    7
+   ],
+   "slides": [
+    "opening-the-link-and-sending-data"
+   ]
+  },
+  {
+   "pages": [
+    8
+   ],
+   "slides": [
+    "an-error-a-reply-and-goodbye"
+   ]
+  },
+  {
+   "pages": [
+    9,
+    10
+   ],
+   "slides": [
+    "reading-hdlc-frames"
+   ]
+  },
+  {
+   "pages": [
+    11
+   ],
+   "slides": [
+    "what-ppp-does-and-what-it-leaves-out"
+   ]
+  },
+  {
+   "pages": [
+    12
+   ],
+   "slides": [
+    "an-hdlc-style-frame-with-a-protocol-label",
+    "size-a-ppp-frame"
+   ]
+  },
+  {
+   "pages": [
+    13
+   ],
+   "slides": [
+    "from-no-wire-to-surfing-and-back"
+   ]
+  },
+  {
+   "pages": [
+    14
+   ],
+   "slides": [
+    "one-link-many-protocols-one-label"
+   ]
+  },
+  {
+   "pages": [
+    15
+   ],
+   "slides": [
+    "sending-the-password-or-proving-you-know-it"
+   ]
+  },
+  {
+   "pages": [
+    16,
+    17
+   ],
+   "slides": [
+    "agreeing-the-rules-and-logging-in"
+   ]
+  },
+  {
+   "pages": [
+    18
+   ],
+   "slides": [
+    "getting-an-address-surfing-hanging-up"
+   ]
+  },
+  {
+   "pages": [
+    19
+   ],
+   "slides": [
+    "one-logical-frame-over-several-channels"
+   ]
+  },
+  {
+   "pages": [
+    20,
+    21
+   ],
+   "slides": [
+    "when-the-login-fails"
+   ]
+  },
+  {
+   "pages": [
+    22
+   ],
+   "slides": [
+    "hdlc-and-ppp-side-by-side"
+   ]
+  }
+ ],
+ "outline": [
+  {
+   "slide": "hdlc-and-ppp-the-rules-that-run-a-link",
+   "does": "Improve lightly. Restates flag, stuffing and CRC in clauses, says what a DLC protocol adds, introduces HDLC and PPP and the roadmap, ends on HDLC's first question, who may talk."
+  },
+  {
+   "slide": "who-is-allowed-to-talk-first",
+   "does": "Improve lightly. Defines bit-oriented and bit stuffing in a clause; NRM and ABM with the classroom and phone pictures; a why box for ABM being common. Removes a pointer at \"the slide's figure\"."
+  },
+  {
+   "slide": "three-frame-types-one-skeleton",
+   "does": "Improve lightly. Fields with flow and error control defined; I, S, U with piggybacking defined; S-frame size worked 1 + 1 + 1 + 2 + 1 = 6 bytes. RR and friends no longer named before they are taught."
+  },
+  {
+   "slide": "why-one-address-is-enough",
+   "does": "Rework. The reason moves into the prose before the model; worked frames P to B, B to P, P to C; ties to C1 and Q3-18."
+  },
+  {
+   "slide": "eight-bits-that-run-the-conversation",
+   "does": "Rework. States the bit convention (bit 1 on the left), why N(R) as next-expected acknowledges all before it, 2 x 2 x 2 = 8 values; worked example is the bank session's piggyback frame 0 000 0 011 with binary working, so C1 stays unsolved."
+  },
+  {
+   "slide": "four-ways-to-say-got-it-or-send-again",
+   "does": "Improve lightly. Adds RNR as flow control and a why box for REJ resending later frames; example shows 5 + 1 = 6."
+  },
+  {
+   "slide": "u-opens-and-closes-i-talks-s-says-uh-huh",
+   "does": "Improve lightly. Expands SABM, UA, DISC; drops the pointer at \"the slide's table\"; opens the bank session."
+  },
+  {
+   "slide": "opening-the-link-and-sending-data",
+   "does": "Improve lightly. Defines leased line; RR step shows 1 + 1 = 2 and its control field bits."
+  },
+  {
+   "slide": "an-error-a-reply-and-goodbye",
+   "does": "Improve lightly. Picks up \"expects frame 2\"; shows REJ and piggyback control fields and why N(R) = 3."
+  },
+  {
+   "slide": "reading-hdlc-frames",
+   "does": "Rework. The professor's C1 in an activity box, then the worked solution with binary-to-decimal working for every field; fixes the figure's bit string for a (was 01011110); ends by turning to PPP. No page labels."
+  },
+  {
+   "slide": "what-ppp-does-and-what-it-leaves-out",
+   "does": "Improve lightly. Opens from HDLC's choice; each service and non-service said in plain words (silently discarded, out of order)."
+  },
+  {
+   "slide": "an-hdlc-style-frame-with-a-protocol-label",
+   "does": "Improve lightly. Hex working for 7E, FF, 03, 7D; 108-byte count; ends on stuffing growth."
+  },
+  {
+   "slide": "size-a-ppp-frame",
+   "does": "Improve lightly. Formula row plus the 311-byte count stated in text (was only in the figure); ends on setting the link up."
+  },
+  {
+   "slide": "from-no-wire-to-surfing-and-back",
+   "does": "Improve lightly. Every arrow event named; why box for Network before Open; pointer at \"the slide's diagram\" removed."
+  },
+  {
+   "slide": "one-link-many-protocols-one-label",
+   "does": "Improve lightly. Ties each protocol to its phase; mnemonic for the values."
+  },
+  {
+   "slide": "sending-the-password-or-proving-you-know-it",
+   "does": "Improve lightly. Adds protocol field values and a why box for the fresh challenge."
+  },
+  {
+   "slide": "a-ppp-session-is-like-checking-in-to-a-hotel",
+   "does": "Cut in the QA pass (A3 delete-test): every fact was on the phases, multiplexing and session slides. The professor's hotel table now opens agreeing-the-rules-and-logging-in."
+  },
+  {
+   "slide": "agreeing-the-rules-and-logging-in",
+   "does": "Improve lightly. Opens with the professor's hotel table (phase, hotel, what PPP does, protocol field), then the real session; says why the link goes to Authenticate; payload (not frame) up to 1500 bytes."
+  },
+  {
+   "slide": "getting-an-address-surfing-hanging-up",
+   "does": "Improve lightly. Picks up the missing IP address; why LCP returns."
+  },
+  {
+   "slide": "one-logical-frame-over-several-channels",
+   "does": "Rework. Picks up the unused 0x003D value; the professor's four fragments on channels 1, 2, 1, 2 explained; refutes \"PPP has no sequence numbers\" for multilink."
+  },
+  {
+   "slide": "when-the-login-fails",
+   "does": "Rework. C2 in an activity box; says why a failed login goes to Terminate though the diagram has no arrow; worked path with every protocol field; absorbs the three-session comparison table from the cut slide drive-a-ppp-link-yourself."
+  },
+  {
+   "slide": "hdlc-and-ppp-side-by-side",
+   "does": "Improve lightly. Summary table plus the bridge to Module 4."
+  },
+  {
+   "slide": "decode-any-control-field",
+   "does": "Cut: a decoder sandbox on a teaching slide that opened on C1 a, solving the activity before it is asked; decoding is drilled in Practice (pending/m3-practice.md)."
+  },
+  {
+   "slide": "be-router-b",
+   "does": "Cut: an in-deck drill; moves to Practice (pending/m3-practice.md)."
+  },
+  {
+   "slide": "decode-and-build-control-fields",
+   "does": "Cut: an in-deck drill; moves to Practice (pending/m3-practice.md)."
+  },
+  {
+   "slide": "drive-a-ppp-link-yourself",
+   "does": "Cut: its three-session table gave away C2 before it was asked; the table now closes the C2 slide."
+  },
+  {
+   "slide": "check-c1-part-c-8c05",
+   "does": "Cut: asked C1 c right after its worked solution; the activity is the Practice item CA3-C1."
+  },
+  {
+   "slide": "check-c2-7201",
+   "does": "Cut: asked C2 right after its worked solution; the activity is the Practice item CA3-C2."
+  },
+  {
+   "slide": "size-ppp-frames",
+   "does": "Cut: an in-deck drill; moves to Practice (pending/m3-practice.md)."
+  },
+  {
+   "slide": "read-the-protocol-field",
+   "does": "Cut: an in-deck drill; moves to Practice (pending/m3-practice.md)."
+  }
+ ],
+ "slideInfo": {
+  "hdlc-and-ppp-the-rules-that-run-a-link": {
+   "pages": [
+    1,
+    2
+   ],
+   "teaches": [
+    "dlc-protocol"
+   ]
+  },
+  "who-is-allowed-to-talk-first": {
+   "pages": [
+    3
+   ],
+   "teaches": [
+    "hdlc-modes"
+   ],
+   "uses": [
+    "dlc-protocol"
+   ]
+  },
+  "three-frame-types-one-skeleton": {
+   "pages": [
+    4
+   ],
+   "teaches": [
+    "hdlc-frame-types"
+   ],
+   "uses": [
+    "hdlc-modes"
+   ]
+  },
+  "why-one-address-is-enough": {
+   "pages": [
+    4
+   ],
+   "teaches": [
+    "hdlc-address"
+   ],
+   "uses": [
+    "hdlc-modes",
+    "hdlc-frame-types"
+   ]
+  },
+  "eight-bits-that-run-the-conversation": {
+   "pages": [
+    5
+   ],
+   "teaches": [
+    "control-field"
+   ],
+   "uses": [
+    "hdlc-frame-types"
+   ]
+  },
+  "four-ways-to-say-got-it-or-send-again": {
+   "pages": [
+    5
+   ],
+   "teaches": [
+    "s-frame-codes"
+   ],
+   "uses": [
+    "control-field"
+   ]
+  },
+  "u-opens-and-closes-i-talks-s-says-uh-huh": {
+   "pages": [
+    6
+   ],
+   "teaches": [
+    "u-frame-commands"
+   ],
+   "uses": [
+    "hdlc-frame-types",
+    "s-frame-codes"
+   ]
+  },
+  "opening-the-link-and-sending-data": {
+   "pages": [
+    7
+   ],
+   "teaches": [
+    "hdlc-session"
+   ],
+   "uses": [
+    "u-frame-commands",
+    "control-field",
+    "s-frame-codes"
+   ]
+  },
+  "an-error-a-reply-and-goodbye": {
+   "pages": [
+    8
+   ],
+   "uses": [
+    "hdlc-session",
+    "s-frame-codes",
+    "control-field"
+   ]
+  },
+  "reading-hdlc-frames": {
+   "pages": [
+    9,
+    10
+   ],
+   "uses": [
+    "hdlc-address",
+    "control-field",
+    "s-frame-codes"
+   ]
+  },
+  "what-ppp-does-and-what-it-leaves-out": {
+   "pages": [
+    11
+   ],
+   "teaches": [
+    "ppp-services"
+   ],
+   "uses": [
+    "hdlc-session"
+   ]
+  },
+  "an-hdlc-style-frame-with-a-protocol-label": {
+   "pages": [
+    12
+   ],
+   "teaches": [
+    "ppp-frame"
+   ],
+   "uses": [
+    "ppp-services",
+    "hdlc-frame-types"
+   ]
+  },
+  "size-a-ppp-frame": {
+   "pages": [
+    12
+   ],
+   "teaches": [
+    "ppp-frame-size"
+   ],
+   "uses": [
+    "ppp-frame"
+   ]
+  },
+  "from-no-wire-to-surfing-and-back": {
+   "pages": [
+    13
+   ],
+   "teaches": [
+    "ppp-phases"
+   ],
+   "uses": [
+    "ppp-services"
+   ]
+  },
+  "one-link-many-protocols-one-label": {
+   "pages": [
+    14
+   ],
+   "teaches": [
+    "ppp-multiplexing"
+   ],
+   "uses": [
+    "ppp-phases",
+    "ppp-frame"
+   ]
+  },
+  "sending-the-password-or-proving-you-know-it": {
+   "pages": [
+    15
+   ],
+   "teaches": [
+    "pap-chap"
+   ],
+   "uses": [
+    "ppp-multiplexing"
+   ]
+  },
+  "agreeing-the-rules-and-logging-in": {
+   "pages": [
+    16,
+    17
+   ],
+   "uses": [
+    "ppp-phases",
+    "ppp-multiplexing",
+    "pap-chap"
+   ]
+  },
+  "getting-an-address-surfing-hanging-up": {
+   "pages": [
+    18
+   ],
+   "uses": [
+    "ppp-phases",
+    "ppp-multiplexing"
+   ]
+  },
+  "one-logical-frame-over-several-channels": {
+   "pages": [
+    19
+   ],
+   "teaches": [
+    "multilink-ppp"
+   ],
+   "uses": [
+    "ppp-multiplexing",
+    "ppp-services"
+   ]
+  },
+  "when-the-login-fails": {
+   "pages": [
+    20,
+    21
+   ],
+   "uses": [
+    "ppp-phases",
+    "ppp-multiplexing",
+    "pap-chap"
+   ]
+  },
+  "hdlc-and-ppp-side-by-side": {
+   "pages": [
+    22
+   ],
+   "uses": [
+    "hdlc-session",
+    "ppp-services",
+    "ppp-frame"
+   ]
+  },
+  "check-hdlc-frame-types-2a0a": {
+   "uses": [
+    "hdlc-frame-types"
+   ]
+  },
+  "check-n-r-in-an-rr-51f2": {
+   "uses": [
+    "s-frame-codes"
+   ]
+  },
+  "check-numbering-wraps-46be": {
+   "uses": [
+    "control-field"
+   ]
+  },
+  "check-rej-d777": {
+   "uses": [
+    "s-frame-codes"
+   ]
+  },
+  "check-ppp-services-5ebb": {
+   "uses": [
+    "ppp-services"
+   ]
+  },
+  "check-no-authentication-ab08": {
+   "uses": [
+    "ppp-phases"
+   ]
+  },
+  "check-chap-20ce": {
+   "uses": [
+    "pap-chap"
+   ]
+  },
+  "check-protocol-field-a127": {
+   "uses": [
+    "ppp-multiplexing"
+   ]
+  },
+  "check-multilink-e7e4": {
+   "uses": [
+    "multilink-ppp"
+   ]
+  }
+ },
+ "assessment": [
+  {
+   "item": "QB:Q3-18",
+   "needs": [
+    "hdlc-address"
+   ],
+   "taughtOn": [
+    "why-one-address-is-enough",
+    "reading-hdlc-frames"
+   ]
+  },
+  {
+   "item": "QB:CA3-C1",
+   "needs": [
+    "hdlc-address",
+    "control-field",
+    "s-frame-codes"
+   ],
+   "taughtOn": [
+    "why-one-address-is-enough",
+    "eight-bits-that-run-the-conversation",
+    "four-ways-to-say-got-it-or-send-again",
+    "reading-hdlc-frames"
+   ]
+  },
+  {
+   "item": "QB:CA3-C2",
+   "needs": [
+    "ppp-phases",
+    "ppp-multiplexing",
+    "pap-chap"
+   ],
+   "taughtOn": [
+    "from-no-wire-to-surfing-and-back",
+    "one-link-many-protocols-one-label",
+    "when-the-login-fails"
+   ]
+  },
+  {
+   "item": "EX:hdlc-reply",
+   "needs": [
+    "s-frame-codes",
+    "control-field"
+   ],
+   "taughtOn": [
+    "four-ways-to-say-got-it-or-send-again",
+    "an-error-a-reply-and-goodbye"
+   ]
+  },
+  {
+   "item": "EX:build-control-field",
+   "needs": [
+    "control-field",
+    "s-frame-codes"
+   ],
+   "taughtOn": [
+    "eight-bits-that-run-the-conversation",
+    "opening-the-link-and-sending-data"
+   ]
+  },
+  {
+   "item": "EX:nrm-vs-abm",
+   "needs": [
+    "hdlc-modes"
+   ],
+   "taughtOn": [
+    "who-is-allowed-to-talk-first"
+   ]
+  },
+  {
+   "item": "EX:ppp-frame-size",
+   "needs": [
+    "ppp-frame-size"
+   ],
+   "taughtOn": [
+    "an-hdlc-style-frame-with-a-protocol-label",
+    "size-a-ppp-frame"
+   ]
+  },
+  {
+   "item": "EX:protocol-field",
+   "needs": [
+    "ppp-multiplexing"
+   ],
+   "taughtOn": [
+    "one-link-many-protocols-one-label",
+    "agreeing-the-rules-and-logging-in"
+   ]
+  },
+  {
+   "item": "EX:ppp-not-provided",
+   "needs": [
+    "ppp-services"
+   ],
+   "taughtOn": [
+    "what-ppp-does-and-what-it-leaves-out"
+   ]
+  },
+  {
+   "item": "EX:pap-vs-chap",
+   "needs": [
+    "pap-chap"
+   ],
+   "taughtOn": [
+    "sending-the-password-or-proving-you-know-it"
+   ]
+  },
+  {
+   "item": "EX:multilink",
+   "needs": [
+    "multilink-ppp"
+   ],
+   "taughtOn": [
+    "one-logical-frame-over-several-channels"
+   ]
+  }
+ ],
+ "retired": [
+  "decode-any-control-field",
+  "be-router-b",
+  "decode-and-build-control-fields",
+  "drive-a-ppp-link-yourself",
+  "check-c1-part-c-8c05",
+  "check-c2-7201",
+  "size-ppp-frames",
+  "read-the-protocol-field",
+  "a-ppp-session-is-like-checking-in-to-a-hotel"
+ ]
+}

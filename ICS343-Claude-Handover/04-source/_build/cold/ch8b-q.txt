@@ -1,0 +1,522 @@
+### B8-4-2-1 [tf]
+Multi-level indexes.
+statement 0: The bottom level of a multi-level index is always sparse.
+
+### B8-4-2-2 [tf]
+Multi-level indexes.
+statement 0: Levels above the bottom of a multi-level index are always sparse.
+
+### B8-4-2-3 [tf]
+Multi-level indexes.
+statement 0: Each column value appears at most once in a multi-level index.
+
+### B8-4-2-4 [tf]
+Multi-level indexes.
+statement 0: In a sparse multi-level index, each table block pointer appears exactly once.
+
+### B8-4-3-1 [mcq]
+Assume a table has 1,000,000 rows. Index entries are 26 bytes, and index blocks are 8 kilobytes. Use a calculator to compute logs.
+What is the fan-out for a multi-level index?
+0) Approximately 200
+1) Approximately 300
+2) Approximately 400
+
+### B8-4-3-2 [mcq]
+Assume a table has 1,000,000 rows. Index entries are 26 bytes, and index blocks are 8 kilobytes. Use a calculator to compute logs.
+How many levels does a dense multi-level index have?
+0) 2
+1) 3
+2) 4
+
+### B8-4-3-3 [mcq]
+Assume a table has 1,000,000 rows. Index entries are 26 bytes, and index blocks are 8 kilobytes. Use a calculator to compute logs.
+If table blocks are 2 kilobytes and rows are 100 bytes, how many levels does a sparse multi-level index have?
+0) 2
+1) 3
+2) 4
+
+### B8-4-5-1 [fill]
+Match the search type to the maximum number of blocks read.
+part 0: Number of rows / rows per table block options 0=Table scan; 1=Single-level index binary search; 2=Single-level index scan; 3=Multi-level dense index search; 4=Multi-level sparse index search
+part 1: Number of index blocks plus referenced table blocks. options 0=Table scan; 1=Single-level index binary search; 2=Single-level index scan; 3=Multi-level dense index search; 4=Multi-level sparse index search
+part 2: log base 2 (number of index blocks) plus referenced table blocks. options 0=Table scan; 1=Single-level index binary search; 2=Single-level index scan; 3=Multi-level dense index search; 4=Multi-level sparse index search
+part 3: log base fan-out (number of rows), rounded up, plus referenced table blocks. options 0=Table scan; 1=Single-level index binary search; 2=Single-level index scan; 3=Multi-level dense index search; 4=Multi-level sparse index search
+part 4: log base fan-out (number of rows / rows per table block), rounded up, plus referenced table blocks. options 0=Table scan; 1=Single-level index binary search; 2=Single-level index scan; 3=Multi-level dense index search; 4=Multi-level sparse index search
+
+### B8-4-7-1 [tf]
+A table has a multi-level index with no free space in any index blocks.
+statement 0: If the index is sparse, an insert to the table always generates a new index level.
+
+### B8-4-7-2 [tf]
+A table has a multi-level index with no free space in any index blocks.
+statement 0: If the index is dense, an insert to the table always generates a new index level.
+
+### B8-4-7-3 [tf]
+A table has a multi-level index with no free space in any index blocks.
+statement 0: If the index is dense, an update to the indexed column always generates a new index level.
+
+### B8-4-9-1 [mcq]
+Which type of index can have table block pointers at any level?
+0) B-tree
+1) B+tree
+2) Both B-tree and B+tree
+
+### B8-4-9-2 [mcq]
+In informal use, the term 'B-tree' commonly means:
+0) B-tree index
+1) B+tree index
+2) Either a B-tree or a B+tree index
+
+### B8-4-9-3 [mcq]
+Which index structure enables an index scan using the bottom level only?
+0) B-tree
+1) B+tree
+2) Both B-tree and B+tree
+
+### B8-4-C1 [multi]
+The table is sorted on Airport. The index on Airport is sparse. Each bracket below is one block, and the table blocks show only their Airport values.
+Top level:     [ABQ, MAA, SJC]
+Bottom level:  [ABQ, DTW]  [MAA, ONT]  [SJC, VAA]
+Table blocks:  [ABQ, ALF, BLR]
+               [DTW, HAV, JNB]
+               [MAA, MAD, NKG]
+               [ONT, PMO, QRO]
+               [SJC, SVQ, THR]
+               [VAA, WGA, (cut off)]Check any blocks read by the following query:
+SELECT Flight, Airport
+FROM FlightTable
+WHERE Airport = 'THR' OR Airport = 'VAA';
+0) Top level: ABQ, MAA, SJC
+1) Bottom level: ABQ, DTW
+2) Bottom level: MAA, ONT
+3) Bottom level: SJC, VAA
+4) Table block ABQ
+5) Table block DTW
+6) Table block MAA
+7) Table block ONT
+8) Table block SJC
+9) Table block VAA
+
+### B8-5-2-1 [mcq]
+Indicate whether each task is a logical or physical design activity.
+Select a storage engine for MySQL.
+0) Logical design
+1) Physical design
+
+### B8-5-2-2 [mcq]
+Indicate whether each task is a logical or physical design activity.
+Specify a column is UNIQUE.
+0) Logical design
+1) Physical design
+
+### B8-5-2-3 [mcq]
+Indicate whether each task is a logical or physical design activity.
+Specify an index is CLUSTERED.
+0) Logical design
+1) Physical design
+
+### B8-5-2-4 [mcq]
+Indicate whether each task is a logical or physical design activity.
+Determine foreign keys.
+0) Logical design
+1) Physical design
+
+### B8-5-4-1 [type]
+Indexes are created on the Flight table as follows:
+CREATE INDEX FirstIndex
+ON Flight (FlightNumber, AirlineName);
+CREATE INDEX SecondIndex
+ON Flight (DepartureAirportCode);The questions below refer to the result table of the following statement:
+SHOW INDEX FROM Flight;How many result table rows have 'FirstIndex' in the Key_name column?
+
+
+### B8-5-4-2 [type]
+Indexes are created on the Flight table as follows:
+CREATE INDEX FirstIndex
+ON Flight (FlightNumber, AirlineName);
+CREATE INDEX SecondIndex
+ON Flight (DepartureAirportCode);The questions below refer to the result table of the following statement:
+SHOW INDEX FROM Flight;FlightNumber is the primary key of Flight. Flight has 90 rows. In the row with Column_name = "FlightNumber", what is the value of Cardinality?
+
+
+### B8-5-4-3 [type]
+Indexes are created on the Flight table as follows:
+CREATE INDEX FirstIndex
+ON Flight (FlightNumber, AirlineName);
+CREATE INDEX SecondIndex
+ON Flight (DepartureAirportCode);The questions below refer to the result table of the following statement:
+SHOW INDEX FROM Flight;In the row with Column_name = "AirlineName", what is the value of Seq_in_index?
+
+
+### B8-5-6-1 [type]
+The Flight table has 90 rows and primary key FlightNumber. No CREATE INDEX statements are executed on Flight. The questions below refer to the result table of the following statement:
+EXPLAIN
+  SELECT FlightNumber
+  FROM Flight
+  WHERE AirportCode IN
+    (SELECT AirportCode
+     FROM Airport
+     WHERE Country = "Cuba");In the row with table = "Airport", what is the value of select_type?
+
+
+### B8-5-6-2 [type]
+The Flight table has 90 rows and primary key FlightNumber. No CREATE INDEX statements are executed on Flight. The questions below refer to the result table of the following statement:
+EXPLAIN
+  SELECT FlightNumber
+  FROM Flight
+  WHERE AirportCode IN
+    (SELECT AirportCode
+     FROM Airport
+     WHERE Country = "Cuba");In the row with table = "Flight", the _____ column contains NULL because no indexes exist that might be used to process the query.
+
+
+### B8-5-6-3 [type]
+The Flight table has 90 rows and primary key FlightNumber. No CREATE INDEX statements are executed on Flight. The questions below refer to the result table of the following statement:
+EXPLAIN
+  SELECT FlightNumber
+  FROM Flight
+  WHERE AirportCode IN
+    (SELECT AirportCode
+     FROM Airport
+     WHERE Country = "Cuba");Assume the Airport table contains an AirportCode for Cuba. In the row with table = "Flight", what is the value of rows?
+
+
+### B8-5-8-1 [mcq]
+An index never appears in the key column of the EXPLAIN result table for any slow query. Should this index always be dropped?
+0) Yes
+1) No
+
+### B8-5-8-2 [mcq]
+In the EXPLAIN result table for one slow query, the key column is NULL, the filtered column is 1%, and the rows column is 10 million. Should an index be created?
+0) Yes
+1) No
+
+### B8-5-8-3 [tf]
+Physical design process for MySQL.
+statement 0: Additional indexes never slow performance of SELECT queries.
+
+### B8-5-8-4 [tf]
+Physical design process for MySQL.
+statement 0: In step 1 of physical design for MySQL with InnoDB, the database administrator determines table structures.
+
+### B8-6-1-1 [fill]
+The film table has 1000 rows. The lab runs these six steps in order. What do the columns key and rows show in each EXPLAIN result?
+1  EXPLAIN SELECT * FROM film WHERE title = 'ALONE TRIP';
+2  drop the index idx_title
+3  the same EXPLAIN as in step 1
+4  EXPLAIN SELECT rating, count(*) FROM film GROUP BY rating;
+5  create the index idx_rating on the rating column
+6  the same EXPLAIN as in step 4
+part 0: Step 1 options 0=key idx_title, rows 1; 1=key NULL, rows 1; 2=key NULL, rows 1000; 3=key idx_rating, rows 1000
+part 1: Step 3 options 0=key idx_title, rows 1; 1=key NULL, rows 1; 2=key NULL, rows 1000; 3=key idx_rating, rows 1000
+part 2: Step 4 options 0=key idx_title, rows 1; 1=key NULL, rows 1; 2=key NULL, rows 1000; 3=key idx_rating, rows 1000
+part 3: Step 6 options 0=key idx_title, rows 1; 1=key NULL, rows 1; 2=key NULL, rows 1000; 3=key idx_rating, rows 1000
+
+### B8-6-1-2 [written]
+Write and run six statements, using the Sakila film table. The statements must appear in the following order:
+Step 1. Explain the query SELECT * FROM film WHERE title = 'ALONE TRIP';.
+Step 2. Drop the index idx_title on the film table.
+Step 3. Explain the query of step 1 again.
+Step 4. Explain the query SELECT rating, count(*) FROM film GROUP BY rating;
+Step 5. Create an index idx_rating on the rating column.
+Step 6. Explain the query of step 4 again.
+
+
+### X8B-1 [mcq]
+A table has 2,000,000 rows. A dense multi-level index has entries of 16 bytes in index blocks of 4,000 bytes, and the blocks are packed as full as possible. How many blocks does the whole index have?
+0) 8,000
+1) 8,032
+2) 8,033
+3) 62,751
+
+### X8B-2 [mcq]
+A sorted table has exactly 8,000,000 rows, 20 in each table block. An index block of 4,000 bytes holds 200 entries, and all blocks are packed as full as possible. The table then grows by one row, and both indexes are built again, packed in the same way. How many levels do a dense and a sparse index have now?
+0) Dense 4, sparse 3
+1) Dense 3, sparse 3
+2) Dense 4, sparse 4
+3) Dense 3, sparse 4
+
+### X8B-3 [mcq]
+A table is sorted on OrderID and has 100,000,000 rows of 160 bytes. Table blocks have 8,000 bytes. Index blocks have 4,000 bytes, and an index entry takes 20 bytes. All blocks are full. One index is sparse on OrderID, the other is on CustomerID. How many levels do they have?
+0) OrderID 3, CustomerID 3
+1) OrderID 4, CustomerID 4
+2) OrderID 2, CustomerID 3
+3) OrderID 3, CustomerID 4
+
+### X8B-4 [mcq]
+A dense multi-level index on a table of 1,000,000 rows uses index blocks of 4,000 bytes, packed as full as possible. The indexed column becomes longer, and an entry grows from 20 to 40 bytes. What happens to the index?
+0) It keeps its size, because the number of entries is the same.
+1) It has about twice as many blocks and the same number of levels.
+2) It has about twice as many blocks and one more level.
+3) It loses a level, because the fan-out is doubled.
+
+### X8B-5 [mcq]
+A table has 90,000 rows, 30 in each table block, and is sorted on EventDate. Index A is sparse on EventDate, index B is on UserID. An index block of 4,000 bytes holds 100 entries, and all blocks are full. How many entries stand in the level directly above the bottom level?
+0) A 1, B 9
+1) A 3,000, B 3,000
+2) A 30, B 900
+3) A 30, B 3,000
+
+### X8B-6 [mcq]
+Table blocks and index blocks both have 8,000 bytes. A row takes 400 bytes and an index entry 40 bytes. What is the largest number of rows a table can have if its sparse index may have at most two levels?
+0) 4,000
+1) 800,000
+2) 40,000
+3) 160,000,000
+
+### X8B-7 [mcq]
+A table with 5,000 rows in 250 full blocks is sorted on CityName, which has 40 different values. The table gets a sparse index on CityName. How many entries does its bottom level have?
+0) 250
+1) 40
+2) 5,000
+3) 20
+
+### X8B-8 [mcq]
+A dense index has four levels. An index block of 8,000 bytes holds 100 entries, all levels are packed as full as possible, and the top block holds 7 entries. How many rows can the table have?
+0) 65,000
+1) 7,500,000
+2) 650,000,000
+3) 6,500,000
+
+### X8B-9 [mcq]
+A table has 6,000,000 rows. It has a dense multi-level index on the unique column Email, with entries of 20 bytes in blocks of 4,000 bytes. The top two levels are kept in memory. How many blocks are read from storage media to find the row of one email address?
+0) 1
+1) 16
+2) 4
+3) 2
+
+### X8B-10 [mcq]
+Member is a heap table with a dense index of three levels on CityCode. A query asks for one city, and 12 members live there. Their 12 index entries stand together in one bottom block. No block is in memory. What is the largest number of blocks the query reads?
+0) 4
+1) 15
+2) 13
+3) 48
+
+### X8B-11 [mcq]
+A dense index has 400 entries in each block of 4,000 bytes. The table grows from 4,000,000 to 16,000,000 rows, and all index blocks stay packed. How do the largest numbers of index blocks read for one value change?
+0) Binary search and tree search each read 2 more.
+1) Binary search reads 4 times as many, tree search 1 more.
+2) Binary search reads 2 more, tree search reads the same.
+3) Both read 4 times as many, as the table is 4 times as large.
+
+### X8B-12 [mcq]
+FIGURE {"sys":"db-store","kind":"tree","ask":true,"unique":true,"per":3,"cap":3,"keys":[105,118,126,140,155,172,180,183,231,260,268,281,300,322,347,365,371,402,410,433,466,480,495,512,530,548,560]}
+Orders is sorted on OrderID, which is unique, and the index on OrderID is sparse. The figure shows all blocks. What happens when a query asks for OrderID 275?
+0) One block is read. 275 is not in the top level, so the order does not exist.
+1) Three blocks are read. Only the table block shows that the order does not exist.
+2) Two blocks are read. 275 is not in the bottom level, so the order does not exist.
+3) Four blocks are read. The order may be in the table block of 260 or of 300.
+
+### X8B-13 [mcq]
+FIGURE {"sys":"db-store","kind":"tree","ask":true,"unique":true,"per":3,"cap":3,"keys":[105,118,126,140,155,172,180,183,231,260,268,281,300,322,347,365,371,402,410,433,466,480,495,512,530,548,560]}
+Orders is sorted on OrderID, which is unique, and the index on OrderID is sparse. The figure shows all blocks. A query has the condition OrderID = 172 OR OrderID = 183. A block that has been read once is not read again. How many blocks are read, index and table together?
+0) 4
+1) 6
+2) 3
+3) 5
+
+### X8B-14 [mcq]
+Sale is a heap table with 200,000 rows in 10,000 blocks of 4,000 bytes. It has a dense index of three levels on PaymentType. A query on one payment type selects 30% of the rows, and they are spread over the whole table. How does the database most likely run it?
+0) A tree search, which reads 3 index blocks and 1 table block
+1) An index scan, because PaymentType is in the WHERE clause and indexed
+2) A binary search, because the bottom level of the index is sorted
+3) A table scan, which reads at most 10,000 blocks
+
+### X8B-15 [mcq]
+A sorted table has a sparse index with two levels. All index blocks are full. One table block has room for exactly one more row. Two rows are inserted one after the other, and both belong in this block. How many levels does the index have after the first and after the second insert?
+0) 3, then 3
+1) 2, then 3
+2) 2, then 2
+3) 3, then 4
+
+### X8B-16 [mcq]
+A dense index has three levels. Two bottom blocks, P and Q, are full and stand under the same middle block. That middle block has room for one more entry, and the top block has plenty of room. One insert goes to P, the next one to Q. How many new index blocks are created in total?
+0) 2
+1) 4
+2) 3
+3) 5
+
+### X8B-17 [mcq]
+A dense index has three levels, and every index block is full. One row is inserted. How long are the branches afterwards, counted in blocks from the top to the bottom?
+0) The branch of the new entry has 4 blocks, the others have 3.
+1) All have 3 until the index is reorganized.
+2) The branches under the split blocks have 4, the others have 3.
+3) All have 4, also those far from the new entry.
+
+### X8B-18 [mcq]
+A sorted table has the full block [20, 24, 30, 37]. The full bottom block of its sparse index is [5, 12, 20, 41]. When a full block splits, its last two values first move to a new block, and then the new value is put in its place. A row with the value 22 is inserted. Which new entries does the index get?
+0) 22 in the bottom level and 20 one level up
+1) 30 in the bottom level and 30 one level up
+2) 30 in the bottom level and 20 one level up
+3) 22 in the bottom level and 22 one level up
+
+### X8B-19 [mcq]
+An index has three levels, and its top block has two entries. After many deletes, the two middle blocks merge into one. Which result agrees with the way indexes stay balanced?
+0) The merged block becomes the top, and all branches are one block shorter.
+1) The branches that lost entries become shorter, the others keep their length.
+2) The bottom level disappears, because deletes remove bottom entries.
+3) The table pointers move up into the merged block to fill it.
+
+### X8B-20 [mcq]
+Booking has a dense index on SeatCode, and all index blocks are full. Which statement can make this index deeper?
+0) UPDATE Booking SET Price = 90 WHERE SeatCode = 'C17';
+1) UPDATE Booking SET SeatCode = 'C17' WHERE BookingID = 5;
+2) DELETE FROM Booking WHERE SeatCode = 'C17' AND Price = 90;
+3) SELECT Price FROM Booking WHERE SeatCode = 'C17';
+
+### X8B-21 [mcq]
+Two dense indexes are on the same column, which is unique. Each bracket is one index block.
+B+tree
+Top level:     [10, 40, 70]
+Bottom level:  [10, 20, 30]  [40, 50, 60]  [70, 80, 90]B-tree (between its values, the top block also has pointers to the bottom blocks)
+Top level:     [40, 70]
+Bottom level:  [10, 20, 30]  [50, 60]  [80, 90]A query looks for the row with the value 40. No block is in memory. How many blocks are read, index and table together?
+0) B+tree 3, B-tree 3
+1) B+tree 2, B-tree 3
+2) B+tree 2, B-tree 2
+3) B+tree 3, B-tree 2
+
+### X8B-22 [mcq]
+A unique column has 1,200 values. An index block of 4,000 bytes holds 100 entries. A dense B+tree on this column has two levels, with full bottom blocks. A dense B-tree is built on the same column. How many column values are written in each index, counting repeated ones?
+0) B+tree 1,212, B-tree 1,200
+1) B+tree 1,200, B-tree 1,212
+2) B+tree 1,212, B-tree 1,212
+3) B+tree 1,200, B-tree 1,200
+
+### X8B-23 [mcq]
+Two dense indexes are on the same column, which is unique. Each bracket is one index block.
+B+tree
+Top level:     [10, 40, 70]
+Bottom level:  [10, 20, 30]  [40, 50, 60]  [70, 80, 90]B-tree (between its values, the top block also has pointers to the bottom blocks)
+Top level:     [40, 70]
+Bottom level:  [10, 20, 30]  [50, 60]  [80, 90]A program lists all values by reading only the bottom level, from left to right. What is missing from its list?
+0) Nothing from either tree
+1) 40 and 70 from both trees
+2) 40 and 70 from the B-tree only
+3) 40 and 70 from the B+tree only
+
+### X8B-24 [mcq]
+Why are inserts harder to implement in a B-tree than in a B+tree?
+0) Each value has to be written on two levels.
+1) A table pointer may have to move to another level.
+2) The branches get different lengths after a split.
+3) The bottom level is no longer kept in sorted order.
+
+### X8B-25 [mcq]
+SHOW INDEX for an InnoDB table prints BTREE in the column Index_type. What do you know about this index?
+0) Some of its table pointers stand above the bottom level.
+1) No value in it is written more than once.
+2) A hash index was possible here, but BTREE was preferred.
+3) All its table pointers stand in the bottom level.
+
+### X8B-26 [mcq]
+Rental is an InnoDB table with the primary key RentalID and two foreign keys, CarPlate and CustomerID. No index has been created by hand. Then this statement runs:
+CREATE INDEX PeriodIndex
+ON Rental (StartDate, CarPlate);How many rows does SHOW INDEX FROM Rental; return?
+0) 2
+1) 4
+2) 5
+3) 3
+
+### X8B-27 [mcq]
+Member is an InnoDB table with 800 rows. CityCode is a foreign key and may be NULL. The members live in 25 different cities, and some members have no city. What does SHOW INDEX print in the row of CityCode?
+0) Non_unique 1, Cardinality 25, Null YES
+1) Non_unique 0, Cardinality 25, Null YES
+2) Non_unique 1, Cardinality 800, Null YES
+3) Non_unique 1, Cardinality 25, Null blank
+
+### X8B-28 [mcq]
+Product is an InnoDB table with a primary key and a secondary index PriceIndex on Price. Many queries use this index. Somebody runs DROP INDEX PriceIndex ON Product;. What changes?
+0) Queries on Price find fewer rows, because the pointers are gone.
+1) Queries on Price may take longer and return the same rows.
+2) The table becomes a heap, because it has lost its sort order.
+3) Rows with the same Price are no longer accepted.
+
+### X8B-29 [mcq]
+A team stores its tables in InnoDB because it needs foreign keys. Now a developer asks for a hash index on one of these tables. Which answer is right?
+0) CREATE INDEX makes a hash index if the column is unique.
+1) The table must first get a hash structure, then the index follows.
+2) Moving the table to MyISAM would allow a hash index.
+3) InnoDB cannot do it, since all its indexes are B+trees.
+
+### X8B-30 [mcq]
+EventLog is an InnoDB table without a primary key. Its first index is made with CREATE INDEX TimeIndex ON EventLog (EventTime);. What kind of index is this in the words of the chapter?
+0) Primary, with a sparse bottom level
+1) Secondary, with a sparse bottom level
+2) Secondary, with a dense bottom level
+3) Primary, with a dense bottom level
+
+### X8B-31 [mcq]
+Four changes are planned for a sales database. Which one is only a matter of physical design?
+0) Divide the Sale table into one partition for each year
+1) Make the column Email of Customer unique
+2) Let Sale.CustomerID refer to Customer as a foreign key
+3) Add the column DiscountCode to the Sale table
+
+### X8B-32 [mcq]
+FIGURE {"sys":"db-store","kind":"explain","ask":true,"rows":[{"select_type":"SIMPLE","table":"Ticket","type":"ALL","possible_keys":"StatusIndex","key":"NULL","ref":"NULL","rows":"900","filtered":"40.00"}]}
+This is the EXPLAIN result of a query with the condition StatusCode = 'open'. What does it say?
+0) There is no index that could help with StatusCode.
+1) StatusIndex was used, and 40% of its entries were read.
+2) About 40 rows of the table have the status open.
+3) StatusIndex could be used, but a table scan was chosen.
+
+### X8B-33 [mcq]
+FIGURE {"sys":"db-store","kind":"explain","ask":true,"rows":[{"select_type":"SIMPLE","table":"Visit","type":"ALL","possible_keys":"NULL","key":"NULL","ref":"NULL","rows":"5000000","filtered":"2.00"}]}
+A slow query has this EXPLAIN result. What do the numbers suggest?
+0) About 4,900,000 rows pass, so the table scan is the right plan.
+1) About 100,000 rows pass, so an index is worth considering.
+2) About 2 rows pass, so an index would lead straight to them.
+3) About 2,500,000 rows pass, so an index would not help much.
+
+### X8B-34 [mcq]
+How many rows does the result of this EXPLAIN have, and what stands under select_type? Use the chapter's description of the result table.
+EXPLAIN SELECT Title, DueDate
+FROM Loan, Book
+WHERE Loan.BookID = Book.BookID
+  AND Loan.MemberID IN
+    (SELECT MemberID
+     FROM Member, City
+     WHERE Member.CityID = City.CityID
+       AND CityName = 'Taif');
+0) 4 rows: PRIMARY twice, SUBQUERY twice
+1) 2 rows: PRIMARY once, SUBQUERY once
+2) 4 rows: SIMPLE twice, SUBQUERY twice
+3) 4 rows: PRIMARY once, SUBQUERY three times
+
+### X8B-35 [mcq]
+FIGURE {"sys":"db-store","kind":"explain","ask":true,"rows":[{"select_type":"SIMPLE","table":"Trip","type":"ALL","possible_keys":"DriverID","key":"NULL","ref":"NULL","rows":"40000","filtered":"0.50"},{"select_type":"SIMPLE","table":"Driver","type":"eq_ref","possible_keys":"PRIMARY","key":"PRIMARY","ref":"Trip.DriverID","rows":"1","filtered":"100.00"}]}
+Trip and Driver are InnoDB tables. DriverID is the primary key of Driver and a foreign key in Trip. This query is slow:
+SELECT DriverName
+FROM Trip, Driver
+WHERE Trip.DriverID = Driver.DriverID
+  AND Trip.TripDate = '2026-05-04';Below is its EXPLAIN result. Which statement is most likely to help?
+0) CREATE INDEX I1 ON Driver (DriverID);
+1) CREATE INDEX I1 ON Trip (DriverID);
+2) CREATE INDEX I1 ON Trip (TripDate);
+3) CREATE INDEX I1 ON Driver (DriverName);
+
+### X8B-36 [mcq]
+An administrator checks four indexes of a busy table that gets many inserts. Which one can be dropped with the least risk?
+EmailIndex is never in the key column for slow queries, but fast queries use it.
+CityIndex is in the key column for one slow query.
+BranchIndex is listed under possible_keys for some queries, but no query, fast or slow, ever has it under key.
+PRIMARY is used in joins only.
+0) EmailIndex
+1) BranchIndex
+2) CityIndex
+3) PRIMARY
+
+### X8B-37 [mcq]
+Reading has 900 million rows. After the indexes have been tuned, one query is still slow. It asks for the average Temperature of all stations with ReadingDate BETWEEN '2026-01-01' AND '2026-01-31', a small part of the table. What fits step 5 of the chapter's process?
+0) Partition by ranges of ReadingID, since it is the primary key
+1) Partition by ranges of Temperature, since the query computes with it
+2) Do not partition, since the query reads a small part of the table
+3) Partition by ranges of ReadingDate, since the condition is on it
+
+### X8B-38 [mcq]
+Member has 800 rows. A query counts the members of each city with GROUP BY CityCode. Before an index was created, EXPLAIN showed key NULL and rows 800. After CREATE INDEX CityIndex ON Member (CityCode); it shows key CityIndex and rows 800. How do you read the new result?
+0) The rows are read through the index, in the order of the cities.
+1) The index is useless, because rows is as high as before.
+2) It is still a table scan, because all 800 rows are read.
+3) The query returns 800 rows, one for each index entry.

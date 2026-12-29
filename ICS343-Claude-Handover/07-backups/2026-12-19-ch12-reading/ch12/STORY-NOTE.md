@@ -1,0 +1,5 @@
+Guiding question: from the truth values a criterion needs to inputs a program accepts; what stands in the way (reachability, internal variables), worked backward on Thermostat.
+Sections: Start (deck s02 procedure); Satisfying values (8.1.6); Predicates from code (8.3 intro, Thermostat extract and abbreviate); Reachability and dTemp; PC and CC on Thermostat; CACC on Thermostat; Transformation and side effects; Finish.
+Tools: Thermostat trace panel (centrepiece, three uses with the book's own input sets), backward step player (row to inequalities to values), 8.1.6 trace panel, XOR stepper on (a ∨ (b ∧ c)) ∧ d, Table 8.4 duplicate figure, transformation figure (rows to branches of the nested code), quick checks.
+Practice: MCQ with miss tags; problem sets for 8.1 Q6 and 8.3 Q1 to Q12 (RICC and MUMCUT parts skipped; "run the tests" becomes inputs plus expected result; TriTyp listing written out here, numbered from the method header).
+Calm notes: the else reachability simplification swaps c and d; CACC test 4 needs overTemp 72, not 70; the predicate text vs Figure 8.3 (> and override).

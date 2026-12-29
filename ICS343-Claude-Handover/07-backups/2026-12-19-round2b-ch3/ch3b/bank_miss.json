@@ -1,0 +1,758 @@
+{
+"31": {
+"0": {
+"why": "10 comes from 1,000 bit/s × 0.01 s. The link carries 1,000,000 bit/s, a thousand times more.",
+"tag": "noise-units"
+},
+"2": {
+"why": "100 equals 10,000 bit/s × 0.01 s. The rate is 1 Mbps = 1,000,000 bit/s, so recompute the product.",
+"tag": "noise-units"
+},
+"3": {
+"why": "1,000 equals 1,000,000 × 0.001 s, so it used one thousandth of a second. The burst lasts 1/100 s.",
+"tag": "noise-units"
+}
+},
+"32": {
+"1": {
+"why": "The physical layer does not correct single-bit errors automatically. Bursts are likelier because noise lasts longer than one bit time.",
+"tag": "burst-cause"
+},
+"2": {
+"why": "Collisions are only one cause. Bursts come mostly from noise such as lightning or interference that lasts several bit times.",
+"tag": "burst-cause"
+},
+"3": {
+"why": "A receiver does not relabel errors. A burst is simply an error that covers several bits, because noise outlasts one bit.",
+"tag": "burst-cause"
+}
+},
+"33": {
+"0": {
+"why": "Both types are defined by how many bits changed, not by bytes or frames. Count bits.",
+"tag": "burst-def"
+},
+"1": {
+"why": "Single-bit errors can occur on any medium. The two kinds differ only in how many bits change.",
+"tag": "burst-def"
+},
+"3": {
+"why": "Bursts need not be consecutive: two or more bits changed within the unit, with good bits possibly between them.",
+"tag": "burst-def"
+}
+},
+"38": {
+"0": {
+"why": "000 is on the list of codewords (00 maps to 000), so the receiver sees it as valid and discards nothing.",
+"tag": "valid-vs-invalid"
+},
+"1": {
+"why": "This code cannot correct anything, and a valid-looking 000 does not even show an error to correct.",
+"tag": "detect-vs-correct"
+},
+"2": {
+"why": "A retransmission request needs a detected error. 000 is a valid codeword, so the receiver sees none.",
+"tag": "valid-vs-invalid"
+}
+},
+"39": {
+"0": {
+"why": "11 maps to 110, not 111. Since 111 is not a codeword, the receiver extracts nothing.",
+"tag": "valid-vs-invalid"
+},
+"2": {
+"why": "111 is one bit from 011, but this code cannot correct, so it never guesses a nearest codeword.",
+"tag": "detect-vs-correct"
+},
+"3": {
+"why": "111 is not among 000, 011, 101, 110, so the receiver does detect the error.",
+"tag": "valid-vs-invalid"
+}
+},
+"42": {
+"0": {
+"why": "1 counts only one differing position. XOR gives 00101, which has two 1s.",
+"tag": "xor-count"
+},
+"2": {
+"why": "3 is the number of 1s in 10101 itself. Count the 1s of the XOR 00101 instead.",
+"tag": "xor-count"
+},
+"3": {
+"why": "5 is the word length. Only the positions where the bits differ count, and here that is two.",
+"tag": "xor-count"
+}
+},
+"43": {
+"0": {
+"why": "0 would mean identical words. Every position of 00000 and 11111 differs.",
+"tag": "xor-count"
+},
+"1": {
+"why": "1 means a single differing bit. The XOR 11111 has a 1 in every position.",
+"tag": "xor-count"
+},
+"2": {
+"why": "4 is one short. Count all the 1s in 11111 again; there are five.",
+"tag": "xor-count"
+}
+},
+"44": {
+"0": {
+"why": "01010 is not the XOR. Compare column by column: 10101 ⊕ 11110 gives 01011, with three 1s.",
+"tag": "xor-count"
+},
+"1": {
+"why": "11011 is not the XOR. Equal bits give 0, so the first and third positions give 0, and the result is 01011.",
+"tag": "xor-count"
+},
+"3": {
+"why": "Not all bits differ: the first and third positions match. Only three positions differ.",
+"tag": "xor-count"
+}
+},
+"45": {
+"0": {
+"why": "That is r = n − k, the number of redundant bits. Minimum distance compares pairs of codewords.",
+"tag": "dmin-meaning"
+},
+"1": {
+"why": "That is the largest distance. The minimum over all pairs is what sets how many errors are detected.",
+"tag": "dmin-largest"
+},
+"3": {
+"why": "A dataword and its codeword have different lengths. dmin compares two valid codewords with each other.",
+"tag": "dmin-meaning"
+}
+},
+"47": {
+"1": {
+"why": "2 is dmin − 2. The guarantee is s = dmin − 1, so recompute with dmin = 4.",
+"tag": "dmin-off-by-one"
+},
+"2": {
+"why": "At four errors one codeword can turn into another and nothing shows. Subtract 1 from dmin.",
+"tag": "dmin-off-by-one"
+},
+"3": {
+"why": "1 is how many errors it can correct, (4 − 1) ÷ 2 rounded down. Detection allows more.",
+"tag": "detect-vs-correct"
+}
+},
+"49": {
+"0": {
+"why": "At 6 errors one codeword can change into another, so detection is guaranteed only up to dmin − 1 = 5.",
+"tag": "dmin-off-by-one"
+},
+"1": {
+"why": "3 is less than 5, so every 3-bit error is detected. Guaranteed detection covers up to dmin − 1 errors.",
+"tag": "dmin-off-by-one"
+},
+"3": {
+"why": "The dmin guarantee covers only up to 5 bit errors. Longer bursts can slip through, even if rarely.",
+"tag": "burst-rule"
+}
+},
+"50": {
+"0": {
+"why": "dmin = 2 would guarantee only 1-bit errors. Here 2-bit errors are caught as well, so add 1.",
+"tag": "dmin-off-by-one"
+},
+"2": {
+"why": "dmin = 4 would guarantee all 3-bit errors too. The code does not, so dmin is smaller.",
+"tag": "dmin-off-by-one"
+},
+"3": {
+"why": "dmin = 5 would guarantee all errors up to 4 bits. This code stops at 2, so dmin = 3.",
+"tag": "dmin-off-by-one"
+}
+},
+"51": {
+"0": {
+"why": "Equal numbers of 1s describe a constant-weight code. Linear means XOR of any two codewords stays in the code.",
+"tag": "linear-def"
+},
+"2": {
+"why": "That is the cyclic property, an extra one. A linear code is defined by closure under XOR.",
+"tag": "linear-vs-cyclic"
+},
+"3": {
+"why": "The order in which codewords are listed has no bearing. Linearity is about XOR of codewords.",
+"tag": "linear-def"
+}
+},
+"52": {
+"1": {
+"why": "11111 is a codeword, so this XOR passes the test and proves nothing. A counterexample must land outside the set.",
+"tag": "linear-counterexample"
+},
+"2": {
+"why": "A word XOR itself is always 00000, which is always a codeword, so this can never fail.",
+"tag": "linear-counterexample"
+},
+"3": {
+"why": "XOR with 00000 returns the same word, which is already a codeword, so this can never fail.",
+"tag": "linear-counterexample"
+}
+},
+"53": {
+"0": {
+"why": "No nonzero codeword has weight 2. The weights are 3, 3 and 4, so the smallest is 3.",
+"tag": "dmin-count"
+},
+"1": {
+"why": "4 is the weight of the heaviest codeword. The minimum, not the maximum, gives dmin.",
+"tag": "dmin-largest"
+},
+"2": {
+"why": "7 is the length of the codewords. dmin is the smallest weight of a nonzero codeword.",
+"tag": "dmin-length"
+}
+},
+"54": {
+"0": {
+"why": "XOR with all 0s leaves a word unchanged. With all 1s every bit flips.",
+"tag": "xor-identity"
+},
+"1": {
+"why": "That is what OR with all 1s would give. XOR with 1 flips each bit instead.",
+"tag": "xor-identity"
+},
+"3": {
+"why": "10011 and 11111 are different words. Only two equal words give 00000.",
+"tag": "xor-self"
+}
+},
+"55": {
+"1": {
+"why": "XOR with all 0s keeps the word. Here both words are the same, so every bit gives 0.",
+"tag": "xor-self"
+},
+"2": {
+"why": "XOR with all 1s inverts a word. Here the second word is the same as the first, not all 1s.",
+"tag": "xor-self"
+},
+"3": {
+"why": "No bit is skipped: each position gives 1 ⊕ 1 = 0 or 0 ⊕ 0 = 0, so the result is all 0s.",
+"tag": "xor-self"
+}
+},
+"56": {
+"0": {
+"why": "The first bit is wrong: 1001011 has four 1s, already even, so its parity bit is 0.",
+"tag": "parity-count"
+},
+"1": {
+"why": "The last two are wrong: 1000000 has one 1, so it needs 1; 1110111 has six 1s, so it needs 0.",
+"tag": "parity-count"
+},
+"3": {
+"why": "That is odd parity, which makes the total odd. The question asks for even parity.",
+"tag": "parity-odd-even"
+}
+},
+"61": {
+"0": {
+"why": "00110 has two 1s, an even count, so the syndrome is 0. Two errors cancel each other out.",
+"tag": "parity-even-missed"
+},
+"2": {
+"why": "The receiver accepts the first four bits it sees, 0011, not the 1011 that was sent.",
+"tag": "receiver-knows-sent"
+},
+"3": {
+"why": "A simple parity check cannot correct anything. It only detects, and here it does not even detect.",
+"tag": "detect-vs-correct"
+}
+},
+"62": {
+"1": {
+"why": "10011 has three 1s, an odd count, so the syndrome is 1, not 0.",
+"tag": "parity-count"
+},
+"2": {
+"why": "Syndrome 1 means an error was found, so the word is discarded, not accepted.",
+"tag": "syndrome-meaning"
+},
+"3": {
+"why": "Discarding goes with syndrome 1. Three 1s is odd, so the syndrome is 1.",
+"tag": "parity-count"
+}
+},
+"63": {
+"0": {
+"why": "A single flip in the data also changes the parity bit, so codewords differ by at least 2 bits.",
+"tag": "dmin-parity"
+},
+"2": {
+"why": "dmin = 3 needs more redundancy, as in a Hamming code. One parity bit gives only 2.",
+"tag": "dmin-parity"
+},
+"3": {
+"why": "4 would need more redundant bits. A single added parity bit separates codewords by 2.",
+"tag": "dmin-parity"
+}
+},
+"64": {
+"0": {
+"why": "An even number of flips keeps the count of 1s even, so parity misses them.",
+"tag": "parity-even-missed"
+},
+"1": {
+"why": "A burst that flips an even number of bits keeps the count even and is missed.",
+"tag": "parity-even-missed"
+},
+"2": {
+"why": "Any flipped bit, data or parity, changes the count. What matters is whether the number of flips is odd.",
+"tag": "parity-all-bits"
+}
+},
+"67": {
+"0": {
+"why": "One error makes one row and one column odd, so it is detected, and even corrected.",
+"tag": "2d-single-pattern"
+},
+"1": {
+"why": "Each of the two rows has one flipped bit and turns odd, so the row checks fail and the error shows.",
+"tag": "2d-detect-rule"
+},
+"2": {
+"why": "Three errors in one row make that row odd, so its row check fails and the error is detected.",
+"tag": "2d-detect-rule"
+}
+},
+"68": {
+"1": {
+"why": "Two failed checks are proof of an error. One failed check is already enough to reject or correct.",
+"tag": "one-fail-enough"
+},
+"2": {
+"why": "Only the one bit where row 3 meets column 1 is wrong. The other bits of the row are fine.",
+"tag": "2d-locate"
+},
+"3": {
+"why": "The failing checks are the symptom, not the damage. The wrong bit is where row 3 and column 1 cross.",
+"tag": "2d-locate"
+}
+},
+"69": {
+"1": {
+"why": "The second block has a wrong parity bit in row 2, so that row has an odd number of 1s.",
+"tag": "2d-miscount"
+},
+"2": {
+"why": "The third block has a wrong parity bit in column 3, so that column has an odd number of 1s.",
+"tag": "2d-miscount"
+},
+"3": {
+"why": "The fourth block has a wrong corner bit, the parity of the parity bits, so it does not check out.",
+"tag": "2d-corner"
+}
+},
+"73": {
+"0": {
+"why": "100 is x², with one term and no 1 in the rightmost bit. A single-bit error can slip through.",
+"tag": "crc-single"
+},
+"2": {
+"why": "1 is a single term, the constant 1. It divides everything evenly and detects nothing.",
+"tag": "crc-single"
+},
+"3": {
+"why": "110 is x² + x. It ends in 0, so it has no x⁰ term and can miss some single-bit errors.",
+"tag": "crc-single"
+}
+},
+"74": {
+"0": {
+"why": "10111 has four 1s, an even count, so x + 1 divides it and all odd errors are caught.",
+"tag": "crc-odd"
+},
+"1": {
+"why": "101101 has four 1s, an even count, so it contains x + 1 and catches all odd errors.",
+"tag": "crc-odd"
+},
+"3": {
+"why": "11 is x + 1 itself, with two 1s. It does catch every odd number of errors.",
+"tag": "crc-odd"
+}
+},
+"75": {
+"0": {
+"why": "x⁸ + x⁶ + x³ + x² + 1 has five terms, an odd count, so x + 1 is not a factor.",
+"tag": "crc-odd"
+},
+"2": {
+"why": "x⁷ + x³ + 1 has three terms, an odd count, so x + 1 is not a factor.",
+"tag": "crc-odd"
+},
+"3": {
+"why": "x⁵ + x² + 1 has three terms, an odd count, so x + 1 is not a factor.",
+"tag": "crc-odd"
+}
+},
+"80": {
+"0": {
+"why": "That probability is for L = r + 1 = 9. A burst of 6 is not longer than r = 8.",
+"tag": "burst-rule"
+},
+"1": {
+"why": "That is the probability for bursts longer than r + 1. Here L = 6 is not more than r = 8.",
+"tag": "burst-rule"
+},
+"3": {
+"why": "CRC detects every burst up to length r. Here L = 6 and r = 8, so detection is certain.",
+"tag": "burst-rule"
+}
+},
+"82": {
+"0": {
+"why": "That is the dataword with the four zeros still attached. The remainder takes their place.",
+"tag": "crc-keeps-zeros"
+},
+"1": {
+"why": "The remainder bits are reversed. The division leaves 0101, not 1010, so check the last XOR steps.",
+"tag": "crc-division"
+},
+"2": {
+"why": "That appends 0111, the last four bits of the divisor, instead of the remainder 0101.",
+"tag": "crc-appends-divisor"
+}
+},
+"86": {
+"0": {
+"why": "1011 is x³ + x + 1. It ends in 1 and has several terms, so it works as a generator.",
+"tag": "crc-single"
+},
+"1": {
+"why": "11 is x + 1. It ends in 1 and is a valid generator, one that catches every odd number of errors.",
+"tag": "crc-single"
+},
+"2": {
+"why": "100000111 ends in 1 and is a real generator, the one used for CRC-8.",
+"tag": "crc-single"
+}
+},
+"88": {
+"0": {
+"why": "CRC-8 is used in ATM headers, not in LAN frames.",
+"tag": "crc-where"
+},
+"2": {
+"why": "CRC-10 is an ATM code, not the one used by LANs.",
+"tag": "crc-where"
+},
+"3": {
+"why": "CRC-16 is used in HDLC, a point-to-point protocol, not in LANs.",
+"tag": "crc-where"
+}
+},
+"90": {
+"0": {
+"why": "1101000 forgets the last bit. XOR with all 1s must flip all seven bits, so the last 0 becomes 1.",
+"tag": "xor-flip"
+},
+"1": {
+"why": "That is XOR with all 0s. XOR with all 1s flips every bit of 0010110.",
+"tag": "xor-identity"
+},
+"2": {
+"why": "1111111 is the second operand, not the result. The result is 0010110 with every bit flipped.",
+"tag": "xor-flip"
+}
+},
+"91": {
+"0": {
+"why": "That reads the bits right to left. The leftmost bit is the highest power, x⁴, then x, then 1.",
+"tag": "poly-order"
+},
+"1": {
+"why": "That is the polynomial of 1011, a 4-bit word. 10011 has five bits, so it starts at x⁴.",
+"tag": "poly-power"
+},
+"2": {
+"why": "That is 100110, which is 10011 shifted one place left. The rightmost bit is the x⁰ term.",
+"tag": "poly-power"
+}
+},
+"92": {
+"1": {
+"why": "The quotient is thrown away. Only the remainder goes after the dataword.",
+"tag": "crc-appends-quotient"
+},
+"2": {
+"why": "The divisor is the agreed generator, known to both sides. It is not appended.",
+"tag": "crc-appends-divisor"
+},
+"3": {
+"why": "The dividend is the dataword with zeros attached. What gets appended is the remainder.",
+"tag": "crc-appends-quotient"
+}
+},
+"93": {
+"0": {
+"why": "AND gives 1 only when both bits are 1. Modulo-2 subtraction gives 1 when the bits differ.",
+"tag": "crc-xor"
+},
+"1": {
+"why": "OR gives 1 for 1 and 1. Modulo-2 arithmetic gives 0 there, since 1 − 1 = 0 with no borrow.",
+"tag": "crc-xor"
+},
+"3": {
+"why": "XNOR is the opposite of XOR: it gives 1 for equal bits. Subtraction gives 0 for equal bits.",
+"tag": "crc-xor"
+}
+},
+"94": {
+"1": {
+"why": "The count of errors is not the test. A miss happens only when the error pattern divides evenly by the generator.",
+"tag": "crc-miss-rule"
+},
+"2": {
+"why": "An error pattern shorter than the generator cannot divide evenly, so it is always caught.",
+"tag": "crc-miss-rule"
+},
+"3": {
+"why": "An error in the remainder bits still changes the word. It is missed only if the pattern divides evenly.",
+"tag": "crc-miss-rule"
+}
+},
+"95": {
+"0": {
+"why": "CRC detects errors; it cannot correct them, bursts included.",
+"tag": "detect-vs-correct"
+},
+"1": {
+"why": "CRC needs r redundant bits, one fewer than the divisor length.",
+"tag": "crc-r-count"
+},
+"2": {
+"why": "CRC is defined by dividing with a generator, so it always needs a divisor.",
+"tag": "crc-division"
+}
+},
+"96": {
+"0": {
+"why": "A parity bit misses every even number of bit errors, which a noisy line produces often.",
+"tag": "parity-even-missed"
+},
+"1": {
+"why": "2D parity misses four errors at the corners of a rectangle and some bursts.",
+"tag": "2d-corner"
+},
+"3": {
+"why": "A checksum misses swapped words and errors that cancel each other out, so it is weaker than CRC.",
+"tag": "checksum-cancel"
+}
+},
+"98": {
+"0": {
+"why": "6 is the wrapped sum of the data without the checksum 9. The receiver adds the checksum too.",
+"tag": "checksum-leave-out"
+},
+"1": {
+"why": "45 does not fit in 4 bits. Dropping the carry leaves 13, complement 2; add the carry back first.",
+"tag": "checksum-no-wrap"
+},
+"2": {
+"why": "45 wraps to 15, not 0. Also, a complement of 15 would mean an error, not acceptance.",
+"tag": "checksum-accept-rule"
+}
+},
+"103": {
+"0": {
+"why": "Addition is commutative, so a swap leaves the sum, and therefore the checksum, unchanged.",
+"tag": "checksum-order"
+},
+"1": {
+"why": "Even different items give the same sum in either order, so the swap stays hidden.",
+"tag": "checksum-order"
+},
+"3": {
+"why": "Position makes no difference to a sum, so even neighbouring items cannot show a swap.",
+"tag": "checksum-order"
+}
+},
+"104": {
+"0": {
+"why": "It can be all 0s: if the wrapped sum is all 1s, its complement is all 0s.",
+"tag": "checksum-zero"
+},
+"1": {
+"why": "All data words 0 is only one case. Any data whose wrapped sum is all 1s gives a 0 checksum.",
+"tag": "checksum-zero"
+},
+"2": {
+"why": "An all-0 checksum is a legitimate value, not a missing one.",
+"tag": "checksum-zero"
+}
+},
+"105": {
+"0": {
+"why": "An error would leave a nonzero result after the complement. Zero means none was detected.",
+"tag": "checksum-accept-rule"
+},
+"1": {
+"why": "A missing checksum field would change the sum, so the result would not be 0.",
+"tag": "checksum-accept-rule"
+},
+"3": {
+"why": "A swap would still give 0, so a 0 result cannot show one; it only means nothing was detected.",
+"tag": "checksum-order"
+}
+},
+"106": {
+"0": {
+"why": "The data-link layer mostly uses CRC. The checksum belongs higher up.",
+"tag": "checksum-where"
+},
+"2": {
+"why": "The physical layer sends bits and has no checksum. IP, UDP and TCP use it.",
+"tag": "checksum-where"
+},
+"3": {
+"why": "The application layer is not where checksums sit. IP, UDP and TCP use the 16-bit checksum.",
+"tag": "checksum-where"
+}
+},
+"107": {
+"0": {
+"why": "Retransmission costs at least one more round trip on a long satellite delay, which a live call cannot wait for.",
+"tag": "fec-vs-retransmit"
+},
+"1": {
+"why": "Simple parity only detects, and only some errors. It cannot repair a frame the call cannot resend.",
+"tag": "detect-vs-correct"
+},
+"2": {
+"why": "A checksum only detects errors. It cannot repair a frame, and resending is too slow here.",
+"tag": "detect-vs-correct"
+}
+},
+"108": {
+"1": {
+"why": "8 is 2³ without the −1. n = 2³ − 1 = 7, so k = 4.",
+"tag": "ham-size"
+},
+"2": {
+"why": "k = n − r = 7 − 3 = 4. Subtract r from n, not from something else.",
+"tag": "k-n-r"
+},
+"3": {
+"why": "n = 2r gives 6, but the rule is n = 2ʳ − 1 = 7.",
+"tag": "ham-size"
+}
+},
+"110": {
+"0": {
+"why": "Its data positions 7, 6, 5, 3 read 1010, not 1011, so it does not carry the dataword.",
+"tag": "ham-data-position"
+},
+"1": {
+"why": "The data is right, but r1 and r2 are swapped. r1 should be 1 and r2 should be 0.",
+"tag": "ham-parity-swap"
+},
+"3": {
+"why": "Position 6 holds 1 here, but the dataword 1011 has 0 at that position.",
+"tag": "ham-data-position"
+}
+},
+"111": {
+"0": {
+"why": "r2 is wrong. It covers positions 3, 6, 7 holding 0, 1, 0, one 1, so r2 = 1.",
+"tag": "ham-group"
+},
+"1": {
+"why": "Its data positions 7, 6, 5, 3 read 0100, not 0110, so the dataword is misplaced.",
+"tag": "ham-data-position"
+},
+"2": {
+"why": "Position 3 holds 1 here, but the dataword 0110 has 0 there, so the data bits read 0111 instead of 0110.",
+"tag": "ham-data-position"
+}
+},
+"112": {
+"1": {
+"why": "r2 is wrong. It covers positions 3, 6, 7 holding 1, 1, 1, an odd count, so r2 = 1.",
+"tag": "ham-group"
+},
+"2": {
+"why": "Position 5 holds 1 here, but the dataword 1101 has 0 at that position.",
+"tag": "ham-data-position"
+},
+"3": {
+"why": "Position 6 holds 0 here, but the dataword 1101 has 1 at that position.",
+"tag": "ham-data-position"
+}
+},
+"113": {
+"1": {
+"why": "Check 1 also fails: positions 1, 3, 5, 7 hold 0, 1, 1, 1. The syndrome is 011, not 010.",
+"tag": "ham-syndrome"
+},
+"2": {
+"why": "Check 4 passes, since positions 4 to 7 hold two 1s, while check 2 fails. The syndrome is 011.",
+"tag": "ham-syndrome"
+},
+"3": {
+"why": "Two checks, 1 and 2, fail. Only syndrome 000 means no error.",
+"tag": "ham-syndrome"
+}
+},
+"114": {
+"0": {
+"why": "The syndrome 110 is right, but position 6 is the 2nd bit from the left. Count from the right.",
+"tag": "ham-count-side"
+},
+"2": {
+"why": "Check 2 fails as well as check 4, so the syndrome is 110, not 100. Position 4 is not the culprit.",
+"tag": "ham-syndrome"
+},
+"3": {
+"why": "Checks 2 and 4 fail, so the syndrome is 110. Only 000 means no error.",
+"tag": "ham-syndrome"
+}
+},
+"115": {
+"1": {
+"why": "Check 2 also fails, since positions 2, 3, 6, 7 hold 0, 1, 1, 1. The syndrome is 011, not 001.",
+"tag": "ham-syndrome"
+},
+"2": {
+"why": "Check 4 passes, with two 1s in positions 4 to 7, so the syndrome is not 101. It is 011.",
+"tag": "ham-syndrome"
+},
+"3": {
+"why": "Checks 1 and 2 fail, so the syndrome is 011. Only 000 means no error.",
+"tag": "ham-syndrome"
+}
+},
+"116": {
+"0": {
+"why": "Check 8 passes, and checks 1, 2 and 4 all fail. The syndrome is 0111 = 7, not 4.",
+"tag": "ham-syndrome"
+},
+"1": {
+"why": "Check 8 has two 1s and passes, so bit 8 is not the wrong one. The syndrome is 0111 = 7.",
+"tag": "ham-syndrome"
+},
+"3": {
+"why": "Checks 1, 2 and 4 fail, so the syndrome is not 0. An error is present.",
+"tag": "ham-syndrome"
+}
+},
+"119": {
+"1": {
+"why": "It uses more redundant bits, three for four data bits, not fewer. That extra redundancy is what allows correction.",
+"tag": "ham-vs-parity"
+},
+"2": {
+"why": "Detecting only odd numbers of errors describes a single parity bit. A Hamming code does more.",
+"tag": "ham-vs-parity"
+},
+"3": {
+"why": "Hamming codes work with even or odd parity. The advantage is the syndrome that locates the bad bit.",
+"tag": "ham-vs-parity"
+}
+}
+}

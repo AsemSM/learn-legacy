@@ -1,0 +1,289 @@
+{
+ "chapter": "ch6",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 321 · Chapter 6|A drawing cannot store a booking|",
+   "s": 0,
+   "t": "ICS 321 · Chapter 6",
+   "h": "A drawing cannot store a booking",
+   "q": ""
+  },
+  {
+   "id": "attributes",
+   "fp": "1|The marks|What the letters after an attribute promise|",
+   "s": 1,
+   "t": "The marks",
+   "h": "What the letters after an attribute promise",
+   "q": ""
+  },
+  {
+   "id": "line-marks",
+   "fp": "1|The marks|Two marks at each end of the line|",
+   "s": 1,
+   "t": "The marks",
+   "h": "Two marks at each end of the line",
+   "q": ""
+  },
+  {
+   "id": "q-marks",
+   "fp": "1|Check · Reading a line|What does this line say about a passenger?|Which statement matches the line between Passenger and PassengerContact?",
+   "s": 1,
+   "t": "Check · Reading a line",
+   "h": "What does this line say about a passenger?",
+   "q": "Which statement matches the line between Passenger and PassengerContact?"
+  },
+  {
+   "id": "table-words",
+   "fp": "2|Entities and their keys|From a box to a table, and what a NULL is|",
+   "s": 2,
+   "t": "Entities and their keys",
+   "h": "From a box to a table, and what a NULL is",
+   "q": ""
+  },
+  {
+   "id": "must-should",
+   "fp": "2|Entities and their keys|Two things a key must be, three things it should be|",
+   "s": 2,
+   "t": "Entities and their keys",
+   "h": "Two things a key must be, three things it should be",
+   "q": ""
+  },
+  {
+   "id": "part-key",
+   "fp": "2|Entities and their keys|Choosing a key for Part|",
+   "s": 2,
+   "t": "Entities and their keys",
+   "h": "Choosing a key for Part",
+   "q": ""
+  },
+  {
+   "id": "artificial",
+   "fp": "2|Entities and their keys|When nothing in the box is good enough|",
+   "s": 2,
+   "t": "Entities and their keys",
+   "h": "When nothing in the box is good enough",
+   "q": ""
+  },
+  {
+   "id": "q-key",
+   "fp": "2|Check · Choosing a key|A clinic numbers its rooms|Room codes such as N2-14 give the wing, floor and door. Codes are reissued when a wing is renamed. Which is the best primary key for Room?",
+   "s": 2,
+   "t": "Check · Choosing a key",
+   "h": "A clinic numbers its rooms",
+   "q": "Room codes such as N2-14 give the wing, floor and door. Codes are reissued when a wing is renamed. Which is the best primary key for Room?"
+  },
+  {
+   "id": "weak-idea",
+   "fp": "3|Weak tables and subtypes|Task 1 of which project?|",
+   "s": 3,
+   "t": "Weak tables and subtypes",
+   "h": "Task 1 of which project?",
+   "q": ""
+  },
+  {
+   "id": "weak-one",
+   "fp": "3|Weak tables and subtypes|If a project can have only one task|",
+   "s": 3,
+   "t": "Weak tables and subtypes",
+   "h": "If a project can have only one task",
+   "q": ""
+  },
+  {
+   "id": "cascade",
+   "fp": "3|Weak tables and subtypes|What happens to the tasks when the project changes|",
+   "s": 3,
+   "t": "Weak tables and subtypes",
+   "h": "What happens to the tasks when the project changes",
+   "q": ""
+  },
+  {
+   "id": "weak-chain",
+   "fp": "3|Weak tables and subtypes|A weak table can be a parent too|",
+   "s": 3,
+   "t": "Weak tables and subtypes",
+   "h": "A weak table can be a parent too",
+   "q": ""
+  },
+  {
+   "id": "booking",
+   "fp": "3|Weak tables and subtypes|A booking has two parents|",
+   "s": 3,
+   "t": "Weak tables and subtypes",
+   "h": "A booking has two parents",
+   "q": ""
+  },
+  {
+   "id": "subtype",
+   "fp": "3|Weak tables and subtypes|A rewards passenger is still a passenger|",
+   "s": 3,
+   "t": "Weak tables and subtypes",
+   "h": "A rewards passenger is still a passenger",
+   "q": ""
+  },
+  {
+   "id": "q-weak",
+   "fp": "3|Check · Weak keys|Seats in a hall|Seat is weak and identified by Hall. Seat numbers start again at 1 in every hall. Which primary key does Seat need?",
+   "s": 3,
+   "t": "Check · Weak keys",
+   "h": "Seats in a hall",
+   "q": "Seat is weak and identified by Hall. Seat numbers start again at 1 in every hall. Which primary key does Seat need?"
+  },
+  {
+   "id": "many-one",
+   "fp": "4|Relationships|Which table should hold the foreign key?|",
+   "s": 4,
+   "t": "Relationships",
+   "h": "Which table should hold the foreign key?",
+   "q": ""
+  },
+  {
+   "id": "fk-required",
+   "fp": "4|Relationships|One mark makes the column required, another changes nothing|",
+   "s": 4,
+   "t": "Relationships",
+   "h": "One mark makes the column required, another changes nothing",
+   "q": ""
+  },
+  {
+   "id": "q-m1",
+   "fp": "4|Check · Many-one|Employees and departments|How is this relationship implemented?",
+   "s": 4,
+   "t": "Check · Many-one",
+   "h": "Employees and departments",
+   "q": "How is this relationship implemented?"
+  },
+  {
+   "id": "one-one",
+   "fp": "4|Relationships|One-one: both tables could hold it, so count the empty cells|",
+   "s": 4,
+   "t": "Relationships",
+   "h": "One-one: both tables could hold it, so count the empty cells",
+   "q": ""
+  },
+  {
+   "id": "many-many",
+   "fp": "4|Relationships|Many on both sides needs a table of its own|",
+   "s": 4,
+   "t": "Relationships",
+   "h": "Many on both sides needs a table of its own",
+   "q": ""
+  },
+  {
+   "id": "pair-facts",
+   "fp": "4|Relationships|A fact that belongs to the pair|",
+   "s": 4,
+   "t": "Relationships",
+   "h": "A fact that belongs to the pair",
+   "q": ""
+  },
+  {
+   "id": "same-boxes",
+   "fp": "4|Relationships|The same two boxes, a different database each time|",
+   "s": 4,
+   "t": "Relationships",
+   "h": "The same two boxes, a different database each time",
+   "q": ""
+  },
+  {
+   "id": "q-rel",
+   "fp": "4|Check · Relationships|One mark changes|Each locker is used by at most one student, and each student uses at most one locker. The school now lets two students share a locker. What changes in the tables?",
+   "s": 4,
+   "t": "Check · Relationships",
+   "h": "One mark changes",
+   "q": "Each locker is used by at most one student, and each student uses at most one locker. The school now lets two students share a locker. What changes in the tables?"
+  },
+  {
+   "id": "plural",
+   "fp": "5|Attributes and SQL|An attribute with several values|",
+   "s": 5,
+   "t": "Attributes and SQL",
+   "h": "An attribute with several values",
+   "q": ""
+  },
+  {
+   "id": "plural-max",
+   "fp": "5|Attributes and SQL|At most three meals: why not three columns?|",
+   "s": 5,
+   "t": "Attributes and SQL",
+   "h": "At most three meals: why not three columns?",
+   "q": ""
+  },
+  {
+   "id": "read-back",
+   "fp": "5|Attributes and SQL|From the tables back to the drawing|",
+   "s": 5,
+   "t": "Attributes and SQL",
+   "h": "From the tables back to the drawing",
+   "q": ""
+  },
+  {
+   "id": "types",
+   "fp": "5|Attributes and SQL|The last word of a name decides the type|",
+   "s": 5,
+   "t": "Attributes and SQL",
+   "h": "The last word of a name decides the type",
+   "q": ""
+  },
+  {
+   "id": "create",
+   "fp": "5|Attributes and SQL|Writing the marks as SQL|",
+   "s": 5,
+   "t": "Attributes and SQL",
+   "h": "Writing the marks as SQL",
+   "q": ""
+  },
+  {
+   "id": "fk-sql",
+   "fp": "5|Attributes and SQL|A foreign key in SQL, and what may happen to it|",
+   "s": 5,
+   "t": "Attributes and SQL",
+   "h": "A foreign key in SQL, and what may happen to it",
+   "q": ""
+  },
+  {
+   "id": "person",
+   "fp": "5|Attributes and SQL|Two tables that repeat each other|",
+   "s": 5,
+   "t": "Attributes and SQL",
+   "h": "Two tables that repeat each other",
+   "q": ""
+  },
+  {
+   "id": "steps",
+   "fp": "5|Attributes and SQL|Where this chapter sits in the whole design|",
+   "s": 5,
+   "t": "Attributes and SQL",
+   "h": "Where this chapter sits in the whole design",
+   "q": ""
+  },
+  {
+   "id": "q-sql",
+   "fp": "5|Check · SQL|Which line is wrong?|The SQL was written from this table diagram. Which line does not match?",
+   "s": 5,
+   "t": "Check · SQL",
+   "h": "Which line is wrong?",
+   "q": "The SQL was written from this table diagram. Which line does not match?"
+  },
+  {
+   "id": "finish",
+   "fp": "5|Finish||",
+   "s": 5,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-23"
+  }
+ ]
+}

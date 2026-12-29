@@ -1,0 +1,361 @@
+{
+ "chapter": "ch7",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|ICS 343 · Chapter 7|Data transfer and IPv4 addresses: how a message finds one computer among billions|",
+   "s": 0,
+   "t": "ICS 343 · Chapter 7",
+   "h": "Data transfer and IPv4 addresses: how a message finds one computer among billions",
+   "q": ""
+  },
+  {
+   "id": "across-networks",
+   "fp": "1|Moving a packet|One packet, many networks|",
+   "s": 1,
+   "t": "Moving a packet",
+   "h": "One packet, many networks",
+   "q": ""
+  },
+  {
+   "id": "the-carrier",
+   "fp": "1|Moving a packet|A carrier that never opens the parcel|",
+   "s": 1,
+   "t": "Moving a packet",
+   "h": "A carrier that never opens the parcel",
+   "q": ""
+  },
+  {
+   "id": "datagrams",
+   "fp": "1|Moving a packet|Four packets, each finding its own way|",
+   "s": 1,
+   "t": "Moving a packet",
+   "h": "Four packets, each finding its own way",
+   "q": ""
+  },
+  {
+   "id": "virtual-circuit",
+   "fp": "1|Moving a packet|One path, agreed in advance|",
+   "s": 1,
+   "t": "Moving a packet",
+   "h": "One path, agreed in advance",
+   "q": ""
+  },
+  {
+   "id": "two-approaches",
+   "fp": "1|Moving a packet|What happens when a router fails|",
+   "s": 1,
+   "t": "Moving a packet",
+   "h": "What happens when a router fails",
+   "q": ""
+  },
+  {
+   "id": "check-label",
+   "fp": "1|Check · Datagram or circuit|What does the router read?|<p>A packet reaches a router in the middle of its journey, during data transfer. What does the router use to choose the way out?</p>",
+   "s": 1,
+   "t": "Check · Datagram or circuit",
+   "h": "What does the router read?",
+   "q": "<p>A packet reaches a router in the middle of its journey, during data transfer. What does the router use to choose the way out?</p>"
+  },
+  {
+   "id": "two-delays",
+   "fp": "2|Delay, rate and loss|Sent, and still not arrived|",
+   "s": 2,
+   "t": "Delay, rate and loss",
+   "h": "Sent, and still not arrived",
+   "q": ""
+  },
+  {
+   "id": "which-knob",
+   "fp": "2|Delay, rate and loss|Which delay did you change?|",
+   "s": 2,
+   "t": "Delay, rate and loss",
+   "h": "Which delay did you change?",
+   "q": ""
+  },
+  {
+   "id": "tell-delays",
+   "fp": "2|Check · Transmission or propagation|Which delay changes?|<p>One packet, one link. Each line changes something. Which delay changes with it?</p>",
+   "s": 2,
+   "t": "Check · Transmission or propagation",
+   "h": "Which delay changes?",
+   "q": "<p>One packet, one link. Each line changes something. Which delay changes with it?</p>"
+  },
+  {
+   "id": "inside-router",
+   "fp": "2|Delay, rate and loss|Waiting inside a router|",
+   "s": 2,
+   "t": "Delay, rate and loss",
+   "h": "Waiting inside a router",
+   "q": ""
+  },
+  {
+   "id": "total-delay",
+   "fp": "2|Delay, rate and loss|Adding it up from end to end|",
+   "s": 2,
+   "t": "Delay, rate and loss",
+   "h": "Adding it up from end to end",
+   "q": ""
+  },
+  {
+   "id": "check-delay",
+   "fp": "2|Check · Delays|Add the delays yourself|<p>A packet crosses 3 routers. On every link, transmission takes 40 µs and propagation 10 µs. Every router and the destination take 5 µs to process it, and it waits 20 µs in each router.</p>",
+   "s": 2,
+   "t": "Check · Delays",
+   "h": "Add the delays yourself",
+   "q": "<p>A packet crosses 3 routers. On every link, transmission takes 40 µs and propagation 10 µs. Every router and the destination take 5 µs to process it, and it waits 20 µs in each router.</p>"
+  },
+  {
+   "id": "throughput",
+   "fp": "2|Delay, rate and loss|The narrowest pipe decides|",
+   "s": 2,
+   "t": "Delay, rate and loss",
+   "h": "The narrowest pipe decides",
+   "q": ""
+  },
+  {
+   "id": "packet-loss",
+   "fp": "2|Delay, rate and loss|When the queue has no room left|",
+   "s": 2,
+   "t": "Delay, rate and loss",
+   "h": "When the queue has no room left",
+   "q": ""
+  },
+  {
+   "id": "check-congestion",
+   "fp": "2|Check · Who is overwhelmed?|Flow control or congestion?|<p>A fast server streams to a phone that cannot read the data as quickly as it comes. The routers between them are almost idle. What is needed?</p>",
+   "s": 2,
+   "t": "Check · Who is overwhelmed?",
+   "h": "Flow control or congestion?",
+   "q": "<p>A fast server streams to a phone that cannot read the data as quickly as it comes. The routers between them are almost idle. What is needed?</p>"
+  },
+  {
+   "id": "an-address",
+   "fp": "3|Addresses and blocks|An address names a connection|",
+   "s": 3,
+   "t": "Addresses and blocks",
+   "h": "An address names a connection",
+   "q": ""
+  },
+  {
+   "id": "notations",
+   "fp": "3|Addresses and blocks|Three ways to write 32 bits|",
+   "s": 3,
+   "t": "Addresses and blocks",
+   "h": "Three ways to write 32 bits",
+   "q": ""
+  },
+  {
+   "id": "prefix-suffix",
+   "fp": "3|Addresses and blocks|First the network, then the machine|",
+   "s": 3,
+   "t": "Addresses and blocks",
+   "h": "First the network, then the machine",
+   "q": ""
+  },
+  {
+   "id": "classes",
+   "fp": "3|Addresses and blocks|The first answer: five fixed classes|",
+   "s": 3,
+   "t": "Addresses and blocks",
+   "h": "The first answer: five fixed classes",
+   "q": ""
+  },
+  {
+   "id": "class-waste",
+   "fp": "3|Addresses and blocks|300 computers fit no class|",
+   "s": 3,
+   "t": "Addresses and blocks",
+   "h": "300 computers fit no class",
+   "q": ""
+  },
+  {
+   "id": "slash",
+   "fp": "3|Addresses and blocks|The prefix length is written after a slash|",
+   "s": 3,
+   "t": "Addresses and blocks",
+   "h": "The prefix length is written after a slash",
+   "q": ""
+  },
+  {
+   "id": "first-last",
+   "fp": "3|Addresses and blocks|From one address to its whole block|",
+   "s": 3,
+   "t": "Addresses and blocks",
+   "h": "From one address to its whole block",
+   "q": ""
+  },
+  {
+   "id": "step-block",
+   "fp": "3|Check · One address, its block|Find the block yourself|<p>A computer has the address 193.70.5.141/28. Only the last byte is split. Work it out on paper.</p>",
+   "s": 3,
+   "t": "Check · One address, its block",
+   "h": "Find the block yourself",
+   "q": "<p>A computer has the address 193.70.5.141/28. Only the last byte is split. Work it out on paper.</p>"
+  },
+  {
+   "id": "mask",
+   "fp": "3|Addresses and blocks|How a computer does the same thing|",
+   "s": 3,
+   "t": "Addresses and blocks",
+   "h": "How a computer does the same thing",
+   "q": ""
+  },
+  {
+   "id": "fast-byte",
+   "fp": "3|Addresses and blocks|The fast way on paper: one byte, one step|",
+   "s": 3,
+   "t": "Addresses and blocks",
+   "h": "The fast way on paper: one byte, one step",
+   "q": ""
+  },
+  {
+   "id": "check-block",
+   "fp": "3|Check · Find the block|Which block is it in?|<p>Which block does <span class=\"nt\" data-k=\"addr\">52.17.200.77/20</span> belong to?</p>",
+   "s": 3,
+   "t": "Check · Find the block",
+   "h": "Which block is it in?",
+   "q": "<p>Which block does <span class=\"nt\" data-k=\"addr\">52.17.200.77/20</span> belong to?</p>"
+  },
+  {
+   "id": "network-address",
+   "fp": "3|Addresses and blocks|What the router keeps|",
+   "s": 3,
+   "t": "Addresses and blocks",
+   "h": "What the router keeps",
+   "q": ""
+  },
+  {
+   "id": "usable",
+   "fp": "3|Addresses and blocks|Addresses or hosts? Read the question|",
+   "s": 3,
+   "t": "Addresses and blocks",
+   "h": "Addresses or hosts? Read the question",
+   "q": ""
+  },
+  {
+   "id": "block-size",
+   "fp": "4|Subnetting|How large must the block be?|",
+   "s": 4,
+   "t": "Subnetting",
+   "h": "How large must the block be?",
+   "q": ""
+  },
+  {
+   "id": "block-rules",
+   "fp": "4|Subnetting|A block cannot start just anywhere|",
+   "s": 4,
+   "t": "Subnetting",
+   "h": "A block cannot start just anywhere",
+   "q": ""
+  },
+  {
+   "id": "step-place",
+   "fp": "4|Check · Size and start|Place one block yourself|<p>A department needs 35 addresses. In the block 60.4.9.0/24 everything before .80 is taken.</p>",
+   "s": 4,
+   "t": "Check · Size and start",
+   "h": "Place one block yourself",
+   "q": "<p>A department needs 35 addresses. In the block 60.4.9.0/24 everything before .80 is taken.</p>"
+  },
+  {
+   "id": "equal-subnets",
+   "fp": "4|Subnetting|Splitting a block into equal parts|",
+   "s": 4,
+   "t": "Subnetting",
+   "h": "Splitting a block into equal parts",
+   "q": ""
+  },
+  {
+   "id": "vlsm",
+   "fp": "4|Subnetting|Unequal subnets: the full procedure|",
+   "s": 4,
+   "t": "Subnetting",
+   "h": "Unequal subnets: the full procedure",
+   "q": ""
+  },
+  {
+   "id": "largest-first",
+   "fp": "4|Subnetting|Why the largest goes first|",
+   "s": 4,
+   "t": "Subnetting",
+   "h": "Why the largest goes first",
+   "q": ""
+  },
+  {
+   "id": "leftovers",
+   "fp": "4|Subnetting|What is left over, written as blocks|",
+   "s": 4,
+   "t": "Subnetting",
+   "h": "What is left over, written as blocks",
+   "q": ""
+  },
+  {
+   "id": "check-vlsm",
+   "fp": "4|Check · Unequal subnets|Where does the last one go?|<p><span class=\"nt\" data-k=\"addr\">200.18.6.0/24</span> is divided among three departments that need 100, 50 and 25 addresses, largest first from the lowest address. Which block does the 25 get?</p>",
+   "s": 4,
+   "t": "Check · Unequal subnets",
+   "h": "Where does the last one go?",
+   "q": "<p><span class=\"nt\" data-k=\"addr\">200.18.6.0/24</span> is divided among three departments that need 100, 50 and 25 addresses, largest first from the lowest address. Which block does the 25 get?</p>"
+  },
+  {
+   "id": "cannot-fit",
+   "fp": "4|Subnetting|When the plan is impossible|",
+   "s": 4,
+   "t": "Subnetting",
+   "h": "When the plan is impossible",
+   "q": ""
+  },
+  {
+   "id": "aggregation",
+   "fp": "4|Subnetting|Many blocks, one line for the world|",
+   "s": 4,
+   "t": "Subnetting",
+   "h": "Many blocks, one line for the world",
+   "q": ""
+  },
+  {
+   "id": "step-merge",
+   "fp": "4|Check · Aggregation|Write one line for four blocks|<p>A router reaches these blocks by the same neighbor: 40.12.8.0/24, 40.12.9.0/24, 40.12.10.0/24 and 40.12.11.0/24.</p>",
+   "s": 4,
+   "t": "Check · Aggregation",
+   "h": "Write one line for four blocks",
+   "q": "<p>A router reaches these blocks by the same neighbor: 40.12.8.0/24, 40.12.9.0/24, 40.12.10.0/24 and 40.12.11.0/24.</p>"
+  },
+  {
+   "id": "merge-or-not",
+   "fp": "4|Subnetting|Neighbours that cannot merge|",
+   "s": 4,
+   "t": "Subnetting",
+   "h": "Neighbours that cannot merge",
+   "q": ""
+  },
+  {
+   "id": "check-merge",
+   "fp": "4|Check · Aggregation|Which pair becomes one block?|<p>Which pair of blocks can be announced as one block?</p>",
+   "s": 4,
+   "t": "Check · Aggregation",
+   "h": "Which pair becomes one block?",
+   "q": "<p>Which pair of blocks can be announced as one block?</p>"
+  },
+  {
+   "id": "finish",
+   "fp": "4|Finish||",
+   "s": 4,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-19"
+  }
+ ]
+}

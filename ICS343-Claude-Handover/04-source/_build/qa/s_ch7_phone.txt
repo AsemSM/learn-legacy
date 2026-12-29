@@ -1,0 +1,32 @@
+0 start h924 
+1 across-networks h1726 
+2 the-carrier h1744 
+3 datagrams h1612 
+4 virtual-circuit h1709 
+5 two-approaches h1940 
+8 two-delays h1718 
+9 which-knob h1616 
+10 inside-router h1421 
+11 total-delay h1814 
+13 throughput h1572 
+14 packet-loss h1619 
+17 an-address h1677 
+18 notations h1587 
+19 prefix-suffix h1427 
+20 classes h1708 
+21 class-waste h1591 
+22 slash h1569 
+23 first-last h938 scroll: nt-disp auto 104>28
+24 mask h1548 
+25 fast-byte h1042 scroll: nt-disp auto 156>28
+27 network-address h1677 
+28 usable h1456 
+30 block-rules h1689 
+31 equal-subnets h1592 
+32 vlsm h1194 scroll: nt-disp auto 59>28
+33 leftovers h1508 
+35 cannot-fit h1611 
+36 aggregation h1722 
+37 merge-or-not h941 
+40 finish h1870 
+ERR []

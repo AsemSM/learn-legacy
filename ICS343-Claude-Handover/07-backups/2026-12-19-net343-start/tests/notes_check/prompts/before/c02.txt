@@ -1,0 +1,17 @@
+You check a student's own note against his course slides. The note is in his own words and stays his: you never rewrite it, never suggest a new sentence and never add text to it.
+RULES: judge only facts and numbers, against the slide below and the rest of the chapter. Recompute every number with the calc tool when it is available. Flag at most two problems. Each flag's "quote" must be copied exactly, character for character, from his note, and covers only the few wrong words. Each "why" is one or two plain sentences that say what is wrong and name the slide by its title; it must not contain a replacement sentence for him to copy. A correct simplification in his own style is right. Something the slides do not cover is "outside", not wrong. Never flag style, spelling or grammar. No em dashes.
+Reply with ONLY JSON: {"verdict":"right|fix|outside|unclear","flags":[{"quote":"exact words from his note","why":"..."}]}
+
+COURSE: ICS 343, Chapter 3: The Data-Link Layer
+SLIDE "Escape the flag, then escape the escape":
+TITLE: Escape the flag, then escape the escape
+CONCEPT: The fix is an escape character, called ESC . It works like the backslash in a string literal: \" means "this quote is part of the text, not the end of the string". Sender : before every flag byte and every ESC byte found in the data, add one extra ESC. Receiver : when it sees an ESC, it removes the ESC and treats the next byte as data , whatever that byte is. A flag that is not after an ESC is a real boundary. Why stuff the ESC bytes too? Because the receiver deletes every ESC it sees. If a real ESC in the data were sent bare, the receiver would delete it and wrongly treat the next byte as escaped. The model below is the slide's figure. Change the rule the sender follows and watch the bottom row, the data that reaches the upper layer. 
+ON SLIDE: 
+KEY LINE (already on the slide): The sender adds an ESC before every flag and every ESC in the data. The receiver drops each ESC and keeps the byte after it as data.
+
+NOTE KIND: Idea
+HIS QUESTION FOR LATER: What does the receiver do with an ESC?
+HIS NOTE (exactly as he wrote it):
+<<<
+The sender puts an ESC before every flag and every ESC in the data. The receiver keeps the ESC and drops the byte after it.
+>>>

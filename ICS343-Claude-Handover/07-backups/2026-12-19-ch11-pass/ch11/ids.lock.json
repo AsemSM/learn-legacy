@@ -1,0 +1,273 @@
+{
+ "chapter": "ch11",
+ "note": "Stable slide ids. Written by tools/build.py; do not edit by hand.",
+ "slides": [
+  {
+   "id": "start",
+   "fp": "0|SWE 326 · Chapter 11|Logic coverage: testing each clause where it decides the outcome|",
+   "s": 0,
+   "t": "SWE 326 · Chapter 11",
+   "h": "Logic coverage: testing each clause where it decides the outcome",
+   "q": ""
+  },
+  {
+   "id": "where-logic",
+   "fp": "1|Predicates and clauses|Logical expressions come from code, state machines and requirements|",
+   "s": 1,
+   "t": "Predicates and clauses",
+   "h": "Logical expressions come from code, state machines and requirements",
+   "q": ""
+  },
+  {
+   "id": "predicate-clause",
+   "fp": "1|Predicates and clauses|A predicate is built from clauses joined by logical operators|",
+   "s": 1,
+   "t": "Predicates and clauses",
+   "h": "A predicate is built from clauses joined by logical operators",
+   "q": ""
+  },
+  {
+   "id": "check-clauses",
+   "fp": "1|Check · Clauses|Count the clauses|<p>How many clauses does this predicate have?</p><p class=\"ch11-eq\">(isOpen ∨ (count &gt;= limit * 2)) ∧ ¬valid (id) ∧ (s != t)</p>",
+   "s": 1,
+   "t": "Check · Clauses",
+   "h": "Count the clauses",
+   "q": "<p>How many clauses does this predicate have?</p><p class=\"ch11-eq\">(isOpen ∨ (count &gt;= limit * 2)) ∧ ¬valid (id) ∧ (s != t)</p>"
+  },
+  {
+   "id": "pc",
+   "fp": "2|Predicate and clause coverage|Predicate coverage: make each predicate true and false|",
+   "s": 2,
+   "t": "Predicate and clause coverage",
+   "h": "Predicate coverage: make each predicate true and false",
+   "q": ""
+  },
+  {
+   "id": "cc",
+   "fp": "2|Predicate and clause coverage|Clause coverage: make each clause true and false|",
+   "s": 2,
+   "t": "Predicate and clause coverage",
+   "h": "Clause coverage: make each clause true and false",
+   "q": ""
+  },
+  {
+   "id": "pc-vs-cc",
+   "fp": "2|Predicate and clause coverage|Neither predicate nor clause coverage subsumes the other|",
+   "s": 2,
+   "t": "Predicate and clause coverage",
+   "h": "Neither predicate nor clause coverage subsumes the other",
+   "q": ""
+  },
+  {
+   "id": "coc",
+   "fp": "2|Predicate and clause coverage|Combinatorial coverage: every combination, at a price|",
+   "s": 2,
+   "t": "Predicate and clause coverage",
+   "h": "Combinatorial coverage: every combination, at a price",
+   "q": ""
+  },
+  {
+   "id": "check-pc-cc",
+   "fp": "2|Check · PC and CC|Clause coverage without predicate coverage|<p>p = a ∧ b, with rows 1 (TT), 2 (TF), 3 (FT) and 4 (FF). Which test set satisfies clause coverage but not predicate coverage?</p>",
+   "s": 2,
+   "t": "Check · PC and CC",
+   "h": "Clause coverage without predicate coverage",
+   "q": "<p>p = a ∧ b, with rows 1 (TT), 2 (TF), 3 (FT) and 4 (FF). Which test set satisfies clause coverage but not predicate coverage?</p>"
+  },
+  {
+   "id": "values-matter",
+   "fp": "3|Active clauses|Clause values do not always make a difference|",
+   "s": 3,
+   "t": "Active clauses",
+   "h": "Clause values do not always make a difference",
+   "q": ""
+  },
+  {
+   "id": "determination",
+   "fp": "3|Active clauses|A clause determines p when flipping it flips p|",
+   "s": 3,
+   "t": "Active clauses",
+   "h": "A clause determines p when flipping it flips p",
+   "q": ""
+  },
+  {
+   "id": "acc",
+   "fp": "3|Active clauses|Active clause coverage: each clause true and false while it determines p|",
+   "s": 3,
+   "t": "Active clauses",
+   "h": "Active clause coverage: each clause true and false while it determines p",
+   "q": ""
+  },
+  {
+   "id": "ambiguity",
+   "fp": "3|Active clauses|Must the minor clauses keep their values?|",
+   "s": 3,
+   "t": "Active clauses",
+   "h": "Must the minor clauses keep their values?",
+   "q": ""
+  },
+  {
+   "id": "check-determines",
+   "fp": "3|Check · Determination|When does b decide?|<p>p = a ∧ (b ∨ c). In which test does clause b determine p?</p>",
+   "s": 3,
+   "t": "Check · Determination",
+   "h": "When does b decide?",
+   "q": "<p>p = a ∧ (b ∨ c). In which test does clause b determine p?</p>"
+  },
+  {
+   "id": "gacc",
+   "fp": "4|GACC, CACC and RACC|GACC: the minor clauses may change|",
+   "s": 4,
+   "t": "GACC, CACC and RACC",
+   "h": "GACC: the minor clauses may change",
+   "q": ""
+  },
+  {
+   "id": "cacc",
+   "fp": "4|GACC, CACC and RACC|CACC: the predicate must come out true once and false once|",
+   "s": 4,
+   "t": "GACC, CACC and RACC",
+   "h": "CACC: the predicate must come out true once and false once",
+   "q": ""
+  },
+  {
+   "id": "racc",
+   "fp": "4|GACC, CACC and RACC|RACC: only the major clause may change|",
+   "s": 4,
+   "t": "GACC, CACC and RACC",
+   "h": "RACC: only the major clause may change",
+   "q": ""
+  },
+  {
+   "id": "pair-matrix",
+   "fp": "4|GACC, CACC and RACC|Every pair at once: what each criterion keeps|",
+   "s": 4,
+   "t": "GACC, CACC and RACC",
+   "h": "Every pair at once: what each criterion keeps",
+   "q": ""
+  },
+  {
+   "id": "valve",
+   "fp": "4|GACC, CACC and RACC|When RACC is infeasible but CACC is not|",
+   "s": 4,
+   "t": "GACC, CACC and RACC",
+   "h": "When RACC is infeasible but CACC is not",
+   "q": ""
+  },
+  {
+   "id": "check-flavors",
+   "fp": "4|Check · GACC, CACC, RACC|Which criteria does this pair meet?|<p>p = a ∧ (b ∨ c), major clause a. Rows 1 (a = T, b = T, c = T) and 7 (a = F, b = F, c = T). Which criteria does the pair (1, 7) satisfy for a?</p>",
+   "s": 4,
+   "t": "Check · GACC, CACC, RACC",
+   "h": "Which criteria does this pair meet?",
+   "q": "<p>p = a ∧ (b ∨ c), major clause a. Rows 1 (a = T, b = T, c = T) and 7 (a = F, b = F, c = T). Which criteria does the pair (1, 7) satisfy for a?</p>"
+  },
+  {
+   "id": "infeasible",
+   "fp": "5|Infeasibility and subsumption|Some requirements cannot be met at all|",
+   "s": 5,
+   "t": "Infeasibility and subsumption",
+   "h": "Some requirements cannot be met at all",
+   "q": ""
+  },
+  {
+   "id": "subsumption",
+   "fp": "5|Infeasibility and subsumption|How the logic criteria subsume one another|",
+   "s": 5,
+   "t": "Infeasibility and subsumption",
+   "h": "How the logic criteria subsume one another",
+   "q": ""
+  },
+  {
+   "id": "check-subsume",
+   "fp": "5|Check · Subsumption|Read the graph|<p>Which statement is true?</p>",
+   "s": 5,
+   "t": "Check · Subsumption",
+   "h": "Read the graph",
+   "q": "<p>Which statement is true?</p>"
+  },
+  {
+   "id": "pc-formula",
+   "fp": "6|Determination by XOR|Turning determination into a formula|",
+   "s": 6,
+   "t": "Determination by XOR",
+   "h": "Turning determination into a formula",
+   "q": ""
+  },
+  {
+   "id": "xor-examples",
+   "fp": "6|Determination by XOR|First derivations: or, and, and an equivalence|",
+   "s": 6,
+   "t": "Determination by XOR",
+   "h": "First derivations: or, and, and an equivalence",
+   "q": ""
+  },
+  {
+   "id": "xor-subtle",
+   "fp": "6|Determination by XOR|A more subtle example: a clause that never matters|",
+   "s": 6,
+   "t": "Determination by XOR",
+   "h": "A more subtle example: a clause that never matters",
+   "q": ""
+  },
+  {
+   "id": "xor-extra",
+   "fp": "6|Determination by XOR|An extra subtle example: a ∧ (b ∨ c)|",
+   "s": 6,
+   "t": "Determination by XOR",
+   "h": "An extra subtle example: a ∧ (b ∨ c)",
+   "q": ""
+  },
+  {
+   "id": "check-pc",
+   "fp": "6|Check · Determination by XOR|Derive p<sub>b</sub>|<p>p = a ∨ (b ∧ c). Which expression is p<sub>b</sub>?</p>",
+   "s": 6,
+   "t": "Check · Determination by XOR",
+   "h": "Derive p<sub>b</sub>",
+   "q": "<p>p = a ∨ (b ∧ c). Which expression is p<sub>b</sub>?</p>"
+  },
+  {
+   "id": "tabular",
+   "fp": "7|Row pairs|The tabular shortcut: read determination off the truth table|",
+   "s": 7,
+   "t": "Row pairs",
+   "h": "The tabular shortcut: read determination off the truth table",
+   "q": ""
+  },
+  {
+   "id": "whole-procedure",
+   "fp": "7|Row pairs|The whole written procedure, done once|",
+   "s": 7,
+   "t": "Row pairs",
+   "h": "The whole written procedure, done once",
+   "q": ""
+  },
+  {
+   "id": "check-pairs",
+   "fp": "7|Check · Row pairs|The CACC pairs for b|<p>p = a ∧ (b ∨ c), major clause b. Which pairs of rows satisfy CACC?</p>",
+   "s": 7,
+   "t": "Check · Row pairs",
+   "h": "The CACC pairs for b",
+   "q": "<p>p = a ∧ (b ∨ c), major clause b. Which pairs of rows satisfy CACC?</p>"
+  },
+  {
+   "id": "finish",
+   "fp": "7|Finish||",
+   "s": 7,
+   "t": "Finish",
+   "h": "",
+   "q": ""
+  }
+ ],
+ "retired": [
+  {
+   "id": "first-idea",
+   "fp": "1|First topic|The first idea|",
+   "s": 1,
+   "t": "First topic",
+   "h": "The first idea",
+   "q": "",
+   "retired": "2026-12-18"
+  }
+ ]
+}

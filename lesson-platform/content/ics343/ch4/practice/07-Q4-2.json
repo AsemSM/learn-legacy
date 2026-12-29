@@ -1,0 +1,27 @@
+{
+ "id": "ch4:Q4-2",
+ "num": "Q4-2",
+ "section": "s4",
+ "key": true,
+ "keyNote": "Slide 12 figure and table",
+ "book": "What are the common Standard Ethernet implementations?",
+ "explanation": "The four Standard Ethernet implementations are **10Base5** (thick coax, bus), **10Base2** (thin coax, bus), **10Base-T** (UTP, star) and **10Base-F** (fiber, star). **100Base-T4** is Fast Ethernet (100 in front). **10Base-FX** mixes the Standard prefix with the Fast Ethernet fiber name 100Base-FX, and doesn't exist.",
+ "note": "",
+ "src": "Book (Forouzan 6e), Ch. 4, Q4-2; see Ch4 slides (261-Ch04-LANs.pdf), slide 12, its figure and table",
+ "prompt": "Which of these are **Standard Ethernet** (10 Mbps) implementations? Pick all that apply.",
+ "options": [
+  "10Base5",
+  "10Base2",
+  "10Base-T",
+  "10Base-F",
+  "100Base-T4",
+  "10Base-FX"
+ ],
+ "kind": "multi",
+ "answers": [
+  0,
+  1,
+  2,
+  3
+ ]
+}
